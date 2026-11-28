@@ -21,7 +21,7 @@
 | AniCh | 1.5.28 | 无 | 无预发布 |
 | AnimeFlow | 2.7.0 | 无 | 无预发布 |
 | Animeko | 6.4.1 | v6.4.0-beta02 (2026-10-22) | 收录（nightly 轨道） |
-| ARMSX2 Nightly | 2.6.1-nightly.20261125.2101 | nightly-20261126 (2026-11-26) | 以预览版作为稳定版 |
+| ARMSX2 Nightly | 2.6.1-nightly.20261128.1811 | nightly-20261128 (2026-11-28) | 以预览版作为稳定版 |
 | ARMSX3 | 0.0.4 | ios-0.0.3 (2026-11-17) | 以预览版作为稳定版 |
 | AvPlay | 2.2.2 | 无 | 无预发布 |
 | Breeze | 3.1.0 | custom-issue-246 (2026-11-21) | 不收：该预发布没有 iOS 包 |
@@ -30,7 +30,7 @@
 | GestaltEdit | 2.3.1 | 无 | 无预发布 |
 | GestaltX | 1.1.1 | 无 | 无预发布 |
 | HentaiPark | 0.15.4 | 无 | 无预发布 |
-| HGhubX | 3.1.2 | test-pre (2026-11-26) | 不收：比稳定版旧 |
+| HGhubX | 3.2.0 | test-pre (2026-11-26) | 不收：比稳定版旧 |
 | INSAV | 1.3.1 | 无 | 无预发布 |
 | Kazumi | 2.4.7 | 无 | 无预发布 |
 | Nekularity | 0.4.9 | 无 | 无预发布 |
@@ -39,7 +39,7 @@
 | PicaX | 1.2.5 | 无 | 无预发布 |
 | Placard | 2.0.3 | 无 | 无预发布 |
 | Swipt | 0.1.0 | nightly (2026-11-28) | 以预览版作为稳定版 |
-| Venera Prime | 2.8.1 | 无 | 无预发布 |
+| Venera Prime | 2.8.2 | 无 | 无预发布 |
 | Venera-SSR | 2.1.5 | 无 | 无预发布 |
 | VeneraNext | 1.18.5 | v1.18.4-rc.3 (2026-11-16) | 不收：比稳定版旧 |
 | VeneraX | 3.0.3 | mobile-3.0.2-beta.3 (2026-11-22) | 不收：该预发布没有 iOS 包 |

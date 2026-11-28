@@ -1,21 +1,50 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "v3.2.0",
+      "name": "v3.2.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-28",
+      "published_at": "2026-11-28T14:12:09Z",
+      "body": "# HGhubX v3.2.0\r\n\r\nHGhubX 3.2.0 正式版：新增 MacCMS v10 订阅源导入与端到端可用性探测、自定义跳过片头与 5 秒可取消跳过片尾倒计时、缓冲实时网速、全量诊断日志原生分享、源自定义排序标签、评论触底自动加载与按源分桶片库，同时修复切源后线路与个人页错乱、限区/超时源长时间无提示转圈、重复刷新叠提示卡片及全端交互细节；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS。\r\n\r\n## 新增与优化\r\n1. **MacCMS v10 订阅清单导入与端到端测活（#309）**：在「设置 → 视频源管理」与首启「导入视频源」支持导入 Base58 / Base64 / JSON（`{ api_site }`）及 TVBox `type: 1` 订阅清单，自动探测叶分类并隐藏空专题；新增「测试可用性」「停止测试」「一键选可用」「仅看可用」，端到端实测接口与直链片源连通性并实时反馈延迟与本地化失败原因；统一扫码与深链对订阅清单的识别，并对 TV / 局域网单源入口误传订阅清单提供明确引导；批量移除源新增内联二次确认并保持搜索筛选栏可见。\r\n2. **自定义跳过片头与 5 秒可取消跳过片尾（#309）**：在「设置 → 播放设置」新增「跳过片头 / 跳过片尾」（`0–600s`、默认 `0`，支持快捷挡位与自定义秒数）；到达片尾跳过窗口时展示 5 秒可取消倒计时胶囊，支持随时「取消」本次跳过或「立即下一集」，跨集保留跳过提示。\r\n3. **缓冲实时网速与限区/超时快速提示（#309）**：Rust 媒体代理层流式统计接收速率，在缓冲转圈下方按需展示实时网速（持续 `0 KB/s` 超过 2.5 秒置琥珀色提示）；媒体代理透传上游 `403`/`404`/`410`/`451`，并将 22 秒内未响应的黑洞或限区请求收口为 `504`，前端对 `403`/`451` 与 `504` 清单超时快速失败并提示切换网络或视频源，同时保留 `404`/`410` 的 4 次有界恢复契约。\r\n4. **全量诊断日志一键原生分享（#309）**：在「设置 → 播放与网络诊断」新增「分享全量诊断日志」，打通 Android（`FileProvider` + 系统分享面板）、iOS / iPadOS（原生 `UIActivityViewController`）、HarmonyOS（含鸿蒙 PC 原生分享/保存桥接）与桌面端导出；本地化日志导出与分享报错，修复移动端失败时误报「已保存」及私有路径暴露。\r\n5. **源自定义排序标签、评论自动加载与页面交互统一（#310）**：\r\n   - `catalog.channels` / `catalog.shortcuts` 的 `sorts` 支持 `{ key, name, default? }` 对象形态，按源声明顺序展示自定义文案并支持指定默认排序标签（兼容旧字符串数组）。\r\n   - 评论面板移除底部「查看更多」按钮，滚动接近底部自动加载下一页并在末页展示「— 到底啦 —」。\r\n   - 统一分类/标签/作者页默认排序入口为 `IFilter` 图标；无服务端排序标签的快捷频道将排序入口收入顶栏并移除冗余空行；作者列表页顶栏新增搜索入口；搜索页「搜索历史」标题补齐红色时钟图标；「我的」页右上角设置入口升级实心齿轮图标。\r\n6. **按源分桶的本地片库与全端交互打磨（#309）**：未登录本地片库（`hghubx_source_library_v1`）按当前视频源独立隔离，避免切源后收藏与历史串源；移动端浮空导航栏升级液态玻璃材质与动态高光（支持系统降低透明度与高对比度自动回退），左缘侧滑返回支持动态跟手并反显真实上一页预览，显著优化页签滑切顺滑度。\r\n\r\n## 修复\r\n1. **切换自定义源回主源后个人页报错（#309）**：跨源共享 `TRUSTED_MIRRORS` 且未恢复目标源持久化线路 -> 按 `source_id` 隔离镜像与线路状态，切回主源时自动恢复持久化线路并推进会话代次。\r\n2. **地区受限或黑洞 CDN 长时间卡在「正在加载 · 0 KB/s」（#309）**：上游长时间无响应触发 Android `wry` 自定义协议 30 秒通道超时丢响应，导致前端持续重试 -> 将 Rust 媒体抓取总超时收口至 22 秒并映射为 HTTP `504`，前端 24 秒清单超时内快速弹出地区或网络受限提示。\r\n3. **首页与收藏连续刷新叠出多张提示卡片、切回「我的」重复加载收藏详情（#310）**：连点首页刷新或连续下拉收藏会叠出多张重复提示，切页再返回「我的」会重新拉取收藏详情 -> 首页与收藏刷新提示改为单槽覆",
+      "ipas": [
+        {
+          "name": "HGhubX_3.2.0_ios.ipa",
+          "size": 5320793,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.2.0/HGhubX_3.2.0_ios.ipa",
+          "id": 804796023,
+          "updated_at": "2026-11-28T14:12:06Z",
+          "digest": "sha256:ecc7f62b7301d063d8a2fee95514f94a696774e471b26b074d40e63c023439d1"
+        }
+      ]
+    },
+    {
+      "tag": "tv-v3.2.0",
+      "name": "HGhubX TV tv-v3.2.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-28",
+      "published_at": "2026-11-28T14:11:53Z",
+      "body": "# HGhubX TV tv-v3.2.0\r\n\r\nHGhubX TV 3.2.0 正式版（`com.hghubx.tv`）：新增自定义跳过片头与 5 秒可取消跳过片尾倒计时、缓冲实时网速、限区/超时快速错误提示、按源分桶本机片库、源自定义默认排序标签与详情页「简介」全文弹窗，并完善遥控器焦点与批量管理交互。\r\n\r\n## 新增与优化\r\n1. **自定义跳过片头与 5 秒可取消跳过片尾（#309）**：在 TV「设置 → 播放设置」新增「跳过片头 / 跳过片尾」（`0–600s`，关闭自动续集时明确提示依赖关系）；进入片尾跳过窗口时展示 5 秒可取消倒计时提示条，按遥控器返回键即可取消本次跳过，亦可立即切换至下一集。\r\n2. **缓冲实时网速与限区/超时快速提示（#309）**：加载状态条按需显示媒体代理实时速率（连续 `0 KB/s` 超过 2.5 秒置琥珀色提示）；后端透传 `403`/`404`/`410`/`451` 并将黑洞/限区请求收口在 22 秒内返回 `504`，快速给出地区限制或切源提示。\r\n3. **按源隔离片库、源自定义排序与详情页「简介」全文弹窗（#309、#310）**：TV 本机 IndexedDB 收藏与观看历史按视频源独立分桶，支持按当前源清空历史；首页片架与分类浏览支持源声明的 `{ key, name, default? }` 自定义排序与默认项；详情页新增遥控器可上下滚动的「简介」全文弹窗，长简介阅读更清晰。\r\n\r\n## 修复\r\n1. **TV 端地区不可用或黑洞源长期无报错提示（#309）**：此前上游超长超时触发 Android `wry` 30 秒通道超时丢响应，导致播放器长期停留在「正在加载 · 0 KB/s」 -> 后端 22 秒总截止返回 `504`，前端立即弹出地区或网络受限提示。\r\n2. **批量移除报错遮挡与清空历史弹窗标题不统一（#309）**：修复片库批量移除失败时错误提示被确认弹窗遮挡的问题，统一清空历史弹窗标题；TV / 局域网推源入口收到多站点订阅清单时给出明确引导提示。\r\n\r\n## 安装与兼容提示\r\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.2.0_arm64.apk`、`HGhubX-TV_3.2.0_arm.apk`、`HGhubX-TV_3.2.0_x86_64.apk`（`com.hghubx.tv`，`versionCode=3002000`）。\r\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.0.0`–`tv-v3.1.2` 直接覆盖安装，保留已导入视频源、本机片库、观看记录、启动 PIN 与偏好设置。\r\n\r\n## 致谢\r\n- 感谢 @zxsos 与所有参与 Android TV 大屏体验验收与播放超时排查的社区成员。\r\n\r\n## 验证\r\n- 本地全量通过 `make test-tv`、`node scripts/test-tv-remote.mjs`（14/14）、`cargo test --lib`（110 passed）、`check-version-sync --target tv`（`3.2.0` / `versionCode=3002000`）、`check-i18n`（1038 条）、`check-doc-links`、`check-size-budgets` 与 `check-shell-purity`，并在 Android 平板完成 TV 版实机验证；GitHub Actions `TV CI` 与 `TV Release` 工作流执行全套遥控器验收与全 ABI 签名构建发布。\r\n",
+      "ipas": []
+    },
+    {
       "tag": "test-pre",
-      "name": "HGhubX Test Preview (d232a43)",
+      "name": "HGhubX Test Preview (e671485)",
       "pre": true,
       "draft": false,
       "date": "2026-11-26",
       "published_at": "2026-11-26T15:05:45Z",
-      "body": "# HGhubX Test Preview\n\n基于 `main`（`3e0142c`）自动合成的全平台预览构建（更新时间：`2026-11-28T12:00:11Z`，测试提交：`d232a43`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（1）\n1. #309 feat(source,playback,tv,ui): MacCMS 订阅导入、片头片尾跳过、按源分桶、TV 交互与平板/鸿蒙返回优化（@zxsos，`a6aff50`）\n\n## 自动跳过的 PR（1）\n- #310 修复刷新提示、排序入口与页面交互，支持源自定义排序文案（@makisekurisu-jp）：与当前测试基线存在代码冲突，已跳过\n",
+      "body": "# HGhubX Test Preview\n\n基于 `main`（`3e0142c`）自动合成的全平台预览构建（更新时间：`2026-11-28T13:00:05Z`，测试提交：`e671485`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（1）\n1. #309 feat(source,playback,diagnostics,tv,ui): MacCMS 订阅导入与测活、可取消跳过片尾、缓冲网速、全量日志分享与全端 UX 修复（@zxsos，`0e5578b`）\n\n## 自动跳过的 PR（1）\n- #310 修复刷新提示、排序入口与页面交互，支持源自定义排序文案（@makisekurisu-jp）：与当前测试基线存在代码冲突，已跳过\n",
       "ipas": [
         {
           "name": "HGhubX_3.1.2_ios.ipa",
-          "size": 5542471,
+          "size": 5545134,
           "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.1.2_ios.ipa",
-          "id": 804434945,
-          "updated_at": "2026-11-28T12:11:07Z",
-          "digest": "sha256:2a2601f5deaf5e057a83c004e304a5b43ddf62b185cd4fd867e5b7d66a91420a"
+          "id": 804616255,
+          "updated_at": "2026-11-28T13:10:58Z",
+          "digest": "sha256:329453e7f0597c3fc667e61fc9a572115dbd41f221087790a21f55a444db8994"
         }
       ]
     },
@@ -2188,6 +2217,25 @@
   ],
   "ARMSX2/ARMSX2": [
     {
+      "tag": "nightly-20261128",
+      "name": "ARMSX2 nightly 20261128 (c727c2d13c)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-11-28",
+      "published_at": "2026-11-28T18:40:59Z",
+      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- iOS(fix): fixed airplay on iOS 27+\n- Credit katsanva in code for PR #1069\n- GS: guard copy road, DATE chain, and hash cache limits against deferred scratch copies\n- GS: defer plain scratch copies and cache derived mip steps\n- Android: a row a game doesn't show keeps its place in the first tab's order\n- Shader Resolution: 67 percent by default on Android, as on ARMSX3\n- Shader Resolution: the RetroArch shader chain at 100, 75, 67 or 50 percent of full size\n- Android: RetroPoints by RetroAchievements' own name\n- Android: a row dragged in the arrange view follows the finger\n- Android: saves stay in their card, the menu reopens at its scroll, a dragged row stays put, RA key without a sync\n- Android: slider arrows, a reorderable first tab, peek, swipe between tabs, disc choices, Vertical Stretch, RetroPoints\n- Android: accept typed VIEW intents from launchers\n\nFull chan",
+      "ipas": [
+        {
+          "name": "ARMSX2-nightly-20261128-c727c2d13c-iOS-arm64.ipa",
+          "size": 41401943,
+          "url": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261128/ARMSX2-nightly-20261128-c727c2d13c-iOS-arm64.ipa",
+          "id": 805600670,
+          "updated_at": "2026-11-28T18:41:05Z",
+          "digest": "sha256:2c5f22f2e06cabea6435bac56b5740a1e9c2cd98a8d20c7fea2578ed00b40c55"
+        }
+      ]
+    },
+    {
       "tag": "nightly-20261126",
       "name": "ARMSX2 nightly 20261126 (46f1575205)",
       "pre": true,
@@ -2340,25 +2388,6 @@
       ]
     },
     {
-      "tag": "nightly-20261120",
-      "name": "ARMSX2 nightly 20261120 (1d1c26d8a2)",
-      "pre": true,
-      "draft": false,
-      "date": "2026-11-20",
-      "published_at": "2026-11-20T02:24:38Z",
-      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64-4K-pages.AppImage on most distros, or the 16K one on Asahi Linux and other Apple Silicon kernels (run getconf PAGESIZE if unsure)\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst, a 4K-page build\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst, a 4K-page build (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- Catalog: a cache entry stamped one second ahead of time() is fresh\n- SDL frontend: pausing a game launched from the command line no longer quits\n- GS/Vulkan: the pipeline builder checks each vertex array against its own limit\n- tests: a Vulkan pipeline with eight vertex attributes takes a second buffer and a ninth attribute\n- eerunner: --frame-hashes reads VU1 memory once the VU1 thread is idle\n- GS/HW: below 1x, give every render target an exact scaled size\n- Android: launch extras that turn PINE on and pick the GPU driver\n- gsctl: pad commands and a TCP connection\n- eerunner: --pad-script, --pad-record, --frame-hashes and the nullhw renderer\n- PINE: messages to hold pads, play pad scripts and record pad input\n- Pad: scripts, clients and recordings ca",
-      "ipas": [
-        {
-          "name": "ARMSX2-nightly-20261120-1d1c26d8a2-iOS-arm64.ipa",
-          "size": 40427581,
-          "url": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261120/ARMSX2-nightly-20261120-1d1c26d8a2-iOS-arm64.ipa",
-          "id": 770120655,
-          "updated_at": "2026-11-20T02:24:44Z",
-          "digest": "sha256:73c26362521f374947f15bfe37f3fdf8d1d3b4cce038e04e01c5b5a2dfa33410"
-        }
-      ]
-    },
-    {
       "tag": "2.9.5",
       "name": "ARMSX2 2.9.5 ",
       "pre": false,
@@ -2377,25 +2406,6 @@
       "published_at": "2026-11-15T15:49:29Z",
       "body": "# ARMSX2 2.9.4\r\n\r\n<img width=\"1280\" height=\"960\" alt=\"image\" src=\"https://github.com/user-attachments/assets/d967449e-f587-4707-9ce3-8937bde39be2\" />\r\n\r\n## New\r\n\r\n**Vulkan by default.** New installs start on the Vulkan renderer on every device whose driver reports Vulkan 1.1, and on Auto elsewhere. Existing installs keep the renderer they have. Auto now picks Vulkan on every Mali of the Bifrost G31, G51, G52 and G76 generation and of the Valhall generations (G57 to G78, G310 to G710, G615, G715, Immortalis-G715). done by @bmdhacks\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/12135b56-7b73-499a-8a6e-9513d820c458\" />\r\n\r\n**MaliSX2 on every Mali it drives.** The GPU Driver list, the GPU card, first-run setup and the driver notice offer MaliSX2 on the Mali-G31, G51, G52 and G76, G57, G68, G77 and G78, G310, G510, G610 and G710, and G615, G715 and Immortalis-G715. The G31, G51 and G310 to G710 need MaliSX2 0.5.0 or newer. done by @bmdhacks\r\n\r\n<img width=\"1280\" height=\"960\" alt=\"image\" src=\"https://github.com/user-attachments/assets/51febb87-adc2-4aaa-8d77-20ce446d1347\" />\r\n\r\n<img width=\"1600\" height=\"720\" alt=\"image\" src=\"https://github.com/user-attachments/assets/4d7f4a43-9066-4de1-85da-959a43cc28f3\" />\r\n\r\n**The right APK for your processor.** The a11, a13 and a15 APKs use instructions that some processors lack, such as the Snapdragon 845 and the Exynos 850. If you downloaded an ARMSX2 build for the wrong android system we now give you a clear error message instead of just crashing. done by @bmdhacks\r\n\r\n**Extended RAM (Dev Console).** A switch in Settings > Advanced > Memory gives the PS2 128MB of main memory and 8MB of IOP memory, as on a development console, for debug builds, prototypes, homebrew and game patches that need it. It can be set per game, runs on the ARM64 EE recompiler, and takes effect when the game next starts. Save states made with it on load only with it on, and the load menu says why when one doesn't. ",
       "ipas": []
-    },
-    {
-      "tag": "nightly-20261114",
-      "name": "ARMSX2 nightly 20261114 (6d9511e29e)",
-      "pre": true,
-      "draft": false,
-      "date": "2026-11-14",
-      "published_at": "2026-11-14T15:41:20Z",
-      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64-4K-pages.AppImage on most distros, or the 16K one on Asahi Linux and other Apple Silicon kernels (run getconf PAGESIZE if unsure)\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst, a 4K-page build\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst, a 4K-page build (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- macOS: a refused notarization is not a build failure\n- arm64: the crash post-mortem's microVU readers are Linux only\n- GameDB: Stuntman and Driv3r run the EE at Exact clamping\n- arm64: a SIGILL gets the crash post-mortem too\n- arm64: the crash post-mortem names where the lr points\n- arm64: the crash post-mortem's VU microcode comes from the program's copy\n- arm64: the crash post-mortem names the library a pc outside the JIT is in\n- arm64: the crash post-mortem shows the VU microcode at the fault block\n- arm64: the crash post-mortem names the microVU block that holds the pc\n- LSFG: rebuild the swap chain before the acquire, and make it FIFO\n- microVU: don't finish VU1 through a dispatcher that does not exist\n- Tests: a second boot after a VM that stoppe",
-      "ipas": [
-        {
-          "name": "ARMSX2-nightly-20261114-6d9511e29e-iOS-arm64.ipa",
-          "size": 40717380,
-          "url": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261114/ARMSX2-nightly-20261114-6d9511e29e-iOS-arm64.ipa",
-          "id": 747939147,
-          "updated_at": "2026-11-14T15:41:26Z",
-          "digest": "sha256:d278d980f9b8b25610e48ce3b27eefa55e35c5786ab7946f973bc49acfb74ca0"
-        }
-      ]
     },
     {
       "tag": "2.9.3",
@@ -2465,6 +2475,16 @@
       "date": "2026-10-07",
       "published_at": "2026-10-07T00:57:22Z",
       "body": "# ARMSX2 2.8.2\r\n\r\nWhat's new:\r\n\r\n**Texture upscaling.** RAISR filters sharpen game textures while you play. The upscaling happens in the background, so textures sharpen a moment after they first show up. Use RAISR 2x for most games, or RAISR 4x if you play at a high internal resolution. You'll find it in All Settings > Renderer, and in the quick menu right under the internal resolution. It works on Vulkan and OpenGL, and if a game has a texture pack loaded, the pack wins. done by @bmdhacks\r\n\r\n<img width=\"774\" height=\"725\" alt=\"image\" src=\"https://github.com/user-attachments/assets/b78cce3f-237c-4a1e-b93b-7e94e6f58b51\" />\r\n\r\n<img width=\"774\" height=\"725\" alt=\"image\" src=\"https://github.com/user-attachments/assets/c01c01e3-1ed7-43cb-a8f5-11423c8b8882\" />\r\n\r\n<img width=\"1669\" height=\"1214\" alt=\"image\" src=\"https://github.com/user-attachments/assets/67a28834-1342-4e94-b2d9-b9e63996d025\" />\r\n\r\n<img width=\"1669\" height=\"1214\" alt=\"image\" src=\"https://github.com/user-attachments/assets/3ec279da-da50-4f08-9d95-83bfaaf91281\" />\r\n\r\n**Two controllers, one player.** In Controls > Player & Rumble you can set your handheld's built-in controls and a Bluetooth controller both to Player 1, and both will work at the same time. Dock to a TV and keep playing without changing anything. Rumble goes to whichever one you used last. done by @jpolo1224\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/c9025a11-c5f0-4bc1-9769-af3e16f042d3\" />\r\n\r\n**More autosaves.** You can keep up to 5 autosaves now (3 by default). Set it in the save state picker. Each new autosave pushes the older ones back, so if one gets made right before you die, you still have earlier ones to go back to. done by @jpolo1224\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/6cc4d3ca-6f1c-435b-b71e-2edea0ea6d9b\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/1506345d-fbd8-4666-b278-6bc",
+      "ipas": []
+    },
+    {
+      "tag": "2.8.1",
+      "name": "ARMSX2 2.8.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-10-05",
+      "published_at": "2026-10-05T01:14:06Z",
+      "body": "# ARMSX2 2.8.1\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/986d5d9a-8878-40eb-88dd-bd31fb158867\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/23608d1d-4314-42ef-94dd-b8b69dd38f7a\" />\r\n\r\nWhat's new: \r\n\r\n## Namco System 246/256\r\n\r\nThe import is gone, an arcade game in your game folders shows up in the library by itself, as a PCSX2x6 game folder (.acgame) or just its image and dongle named after its game ID (NM00010.chd and NM00010.ps2). Nothing is copied but the 8 MB dongle, so there is no second game copy, and no more nameless duplicates in the library. done by @jpolo1224 \r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/9d103288-a35c-4ba2-aa94-b607be931bf1\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/f402b607-528e-4aaf-8c01-01cfdc6f504f\" />\r\n\r\n**Hard drive games start.** CHD hard drives over 10 GB (Battle Gear 3, Cobra the Arcade, Ace Driver 3)\r\nstopped at \"Cannot open the arcade game's media image\". They open now, and what a game writes to its\r\nhard drive is kept between sessions, beside its settings and never in the CHD. done by @jpolo1224 \r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/b0ef0824-fa40-4eda-a085-4b843d0f1100\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/d26b6892-3ddf-460e-baee-34110d59a5f0\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/d462fc68-67f2-4d49-acb8-d6b29bcc7c26\" />\r\n\r\n**The System 246 and 256 BIOS together.** Import both and there is nothing to pick: every game starts\r\non the System 256 BIOS, as in PCSX2x6, and Battle Gear 3 and Battle Gear 3 Tuned, which refuse it\r\n(\"RACK ERROR\"), on the System 246 one. A game that needs a BIOS you don't have says which. done by @jpolo1224 \r\n\r\n**Arcade c",
       "ipas": []
     }
   ],
@@ -4713,6 +4733,25 @@
   ],
   "venera-app/venera-prime": [
     {
+      "tag": "v2.8.2",
+      "name": "Venera Prime 2.8.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-28",
+      "published_at": "2026-11-28T14:42:39Z",
+      "body": "# Venera Prime 2.8.2\n\n## 本次更新\n\n- **取消下载后清理残留 #60**（@JieZhiF）：取消时会等正在写入的文件结束，清理本次任务创建的内容，保留原有页面。刷新本地库时会跳过带有未完成下载标记的目录。此前留下的目录可在「设置 → 应用 → 清理已放弃的下载」中选择并确认清理。\n- **Android 授权目录续传 #59**（@JieZhiF）：使用系统文件选择器授权的目录时，恢复下载会在后台按章节批量读取文件名和大小，减少逐页查询造成的界面停顿。空文件和标记为失败的页面会重新下载。\n- **阅读页边距实时预览 #57**（@suppermanzero）：拖动页边距滑块即可看到当前页面宽度变化，瀑布流也会应用新边距。高度较小的横屏下，页边距与进度控件并排显示。\n\n## 请更新后验证并反馈\n\n请以上问题的提出者安装 2.8.2，按原步骤复查。已解决请在原 issue 留言确认并关闭；仍可复现请附版本、系统与设备、漫画源、步骤和必要的日志或录屏。已关闭的问题也可继续留言或重新打开。请遮盖账号、密码、令牌和 WebDAV 私有地址。关联 issue 将保持开放，等待原设备、漫画源及服务端的实际反馈。\n\n## 历史待确认问题\n\n以下为此前版本已有改动的复查项。\n\n| 相关 issue | 提出者 | 请复查的行为 |\n| --- | --- | --- |\n| #45 | @Arteiimis | 在原 Windows 环境导入约 674.7 MiB 的 ZIP/CBZ，检查能否完成解压。 |\n\n## 验证范围\n\n下载取消和续传、阅读页边距和瀑布流已做本地自动化回归。Android 真机此前使用测试存储提供程序批量读取了 1,327 张模拟图片，并检查了零字节文件识别。反馈者设备上整本漫画暂停后续传的表现，以及取消下载和调整边距的实际手势操作，仍待复查。\n",
+      "ipas": [
+        {
+          "name": "venera-prime-ios-2.8.2+282.ipa",
+          "size": 16738680,
+          "url": "https://github.com/venera-app/venera-prime/releases/download/v2.8.2/venera-prime-ios-2.8.2%2B282.ipa",
+          "id": 804891183,
+          "updated_at": "2026-11-28T14:42:34Z",
+          "digest": "sha256:bb2f1ca74b9505a214db9cd9d005dd99db1c6c2e4bea650f17adbc414d444ee6"
+        }
+      ]
+    },
+    {
       "tag": "v2.8.1",
       "name": "Venera Prime 2.8.1",
       "pre": false,
@@ -5070,25 +5109,6 @@
           "id": 628539128,
           "updated_at": "2026-10-10T17:18:57Z",
           "digest": "sha256:ef99a5122feea4eab3f1401daa4343b70ce21946436135f1018e82860d27eb2e"
-        }
-      ]
-    },
-    {
-      "tag": "v2.4.3",
-      "name": "Venera Prime 2.4.3",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-07",
-      "published_at": "2026-10-07T05:58:42Z",
-      "body": "# Venera Prime 2.4.3\n\n## 修复\n\n- 修复重叠追更检查覆盖未读标记的问题，重复检查只统计实际新增更新。\n- 取消追更检查后不再写入迟到的请求结果，切换追更文件夹保留并展示已有未读更新。\n- 保存章节 ID 基线，识别同一天新增章节；首次建立基线不把全部章节报为更新。\n- 切回已有追更记录的文件夹时继续检测新章节，避免静默初始化吞掉更新。\n- 阅读后的追更列表和首页计数同步刷新，保留进入任意章节即标记整部已读的现有规则。\n- 修复 Android 自选存储目录的下载完整性校验，调整下载元数据读写以兼容 SAF。\n- 恢复漫画源目录中版本号下的描述。\n- 历史记录增加本地搜索及上次阅读日期、时间。\n- Linux AppImage 打包 WebKit 库、辅助进程、注入模块和网络依赖。\n\n## 验证范围\n\n- 自动化回归覆盖重叠检查、同日新增章节、取消请求、基线建立、未读列表和已读刷新。\n- Android 集成测试使用独立包名及隔离临时数据，避免测试运行器卸载普通应用；测试不使用用户账户或 WebDAV 设置。\n- 第三方漫画源的章节标识变化、ARM64 SteamOS 兼容性仍需目标环境验证。\n",
-      "ipas": [
-        {
-          "name": "venera-prime-ios-2.4.3+243.ipa",
-          "size": 16048075,
-          "url": "https://github.com/venera-app/venera-prime/releases/download/v2.4.3/venera-prime-ios-2.4.3%2B243.ipa",
-          "id": 617743913,
-          "updated_at": "2026-10-07T05:58:37Z",
-          "digest": "sha256:5806d8e516adacdf0ec6f58c6c99cdd45d3b70da9749b5336d1c9a607ab0c623"
         }
       ]
     }
