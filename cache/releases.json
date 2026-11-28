@@ -1,6 +1,25 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "test-pre",
+      "name": "HGhubX Test Preview (d232a43)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-11-26",
+      "published_at": "2026-11-26T15:05:45Z",
+      "body": "# HGhubX Test Preview\n\n基于 `main`（`3e0142c`）自动合成的全平台预览构建（更新时间：`2026-11-28T12:00:11Z`，测试提交：`d232a43`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（1）\n1. #309 feat(source,playback,tv,ui): MacCMS 订阅导入、片头片尾跳过、按源分桶、TV 交互与平板/鸿蒙返回优化（@zxsos，`a6aff50`）\n\n## 自动跳过的 PR（1）\n- #310 修复刷新提示、排序入口与页面交互，支持源自定义排序文案（@makisekurisu-jp）：与当前测试基线存在代码冲突，已跳过\n",
+      "ipas": [
+        {
+          "name": "HGhubX_3.1.2_ios.ipa",
+          "size": 5542471,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.1.2_ios.ipa",
+          "id": 804434945,
+          "updated_at": "2026-11-28T12:11:07Z",
+          "digest": "sha256:2a2601f5deaf5e057a83c004e304a5b43ddf62b185cd4fd867e5b7d66a91420a"
+        }
+      ]
+    },
+    {
       "tag": "v3.1.2",
       "name": "v3.1.2",
       "pre": false,
@@ -67,25 +86,6 @@
       "published_at": "2026-11-27T12:58:52Z",
       "body": "# HGhubX TV tv-v3.1.0\n\nHGhubX TV 3.1 正式版（`com.hghubx.tv`）：新增片尾下一集预热与底层网络加载提速，并修复不支持 HEVC 硬件解码的电视盒子播放黑屏报错问题。\n\n## 新增与优化\n1. **片尾自动预热下一集首片（#299）**：播放临近片尾时自动并发预热下一集 HLS 播放列表与首片，遥控切集与自动连播接近秒开；切换线路或代理时自动取消旧预热任务。\n2. **网络复用与视频加载提速（#303）**：底层启用 HTTP/2 连接复用、延长客户端连接池生命周期、缓存系统代理探测、合并并发 HLS 清单请求并将封面解密移至后台线程池，降低高负载播放与封面刷新的卡顿。\n\n## 修复\n1. **TV 端 HEVC 解码失败自动回退默认线路（#286、#296）**：不支持 HEVC MSE 解码的 32 位 ARM 电视盒子进入播放即黑屏报「视频解码异常，请重试」 -> 检测到 HEVC 报错且存在默认线路时自动保留当前进度切回默认线路、持久化线路偏好并展示非阻塞提示。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.1.0_arm64.apk`、`HGhubX-TV_3.1.0_arm.apk`、`HGhubX-TV_3.1.0_x86_64.apk`（`com.hghubx.tv`，`versionCode=3001000`）。\n- 沿用既有签名证书与版本序列，支持从 `tv-v3.0.0` 直接覆盖安装并保留已导入视频源、本机片库、观看记录、启动 PIN 与偏好设置。\n\n## 致谢\n- 感谢 `@zxsos`、`@makisekurisu-jp` 与社区电视盒子用户的测试反馈。\n\n## 验证\n- GitHub Actions `TV CI`（run `46000415580`）与 `CI`（run `46000415559`，含 `Rust check and test`）全部通过。\n- 本地完成 `VITE_APP_EDITION=tv pnpm build`、`check-version-sync`（`3.1.0` / `versionCode=3001000`）、`check-i18n`、`check-doc-links`、`check-size-budgets`、`check-shell-purity`；签名 APK 产物由 GitHub Actions `TV Release` 工作流构建发布。\n",
       "ipas": []
-    },
-    {
-      "tag": "test-pre",
-      "name": "HGhubX Test Preview (3ab254c)",
-      "pre": true,
-      "draft": false,
-      "date": "2026-11-26",
-      "published_at": "2026-11-26T15:05:45Z",
-      "body": "# HGhubX Test Preview\n\n基于 `main`（`d5ed1a2`）自动合成的全平台预览构建（更新时间：`2026-11-27T12:37:05Z`，测试提交：`3ab254c`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（1）\n1. #300 fix(ui): prevent segmented capsule and nav indicators from overshooting bounds（@zxsos，`dc1c0d1`）\n\n## 自动跳过的 PR（2）\n- #295 分类页频道标题行只保留「全部」可点击，避免整行误触（@makisekurisu-jp）：与当前测试基线存在代码冲突，已跳过\n- #298 修复移动端触觉误触：仅在完成点击时震动（搜索奖杯、我的收藏/历史等）（@makisekurisu-jp）：与当前测试基线存在代码冲突，已跳过\n",
-      "ipas": [
-        {
-          "name": "HGhubX_3.0.0_ios.ipa",
-          "size": 5399982,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.0.0_ios.ipa",
-          "id": 800480027,
-          "updated_at": "2026-11-27T12:50:29Z",
-          "digest": "sha256:db9007b3b41d0d57d8654bd605dc3b0ecb35da4344ac4e33476fd803fbf2f8f6"
-        }
-      ]
     },
     {
       "tag": "v3.0.0",
@@ -2791,16 +2791,16 @@
       "pre": true,
       "draft": false,
       "date": "2026-11-28",
-      "published_at": "2026-11-28T01:41:18Z",
-      "body": "* Discover Swipt over host DNS in guests and lazy-load CLI commands\n* Bound debugserver exchanges and serialize iOS JIT attach\n* Remove 1-minute timeout from iOS JIT debugserver session\n* Add iOS JIT support to device, gRPC, JS API, and CLI\n* Discover wireless Android devices over mDNS\n* Fix secrets context in release_android job condition\n* Add Android release build and CI workflow\n* Support Android in sideload, setup, and dev commands\n* Add Android app and build tooling\n* Add Android core, device layer, graphics backend, and local app RPCs\n* Support multi-platform swiplet builds and availability checks in CLI\n* Split automation runtime and host by target OS with API level 4\n* Unify internal/graphics with event-driven Darwin cancellation\n* Extract api.Publish and api.Device\n* Extract tailscale.Controller and rename login Wait to Complete\n* Extract internal/fault, internal/screen, and internal/selector\n* Avoid redundant SpringBoard reads when dismissing setup alerts\n* Fix sideload setup stalling on permission alerts and reopening Settings\n* Discover vphone virtual machines without Launchpad\n* Request unicast mDNS responses in the CLI\n* Replace polling loops with event-driven notifications\n* Fix sideload setup opening Settings after the Always location alert\n* Stream discovered devices into the CLI device picker\n* Request Always location access for the background service\n* Fix pairing, language updates and container SQLite in the driver\n* Fix cellular data being detected on Wi-Fi\n* Fix wrong and unsourced claims in comments\n* Fix the inner display of iPhone Duo being ignored\n* Translate the CLI with i18next\n* Enable strict type checking for the CLI and the dev tools\n* Add contexts to the CLI translations\n* Rework the swipt-driver interface and add API tokens to swipt driver\n* Fix the driver build tool ignoring unpack options for ZIP archives\n* Replace the hand-written ZIP code of the CLI with fflate\n* Simplify screen streaming and recording\n* Share one atomic file wr",
+      "published_at": "2026-11-28T11:10:52Z",
+      "body": "* Compress native libraries in the Android APK\n* Keep protobuf-lite message fields in Android release builds\n* Raise iOS JIT page prepare batch size to 1024\n* Discover Swipt over host DNS in guests and lazy-load CLI commands\n* Bound debugserver exchanges and serialize iOS JIT attach\n* Remove 1-minute timeout from iOS JIT debugserver session\n* Add iOS JIT support to device, gRPC, JS API, and CLI\n* Discover wireless Android devices over mDNS\n* Fix secrets context in release_android job condition\n* Add Android release build and CI workflow\n* Support Android in sideload, setup, and dev commands\n* Add Android app and build tooling\n* Add Android core, device layer, graphics backend, and local app RPCs\n* Support multi-platform swiplet builds and availability checks in CLI\n* Split automation runtime and host by target OS with API level 4\n* Unify internal/graphics with event-driven Darwin cancellation\n* Extract api.Publish and api.Device\n* Extract tailscale.Controller and rename login Wait to Complete\n* Extract internal/fault, internal/screen, and internal/selector\n* Avoid redundant SpringBoard reads when dismissing setup alerts\n* Fix sideload setup stalling on permission alerts and reopening Settings\n* Discover vphone virtual machines without Launchpad\n* Request unicast mDNS responses in the CLI\n* Replace polling loops with event-driven notifications\n* Fix sideload setup opening Settings after the Always location alert\n* Stream discovered devices into the CLI device picker\n* Request Always location access for the background service\n* Fix pairing, language updates and container SQLite in the driver\n* Fix cellular data being detected on Wi-Fi\n* Fix wrong and unsourced claims in comments\n* Fix the inner display of iPhone Duo being ignored\n* Translate the CLI with i18next\n* Enable strict type checking for the CLI and the dev tools\n* Add contexts to the CLI translations\n* Rework the swipt-driver interface and add API tokens to swipt driver\n* Fix the driver build tool ignoring un",
       "ipas": [
         {
           "name": "Swipt.ipa",
-          "size": 48265190,
+          "size": 48265258,
           "url": "https://github.com/swipt-automation/swipt/releases/download/nightly/Swipt.ipa",
-          "id": 802779390,
-          "updated_at": "2026-11-28T01:41:13Z",
-          "digest": "sha256:49bc5cc32ad9abc653d083f53846b0d453797c1c39baa4ff41c3a9a8fe9bae08"
+          "id": 804269781,
+          "updated_at": "2026-11-28T11:10:49Z",
+          "digest": "sha256:946678d29f2f1f0f45cfd92d230fc741c8a69b5d000a8c65a348346d293e4133"
         }
       ]
     }
@@ -3963,11 +3963,11 @@
       "ipas": [
         {
           "name": "EhPanda-Beta.ipa",
-          "size": 20848432,
+          "size": 20904104,
           "url": "https://github.com/EhPanda-Team/EhPanda/releases/download/3.1.0/EhPanda-Beta.ipa",
-          "id": 795483457,
-          "updated_at": "2026-11-26T11:00:41Z",
-          "digest": "sha256:f8a37c05aeaa2536f866cd200b84e9088479c0fe9ac79ea1a3de8104b2efd04c"
+          "id": 804198859,
+          "updated_at": "2026-11-28T10:43:04Z",
+          "digest": "sha256:30a5de0c98f58347103fb7643c6388eae59ef49d083f89f142f9c09e86c740f8"
         }
       ]
     },
