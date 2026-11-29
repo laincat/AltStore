@@ -1,6 +1,25 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "test-pre",
+      "name": "HGhubX Test Preview (e893463)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-11-26",
+      "published_at": "2026-11-26T15:05:45Z",
+      "body": "# HGhubX Test Preview\n\n基于 `main`（`8e7cc38`）自动合成的全平台预览构建（更新时间：`2026-11-29T03:05:57Z`，测试提交：`e893463`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（2）\n1. #341 fix(playback): keep active video on portrait-landscape rotation (#337)（@zxsos，`78543ad`）\n2. #343 feat(ui,tv,settings): add optional oled burn-in guard（@zxsos，`f02b9fe`）\n",
+      "ipas": [
+        {
+          "name": "HGhubX_3.2.0_ios.ipa",
+          "size": 5543743,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.2.0_ios.ipa",
+          "id": 806926922,
+          "updated_at": "2026-11-29T03:19:31Z",
+          "digest": "sha256:f4e9a6838bad0441b0375b79cc93a73fac5bce813d6a40eb60c21711fb79c681"
+        }
+      ]
+    },
+    {
       "tag": "v3.2.0",
       "name": "v3.2.0",
       "pre": false,
@@ -28,25 +47,6 @@
       "published_at": "2026-11-28T14:11:53Z",
       "body": "# HGhubX TV tv-v3.2.0\r\n\r\nHGhubX TV 3.2.0 正式版（`com.hghubx.tv`）：新增自定义跳过片头与 5 秒可取消跳过片尾倒计时、缓冲实时网速、限区/超时快速错误提示、按源分桶本机片库、源自定义默认排序标签与详情页「简介」全文弹窗，并完善遥控器焦点与批量管理交互。\r\n\r\n## 新增与优化\r\n1. **自定义跳过片头与 5 秒可取消跳过片尾（#309）**：在 TV「设置 → 播放设置」新增「跳过片头 / 跳过片尾」（`0–600s`，关闭自动续集时明确提示依赖关系）；进入片尾跳过窗口时展示 5 秒可取消倒计时提示条，按遥控器返回键即可取消本次跳过，亦可立即切换至下一集。\r\n2. **缓冲实时网速与限区/超时快速提示（#309）**：加载状态条按需显示媒体代理实时速率（连续 `0 KB/s` 超过 2.5 秒置琥珀色提示）；后端透传 `403`/`404`/`410`/`451` 并将黑洞/限区请求收口在 22 秒内返回 `504`，快速给出地区限制或切源提示。\r\n3. **按源隔离片库、源自定义排序与详情页「简介」全文弹窗（#309、#310）**：TV 本机 IndexedDB 收藏与观看历史按视频源独立分桶，支持按当前源清空历史；首页片架与分类浏览支持源声明的 `{ key, name, default? }` 自定义排序与默认项；详情页新增遥控器可上下滚动的「简介」全文弹窗，长简介阅读更清晰。\r\n\r\n## 修复\r\n1. **TV 端地区不可用或黑洞源长期无报错提示（#309）**：此前上游超长超时触发 Android `wry` 30 秒通道超时丢响应，导致播放器长期停留在「正在加载 · 0 KB/s」 -> 后端 22 秒总截止返回 `504`，前端立即弹出地区或网络受限提示。\r\n2. **批量移除报错遮挡与清空历史弹窗标题不统一（#309）**：修复片库批量移除失败时错误提示被确认弹窗遮挡的问题，统一清空历史弹窗标题；TV / 局域网推源入口收到多站点订阅清单时给出明确引导提示。\r\n\r\n## 安装与兼容提示\r\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.2.0_arm64.apk`、`HGhubX-TV_3.2.0_arm.apk`、`HGhubX-TV_3.2.0_x86_64.apk`（`com.hghubx.tv`，`versionCode=3002000`）。\r\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.0.0`–`tv-v3.1.2` 直接覆盖安装，保留已导入视频源、本机片库、观看记录、启动 PIN 与偏好设置。\r\n\r\n## 致谢\r\n- 感谢 @zxsos 与所有参与 Android TV 大屏体验验收与播放超时排查的社区成员。\r\n\r\n## 验证\r\n- 本地全量通过 `make test-tv`、`node scripts/test-tv-remote.mjs`（14/14）、`cargo test --lib`（110 passed）、`check-version-sync --target tv`（`3.2.0` / `versionCode=3002000`）、`check-i18n`（1038 条）、`check-doc-links`、`check-size-budgets` 与 `check-shell-purity`，并在 Android 平板完成 TV 版实机验证；GitHub Actions `TV CI` 与 `TV Release` 工作流执行全套遥控器验收与全 ABI 签名构建发布。\r\n",
       "ipas": []
-    },
-    {
-      "tag": "test-pre",
-      "name": "HGhubX Test Preview (e671485)",
-      "pre": true,
-      "draft": false,
-      "date": "2026-11-26",
-      "published_at": "2026-11-26T15:05:45Z",
-      "body": "# HGhubX Test Preview\n\n基于 `main`（`3e0142c`）自动合成的全平台预览构建（更新时间：`2026-11-28T13:00:05Z`，测试提交：`e671485`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（1）\n1. #309 feat(source,playback,diagnostics,tv,ui): MacCMS 订阅导入与测活、可取消跳过片尾、缓冲网速、全量日志分享与全端 UX 修复（@zxsos，`0e5578b`）\n\n## 自动跳过的 PR（1）\n- #310 修复刷新提示、排序入口与页面交互，支持源自定义排序文案（@makisekurisu-jp）：与当前测试基线存在代码冲突，已跳过\n",
-      "ipas": [
-        {
-          "name": "HGhubX_3.1.2_ios.ipa",
-          "size": 5545134,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.1.2_ios.ipa",
-          "id": 804616255,
-          "updated_at": "2026-11-28T13:10:58Z",
-          "digest": "sha256:329453e7f0597c3fc667e61fc9a572115dbd41f221087790a21f55a444db8994"
-        }
-      ]
     },
     {
       "tag": "v3.1.2",
