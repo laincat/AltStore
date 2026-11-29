@@ -232,7 +232,7 @@
       "developerName": "openAnimeFlow",
       "subtitle": "弹幕追番与 Bangumi 收藏同步",
       "localizedDescription": "跨平台追番应用，支持 Bangumi 收藏同步与弹幕播放。未签名 iOS 安装包来自上游 GitHub Release。\n\n开源协议：AGPL-3.0　·　项目主页：https://github.com/openAnimeFlow/AnimeFlow",
-      "iconURL": "https://raw.githubusercontent.com/openAnimeFlow/AnimeFlow/v2.7.0/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "iconURL": "https://raw.githubusercontent.com/openAnimeFlow/AnimeFlow/v2.7.1/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "tintColor": "#4F7CF7",
       "category": "entertainment",
       "appPermissions": {
@@ -244,41 +244,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.7.0",
-              "date": "2026-11-22",
-              "publishedAt": "2026-11-22T04:50:04Z",
-              "buildVersion": "2.7.0",
-              "buildNumber": "2.7.0",
-              "localizedDescription": "🔄 更新内容\n2.7.0 更新\n新增\n\n- 在数据源弹窗右上角点击文件按钮支持导入播放本地视频进行播放\n- android(ExoPlayer)、ios(AVPlayer)原生播放器支持超分辨效率挡\n- 字体库支持多线路下载资源\n优化\n\n- 优化播放器亮度、音量调节ui效果\n修复\n\n- 修复切换播放源时没有立即结束当前正在播放的视频\n- 修复播放器亮度、音量调节ui抖动问题\n- 修复Linux平台在NVIDIA上窗口画面偏移问题\n\n---\n📦 下载\n- 每个设备的安装包后缀: 苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip或.exe)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)\n- android分多个包: v7a(32位架构旧手机或TV)、arm64(新手机,推荐用这个)、x86(模拟器) \n- windows分多个包: .zip(解压直接使用)、.exe(安装后使用，推荐用这个)",
-              "downloadURL": "https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.7.0/AnimeFlow-ios-2.7.0.ipa",
-              "size": 29735422,
+              "version": "2.7.1",
+              "date": "2026-11-29",
+              "publishedAt": "2026-11-29T12:08:42Z",
+              "buildVersion": "2.7.1",
+              "buildNumber": "2.7.1",
+              "localizedDescription": "更新内容\n2.7.1 更新\n新增\n\n- 播放页设置中新增播放器状态信息展示\n- 联网情况下播放下载的视频时也支持自动标记剧集观看状态 #135\n- 页面设置不在提供退回旧布局样式按钮\n- 播放页选择本地视频时只显示支持的视频文件\n优化\n\n- 全面优化下拉菜单动画效果\n- 优化番剧详情页头部信息布局\n- 调整详情页的吐槽按钮至吐槽列表位置\n- 优化收藏番剧状态的局部刷新范围避免整页刷新\n- 优化播放页推荐卡片内容布局溢出\n- 视频解析失败或播放错误会在播放器内显示，不在使用提示框展示\n- 优化用户收藏页面的整体布局\n- 改进字体库布局内容表现会更明确\n- 改进弹幕设置页面布局，更加清晰的分类效果\n- 改善设置页整体布局样式\n- 改进数据源弹窗的配色对比\n修复\n\n- 修复弹幕设置弹窗的密集模式按钮点击后ui未更新刷新问题\n- 修复mpv、mdk播放器内核切换数据源时没有立即清理播放画面问题\n\n---\n下载\n- 每个设备的安装包后缀: 苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip或.exe)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)\n- android分多个包: v7a(32位架构旧手机或TV)、arm64(新手机,推荐用这个)、x86(模拟器) \n- windows分多个包: .zip(解压直接使用)、.exe(安装后使用，推荐用这个)",
+              "downloadURL": "https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.7.1/AnimeFlow-ios-2.7.1.ipa",
+              "size": 29762308,
               "minOSVersion": "15.0",
-              "releaseTag": "v2.7.0",
-              "source": "https://github.com/openAnimeFlow/AnimeFlow/releases/tag/v2.7.0"
+              "releaseTag": "v2.7.1",
+              "source": "https://github.com/openAnimeFlow/AnimeFlow/releases/tag/v2.7.1"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "2.7.0",
-          "date": "2026-11-22",
-          "publishedAt": "2026-11-22T04:50:04Z",
-          "buildVersion": "2.7.0",
-          "buildNumber": "2.7.0",
-          "localizedDescription": "🔄 更新内容\n2.7.0 更新\n新增\n\n- 在数据源弹窗右上角点击文件按钮支持导入播放本地视频进行播放\n- android(ExoPlayer)、ios(AVPlayer)原生播放器支持超分辨效率挡\n- 字体库支持多线路下载资源\n优化\n\n- 优化播放器亮度、音量调节ui效果\n修复\n\n- 修复切换播放源时没有立即结束当前正在播放的视频\n- 修复播放器亮度、音量调节ui抖动问题\n- 修复Linux平台在NVIDIA上窗口画面偏移问题\n\n---\n📦 下载\n- 每个设备的安装包后缀: 苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip或.exe)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)\n- android分多个包: v7a(32位架构旧手机或TV)、arm64(新手机,推荐用这个)、x86(模拟器) \n- windows分多个包: .zip(解压直接使用)、.exe(安装后使用，推荐用这个)",
-          "downloadURL": "https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.7.0/AnimeFlow-ios-2.7.0.ipa",
-          "size": 29735422,
+          "version": "2.7.1",
+          "date": "2026-11-29",
+          "publishedAt": "2026-11-29T12:08:42Z",
+          "buildVersion": "2.7.1",
+          "buildNumber": "2.7.1",
+          "localizedDescription": "更新内容\n2.7.1 更新\n新增\n\n- 播放页设置中新增播放器状态信息展示\n- 联网情况下播放下载的视频时也支持自动标记剧集观看状态 #135\n- 页面设置不在提供退回旧布局样式按钮\n- 播放页选择本地视频时只显示支持的视频文件\n优化\n\n- 全面优化下拉菜单动画效果\n- 优化番剧详情页头部信息布局\n- 调整详情页的吐槽按钮至吐槽列表位置\n- 优化收藏番剧状态的局部刷新范围避免整页刷新\n- 优化播放页推荐卡片内容布局溢出\n- 视频解析失败或播放错误会在播放器内显示，不在使用提示框展示\n- 优化用户收藏页面的整体布局\n- 改进字体库布局内容表现会更明确\n- 改进弹幕设置页面布局，更加清晰的分类效果\n- 改善设置页整体布局样式\n- 改进数据源弹窗的配色对比\n修复\n\n- 修复弹幕设置弹窗的密集模式按钮点击后ui未更新刷新问题\n- 修复mpv、mdk播放器内核切换数据源时没有立即清理播放画面问题\n\n---\n下载\n- 每个设备的安装包后缀: 苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip或.exe)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)\n- android分多个包: v7a(32位架构旧手机或TV)、arm64(新手机,推荐用这个)、x86(模拟器) \n- windows分多个包: .zip(解压直接使用)、.exe(安装后使用，推荐用这个)",
+          "downloadURL": "https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.7.1/AnimeFlow-ios-2.7.1.ipa",
+          "size": 29762308,
           "minOSVersion": "15.0",
-          "releaseTag": "v2.7.0",
-          "source": "https://github.com/openAnimeFlow/AnimeFlow/releases/tag/v2.7.0"
+          "releaseTag": "v2.7.1",
+          "source": "https://github.com/openAnimeFlow/AnimeFlow/releases/tag/v2.7.1"
         }
       ],
-      "version": "2.7.0",
-      "versionDate": "2026-11-22",
-      "versionDescription": "🔄 更新内容\n2.7.0 更新\n新增\n\n- 在数据源弹窗右上角点击文件按钮支持导入播放本地视频进行播放\n- android(ExoPlayer)、ios(AVPlayer)原生播放器支持超分辨效率挡\n- 字体库支持多线路下载资源\n优化\n\n- 优化播放器亮度、音量调节ui效果\n修复\n\n- 修复切换播放源时没有立即结束当前正在播放的视频\n- 修复播放器亮度、音量调节ui抖动问题\n- 修复Linux平台在NVIDIA上窗口画面偏移问题\n\n---\n📦 下载\n- 每个设备的安装包后缀: 苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip或.exe)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)\n- android分多个包: v7a(32位架构旧手机或TV)、arm64(新手机,推荐用这个)、x86(模拟器) \n- windows分多个包: .zip(解压直接使用)、.exe(安装后使用，推荐用这个)",
-      "downloadURL": "https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.7.0/AnimeFlow-ios-2.7.0.ipa",
-      "size": 29735422,
+      "version": "2.7.1",
+      "versionDate": "2026-11-29",
+      "versionDescription": "更新内容\n2.7.1 更新\n新增\n\n- 播放页设置中新增播放器状态信息展示\n- 联网情况下播放下载的视频时也支持自动标记剧集观看状态 #135\n- 页面设置不在提供退回旧布局样式按钮\n- 播放页选择本地视频时只显示支持的视频文件\n优化\n\n- 全面优化下拉菜单动画效果\n- 优化番剧详情页头部信息布局\n- 调整详情页的吐槽按钮至吐槽列表位置\n- 优化收藏番剧状态的局部刷新范围避免整页刷新\n- 优化播放页推荐卡片内容布局溢出\n- 视频解析失败或播放错误会在播放器内显示，不在使用提示框展示\n- 优化用户收藏页面的整体布局\n- 改进字体库布局内容表现会更明确\n- 改进弹幕设置页面布局，更加清晰的分类效果\n- 改善设置页整体布局样式\n- 改进数据源弹窗的配色对比\n修复\n\n- 修复弹幕设置弹窗的密集模式按钮点击后ui未更新刷新问题\n- 修复mpv、mdk播放器内核切换数据源时没有立即清理播放画面问题\n\n---\n下载\n- 每个设备的安装包后缀: 苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip或.exe)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)\n- android分多个包: v7a(32位架构旧手机或TV)、arm64(新手机,推荐用这个)、x86(模拟器) \n- windows分多个包: .zip(解压直接使用)、.exe(安装后使用，推荐用这个)",
+      "downloadURL": "https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.7.1/AnimeFlow-ios-2.7.1.ipa",
+      "size": 29762308,
       "minOSVersion": "15.0"
     },
     {
@@ -385,41 +385,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.6.1-nightly.20261128.1811",
-              "date": "2026-11-28",
-              "publishedAt": "2026-11-28T18:40:59Z",
+              "version": "2.6.1-nightly.20261129.1658",
+              "date": "2026-11-29",
+              "publishedAt": "2026-11-29T17:28:06Z",
               "buildVersion": "261",
               "buildNumber": "261",
-              "localizedDescription": "🧪 预发布 nightly-20261128（2026-11-28）\n\nAutomated nightly build for community testing (unsigned).\n\nEvery download is named ARMSX2-nightly-DATE-COMMIT-PLATFORM, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARM…",
-              "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261128/ARMSX2-nightly-20261128-c727c2d13c-iOS-arm64.ipa",
-              "size": 41401943,
+              "localizedDescription": "🧪 预发布 nightly-20261129（2026-11-29）\n\nAutomated nightly build for community testing (unsigned).\n\nEvery download is named ARMSX2-nightly-DATE-COMMIT-PLATFORM, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARM…",
+              "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261129/ARMSX2-nightly-20261129-c727c2d13c-iOS-arm64.ipa",
+              "size": 41401946,
               "minOSVersion": "17.4",
-              "releaseTag": "nightly-20261128",
-              "source": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261128"
+              "releaseTag": "nightly-20261129",
+              "source": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261129"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "2.6.1-nightly.20261128.1811",
-          "date": "2026-11-28",
-          "publishedAt": "2026-11-28T18:40:59Z",
+          "version": "2.6.1-nightly.20261129.1658",
+          "date": "2026-11-29",
+          "publishedAt": "2026-11-29T17:28:06Z",
           "buildVersion": "261",
           "buildNumber": "261",
-          "localizedDescription": "🧪 预发布 nightly-20261128（2026-11-28）\n\nAutomated nightly build for community testing (unsigned).\n\nEvery download is named ARMSX2-nightly-DATE-COMMIT-PLATFORM, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARM…",
-          "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261128/ARMSX2-nightly-20261128-c727c2d13c-iOS-arm64.ipa",
-          "size": 41401943,
+          "localizedDescription": "🧪 预发布 nightly-20261129（2026-11-29）\n\nAutomated nightly build for community testing (unsigned).\n\nEvery download is named ARMSX2-nightly-DATE-COMMIT-PLATFORM, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARM…",
+          "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261129/ARMSX2-nightly-20261129-c727c2d13c-iOS-arm64.ipa",
+          "size": 41401946,
           "minOSVersion": "17.4",
-          "releaseTag": "nightly-20261128",
-          "source": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261128"
+          "releaseTag": "nightly-20261129",
+          "source": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261129"
         }
       ],
-      "version": "2.6.1-nightly.20261128.1811",
-      "versionDate": "2026-11-28",
-      "versionDescription": "🧪 预发布 nightly-20261128（2026-11-28）\n\nAutomated nightly build for community testing (unsigned).\n\nEvery download is named ARMSX2-nightly-DATE-COMMIT-PLATFORM, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARM…",
-      "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261128/ARMSX2-nightly-20261128-c727c2d13c-iOS-arm64.ipa",
-      "size": 41401943,
+      "version": "2.6.1-nightly.20261129.1658",
+      "versionDate": "2026-11-29",
+      "versionDescription": "🧪 预发布 nightly-20261129（2026-11-29）\n\nAutomated nightly build for community testing (unsigned).\n\nEvery download is named ARMSX2-nightly-DATE-COMMIT-PLATFORM, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARM…",
+      "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261129/ARMSX2-nightly-20261129-c727c2d13c-iOS-arm64.ipa",
+      "size": 41401946,
       "minOSVersion": "17.4"
     },
     {
@@ -880,41 +880,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "3.2.0",
-              "date": "2026-11-28",
-              "publishedAt": "2026-11-28T14:12:09Z",
-              "buildVersion": "3.2.0",
-              "buildNumber": "3.2.0",
-              "localizedDescription": "HGhubX v3.2.0\r\n\r\nHGhubX 3.2.0 正式版：新增 MacCMS v10 订阅源导入与端到端可用性探测、自定义跳过片头与 5 秒可取消跳过片尾倒计时、缓冲实时网速、全量诊断日志原生分享、源自定义排序标签、评论触底自动加载与按源分桶片库，同时修复切源后线路与个人页错乱、限区/超时源长时间无提示转圈、重复刷新叠提示卡片及全端交互细节；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS。\r\n新增与优化\r\n1. MacCMS v10 订阅清单导入与端到端测活（#309）：在「设置 → 视频源管理」与首启「导入视频源」支持导入 Base58 / Base64 / JSON（{ api_site }）及 TVBox type: 1 订阅清单，自动探测叶分类并隐藏空专题；新增「测试可用性」「停止测试」「一键选可用」「仅看可用」，端到端实测接口与直链片源连通性并实时反馈延迟与本地化失败原因；统一扫码与深链对订阅清单的识别，并对 TV / 局域网单源入口误传订阅清单提供明确引导；批量移除源新增内联二次确认并保持搜索筛选栏可见。\r\n2. 自定义跳过片头与 5 秒可取消跳过片尾（#309）：在「设置 → 播放设置」新增「跳过片头 / 跳过片尾」（0–600s、默认 0，支持快捷挡位与自定义秒数）；到达片尾跳过窗口时展示 5 秒可取消倒计时胶囊，支持随时「取消」本次跳过或「立即下一集」，跨集保留跳过提示。\r\n3. 缓冲实时网速与限区/超时快速提示（#309）：Rust 媒体代理层流式统计接收速率，在缓冲转圈下方按需展示实时网速（持续 0…",
-              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.2.0/HGhubX_3.2.0_ios.ipa",
-              "size": 5320793,
+              "version": "3.2.1",
+              "date": "2026-11-29",
+              "publishedAt": "2026-11-29T15:39:47Z",
+              "buildVersion": "3.2.1",
+              "buildNumber": "3.2.1",
+              "localizedDescription": "HGhubX v3.2.1\n\nHGhubX 3.2.1 维护更新：新增 OLED 防烧屏保护、全屏长按默认加速（可选保留左半屏慢放）与系统默认字体切换，并修复竖屏播放自动或手动切横屏时跳成别的视频（#337）；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS。\n新增与优化\n1. OLED 防烧屏保护（#343）：在「设置 → 播放」新增「OLED 防烧屏」开关（默认关闭）；开启后播放视频 15 秒无操作自动淡化非全屏静态 HUD/底栏，每 60 秒对静态导航与操作栏做 ±2px 微像素位移（不移动 <video> 本体），仅在无活跃在播视频且静止 3 分钟后渐入纯黑暗屏遮罩，正常播放期间绝不黑屏，轻触或按键即刻唤醒。\n2. 全屏长按默认加速，可选保留左半屏慢放（#342）：在移动端「设置 → 播放」新增「长按左半屏减速」开关（默认关闭）；默认下屏幕任意位置长按均起手 2× 加速并沿 1.5×–6× 无感调速，开启后恢复左半屏 0.5× 慢放与 0.5×–6× 跨中线滑轨，顶部倍速胶囊与首次引导层同步联动。\n3. 使用系统字体开关（#345）：在「设置 → 外观」新增「使用系统字体」开关（默认关闭），开启后首帧即切为系统默认字体栈（system-ui）并停用应用内置具名字体回退链。\n修复\n1. 竖屏播放自动或手动切横屏跳成别的视频（#337、#341）：竖屏刷到第 2 条及以上视频后，自动旋转或手动点「全屏」进入横屏时旋转回调曾按已缩小或已归零的 scrollTop / clientHeight 反算索引导致跳片 -> 移除旋转回调里的…",
+              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.2.1/HGhubX_3.2.1_ios.ipa",
+              "size": 5324985,
               "minOSVersion": "15.0",
-              "releaseTag": "v3.2.0",
-              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.2.0"
+              "releaseTag": "v3.2.1",
+              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.2.1"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "3.2.0",
-          "date": "2026-11-28",
-          "publishedAt": "2026-11-28T14:12:09Z",
-          "buildVersion": "3.2.0",
-          "buildNumber": "3.2.0",
-          "localizedDescription": "HGhubX v3.2.0\r\n\r\nHGhubX 3.2.0 正式版：新增 MacCMS v10 订阅源导入与端到端可用性探测、自定义跳过片头与 5 秒可取消跳过片尾倒计时、缓冲实时网速、全量诊断日志原生分享、源自定义排序标签、评论触底自动加载与按源分桶片库，同时修复切源后线路与个人页错乱、限区/超时源长时间无提示转圈、重复刷新叠提示卡片及全端交互细节；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS。\r\n新增与优化\r\n1. MacCMS v10 订阅清单导入与端到端测活（#309）：在「设置 → 视频源管理」与首启「导入视频源」支持导入 Base58 / Base64 / JSON（{ api_site }）及 TVBox type: 1 订阅清单，自动探测叶分类并隐藏空专题；新增「测试可用性」「停止测试」「一键选可用」「仅看可用」，端到端实测接口与直链片源连通性并实时反馈延迟与本地化失败原因；统一扫码与深链对订阅清单的识别，并对 TV / 局域网单源入口误传订阅清单提供明确引导；批量移除源新增内联二次确认并保持搜索筛选栏可见。\r\n2. 自定义跳过片头与 5 秒可取消跳过片尾（#309）：在「设置 → 播放设置」新增「跳过片头 / 跳过片尾」（0–600s、默认 0，支持快捷挡位与自定义秒数）；到达片尾跳过窗口时展示 5 秒可取消倒计时胶囊，支持随时「取消」本次跳过或「立即下一集」，跨集保留跳过提示。\r\n3. 缓冲实时网速与限区/超时快速提示（#309）：Rust 媒体代理层流式统计接收速率，在缓冲转圈下方按需展示实时网速（持续 0…",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.2.0/HGhubX_3.2.0_ios.ipa",
-          "size": 5320793,
+          "version": "3.2.1",
+          "date": "2026-11-29",
+          "publishedAt": "2026-11-29T15:39:47Z",
+          "buildVersion": "3.2.1",
+          "buildNumber": "3.2.1",
+          "localizedDescription": "HGhubX v3.2.1\n\nHGhubX 3.2.1 维护更新：新增 OLED 防烧屏保护、全屏长按默认加速（可选保留左半屏慢放）与系统默认字体切换，并修复竖屏播放自动或手动切横屏时跳成别的视频（#337）；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS。\n新增与优化\n1. OLED 防烧屏保护（#343）：在「设置 → 播放」新增「OLED 防烧屏」开关（默认关闭）；开启后播放视频 15 秒无操作自动淡化非全屏静态 HUD/底栏，每 60 秒对静态导航与操作栏做 ±2px 微像素位移（不移动 <video> 本体），仅在无活跃在播视频且静止 3 分钟后渐入纯黑暗屏遮罩，正常播放期间绝不黑屏，轻触或按键即刻唤醒。\n2. 全屏长按默认加速，可选保留左半屏慢放（#342）：在移动端「设置 → 播放」新增「长按左半屏减速」开关（默认关闭）；默认下屏幕任意位置长按均起手 2× 加速并沿 1.5×–6× 无感调速，开启后恢复左半屏 0.5× 慢放与 0.5×–6× 跨中线滑轨，顶部倍速胶囊与首次引导层同步联动。\n3. 使用系统字体开关（#345）：在「设置 → 外观」新增「使用系统字体」开关（默认关闭），开启后首帧即切为系统默认字体栈（system-ui）并停用应用内置具名字体回退链。\n修复\n1. 竖屏播放自动或手动切横屏跳成别的视频（#337、#341）：竖屏刷到第 2 条及以上视频后，自动旋转或手动点「全屏」进入横屏时旋转回调曾按已缩小或已归零的 scrollTop / clientHeight 反算索引导致跳片 -> 移除旋转回调里的…",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.2.1/HGhubX_3.2.1_ios.ipa",
+          "size": 5324985,
           "minOSVersion": "15.0",
-          "releaseTag": "v3.2.0",
-          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.2.0"
+          "releaseTag": "v3.2.1",
+          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.2.1"
         }
       ],
-      "version": "3.2.0",
-      "versionDate": "2026-11-28",
-      "versionDescription": "HGhubX v3.2.0\r\n\r\nHGhubX 3.2.0 正式版：新增 MacCMS v10 订阅源导入与端到端可用性探测、自定义跳过片头与 5 秒可取消跳过片尾倒计时、缓冲实时网速、全量诊断日志原生分享、源自定义排序标签、评论触底自动加载与按源分桶片库，同时修复切源后线路与个人页错乱、限区/超时源长时间无提示转圈、重复刷新叠提示卡片及全端交互细节；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS。\r\n新增与优化\r\n1. MacCMS v10 订阅清单导入与端到端测活（#309）：在「设置 → 视频源管理」与首启「导入视频源」支持导入 Base58 / Base64 / JSON（{ api_site }）及 TVBox type: 1 订阅清单，自动探测叶分类并隐藏空专题；新增「测试可用性」「停止测试」「一键选可用」「仅看可用」，端到端实测接口与直链片源连通性并实时反馈延迟与本地化失败原因；统一扫码与深链对订阅清单的识别，并对 TV / 局域网单源入口误传订阅清单提供明确引导；批量移除源新增内联二次确认并保持搜索筛选栏可见。\r\n2. 自定义跳过片头与 5 秒可取消跳过片尾（#309）：在「设置 → 播放设置」新增「跳过片头 / 跳过片尾」（0–600s、默认 0，支持快捷挡位与自定义秒数）；到达片尾跳过窗口时展示 5 秒可取消倒计时胶囊，支持随时「取消」本次跳过或「立即下一集」，跨集保留跳过提示。\r\n3. 缓冲实时网速与限区/超时快速提示（#309）：Rust 媒体代理层流式统计接收速率，在缓冲转圈下方按需展示实时网速（持续 0…",
-      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.2.0/HGhubX_3.2.0_ios.ipa",
-      "size": 5320793,
+      "version": "3.2.1",
+      "versionDate": "2026-11-29",
+      "versionDescription": "HGhubX v3.2.1\n\nHGhubX 3.2.1 维护更新：新增 OLED 防烧屏保护、全屏长按默认加速（可选保留左半屏慢放）与系统默认字体切换，并修复竖屏播放自动或手动切横屏时跳成别的视频（#337）；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS。\n新增与优化\n1. OLED 防烧屏保护（#343）：在「设置 → 播放」新增「OLED 防烧屏」开关（默认关闭）；开启后播放视频 15 秒无操作自动淡化非全屏静态 HUD/底栏，每 60 秒对静态导航与操作栏做 ±2px 微像素位移（不移动 <video> 本体），仅在无活跃在播视频且静止 3 分钟后渐入纯黑暗屏遮罩，正常播放期间绝不黑屏，轻触或按键即刻唤醒。\n2. 全屏长按默认加速，可选保留左半屏慢放（#342）：在移动端「设置 → 播放」新增「长按左半屏减速」开关（默认关闭）；默认下屏幕任意位置长按均起手 2× 加速并沿 1.5×–6× 无感调速，开启后恢复左半屏 0.5× 慢放与 0.5×–6× 跨中线滑轨，顶部倍速胶囊与首次引导层同步联动。\n3. 使用系统字体开关（#345）：在「设置 → 外观」新增「使用系统字体」开关（默认关闭），开启后首帧即切为系统默认字体栈（system-ui）并停用应用内置具名字体回退链。\n修复\n1. 竖屏播放自动或手动切横屏跳成别的视频（#337、#341）：竖屏刷到第 2 条及以上视频后，自动旋转或手动点「全屏」进入横屏时旋转回调曾按已缩小或已归零的 scrollTop / clientHeight 反算索引导致跳片 -> 移除旋转回调里的…",
+      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.2.1/HGhubX_3.2.1_ios.ipa",
+      "size": 5324985,
       "minOSVersion": "15.0"
     },
     {
@@ -1473,7 +1473,7 @@
       "developerName": "CyrilPeng",
       "subtitle": "支持 WebDAV 同步的漫画阅读器",
       "localizedDescription": "Venera 的 fork 分支，基于 Flutter 的跨平台漫画阅读器，支持本地漫画与网络漫画源，覆盖 iOS / Android / Windows / Linux / macOS。核心思路是尽量减少打断阅读：长篇作品可用瀑布流跨章节连续阅读，支持收藏、追更、离线下载，并能通过 WebDAV 在多台设备之间同步数据。\n\n注意：本源里收录了 4 个 Venera 系阅读器（VeneraX、Venera Prime、VeneraNext、Venera-SSR）。它们是各自独立的应用，Bundle ID 各不相同，可以同时安装；但功能高度重叠，一般按需选一个。\n\n开源协议：GPL-3.0　·　项目主页：https://github.com/CyrilPeng/Venera-Next",
-      "iconURL": "https://raw.githubusercontent.com/CyrilPeng/Venera-Next/v1.18.5/ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon~ios-marketing.png",
+      "iconURL": "https://raw.githubusercontent.com/CyrilPeng/Venera-Next/v1.18.6/ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon~ios-marketing.png",
       "tintColor": "#2090E0",
       "category": "books",
       "appPermissions": {
@@ -1485,41 +1485,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "1.18.5",
-              "date": "2026-11-25",
-              "publishedAt": "2026-11-25T04:24:33Z",
-              "buildVersion": "254",
-              "buildNumber": "254",
-              "localizedDescription": "正式发布与鸿蒙下载\n\n- 发布 1.18.5+254，鸿蒙与 Android 手机／TV、Windows、macOS、iOS、Linux 从同一正式标签重新构建，统一在 GitHub Releases 提供安装包；鸿蒙取消 Beta 分类，用户可从公开发布页直接取得 HAP，应用内稳定更新检查可识别同版本的 HAP 和 manifest。\n- 鸿蒙采用 distribution: bundled、channel: harmonyos 与可选真机报告，HAP、来源 manifest 和 SHA-256 随 Release 长期提供，四种语言 README 与安装指南同步统一下载入口。保持现有包名、桌面名称及递增构建号，覆盖升级仍需沿用用户原签名密钥。\n- 构建、源码、版本、原生库及原始包摘要核验仍为发布前置条件；HAP 继续如实记录 signed: false、runtime_verified: false 和已知平台能力限制。缺少真机报告不阻止发布，主动提供的无效或失败报告仍会被拒绝；历史标签读取原提交的分发、渠道和验收策略。\n新增语言\n\n- 新增德语和日语各 1067 条界面翻译，覆盖设置、阅读器、收藏、导入导出、备份恢复和错误提示；语言设置、系统语言匹配、Flutter 组件及 JS APP.locale 同步支持 de_DE、ja_JP，德语不同地区与日语无地区设置均能识别，保留已有语言选择和系统默认策略。\n- 补充 Apple 平台支持语言声明，日语桌面显示优先使用日文字体；语言菜单的「系统」随界面语言翻译，德日继续保留英文未知文案回退和第三方标签原文，新增实际资源、语…",
-              "downloadURL": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.18.5/VeneraNext-ios-1.18.5%2B254.ipa",
-              "size": 21685908,
+              "version": "1.18.6",
+              "date": "2026-11-29",
+              "publishedAt": "2026-11-29T15:55:36Z",
+              "buildVersion": "255",
+              "buildNumber": "255",
+              "localizedDescription": "- 章节升序和降序统一在漫画详情页切换，应用记住最近一次选择，适用于所有漫画。升级沿用已保存的顺序。\n- 探索页面、分类页面、网络收藏页面和搜索源改从各自的功能页面管理。设置列表末尾的「赞助项目」横幅取代「关于」里的赞助者入口。\n- 公开鸣谢直接使用爱发电账号昵称，订单备注可留空。同名赞助者可以同时显示，达到金额门槛的一次性赞助在本人同意后列入历史鸣谢。\n- 首页默认在同一行显示「赞助项目」和「首页布局」。关闭布局入口后，赞助按钮紧接最后一个可见模块，随首页内容滚动。设置列表末尾提供「赞助项目」横幅，和赞助页一同说明项目免费开源、靠自愿赞助维持更新。赞助页主推 ¥30/月档，爱发电按钮可在赞助名单加载中或加载失败时使用。\n- 「当前赞助者」和「历史赞助者」之间新增「¥10/月爱心赞助」入口，打开后按需渲染名单，停止赞助后仍保留昵称。公开数据兼容旧版应用，GitHub 赞助名单也提供独立的爱心档区块。\n- 四种语言的 README 移除版本沿革，按当前功能和安装要求编写，简化鸿蒙下载说明。\n- 网络漫画详情、追更检查和历史信息刷新只记录待校验的封面地址，等新图解码并缓存后再更新收藏和历史；新版首次遇到乱码、错误页或下载失败时，重开仍可使用旧版已有的封面缓存。\n- 网络漫画封面按独立的 24 小时校验期限更新，仅对当前可见作品发起有并发限制的后台请求；复用源的请求配置和 HTTP 条件校验，封面地址同步到已有收藏与历史，同一地址的内容变化也能更新。详情页新增「刷新封面」，保留旧图直到新图可解码并写入缓存，使用不可变的封面缓存版本排除旧下载覆盖新图。隐藏页面与应用退出时取消并等待已接…",
+              "downloadURL": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.18.6/VeneraNext-ios-1.18.6%2B255.ipa",
+              "size": 21983825,
               "minOSVersion": "14.0",
-              "releaseTag": "v1.18.5",
-              "source": "https://github.com/CyrilPeng/Venera-Next/releases/tag/v1.18.5"
+              "releaseTag": "v1.18.6",
+              "source": "https://github.com/CyrilPeng/Venera-Next/releases/tag/v1.18.6"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "1.18.5",
-          "date": "2026-11-25",
-          "publishedAt": "2026-11-25T04:24:33Z",
-          "buildVersion": "254",
-          "buildNumber": "254",
-          "localizedDescription": "正式发布与鸿蒙下载\n\n- 发布 1.18.5+254，鸿蒙与 Android 手机／TV、Windows、macOS、iOS、Linux 从同一正式标签重新构建，统一在 GitHub Releases 提供安装包；鸿蒙取消 Beta 分类，用户可从公开发布页直接取得 HAP，应用内稳定更新检查可识别同版本的 HAP 和 manifest。\n- 鸿蒙采用 distribution: bundled、channel: harmonyos 与可选真机报告，HAP、来源 manifest 和 SHA-256 随 Release 长期提供，四种语言 README 与安装指南同步统一下载入口。保持现有包名、桌面名称及递增构建号，覆盖升级仍需沿用用户原签名密钥。\n- 构建、源码、版本、原生库及原始包摘要核验仍为发布前置条件；HAP 继续如实记录 signed: false、runtime_verified: false 和已知平台能力限制。缺少真机报告不阻止发布，主动提供的无效或失败报告仍会被拒绝；历史标签读取原提交的分发、渠道和验收策略。\n新增语言\n\n- 新增德语和日语各 1067 条界面翻译，覆盖设置、阅读器、收藏、导入导出、备份恢复和错误提示；语言设置、系统语言匹配、Flutter 组件及 JS APP.locale 同步支持 de_DE、ja_JP，德语不同地区与日语无地区设置均能识别，保留已有语言选择和系统默认策略。\n- 补充 Apple 平台支持语言声明，日语桌面显示优先使用日文字体；语言菜单的「系统」随界面语言翻译，德日继续保留英文未知文案回退和第三方标签原文，新增实际资源、语…",
-          "downloadURL": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.18.5/VeneraNext-ios-1.18.5%2B254.ipa",
-          "size": 21685908,
+          "version": "1.18.6",
+          "date": "2026-11-29",
+          "publishedAt": "2026-11-29T15:55:36Z",
+          "buildVersion": "255",
+          "buildNumber": "255",
+          "localizedDescription": "- 章节升序和降序统一在漫画详情页切换，应用记住最近一次选择，适用于所有漫画。升级沿用已保存的顺序。\n- 探索页面、分类页面、网络收藏页面和搜索源改从各自的功能页面管理。设置列表末尾的「赞助项目」横幅取代「关于」里的赞助者入口。\n- 公开鸣谢直接使用爱发电账号昵称，订单备注可留空。同名赞助者可以同时显示，达到金额门槛的一次性赞助在本人同意后列入历史鸣谢。\n- 首页默认在同一行显示「赞助项目」和「首页布局」。关闭布局入口后，赞助按钮紧接最后一个可见模块，随首页内容滚动。设置列表末尾提供「赞助项目」横幅，和赞助页一同说明项目免费开源、靠自愿赞助维持更新。赞助页主推 ¥30/月档，爱发电按钮可在赞助名单加载中或加载失败时使用。\n- 「当前赞助者」和「历史赞助者」之间新增「¥10/月爱心赞助」入口，打开后按需渲染名单，停止赞助后仍保留昵称。公开数据兼容旧版应用，GitHub 赞助名单也提供独立的爱心档区块。\n- 四种语言的 README 移除版本沿革，按当前功能和安装要求编写，简化鸿蒙下载说明。\n- 网络漫画详情、追更检查和历史信息刷新只记录待校验的封面地址，等新图解码并缓存后再更新收藏和历史；新版首次遇到乱码、错误页或下载失败时，重开仍可使用旧版已有的封面缓存。\n- 网络漫画封面按独立的 24 小时校验期限更新，仅对当前可见作品发起有并发限制的后台请求；复用源的请求配置和 HTTP 条件校验，封面地址同步到已有收藏与历史，同一地址的内容变化也能更新。详情页新增「刷新封面」，保留旧图直到新图可解码并写入缓存，使用不可变的封面缓存版本排除旧下载覆盖新图。隐藏页面与应用退出时取消并等待已接…",
+          "downloadURL": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.18.6/VeneraNext-ios-1.18.6%2B255.ipa",
+          "size": 21983825,
           "minOSVersion": "14.0",
-          "releaseTag": "v1.18.5",
-          "source": "https://github.com/CyrilPeng/Venera-Next/releases/tag/v1.18.5"
+          "releaseTag": "v1.18.6",
+          "source": "https://github.com/CyrilPeng/Venera-Next/releases/tag/v1.18.6"
         }
       ],
-      "version": "1.18.5",
-      "versionDate": "2026-11-25",
-      "versionDescription": "正式发布与鸿蒙下载\n\n- 发布 1.18.5+254，鸿蒙与 Android 手机／TV、Windows、macOS、iOS、Linux 从同一正式标签重新构建，统一在 GitHub Releases 提供安装包；鸿蒙取消 Beta 分类，用户可从公开发布页直接取得 HAP，应用内稳定更新检查可识别同版本的 HAP 和 manifest。\n- 鸿蒙采用 distribution: bundled、channel: harmonyos 与可选真机报告，HAP、来源 manifest 和 SHA-256 随 Release 长期提供，四种语言 README 与安装指南同步统一下载入口。保持现有包名、桌面名称及递增构建号，覆盖升级仍需沿用用户原签名密钥。\n- 构建、源码、版本、原生库及原始包摘要核验仍为发布前置条件；HAP 继续如实记录 signed: false、runtime_verified: false 和已知平台能力限制。缺少真机报告不阻止发布，主动提供的无效或失败报告仍会被拒绝；历史标签读取原提交的分发、渠道和验收策略。\n新增语言\n\n- 新增德语和日语各 1067 条界面翻译，覆盖设置、阅读器、收藏、导入导出、备份恢复和错误提示；语言设置、系统语言匹配、Flutter 组件及 JS APP.locale 同步支持 de_DE、ja_JP，德语不同地区与日语无地区设置均能识别，保留已有语言选择和系统默认策略。\n- 补充 Apple 平台支持语言声明，日语桌面显示优先使用日文字体；语言菜单的「系统」随界面语言翻译，德日继续保留英文未知文案回退和第三方标签原文，新增实际资源、语…",
-      "downloadURL": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.18.5/VeneraNext-ios-1.18.5%2B254.ipa",
-      "size": 21685908,
+      "version": "1.18.6",
+      "versionDate": "2026-11-29",
+      "versionDescription": "- 章节升序和降序统一在漫画详情页切换，应用记住最近一次选择，适用于所有漫画。升级沿用已保存的顺序。\n- 探索页面、分类页面、网络收藏页面和搜索源改从各自的功能页面管理。设置列表末尾的「赞助项目」横幅取代「关于」里的赞助者入口。\n- 公开鸣谢直接使用爱发电账号昵称，订单备注可留空。同名赞助者可以同时显示，达到金额门槛的一次性赞助在本人同意后列入历史鸣谢。\n- 首页默认在同一行显示「赞助项目」和「首页布局」。关闭布局入口后，赞助按钮紧接最后一个可见模块，随首页内容滚动。设置列表末尾提供「赞助项目」横幅，和赞助页一同说明项目免费开源、靠自愿赞助维持更新。赞助页主推 ¥30/月档，爱发电按钮可在赞助名单加载中或加载失败时使用。\n- 「当前赞助者」和「历史赞助者」之间新增「¥10/月爱心赞助」入口，打开后按需渲染名单，停止赞助后仍保留昵称。公开数据兼容旧版应用，GitHub 赞助名单也提供独立的爱心档区块。\n- 四种语言的 README 移除版本沿革，按当前功能和安装要求编写，简化鸿蒙下载说明。\n- 网络漫画详情、追更检查和历史信息刷新只记录待校验的封面地址，等新图解码并缓存后再更新收藏和历史；新版首次遇到乱码、错误页或下载失败时，重开仍可使用旧版已有的封面缓存。\n- 网络漫画封面按独立的 24 小时校验期限更新，仅对当前可见作品发起有并发限制的后台请求；复用源的请求配置和 HTTP 条件校验，封面地址同步到已有收藏与历史，同一地址的内容变化也能更新。详情页新增「刷新封面」，保留旧图直到新图可解码并写入缓存，使用不可变的封面缓存版本排除旧下载覆盖新图。隐藏页面与应用退出时取消并等待已接…",
+      "downloadURL": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.18.6/VeneraNext-ios-1.18.6%2B255.ipa",
+      "size": 21983825,
       "minOSVersion": "14.0"
     },
     {
@@ -1697,7 +1697,7 @@
       "title": "源已建立",
       "identifier": "source-created",
       "caption": "收录 30 款应用，IPA 直连各项目 GitHub Release。",
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "tintColor": "#7C5CFF",
       "notify": false
     }

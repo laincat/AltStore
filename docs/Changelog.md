@@ -5,6 +5,14 @@
 
 <!-- changelog:begin -->
 
+## 2026-11-30 03:11 (UTC+8)
+
+- **AnimeFlow** 2.7.0 → 2.7.1
+- **ARMSX2 Nightly** 2.6.1-nightly.20261128.1811 → 2.6.1-nightly.20261129.1658
+- **HGhubX** 3.2.0 → 3.2.1
+- **VeneraNext** 1.18.5 → 1.18.6
+
+
 ## 2026-11-29 04:53 (UTC+8)
 
 - **ARMSX2 Nightly** 2.6.1-nightly.20261125.2101 → 2.6.1-nightly.20261128.1811

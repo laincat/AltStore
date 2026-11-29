@@ -1,21 +1,50 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "v3.2.1",
+      "name": "v3.2.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-29",
+      "published_at": "2026-11-29T15:39:47Z",
+      "body": "# HGhubX v3.2.1\n\nHGhubX 3.2.1 维护更新：新增 OLED 防烧屏保护、全屏长按默认加速（可选保留左半屏慢放）与系统默认字体切换，并修复竖屏播放自动或手动切横屏时跳成别的视频（#337）；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS。\n\n## 新增与优化\n1. **OLED 防烧屏保护（#343）**：在「设置 → 播放」新增「OLED 防烧屏」开关（默认关闭）；开启后播放视频 15 秒无操作自动淡化非全屏静态 HUD/底栏，每 60 秒对静态导航与操作栏做 `±2px` 微像素位移（不移动 `<video>` 本体），仅在无活跃在播视频且静止 3 分钟后渐入纯黑暗屏遮罩，正常播放期间绝不黑屏，轻触或按键即刻唤醒。\n2. **全屏长按默认加速，可选保留左半屏慢放（#342）**：在移动端「设置 → 播放」新增「长按左半屏减速」开关（默认关闭）；默认下屏幕任意位置长按均起手 `2×` 加速并沿 `1.5×–6×` 无感调速，开启后恢复左半屏 `0.5×` 慢放与 `0.5×–6×` 跨中线滑轨，顶部倍速胶囊与首次引导层同步联动。\n3. **使用系统字体开关（#345）**：在「设置 → 外观」新增「使用系统字体」开关（默认关闭），开启后首帧即切为系统默认字体栈（`system-ui`）并停用应用内置具名字体回退链。\n\n## 修复\n1. **竖屏播放自动或手动切横屏跳成别的视频（#337、#341）**：竖屏刷到第 2 条及以上视频后，自动旋转或手动点「全屏」进入横屏时旋转回调曾按已缩小或已归零的 `scrollTop / clientHeight` 反算索引导致跳片 -> 移除旋转回调里的索引反算并加入全屏态同步与 `ResizeObserver` 高度变化重锚，横竖屏切换稳定保持当前视频。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包与便携压缩包；macOS 提供 Universal DMG；Linux 提供 amd64 `.deb` 与 `.rpm`；Android 提供按 ABI 分包签名 APK（`versionCode=3002001`）；iOS 提供已 ad-hoc 签名的 `.ipa`（需自行重签侧载安装）；HarmonyOS 提供未签名的 `HGhubX_3.2.1_ohos_arm64_unsigned.hap`（需自行签名后安装）。\n- 支持从 `v3.0.0`–`v3.2.0` 直接覆盖安装，所有已导入的视频源、收藏、观看记录与偏好设置均予保留。\n\n## 致谢\n- 感谢 @zxsos 与问题反馈者 `fanwenwow-wow`。\n\n## 验证\n- 本地通过 `make check`（Rust 编译与单测、前端构建、i18n、文档链接、尺寸预算、版本同步 `3.2.1` / `versionCode=3002001` 与纯壳检查）、`make test-tv`、`pnpm test:smoke`（`24/24`）及 `pnpm test:playback` 核心场景；GitHub Actions `Release` 工作流执行全平台构建与发布。\n",
+      "ipas": [
+        {
+          "name": "HGhubX_3.2.1_ios.ipa",
+          "size": 5324985,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.2.1/HGhubX_3.2.1_ios.ipa",
+          "id": 808888916,
+          "updated_at": "2026-11-29T15:39:46Z",
+          "digest": "sha256:d42dd0ad4ae0c1d8858adf299e58a75ad00124bf5afded84d471af730fe4b43e"
+        }
+      ]
+    },
+    {
+      "tag": "tv-v3.2.1",
+      "name": "HGhubX TV tv-v3.2.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-29",
+      "published_at": "2026-11-29T15:36:23Z",
+      "body": "# HGhubX TV tv-v3.2.1\n\nHGhubX TV 3.2.1 维护更新（`com.hghubx.tv`）：新增 TV 端 OLED 防烧屏保护与「使用系统字体」开关，遥控器设置直达控制。\n\n## 新增与优化\n1. **OLED 防烧屏保护（#343）**：在 TV「设置 → 播放偏好」新增「OLED 防烧屏」开关（默认关闭），支持静态界面 `±2px` 微像素位移，并仅在无活跃在播视频且无操作 2 分钟后渐入纯黑暗屏遮罩（正常播放期间绝不黑屏），按遥控器任意键即刻唤醒。\n2. **使用系统字体开关（#345）**：在 TV「设置 → 画面边距」新增「使用系统字体」开关（默认关闭），开启后首帧切换至系统默认字体栈（`system-ui`），停用内置具名字体回退链。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.2.1_arm64.apk`、`HGhubX-TV_3.2.1_arm.apk`、`HGhubX-TV_3.2.1_x86_64.apk`（`com.hghubx.tv`，`versionCode=3002001`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.0.0`–`tv-v3.2.0` 直接覆盖安装，保留已导入视频源、本机片库、观看记录、启动 PIN 与偏好设置。\n\n## 致谢\n- 感谢 @zxsos 对 TV 大屏防烧屏与字体体验的迭代。\n\n## 验证\n- 本地通过 `make check`、`make test-tv`（`3.2.1` / `versionCode=3002001`）与 `node scripts/test-tv-remote.mjs`（`14/14`）；GitHub Actions `TV Release` 工作流执行全 ABI 签名构建与发布。\n",
+      "ipas": []
+    },
+    {
       "tag": "test-pre",
-      "name": "HGhubX Test Preview (e893463)",
+      "name": "HGhubX Test Preview (2866c0a)",
       "pre": true,
       "draft": false,
       "date": "2026-11-26",
       "published_at": "2026-11-26T15:05:45Z",
-      "body": "# HGhubX Test Preview\n\n基于 `main`（`8e7cc38`）自动合成的全平台预览构建（更新时间：`2026-11-29T03:05:57Z`，测试提交：`e893463`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（2）\n1. #341 fix(playback): keep active video on portrait-landscape rotation (#337)（@zxsos，`78543ad`）\n2. #343 feat(ui,tv,settings): add optional oled burn-in guard（@zxsos，`f02b9fe`）\n",
+      "body": "# HGhubX Test Preview\n\n基于 `main`（`f3e2213`）自动合成的全平台预览构建（更新时间：`2026-11-29T18:40:03Z`，测试提交：`2866c0a`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（1）\n1. #349 feat(category): 分类页对齐官网首页栏目，预览数量动态跟随（@makisekurisu-jp，`f61d31f`）\n",
       "ipas": [
         {
-          "name": "HGhubX_3.2.0_ios.ipa",
-          "size": 5543743,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.2.0_ios.ipa",
-          "id": 806926922,
-          "updated_at": "2026-11-29T03:19:31Z",
-          "digest": "sha256:f4e9a6838bad0441b0375b79cc93a73fac5bce813d6a40eb60c21711fb79c681"
+          "name": "HGhubX_3.2.1_ios.ipa",
+          "size": 5548793,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.2.1_ios.ipa",
+          "id": 809482957,
+          "updated_at": "2026-11-29T18:53:02Z",
+          "digest": "sha256:f087d8e4e5c3a89c15043148fc3f80bb817c9209902fc338d2c44d6f371602d0"
         }
       ]
     },
@@ -147,6 +176,25 @@
     }
   ],
   "openAnimeFlow/AnimeFlow": [
+    {
+      "tag": "v2.7.1",
+      "name": "AnimeFlow 2.7.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-29",
+      "published_at": "2026-11-29T12:08:42Z",
+      "body": "## 更新内容\n\n## 2.7.1 更新\n\n## 新增\n\n- 播放页设置中新增播放器状态信息展示\n- 联网情况下播放下载的视频时也支持自动标记剧集观看状态 #135\n- 页面设置不在提供退回旧布局样式按钮\n- 播放页选择本地视频时只显示支持的视频文件\n\n## 优化\n\n- 全面优化下拉菜单动画效果\n- 优化番剧详情页头部信息布局\n- 调整详情页的吐槽按钮至吐槽列表位置\n- 优化收藏番剧状态的局部刷新范围避免整页刷新\n- 优化播放页推荐卡片内容布局溢出\n- 视频解析失败或播放错误会在播放器内显示，不在使用提示框展示\n- 优化用户收藏页面的整体布局\n- 改进字体库布局内容表现会更明确\n- 改进弹幕设置页面布局，更加清晰的分类效果\n- 改善设置页整体布局样式\n- 改进数据源弹窗的配色对比\n\n## 修复\n\n- 修复弹幕设置弹窗的密集模式按钮点击后ui未更新刷新问题\n- 修复mpv、mdk播放器内核切换数据源时没有立即清理播放画面问题\n\n---\n\n## 下载\n- 每个设备的安装包后缀: ``苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip或.exe)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)``\n- android分多个包: ``v7a(32位架构旧手机或TV)、arm64(新手机,推荐用这个)、x86(模拟器) ``\n- windows分多个包: ``.zip(解压直接使用)、.exe(安装后使用，推荐用这个) ``\n",
+      "ipas": [
+        {
+          "name": "AnimeFlow-ios-2.7.1.ipa",
+          "size": 29762308,
+          "url": "https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.7.1/AnimeFlow-ios-2.7.1.ipa",
+          "id": 808258426,
+          "updated_at": "2026-11-29T12:08:38Z",
+          "digest": "sha256:0f1507ec9e1cbb707ef589e4ea2c75d06a845442e22cf6e1fae92279796626da"
+        }
+      ]
+    },
     {
       "tag": "v2.7.0",
       "name": "AnimeFlow 2.7.0",
@@ -505,25 +553,6 @@
           "id": 468153815,
           "updated_at": "2026-07-06T14:29:24Z",
           "digest": "sha256:37cf8a7a889545782689425a95248707e03da19cac0804e3a6566f1b580ffbb7"
-        }
-      ]
-    },
-    {
-      "tag": "v2.1.1",
-      "name": "AnimeFlow 2.1.1",
-      "pre": false,
-      "draft": false,
-      "date": "2026-06-27",
-      "published_at": "2026-06-27T13:09:55Z",
-      "body": "### 🔄 更新内容\n\n## 2.1.1 更新\n\n- 修复剧集列表中不同 type（特别篇/OP/ED/Trailer/MAD/其他）与正篇因同剧集号导致同时选中的问题\n- 修复用户信息可能的空异常导致获取用户数据失败\n- 现在支持自定义头像、设置用户页面背景\n- 现在账号支持解绑bangumi\n\n---\n\n### 📦 下载\n- 每个设备的安装包后缀: ``苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)``\n- android分多个包: ``v7a(旧手机)、arm64(新手机,推荐用这个)、x86(模拟器) ``\n- windows分多个包: ``.zip(解压直接使用)、.exe(安装后使用) ``\n",
-      "ipas": [
-        {
-          "name": "AnimeFlow-ios-2.1.1.ipa",
-          "size": 21741649,
-          "url": "https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.1.1/AnimeFlow-ios-2.1.1.ipa",
-          "id": 459491413,
-          "updated_at": "2026-06-27T13:09:57Z",
-          "digest": "sha256:e67d4e6cdd47d374bff1fb280b7791ea6fdd0764e3b87a0a24e7dfd93ef1e3e0"
         }
       ]
     }
@@ -2217,6 +2246,25 @@
   ],
   "ARMSX2/ARMSX2": [
     {
+      "tag": "nightly-20261129",
+      "name": "ARMSX2 nightly 20261129 (c727c2d13c)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-11-29",
+      "published_at": "2026-11-29T17:28:06Z",
+      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- No notable changes since the last nightly.\n\nFull changelog: https://github.com/ARMSX2/ARMSX2/compare/nightly-20261128...c727c2d13c973a8144cf5abfb553b060d0c90d01",
+      "ipas": [
+        {
+          "name": "ARMSX2-nightly-20261129-c727c2d13c-iOS-arm64.ipa",
+          "size": 41401946,
+          "url": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261129/ARMSX2-nightly-20261129-c727c2d13c-iOS-arm64.ipa",
+          "id": 809230657,
+          "updated_at": "2026-11-29T17:28:11Z",
+          "digest": "sha256:9dd2ab8a951293c921681ab1789459b341363a5182e9445fb69109bad5a2b3f8"
+        }
+      ]
+    },
+    {
       "tag": "nightly-20261128",
       "name": "ARMSX2 nightly 20261128 (c727c2d13c)",
       "pre": true,
@@ -2365,25 +2413,6 @@
           "id": 779765803,
           "updated_at": "2026-11-22T16:56:57Z",
           "digest": "sha256:81e1c3a772a38e27a9d524102d80c21d1e0659067675ccaa8569fc7ab0c1b4b9"
-        }
-      ]
-    },
-    {
-      "tag": "nightly-20261121",
-      "name": "ARMSX2 nightly 20261121 (8bee9fff99)",
-      "pre": true,
-      "draft": false,
-      "date": "2026-11-21",
-      "published_at": "2026-11-21T16:45:32Z",
-      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64-4K-pages.AppImage on most distros, or the 16K one on Asahi Linux and other Apple Silicon kernels (run getconf PAGESIZE if unsure)\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst, a 4K-page build\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst, a 4K-page build (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- iOS: split the menu controller input router\n- iOS: split the controller accessibility navigation file\n- iOS: split the orb field file and move the theme tables to Appearance\n- iOS: localize the Report a Problem screens in nine languages\n- iOS: offer a report after a session that ended badly\n- iOS: report a problem from the pause menu with the paused frame\n- iOS: add Settings Diagnostics with the report sheet\n- iOS: carry the paused frame, a photo and crash files in the report\n- iOS: build a redacted problem report zip from the session logs\n- iOS: read how each session ended from its log markers\n- iOS: keep each launch's logs in a session folder with markers\n\nFull changelog: https://github.com/ARMSX2/ARMSX2/compare/nightly-20261120...8bee9fff99b2063ecb0",
-      "ipas": [
-        {
-          "name": "ARMSX2-nightly-20261121-8bee9fff99-iOS-arm64.ipa",
-          "size": 40743520,
-          "url": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261121/ARMSX2-nightly-20261121-8bee9fff99-iOS-arm64.ipa",
-          "id": 776201692,
-          "updated_at": "2026-11-21T16:45:37Z",
-          "digest": "sha256:b4012b383e0e53f3c3c7f72c1c2253a96d674325b504cd01b4a3c28566cbc7e7"
         }
       ]
     },
@@ -4387,6 +4416,16 @@
   ],
   "Kyosee/VeneraX": [
     {
+      "tag": "v3.0.4-beta.1",
+      "name": "v3.0.4 Beta 1 (Android & Windows)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-11-29",
+      "published_at": "2026-11-29T14:57:19Z",
+      "body": "## 下载安装 / Downloads\n\n本次预览版提供 Android 和 Windows 安装包。 / This preview includes Android and Windows packages.\n\n| 平台 / Platform | 安装包 / Package | 其他版本 / Alternatives |\n| --- | --- | --- |\n| Android | [通用 APK / Universal](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4-beta.1/VeneraX-3.0.4-beta.1.apk) | [ARM64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4-beta.1/VeneraX-3.0.4-beta.1-arm64-v8a.apk) · [ARMv7](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4-beta.1/VeneraX-3.0.4-beta.1-armeabi-v7a.apk) · [x86_64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4-beta.1/VeneraX-3.0.4-beta.1-x86_64.apk) |\n| Windows | [安装版 / Installer](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4-beta.1/VeneraX-3.0.4-beta.1-windows-installer.exe) | [便携版 / Portable ZIP](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4-beta.1/VeneraX-3.0.4-beta.1-windows.zip) |\n\n不确定 Android 架构时选通用 APK。\nUse the universal APK if unsure of your Android architecture.\n\n> **Language / 语言**: [English](https://github.com/Kyosee/VeneraX/blob/v3.0.4-beta.1/release-notes/v3.0.4-beta.1.en.md) · [简体中文](https://github.com/Kyosee/VeneraX/blob/v3.0.4-beta.1/release-notes/v3.0.4-beta.1.zh-CN.md)\n\n## What's Changed\n\n### Added\n- Added an image actions menu in the reader. Enable it for long presses in reader settings, or right-click an image on desktop. (#395)\n- Retranslate just the current page from the reader's more menu or by long-pressing the original/translated image toggle. (#396)\n\n### Fixed\n- Improved source identifier compatibility when importing backups. Earlier checks for database corruption and identifier conflicts help protect local data from invalid backups. (#398)\n- Fixed backups sometimes missing recently saved records, improving automatic backup reliability while reading. (#398)\n- Fixed the favorites list jumping to a different scroll position after a refresh. (#394)\n- Fixed long comic titles overflowing in some lists and cards. (#397)\n\n**Full Change",
+      "ipas": []
+    },
+    {
       "tag": "v3.0.3",
       "name": "v3.0.3",
       "pre": false,
@@ -4708,25 +4747,6 @@
           "id": 545614919,
           "updated_at": "2026-09-05T09:04:54Z",
           "digest": "sha256:e7a5158f55a18ce54f7290eec2d7397cca70cc866dd8f3d85a5fd3bd2a4955b7"
-        }
-      ]
-    },
-    {
-      "tag": "v2.3.1",
-      "name": "v2.3.1",
-      "pre": false,
-      "draft": false,
-      "date": "2026-09-05",
-      "published_at": "2026-09-05T06:59:46Z",
-      "body": "> **Language / 语言**: [English](https://github.com/Kyosee/VeneraX/blob/v2.3.1/release-notes/v2.3.1.en.md) · [简体中文](https://github.com/Kyosee/VeneraX/blob/v2.3.1/release-notes/v2.3.1.zh-CN.md)\n\n## What's Changed\n\n### Added\n- Follow Updates can now follow several favorite folders at once, or every folder including ones you add later\n- New Follow Updates settings: how often a comic is re-checked, whether to check right after the app starts, and a daily time before which automatic checks wait\n- The Follow Updates page now shows a status strip with the followed scope, comic and update counts, and the time of the last check\n- Comic details now show a Reading sources section, so you can see which other sources carry the same comic and link or unlink them\n- The source selector on the Explore and Categories pages now has a search box for finding a source by name\n\n### Changed\n- Opening the Follow Updates page and refreshing it are noticeably faster on a large library\n\n### Fixed\n- Source lists and scripts on a private host can now be saved and updated: addresses carrying `user:password@host` credentials, a host without a dot such as `localhost`, and IPv6 addresses are all accepted\n- Fixed installing a source script whose file name carries a query, which previously failed to install\n- Fixed the Follow Updates page not opening on a device where no folder is followed yet\n\n**Full Changelog**: https://github.com/Kyosee/VeneraX/compare/v2.3.0...v2.3.1\n",
-      "ipas": [
-        {
-          "name": "VeneraX-ios-2.3.1+244.ipa",
-          "size": 35444412,
-          "url": "https://github.com/Kyosee/VeneraX/releases/download/v2.3.1/VeneraX-ios-2.3.1%2B244.ipa",
-          "id": 545488833,
-          "updated_at": "2026-09-05T06:59:42Z",
-          "digest": "sha256:a0e6f774db2c65e0245b84289b2addd04b60fff63bc3fb07028aa47eb2534699"
         }
       ]
     }
@@ -5115,6 +5135,25 @@
   ],
   "CyrilPeng/Venera-Next": [
     {
+      "tag": "v1.18.6",
+      "name": "v1.18.6",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-29",
+      "published_at": "2026-11-29T15:55:36Z",
+      "body": "- 章节升序和降序统一在漫画详情页切换，应用记住最近一次选择，适用于所有漫画。升级沿用已保存的顺序。\n- 探索页面、分类页面、网络收藏页面和搜索源改从各自的功能页面管理。设置列表末尾的「赞助项目」横幅取代「关于」里的赞助者入口。\n- 公开鸣谢直接使用爱发电账号昵称，订单备注可留空。同名赞助者可以同时显示，达到金额门槛的一次性赞助在本人同意后列入历史鸣谢。\n- 首页默认在同一行显示「赞助项目」和「首页布局」。关闭布局入口后，赞助按钮紧接最后一个可见模块，随首页内容滚动。设置列表末尾提供「赞助项目」横幅，和赞助页一同说明项目免费开源、靠自愿赞助维持更新。赞助页主推 ¥30/月档，爱发电按钮可在赞助名单加载中或加载失败时使用。\n- 「当前赞助者」和「历史赞助者」之间新增「¥10/月爱心赞助」入口，打开后按需渲染名单，停止赞助后仍保留昵称。公开数据兼容旧版应用，GitHub 赞助名单也提供独立的爱心档区块。\n- 四种语言的 README 移除版本沿革，按当前功能和安装要求编写，简化鸿蒙下载说明。\n- 网络漫画详情、追更检查和历史信息刷新只记录待校验的封面地址，等新图解码并缓存后再更新收藏和历史；新版首次遇到乱码、错误页或下载失败时，重开仍可使用旧版已有的封面缓存。\n- 网络漫画封面按独立的 24 小时校验期限更新，仅对当前可见作品发起有并发限制的后台请求；复用源的请求配置和 HTTP 条件校验，封面地址同步到已有收藏与历史，同一地址的内容变化也能更新。详情页新增「刷新封面」，保留旧图直到新图可解码并写入缓存，使用不可变的封面缓存版本排除旧下载覆盖新图。隐藏页面与应用退出时取消并等待已接收任务收尾，删除收藏或换源后拒绝过期写入；本地与离线漫画继续使用本地封面。\n- 修复 Android 在进程仍存活、Flutter 引擎已退出时遗留 SQLite 所有权锁的问题。回归测试验证持锁 isolate 终止后可以重新打开数据库，并能读到原有历史记录。已有一台 Android 14 手机确认覆盖安装后恢复启动，原先的鸿蒙 2.0 平板待复测（#209）。\n- 阅读器在 Windows、Linux 和 Android 支持本机默认图片保存目录，底栏与右键保存共用原图命名，长按底栏或右键「图片另存为」可临时选择位置；长标题保留完整 Unicode 字符及章节／页码后缀，同名文件自动加序号，目录或 Android 持久授权失效时可重新选择并保存已选原图，目录配置不进入便携备份或 WebDAV，补齐四语提示与原生 Provider 的新文档写入、错误清理及收尾回归（#192）。\n- 图片保存目录归入阅读设置末尾的文件选项，保留常用选项的位置。Android 文档存储回归检查保存接口返回的错误，并保留完整的模拟器诊断报告。\n- 收藏（含源站收藏）、历史、本地漫画、稍后阅读和追更默认保留命中关键词的漫画。可在关键词屏蔽设置中打开「同时过滤个人漫画列表」。搜索、探索和推荐仍执行屏蔽规则（#173）。\n- 归档导入的单文件与批量入口支持本应用导出的 `comics_export.zip`，识别根目录或一个外层目录中的独立 CBZ，保留各漫画元数据与章节，准确报告成功数量、损坏子包和重名冲突；原始归档保留，取消等待当前子包收尾，合集与内层 CBZ 共用路径、CRC 及累计解压资源限制（#203）。\n- CBZ 与多本导出 ZIP 改用后台流式编码，修复 Windows 原生压缩器读取中文文件名时写入错误内容的问题，保留 Unicode 文件名并限制压缩时的内存占用；使用真实 JPEG 页面覆盖多本导出再导入的完整往返。\n- 阅读器右键保存与底栏保存统一使用「标题_EP章节_P原图页码」命名，打开右键菜单时捕获原图、章节身份和来源页码，同屏多图、重复图片及跨章节可见页均按实际点击的原图命名；保存窗口打开后的导航不改变原文件名或内容，保留连续阅读的缩放、空白区域选图及关闭时的任务收尾行为（#194）。\n- 返回上一页时，阅读器在后台保存最后的章节、原图页码和阅读时长。较慢时在右下角显示保存状态，失败可以查看原因、重试或关闭提示。保存未完成时可立刻按最新进度重开，正常关闭应用会等待保存完成。删除历史或恢复备份后，旧会话不会写回已移除的数据（#174）。\n- 在 Linux 和 Windows 上验证后台保存、快速重开、窗口关闭与失败提示。\n- 归档导入结果展示的回归代理同步批量取消检查参数，保持实际目录入口与鸿蒙多文件入口的结果统计验证。\n- 关键词屏蔽原因弹窗支持默认关闭的封面显示开关，按需查看被隐藏漫画封面并点击打开对应详情，返回后保留原因列表与滚动位置；封面与规则编辑分别操作，补齐简繁中、德语、日语提示以及多语种大字号回归（#175，社区 PR #183）。\n-",
+      "ipas": [
+        {
+          "name": "VeneraNext-ios-1.18.6+255.ipa",
+          "size": 21983825,
+          "url": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.18.6/VeneraNext-ios-1.18.6%2B255.ipa",
+          "id": 808936868,
+          "updated_at": "2026-11-29T15:54:33Z",
+          "digest": "sha256:af254a1ff5efc034d8e37a0a6bfa73c07a43d724418338682c683ec97d1a387e"
+        }
+      ]
+    },
+    {
       "tag": "v1.18.5",
       "name": "v1.18.5",
       "pre": false,
@@ -5472,25 +5511,6 @@
           "id": 503592916,
           "updated_at": "2026-08-06T06:52:15Z",
           "digest": "sha256:5cb141279b6215aded747dd1c925e4b4f82c4ae7ae38d3be28e82ad133195625"
-        }
-      ]
-    },
-    {
-      "tag": "v1.13.1",
-      "name": "v1.13.1",
-      "pre": false,
-      "draft": false,
-      "date": "2026-07-29",
-      "published_at": "2026-07-29T11:11:03Z",
-      "body": "### 新增\n\n- 在“关于”中新增赞助者名单页面，支持置顶赞助、当前赞助者和历史赞助者分区展示。\n\n### 变更\n\n- 赞助者名单改用结构化数据统一生成应用数据、GitHub 名单和 README 置顶宣传区，并增加格式校验、确定性检查及旧版数据兼容。\n- 赞助状态改由爱发电 API 定时同步，自动识别当前方案、到期状态、历史档位和符合条件的一次性赞助；同步失败时保留上次成功名单。\n\n### 修复\n\n- 修复桌面端标题栏品牌标识在侧栏折叠时仍显示文字并穿过分割线的问题；折叠状态下仅显示应用 logo。\n- 修复开启不可变 GitHub Release 后，预发布构建可能先发布空 Release 导致资产上传失败的问题。\n- 修复 Windows 升级后可能无法读取旧应用身份目录中本地数据的问题；迁移过程现在兼容多代目录，并且不会因新目录已生成日志等文件而跳过缺失数据。\n- 修复应用配置写入中断或内容异常时直接删除 `appdata.json` 的问题；配置文件现在采用原子替换并保留备份，启动时可从备份或同步数据恢复，同时保留损坏文件用于排查。\n- 修复稳定版可能收到预发布版本更新提示的问题；更新检查现在只使用已发布的 GitHub Release，稳定版忽略草稿和预发布，RC 版本才会跟踪后续预发布。\n\n### 文档\n\n- 更新 Windows 安装与分发说明，明确 winget 已正式可用，并补充安装、升级、源刷新、审核延迟和便携版限制。\n- 完善赞助档位、永久鸣谢、置顶宣传、排序规则和维护边界说明，并在项目介绍下方恢复漫画源分离声明。\n- 新增完整英文 README，并在中英文首页增加语言切换、GitHub 主仓库和 Gitee 国内镜像入口。\n",
-      "ipas": [
-        {
-          "name": "VeneraNext-ios-1.13.1+216.ipa",
-          "size": 15956938,
-          "url": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.13.1/VeneraNext-ios-1.13.1%2B216.ipa",
-          "id": 493948564,
-          "updated_at": "2026-07-29T11:11:00Z",
-          "digest": "sha256:81b53784a4bfea345a3e1a744ff7fcdc23f96d84298d799a6b2bf7611833a2df"
         }
       ]
     }
