@@ -1,6 +1,25 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "test-pre",
+      "name": "HGhubX Test Preview (b351354)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-11-26",
+      "published_at": "2026-11-26T15:05:45Z",
+      "body": "# HGhubX Test Preview\n\n基于 `main`（`f3e2213`）自动合成的全平台预览构建（更新时间：`2026-11-30T07:31:21Z`，测试提交：`b351354`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（3）\n1. #349 feat(category): 分类页对齐官网首页栏目，预览数量动态跟随（@makisekurisu-jp，`a3ec3e9`）\n2. #351 fix(playback): preserve the active video through fullscreen transitions (#350)（@zxsos，`6022632`）\n3. #352 fix(ui): simplify standard and tv interface copy（@zxsos，`afcdbb9`）\n\n## 自动跳过的 PR（1）\n- #353 feat(playback): fade idle controls before hiding（@zxsos）：与当前测试基线存在代码冲突，已跳过\n",
+      "ipas": [
+        {
+          "name": "HGhubX_3.2.1_ios.ipa",
+          "size": 5546875,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.2.1_ios.ipa",
+          "id": 811668616,
+          "updated_at": "2026-11-30T07:44:30Z",
+          "digest": "sha256:f6ff35e8f560fd1dce45f541bb7920263af7fef2297b5cc22bcbf05571bd1c56"
+        }
+      ]
+    },
+    {
       "tag": "v3.2.1",
       "name": "v3.2.1",
       "pre": false,
@@ -28,25 +47,6 @@
       "published_at": "2026-11-29T15:36:23Z",
       "body": "# HGhubX TV tv-v3.2.1\n\nHGhubX TV 3.2.1 维护更新（`com.hghubx.tv`）：新增 TV 端 OLED 防烧屏保护与「使用系统字体」开关，遥控器设置直达控制。\n\n## 新增与优化\n1. **OLED 防烧屏保护（#343）**：在 TV「设置 → 播放偏好」新增「OLED 防烧屏」开关（默认关闭），支持静态界面 `±2px` 微像素位移，并仅在无活跃在播视频且无操作 2 分钟后渐入纯黑暗屏遮罩（正常播放期间绝不黑屏），按遥控器任意键即刻唤醒。\n2. **使用系统字体开关（#345）**：在 TV「设置 → 画面边距」新增「使用系统字体」开关（默认关闭），开启后首帧切换至系统默认字体栈（`system-ui`），停用内置具名字体回退链。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.2.1_arm64.apk`、`HGhubX-TV_3.2.1_arm.apk`、`HGhubX-TV_3.2.1_x86_64.apk`（`com.hghubx.tv`，`versionCode=3002001`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.0.0`–`tv-v3.2.0` 直接覆盖安装，保留已导入视频源、本机片库、观看记录、启动 PIN 与偏好设置。\n\n## 致谢\n- 感谢 @zxsos 对 TV 大屏防烧屏与字体体验的迭代。\n\n## 验证\n- 本地通过 `make check`、`make test-tv`（`3.2.1` / `versionCode=3002001`）与 `node scripts/test-tv-remote.mjs`（`14/14`）；GitHub Actions `TV Release` 工作流执行全 ABI 签名构建与发布。\n",
       "ipas": []
-    },
-    {
-      "tag": "test-pre",
-      "name": "HGhubX Test Preview (2866c0a)",
-      "pre": true,
-      "draft": false,
-      "date": "2026-11-26",
-      "published_at": "2026-11-26T15:05:45Z",
-      "body": "# HGhubX Test Preview\n\n基于 `main`（`f3e2213`）自动合成的全平台预览构建（更新时间：`2026-11-29T18:40:03Z`，测试提交：`2866c0a`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（1）\n1. #349 feat(category): 分类页对齐官网首页栏目，预览数量动态跟随（@makisekurisu-jp，`f61d31f`）\n",
-      "ipas": [
-        {
-          "name": "HGhubX_3.2.1_ios.ipa",
-          "size": 5548793,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.2.1_ios.ipa",
-          "id": 809482957,
-          "updated_at": "2026-11-29T18:53:02Z",
-          "digest": "sha256:f087d8e4e5c3a89c15043148fc3f80bb817c9209902fc338d2c44d6f371602d0"
-        }
-      ]
     },
     {
       "tag": "v3.2.0",
@@ -4003,20 +4003,36 @@
   "EhPanda-Team/EhPanda": [
     {
       "tag": "3.1.0",
-      "name": "EhPanda 3.1.0 Beta",
-      "pre": true,
+      "name": "EhPanda 3.1.0: My Tags, webtoon reading and download queue order",
+      "pre": false,
       "draft": false,
-      "date": "2026-11-26",
-      "published_at": "2026-11-26T03:08:21Z",
-      "body": "EhPanda 3.1.0 beta includes the following improvements.\n\n- Tags you keep in My Tags are marked in every list and on gallery pages. Add or remove a tag from its menu, and manage your tag sets in Settings.\n- Webtoons can always be read vertically. Turn it on in Reading settings, and EhPanda switches when a gallery's pages are tall.\n- Waiting downloads are listed in the order they will run, and each gallery's menu can download it now, next or at another place in the queue.\n- The Read button shows the page you will resume at and how far you've read. Lists mark the galleries you've favorited and strike through the date of an expunged gallery. Each E-Hentai setting saves on its own, the Sort Order menu in Favorites shows the order in use, and editing a comment keeps its formatting.\n- Save a search keyword as a saved search, and get tag suggestions in the saved search editor. Crash reports are sent, with personal details removed, so crashes can be fixed. Plus pointer hover effects on iPad and many fixes.\n",
+      "date": "2026-11-30",
+      "published_at": "2026-11-30T09:08:57Z",
+      "body": "EhPanda 3.1.0 includes the following improvements.\n\n- Tags you keep in My Tags are marked in every list and on gallery pages. Add or remove a tag from its menu, and manage your tag sets in Settings.\n- Webtoons can always be read vertically. Turn it on in Reading settings, and EhPanda switches when a gallery's pages are tall.\n- Waiting downloads are listed in the order they will run, and each gallery's menu can download it now, next or at another place in the queue.\n- The Read button shows the page you will resume at and how far you've read. Lists mark the galleries you've favorited and strike through the date of an expunged gallery. Each E-Hentai setting saves on its own, the Sort Order menu in Favorites shows the order in use, and editing a comment keeps its formatting.\n- Save a search keyword as a saved search, and get tag suggestions in the saved search editor. Crash reports are sent, with personal details removed, so crashes can be fixed. Plus pointer hover effects on iPad and many fixes.\n\n<details>\n<summary>Deutsch</summary>\n\nEhPanda 3.1.0 bringt folgende Verbesserungen:\n\n- Tags, die du bei E-Hentai in „Meine Tags“ gespeichert hast, sind jetzt in allen Galerielisten und auf den Galerieseiten markiert. Über das Menü eines Tags fügst du ihn zu „Meine Tags“ hinzu oder entfernst ihn daraus. Deine Tag-Sets verwaltest du auf der neuen Seite „Meine Tags“ in den Einstellungen.\n- Neu in den Einstellungen unter „Lesen“ ist die Option „Webtoons immer vertikal lesen“. Ist sie eingeschaltet, wechselt EhPanda bei Galerien mit besonders hohen Seiten automatisch zum vertikalen Lesen.\n- Downloads in der Warteschlange stehen jetzt in der Reihenfolge, in der sie starten. Im Menü einer Galerie kannst du sie sofort oder als Nächstes laden und in der Warteschlange nach oben oder unten verschieben.\n- Der Button „Lesen“ zeigt jetzt, auf welcher Seite du weiterliest und wie viel du schon gelesen hast. In Listen sind Galerien aus deinen Favoriten markiert. Bei Galerien, die E-Hentai ent",
       "ipas": [
         {
-          "name": "EhPanda-Beta.ipa",
-          "size": 21024154,
-          "url": "https://github.com/EhPanda-Team/EhPanda/releases/download/3.1.0/EhPanda-Beta.ipa",
-          "id": 806719505,
-          "updated_at": "2026-11-29T01:55:49Z",
-          "digest": "sha256:1e30aca8f4d86e647c27bd78f983fb92d45d655cf0d7927ddbf30d1a2ba39318"
+          "name": "EhPanda-AltStore.ipa",
+          "size": 21045449,
+          "url": "https://github.com/EhPanda-Team/EhPanda/releases/download/3.1.0/EhPanda-AltStore.ipa",
+          "id": 811944314,
+          "updated_at": "2026-11-30T09:08:56Z",
+          "digest": "sha256:5fac78fcb991b0f33651fd1fdaa33b3b2500c3fb8a2adefce4e55f8565178957"
+        },
+        {
+          "name": "EhPanda-GitHub.ipa",
+          "size": 21045434,
+          "url": "https://github.com/EhPanda-Team/EhPanda/releases/download/3.1.0/EhPanda-GitHub.ipa",
+          "id": 811944317,
+          "updated_at": "2026-11-30T09:08:56Z",
+          "digest": "sha256:f25422381657e212a22123648de17ff261a725ea49206cfab615e4c5a411b946"
+        },
+        {
+          "name": "EhPanda-SideStore.ipa",
+          "size": 21045443,
+          "url": "https://github.com/EhPanda-Team/EhPanda/releases/download/3.1.0/EhPanda-SideStore.ipa",
+          "id": 811944313,
+          "updated_at": "2026-11-30T09:08:56Z",
+          "digest": "sha256:3f3553211d6717a6a7ecfe090c0f8a30135991a6d2be42572aa76cd1615f8096"
         }
       ]
     },
@@ -4416,6 +4432,16 @@
   ],
   "Kyosee/VeneraX": [
     {
+      "tag": "v3.0.4-beta.2",
+      "name": "v3.0.4 Beta 2 (Android & Windows)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-11-30",
+      "published_at": "2026-11-30T02:36:00Z",
+      "body": "## 下载安装 / Downloads\n\n本次预览版提供 Android 和 Windows 安装包。 / This preview includes Android and Windows packages.\n\n| 平台 / Platform | 安装包 / Package | 其他版本 / Alternatives |\n| --- | --- | --- |\n| Android | [通用 APK / Universal](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4-beta.2/VeneraX-3.0.4-beta.2.apk) | [ARM64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4-beta.2/VeneraX-3.0.4-beta.2-arm64-v8a.apk) · [ARMv7](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4-beta.2/VeneraX-3.0.4-beta.2-armeabi-v7a.apk) · [x86_64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4-beta.2/VeneraX-3.0.4-beta.2-x86_64.apk) |\n| Windows | [安装版 / Installer](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4-beta.2/VeneraX-3.0.4-beta.2-windows-installer.exe) | [便携版 / Portable ZIP](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4-beta.2/VeneraX-3.0.4-beta.2-windows.zip) |\n\n不确定 Android 架构时选通用 APK。\nUse the universal APK if unsure of your Android architecture.\n\n> **Language / 语言**: [English](https://github.com/Kyosee/VeneraX/blob/v3.0.4-beta.2/release-notes/v3.0.4-beta.2.en.md) · [简体中文](https://github.com/Kyosee/VeneraX/blob/v3.0.4-beta.2/release-notes/v3.0.4-beta.2.zh-CN.md)\n\n## What's Changed\n\n### Changed\n- When a database check fails during import, export, or WebDAV sync, the message identifies the affected data and explains why the check failed. (#398)\n\n### Fixed\n- Fixed WebDAV uploads failing when a custom cover was missing after syncing with an older app. When the original is still in the cloud, the app tries to restore it and avoids overwriting it with an incomplete copy.\n- Fixed the progress bar staying on screen after a manual export failed. The app now shows the reason for the failure. (#398)\n\n**Full Changelog**: https://github.com/Kyosee/VeneraX/compare/v3.0.4-beta.1...v3.0.4-beta.2\n",
+      "ipas": []
+    },
+    {
       "tag": "v3.0.4-beta.1",
       "name": "v3.0.4 Beta 1 (Android & Windows)",
       "pre": true,
@@ -4728,25 +4754,6 @@
           "id": 573896938,
           "updated_at": "2026-09-19T02:21:51Z",
           "digest": "sha256:a4986a909cad7ae55b54887435f1754aff11e98a6cd0b5c4e856c1d9a092e074"
-        }
-      ]
-    },
-    {
-      "tag": "v2.3.2",
-      "name": "v2.3.2",
-      "pre": false,
-      "draft": false,
-      "date": "2026-09-05",
-      "published_at": "2026-09-05T09:04:57Z",
-      "body": "> **Language / 语言**: [English](https://github.com/Kyosee/VeneraX/blob/v2.3.2/release-notes/v2.3.2.en.md) · [简体中文](https://github.com/Kyosee/VeneraX/blob/v2.3.2/release-notes/v2.3.2.zh-CN.md)\n\n## What's Changed\n\n### Fixed\n- Fixed a few issues\n\n**Full Changelog**: https://github.com/Kyosee/VeneraX/compare/v2.3.1...v2.3.2\n",
-      "ipas": [
-        {
-          "name": "VeneraX-ios-2.3.2+245.ipa",
-          "size": 35444623,
-          "url": "https://github.com/Kyosee/VeneraX/releases/download/v2.3.2/VeneraX-ios-2.3.2%2B245.ipa",
-          "id": 545614919,
-          "updated_at": "2026-09-05T09:04:54Z",
-          "digest": "sha256:e7a5158f55a18ce54f7290eec2d7397cca70cc866dd8f3d85a5fd3bd2a4955b7"
         }
       ]
     }
@@ -5644,6 +5651,25 @@
   ],
   "breeze-project-org/Breeze": [
     {
+      "tag": "v3.1.1",
+      "name": "Breeze v3.1.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-30",
+      "published_at": "2026-11-30T09:52:33Z",
+      "body": "## 📝 更新日志\n## [v3.1.1]\n\n### 功能更新\n\n- 书架文件夹支持显示封面，默认使用最新加入的漫画封面，也可手动从文件夹内挑选封面\n- 书架筛选新增「不显示文件夹」开关，开启后可直接平铺展示所有漫画\n- 搜索历史支持按当前输入内容实时模糊过滤（支持忽略大小写与简繁匹配）\n- 新增评论区屏蔽词功能，可在设置中添加关键词，自动过滤包含屏蔽词的评论与楼中楼回复\n- 完善云同步功能：\n  - 优化设置同步逻辑\n  - 支持自定义同步密钥，并在密钥不匹配时给出提示与手动覆盖确认\n  - 调整手上上传下载逻辑，调整为与自动同步逻辑一致\n  - 已读章节状态纳入云同步\n\n### 修复\n\n- 修复部分 32 位安卓设备无法正常使用的问题\n- 修复移动端滚动条无法直接拖动的问题\n- 修复进入书架子文件夹后返回上级目录时滚动位置重置的问题\n- 修复书架文件夹未将子文件夹内的漫画计入总数的问题\n- 修复部分情况下自动同步触发异常报错的问题\n\n### 优化\n\n- 优化性能\n- 优化首页与云收藏页切换漫画源的交互体验（窄屏支持右下角浮空胶囊滑动快切与自动隐藏，宽屏顶栏展示漫画源图标）\n- 优化搜索历史、弹出菜单、悬浮操作按钮与插件卡片的交互细节与多端适配\n\n### ui调整\n\n- 修改ui样式\n\n---\n\n### 📦 推荐下载\n| 平台 | 下载链接 |\n| :--- | :--- |\n| **Windows** | [windows-installer-v3.1.1.exe](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.1/windows-installer-v3.1.1.exe) |\n| **macOS** | [Breeze-macOS-v3.1.1.dmg](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.1/Breeze-macOS-v3.1.1.dmg) |\n| **Android** | [app-arm64-v8a-release-v3.1.1.apk](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.1/app-arm64-v8a-release-v3.1.1.apk) |\n| **iOS** | [Breeze-iOS-v3.1.1.ipa](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.1/Breeze-iOS-v3.1.1.ipa) |\n| **Linux** | [breeze-v3.1.1.flatpak](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.1/breeze-v3.1.1.flatpak) |\n| **Linux (DEB)** | [breeze_3.1.1_amd64-v3.1.1.deb](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.1/breeze_3.1.1_amd64-v3.1.1.deb) |\n| **HarmonyOS** | [Breeze-ohos-arm64-v3.1.1.hap](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.1/Breeze-ohos-arm64-v3.1.1.hap) |\n\n> 💡 **不知道该下载哪个文件？**\n> 请查看 [详细安装指南](https://github.com/breeze-project-org/Breeze#-%E5%A6%82%E4%BD%95%E5%AE%89%E8%A3%85)。\n",
+      "ipas": [
+        {
+          "name": "Breeze-iOS-v3.1.1.ipa",
+          "size": 27816907,
+          "url": "https://github.com/breeze-project-org/Breeze/releases/download/v3.1.1/Breeze-iOS-v3.1.1.ipa",
+          "id": 812087016,
+          "updated_at": "2026-11-30T09:52:22Z",
+          "digest": "sha256:c3d58fe66d7829082e2a3485f42ec140f1cabbb9967098cf3b00c29ebab243c3"
+        }
+      ]
+    },
+    {
       "tag": "v3.1.0",
       "name": "Breeze v3.1.0",
       "pre": false,
@@ -5992,25 +6018,6 @@
           "id": 474313207,
           "updated_at": "2026-07-12T10:36:21Z",
           "digest": "sha256:ffd6b01703739896dfd0300df85ca3e48c805a3fd68a28226671d93dd4d3bf7d"
-        }
-      ]
-    },
-    {
-      "tag": "v3.0.20",
-      "name": "Breeze v3.0.20",
-      "pre": false,
-      "draft": false,
-      "date": "2026-07-05",
-      "published_at": "2026-07-05T18:02:20Z",
-      "body": "## 📝 更新日志\n## [v3.0.20]\n\n### 功能更新\n\n- 添加app数据导出导入功能\n\n### 优化\n\n- 优化书架搜索逻辑\n- 优化书架文件夹操作逻辑\n\n### 修复\n\n- 修复书架右上角筛选不生效的问题\n- 修复部分情况下webdav证书验证失败的问题\n\n### 杂项\n\n- 书架筛选处文件夹功能在一段时间后会删除，请尽快迁移\n\n---\n\n### 📦 推荐下载\n| 平台 | 下载链接 |\n| :--- | :--- |\n| **Windows** | [windows-installer-v3.0.20.exe](https://github.com/deretame/Breeze/releases/download/v3.0.20/windows-installer-v3.0.20.exe) |\n| **macOS** | [Breeze-macOS-v3.0.20.dmg](https://github.com/deretame/Breeze/releases/download/v3.0.20/Breeze-macOS-v3.0.20.dmg) |\n| **Android** | [app-arm64-v8a-release-v3.0.20.apk](https://github.com/deretame/Breeze/releases/download/v3.0.20/app-arm64-v8a-release-v3.0.20.apk) |\n| **iOS** | [Breeze-iOS-v3.0.20.ipa](https://github.com/deretame/Breeze/releases/download/v3.0.20/Breeze-iOS-v3.0.20.ipa) |\n| **Linux** | [breeze-v3.0.20.flatpak](https://github.com/deretame/Breeze/releases/download/v3.0.20/breeze-v3.0.20.flatpak) |\n\n> 💡 **不知道该下载哪个文件？**\n> 请查看 [详细安装指南](https://github.com/deretame/Breeze#-%E5%A6%82%E4%BD%95%E5%AE%89%E8%A3%85)。\n",
-      "ipas": [
-        {
-          "name": "Breeze-iOS-v3.0.20.ipa",
-          "size": 23613530,
-          "url": "https://github.com/breeze-project-org/Breeze/releases/download/v3.0.20/Breeze-iOS-v3.0.20.ipa",
-          "id": 467329659,
-          "updated_at": "2026-07-05T18:02:19Z",
-          "digest": "sha256:f614e33710dc1ced52bca421e04e688b4dd2944e813f389c74467948eaed4497"
         }
       ]
     }
