@@ -44,7 +44,7 @@ https://github.com/laincat/AltStore/releases/download/latest/apps.json
 <!-- apps:begin -->
 | 应用 | Bundle ID | 稳定版 | 最低系统 | 测试版 | 上游 |
 |---|---|---|---|---|---|
-| Aidoku | `app.aidoku.Aidoku` | 0.9 | iOS 15.0+ | 无 | [Aidoku/Aidoku](https://github.com/Aidoku/Aidoku) |
+| Aidoku | `app.aidoku.Aidoku` | 0.9.1 | iOS 15.0+ | 无 | [Aidoku/Aidoku](https://github.com/Aidoku/Aidoku) |
 | AirCard | `com.mak5er.aircard` | 1.3.2 | iOS 18.0+ | 无 | [Mak5er/AirCard-iOS](https://github.com/Mak5er/AirCard-iOS) |
 | AniBaka | `ani.baka` | 5.2.5 | iOS 13.0+ | 无 | [AniBakaBaka/AniBaka](https://github.com/AniBakaBaka/AniBaka) |
 | AniCh | `app.anich` | 1.5.28 | iOS 12.0+ | 无 | [Sle2p/AniCh](https://github.com/Sle2p/AniCh) |
@@ -62,7 +62,7 @@ https://github.com/laincat/AltStore/releases/download/latest/apps.json
 | HGhubX | `com.hghubx.app` | 3.2.1 | iOS 15.0+ | 无 | [zxsos/HGhubX](https://github.com/zxsos/HGhubX) |
 | INSAV | `com.ios151.insav` | 1.3.1 | iOS 16.0+ | 无 | [ios151/Insav-releases](https://github.com/ios151/Insav-releases) |
 | Kazumi | `com.example.kazumi` | 2.4.7 | iOS 15.0+ | 无 | [Predidit/Kazumi](https://github.com/Predidit/Kazumi) |
-| Nekularity | `com.laincat.nekularity` | 0.4.9 | iOS 26.0+ | 无 | [laincat/Nekularity](https://github.com/laincat/Nekularity) |
+| Nekularity | `com.laincat.nekularity` | 0.4.10 | iOS 26.0+ | 无 | [laincat/Nekularity](https://github.com/laincat/Nekularity) |
 | One | `com.ios151.one` | 1.7.1 | iOS 16.0+ | 无 | [ios151/One-releases](https://github.com/ios151/One-releases) |
 | PicaComic | `com.github.pacalini.picaComic` | 5.1.3 | iOS 15.1+ | 无 | [ccbkv/PicaComic](https://github.com/ccbkv/PicaComic) |
 | PicaX | `moye.PicaX` | 1.2.5 | iOS 15.2+ | 无 | [youshen2/PicaX](https://github.com/youshen2/PicaX) |
@@ -73,7 +73,7 @@ https://github.com/laincat/AltStore/releases/download/latest/apps.json
 | VeneraNext | `com.github.cyrilpeng.veneranext` | 1.18.6 | iOS 14.0+ | 无 | [CyrilPeng/Venera-Next](https://github.com/CyrilPeng/Venera-Next) |
 | VeneraX | `io.github.kyosee.venera` | 3.0.3 | iOS 15.1+ | 无 | [Kyosee/VeneraX](https://github.com/Kyosee/VeneraX) |
 | 大富翁4重制版 | `pro.areu.rich4` | 1.3.0 | iOS 15.0+ | 无 | [iam567/rich4-renew-app](https://github.com/iam567/rich4-renew-app) |
-| 真果鉴 | `com.yingshib.xg` | 2.0.4 | iOS 15.1+ | 无 | [Xanerix/guoapp](https://github.com/Xanerix/guoapp) |
+| 真果鉴 | `com.yingshib.xg` | 2.0.5 | iOS 15.1+ | 无 | [Xanerix/guoapp](https://github.com/Xanerix/guoapp) |
 <!-- apps:end -->
 
 > - 版本、最低系统与测试版标记都取自 IPA 包内元数据，不是抄上游 README。

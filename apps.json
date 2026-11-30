@@ -12,7 +12,7 @@
       "developerName": "Aidoku",
       "subtitle": "支持扩展漫画源的阅读器",
       "localizedDescription": "漫画阅读器，可通过扩展添加在线漫画源。未签名 iOS 安装包来自上游 GitHub Release。\n\n开源协议：GPL-3.0　·　项目主页：https://github.com/Aidoku/Aidoku",
-      "iconURL": "https://raw.githubusercontent.com/Aidoku/Aidoku/v0.9-4/Aidoku/App/Resources/Assets.xcassets/AppIcon.appiconset/Icon.png",
+      "iconURL": "https://raw.githubusercontent.com/Aidoku/Aidoku/v0.9.1/Aidoku/App/Resources/Assets.xcassets/AppIcon.appiconset/Icon.png",
       "tintColor": "#B965E8",
       "category": "books",
       "appPermissions": {
@@ -24,41 +24,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "0.9",
-              "date": "2026-10-16",
-              "publishedAt": "2026-10-16T22:25:27Z",
-              "buildVersion": "4",
-              "buildNumber": "4",
-              "localizedDescription": "A small build update for 0.9 with a number of bug fixes.\r\n\r\n- Fixed some pages not loading in webtoon reader\r\n- Improved webtoon reader memory usage (hopefully fixes crash after reading multiple chapters)\r\n- Fixed crash when searching anywhere in the macOS app\r\n- Various other bug fixes",
-              "downloadURL": "https://github.com/Aidoku/Aidoku/releases/download/v0.9-4/Aidoku.ipa",
-              "size": 14753154,
+              "version": "0.9.1",
+              "date": "2026-11-30",
+              "publishedAt": "2026-11-30T19:57:32Z",
+              "buildVersion": "2",
+              "buildNumber": "2",
+              "localizedDescription": "- Aidoku Year in Review 2026: check settings on December 1st!\r\n- More download options: download next unread 1, 5, or 10 chapters (@bcmeireles).\r\n- Improved source search: search installed sources by URL and alternate names.\r\n- Fixed webtoon reader incorrectly marking chapters as read.\r\n- Other small bug fixes and features: see the website for a more complete list.",
+              "downloadURL": "https://github.com/Aidoku/Aidoku/releases/download/v0.9.1/Aidoku.ipa",
+              "size": 15039389,
               "minOSVersion": "15.0",
-              "releaseTag": "v0.9-4",
-              "source": "https://github.com/Aidoku/Aidoku/releases/tag/v0.9-4"
+              "releaseTag": "v0.9.1",
+              "source": "https://github.com/Aidoku/Aidoku/releases/tag/v0.9.1"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "0.9",
-          "date": "2026-10-16",
-          "publishedAt": "2026-10-16T22:25:27Z",
-          "buildVersion": "4",
-          "buildNumber": "4",
-          "localizedDescription": "A small build update for 0.9 with a number of bug fixes.\r\n\r\n- Fixed some pages not loading in webtoon reader\r\n- Improved webtoon reader memory usage (hopefully fixes crash after reading multiple chapters)\r\n- Fixed crash when searching anywhere in the macOS app\r\n- Various other bug fixes",
-          "downloadURL": "https://github.com/Aidoku/Aidoku/releases/download/v0.9-4/Aidoku.ipa",
-          "size": 14753154,
+          "version": "0.9.1",
+          "date": "2026-11-30",
+          "publishedAt": "2026-11-30T19:57:32Z",
+          "buildVersion": "2",
+          "buildNumber": "2",
+          "localizedDescription": "- Aidoku Year in Review 2026: check settings on December 1st!\r\n- More download options: download next unread 1, 5, or 10 chapters (@bcmeireles).\r\n- Improved source search: search installed sources by URL and alternate names.\r\n- Fixed webtoon reader incorrectly marking chapters as read.\r\n- Other small bug fixes and features: see the website for a more complete list.",
+          "downloadURL": "https://github.com/Aidoku/Aidoku/releases/download/v0.9.1/Aidoku.ipa",
+          "size": 15039389,
           "minOSVersion": "15.0",
-          "releaseTag": "v0.9-4",
-          "source": "https://github.com/Aidoku/Aidoku/releases/tag/v0.9-4"
+          "releaseTag": "v0.9.1",
+          "source": "https://github.com/Aidoku/Aidoku/releases/tag/v0.9.1"
         }
       ],
-      "version": "0.9",
-      "versionDate": "2026-10-16",
-      "versionDescription": "A small build update for 0.9 with a number of bug fixes.\r\n\r\n- Fixed some pages not loading in webtoon reader\r\n- Improved webtoon reader memory usage (hopefully fixes crash after reading multiple chapters)\r\n- Fixed crash when searching anywhere in the macOS app\r\n- Various other bug fixes",
-      "downloadURL": "https://github.com/Aidoku/Aidoku/releases/download/v0.9-4/Aidoku.ipa",
-      "size": 14753154,
+      "version": "0.9.1",
+      "versionDate": "2026-11-30",
+      "versionDescription": "- Aidoku Year in Review 2026: check settings on December 1st!\r\n- More download options: download next unread 1, 5, or 10 chapters (@bcmeireles).\r\n- Improved source search: search installed sources by URL and alternate names.\r\n- Fixed webtoon reader incorrectly marking chapters as read.\r\n- Other small bug fixes and features: see the website for a more complete list.",
+      "downloadURL": "https://github.com/Aidoku/Aidoku/releases/download/v0.9.1/Aidoku.ipa",
+      "size": 15039389,
       "minOSVersion": "15.0"
     },
     {
@@ -1033,7 +1033,7 @@
       "developerName": "laincat",
       "subtitle": "漫画阅读与源管理",
       "localizedDescription": "基于 VeneraCat Core 的 iOS 漫画阅读客户端，支持漫画源、书架与阅读进度。未签名构建，需要使用侧载工具签名安装。\n\n项目主页：https://github.com/laincat/Nekularity",
-      "iconURL": "https://raw.githubusercontent.com/laincat/Nekularity/v0.4.9/App/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+      "iconURL": "https://raw.githubusercontent.com/laincat/Nekularity/v0.4.10/App/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
       "tintColor": "#6D5DF6",
       "category": "entertainment",
       "appPermissions": {
@@ -1045,41 +1045,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "0.4.9",
-              "date": "2026-11-09",
-              "publishedAt": "2026-11-09T07:37:02Z",
-              "buildVersion": "31",
-              "buildNumber": "31",
-              "localizedDescription": "Full Changelog: https://github.com/laincat/Nekularity/compare/v0.4.8...v0.4.9",
-              "downloadURL": "https://github.com/laincat/Nekularity/releases/download/v0.4.9/Nekularity.ipa",
-              "size": 29963615,
+              "version": "0.4.10",
+              "date": "2026-11-30",
+              "publishedAt": "2026-11-30T21:17:40Z",
+              "buildVersion": "32",
+              "buildNumber": "32",
+              "localizedDescription": "Full Changelog: https://github.com/laincat/Nekularity/compare/v0.4.9...v0.4.10",
+              "downloadURL": "https://github.com/laincat/Nekularity/releases/download/v0.4.10/Nekularity.ipa",
+              "size": 35788080,
               "minOSVersion": "26.0",
-              "releaseTag": "v0.4.9",
-              "source": "https://github.com/laincat/Nekularity/releases/tag/v0.4.9"
+              "releaseTag": "v0.4.10",
+              "source": "https://github.com/laincat/Nekularity/releases/tag/v0.4.10"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "0.4.9",
-          "date": "2026-11-09",
-          "publishedAt": "2026-11-09T07:37:02Z",
-          "buildVersion": "31",
-          "buildNumber": "31",
-          "localizedDescription": "Full Changelog: https://github.com/laincat/Nekularity/compare/v0.4.8...v0.4.9",
-          "downloadURL": "https://github.com/laincat/Nekularity/releases/download/v0.4.9/Nekularity.ipa",
-          "size": 29963615,
+          "version": "0.4.10",
+          "date": "2026-11-30",
+          "publishedAt": "2026-11-30T21:17:40Z",
+          "buildVersion": "32",
+          "buildNumber": "32",
+          "localizedDescription": "Full Changelog: https://github.com/laincat/Nekularity/compare/v0.4.9...v0.4.10",
+          "downloadURL": "https://github.com/laincat/Nekularity/releases/download/v0.4.10/Nekularity.ipa",
+          "size": 35788080,
           "minOSVersion": "26.0",
-          "releaseTag": "v0.4.9",
-          "source": "https://github.com/laincat/Nekularity/releases/tag/v0.4.9"
+          "releaseTag": "v0.4.10",
+          "source": "https://github.com/laincat/Nekularity/releases/tag/v0.4.10"
         }
       ],
-      "version": "0.4.9",
-      "versionDate": "2026-11-09",
-      "versionDescription": "Full Changelog: https://github.com/laincat/Nekularity/compare/v0.4.8...v0.4.9",
-      "downloadURL": "https://github.com/laincat/Nekularity/releases/download/v0.4.9/Nekularity.ipa",
-      "size": 29963615,
+      "version": "0.4.10",
+      "versionDate": "2026-11-30",
+      "versionDescription": "Full Changelog: https://github.com/laincat/Nekularity/compare/v0.4.9...v0.4.10",
+      "downloadURL": "https://github.com/laincat/Nekularity/releases/download/v0.4.10/Nekularity.ipa",
+      "size": 35788080,
       "minOSVersion": "26.0"
     },
     {
@@ -1638,7 +1638,7 @@
       "developerName": "Xanerix",
       "subtitle": "支持多站源的短剧与影视客户端",
       "localizedDescription": "Flutter 多平台短剧与影视客户端，包含全部站源，可在设置中逐个开关。支持追剧、观看记录、多用户、本地下载与备份。此处收录真果鉴全站源版；自 1.0.3 起使用独立 Bundle ID com.guoapp.all，可与仅含红果站源的红果鉴同时安装。旧包名版本不能覆盖升级，原有设置、追剧和下载记录不会自动迁移。\n\n安装包由上游发布，需自行签名安装。站源可用性取决于源站及网络；应用不解除源站 VIP 或其他授权限制。\n\n开源协议：GPL-3.0　·　项目主页：https://github.com/Xanerix/guoapp",
-      "iconURL": "https://raw.githubusercontent.com/Xanerix/guoapp/app-v2.0.4-116/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "iconURL": "https://raw.githubusercontent.com/Xanerix/guoapp/app-v2.0.5-117/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "tintColor": "#E97642",
       "category": "entertainment",
       "appPermissions": {
@@ -1650,41 +1650,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.0.4",
-              "date": "2026-11-27",
-              "publishedAt": "2026-11-27T01:29:07Z",
-              "buildVersion": "116",
-              "buildNumber": "116",
-              "localizedDescription": "更新内容：\n\n- 优化桌面端和平板的有声书详情页与音频播放页布局，支持左右独立滚动、分段选择、常驻选集栏、就近浮层和音量条（#219）。\n- 优化桌面端 Esc 键返回，并新增鼠标后退侧键返回（#196）。\n- 启动时检查已安装站源的新版本，可选择更新、稍后或此版本不再提醒（#230）。\n- 模块仓库新增多组 jsDelivr 与 GitHub 镜像源，提升直连拉取与安装成功率。\n- Android 手机播放页新增「返回主页」按钮，竖屏和横屏均可一键返回，免去逐层后退（#242）。\n- iPhone 和 iPad 支持系统画中画，进入系统小窗后隐藏页内播放器画面，可在播放器手动打开或在设置 › 播放 开启「离开应用时自动小窗」（#238、#243）。\n- iOS 默认启用 VideoToolbox 原始帧硬解直通播放，可在设置 › 播放 切换解码方式（#243）。\n- 修复 iOS 暂停后锁屏一段时间，回到 App 换集或重试失败（#241，开发快照，需在 iOS 上实测）。\n- 修复追剧页和历史页没有内容时，上滑仍会收起底栏。\n- 修复未开启「后台播放」时，Windows 小窗贴边自动暂停和桌面端老板键暂停不生效（#249）。\n- 修复从正常界面点小窗时偶发暂停播放（#249）。\n- 红果站源收回为私有，撤出在线仓库，安装包内置并支持应用内静默云更新。\n\n版本 2.0.4+116。安装包内置红果站源，其余站源在 设置 › 站源 › 模块管理 的模块商店安装。\n\nAndroid：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：…",
-              "downloadURL": "https://github.com/Xanerix/guoapp/releases/download/app-v2.0.4-116/guoapp-2.0.4%2B116-ios-unsigned.ipa",
-              "size": 34334761,
+              "version": "2.0.5",
+              "date": "2026-11-30",
+              "publishedAt": "2026-11-30T18:26:21Z",
+              "buildVersion": "117",
+              "buildNumber": "117",
+              "localizedDescription": "更新内容：\n\n- 扩展通用站源账号登录接口，声明 account 能力的站源均可在模块页和播放页直接登录与退出，支持自定义表单字段及滑块验证（#280，开发快照，需在实机验证）。\n- 青空站源账号登录自动完成滑块验证，自动验证失败时回退手动拖动。\n- 安装或更新支持游客账号的站源（如青空）时若未登录，自动用设备号注册游客账号并登录，失败时可手动登录。\n- 修复 macOS 跨应用切回窗口单击直接穿透触发暂停/播放，以及播放页方向键与空格等快捷键因焦点丢失间歇失效的问题（#283，macOS 切窗交互为开发快照，需在 macOS 实机验证）。\n- Windows 设置 › 播放 的「窗口置顶」下方新增「小窗置顶」开关，可关闭小窗强制置顶（#273）。\n- 最近搜索保存上限由 20 条提高至 100 条，并纳入 WebDAV 多端双向同步（#278）。\n- 设置 › 外观 的「在主页显示模糊封面按钮」「模糊所有界面的封面」默认开启，「开屏自动模糊封面」默认设为「仅限制级」。\n- 普通用户新增「允许浏览发现与搜索」权限开关，关闭后隐藏发现页与搜索，仅可观看追剧和观看记录中的剧集；管理员可在剧集详情页直接「为其他用户追剧」（#285）。\n- Android 新增蓝牙鼠标与空中飞鼠右键及侧键返回支持，电视模式自动隐藏系统状态栏，电视模式播放页支持单击切换控制栏、双击暂停/播放与进度条点击拖动（#286）。\n- 新增英文界面，设置 › 外观 新增「语言」选项，可选跟随系统、简体中文或 English（开发快照，需实机验证）。\n- 优化多集合并与选集交互：画面格式一致、仅音频规格不同的分集自…",
+              "downloadURL": "https://github.com/Xanerix/guoapp/releases/download/app-v2.0.5-117/guoapp-2.0.5%2B117-ios-unsigned.ipa",
+              "size": 34755551,
               "minOSVersion": "15.1",
-              "releaseTag": "app-v2.0.4-116",
-              "source": "https://github.com/Xanerix/guoapp/releases/tag/app-v2.0.4-116"
+              "releaseTag": "app-v2.0.5-117",
+              "source": "https://github.com/Xanerix/guoapp/releases/tag/app-v2.0.5-117"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "2.0.4",
-          "date": "2026-11-27",
-          "publishedAt": "2026-11-27T01:29:07Z",
-          "buildVersion": "116",
-          "buildNumber": "116",
-          "localizedDescription": "更新内容：\n\n- 优化桌面端和平板的有声书详情页与音频播放页布局，支持左右独立滚动、分段选择、常驻选集栏、就近浮层和音量条（#219）。\n- 优化桌面端 Esc 键返回，并新增鼠标后退侧键返回（#196）。\n- 启动时检查已安装站源的新版本，可选择更新、稍后或此版本不再提醒（#230）。\n- 模块仓库新增多组 jsDelivr 与 GitHub 镜像源，提升直连拉取与安装成功率。\n- Android 手机播放页新增「返回主页」按钮，竖屏和横屏均可一键返回，免去逐层后退（#242）。\n- iPhone 和 iPad 支持系统画中画，进入系统小窗后隐藏页内播放器画面，可在播放器手动打开或在设置 › 播放 开启「离开应用时自动小窗」（#238、#243）。\n- iOS 默认启用 VideoToolbox 原始帧硬解直通播放，可在设置 › 播放 切换解码方式（#243）。\n- 修复 iOS 暂停后锁屏一段时间，回到 App 换集或重试失败（#241，开发快照，需在 iOS 上实测）。\n- 修复追剧页和历史页没有内容时，上滑仍会收起底栏。\n- 修复未开启「后台播放」时，Windows 小窗贴边自动暂停和桌面端老板键暂停不生效（#249）。\n- 修复从正常界面点小窗时偶发暂停播放（#249）。\n- 红果站源收回为私有，撤出在线仓库，安装包内置并支持应用内静默云更新。\n\n版本 2.0.4+116。安装包内置红果站源，其余站源在 设置 › 站源 › 模块管理 的模块商店安装。\n\nAndroid：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：…",
-          "downloadURL": "https://github.com/Xanerix/guoapp/releases/download/app-v2.0.4-116/guoapp-2.0.4%2B116-ios-unsigned.ipa",
-          "size": 34334761,
+          "version": "2.0.5",
+          "date": "2026-11-30",
+          "publishedAt": "2026-11-30T18:26:21Z",
+          "buildVersion": "117",
+          "buildNumber": "117",
+          "localizedDescription": "更新内容：\n\n- 扩展通用站源账号登录接口，声明 account 能力的站源均可在模块页和播放页直接登录与退出，支持自定义表单字段及滑块验证（#280，开发快照，需在实机验证）。\n- 青空站源账号登录自动完成滑块验证，自动验证失败时回退手动拖动。\n- 安装或更新支持游客账号的站源（如青空）时若未登录，自动用设备号注册游客账号并登录，失败时可手动登录。\n- 修复 macOS 跨应用切回窗口单击直接穿透触发暂停/播放，以及播放页方向键与空格等快捷键因焦点丢失间歇失效的问题（#283，macOS 切窗交互为开发快照，需在 macOS 实机验证）。\n- Windows 设置 › 播放 的「窗口置顶」下方新增「小窗置顶」开关，可关闭小窗强制置顶（#273）。\n- 最近搜索保存上限由 20 条提高至 100 条，并纳入 WebDAV 多端双向同步（#278）。\n- 设置 › 外观 的「在主页显示模糊封面按钮」「模糊所有界面的封面」默认开启，「开屏自动模糊封面」默认设为「仅限制级」。\n- 普通用户新增「允许浏览发现与搜索」权限开关，关闭后隐藏发现页与搜索，仅可观看追剧和观看记录中的剧集；管理员可在剧集详情页直接「为其他用户追剧」（#285）。\n- Android 新增蓝牙鼠标与空中飞鼠右键及侧键返回支持，电视模式自动隐藏系统状态栏，电视模式播放页支持单击切换控制栏、双击暂停/播放与进度条点击拖动（#286）。\n- 新增英文界面，设置 › 外观 新增「语言」选项，可选跟随系统、简体中文或 English（开发快照，需实机验证）。\n- 优化多集合并与选集交互：画面格式一致、仅音频规格不同的分集自…",
+          "downloadURL": "https://github.com/Xanerix/guoapp/releases/download/app-v2.0.5-117/guoapp-2.0.5%2B117-ios-unsigned.ipa",
+          "size": 34755551,
           "minOSVersion": "15.1",
-          "releaseTag": "app-v2.0.4-116",
-          "source": "https://github.com/Xanerix/guoapp/releases/tag/app-v2.0.4-116"
+          "releaseTag": "app-v2.0.5-117",
+          "source": "https://github.com/Xanerix/guoapp/releases/tag/app-v2.0.5-117"
         }
       ],
-      "version": "2.0.4",
-      "versionDate": "2026-11-27",
-      "versionDescription": "更新内容：\n\n- 优化桌面端和平板的有声书详情页与音频播放页布局，支持左右独立滚动、分段选择、常驻选集栏、就近浮层和音量条（#219）。\n- 优化桌面端 Esc 键返回，并新增鼠标后退侧键返回（#196）。\n- 启动时检查已安装站源的新版本，可选择更新、稍后或此版本不再提醒（#230）。\n- 模块仓库新增多组 jsDelivr 与 GitHub 镜像源，提升直连拉取与安装成功率。\n- Android 手机播放页新增「返回主页」按钮，竖屏和横屏均可一键返回，免去逐层后退（#242）。\n- iPhone 和 iPad 支持系统画中画，进入系统小窗后隐藏页内播放器画面，可在播放器手动打开或在设置 › 播放 开启「离开应用时自动小窗」（#238、#243）。\n- iOS 默认启用 VideoToolbox 原始帧硬解直通播放，可在设置 › 播放 切换解码方式（#243）。\n- 修复 iOS 暂停后锁屏一段时间，回到 App 换集或重试失败（#241，开发快照，需在 iOS 上实测）。\n- 修复追剧页和历史页没有内容时，上滑仍会收起底栏。\n- 修复未开启「后台播放」时，Windows 小窗贴边自动暂停和桌面端老板键暂停不生效（#249）。\n- 修复从正常界面点小窗时偶发暂停播放（#249）。\n- 红果站源收回为私有，撤出在线仓库，安装包内置并支持应用内静默云更新。\n\n版本 2.0.4+116。安装包内置红果站源，其余站源在 设置 › 站源 › 模块管理 的模块商店安装。\n\nAndroid：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：…",
-      "downloadURL": "https://github.com/Xanerix/guoapp/releases/download/app-v2.0.4-116/guoapp-2.0.4%2B116-ios-unsigned.ipa",
-      "size": 34334761,
+      "version": "2.0.5",
+      "versionDate": "2026-11-30",
+      "versionDescription": "更新内容：\n\n- 扩展通用站源账号登录接口，声明 account 能力的站源均可在模块页和播放页直接登录与退出，支持自定义表单字段及滑块验证（#280，开发快照，需在实机验证）。\n- 青空站源账号登录自动完成滑块验证，自动验证失败时回退手动拖动。\n- 安装或更新支持游客账号的站源（如青空）时若未登录，自动用设备号注册游客账号并登录，失败时可手动登录。\n- 修复 macOS 跨应用切回窗口单击直接穿透触发暂停/播放，以及播放页方向键与空格等快捷键因焦点丢失间歇失效的问题（#283，macOS 切窗交互为开发快照，需在 macOS 实机验证）。\n- Windows 设置 › 播放 的「窗口置顶」下方新增「小窗置顶」开关，可关闭小窗强制置顶（#273）。\n- 最近搜索保存上限由 20 条提高至 100 条，并纳入 WebDAV 多端双向同步（#278）。\n- 设置 › 外观 的「在主页显示模糊封面按钮」「模糊所有界面的封面」默认开启，「开屏自动模糊封面」默认设为「仅限制级」。\n- 普通用户新增「允许浏览发现与搜索」权限开关，关闭后隐藏发现页与搜索，仅可观看追剧和观看记录中的剧集；管理员可在剧集详情页直接「为其他用户追剧」（#285）。\n- Android 新增蓝牙鼠标与空中飞鼠右键及侧键返回支持，电视模式自动隐藏系统状态栏，电视模式播放页支持单击切换控制栏、双击暂停/播放与进度条点击拖动（#286）。\n- 新增英文界面，设置 › 外观 新增「语言」选项，可选跟随系统、简体中文或 English（开发快照，需实机验证）。\n- 优化多集合并与选集交互：画面格式一致、仅音频规格不同的分集自…",
+      "downloadURL": "https://github.com/Xanerix/guoapp/releases/download/app-v2.0.5-117/guoapp-2.0.5%2B117-ios-unsigned.ipa",
+      "size": 34755551,
       "minOSVersion": "15.1"
     }
   ],

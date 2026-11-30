@@ -15,7 +15,7 @@
 <!-- nightly:begin -->
 | 应用 | 稳定版 | 最新预发布 | 结论 |
 |---|---|---|---|
-| Aidoku | 0.9 | 无 | 无预发布 |
+| Aidoku | 0.9.1 | 无 | 无预发布 |
 | AirCard | 1.3.2 | 无 | 无预发布 |
 | AniBaka | 5.2.5 | 无 | 无预发布 |
 | AniCh | 1.5.28 | 无 | 无预发布 |
@@ -33,7 +33,7 @@
 | HGhubX | 3.2.1 | test-pre (2026-11-26) | 不收：比稳定版旧 |
 | INSAV | 1.3.1 | 无 | 无预发布 |
 | Kazumi | 2.4.7 | 无 | 无预发布 |
-| Nekularity | 0.4.9 | 无 | 无预发布 |
+| Nekularity | 0.4.10 | 无 | 无预发布 |
 | One | 1.7.1 | 无 | 无预发布 |
 | PicaComic | 5.1.3 | 无 | 无预发布 |
 | PicaX | 1.2.5 | 无 | 无预发布 |
@@ -44,7 +44,7 @@
 | VeneraNext | 1.18.6 | v1.18.4-rc.3 (2026-11-16) | 不收：比稳定版旧 |
 | VeneraX | 3.0.3 | v3.0.4-beta.2 (2026-11-30) | 不收：该预发布没有 iOS 包 |
 | 大富翁4重制版 | 1.3.0 | 无 | 无预发布 |
-| 真果鉴 | 2.0.4 | windows-native-deps (2026-11-04) | 不收：该预发布没有 iOS 包 |
+| 真果鉴 | 2.0.5 | windows-native-deps (2026-11-04) | 不收：该预发布没有 iOS 包 |
 <!-- nightly:end -->
 
 > 这张表由 `tools/render_docs.py` 按 `apps.json` 与 `cache/releases.json` 生成，每轮自动化后刷新：

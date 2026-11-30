@@ -1323,6 +1323,25 @@
   ],
   "Xanerix/guoapp": [
     {
+      "tag": "app-v2.0.5-117",
+      "name": "小果影视 2.0.5+117",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-30",
+      "published_at": "2026-11-30T18:26:21Z",
+      "body": "更新内容：\n\n- 扩展通用站源账号登录接口，声明 `account` 能力的站源均可在模块页和播放页直接登录与退出，支持自定义表单字段及滑块验证（#280，开发快照，需在实机验证）。\n- 青空站源账号登录自动完成滑块验证，自动验证失败时回退手动拖动。\n- 安装或更新支持游客账号的站源（如青空）时若未登录，自动用设备号注册游客账号并登录，失败时可手动登录。\n- 修复 macOS 跨应用切回窗口单击直接穿透触发暂停/播放，以及播放页方向键与空格等快捷键因焦点丢失间歇失效的问题（#283，macOS 切窗交互为开发快照，需在 macOS 实机验证）。\n- Windows 设置 › 播放 的「窗口置顶」下方新增「小窗置顶」开关，可关闭小窗强制置顶（#273）。\n- 最近搜索保存上限由 20 条提高至 100 条，并纳入 WebDAV 多端双向同步（#278）。\n- 设置 › 外观 的「在主页显示模糊封面按钮」「模糊所有界面的封面」默认开启，「开屏自动模糊封面」默认设为「仅限制级」。\n- 普通用户新增「允许浏览发现与搜索」权限开关，关闭后隐藏发现页与搜索，仅可观看追剧和观看记录中的剧集；管理员可在剧集详情页直接「为其他用户追剧」（#285）。\n- Android 新增蓝牙鼠标与空中飞鼠右键及侧键返回支持，电视模式自动隐藏系统状态栏，电视模式播放页支持单击切换控制栏、双击暂停/播放与进度条点击拖动（#286）。\n- 新增英文界面，设置 › 外观 新增「语言」选项，可选跟随系统、简体中文或 English（开发快照，需实机验证）。\n- 优化多集合并与选集交互：画面格式一致、仅音频规格不同的分集自动统一音频后无损视频合并；手机与平板已下载剧集页新增编辑与非编辑态长按拖动连续拉选（#270）。\n- 设置新增「备份」分组，整合本地导入/导出备份并新增 WebDAV 云同步，支持多端自动双向合并追剧、追剧更新状态与观看记录，支持手动同步、覆盖同步及局域网扫码配置（#267）。\n- 播放器内新增「后台播放」开关，播放设置面板及桌面/平板控制栏均可直接开启或关闭（#282）。\n- 新增离线弹幕缓存功能，设置 › 下载 默认开启「下载时同时缓存弹幕」，已下载剧集页编辑模式支持批量补下或更新弹幕，本地播放时优先加载离线弹幕、未缓存时自动回落在线弹幕（#263）。\n- Android 安装包补齐 V1、V2、V3 签名。\n- Android 新增 ExoPlayer 播放内核并设为默认，支持单实例队列无感连播、加密视频实时解密及失败自动回退 mpv，可在 设置 › 播放 切换播放内核，同时移除无效的 mpv「硬解（修正偏蓝）」选项（#144、#240、#244）。\n- 新增 Linux x86_64 官方支持与 AppImage 打包，内置红果站源（#271，开发快照，需在 Linux 实机验证）。\n- 设置 › 外观 新增「发现页显示横幅卡片」开关，关闭后隐藏发现页顶部的继续观看与今日推荐横幅（#248）。\n- 模块 › 手动 新增「局域网传输安装」，支持同一局域网下扫码发送模块下载地址或上传本地 `.zip` 安装包，并在设备缺少系统文件管理器时给出中文提示（#239、#257）。\n- 电脑端设置新增「控制」分组，每个播放器功能支持双键位统一绑定键盘、滚轮与鼠标中键/侧键（全局不重复，含滚轮切集防连跳及恢复默认），并将老板键快捷键移入其中、摸鱼页改为老板键开关（#258）。\n- 升级 iOS 构建工具链至 Xcode 27（iOS 27 SDK）并补齐详情页与播放器水平安全区，适配 iPhone Duo（#236，开发快照，需实机验证）。\n- 发现页和搜索结果列表已看过的剧集标题显示为灰色（#227）。\n- 追剧新增新一季上线提醒，支持分季的站源后台检查新季并在追剧页「有更新」标出（#221，开发快照，需实机验证）。\n- Windows 记住主窗口的位置、大小和最大化状态，退出后重新打开时恢复（#265）。\n- 修复 Windows 关闭窗口时 FFmpeg 运行库提前卸载导致的退出异常（#265）。\n- 平板首页搜索改为与手机一致的搜索按钮，点击进入搜索页输入并显示搜索联想（#231）。\n- 修复 Windows 小窗切换下一集时控制栏自动弹出（#266）。\n- 修复老旧 Windows 电脑启动时提示 `libmpv-2.dll` 缺少 `vkGetPhysicalDeviceProperties2` 入口无法打开（#223，开发快照，需在老旧显卡机器实测）。\n\n版本 2.0.5+117。安装包内置红果站源，其余站源在 设置 › 站源 › 模块管理 的模块商店安装。\n\nAndroid：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *",
+      "ipas": [
+        {
+          "name": "guoapp-2.0.5+117-ios-unsigned.ipa",
+          "size": 34755551,
+          "url": "https://github.com/Xanerix/guoapp/releases/download/app-v2.0.5-117/guoapp-2.0.5%2B117-ios-unsigned.ipa",
+          "id": 813897335,
+          "updated_at": "2026-11-30T18:26:16Z",
+          "digest": "sha256:dcf5324eecc4563fa7f4db8bc5744b781698d63d78ccd97ab09d6b70b1222153"
+        }
+      ]
+    },
+    {
       "tag": "app-v2.0.4-116",
       "name": "小果影视 2.0.4+116",
       "pre": false,
@@ -1777,36 +1796,28 @@
           "digest": "sha256:9692aaa8689e416e5f8a5791682821730281fafb051fc7eaaac2562979d83cbf"
         }
       ]
-    },
-    {
-      "tag": "app-v0.2.77-87",
-      "name": "红果鉴 / 真果鉴 0.2.77+87",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-21",
-      "published_at": "2026-10-21T03:04:45Z",
-      "body": "更新内容：\n\n- 修复部分设备上红果播放、下载、剧集详情和推荐翻页一直提示「红果 App 接口未返回有效数据」：红果改用向官方注册的设备号，被拒绝时自动换一个新设备号重试（最多 3 次），能用的设备号会保留下来；注册失败时沿用原设备号，10 分钟内不再重复注册。接口偶发的空响应也会自动重试，不再直接报错。\n\n版本 0.2.77+87。两个版本功能相同，区别只在站源范围，按需选择：\n\n- 红果鉴 hongguojian：仅红果站源\n- 真果鉴 zhenguojian：全部站源\n\nAndroid：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：适用于较老的安卓设备，电视推荐使用此版本\n- *-x86_64.apk：适用于模拟器\n\niOS：\n- *-ios-unsigned.ipa：未签名 IPA，可用相关工具安装\n\nWindows：\n- *-windows-x64.zip：解压后运行 hongguojian.exe 或 zhenguojian.exe\n\n签名证书 SHA-256：f819175143d1bff5b06c9bfdb4c2f6001ae73077cc8e35ce2adb43bd3f9aed92\n",
-      "ipas": [
-        {
-          "name": "hongguojian-0.2.77+87-ios-unsigned.ipa",
-          "size": 30444431,
-          "url": "https://github.com/Xanerix/guoapp/releases/download/app-v0.2.77-87/hongguojian-0.2.77%2B87-ios-unsigned.ipa",
-          "id": 661188701,
-          "updated_at": "2026-10-21T03:04:39Z",
-          "digest": "sha256:f434b9e64354757b07ac8204c694aa2f20293288b509813a3788f0db4039543d"
-        },
-        {
-          "name": "zhenguojian-0.2.77+87-ios-unsigned.ipa",
-          "size": 30445617,
-          "url": "https://github.com/Xanerix/guoapp/releases/download/app-v0.2.77-87/zhenguojian-0.2.77%2B87-ios-unsigned.ipa",
-          "id": 661188875,
-          "updated_at": "2026-10-21T03:04:42Z",
-          "digest": "sha256:c94a5fc6ed1951b1be9985fbaae1361f6f5c3f1b435bc173399950501cb0a8bd"
-        }
-      ]
     }
   ],
   "Aidoku/Aidoku": [
+    {
+      "tag": "v0.9.1",
+      "name": "v0.9.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-30",
+      "published_at": "2026-11-30T19:57:32Z",
+      "body": "- Aidoku Year in Review 2026: check settings on December 1st!\r\n- More download options: download next unread 1, 5, or 10 chapters (@bcmeireles).\r\n- Improved source search: search installed sources by URL and alternate names.\r\n- Fixed webtoon reader incorrectly marking chapters as read.\r\n- Other small bug fixes and features: see [the website](https://aidoku.app/release-notes/) for a more complete list.",
+      "ipas": [
+        {
+          "name": "Aidoku.ipa",
+          "size": 15039389,
+          "url": "https://github.com/Aidoku/Aidoku/releases/download/v0.9.1/Aidoku.ipa",
+          "id": 814196707,
+          "updated_at": "2026-11-30T19:53:45Z",
+          "digest": "sha256:565497e095bbd7f37d437d3d78a9be2676cec9f9c9e9f6248b8a8d6f8868ff18"
+        }
+      ]
+    },
     {
       "tag": "v0.9-4",
       "name": "v0.9 (4)",
@@ -2223,25 +2234,6 @@
           "digest": null
         }
       ]
-    },
-    {
-      "tag": "v0.6.3",
-      "name": "v0.6.3",
-      "pre": false,
-      "draft": false,
-      "date": "2023-06-04",
-      "published_at": "2023-06-04T16:23:22Z",
-      "body": "- Fixed MAL tracker expiration\r\n- Fixed iCloud sync object duplication\r\n- Fixed incorrect unread badge count\r\n- Fixed library reader opening bug",
-      "ipas": [
-        {
-          "name": "Aidoku.ipa",
-          "size": 3309365,
-          "url": "https://github.com/Aidoku/Aidoku/releases/download/v0.6.3/Aidoku.ipa",
-          "id": 111129424,
-          "updated_at": "2023-06-03T16:48:41Z",
-          "digest": null
-        }
-      ]
     }
   ],
   "ARMSX2/ARMSX2": [
@@ -2519,6 +2511,16 @@
   ],
   "ARMSX2/ARMSX3": [
     {
+      "tag": "1.7.4",
+      "name": "ARMSX3 1.7.4 ",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-30",
+      "published_at": "2026-11-30T16:10:36Z",
+      "body": "# ARMSX3 1.7.4\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/cdbc716f-70c3-4ae3-b545-5a855476f8ee\" />\r\n\r\n## LLVM 23\r\nARMSX3's PPU and SPU recompilers now build their code with LLVM 23.1.3, the same version RPCS3 uses (@Megamouse, #19628, with a build fix from @RipleyTom).\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/bc669463-7652-4643-bb89-2a4c44973128\" />\r\n\r\n- **Better-tuned code on more phones:** LLVM 23 knows Cortex-A76, A77 and A78 cores for what they are, instead of planning their code like a 2015 Cortex-A57's. The recompiled code now fits how these cores really work, on phones such as the Snapdragon 855, 865 and 888, the Dimensity 1200 and the Google Tensor G1 and G2.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/0b6911c1-fe23-42a4-800d-8e9accb80f99\" />\r\n\r\n- **Snapdragon 8 Gen 2, 8 Gen 3 and more:** when a phone reports one of its small cores, ARMSX3 tunes for a Cortex-A78, and that now gets the same upgrade.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/7ec98454-11e0-436a-b5c8-187e332c4e1c\" />\r\n\r\n- **ARM's newest cores:** the C1 Ultra and C1 Premium in Dimensity 9500 phones, and the C1 Nano, get models of their own.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/e8915461-8958-42c9-a0ae-802d31e7cd12\" />\r\n\r\n- **In step with RPCS3:** RPCS3's recompiler fixes come over on the same LLVM they were made and tested on.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/f92d8d89-9ab7-455b-a66b-3a65012a2773\" />\r\n\r\n- **Your caches:** the first boot of each game after updating rebuilds its SPU cache once, so its SPU code gets all of this straight away. PPU caches carry over as they are.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/586ce23",
+      "ipas": []
+    },
+    {
       "tag": "1.7.3",
       "name": "ARMSX3 1.7.3 ",
       "pre": false,
@@ -2743,16 +2745,6 @@
       "published_at": "2026-10-29T22:25:40Z",
       "body": "# ARMSX3 1.5\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/38765cdb-b774-440a-9fe3-36e39356b508\" />\r\n\r\n## The new RSX, by @kd-11\r\n\r\n<img width=\"4000\" height=\"1848\" alt=\"image\" src=\"https://github.com/user-attachments/assets/f8dac8d6-7c25-44f6-a2df-6cffec58eb28\" />\r\n\r\nThe RSX is the PS3's graphics chip, and everything you see in a game goes through RPCS3's emulation of it. kd-11 has spent about two years redesigning that emulation from the ground up, and his rewrite landed in RPCS3 this week: 88 changes and more than 13,000 lines of code. ARMSX3 1.5 runs on it.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/85568ef9-8c18-4551-9418-5fec95afb205\" />\r\n\r\n### What changed\r\n\r\n- **One giant piece became clear separate parts.** Most of the RSX used to live in a single file that had collected years of unrelated code. It is now split the way the hardware works: one part reads the game's stream of graphics commands, one handles the display (frames, timing and the vblank signal games wait on), and one is the renderer that actually draws, on Vulkan or OpenGL.\r\n- **The PS3's side and the phone's side are kept apart.** What the game believes about its graphics chip is now stored separately from the real renderer doing the work. Each side can be understood, and fixed, without tangling up the other.\r\n- **The chip itself is modelled more faithfully.** The new core follows the RSX's own command processor, and kd-11 drew on the community's documentation of NVIDIA's hardware to take a lot of guesswork out of how it behaves.\r\n- **Games can keep more than one graphics context.** The hardware state and the software state are now separate, so several contexts can exist side by side, the way they can on a real PS3.\r\n- **It is built so the renderer can be swapped while a game runs.** On PC, RPCS3 uses this to switch between Vulkan and OpenGL mid-game, and to restart its renderer after a GPU driver ",
       "ipas": []
-    },
-    {
-      "tag": "1.4.2",
-      "name": "ARMSX3 1.4.2 ",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-28",
-      "published_at": "2026-10-28T16:39:36Z",
-      "body": "# ARMSX3 1.4.2\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/d4b5acd7-96d7-472a-bb55-11bf0e425d86\" />\r\n\r\n## Games\r\n\r\n- **Metal Gear Solid 4 plays without freezing at the start of Act 1**, on the disc and PSN releases.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/b6f9049d-5ebd-4983-b12d-f4e06b2e928f\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/d443ffc6-ab8b-4fe4-99ef-da4f2b104303\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/8589ce96-21ea-4851-a51c-f143108c7192\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/fa8c02a0-9a01-4f45-98b7-c4bdae980159\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/596c432e-795a-4307-a818-c9611488d852\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/3d378b9d-0f17-4281-b742-b733ccca8f60\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/f20b3cb2-d525-4f8e-91de-8bf3d8174748\" />\r\n\r\n## App\r\n\r\n- **APK size is about 10 MB lighter.**\r\n\r\n- The animated wave background in the game library now runs on Mali GPUs. done by @ygordreyer\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/bc99c24b-e91a-4a12-9845-0ea56794755a\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/a435c423-5ae8-4b91-847d-73243cd8ce06\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/9afe9339-afb9-4c94-abf9-c0f1605b4117\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/1abedb66-a69f-4346-9057-766e917b737a\" />\r\n\r\n<img width=\"3120\" height=\"1440\" alt=\"image\" src=\"https://github.com/user-attachments/",
-      "ipas": []
     }
   ],
   "Mak5er/AirCard-iOS": [
@@ -2855,6 +2847,25 @@
     }
   ],
   "laincat/Nekularity": [
+    {
+      "tag": "v0.4.10",
+      "name": "v0.4.10",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-30",
+      "published_at": "2026-11-30T21:17:40Z",
+      "body": "**Full Changelog**: https://github.com/laincat/Nekularity/compare/v0.4.9...v0.4.10",
+      "ipas": [
+        {
+          "name": "Nekularity.ipa",
+          "size": 35788080,
+          "url": "https://github.com/laincat/Nekularity/releases/download/v0.4.10/Nekularity.ipa",
+          "id": 814486272,
+          "updated_at": "2026-11-30T21:17:39Z",
+          "digest": "sha256:5f5e2e3b9b04748c3a07b8e21530aec2fab757af9a66fef2c902f9256fd781fb"
+        }
+      ]
+    },
     {
       "tag": "v0.4.9",
       "name": "v0.4.9",
@@ -3213,25 +3224,6 @@
           "id": 703496941,
           "updated_at": "2026-11-02T23:09:56Z",
           "digest": "sha256:af5cc588c970e796f971b21777724362c9beac53fcd91f66e805fddafa162ecf"
-        }
-      ]
-    },
-    {
-      "tag": "v0.3.0",
-      "name": "v0.3.0",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-02",
-      "published_at": "2026-11-02T21:43:23Z",
-      "body": "**Full Changelog**: https://github.com/laincat/Nekularity/compare/v0.2.9...v0.3.0",
-      "ipas": [
-        {
-          "name": "Nekularity.ipa",
-          "size": 29393130,
-          "url": "https://github.com/laincat/Nekularity/releases/download/v0.3.0/Nekularity.ipa",
-          "id": 703276175,
-          "updated_at": "2026-11-02T21:43:22Z",
-          "digest": "sha256:8100da3764346d13f53321562e26b53336273c52e9b50d171a0d6a2395284e36"
         }
       ]
     }
