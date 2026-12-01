@@ -1,6 +1,16 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "tv-v3.3.1",
+      "name": "HGhubX TV tv-v3.3.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-01",
+      "published_at": "2026-12-01T17:23:10Z",
+      "body": "# HGhubX TV tv-v3.3.1\n\n本次 Android TV 更新接入独立渠道的新版本检查与应用内下载安装，支持源声明的通用备选封面回退，并同步改进 MacCMS 订阅接口兼容性。\n\n## 新增与优化\n1. **自动检查与应用内下载安装（#363、#367）**：TV 端按独立发布渠道检测更新并在「设置 → 关于」提供按设备架构校验下载与安装。\n2. **通用多图床备选封面回退（#369、#370）**：TV 卡片、详情页与搜索页主封面加载失败时依次尝试源返回的备选地址，全部失败后显示「暂无封面」占位。\n\n## 修复\n1. **媒体空响应与 MacCMS 订阅接口兼容（#370、#371）**：媒体代理拒绝上游 2xx 空 body；MacCMS 适配器显式透传 `code != 1` 错误与网页拦截，并兼容单 `url=` 包装地址的参数编码合并。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.3.1_arm64.apk`、`HGhubX-TV_3.3.1_arm.apk`、`HGhubX-TV_3.3.1_x86_64.apk`（`com.hghubx.tv`，`versionCode=3003001`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书，从 `tv-v3.3.0`／`tv-v3.2.1` 直接覆盖安装可保留已导入视频源、本机片库、收藏、观看记录与启动 PIN。\n\n## 致谢\n- 感谢 @zxsos，以及建议与问题反馈者 `WENSHAO521`、`makisekurisu-jp`。\n\n## 验证\n- 本地 `make test-tv` 与 `node scripts/test-tv-remote.mjs` 通过；正式 TV APK 由 tag `tv-v3.3.1` 触发 TV Release workflow 构建并发布。\n",
+      "ipas": []
+    },
+    {
       "tag": "tv-v3.3.0",
       "name": "HGhubX TV tv-v3.3.0",
       "pre": false,
@@ -5672,6 +5682,25 @@
   ],
   "breeze-project-org/Breeze": [
     {
+      "tag": "v3.1.2",
+      "name": "Breeze v3.1.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-01",
+      "published_at": "2026-12-01T15:26:28Z",
+      "body": "## 📝 更新日志\n## [v3.1.2]\n\n### 功能更新\n\n- 手机端书架筛选新增「网格列数」设置，支持选择自动或固定每行 2 / 3 / 4 / 5 列\n- 阅读器章节选择弹窗支持点击遮罩关闭，手机端支持下滑关闭\n\n### 修复\n\n- 修复开启插件同步后导致同步失败的问题\n- 修复搜索图源选择与聚合搜索中仍显示已禁用插件的问题\n- 修复阅读器顶栏返回按钮缺失的问题\n- 修复平板端侧边导航栏未避开顶部状态栏安全区的问题\n- 修复底部安全区重复留白及插件商店、评论区底部背景未铺到底的问题\n- 修复漫画详情页元数据标签胶囊与可点击标签高度未对齐的问题\n\n### 优化\n\n- 移动端界面接入按屏幕尺寸自适应的字号、图标与控件尺度，改善观感与触控体验\n\n### ui调整\n\n- 统一首页、云收藏与书架的顶栏及下划线标签栏样式，并对调发现页顶部搜索与排序按钮位置\n\n\n---\n\n### 📦 推荐下载\n| 平台 | 下载链接 |\n| :--- | :--- |\n| **Windows** | [windows-installer-v3.1.2.exe](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.2/windows-installer-v3.1.2.exe) |\n| **macOS** | [Breeze-macOS-v3.1.2.dmg](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.2/Breeze-macOS-v3.1.2.dmg) |\n| **Android** | [app-arm64-v8a-release-v3.1.2.apk](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.2/app-arm64-v8a-release-v3.1.2.apk) |\n| **iOS** | [Breeze-iOS-v3.1.2.ipa](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.2/Breeze-iOS-v3.1.2.ipa) |\n| **Linux** | [breeze-v3.1.2.flatpak](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.2/breeze-v3.1.2.flatpak) |\n| **Linux (DEB)** | [breeze_3.1.2_amd64-v3.1.2.deb](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.2/breeze_3.1.2_amd64-v3.1.2.deb) |\n| **HarmonyOS** | [Breeze-ohos-arm64-v3.1.2.hap](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.2/Breeze-ohos-arm64-v3.1.2.hap) |\n\n> 💡 **不知道该下载哪个文件？**\n> 请查看 [详细安装指南](https://github.com/breeze-project-org/Breeze#-%E5%A6%82%E4%BD%95%E5%AE%89%E8%A3%85)。\n",
+      "ipas": [
+        {
+          "name": "Breeze-iOS-v3.1.2.ipa",
+          "size": 27840901,
+          "url": "https://github.com/breeze-project-org/Breeze/releases/download/v3.1.2/Breeze-iOS-v3.1.2.ipa",
+          "id": 818003931,
+          "updated_at": "2026-12-01T15:26:27Z",
+          "digest": "sha256:d1d2189c8331a9e2d5173e9b94708a9080afc982ecbdf5a7ae93e76cd31348f3"
+        }
+      ]
+    },
+    {
       "tag": "v3.1.1",
       "name": "Breeze v3.1.1",
       "pre": false,
@@ -6020,25 +6049,6 @@
           "id": 482403544,
           "updated_at": "2026-07-19T13:14:37Z",
           "digest": "sha256:80222887db5ceadae8c2f1529a8b85ca6e8e5b055b3decd43ab303336ed6ad65"
-        }
-      ]
-    },
-    {
-      "tag": "v3.0.21",
-      "name": "Breeze v3.0.21",
-      "pre": false,
-      "draft": false,
-      "date": "2026-07-12",
-      "published_at": "2026-07-12T10:36:22Z",
-      "body": "## 📝 更新日志\n## [v3.0.21]\n\n### 功能更新\n\n- 添加下载漫画导出后再次导入的功能（注：从此版本开始导出的漫画才可导入）\n- 添加追更功能\n\n### 优化\n\n- 优化阅读历史历史显示\n- 优化部分ui显示效果\n- 优化导入导出逻辑\n- 优化插件初始化逻辑，降低初始化等待时间\n\n### 修复\n\n- 修复windows下如果在最小化时关闭软件，下次开启软件时，无法正常显示的问题\n- 修复部分情况下插件名称显示错误的问题\n- 修复部分漫画因名称过长导致无法导出的问题\n\n### 杂项\n\n- 添加i18n支持\n\n---\n\n### 📦 推荐下载\n| 平台 | 下载链接 |\n| :--- | :--- |\n| **Windows** | [windows-installer-v3.0.21.exe](https://github.com/deretame/Breeze/releases/download/v3.0.21/windows-installer-v3.0.21.exe) |\n| **macOS** | [Breeze-macOS-v3.0.21.dmg](https://github.com/deretame/Breeze/releases/download/v3.0.21/Breeze-macOS-v3.0.21.dmg) |\n| **Android** | [app-arm64-v8a-release-v3.0.21.apk](https://github.com/deretame/Breeze/releases/download/v3.0.21/app-arm64-v8a-release-v3.0.21.apk) |\n| **iOS** | [Breeze-iOS-v3.0.21.ipa](https://github.com/deretame/Breeze/releases/download/v3.0.21/Breeze-iOS-v3.0.21.ipa) |\n| **Linux** | [breeze-v3.0.21.flatpak](https://github.com/deretame/Breeze/releases/download/v3.0.21/breeze-v3.0.21.flatpak) |\n\n> 💡 **不知道该下载哪个文件？**\n> 请查看 [详细安装指南](https://github.com/deretame/Breeze#-%E5%A6%82%E4%BD%95%E5%AE%89%E8%A3%85)。\n",
-      "ipas": [
-        {
-          "name": "Breeze-iOS-v3.0.21.ipa",
-          "size": 23687347,
-          "url": "https://github.com/breeze-project-org/Breeze/releases/download/v3.0.21/Breeze-iOS-v3.0.21.ipa",
-          "id": 474313207,
-          "updated_at": "2026-07-12T10:36:21Z",
-          "digest": "sha256:ffd6b01703739896dfd0300df85ca3e48c805a3fd68a28226671d93dd4d3bf7d"
         }
       ]
     }
