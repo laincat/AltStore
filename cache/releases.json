@@ -1,6 +1,44 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "test-pre",
+      "name": "HGhubX Test Preview (104bfc7)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-11-26",
+      "published_at": "2026-11-26T15:05:45Z",
+      "body": "# HGhubX Test Preview\n\n基于 `main`（`e9e3ae5`）自动合成的全平台预览构建（更新时间：`2026-12-02T11:58:21Z`，测试提交：`104bfc7`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（1）\n1. #381 chore(release): prepare 3.3.2（@zxsos，`16c870b`）\n",
+      "ipas": [
+        {
+          "name": "HGhubX_3.3.2_ios.ipa",
+          "size": 5673580,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.3.2_ios.ipa",
+          "id": 822095225,
+          "updated_at": "2026-12-02T12:13:16Z",
+          "digest": "sha256:c3cc92741895fc3dac72ffc4ea24c205f5adb20ecc2965ae490d3e72b09f92fd"
+        }
+      ]
+    },
+    {
+      "tag": "v3.3.1",
+      "name": "v3.3.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T02:53:45Z",
+      "body": "# HGhubX v3.3.1\n\n本版本新增并完善桌面／Android 应用内更新下载与安装能力，接入源声明的通用备选封面回退，改进 MacCMS 订阅接口报错与包装地址兼容，并统一 v1 视频源开发工具包与清理反馈入口。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版。\n\n## 新增与优化\n1. **自动检查与桌面／Android 应用内更新（#363、#367）**：发现正式版更新时在「设置 → 更新与关于」提示，不打断播放；桌面安装版（Windows NSIS、macOS、Linux DEB／RPM）与 Android 按平台架构校验安装包后交由系统安装，Windows 便携版及 iOS／HarmonyOS 自签包维持原有安装方式。\n2. **通用多图床备选封面回退（#369、#370）**：视频源可在列表、详情、排行、帖子与专题返回可选 `cover_fallbacks`；主封面加载失败时自动依次尝试备选地址，全部失败再回退「HG」占位，客户端不硬编码任何站点域名。\n3. **统一 v1 视频源插件开发工具包（#368）**：在 `sdk/source-plugin/v1`、`docs/source-plugins/` 与 `scripts/pack-source.mjs` 统一 v1 接口类型、文档及预检／验签流程。\n4. **调整反馈入口（#366）**：移除应用内 TG 反馈群链接，「导入视频源」保留 GitHub Issues 入口，「关于 HGhubX」保留项目仓库入口。\n\n## 修复\n1. **媒体空响应未在解密前拒绝（#369、#370）**：媒体代理在判定／解密前拒绝上游 2xx 空 body，避免空白响应落入解密路径而阻断备选封面回退。\n2. **MacCMS 搜索吞错及 `url=` 包装地址拼参失效（#371）**：修复上游返回 `code != 1`（如禁止关键词搜索）或风控网页时误显示「没有找到相关内容」的问题；修复单 `url=` 包装地址外层直拼 `&ac=` 导致的 404 错误。\n3. **修复 HarmonyOS 预览打包依赖冲突（#367）**：在鸿蒙临时构建配置中剥离桌面更新插件及依赖。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包和便携压缩包；macOS 提供 Universal DMG；Linux 提供 amd64 `.deb` 与 x86_64 `.rpm`。\n- Android 提供按 `arm64`、`arm`、`x86_64` 分包的签名 APK，`versionCode=3003001`。从标准版 `v3.2.1`／`v3.3.0` 同签名覆盖安装即可保留原有视频源、收藏、观看记录与偏好设置。\n- iOS 的 IPA 与 HarmonyOS 的 HAP 仍需自行重签／签名后安装；Android TV 版随 `tv-v3.3.1` 独立发布。\n\n## 致谢\n- 感谢 @zxsos，以及建议与问题反馈者 `WENSHAO521`、`makisekurisu-jp`。\n\n## 验证\n- 本地 `make check`（`cargo test --lib`、`pnpm build`、i18n、文档链接、体积预算、版本同步与纯壳检查）、`pnpm test:smoke` 通过；正式各平台安装包由 tag `v3.3.1` 触发 Release workflow 构建并发布。\n",
+      "ipas": [
+        {
+          "name": "HGhubX_3.3.1_ios.ipa",
+          "size": 5353722,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.3.1/HGhubX_3.3.1_ios.ipa",
+          "id": 820334323,
+          "updated_at": "2026-12-02T02:53:44Z",
+          "digest": "sha256:47bee6d11fdb6d1c3c15ede2f6edf9c0d45d10bd890f00395785fe7c90044b3a"
+        }
+      ]
+    },
+    {
       "tag": "tv-v3.3.1",
       "name": "HGhubX TV tv-v3.3.1",
       "pre": false,
@@ -19,25 +57,6 @@
       "published_at": "2026-12-01T03:47:31Z",
       "body": "# HGhubX TV tv-v3.3.0\n\n这次 Android TV 更新精简了导入、设置和应用内更新提示，并修正已安装视频源的测试结果。\n\n## 新增与优化\n1. **导入与设置文案精简（#352）**：「导入视频源」去掉重复标题，保留「试用离线示例源」按钮。「设置 → 播放偏好」的「OLED 防烧屏」去掉副标题，待机保护行为不变；「画面边距」中的「使用系统字体」仅说明开启后的效果。\n2. **应用内更新提示更简洁（#352）**：「设置 → 关于」不再展示无操作时的说明卡片，仍显示检查状态、下载进度、安装提示和错误。更新包完整性验证及覆盖安装流程不变。\n\n## 修复\n1. **单个视频源的测试结果更准确（#348）**：「设置 → 视频源 → 测试」按被测试视频源自身的配置检测，不借用当前线路或登录会话。返回格式缺少条目列表时显示测试失败，不再误报通过。\n\n## 安装与兼容提示\n- Android TV 按 ABI 提供 `HGhubX-TV_3.3.0_arm64.apk`、`HGhubX-TV_3.3.0_arm.apk`、`HGhubX-TV_3.3.0_x86_64.apk`，应用包名为 `com.hghubx.tv`，`versionCode=3003000`。\n- 沿用与现有 TV 版相同的签名证书。从 `tv-v3.2.1` 选择匹配设备架构的 APK 覆盖安装即可，保留已导入的视频源、本机片库、收藏、观看记录、启动 PIN 与偏好设置。\n\n## 致谢\n- 感谢 @zxsos，以及视频源管理建议反馈者 `enjue`。\n\n## 验证\n- [主线 TV CI #46520431871](https://github.com/zxsos/HGhubX/actions/runs/46520431871)：TV 前端构建与浏览器遥控器验收通过。\n- [TV 预览打包 #46512010307](https://github.com/zxsos/HGhubX/actions/runs/46512010307)：`arm`、`arm64`、`x86_64` 三种架构签名打包通过。以上为预览及自动化验证，未记录本轮电视实机回归。\n",
       "ipas": []
-    },
-    {
-      "tag": "test-pre",
-      "name": "HGhubX Test Preview (f64bb75)",
-      "pre": true,
-      "draft": false,
-      "date": "2026-11-26",
-      "published_at": "2026-11-26T15:05:45Z",
-      "body": "# HGhubX Test Preview\n\n基于 `main`（`7471131`）自动合成的全平台预览构建（更新时间：`2026-12-01T13:25:23Z`，测试提交：`f64bb75`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（3）\n1. #366 fix(ui): remove the Telegram feedback group links（@zxsos，`270d6f3`）\n2. #367 feat(updater): check for new releases and install verified android updates（@zxsos，`6ae99a5`）\n3. #368 feat(source): unify the v1 plugin development toolkit（@zxsos，`6b13a9b`）\n",
-      "ipas": [
-        {
-          "name": "HGhubX_3.3.0_ios.ipa",
-          "size": 5577631,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.3.0_ios.ipa",
-          "id": 817598248,
-          "updated_at": "2026-12-01T13:42:15Z",
-          "digest": "sha256:94b7d9de3a566b86a7883467ed6ae3287c5b6eb08017ab045e607e82c2abee23"
-        }
-      ]
     },
     {
       "tag": "v3.3.0",
@@ -1362,6 +1381,35 @@
   ],
   "Xanerix/guoapp": [
     {
+      "tag": "app-v2.0.6-118",
+      "name": "小果影视 2.0.6+118",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T03:56:28Z",
+      "body": "更新内容：\n\n- 修复 Android 使用 ExoPlayer 播放视频时自动息屏的问题。\n- 修复 Android ExoPlayer 在部分设备上将视频误判为纯音频仅显示封面、视频轨无法解码或未渲染画面时未自动回退 mpv，以及软解竖屏视频右侧出现绿边的问题（#292）。\n- Android 与 iOS 英文界面下新增「翻译站源内容」开关，使用 ML Kit 设备端翻译在标题和简介下方显示英文，iOS 最低版本升至 15.5（#291，iOS 为开发快照，需在 iOS 实机验证）。\n- 修复英文界面列表分隔符、站源安装失败信息冒号和备份恢复说明句间缺少空格（#291）。\n\n版本 2.0.6+118。安装包内置红果站源，其余站源在 设置 › 站源 › 模块管理 的模块商店安装。\n\nAndroid：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：适用于较老的安卓设备，电视推荐使用此版本\n- *-x86_64.apk：适用于模拟器\n\niOS：\n- *-ios-unsigned.ipa：未签名 IPA，可用相关工具安装\n\nWindows：\n- *-windows-x64-setup.exe：安装包，默认安装到当前用户，无需管理员权限；安装时可改为所有用户\n- *-windows-x64.zip：便携版，解压后运行 guoapp.exe；设置、记录、海报缓存和默认下载都保存在程序旁的 userdata 目录，升级时把旧版的 userdata 目录复制过来即可\n\nmacOS：\n- *-macos-universal.dmg：适用于 macOS 12 及以上的 Apple 芯片和 Intel 电脑，打开后拖入 Applications；未经公证，首次打开前在终端执行 xattr -dr com.apple.quarantine /Applications/小果影视.app\n\nLinux：\n- *-linux-x86_64.AppImage：适用于 x86_64 Linux 桌面（glibc 2.35 及以上），赋予执行权限（chmod +x）后运行\n\nAndroid 签名证书 SHA-256：39ead05821dda5e60c820919eadac0f396edfd4bbf81f764f1d4a12bca889207\n",
+      "ipas": [
+        {
+          "name": "guoapp-2.0.6+118-ios-unsigned.ipa",
+          "size": 49682434,
+          "url": "https://github.com/Xanerix/guoapp/releases/download/app-v2.0.6-118/guoapp-2.0.6%2B118-ios-unsigned.ipa",
+          "id": 820505545,
+          "updated_at": "2026-12-02T03:56:22Z",
+          "digest": "sha256:01847b326afe3a51fc07436e7db231076c40de4f85cc594081e752a7e9ddf08b"
+        }
+      ]
+    },
+    {
+      "tag": "ios-native-deps",
+      "name": "iOS 构建依赖镜像",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T03:44:05Z",
+      "body": "iOS 构建用的原生依赖镜像，不是应用发布。\n- mpv-ios-arm64-v0.6.0-20261130.tar.gz：基于 libmpv-darwin-build v0.6.0（mpv 0.36.0 + guoapp-ios-pixelbuffer 补丁），由 Xcode 27.1（iPhoneOS27.1.sdk）配合 media_kit_libs_ios_video 1.1.4 编译，SHA256 69798fba745b968dec09ba21c14c7b2081d3f877b0004da9621694431abddd2d",
+      "ipas": []
+    },
+    {
       "tag": "app-v2.0.5-117",
       "name": "小果影视 2.0.5+117",
       "pre": false,
@@ -1779,60 +1827,6 @@
           "id": 688206108,
           "updated_at": "2026-10-29T10:39:49Z",
           "digest": "sha256:162c656e1366c29799217e96f1b0ff53cd03c97a03c0b0b9962c9dd4810a92f4"
-        }
-      ]
-    },
-    {
-      "tag": "app-v1.0.0-100",
-      "name": "红果鉴 / 真果鉴 1.0.0+100",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-27",
-      "published_at": "2026-10-27T08:37:49Z",
-      "body": "更新内容：\n\n界面整体重建，手机、平板、电脑和电视分别适配。\n\n### 界面与导航\n- 新主题：跟随系统取色（Android 12 及以上跟随壁纸，Windows 跟随强调色）或 6 个预设色板，浅色 / 深色 / 跟随系统照旧；主题色随备份导出。\n- 导航改为发现 / 追剧 / 我的：手机用底栏，平板和电脑用侧栏（可展开或收起，会记住选择），电视用顶部 Tab；宽屏的子页面在侧栏右侧打开。\n- 界面模式分自动识别、电视、手机、平板、窗口（只有电脑提供）；手动选定后不再随窗口宽度切换。电视模式强制横屏，手机模式锁定竖屏（iPhone 上为开发快照，未在设备上验证）。\n- 焦点导航只在电视端启用：按钮获焦放大加描边，长条只显示描边，外框在元素之间平滑移动；电视页面边距统一，避免被过扫描切掉，不再显示屏幕返回按钮。手机、平板和电脑不再显示焦点外框。\n- 新应用图标：Android 改为自适应图标，支持主题图标；电视桌面横幅改为浅色底。\n\n### 发现与搜索\n- 站源切换放在站源名旁边；分类用文字 Tab：推荐 / 全部 / 各榜单 / 各题材。榜单并入分类，封面标出名次，不再显示热度。\n- 第一个 Tab 顶部有大卡片，显示本站源最近看过的剧或推荐的第一部。\n- 滑到底部自动加载下一页；下拉或点「刷新」重新拉取当前分类，不再触发整库更新。\n- 修复剧库缓存越积越大，最后提示「剧库超过本地保存上限」、无法继续加载：每个分类的缓存最多保留前 5000 部，旧版整库更新留下的大缓存会自动缩减。\n- 红果推荐改用「找剧」混排流，每次加载约 12 部；红果题材改用红果 App 的题材筛选。\n- 新搜索页：只搜当前站源，保留最近搜索，红果有输入联想；黄豆和黄果的三个入口只能搜本机缓存。\n\n### 详情\n- 封面模糊作底，显示集数、完结状态、分类、播放量、标签和简介；选集每组 30 集，打开时落在续播那一集，看过的集变浅，VIP 集有标记。\n- 平板和电脑分左右两栏；电视一屏放下，左栏是信息和按钮，右栏是 6 列选集。\n- 打开详情页时在后台预先缓冲续播那一集，点「继续播放」立即开始。\n- 红果多季切换和站源诊断入口暂未恢复。\n\n### 播放\n- 电脑：左边视频、右边选集栏，可宽屏、全屏；鼠标悬停弹出清晰度、倍速、音量；支持空格、Enter、方向键、M 等快捷键。\n- 手机竖屏视频：沉浸式，上下翻页切集；长按画面打开「播放设置」，长按左侧 2 倍速，可锁定。\n- 手机横屏视频：竖着拿时视频在上、简介 / 选集在下，转成横屏自动全屏；双击两侧快退 / 快进，长按 2 倍速。\n- 平板：横着拿同电脑，竖着拿同手机，全屏期间锁定横屏。\n- 电视：播控浮在画面上，隐藏时按左右键快退 / 快进 10 秒；返回键依次关闭选项、收起播控、退出。换集回详情页选。\n- 选集栏可多选下载（点选或拖选）；下一集提前缓冲，翻页和自动连播直接接上；倍速、清晰度和弹幕开关会记住。\n- 画中画和画质增强暂不提供。\n\n### 追剧与观看记录\n- 追剧只分追和不追，旧版的想看 / 在看 / 已看不再使用。追剧按钮在详情页和播放页（电视播放页没有）。\n- 追剧页：有新集的剧排在「有更新」，标出「N 集更新」；可搜索、按站源筛选、多选取消追剧。后台每 30 分钟检查一批未完结的追剧。\n- 观看记录页：按今天 / 昨天 / 更早分段；可搜索、按站源筛选，可多选删除，「清空」只清当前列出的记录。\n- 「我的」页：用户卡、最近观看、下载概况和设置入口；底栏 / 侧栏的「我的」图标显示正在下载的集数。\n\n### 下载\n- 下载页分「下载中」「已下载」：单集可暂停、继续、重试，也可全部暂停 / 全部继续，或多选取消；「已下载」按剧显示，点进去可播放、删除、补齐缺集。\n- 详情页「下载选集」打开选集页，可点选、拖选或全选。\n- 每集下载完自动转成普通 mp4（红果先解密，m3u8 合成一个文件），保存为「下载目录 / 剧名 / 第 N 集.mp4」，可以直接拷出使用；转换失败可单独重试。Android 切到后台时，会等转换完成再退出。旧版下载的分集保持原样。\n- 关闭站源时暂停它的下载，重新开启后要手动继续。\n- 修复 Windows 上下载目录不能迁到其他盘，提示「新目录不能与原下载目录互相包含」。\n- 电视端不再提供下载入口。\n\n### 设置与用户\n- 设置分外观、播放、下载、站源、代理、用户、关于、诊断 8 组；宽屏和电视左右分栏，改动立即保存；没有权限的项置灰并注明原因，不再隐藏。\n- 「播放」组：默认倍速和默认清晰度（与播放器同步），解码方式可选默认 / 硬解 / 软解；Android 上有兼容渲染模式。\n- 站源管理改为一层列表，11 个站源各有一个开关，只有管理员能改；红果鉴不显",
-      "ipas": [
-        {
-          "name": "hongguojian-1.0.0+100-ios-unsigned.ipa",
-          "size": 29955552,
-          "url": "https://github.com/Xanerix/guoapp/releases/download/app-v1.0.0-100/hongguojian-1.0.0%2B100-ios-unsigned.ipa",
-          "id": 680966315,
-          "updated_at": "2026-10-27T08:37:41Z",
-          "digest": "sha256:f46cec2ecd49eff0167044d85686751d95c4f43edf6ca46e6e7bf65b82636015"
-        },
-        {
-          "name": "zhenguojian-1.0.0+100-ios-unsigned.ipa",
-          "size": 29959729,
-          "url": "https://github.com/Xanerix/guoapp/releases/download/app-v1.0.0-100/zhenguojian-1.0.0%2B100-ios-unsigned.ipa",
-          "id": 680966395,
-          "updated_at": "2026-10-27T08:37:43Z",
-          "digest": "sha256:4653061ce16d6da51a8173a22695e0758ab4289137a5a2cf81e69109c83c677e"
-        }
-      ]
-    },
-    {
-      "tag": "app-v0.2.78-88",
-      "name": "红果鉴 / 真果鉴 0.2.78+88",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-21",
-      "published_at": "2026-10-21T08:42:02Z",
-      "body": "更新内容：\n\n- 修复红果播放、下载、剧集详情和推荐翻页全部提示「红果 App 接口未返回有效数据」，0.2.77 的换号也无效。原因是红果开始校验请求签名，播放签名现已补全设备号、授权号和机型信息。0.2.77 加入的设备号注册和被拒换号不再使用。\n\n版本 0.2.78+88。两个版本功能相同，区别只在站源范围，按需选择：\n\n- 红果鉴 hongguojian：仅红果站源\n- 真果鉴 zhenguojian：全部站源\n\nAndroid：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：适用于较老的安卓设备，电视推荐使用此版本\n- *-x86_64.apk：适用于模拟器\n\niOS：\n- *-ios-unsigned.ipa：未签名 IPA，可用相关工具安装\n\nWindows：\n- *-windows-x64.zip：解压后运行 hongguojian.exe 或 zhenguojian.exe\n\n签名证书 SHA-256：f819175143d1bff5b06c9bfdb4c2f6001ae73077cc8e35ce2adb43bd3f9aed92\n",
-      "ipas": [
-        {
-          "name": "hongguojian-0.2.78+88-ios-unsigned.ipa",
-          "size": 30437890,
-          "url": "https://github.com/Xanerix/guoapp/releases/download/app-v0.2.78-88/hongguojian-0.2.78%2B88-ios-unsigned.ipa",
-          "id": 661879962,
-          "updated_at": "2026-10-21T08:41:58Z",
-          "digest": "sha256:5d1b64b16c7880b8be0f0454383d210c39d02ec7583d1693fca4a874a67876bf"
-        },
-        {
-          "name": "zhenguojian-0.2.78+88-ios-unsigned.ipa",
-          "size": 30439074,
-          "url": "https://github.com/Xanerix/guoapp/releases/download/app-v0.2.78-88/zhenguojian-0.2.78%2B88-ios-unsigned.ipa",
-          "id": 661880055,
-          "updated_at": "2026-10-21T08:41:59Z",
-          "digest": "sha256:9692aaa8689e416e5f8a5791682821730281fafb051fc7eaaac2562979d83cbf"
         }
       ]
     }
@@ -2277,6 +2271,35 @@
   ],
   "ARMSX2/ARMSX2": [
     {
+      "tag": "3.0.1",
+      "name": "ARMSX2 3.0.1 ",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T04:42:22Z",
+      "body": "# ARMSX2 3.0.1\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/3af6964f-d0f6-4d39-83bd-ace89b875ee2\" />\r\n\r\nWhat's new:\r\n\r\nPS2 Mode can delete the songs and videos you imported, and the pause menu pauses a game from its very first moment.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/32f4209e-f66d-4574-a325-a344854083a9\" />\r\n\r\n## New\r\n\r\n**Delete songs and videos in PS2 Mode.** Press Triangle on a CD of imported songs, on one of its tracks, or on an imported video, and choose Delete. Songs and videos in folders you added stay on your device: Remove Folder takes the folder off the list. done by @jpolo1224\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/561e28e5-d1f1-4504-b6ef-359b6417750f\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/621cb3ab-b1f3-4bd4-aac4-89aae2eb5e26\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/3899488e-9432-4c17-abbf-ba4c1f0b651c\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/0242eaef-0a94-4b65-8c42-acd1b66ff6e5\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/46d0d35d-83c9-42ae-adf8-7e83fbb58e7f\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/8b474c9d-629f-4f4c-9921-7bfe6a2cf7b9\" />\r\n\r\n## Fixed\r\n\r\n**Pausing as a game starts.** The pause menu pauses a game even the moment it starts, and switching apps while a game is starting leaves it paused. done by @jpolo1224\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/44c4c76a-a9cc-47c0-89d6-2a72d8c285cd\" />\r\n\r\n**Notifications behind the pause menu.** RetroAchievements notifications wait while a game is paused and carry on when it resumes, so the paused game shows c",
+      "ipas": []
+    },
+    {
+      "tag": "nightly-20261202",
+      "name": "ARMSX2 nightly 20261202 (b97f4f1e49)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T05:17:33Z",
+      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- OSD: ARMSX2 3.0 on Android\n- Android: a pause asked for while a game boots is kept\n- Android: notifications wait while the game is paused\n- PS2 Mode: Delete for imported songs and videos\n- About: the licenses test counts FFmpeg's entry\n- About: FFmpeg in the third-party licenses\n- Controller Preview: the readings beside the pad on a wide screen\n- Controller Preview: a screen of its own, from Settings > Controls and the quick menu\n- Controller Preview: PS2 Mode's page fits on one screen\n- PS2 Mode: Icon in the in-game menu, under Transparent\n- PS2 Mode: the saves' icons carry on under a save's Information; an album's stand-in room in its colour\n- Controller Preview: holding B leaves PS2 Mode's page; the hold counts the button mapped to Circle\n- PS2 Mode: an album opens without a flash of black\n- Icons: an icon loaded once is kept a while, so one drawn again shows at",
+      "ipas": [
+        {
+          "name": "ARMSX2-nightly-20261202-b97f4f1e49-iOS-arm64.ipa",
+          "size": 41401936,
+          "url": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261202/ARMSX2-nightly-20261202-b97f4f1e49-iOS-arm64.ipa",
+          "id": 820912508,
+          "updated_at": "2026-12-02T06:19:37Z",
+          "digest": "sha256:3da92413381abfefa405e289a074b0908f61924250562bb0681d9d88e82aa698"
+        }
+      ]
+    },
+    {
       "tag": "3.0",
       "name": "ARMSX2 3.0",
       "pre": false,
@@ -2431,33 +2454,6 @@
       ]
     },
     {
-      "tag": "nightly-20261122",
-      "name": "ARMSX2 nightly 20261122 (6370337611)",
-      "pre": true,
-      "draft": false,
-      "date": "2026-11-22",
-      "published_at": "2026-11-22T06:28:24Z",
-      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- Android: describe what applyPadButton does with p_range\n- Android: drop unchanged USB pad reports on the reader thread\n- Android: rumble for a DualShock 3 under the USB takeover\n- Android: keep a DualShock 3 button pressed while its pressure reads 0\n- Android: native DualShock 3 button pressure over USB\n- Linux arm64: pad shared structures to 128 bytes, warn only on a smaller line\n- tests: drop host_page_test, its tests already run in common_test and recompiler_tests\n- Linux arm64: detect host page geometry at runtime\n- iOS: stop SettingsStore's init from starting GameSession\n- iOS: move the DEV9 settings into SettingsStore.Network\n- iOS: move the controller settings into SettingsStore.Controller\n- iOS: move the appearance preferences into SettingsStore.Appearance\n- iOS: make the setting descriptors static tables in their domain files\n- iOS: move the types and rang",
-      "ipas": [
-        {
-          "name": "ARMSX2-nightly-20261122-6370337611-iOS-arm64.ipa",
-          "size": 40930252,
-          "url": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261122/ARMSX2-nightly-20261122-6370337611-iOS-arm64.ipa",
-          "id": 780811276,
-          "updated_at": "2026-11-22T23:27:30Z",
-          "digest": "sha256:0dc77a3a9a287670c1b3230e1b9d5b4745262971765b1a3dd6bc58d9bdacac50"
-        },
-        {
-          "name": "ARMSX2-nightly-20261122-c9b6e89f34-iOS-arm64.ipa",
-          "size": 40934970,
-          "url": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261122/ARMSX2-nightly-20261122-c9b6e89f34-iOS-arm64.ipa",
-          "id": 779765803,
-          "updated_at": "2026-11-22T16:56:57Z",
-          "digest": "sha256:81e1c3a772a38e27a9d524102d80c21d1e0659067675ccaa8569fc7ab0c1b4b9"
-        }
-      ]
-    },
-    {
       "tag": "2.9.5",
       "name": "ARMSX2 2.9.5 ",
       "pre": false,
@@ -2536,19 +2532,28 @@
       "published_at": "2026-10-11T17:16:38Z",
       "body": "# ARMSX2 2.8.3\r\n\r\nWhat's new: \r\n\r\n## MaliSX2 for Mali GPUs\r\n\r\nMaliSX2 is a Vulkan driver for Mali GPUs that @bmdhacks built for ARMSX2. In 2.8.2 it was offered only on the Mali-G615 and G715, under its old name, libmali. Now it also covers the Mali-G57, G68, G77 and G78 (including the G78AE), which a lot of handhelds use, the Anbernic RG 476H among them.\r\n\r\n<img width=\"2340\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/884734d3-d2b8-4651-a87c-1149d34c2c9b\" />\r\n\r\nWhat it does for a game: on @DIB1998 Mali G57, Ace Combat 4 and Ace Combat 5 were unplayable on the stock driver. With ARMSX2's driver MaliSX2 0.1.4 both run at full speed, as well as many other games that previously did not.\r\n\r\n<img width=\"2340\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/80fd3194-a831-4603-890f-e7e5fa296d0d\" />\r\n\r\n<img width=\"2340\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/543d4a85-83ec-4a17-b71c-7287369441b0\" />\r\n\r\nOn those GPUs:\r\n- The GPU driver list (Renderer settings, or the in-game menu) offers MaliSX2 to download.\r\n- Auto now picks Vulkan.\r\n- If Vulkan ends up on Arm's driver instead, a notice tells you to get MaliSX2.\r\n- With MaliSX2 loaded, several Mali workarounds are switched off, since it doesn't need them.\r\n\r\nMaliSX2 needs a fairly recent Mali kernel driver. On an older one it can't load, and the game runs on Arm's driver instead. done by @bmdhacks\r\n\r\n<img width=\"2340\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/35c42fec-e3bf-411d-a931-d4c0f81e689a\" />\r\n\r\n<img width=\"2340\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/915a73a0-04e3-46d5-91b4-c95bf3a5050e\" />\r\n\r\n<img width=\"2340\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/a378ff23-8b03-4e8c-a1c3-34b03fefc0d7\" />\r\n\r\n<img width=\"2340\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/a8464a7c-7612-4dd8-9e85-4570dbd975c0\" />\r\n\r\n<i",
       "ipas": []
-    },
-    {
-      "tag": "2.8.2",
-      "name": "ARMSX2 2.8.2 ",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-07",
-      "published_at": "2026-10-07T00:57:22Z",
-      "body": "# ARMSX2 2.8.2\r\n\r\nWhat's new:\r\n\r\n**Texture upscaling.** RAISR filters sharpen game textures while you play. The upscaling happens in the background, so textures sharpen a moment after they first show up. Use RAISR 2x for most games, or RAISR 4x if you play at a high internal resolution. You'll find it in All Settings > Renderer, and in the quick menu right under the internal resolution. It works on Vulkan and OpenGL, and if a game has a texture pack loaded, the pack wins. done by @bmdhacks\r\n\r\n<img width=\"774\" height=\"725\" alt=\"image\" src=\"https://github.com/user-attachments/assets/b78cce3f-237c-4a1e-b93b-7e94e6f58b51\" />\r\n\r\n<img width=\"774\" height=\"725\" alt=\"image\" src=\"https://github.com/user-attachments/assets/c01c01e3-1ed7-43cb-a8f5-11423c8b8882\" />\r\n\r\n<img width=\"1669\" height=\"1214\" alt=\"image\" src=\"https://github.com/user-attachments/assets/67a28834-1342-4e94-b2d9-b9e63996d025\" />\r\n\r\n<img width=\"1669\" height=\"1214\" alt=\"image\" src=\"https://github.com/user-attachments/assets/3ec279da-da50-4f08-9d95-83bfaaf91281\" />\r\n\r\n**Two controllers, one player.** In Controls > Player & Rumble you can set your handheld's built-in controls and a Bluetooth controller both to Player 1, and both will work at the same time. Dock to a TV and keep playing without changing anything. Rumble goes to whichever one you used last. done by @jpolo1224\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/c9025a11-c5f0-4bc1-9769-af3e16f042d3\" />\r\n\r\n**More autosaves.** You can keep up to 5 autosaves now (3 by default). Set it in the save state picker. Each new autosave pushes the older ones back, so if one gets made right before you die, you still have earlier ones to go back to. done by @jpolo1224\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/6cc4d3ca-6f1c-435b-b71e-2edea0ea6d9b\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/1506345d-fbd8-4666-b278-6bc",
-      "ipas": []
     }
   ],
   "ARMSX2/ARMSX3": [
+    {
+      "tag": "ios-0.0.5",
+      "name": "ARMSX3 for iOS 0.0.5 beta",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-01",
+      "published_at": "2026-12-01T19:09:36Z",
+      "body": "## First boot and memory\r\n\r\n**Games with more than one executable boot sooner.** The first boot used to compile every executable on the disc, such as a multiplayer or Zombies build, before the game showed anything. Now the boot compiles only the executable being started, along with the game's libraries as before, and each of the others compiles the first time the game starts it. With two compile threads on a Mac, Call of Duty: Black Ops reached its first frame in 125 s instead of 335 s, Black Ops II in 147 s instead of 273 s and Ghosts in 98 s instead of 186 s.\r\n\r\n**The first multiplayer start takes longer.** The time those executables took moves to the first time you start them. On a fresh cache, starting multiplayer from the menu shows the game's loading screen while it compiles, about two minutes for Black Ops on a Mac. After that it starts at normal speed.\r\n\r\n**Less memory on 4 GB phones.** The first-boot compile now needs less memory on phones with 4 GB. On a Mac set up like such a phone, the most memory the compile used at once went down by about 560 MB in Red Dead Redemption and 520 MB in The Last of Us, and the first boot took about 3% longer. It has not been measured on a 4 GB phone yet. This is meant for first boots that iOS closed for using too much memory.\r\n\r\n**New compiler version.** The PPU and SPU compilers moved to LLVM 23, so each game compiles its caches again on its first boot after the update. On an iPhone 17 Pro Max that took about four minutes each in Black Ops III, Red Dead Redemption and Demon's Souls.\r\n\r\n## Faster\r\n\r\n**Fewer full stops for SPU stores.** With accurate SPU reservations on, an SPU store that changes one 16-byte piece of memory no longer stops every PPU thread while it commits. \r\n## Games\r\n\r\n**Far Cry 3 draws correctly.** Most of the screen used to be black with dark smeared tiles, and every character had black skin. The lighting pass wrote stale tiles over the lit image, a quirk of the phone's tile-based GPU. Skin textures arri",
+      "ipas": [
+        {
+          "name": "ARMSX3-0.0.5.ipa",
+          "size": 49793978,
+          "url": "https://github.com/ARMSX2/ARMSX3/releases/download/ios-0.0.5/ARMSX3-0.0.5.ipa",
+          "id": 818824217,
+          "updated_at": "2026-12-01T19:09:35Z",
+          "digest": "sha256:397ceab3749bd1537ba934fbd9ce405eeed1d1385782d26c8efaf50a058c551c"
+        }
+      ]
+    },
     {
       "tag": "1.7.4",
       "name": "ARMSX3 1.7.4 ",
@@ -2773,16 +2778,6 @@
       "date": "2026-10-30",
       "published_at": "2026-10-30T21:50:43Z",
       "body": "# ARMSX3 1.5.1\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/c1292621-255e-44ec-bc28-4f0a15aff67e\" />\r\n\r\n## Games\r\n\r\n- The God of War Collection, Everybody's Golf: World Tour and a few other games that use Multithreaded RSX start and close normally again, and each draw call hands its data to the GPU driver in one call instead of two. Those games were broken following the RSX rewrite. fixed by @kd-11 \r\n- Everybody Dance goes in-game. fixed by @Megamouse \r\n\r\n## App\r\n\r\n- **Changes made in the in-game menu were not kept on Apply & Restart.** With the addition of the new OpenGL backend, Apply and Restart now works as it should. Switch the renderer, driver, or any setting and tap Apply & Restart, and the game comes back with it. Switching between Vulkan and OpenGL while in-game now works as it should. \r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/b83d4a67-2418-4d10-94d7-8e9472b9d9da\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/dae1f02a-19ae-48bc-a918-b6322f3438cc\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/e7bca9f6-62d7-45b4-af38-eb57b3eeb586\" />\r\n\r\n- **What's new shows the pictures from the release notes**, and a controller scrolls through long notes and back to the top of the page. (Also in the next ARMSX2 nightly). \r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/6101b3c8-5629-4b38-a372-7df8888c49f4\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/789613a0-7ce9-4ee6-9d3e-855b34db6d49\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/a6cc356b-6e6a-4d72-a3a8-6db73acd051c\" />\r\n\r\nOh and as a reminder for new users since we've now reached over 50k+ downloads on the store and I don't even know how many from GitHub, on top of su",
-      "ipas": []
-    },
-    {
-      "tag": "1.5",
-      "name": "ARMSX3 1.5",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-29",
-      "published_at": "2026-10-29T22:25:40Z",
-      "body": "# ARMSX3 1.5\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/38765cdb-b774-440a-9fe3-36e39356b508\" />\r\n\r\n## The new RSX, by @kd-11\r\n\r\n<img width=\"4000\" height=\"1848\" alt=\"image\" src=\"https://github.com/user-attachments/assets/f8dac8d6-7c25-44f6-a2df-6cffec58eb28\" />\r\n\r\nThe RSX is the PS3's graphics chip, and everything you see in a game goes through RPCS3's emulation of it. kd-11 has spent about two years redesigning that emulation from the ground up, and his rewrite landed in RPCS3 this week: 88 changes and more than 13,000 lines of code. ARMSX3 1.5 runs on it.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/85568ef9-8c18-4551-9418-5fec95afb205\" />\r\n\r\n### What changed\r\n\r\n- **One giant piece became clear separate parts.** Most of the RSX used to live in a single file that had collected years of unrelated code. It is now split the way the hardware works: one part reads the game's stream of graphics commands, one handles the display (frames, timing and the vblank signal games wait on), and one is the renderer that actually draws, on Vulkan or OpenGL.\r\n- **The PS3's side and the phone's side are kept apart.** What the game believes about its graphics chip is now stored separately from the real renderer doing the work. Each side can be understood, and fixed, without tangling up the other.\r\n- **The chip itself is modelled more faithfully.** The new core follows the RSX's own command processor, and kd-11 drew on the community's documentation of NVIDIA's hardware to take a lot of guesswork out of how it behaves.\r\n- **Games can keep more than one graphics context.** The hardware state and the software state are now separate, so several contexts can exist side by side, the way they can on a real PS3.\r\n- **It is built so the renderer can be swapped while a game runs.** On PC, RPCS3 uses this to switch between Vulkan and OpenGL mid-game, and to restart its renderer after a GPU driver ",
       "ipas": []
     }
   ],
