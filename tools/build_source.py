@@ -390,7 +390,7 @@ APPS = [
         "subtitle": "沉浸式竖屏播放",
         "category": "entertainment",
         "tintColor": "#38BDF8",
-        "icon": "app-icon.png",
+        "icon": "src-tauri/icons/ios/AppIcon-512@2x.png",
         "description": (
             "第三方客户端（Rust + Tauri 2），沉浸式竖屏播放，界面采用 Fluent 设计。"
             "上游仅提供未签名的 iOS 安装包，需自行用 Apple ID 签名安装"
