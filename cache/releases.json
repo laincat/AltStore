@@ -8022,6 +8022,25 @@
   ],
   "drdon1234/Hentai-Park": [
     {
+      "tag": "v0.15.5",
+      "name": "HentaiPark v0.15.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-29",
+      "published_at": "2026-11-29T00:11:59Z",
+      "body": "## 中文\n\n### 新功能\n- 在作品详情选择多个标签后，可在支持的站点搜索同时包含这些标签的作品；订阅入口也会随站点支持的功能显示。\n\n### 改进\n- 折叠屏和分屏布局会按可用窗口、铰链及系统栏调整；从发现页返回时可继续浏览原来的位置。\n- Windows 可从文章详情阅读正文，从游戏详情进入在线游戏或资源渠道，从角色卡打开或开始本地酒馆会话。\n- Windows 与移动端可交换阅读标注、酒馆资源、编辑历史和会话；Web 与 Android 可交换收藏分类、进度、历史、标注、订阅、酒馆、共享设置和选择导出的站点登录状态。部分项目无法恢复时会显示提示。\n\n### 修复\n- 修复 Android 视频全屏后意外转回竖屏并重新加载，以及分屏、切到后台后播放和恢复进度异常的问题。\n- 修复部分网络下媒体无法连接，以及 iOS 中文字体回退与小说排版异常的问题。\n- 修复 Windows 分发包缺少界面资源导致的启动崩溃，以及备份恢复被中断后设置、站点会话与书库状态不一致的问题。\n- Web 导出的备份会排除酒馆模型连接、参数和 API 密钥；导入旧文件时会保留本机模型配置。\n\n### 插件更新\n- E-Hentai 0.0.23、nhentai 0.0.14、禁漫天堂 0.0.13、绅士漫画 0.0.9 支持按多个标签筛选作品。\n- 51吃瓜网、黑料网、每日大赛均更新至 0.0.11，改进帖子视频解析。\n- yande.re 0.0.11、Gelbooru 0.0.11 和 HentaiHaven 0.0.6 改进作品详情读取，yande.re 同时修复原图读取。\n- 哔咔漫画 0.0.14 修复列表解析与分页判断。\n\n### 注意事项\n- 旧版 Web 备份仍可能含有模型密钥。升级不会清除旧文件中的密钥；如果文件曾对外分享，请在模型服务端更换密钥。\n\n## English\n\n### New\n- Select multiple tags on a work’s detail page to find works matching all of them on supported sites. Subscription actions also reflect each site’s capabilities.\n\n### Improvements\n- Foldable and split-screen layouts adapt to the window, hinge and system bars. Returning to Discover restores your browsing position.\n- On Windows, open the article body, launch an online game or choose a resource channel from the detail page. Character cards can open or start a local Tavern conversation.\n- Windows and mobile can exchange reading notes, Tavern resources, edit history and conversations. Web and Android can exchange favorite categories, progress, history, notes, subscriptions, Tavern data, shared settings and optional site sign-in data. Restore reports identify items the destination could not import.\n\n### Fixes\n- Fixed Android video unexpectedly switching back to portrait and reloading after entering fullscreen, and playback and resume issues in split screen or after backgrounding the app.\n- Fixed media connection failures on some networks and Chinese font fallback and novel layout issues on iOS.\n- Fixed a Windows startup crash caused by missing interface resources and inconsisten",
+      "ipas": [
+        {
+          "name": "HentaiPark-0.15.5-86-ios-arm64-unsigned.ipa",
+          "size": 18037274,
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.5/HentaiPark-0.15.5-86-ios-arm64-unsigned.ipa",
+          "id": 806468762,
+          "updated_at": "2026-11-29T00:11:55Z",
+          "digest": "sha256:b0e1c27d12370aa35abd0a8be8be63acdf343fe079c1a675c99e8e00c99100bb"
+        }
+      ]
+    },
+    {
       "tag": "v0.15.4",
       "name": "HentaiPark v0.15.4",
       "pre": false,
@@ -8033,7 +8052,7 @@
         {
           "name": "HentaiPark-0.15.4-85-ios-arm64-unsigned.ipa",
           "size": 18027346,
-          "url": "https://github.com/drdon1234/Hentai-Park/releases/download/v0.15.4/HentaiPark-0.15.4-85-ios-arm64-unsigned.ipa",
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.4/HentaiPark-0.15.4-85-ios-arm64-unsigned.ipa",
           "id": 770082969,
           "updated_at": "2026-11-20T02:09:33Z",
           "digest": "sha256:713ab1e2415d37e81596d816ba49eb1ee146313750c206b79c4ce8eccec21172"
@@ -8052,7 +8071,7 @@
         {
           "name": "HentaiPark-0.15.3-84-ios-arm64-unsigned.ipa",
           "size": 18035069,
-          "url": "https://github.com/drdon1234/Hentai-Park/releases/download/v0.15.3/HentaiPark-0.15.3-84-ios-arm64-unsigned.ipa",
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.3/HentaiPark-0.15.3-84-ios-arm64-unsigned.ipa",
           "id": 767210916,
           "updated_at": "2026-11-19T10:19:55Z",
           "digest": "sha256:9844e37f8a256848675efb1f03e46dd96ec7f1644d2b8e494b26e1ac33404dfc"
@@ -8071,7 +8090,7 @@
         {
           "name": "HentaiPark-0.15.2-83-ios-arm64-unsigned.ipa",
           "size": 18025060,
-          "url": "https://github.com/drdon1234/Hentai-Park/releases/download/v0.15.2/HentaiPark-0.15.2-83-ios-arm64-unsigned.ipa",
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.2/HentaiPark-0.15.2-83-ios-arm64-unsigned.ipa",
           "id": 766265908,
           "updated_at": "2026-11-19T04:49:03Z",
           "digest": "sha256:5c24b283a4b560f6efd5155c1a5dec2eb99eda6a0bc98a17a29e7dd4fa76ac90"
@@ -8090,7 +8109,7 @@
         {
           "name": "HentaiPark-0.15.1-82-ios-arm64-unsigned.ipa",
           "size": 17937496,
-          "url": "https://github.com/drdon1234/Hentai-Park/releases/download/v0.15.1/HentaiPark-0.15.1-82-ios-arm64-unsigned.ipa",
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.1/HentaiPark-0.15.1-82-ios-arm64-unsigned.ipa",
           "id": 763652665,
           "updated_at": "2026-11-18T14:11:22Z",
           "digest": "sha256:a1095e6a71978b79eb002a3f78458af975182243cf9e3295dc29cedfff0921f8"
@@ -8119,7 +8138,7 @@
         {
           "name": "HentaiPark-0.14.8-80-ios-arm64-unsigned.ipa",
           "size": 17908200,
-          "url": "https://github.com/drdon1234/Hentai-Park/releases/download/v0.14.8/HentaiPark-0.14.8-80-ios-arm64-unsigned.ipa",
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.14.8/HentaiPark-0.14.8-80-ios-arm64-unsigned.ipa",
           "id": 758649238,
           "updated_at": "2026-11-17T10:43:20Z",
           "digest": "sha256:0ef78aea143ad7bde52200ad9827c091f30165d66ce3c35338401d1e5ec407b2"
@@ -8254,16 +8273,6 @@
       "date": "2026-11-12",
       "published_at": "2026-11-12T11:06:10Z",
       "body": "## 中文\n\n### 改进\n- 重做纯音频播放界面，缩小控制区、扩大字幕区域，独立展示选集，将后台播放和拼接放入播放设置。\n- 拼接播放按曲目加载音频和字幕，减少开启等待；各曲时长完整后显示总进度。\n- 音声目录恢复卡片展示，无封面时显示耳机图标，目录内保留分层浏览。\n- 视频信息区增加常驻选集入口，缩短标题与简介之间的留白；普通点播画面支持左右双击快退和快进。\n- 短剧播放适应播放接口返回的 CDN 地址变化。\n\n### 修复\n- 修复 ASMRHoney 普通作品误入目录导致无法播放的问题。\n- 修复 Hentai ASMR 默认只展示中文字幕分类的问题，默认浏览全部作品。\n- 改善 ASMR Gay、ASMR Moon 搜索，默认查找目录并提供文件筛选。\n- 修复 Honey 筛选候选不随地区和内容类型联动的问题，合并 EroASMR 重复浏览入口。\n\n### 插件更新\n- ASMRHoney 0.0.4、ASMR Gay 0.0.4、ASMR Moon 0.0.4、Hentai ASMR 0.0.3、EroASMR 0.0.3。\n- 黄豆短剧 0.0.11、黄果短剧 0.0.14、91短剧 0.0.11。\n\n### 注意事项\n- 未读取所有曲目时显示当前曲目进度，可通过选集或字幕中的曲目标题跳转；切换曲目可能短暂缓冲。\n\n## English\n\n### Improvements\n- Redesigned audio-only playback with compact controls, more subtitle space, a separate track selector, and background and joined playback in settings.\n- Joined playback loads audio and subtitles per track to reduce startup waits; the combined timeline appears once all track durations are known.\n- Restored cards for audio directories, with headphone icons for missing covers and hierarchical browsing inside folders.\n- Added a persistent episode selector below videos, reduced the title-to-description gap, and enabled double-tap seeking at the sides of regular on-demand videos.\n- Short-drama playback adapts to CDN addresses returned by playback services.\n\n### Fixes\n- Fixed ordinary ASMRHoney works incorrectly opening as directories and failing to play.\n- Fixed Hentai ASMR defaulting to the Chinese-subtitled category; browsing now defaults to all works.\n- Improved ASMR Gay and ASMR Moon search with directories selected by default and an optional file filter.\n- Fixed Honey filter choices not following region and content type, and merged duplicate EroASMR browsing entries.\n\n### Plugin updates\n- ASMRHoney 0.0.4, ASMR Gay 0.0.4, ASMR Moon 0.0.4, Hentai ASMR 0.0.3, EroASMR 0.0.3.\n- Huangdou 0.0.11, Huangguo 0.0.14, 91 short dramas 0.0.11.\n\n### Notes\n- Until all tracks have been opened, the progress bar shows the current track. Use the track selector or track headings in subtitles to ",
-      "ipas": []
-    },
-    {
-      "tag": "v0.13.2",
-      "name": "HentaiPark v0.13.2",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-12",
-      "published_at": "2026-11-12T10:02:03Z",
-      "body": "## 中文\n\n### 新功能\n- 多集音声支持可选拼接播放，统一音频进度与字幕时间轴。\n- ASMR Gay、ASMR Moon 支持树状目录浏览，搜索结果也可展开目录。\n\n### 修复\n- 修复图片反搜结果未复用图片缓存、吃瓜历史封面缺失的问题。\n- 修复重叠页和空页导致列表或音声目录提前停止加载的问题。\n- 修复 ASMRHoney 合集无法打开的问题，支持嵌套合集及图集。\n- 修复音声字幕高亮越界、目录展开状态恢复异常及快速切曲定位错误。\n- 恢复黄豆、黄果和 91 短剧播放。\n- 修复部分在线游戏跳转失败及重启应用后重复下载大型资源的问题。\n\n### 插件更新\n- ASMRHoney 0.0.3、ASMR Gay 0.0.3、ASMR Moon 0.0.3。\n- 黄豆短剧 0.0.10、黄果短剧 0.0.13、91短剧 0.0.10。\n- itch.io 0.0.3。\n\n### 注意事项\n- 拼接播放在切换曲目时可能短暂缓冲；在线游戏复用资源后仍可能需要解压和初始化。\n\n## English\n\n### New\n- Added optional joined playback for multi-track audio works, with a unified playback and subtitle timeline.\n- Added expandable directory browsing for ASMR Gay and ASMR Moon, including search results.\n\n### Fixes\n- Fixed image cache reuse in reverse image search and missing covers in article history.\n- Fixed overlapping or empty pages prematurely stopping lists and audio directories.\n- Fixed ASMRHoney collections, including nested collections and photo galleries.\n- Fixed overflowing subtitle highlights, restored directory expansion states, and seeking during rapid track changes.\n- Restored playback for Huangdou, Huangguo, and 91 short dramas.\n- Fixed redirects for some online games and repeated downloads of large resources after restarting the app.\n\n### Plugin updates\n- ASMRHoney 0.0.3, ASMR Gay 0.0.3, ASMR Moon 0.0.3.\n- Huangdou 0.0.10, Huangguo 0.0.13, 91 short dramas 0.0.10.\n- itch.io 0.0.3.\n\n### Notes\n- Joined playback may briefly buffer between tracks; online games may still unpack and initialize cached resources.\n",
       "ipas": []
     }
   ],
@@ -8917,6 +8926,407 @@
           "digest": "sha256:ec9e5855ecfdc9e846e615ce2ae33b5a10aae22af9a08cba6e40bed8d022cfbc"
         }
       ]
+    }
+  ],
+  "huami1314/GestaltX": [
+    {
+      "tag": "v1.1.1",
+      "name": "GestaltX v1.1.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-13",
+      "published_at": "2026-11-13T16:46:05Z",
+      "body": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/main/CHANGELOG_ZH-CN.md)\n\nBuild `11140102`.\n\n### Added\n\n- App Audio Library: replace notification sounds with custom audio. Apps not shown in the list can use the capture guide to obtain their notification-sound paths.\n- Pairing & Device Connection: used to obtain required paths.\n\n### Changed\n\n- Case-insensitive cache UUID comparison (#131)\n- Reject trailing text in date fields (#132)\n- Share-inbox fallback (#133)\n- Validate backup metadata filenames (#134)\n- Reduce cache descriptor string-scan allocations (#135)\n- Reuse one preview snapshot for field search (#136)\n- Preserve field edits over layout presets (#137)\n- Preserve existing plist keys when editing fields (#138)\n- Reduce allocations in exact plist comparisons (#139)\n- Traverse document differences once (#140)\n- Fix Face ID failing after enabling Apple Intelligence (#128)\n- Add missing localization for #128 (#146)\n- Pairing paths are migrated when a reinstall moves the app data container.\n\n### Fixed\n\n- Fix pairing failure in side-loaded release builds.\n- Add the missing Face ID recovery localization strings.\n- Fix audio file selection in side-loaded builds.\n- Refresh captured sounds immediately and cache the app audio list.\n- Show LocalDevVPN guidance and stop capture when the tunnel does not connect.\n",
+      "ipas": [
+        {
+          "name": "GestaltX_1.1.1.ipa",
+          "size": 6774794,
+          "url": "https://github.com/huami1314/GestaltX/releases/download/v1.1.1/GestaltX_1.1.1.ipa",
+          "id": 744397028,
+          "updated_at": "2026-11-13T16:46:07Z",
+          "digest": "sha256:0621b070cafacb2f1f83fad459697d02263e513b04d77b462da333c5b0a4e708"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.7",
+      "name": "GestaltX v1.0.7",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-12",
+      "published_at": "2026-11-12T17:14:29Z",
+      "body": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.0.7/CHANGELOG_ZH-CN.md)\r\n\r\nBuild `11130112`.\r\n\r\n### Fixed\r\n\r\n- Fix container discovery on iOS 27.3 so wallpaper and App Launch Images can locate their containers again.\r\n\r\n",
+      "ipas": [
+        {
+          "name": "GestaltX_1.0.7.ipa",
+          "size": 3563948,
+          "url": "https://github.com/huami1314/GestaltX/releases/download/v1.0.7/GestaltX_1.0.7.ipa",
+          "id": 740764196,
+          "updated_at": "2026-11-12T19:18:23Z",
+          "digest": "sha256:226f1a6ceb5267d6dcadbb5af228c1496bb4fd45c229857b9b2e19ca12ae5f72"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.6",
+      "name": "GestaltX v1.0.6",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-12",
+      "published_at": "2026-11-12T15:08:16Z",
+      "body": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.0.6/CHANGELOG_ZH-CN.md)\r\n\r\nBuild `11122300`.\r\n\r\n### Added\r\n\r\n- Add custom lock screen text in System Settings, applied without restarting the device.\r\n- Add Wallpaper Settings for importing, applying and removing wallpaper packs, including `.tendies` and `.zip` import through the share extension.\r\n- Add App Launch Images with custom photos, full-resolution saving to Photos, automatic backups and restore.\r\n- Add Japanese localization based on [@kagithu](https://github.com/kagithu)'s contribution, with missing strings completed ([#124](https://github.com/huamidev/GestaltX/issues/124)).\r\n- Add the iPhone Air Dynamic Island layout ([#105](https://github.com/huamidev/GestaltX/pull/105)).\r\n\r\n### Changed\r\n\r\n- Add a symbol to Discard Changes. Apply Changes and Discard Changes now turn gray when there are no pending changes.\r\n\r\n### Fixed\r\n\r\n- Preserve device-specific On-Device Siri capability values instead of overwriting them with a generic value, which could revert the Apple Intelligence Siri interface ([#102](https://github.com/huamidev/GestaltX/pull/102), [#98](https://github.com/huamidev/GestaltX/issues/98)).\r\n- Improve shared-import cancellation and temporary-file cleanup.\r\n\r\n**Full Changelog**: https://github.com/huamidev/GestaltX/compare/v1.0.5...v1.0.6\r\n\r\n",
+      "ipas": []
+    },
+    {
+      "tag": "v1.0.5",
+      "name": "GestaltX v1.0.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-11",
+      "published_at": "2026-11-11T03:45:16Z",
+      "body": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/144c0c44a762db616089faddfbc0581929ae1a0a/CHANGELOG_ZH-CN.md#105---2026-11-11)\n\nBuild `11111140`.\n\n### Added\n\n- Spanish localization, bringing the app to nine supported locales ([#97](https://github.com/huamidev/GestaltX/pull/97)).\n- iPhone Air model presets ([#92](https://github.com/huamidev/GestaltX/pull/92)) and a Japanese README ([#83](https://github.com/huamidev/GestaltX/pull/83)).\n\n### Changed\n\n- About now lists the supported OS as iOS / iPadOS 27.x. Installation remains\n  available on 26.x, where on-device MobileGestalt access is marked unsupported.\n- Updated Korean translations ([#84](https://github.com/huamidev/GestaltX/pull/84)) and corrected mixed-language text in\n  Traditional Chinese and other locales ([#61](https://github.com/huamidev/GestaltX/pull/61)).\n- Renamed the Chinese Photos Clean Up preset to “照片消除”.\n- Corrected the Internal Build label and added confirmation before enabling\n  this system-wide flag ([#60](https://github.com/huamidev/GestaltX/pull/60)).\n\n### Fixed\n\n- Device access preserves existing App Group cache contents ([#55](https://github.com/huamidev/GestaltX/pull/55)).\n- Reverting Dynamic Island restores its layout together with its capability\n  flag, without discarding unrelated staged artwork changes ([#58](https://github.com/huamidev/GestaltX/pull/58)).\n- Original-value recovery now checks the cache generation and layout, keeps\n  unavailable originals distinct from missing fields, and avoids repeatedly\n  reading old backup history ([#65](https://github.com/huamidev/GestaltX/pull/65), [#66](https://github.com/huamidev/GestaltX/pull/66)).\n- Restoring an unchanged backup skips unnecessary device writes ([#69](https://github.com/huamidev/GestaltX/pull/69)).\n  Failed backup deletions remain retryable ([#70](https://github.com/huamidev/GestaltX/pull/70)), and local backup\n  replacement clears inherited device-ownership status ([#64](https://github.com/huamidev/GestaltX/pull/64)).\n-",
+      "ipas": [
+        {
+          "name": "GestaltX_1.0.5.ipa",
+          "size": 2942882,
+          "url": "https://github.com/huami1314/GestaltX/releases/download/v1.0.5/GestaltX_1.0.5.ipa",
+          "id": 734018005,
+          "updated_at": "2026-11-11T03:45:18Z",
+          "digest": "sha256:d2bd9f80cd4c1b6c1504a9b8fc32783440e4fd4c997e98890c341f28014a1bfe"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.4",
+      "name": "GestaltX v1.0.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-10",
+      "published_at": "2026-11-10T07:27:47Z",
+      "body": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.0.4/CHANGELOG_ZH-CN.md)\n\nBuild `11101436`.\n\n### Added\n\n- WAPI preset under **Device → Presets**: disable the WAPI regulatory flag or\n  restore the recorded original value. The cached Boolean is resolved from the\n  device's own MobileGestalt image instead of a hard-coded slot (#30).\n- Per-device originals for the WAPI flag. The value survives edits, app\n  restarts, journal migration, and is restored together with the other cached\n  options (#30).\n- New display presets: high-luminance Always-On Display, AOD flipbook and its\n  entry count, HDR photo display, wallpaper parallax control, and experimental\n  PWM and DisplayPort capability flags.\n- New device presets: Collision SOS, Audio Mix, and Spatial FaceTime audio.\n- New intelligence presets: on-device Siri, Audio Intelligence, Personal\n  Translator, Photos Clean Up, Handwriting Synthesis, and always-listening Hey\n  Siri. These remain capability flags; hardware and region still decide what\n  actually runs.\n- Korean localization, bringing the app to eight supported languages (#24).\n- CI now builds an ad-hoc signed IPA automatically and uploads it as an\n  artifact; tag and release runs also attach it to the matching release.\n\n### Changed\n\n- Additional Options and the WAPI row are shown directly in\n  **Device → Presets**. The hidden ten-tap unlock on the About version string\n  was removed.\n- Restore and open actions are disabled while the current document has staged\n  edits. Save or discard them first instead of silently losing the changes\n  (#37).\n- Version bumped to 1.0.4 (`CURRENT_PROJECT_VERSION` 11101436). README version\n  badges and the build date were updated.\n- All new user-facing strings are localized in the eight supported languages\n  (English, Simplified Chinese, Traditional Chinese for Taiwan and Hong Kong,\n  Vietnamese, Russian, Persian, and Korean) (#30, #38).\n\n### Fixed\n\n- Device access now falls back across every signed App Group instead of\n  t",
+      "ipas": [
+        {
+          "name": "GestaltX_1.0.4.ipa",
+          "size": 2865180,
+          "url": "https://github.com/huami1314/GestaltX/releases/download/v1.0.4/GestaltX_1.0.4.ipa",
+          "id": 730531994,
+          "updated_at": "2026-11-10T07:33:13Z",
+          "digest": "sha256:d7b6e4aebf77ea42deab365af1cc206f7f84250307111ddb098242704bcb06b6"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.3",
+      "name": "v1.0.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-09",
+      "published_at": "2026-11-09T16:23:40Z",
+      "body": "GestaltX 1.0.3\r\n• 新增分享导入：在“文件”或其他 App 中分享 plist 到 GestaltX，核验后弹窗确认导入。\r\n• 加强设备归属校验，拒绝不匹配或无法核验的文件；本机导出的文件可携带设备校验凭证。\r\n• 优化 MG 控制，支持新增、修改、重命名和删除键值。\r\n• 支持恢复已核验的本机 plist，恢复前自动备份，完成后请重启设备。\r\n\r\n重签时请保留分享扩展，并为主应用和扩展配置同一个 App Group。\r\n\r\nGestaltX 1.0.3\r\n• Added share import: share a plist to GestaltX from Files or another app, then confirm the import after verification.\r\n• Strengthened device ownership checks. Mismatched or unverifiable files are rejected; exports can include a device-bound verification proof.\r\n• Improved MG Control with support for adding, editing, renaming, and deleting keys and values.\r\n• Added restoration of verified device plists, with an automatic backup before restoring. Restart your device afterward.\r\n\r\nWhen re-signing, keep the share extension and configure the same App Group for both the app and extension.",
+      "ipas": [
+        {
+          "name": "GestaltX_1.0.3.ipa",
+          "size": 2744822,
+          "url": "https://github.com/huami1314/GestaltX/releases/download/v1.0.3/GestaltX_1.0.3.ipa",
+          "id": 728298370,
+          "updated_at": "2026-11-09T17:15:15Z",
+          "digest": "sha256:7fa0e4486ea6e478fa00d7415351ffeba1fc4af72b5d067e4e2aa03ed6c45f3f"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.2",
+      "name": "v1.0.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-09",
+      "published_at": "2026-11-09T10:06:31Z",
+      "body": "GestaltX 1.0.2\r\n\r\n• 修复预设停用逻辑：原本不存在的字段会被删除，原本存在的字段恢复原值和类型，不再统一写入 0。\r\n• 首次没有备份时自动创建备份，并保留修改前的字段状态，重新打开 App 后仍可还原。\r\n• 每个预设新增“还原”按钮，支持单独还原该项，保留其他尚未应用的修改。\r\n• 新增“移除新增字段”，用于清理确认是后来添加的字段。\r\n• 调整 NeoSpring 的加载与触发时机，修正回到前台时提前关闭注销页面的问题。\r\n\r\nGestaltX 1.0.2\r\n\r\n• Fixed preset disabling: originally absent fields are removed; existing fields regain their original values and types instead of being set to 0.\r\n• Added automatic initial backups and persistent original-value records.\r\n• Added a Revert button to each preset, preserving unrelated pending changes.\r\n• Added Remove Added Fields for fields you know were added later.\r\n• Adjusted NeoSpring loading and startup timing, and fixed premature dismissal when returning to the app.\r\n\r\nSupports iOS / iPadOS 27.x. Signing requires at least one usable App Group.",
+      "ipas": [
+        {
+          "name": "GestaltX_1.0.2.ipa",
+          "size": 2489231,
+          "url": "https://github.com/huami1314/GestaltX/releases/download/v1.0.2/GestaltX_1.0.2.ipa",
+          "id": 727016803,
+          "updated_at": "2026-11-09T10:06:30Z",
+          "digest": "sha256:4748787786d45b57ff03449669a577ab086ec8b73b96d9109d72f4f6eca13f58"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.1",
+      "name": "v1.0.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-09",
+      "published_at": "2026-11-09T05:28:40Z",
+      "body": "GestaltX 1.0.1\r\n\r\n• 新增独立的“地区代码”选项，支持美国、中国大陆、香港、台湾、日本和英国。\r\n• 单独修改地区代码时，保留原有销售地区后缀。\r\n• 修复地区代码与销售地区的组合设置，现在可以同时应用。\r\n• 通常只需修改地区代码即可尝试启用 AI，无需更改销售地区。\r\n\r\n* 之前修改过销售地区的用户，可以先恢复设备原本的销售地区。例如原本为国行 CH/A，可将销售地区选回“中国大陆”并应用，再按需修改地区代码。应用后请重启设备。\r\n\r\n支持 iOS / iPadOS 27.x；iOS / iPadOS 26.x 不支持本机 MobileGestalt 访问。AI 可用性及验机结果因设备与系统而异。\r\n\r\n———\r\n\r\nGestaltX 1.0.1\r\n\r\n• Added a separate Region Code option with presets for the United States, mainland China, Hong Kong, Taiwan, Japan and the United Kingdom.\r\n• Changing Region Code alone preserves the existing sales-region suffix.\r\n• Fixed combined settings: Region Code and Sales Region can now be applied together.\r\n• Usually, changing Region Code is enough to try enabling AI; changing Sales Region is unnecessary.\r\n\r\n* If you previously changed Sales Region, restore your device’s original sales region first. For example, if your device originally had the CH/A suffix, select China (Mainland) under Sales Region and apply it, then adjust Region Code as needed. Restart your device after applying changes.\r\n\r\nSupports iOS / iPadOS 27.x. On-device MobileGestalt access is unsupported on iOS / iPadOS 26.x. AI availability and verification results vary by device and OS.",
+      "ipas": [
+        {
+          "name": "GestaltX_1.0.1.ipa",
+          "size": 2459454,
+          "url": "https://github.com/huami1314/GestaltX/releases/download/v1.0.1/GestaltX_1.0.1.ipa",
+          "id": 726347691,
+          "updated_at": "2026-11-09T05:27:52Z",
+          "digest": "sha256:e4303156ab01ae23e327f014bd10ef6c1f5b81e8d10a35c15f6b907339b72546"
+        }
+      ]
+    }
+  ],
+  "twobirdsfly/Hentai-Park": [
+    {
+      "tag": "v0.15.5",
+      "name": "HentaiPark v0.15.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-29",
+      "published_at": "2026-11-29T00:11:59Z",
+      "body": "## 中文\n\n### 新功能\n- 在作品详情选择多个标签后，可在支持的站点搜索同时包含这些标签的作品；订阅入口也会随站点支持的功能显示。\n\n### 改进\n- 折叠屏和分屏布局会按可用窗口、铰链及系统栏调整；从发现页返回时可继续浏览原来的位置。\n- Windows 可从文章详情阅读正文，从游戏详情进入在线游戏或资源渠道，从角色卡打开或开始本地酒馆会话。\n- Windows 与移动端可交换阅读标注、酒馆资源、编辑历史和会话；Web 与 Android 可交换收藏分类、进度、历史、标注、订阅、酒馆、共享设置和选择导出的站点登录状态。部分项目无法恢复时会显示提示。\n\n### 修复\n- 修复 Android 视频全屏后意外转回竖屏并重新加载，以及分屏、切到后台后播放和恢复进度异常的问题。\n- 修复部分网络下媒体无法连接，以及 iOS 中文字体回退与小说排版异常的问题。\n- 修复 Windows 分发包缺少界面资源导致的启动崩溃，以及备份恢复被中断后设置、站点会话与书库状态不一致的问题。\n- Web 导出的备份会排除酒馆模型连接、参数和 API 密钥；导入旧文件时会保留本机模型配置。\n\n### 插件更新\n- E-Hentai 0.0.23、nhentai 0.0.14、禁漫天堂 0.0.13、绅士漫画 0.0.9 支持按多个标签筛选作品。\n- 51吃瓜网、黑料网、每日大赛均更新至 0.0.11，改进帖子视频解析。\n- yande.re 0.0.11、Gelbooru 0.0.11 和 HentaiHaven 0.0.6 改进作品详情读取，yande.re 同时修复原图读取。\n- 哔咔漫画 0.0.14 修复列表解析与分页判断。\n\n### 注意事项\n- 旧版 Web 备份仍可能含有模型密钥。升级不会清除旧文件中的密钥；如果文件曾对外分享，请在模型服务端更换密钥。\n\n## English\n\n### New\n- Select multiple tags on a work’s detail page to find works matching all of them on supported sites. Subscription actions also reflect each site’s capabilities.\n\n### Improvements\n- Foldable and split-screen layouts adapt to the window, hinge and system bars. Returning to Discover restores your browsing position.\n- On Windows, open the article body, launch an online game or choose a resource channel from the detail page. Character cards can open or start a local Tavern conversation.\n- Windows and mobile can exchange reading notes, Tavern resources, edit history and conversations. Web and Android can exchange favorite categories, progress, history, notes, subscriptions, Tavern data, shared settings and optional site sign-in data. Restore reports identify items the destination could not import.\n\n### Fixes\n- Fixed Android video unexpectedly switching back to portrait and reloading after entering fullscreen, and playback and resume issues in split screen or after backgrounding the app.\n- Fixed media connection failures on some networks and Chinese font fallback and novel layout issues on iOS.\n- Fixed a Windows startup crash caused by missing interface resources and inconsisten",
+      "ipas": [
+        {
+          "name": "HentaiPark-0.15.5-86-ios-arm64-unsigned.ipa",
+          "size": 18037274,
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.5/HentaiPark-0.15.5-86-ios-arm64-unsigned.ipa",
+          "id": 806468762,
+          "updated_at": "2026-11-29T00:11:55Z",
+          "digest": "sha256:b0e1c27d12370aa35abd0a8be8be63acdf343fe079c1a675c99e8e00c99100bb"
+        }
+      ]
+    },
+    {
+      "tag": "v0.15.4",
+      "name": "HentaiPark v0.15.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-20",
+      "published_at": "2026-11-20T02:09:37Z",
+      "body": "## 中文\n\n### 改进\n- 酒馆会话进入主页“继续看”，可直接恢复对应对话，删除会话时同步移除历史条目。\n- 酒馆域页按创作与导入、管理分组显示操作入口。\n- Windows 安装程序和便携包随移动端版本同步发布。\n\n### 修复\n- 修复吃瓜域在线与离线图库中放大图片后横拖提前翻页、双指缩放受阻的问题。\n- 修复文章列表遗漏原站封面模糊效果，以及离线图片解码失败后重试反复读取坏缓存的问题。\n- 改善附件较多的离线文章的打开和续传性能。\n\n## English\n\n### Improvements\n- Resume individual Tavern conversations from Continue on the home page. Deleting a conversation also removes its history entry.\n- Tavern actions are grouped into creation and import tools and management tools.\n- Windows installers and portable packages now ship alongside mobile releases.\n\n### Fixes\n- Fixed premature page turns and interrupted pinch gestures while panning zoomed images in online and offline article galleries.\n- Fixed missing source-requested cover blur in article lists and repeated use of damaged cached images when retrying offline downloads.\n- Improved opening and resuming downloads of offline articles with many attachments.\n",
+      "ipas": [
+        {
+          "name": "HentaiPark-0.15.4-85-ios-arm64-unsigned.ipa",
+          "size": 18027346,
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.4/HentaiPark-0.15.4-85-ios-arm64-unsigned.ipa",
+          "id": 770082969,
+          "updated_at": "2026-11-20T02:09:33Z",
+          "digest": "sha256:713ab1e2415d37e81596d816ba49eb1ee146313750c206b79c4ce8eccec21172"
+        }
+      ]
+    },
+    {
+      "tag": "v0.15.3",
+      "name": "HentaiPark v0.15.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-19",
+      "published_at": "2026-11-19T10:19:57Z",
+      "body": "## 中文\n\n### 新功能\n- 酒馆支持自建和编辑角色卡、PNG 头像与世界书，可用 AI 分轮创作、生成世界书大纲，并逐个采纳字段或词条。\n- 酒馆编辑器可恢复本机草稿、回看文本版本，并用示例消息查看世界书词条命中或跳过的原因。\n- 酒馆会话可切换发言角色，保存标签、笔记与记忆，生成摘要并查看本轮提示词。\n\n### 改进\n- 酒馆资源可按名称和标签搜索、置顶、另存副本，也可从其他世界书导入词条。\n- 站内搜索的数值筛选支持直接输入；启动时优先展示应用更新，再处理插件更新。\n- 酒馆域页提供 AI 创作、导入和新建角色卡或世界书的独立入口；资源库页专注保存资源与会话。\n- AI 创作支持自然语言或结构化字段输入，生成预览可顺畅上下滚动，角色卡编辑器统一字段间距。\n- 酒馆会话会出现在主页的会话记录中；对话与资源生成提示词要求直接输出内容，减少额外建议和警告文本。\n\n### 插件更新\n- RisuRealm 0.0.4：增加成人内容显示开关，改进世界书筛选。\n\n## English\n\n### New\n- Create and edit Tavern character cards, PNG portraits and world books. Work with AI over multiple rounds, generate a world book outline and accept individual fields or entries.\n- Resume local editor drafts, review text revisions and test a sample message to see why world book entries matched or were skipped.\n- Switch speakers in Tavern conversations, keep tags, notes and story memory, generate summaries and inspect the current prompt.\n\n### Improvements\n- Search Tavern resources by name or tag, pin items, save copies and import entries from another world book.\n- Enter numeric search filters directly. At startup, app updates appear before plugin updates.\n- The Tavern domain now has dedicated AI creation, import and new character or world book entry points. The library focuses on saved resources and sessions.\n- AI creation supports natural-language or structured field input, generated previews scroll with the page, and character-card fields use consistent spacing.\n- Tavern sessions now appear in the home session history. Chat and resource-generation prompts request direct output without extra advice or warnings.\n\n### Plugin updates\n- RisuRealm 0.0.4 adds an adult-content visibility setting and improves world book filtering.\n",
+      "ipas": [
+        {
+          "name": "HentaiPark-0.15.3-84-ios-arm64-unsigned.ipa",
+          "size": 18035069,
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.3/HentaiPark-0.15.3-84-ios-arm64-unsigned.ipa",
+          "id": 767210916,
+          "updated_at": "2026-11-19T10:19:55Z",
+          "digest": "sha256:9844e37f8a256848675efb1f03e46dd96ec7f1644d2b8e494b26e1ac33404dfc"
+        }
+      ]
+    },
+    {
+      "tag": "v0.15.2",
+      "name": "HentaiPark v0.15.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-19",
+      "published_at": "2026-11-19T04:42:15Z",
+      "body": "## 中文\n\n### 新功能\n- 酒馆支持自建和编辑角色卡、PNG 头像与世界书，可用 AI 分轮创作、生成世界书大纲，并逐个采纳字段或词条。\n- 酒馆编辑器可恢复本机草稿、回看文本版本，并用示例消息查看世界书词条命中或跳过的原因。\n- 酒馆会话可切换发言角色，保存标签、笔记与记忆，生成摘要并查看本轮提示词。\n\n### 改进\n- 酒馆资源可按名称和标签搜索、置顶、另存副本，也可从其他世界书导入词条。\n- 站内搜索的数值筛选支持直接输入；启动时优先展示应用更新，再处理插件更新。\n\n### 插件更新\n- RisuRealm 0.0.4：增加成人内容显示开关，改进世界书筛选。\n\n## English\n\n### New\n- Create and edit Tavern character cards, PNG portraits and world books. Work with AI over multiple rounds, generate a world book outline and accept individual fields or entries.\n- Resume local editor drafts, review text revisions and test a sample message to see why world book entries matched or were skipped.\n- Switch speakers in Tavern conversations, keep tags, notes and story memory, generate summaries and inspect the current prompt.\n\n### Improvements\n- Search Tavern resources by name or tag, pin items, save copies and import entries from another world book.\n- Enter numeric search filters directly. At startup, app updates appear before plugin updates.\n\n### Plugin updates\n- RisuRealm 0.0.4 adds an adult-content visibility setting and improves world book filtering.\n",
+      "ipas": [
+        {
+          "name": "HentaiPark-0.15.2-83-ios-arm64-unsigned.ipa",
+          "size": 18025060,
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.2/HentaiPark-0.15.2-83-ios-arm64-unsigned.ipa",
+          "id": 766265908,
+          "updated_at": "2026-11-19T04:49:03Z",
+          "digest": "sha256:5c24b283a4b560f6efd5155c1a5dec2eb99eda6a0bc98a17a29e7dd4fa76ac90"
+        }
+      ]
+    },
+    {
+      "tag": "v0.15.1",
+      "name": "HentaiPark v0.15.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-18",
+      "published_at": "2026-11-18T14:11:23Z",
+      "body": "## 中文\n\n### 新功能\n- 新增 Windows 桌面客户端，提供 x64 与 ARM64 安装包和便携包。\n- 站内搜索和栏目可分别记住筛选条件，并按日期范围查看作品。\n\n### 改进\n- Android 站内多语言搜索移入搜索栏，Web 结果页可直接调整筛选并保留关键词。\n- 改进移动端阅读和播放时的系统栏、屏幕方向恢复，以及 iOS 分享体验。\n\n### 修复\n- 修复 iOS 17 及以上版本内置网页的 HTTP 代理配置。\n- Android 下载多选可通过返回键退出，切换标签时清除勾选，并减少后台下载进度引起的界面刷新。\n- 修复移动端书库写入失败后影响后续保存，以及后台下载中断影响其他任务的问题。\n\n### 插件更新\n- E-Hentai 0.0.22：可拖动最低评分滑块，精确到 0.01 星。\n- itch.io 0.0.4、鲲 Galgame 0.0.11：itch.io 搜索支持作者和游戏类型筛选，鲲 Galgame 搜索支持资源平台和语言筛选。\n- 黄豆短剧 0.0.13、91短剧 0.0.13、黄果短剧 0.0.16：改进站点连接。\n\n## English\n\n### New\n- Add a Windows desktop client with installers and portable packages for x64 and ARM64.\n- Remember filters separately for each site search and feed, and filter works by date range.\n\n### Improvements\n- Move multilingual search into the Android site search bar and let Web users adjust filters directly on the results page while keeping their query.\n- Improve system bars and orientation restoration during mobile reading and playback, along with sharing on iOS.\n\n### Fixes\n- Fix HTTP proxy configuration for the built-in browser on iOS 17 and later.\n- Let Android users exit download selection with Back, clear selections when switching tabs, and reduce screen updates caused by background downloads.\n- Fix library write failures blocking later saves and interrupted background downloads affecting other tasks on mobile.\n\n### Plugin updates\n- E-Hentai 0.0.22: Set the minimum rating with a slider in increments of 0.01 stars.\n- itch.io 0.0.4 and KUN Galgame 0.0.11: Filter itch.io search results by author and genre, and KUN Galgame search results by resource platform and language.\n- Huangdou Drama 0.0.13, 91 Drama 0.0.13 and Huangguo Drama 0.0.16: Improve site connectivity.\n",
+      "ipas": [
+        {
+          "name": "HentaiPark-0.15.1-82-ios-arm64-unsigned.ipa",
+          "size": 17937496,
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.1/HentaiPark-0.15.1-82-ios-arm64-unsigned.ipa",
+          "id": 763652665,
+          "updated_at": "2026-11-18T14:11:22Z",
+          "digest": "sha256:a1095e6a71978b79eb002a3f78458af975182243cf9e3295dc29cedfff0921f8"
+        }
+      ]
+    },
+    {
+      "tag": "v0.15.0",
+      "name": "HentaiPark v0.15.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-18",
+      "published_at": "2026-11-18T13:56:09Z",
+      "body": "## 中文\n\n### 新功能\n- 新增 Windows 桌面客户端，提供 x64 与 ARM64 安装包和便携包。\n- 站内搜索和栏目可分别记住筛选条件，并按日期范围查看作品。\n\n### 改进\n- Android 站内多语言搜索移入搜索栏，Web 结果页可直接调整筛选并保留关键词。\n- 改进移动端阅读和播放时的系统栏、屏幕方向恢复，以及 iOS 分享体验。\n\n### 修复\n- Android 下载多选可通过返回键退出，切换标签时清除勾选，并减少后台下载进度引起的界面刷新。\n- 修复移动端书库写入失败后影响后续保存，以及后台下载中断影响其他任务的问题。\n\n### 插件更新\n- E-Hentai 0.0.22：可拖动最低评分滑块，精确到 0.01 星。\n- itch.io 0.0.4、鲲 Galgame 0.0.11：itch.io 搜索支持作者和游戏类型筛选，鲲 Galgame 搜索支持资源平台和语言筛选。\n- 黄豆短剧 0.0.13、91短剧 0.0.13、黄果短剧 0.0.16：改进站点连接。\n\n## English\n\n### New\n- Add a Windows desktop client with installers and portable packages for x64 and ARM64.\n- Remember filters separately for each site search and feed, and filter works by date range.\n\n### Improvements\n- Move multilingual search into the Android site search bar and let Web users adjust filters directly on the results page while keeping their query.\n- Improve system bars and orientation restoration during mobile reading and playback, along with sharing on iOS.\n\n### Fixes\n- Let Android users exit download selection with Back, clear selections when switching tabs, and reduce screen updates caused by background downloads.\n- Fix library write failures blocking later saves and interrupted background downloads affecting other tasks on mobile.\n\n### Plugin updates\n- E-Hentai 0.0.22: Set the minimum rating with a slider in increments of 0.01 stars.\n- itch.io 0.0.4 and KUN Galgame 0.0.11: Filter itch.io search results by author and genre, and KUN Galgame search results by resource platform and language.\n- Huangdou Drama 0.0.13, 91 Drama 0.0.13 and Huangguo Drama 0.0.16: Improve site connectivity.\n",
+      "ipas": []
+    },
+    {
+      "tag": "v0.14.8",
+      "name": "HentaiPark v0.14.8",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-17",
+      "published_at": "2026-11-17T10:43:21Z",
+      "body": "## 中文\n\n### 新功能\n- 恢复 iOS 客户端，使用当前的阅读、播放、收藏、翻译、酒馆与备份功能。\n- iOS 接入应用锁、相册保存、系统分享与通知，支持音声后台播放和锁屏播放控制。\n\n### 改进\n- iOS 网页播放器使用独立临时会话，HTML 游戏按作品隔离存档。\n\n### 注意事项\n- iOS 长时间下载与录制建议保持前台；HTML 在线游戏需要 iOS 17 及以上，暂不支持 Flash。\n\n## English\n\n### New\n- Restore the iOS client with current reading, playback, library, translation, Tavern and backup features.\n- Add app lock, photo saving, system sharing and notifications on iOS, with background audio and lock-screen playback controls.\n\n### Improvements\n- Isolate iOS web player sessions and keep separate storage for each HTML game.\n\n### Notes\n- Keep iOS in the foreground for long downloads and recordings; HTML games require iOS 17 or later, and Flash is not supported.\n",
+      "ipas": [
+        {
+          "name": "HentaiPark-0.14.8-80-ios-arm64-unsigned.ipa",
+          "size": 17908200,
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.14.8/HentaiPark-0.14.8-80-ios-arm64-unsigned.ipa",
+          "id": 758649238,
+          "updated_at": "2026-11-17T10:43:20Z",
+          "digest": "sha256:0ef78aea143ad7bde52200ad9827c091f30165d66ce3c35338401d1e5ec407b2"
+        }
+      ]
+    },
+    {
+      "tag": "v0.14.7",
+      "name": "HentaiPark v0.14.7",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-17",
+      "published_at": "2026-11-17T08:09:43Z",
+      "body": "## 中文\n\n### 改进\n- 收紧发现页顶部工具间距和右侧留白，调整品牌标题比例，减少较宽手机上不必要的两行布局，同时保留系统大字体。\n- 酒馆关联世界书页面支持导入 JSON、在线浏览、多选和预览；导入或在线新保存的世界书自动选中，确认后关联到当前会话。\n\n### 修复\n- 修复独立世界书详情缺少保存到本地与导出入口的问题。\n- 修复关联世界书列表为空时只有提示、无法继续添加的问题。\n\n## English\n\n### Improvements\n- Tighten discovery toolbar spacing and trailing padding, refine the brand title proportions, and reduce unnecessary wrapping on wider phones while respecting larger system text.\n- Add JSON import, online browsing, multiple selection and previews to Tavern lorebook selection; imported and newly saved lorebooks are selected automatically for confirmation.\n\n### Fixes\n- Restore local saving and original-file export actions in standalone lorebook details.\n- Replace the dead-end empty lorebook prompt with ways to add and link lorebooks.\n",
+      "ipas": []
+    },
+    {
+      "tag": "v0.14.6",
+      "name": "HentaiPark v0.14.6",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-17",
+      "published_at": "2026-11-17T05:28:39Z",
+      "body": "## 中文\n\n### 新功能\n- 酒馆对话支持回滚，增强分支入口与历史预览；重新打开角色卡时可继续已有会话。\n- 酒馆 AI 配置支持系统 Prompt，默认要求使用当前界面语言回复。\n\n### 改进\n- 酒馆自动保存输入草稿与生成中的回复，退出时可停止生成并保存；默认上下文提高至 65,536 Token，输出提高至 4,096 Token。\n- 调整发现页顶部按钮间距，搜图入口使用更简洁的名称。\n- 酒馆 AI 配置增加 API Key 示例提示，移除清除已保存密钥的开关；获取模型入口整合到模型输入栏。\n\n### 修复\n- 修复酒馆角色消息未参与自动内容翻译的问题。\n\n## English\n\n### New\n- Add Tavern conversation rollback, clearer branching and history previews, and options to resume previous conversations from a character card.\n- Add a configurable Tavern system prompt that defaults to replies in the current interface language.\n\n### Improvements\n- Automatically save Tavern input drafts and replies during generation, save received content on exit, and raise defaults to 65,536 context tokens and 4,096 output tokens.\n- Refine discovery header spacing and use a shorter label for image search.\n- Add an API key example in Tavern AI settings, remove the saved-key clearing switch, and place model retrieval inside the model field.\n\n### Fixes\n- Fix automatic content translation not applying to Tavern character messages.\n",
+      "ipas": []
+    },
+    {
+      "tag": "v0.14.5",
+      "name": "HentaiPark v0.14.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-17",
+      "published_at": "2026-11-17T03:47:19Z",
+      "body": "## 中文\n\n### 新功能\n- 酒馆设置支持获取服务提供的模型列表并选择模型。\n\n### 改进\n- 优化酒馆消息气泡、续写、重新生成和候选回复操作，并增加回到底部入口。\n- 集中展示酒馆生成、保存、无痕模式及上下文用量状态。\n- 优化发现页标题栏和内容筛选，改善窄屏与大字体布局。\n\n## English\n\n### New\n- Fetch the model list from your AI service and select a model in Tavern settings.\n\n### Improvements\n- Improve Tavern message bubbles and controls for continuing, regenerating and switching replies, with a jump-to-bottom action.\n- Group Tavern generation, save, incognito and context usage statuses in one place.\n- Improve the discovery header and content filters for narrow screens and larger text.\n",
+      "ipas": []
+    },
+    {
+      "tag": "v0.14.4",
+      "name": "HentaiPark v0.14.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-14",
+      "published_at": "2026-11-14T15:14:52Z",
+      "body": "## 中文\n\n### 新功能\n- 新增音声整部作品、目录与文件下载，并保存关联字幕。\n- 新增短视频下载，以及订阅帖子和吃瓜文章正文与媒体附件的离线保存。\n- 新增音画分离 HLS 视频的下载、离线播放与完整打包导出。\n\n### 改进\n- 下载页支持重新选择未完成视频的下载线路，并保留已完成分集。\n- 改善 Android 长 HLS 视频的启动与跳转流畅度。\n\n### 修复\n- 修复同清晰度或零清晰度线路下载时可能选错线路的问题。\n\n## English\n\n### New\n- Download whole audio works, folders or individual files with associated subtitles.\n- Download short videos and save subscription posts and articles with their text and media attachments for offline access.\n- Download, play offline and export complete HLS videos with separate audio and video tracks.\n\n### Improvements\n- Choose another source for unfinished video downloads while keeping completed episodes.\n- Improve startup and seeking smoothness for long HLS videos on Android.\n\n### Fixes\n- Fixed downloads selecting the wrong source when sources share a resolution or report no resolution.\n",
+      "ipas": []
+    },
+    {
+      "tag": "v0.14.3",
+      "name": "HentaiPark v0.14.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-14",
+      "published_at": "2026-11-14T08:02:13Z",
+      "body": "## 中文\n\n### 改进\n- Android HLS 播放支持更稳定的分片读取、断点续播和媒体窗口加载。\n- 改善 HLS 网络异常时的节点切换和播放恢复。\n- 停止维护 Windows 客户端，后续版本聚焦 Android，并为 Web 端保留规划空间。\n\n### 修复\n- 修复部分 HLS 分片响应异常导致播放失败或卡住的问题。\n- 修复媒体转封装和裁剪窗口在部分音视频流上的兼容性问题。\n\n## English\n\n### Improvements\n- Improve Android HLS playback with more reliable segment reads, seeking, and media window loading.\n- Improve CDN fallback and playback recovery when HLS network requests fail.\n- End Windows client maintenance so future releases focus on Android while leaving room for a planned Web client.\n\n### Fixes\n- Fixed playback failures or stalls caused by malformed HLS segment responses.\n- Fixed compatibility issues with media remuxing and trimmed windows for some audio and video streams.\n",
+      "ipas": []
+    },
+    {
+      "tag": "v0.14.2",
+      "name": "HentaiPark v0.14.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-14",
+      "published_at": "2026-11-14T03:38:20Z",
+      "body": "## 中文\n\n### 改进\n- 世界书详情页打开后直接展示条目内容，减少额外操作。\n- 支持 Chub AI 常见的嵌套世界书结构，并按每条目扫描深度解析触发内容。\n\n### 修复\n- 修复 Chub AI 世界书选择性条目在次关键词为空时无法触发的问题。\n- 修复展开世界书条目时可能出现界面错误的问题。\n- 修复酒馆提示词、会话和网络请求处理中的兼容性问题。\n\n### 插件更新\n- Chub AI 更新至 0.0.4。\n- Character Tavern 更新至 0.0.4。\n- RisuRealm 更新至 0.0.2。\n\n## English\n\n### Improvements\n- Open lorebook details directly to the entry contents with fewer extra steps.\n- Support common nested Chub AI lorebook structures and per-entry scan depth matching.\n\n### Fixes\n- Fixed Chub AI selective entries failing to trigger when secondary keywords are empty.\n- Fixed an interface error that could occur while expanding lorebook entries.\n- Fixed compatibility issues in Tavern prompts, conversations, and network request handling.\n\n### Plugin updates\n- Updated Chub AI to 0.0.4.\n- Updated Character Tavern to 0.0.4.\n- Updated RisuRealm to 0.0.2.\n",
+      "ipas": []
+    },
+    {
+      "tag": "v0.14.1",
+      "name": "HentaiPark v0.14.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-14",
+      "published_at": "2026-11-14T02:08:11Z",
+      "body": "## 中文\n\n### 改进\n- 优化酒馆角色卡和世界书详情页操作布局，收藏保留在主操作区，保存与原文件导出移至更多菜单。\n- 世界书改用独立的分段浏览页面，大型世界书按需加载词条，减少详情页展开和滚动时的卡顿。\n- 酒馆详情、会话标题、世界书内容和已保存资源接入公共翻译能力。\n- Character Tavern 支持完整分页、排序、标签包含与排除、令牌长度、世界书和原创内容筛选。\n- 酒馆书库提供角色卡、世界书、会话与备份的分开导入入口，并校验导入类型。\n\n### 插件更新\n- 新增 RisuRealm 源 0.0.1，支持角色卡与世界书搜索、详情和访客下载。\n- 更新 Chub AI 源至 0.0.3，补充酒馆入口与筛选文案翻译。\n- 更新 Character Tavern 源至 0.0.3，支持分页、官方筛选和多语言文案。\n\n### 注意事项\n- 酒馆需自行配置 AI 服务；消息、角色设定、用户人格及匹配的世界书内容会发送至所选服务，可能产生费用。\n- 会话导出与书库备份未加密，应妥善保管；AI 服务配置和密钥不包含在备份中。\n\n## English\n\n### Improvements\n- Refined Tavern character and lorebook detail actions: favorites stay in the primary action area, while local save and original-file export move into More.\n- Moved lorebook entries to a separate segmented viewer that loads large books on demand, reducing detail-page layout and scrolling jank.\n- Added shared translation support to Tavern details, conversation titles, lorebook content, and saved resources.\n- Added full Character Tavern pagination, sorting, included and excluded tags, token-length, lorebook, and original-content filters.\n- Added separate import entry points for character cards, lorebooks, conversations, and backups with type validation.\n\n### Plugin updates\n- Added the RisuRealm source 0.0.1 with character and lorebook search, details, and guest downloads.\n- Updated Chub AI to 0.0.3 with translated Tavern entry and filter labels.\n- Updated Character Tavern to 0.0.3 with pagination, official filters, and multilingual labels.\n\n### Notes\n- Tavern requires your own AI service. Messages, character settings, user personas, and matched lorebook content are sent to that service and may incur charges.\n- Conversation exports and library backups are unencrypted and should be stored safely. AI service settings and keys are excluded from backups.\n",
+      "ipas": []
+    },
+    {
+      "tag": "v0.14.0",
+      "name": "HentaiPark v0.14.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-13",
+      "published_at": "2026-11-13T21:09:16Z",
+      "body": "## 中文\n\n### 新功能\n- 新增酒馆域，接入 Chub AI 与 Character Tavern，支持浏览、搜索、收藏和导入导出角色卡与世界书。\n- 新增内置角色聊天器，支持自配 AI 服务、用户人格、开场白选择、世界书关联和流式回复。\n- 支持编辑消息、续写、重新生成与候选切换、会话分支，以及包含角色和世界书的会话导入导出。\n- 酒馆资源、人格和会话纳入书库备份，无痕模式下不自动保存对话变更。\n\n### 改进\n- 聊天消息通过头像、名称和布局区分角色与用户，统一酒馆详情、会话与设置页面的视觉风格。\n- 生成中支持停止和回看历史，回复截断与保存失败提供明确提示和恢复入口。\n- 创作社区移至默认域顺序末尾。\n\n### 注意事项\n- 酒馆需自行配置 AI 服务；消息、角色设定、用户人格及匹配的世界书内容会发送至所选服务，可能产生费用。\n- 会话导出与书库备份未加密，应妥善保管；AI 服务配置和密钥不包含在备份中。部分复杂世界书扩展暂不支持。\n\n## English\n\n### New\n- Added the Tavern domain with Chub AI and Character Tavern, including browsing, searching, favorites, and character card and lorebook import/export.\n- Added built-in character chat with your own AI service, user personas, greeting selection, attached lorebooks, and streaming replies.\n- Added message editing, continuation, regeneration and reply variants, conversation branches, and conversation import/export including character resources and lorebooks.\n- Tavern resources, personas, and conversations are included in library backups; incognito mode does not automatically save conversation changes.\n\n### Improvements\n- Avatars, names, and layout distinguish characters from users, with consistent styling across Tavern details, conversations, and settings.\n- Stop generation or review earlier messages while streaming, with clear output-limit and save-failure feedback and recovery actions.\n- Moved Creative Community to the end of the default domain order.\n\n### Notes\n- Tavern requires your own AI service. Messages, character settings, user personas, and matched lorebook content are sent to that service and may incur charges.\n- Conversation exports and library backups are unencrypted and should be stored safely. AI service settings and keys are excluded from backups. Some complex lorebook extensions are not supported.\n",
+      "ipas": []
+    },
+    {
+      "tag": "v0.13.7",
+      "name": "HentaiPark v0.13.7",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-13",
+      "published_at": "2026-11-13T11:37:42Z",
+      "body": "## 中文\n\n### 改进\n- 音声播放页在小高度窗口和大字体下支持滚动，字幕与播放控制更易访问。\n- 推荐作品按需加载，搜索、更新与存储页面加载失败后可重试。\n\n### 修复\n- 修复部分列表遇到空页或重复游标时提前结束、遗漏后续结果的问题。\n- 修复视频切集、返回播放页和倍速设置失败后的状态恢复与资源释放问题。\n- 修复下载、录制与 CBZ 导入中的并发操作和异常恢复问题，避免覆盖未完成的数据。\n- 修复损坏配置文件恢复时覆盖此前保留原件的问题，并改进反搜历史加载失败后的重试。\n- 在线游戏存档导入校验游戏与网站来源，避免向错误游戏或已跳转的网站写入存档。\n- 修复登录、资源获取、备份与插件管理中的重复操作及页面退出后的状态更新问题。\n\n### 插件更新\n- 无码厂商 0.0.12、哔咔漫画 0.0.13、Eporner 0.0.12、电报 0.0.13：修复目录与分页完整性。\n- MissAV 0.0.14、PornPics 0.0.12、Literotica 0.0.10：推荐内容独立加载，失败时可重试。\n- 禁漫天堂 0.0.11：旧线路不可用时重新获取站点线路。\n- SWAG 短视频 0.0.7：请求失败时正常提示错误，避免显示为空列表。\n- XVideos 0.0.13：修复推荐内容接口识别错误。\n\n## English\n\n### Improvements\n- Voice playback pages scroll in short windows and with large text, keeping subtitles and playback controls accessible.\n- Related works load on demand, and failed searches, update checks, and storage measurements can be retried.\n\n### Fixes\n- Fixed lists ending early or missing later results after empty pages or repeated cursors.\n- Fixed state recovery and resource cleanup when switching episodes, returning to playback, or changing playback speed fails.\n- Fixed concurrent operations and failure recovery in downloads, recordings, and CBZ imports to avoid overwriting incomplete data.\n- Fixed recovery of damaged configuration files overwriting previously preserved originals, and improved retrying failed reverse-search history loads.\n- Game save imports validate the game and website origin to prevent writing saves to the wrong game or a redirected website.\n- Fixed repeated operations and state updates after leaving login, resource retrieval, backup, and plugin management pages.\n\n### Plugin updates\n- Uncensored Studios 0.0.12, PicACG 0.0.13, Eporner 0.0.12, Telegram 0.0.13: fixed catalog and pagination completeness.\n- MissAV 0.0.14, PornPics 0.0.12, Literotica 0.0.10: related content loads independently and supports retrying failures.\n- JMComic 0.0.11: refreshes site routes when old routes become unavailable.\n- SWAG Short Videos 0.0.7: failed requests report errors instead of appearing as",
+      "ipas": []
+    },
+    {
+      "tag": "v0.13.6",
+      "name": "HentaiPark v0.13.6",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-13",
+      "published_at": "2026-11-13T03:14:49Z",
+      "body": "## 中文\n\n### 新功能\n- 移动端游戏资源通过弹窗展示分享链接、提取码与解压密码，支持分别复制和一键复制全部。\n\n### 改进\n- 补齐阅读、下载、资料、音声字幕与弹幕等页面的文本翻译，已命中词包的内容直接使用译名，编号、链接、密码和账号保持原文。\n- 屏蔽预设区分普通规则与扩大范围规则，支持分别编辑和删除，减少歧义词造成的误判。\n- 次元茶馆与 Literotica Audio 站内使用文字列表，搜索与筛选结果保持一致；主页和域页继续使用卡片。\n- 无封面作品使用手柄、耳机、书本等内容图标，退出账号时显示处理进度并防止重复点击。\n- 播放支持原站返回的新 CDN 地址，减少站点更换播放域名或表单参数造成的失效。\n\n### 修复\n- EH 联想支持本地词库原词、译名及简繁输入匹配。\n- 修复结构化标签缓存与详情屏蔽遗漏，统一屏蔽提示并补齐页面临时显隐入口。\n- 详情顶部标题与副标题完整换行，避免长译文被行数限制截断。\n- 修复次元茶馆回复获取分享链接时提示站点表单地址无效的问题。\n- 修复部分站点表单、分页与跳转地址变化后无法继续浏览的问题。\n\n## English\n\n### New\n- Mobile game resources now show sharing links, access codes, and archive passwords in a dialog, with individual and copy-all actions.\n\n### Improvements\n- Expanded text translation across reading, downloads, metadata, voice subtitles, and live comments. Dictionary matches use their translations directly, while IDs, links, passwords, and accounts remain unchanged.\n- Blocking presets now separate standard and expanded rules, with independent editing and deletion to reduce ambiguous matches.\n- Cycg and Literotica Audio now use text lists within the site, including search and filtered results; Home and domain pages retain cards.\n- Works without covers use content icons such as gamepads, headphones, and books. Signing out shows progress and prevents repeated taps.\n- Playback accepts new CDN addresses returned by sites, reducing failures when playback domains or form parameters change.\n\n### Fixes\n- EH suggestions now match local original names, translations, and simplified or traditional Chinese input.\n- Fixed lost structured tags in cached lists and missing detail filtering, with consistent notices and temporary visibility controls.\n- Detail titles and subtitles wrap fully, avoiding line limits that cut off longer translations.\n- Fixed the invalid site form address error when replying to retrieve sharing links on Cycg.\n- Fixed browsing failures caused by changes to site forms, pagination, and redirect addresses.\n",
+      "ipas": []
+    },
+    {
+      "tag": "v0.13.5",
+      "name": "HentaiPark v0.13.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-13",
+      "published_at": "2026-11-13T01:01:31Z",
+      "body": "## 中文\n\n### 修复\n- 修复部分站点退出登录后仍保留登录状态、刷新后重新显示已登录的问题。\n- 修复退出登录依赖原站联网验证，导致网络异常或网页验证时无法正常完成退出的问题。\n- 修复后台浏览器验证过早停止重试，导致次元茶馆等站点登录或内容读取失败的问题。\n\n## English\n\n### Fixes\n- Fixed some sites retaining their login session after signing out and showing the account as signed in again after refreshing.\n- Fixed sign-out depending on an online account check, which could prevent completion during network failures or browser verification.\n- Fixed background browser verification stopping retries too early, causing sign-in or content loading to fail on Cycg and other sites.\n",
+      "ipas": []
+    },
+    {
+      "tag": "v0.13.4",
+      "name": "HentaiPark v0.13.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-12",
+      "published_at": "2026-11-12T12:00:02Z",
+      "body": "## 中文\n\n### 修复\n- 修复在线游戏及网页播放中空白子框架被误拦截，导致部分短链接验证无法完成的问题。\n- 修复次元茶馆登录后默认游戏列表无法读取的问题，默认展示热门游戏，保留最新列表与分页。\n- 改善浏览器验证交互，避免验证框尚未就绪时的一次输入使后续验证永久停止。\n\n### 插件更新\n- 次元茶馆 0.0.13。\n\n## English\n\n### Fixes\n- Fixed blank subframes being blocked in online games and web playback, preventing some short-link verification flows from completing.\n- Fixed the default game list failing after signing in to Cycg. Browsing now defaults to popular games, with the latest list and pagination retained.\n- Improved browser verification so an input sent before a challenge is ready does not permanently stop further verification attempts.\n\n### Plugin updates\n- Cycg 0.0.13.\n",
+      "ipas": []
+    },
+    {
+      "tag": "v0.13.3",
+      "name": "HentaiPark v0.13.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-12",
+      "published_at": "2026-11-12T11:06:10Z",
+      "body": "## 中文\n\n### 改进\n- 重做纯音频播放界面，缩小控制区、扩大字幕区域，独立展示选集，将后台播放和拼接放入播放设置。\n- 拼接播放按曲目加载音频和字幕，减少开启等待；各曲时长完整后显示总进度。\n- 音声目录恢复卡片展示，无封面时显示耳机图标，目录内保留分层浏览。\n- 视频信息区增加常驻选集入口，缩短标题与简介之间的留白；普通点播画面支持左右双击快退和快进。\n- 短剧播放适应播放接口返回的 CDN 地址变化。\n\n### 修复\n- 修复 ASMRHoney 普通作品误入目录导致无法播放的问题。\n- 修复 Hentai ASMR 默认只展示中文字幕分类的问题，默认浏览全部作品。\n- 改善 ASMR Gay、ASMR Moon 搜索，默认查找目录并提供文件筛选。\n- 修复 Honey 筛选候选不随地区和内容类型联动的问题，合并 EroASMR 重复浏览入口。\n\n### 插件更新\n- ASMRHoney 0.0.4、ASMR Gay 0.0.4、ASMR Moon 0.0.4、Hentai ASMR 0.0.3、EroASMR 0.0.3。\n- 黄豆短剧 0.0.11、黄果短剧 0.0.14、91短剧 0.0.11。\n\n### 注意事项\n- 未读取所有曲目时显示当前曲目进度，可通过选集或字幕中的曲目标题跳转；切换曲目可能短暂缓冲。\n\n## English\n\n### Improvements\n- Redesigned audio-only playback with compact controls, more subtitle space, a separate track selector, and background and joined playback in settings.\n- Joined playback loads audio and subtitles per track to reduce startup waits; the combined timeline appears once all track durations are known.\n- Restored cards for audio directories, with headphone icons for missing covers and hierarchical browsing inside folders.\n- Added a persistent episode selector below videos, reduced the title-to-description gap, and enabled double-tap seeking at the sides of regular on-demand videos.\n- Short-drama playback adapts to CDN addresses returned by playback services.\n\n### Fixes\n- Fixed ordinary ASMRHoney works incorrectly opening as directories and failing to play.\n- Fixed Hentai ASMR defaulting to the Chinese-subtitled category; browsing now defaults to all works.\n- Improved ASMR Gay and ASMR Moon search with directories selected by default and an optional file filter.\n- Fixed Honey filter choices not following region and content type, and merged duplicate EroASMR browsing entries.\n\n### Plugin updates\n- ASMRHoney 0.0.4, ASMR Gay 0.0.4, ASMR Moon 0.0.4, Hentai ASMR 0.0.3, EroASMR 0.0.3.\n- Huangdou 0.0.11, Huangguo 0.0.14, 91 short dramas 0.0.11.\n\n### Notes\n- Until all tracks have been opened, the progress bar shows the current track. Use the track selector or track headings in subtitles to ",
+      "ipas": []
     }
   ]
 }

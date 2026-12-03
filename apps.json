@@ -647,8 +647,8 @@
       "bundleIdentifier": "app.ehpanda",
       "developerName": "EhPanda Team",
       "subtitle": "非官方 E-Hentai 客户端",
-      "localizedDescription": "使用 SwiftUI 与 TCA 架构开发的非官方 E-Hentai 客户端。注意：2.8.x 起最低要求 iOS 26.0，旧版 2.7.x 要求 iOS 17.0，系统低于 17.0 无法安装。\n\n开源协议：MIT　·　项目主页：https://github.com/EhPanda-Team/EhPanda",
-      "iconURL": "https://raw.githubusercontent.com/EhPanda-Team/EhPanda/v2.8.1/EhPanda/App/Assets.xcassets/AppIcon.appiconset/1024.png",
+      "localizedDescription": "使用 SwiftUI 与 TCA 架构开发的非官方 E-Hentai 客户端。3.1.0 要求 iOS 27.0；iOS 26 用户可选择 2.8.1。旧版 2.7.x 要求 iOS 17.0，系统低于 17.0 无法安装。\n\n开源协议：MIT　·　项目主页：https://github.com/EhPanda-Team/EhPanda",
+      "iconURL": "https://raw.githubusercontent.com/EhPanda-Team/EhPanda/3.1.0/App/Icons/AppIcon_Default@3x.png",
       "tintColor": "#8E8E93",
       "category": "books",
       "appPermissions": {
@@ -659,6 +659,19 @@
         {
           "track": "stable",
           "releases": [
+            {
+              "version": "3.1.0",
+              "date": "2026-11-30",
+              "publishedAt": "2026-11-30T09:08:57Z",
+              "buildVersion": "170",
+              "buildNumber": "170",
+              "localizedDescription": "EhPanda 3.1.0 includes the following improvements.\n\n- Tags you keep in My Tags are marked in every list and on gallery pages. Add or remove a tag from its menu, and manage your tag sets in Settings.\n- Webtoons can always be read vertically. Turn it on in Reading settings, and EhPanda switches when a gallery's pages are tall.\n- Waiting downloads are listed in the order they will run, and each gallery's menu can download it now, next or at another place in the queue.\n- The Read button shows the page you will resume at and how far you've read. Lists mark the galleries you've favorited and strike through the date of an expunged gallery. Each E-Hentai setting saves on its own, the Sort Order menu…",
+              "downloadURL": "https://github.com/EhPanda-Team/EhPanda/releases/download/3.1.0/EhPanda-AltStore.ipa",
+              "size": 21045449,
+              "minOSVersion": "27.0",
+              "releaseTag": "3.1.0",
+              "source": "https://github.com/EhPanda-Team/EhPanda/releases/tag/3.1.0"
+            },
             {
               "version": "2.8.1",
               "date": "2026-07-20",
@@ -677,6 +690,19 @@
       ],
       "versions": [
         {
+          "version": "3.1.0",
+          "date": "2026-11-30",
+          "publishedAt": "2026-11-30T09:08:57Z",
+          "buildVersion": "170",
+          "buildNumber": "170",
+          "localizedDescription": "EhPanda 3.1.0 includes the following improvements.\n\n- Tags you keep in My Tags are marked in every list and on gallery pages. Add or remove a tag from its menu, and manage your tag sets in Settings.\n- Webtoons can always be read vertically. Turn it on in Reading settings, and EhPanda switches when a gallery's pages are tall.\n- Waiting downloads are listed in the order they will run, and each gallery's menu can download it now, next or at another place in the queue.\n- The Read button shows the page you will resume at and how far you've read. Lists mark the galleries you've favorited and strike through the date of an expunged gallery. Each E-Hentai setting saves on its own, the Sort Order menu…",
+          "downloadURL": "https://github.com/EhPanda-Team/EhPanda/releases/download/3.1.0/EhPanda-AltStore.ipa",
+          "size": 21045449,
+          "minOSVersion": "27.0",
+          "releaseTag": "3.1.0",
+          "source": "https://github.com/EhPanda-Team/EhPanda/releases/tag/3.1.0"
+        },
+        {
           "version": "2.8.1",
           "date": "2026-07-20",
           "publishedAt": "2026-07-20T12:12:04Z",
@@ -690,12 +716,12 @@
           "source": "https://github.com/EhPanda-Team/EhPanda/releases/tag/v2.8.1"
         }
       ],
-      "version": "2.8.1",
-      "versionDate": "2026-07-20",
-      "versionDescription": "1. feat: Adapt to the new Liquid Glass design.\r\n3. fix: Gesture issue in the reading page.\r\n4. fix: Crash issue in eh setting page.\r\n5. fix: A minor issue in search page.",
-      "downloadURL": "https://github.com/EhPanda-Team/EhPanda/releases/download/v2.8.1/EhPanda.ipa",
-      "size": 7352364,
-      "minOSVersion": "26.0"
+      "version": "3.1.0",
+      "versionDate": "2026-11-30",
+      "versionDescription": "EhPanda 3.1.0 includes the following improvements.\n\n- Tags you keep in My Tags are marked in every list and on gallery pages. Add or remove a tag from its menu, and manage your tag sets in Settings.\n- Webtoons can always be read vertically. Turn it on in Reading settings, and EhPanda switches when a gallery's pages are tall.\n- Waiting downloads are listed in the order they will run, and each gallery's menu can download it now, next or at another place in the queue.\n- The Read button shows the page you will resume at and how far you've read. Lists mark the galleries you've favorited and strike through the date of an expunged gallery. Each E-Hentai setting saves on its own, the Sort Order menu…",
+      "downloadURL": "https://github.com/EhPanda-Team/EhPanda/releases/download/3.1.0/EhPanda-AltStore.ipa",
+      "size": 21045449,
+      "minOSVersion": "27.0"
     },
     {
       "name": "GestaltEdit",
@@ -757,8 +783,8 @@
       "bundleIdentifier": "com.huami.gestultx",
       "developerName": "huami",
       "subtitle": "MobileGestalt 编辑器",
-      "localizedDescription": "MobileGestalt 编辑器，可调整区域码、设备预设、备份配置，支持 7 种语言。需要 iOS 26.0 及以上；未签名安装包来自上游 GitHub Release。\n\n开源协议：GPL-3.0　·　项目主页：https://github.com/huamidev/GestaltX",
-      "iconURL": "https://raw.githubusercontent.com/huamidev/GestaltX/v1.1.1/GestaltX/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "localizedDescription": "MobileGestalt 编辑器，可调整区域码、设备预设、备份配置，支持 7 种语言。需要 iOS 26.0 及以上；未签名安装包来自上游 GitHub Release。\n\n开源协议：GPL-3.0　·　项目主页：https://github.com/huami1314/GestaltX",
+      "iconURL": "https://raw.githubusercontent.com/huami1314/GestaltX/v1.1.1/GestaltX/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
       "tintColor": "#0A84FF",
       "category": "utilities",
       "appPermissions": {
@@ -776,11 +802,11 @@
               "buildVersion": "11140102",
               "buildNumber": "11140102",
               "localizedDescription": "English | 简体中文\n\nBuild 11140102.\nAdded\n\n- App Audio Library: replace notification sounds with custom audio. Apps not shown in the list can use the capture guide to obtain their notification-sound paths.\n- Pairing & Device Connection: used to obtain required paths.\nChanged\n\n- Case-insensitive cache UUID comparison (#131)\n- Reject trailing text in date fields (#132)\n- Share-inbox fallback (#133)\n- Validate backup metadata filenames (#134)\n- Reduce cache descriptor string-scan allocations (#135)\n- Reuse one preview snapshot for field search (#136)\n- Preserve field edits over layout presets (#137)\n- Preserve existing plist keys when editing fields (#138)\n- Reduce allocations in exact plist compar…",
-              "downloadURL": "https://github.com/huami-dev/GestaltX/releases/download/v1.1.1/GestaltX_1.1.1.ipa",
+              "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.1.1/GestaltX_1.1.1.ipa",
               "size": 6774794,
               "minOSVersion": "26.0",
               "releaseTag": "v1.1.1",
-              "source": "https://github.com/huamidev/GestaltX/releases/tag/v1.1.1"
+              "source": "https://github.com/huami1314/GestaltX/releases/tag/v1.1.1"
             }
           ]
         }
@@ -793,17 +819,17 @@
           "buildVersion": "11140102",
           "buildNumber": "11140102",
           "localizedDescription": "English | 简体中文\n\nBuild 11140102.\nAdded\n\n- App Audio Library: replace notification sounds with custom audio. Apps not shown in the list can use the capture guide to obtain their notification-sound paths.\n- Pairing & Device Connection: used to obtain required paths.\nChanged\n\n- Case-insensitive cache UUID comparison (#131)\n- Reject trailing text in date fields (#132)\n- Share-inbox fallback (#133)\n- Validate backup metadata filenames (#134)\n- Reduce cache descriptor string-scan allocations (#135)\n- Reuse one preview snapshot for field search (#136)\n- Preserve field edits over layout presets (#137)\n- Preserve existing plist keys when editing fields (#138)\n- Reduce allocations in exact plist compar…",
-          "downloadURL": "https://github.com/huami-dev/GestaltX/releases/download/v1.1.1/GestaltX_1.1.1.ipa",
+          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.1.1/GestaltX_1.1.1.ipa",
           "size": 6774794,
           "minOSVersion": "26.0",
           "releaseTag": "v1.1.1",
-          "source": "https://github.com/huamidev/GestaltX/releases/tag/v1.1.1"
+          "source": "https://github.com/huami1314/GestaltX/releases/tag/v1.1.1"
         }
       ],
       "version": "1.1.1",
       "versionDate": "2026-11-13",
       "versionDescription": "English | 简体中文\n\nBuild 11140102.\nAdded\n\n- App Audio Library: replace notification sounds with custom audio. Apps not shown in the list can use the capture guide to obtain their notification-sound paths.\n- Pairing & Device Connection: used to obtain required paths.\nChanged\n\n- Case-insensitive cache UUID comparison (#131)\n- Reject trailing text in date fields (#132)\n- Share-inbox fallback (#133)\n- Validate backup metadata filenames (#134)\n- Reduce cache descriptor string-scan allocations (#135)\n- Reuse one preview snapshot for field search (#136)\n- Preserve field edits over layout presets (#137)\n- Preserve existing plist keys when editing fields (#138)\n- Reduce allocations in exact plist compar…",
-      "downloadURL": "https://github.com/huami-dev/GestaltX/releases/download/v1.1.1/GestaltX_1.1.1.ipa",
+      "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.1.1/GestaltX_1.1.1.ipa",
       "size": 6774794,
       "minOSVersion": "26.0"
     },
@@ -812,8 +838,8 @@
       "bundleIdentifier": "com.hentaipark.hentaiPark",
       "developerName": "drdon1234",
       "subtitle": "成人内容聚合客户端（18+）",
-      "localizedDescription": "本子、里番、JAV、写真、视频、小说与游戏的聚合客户端，跨站检索，阅读、观看与收藏统一管理。仅限成年人在当地法律允许的范围内使用；内容来自第三方站点，本应用不托管原站内容。IPA 为未签名包，需自行签名安装；覆盖安装应保持 Bundle ID 与签名身份。\n\n开源协议：AGPL-3.0　·　项目主页：https://github.com/drdon1234/Hentai-Park",
-      "iconURL": "https://raw.githubusercontent.com/drdon1234/Hentai-Park/v0.15.4/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "localizedDescription": "本子、里番、JAV、写真、视频、小说与游戏的聚合客户端，跨站检索，阅读、观看与收藏统一管理。仅限成年人在当地法律允许的范围内使用；内容来自第三方站点，本应用不托管原站内容。IPA 为未签名包，需自行签名安装；覆盖安装应保持 Bundle ID 与签名身份。\n\n开源协议：AGPL-3.0　·　项目主页：https://github.com/twobirdsfly/Hentai-Park",
+      "iconURL": "https://raw.githubusercontent.com/twobirdsfly/Hentai-Park/v0.15.5/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "tintColor": "#C96442",
       "category": "entertainment",
       "appPermissions": {
@@ -825,41 +851,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "0.15.4",
-              "date": "2026-11-20",
-              "publishedAt": "2026-11-20T02:09:37Z",
-              "buildVersion": "85",
-              "buildNumber": "85",
-              "localizedDescription": "中文\n改进\n- 酒馆会话进入主页“继续看”，可直接恢复对应对话，删除会话时同步移除历史条目。\n- 酒馆域页按创作与导入、管理分组显示操作入口。\n- Windows 安装程序和便携包随移动端版本同步发布。\n修复\n- 修复吃瓜域在线与离线图库中放大图片后横拖提前翻页、双指缩放受阻的问题。\n- 修复文章列表遗漏原站封面模糊效果，以及离线图片解码失败后重试反复读取坏缓存的问题。\n- 改善附件较多的离线文章的打开和续传性能。\nEnglish\nImprovements\n- Resume individual Tavern conversations from Continue on the home page. Deleting a conversation also removes its history entry.\n- Tavern actions are grouped into creation and import tools and management tools.\n- Windows installers and portable packages now ship alongside mobile releases.\nFixes\n- Fixed premature page turns and interrupted pinch gestures while panning zoomed images in online and offline article galleries.\n- Fixed missing source-requested cover blur…",
-              "downloadURL": "https://github.com/drdon1234/Hentai-Park/releases/download/v0.15.4/HentaiPark-0.15.4-85-ios-arm64-unsigned.ipa",
-              "size": 18027346,
+              "version": "0.15.5",
+              "date": "2026-11-29",
+              "publishedAt": "2026-11-29T00:11:59Z",
+              "buildVersion": "86",
+              "buildNumber": "86",
+              "localizedDescription": "中文\n新功能\n- 在作品详情选择多个标签后，可在支持的站点搜索同时包含这些标签的作品；订阅入口也会随站点支持的功能显示。\n改进\n- 折叠屏和分屏布局会按可用窗口、铰链及系统栏调整；从发现页返回时可继续浏览原来的位置。\n- Windows 可从文章详情阅读正文，从游戏详情进入在线游戏或资源渠道，从角色卡打开或开始本地酒馆会话。\n- Windows 与移动端可交换阅读标注、酒馆资源、编辑历史和会话；Web 与 Android 可交换收藏分类、进度、历史、标注、订阅、酒馆、共享设置和选择导出的站点登录状态。部分项目无法恢复时会显示提示。\n修复\n- 修复 Android 视频全屏后意外转回竖屏并重新加载，以及分屏、切到后台后播放和恢复进度异常的问题。\n- 修复部分网络下媒体无法连接，以及 iOS 中文字体回退与小说排版异常的问题。\n- 修复 Windows 分发包缺少界面资源导致的启动崩溃，以及备份恢复被中断后设置、站点会话与书库状态不一致的问题。\n- Web 导出的备份会排除酒馆模型连接、参数和 API 密钥；导入旧文件时会保留本机模型配置。\n插件更新\n- E-Hentai 0.0.23、nhentai 0.0.14、禁漫天堂 0.0.13、绅士漫画 0.0.9 支持按多个标签筛选作品。\n- 51吃瓜网、黑料网、每日大赛均更新至 0.0.11，改进帖子视频解析。\n- yande.re 0.0.11、Gelbooru 0.0.11 和 HentaiHaven 0.0.6 改进作品详情读取，yande.re 同时修复原图读取。\n- 哔咔漫画 0.0.14 修复列表解析与分页判断。\n注意事…",
+              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.5/HentaiPark-0.15.5-86-ios-arm64-unsigned.ipa",
+              "size": 18037274,
               "minOSVersion": "15.0",
-              "releaseTag": "v0.15.4",
-              "source": "https://github.com/drdon1234/Hentai-Park/releases/tag/v0.15.4"
+              "releaseTag": "v0.15.5",
+              "source": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.5"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "0.15.4",
-          "date": "2026-11-20",
-          "publishedAt": "2026-11-20T02:09:37Z",
-          "buildVersion": "85",
-          "buildNumber": "85",
-          "localizedDescription": "中文\n改进\n- 酒馆会话进入主页“继续看”，可直接恢复对应对话，删除会话时同步移除历史条目。\n- 酒馆域页按创作与导入、管理分组显示操作入口。\n- Windows 安装程序和便携包随移动端版本同步发布。\n修复\n- 修复吃瓜域在线与离线图库中放大图片后横拖提前翻页、双指缩放受阻的问题。\n- 修复文章列表遗漏原站封面模糊效果，以及离线图片解码失败后重试反复读取坏缓存的问题。\n- 改善附件较多的离线文章的打开和续传性能。\nEnglish\nImprovements\n- Resume individual Tavern conversations from Continue on the home page. Deleting a conversation also removes its history entry.\n- Tavern actions are grouped into creation and import tools and management tools.\n- Windows installers and portable packages now ship alongside mobile releases.\nFixes\n- Fixed premature page turns and interrupted pinch gestures while panning zoomed images in online and offline article galleries.\n- Fixed missing source-requested cover blur…",
-          "downloadURL": "https://github.com/drdon1234/Hentai-Park/releases/download/v0.15.4/HentaiPark-0.15.4-85-ios-arm64-unsigned.ipa",
-          "size": 18027346,
+          "version": "0.15.5",
+          "date": "2026-11-29",
+          "publishedAt": "2026-11-29T00:11:59Z",
+          "buildVersion": "86",
+          "buildNumber": "86",
+          "localizedDescription": "中文\n新功能\n- 在作品详情选择多个标签后，可在支持的站点搜索同时包含这些标签的作品；订阅入口也会随站点支持的功能显示。\n改进\n- 折叠屏和分屏布局会按可用窗口、铰链及系统栏调整；从发现页返回时可继续浏览原来的位置。\n- Windows 可从文章详情阅读正文，从游戏详情进入在线游戏或资源渠道，从角色卡打开或开始本地酒馆会话。\n- Windows 与移动端可交换阅读标注、酒馆资源、编辑历史和会话；Web 与 Android 可交换收藏分类、进度、历史、标注、订阅、酒馆、共享设置和选择导出的站点登录状态。部分项目无法恢复时会显示提示。\n修复\n- 修复 Android 视频全屏后意外转回竖屏并重新加载，以及分屏、切到后台后播放和恢复进度异常的问题。\n- 修复部分网络下媒体无法连接，以及 iOS 中文字体回退与小说排版异常的问题。\n- 修复 Windows 分发包缺少界面资源导致的启动崩溃，以及备份恢复被中断后设置、站点会话与书库状态不一致的问题。\n- Web 导出的备份会排除酒馆模型连接、参数和 API 密钥；导入旧文件时会保留本机模型配置。\n插件更新\n- E-Hentai 0.0.23、nhentai 0.0.14、禁漫天堂 0.0.13、绅士漫画 0.0.9 支持按多个标签筛选作品。\n- 51吃瓜网、黑料网、每日大赛均更新至 0.0.11，改进帖子视频解析。\n- yande.re 0.0.11、Gelbooru 0.0.11 和 HentaiHaven 0.0.6 改进作品详情读取，yande.re 同时修复原图读取。\n- 哔咔漫画 0.0.14 修复列表解析与分页判断。\n注意事…",
+          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.5/HentaiPark-0.15.5-86-ios-arm64-unsigned.ipa",
+          "size": 18037274,
           "minOSVersion": "15.0",
-          "releaseTag": "v0.15.4",
-          "source": "https://github.com/drdon1234/Hentai-Park/releases/tag/v0.15.4"
+          "releaseTag": "v0.15.5",
+          "source": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.5"
         }
       ],
-      "version": "0.15.4",
-      "versionDate": "2026-11-20",
-      "versionDescription": "中文\n改进\n- 酒馆会话进入主页“继续看”，可直接恢复对应对话，删除会话时同步移除历史条目。\n- 酒馆域页按创作与导入、管理分组显示操作入口。\n- Windows 安装程序和便携包随移动端版本同步发布。\n修复\n- 修复吃瓜域在线与离线图库中放大图片后横拖提前翻页、双指缩放受阻的问题。\n- 修复文章列表遗漏原站封面模糊效果，以及离线图片解码失败后重试反复读取坏缓存的问题。\n- 改善附件较多的离线文章的打开和续传性能。\nEnglish\nImprovements\n- Resume individual Tavern conversations from Continue on the home page. Deleting a conversation also removes its history entry.\n- Tavern actions are grouped into creation and import tools and management tools.\n- Windows installers and portable packages now ship alongside mobile releases.\nFixes\n- Fixed premature page turns and interrupted pinch gestures while panning zoomed images in online and offline article galleries.\n- Fixed missing source-requested cover blur…",
-      "downloadURL": "https://github.com/drdon1234/Hentai-Park/releases/download/v0.15.4/HentaiPark-0.15.4-85-ios-arm64-unsigned.ipa",
-      "size": 18027346,
+      "version": "0.15.5",
+      "versionDate": "2026-11-29",
+      "versionDescription": "中文\n新功能\n- 在作品详情选择多个标签后，可在支持的站点搜索同时包含这些标签的作品；订阅入口也会随站点支持的功能显示。\n改进\n- 折叠屏和分屏布局会按可用窗口、铰链及系统栏调整；从发现页返回时可继续浏览原来的位置。\n- Windows 可从文章详情阅读正文，从游戏详情进入在线游戏或资源渠道，从角色卡打开或开始本地酒馆会话。\n- Windows 与移动端可交换阅读标注、酒馆资源、编辑历史和会话；Web 与 Android 可交换收藏分类、进度、历史、标注、订阅、酒馆、共享设置和选择导出的站点登录状态。部分项目无法恢复时会显示提示。\n修复\n- 修复 Android 视频全屏后意外转回竖屏并重新加载，以及分屏、切到后台后播放和恢复进度异常的问题。\n- 修复部分网络下媒体无法连接，以及 iOS 中文字体回退与小说排版异常的问题。\n- 修复 Windows 分发包缺少界面资源导致的启动崩溃，以及备份恢复被中断后设置、站点会话与书库状态不一致的问题。\n- Web 导出的备份会排除酒馆模型连接、参数和 API 密钥；导入旧文件时会保留本机模型配置。\n插件更新\n- E-Hentai 0.0.23、nhentai 0.0.14、禁漫天堂 0.0.13、绅士漫画 0.0.9 支持按多个标签筛选作品。\n- 51吃瓜网、黑料网、每日大赛均更新至 0.0.11，改进帖子视频解析。\n- yande.re 0.0.11、Gelbooru 0.0.11 和 HentaiHaven 0.0.6 改进作品详情读取，yande.re 同时修复原图读取。\n- 哔咔漫画 0.0.14 修复列表解析与分页判断。\n注意事…",
+      "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.5/HentaiPark-0.15.5-86-ios-arm64-unsigned.ipa",
+      "size": 18037274,
       "minOSVersion": "15.0"
     },
     {

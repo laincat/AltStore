@@ -148,18 +148,18 @@ APPS = [
     },
     {
         "repo": "EhPanda-Team/EhPanda",
-        "asset": lambda n: n == "EhPanda.ipa",
-        # 有真实可用测试版：3.0.0（比稳定版 2.8.1 新，含离线下载）
+        "asset": lambda n: n in ("EhPanda-AltStore.ipa", "EhPanda.ipa"),
+        "compatTag": "v2.8.1",  # 保留最后支持 iOS 26 的稳定版
         "nightly": True,
         "name": "EhPanda",
         "developerName": "EhPanda Team",
         "subtitle": "非官方 E-Hentai 客户端",
         "category": "books",
         "tintColor": "#8E8E93",
-        "icon": "EhPanda/App/Assets.xcassets/AppIcon.appiconset/1024.png",
+        "icon": "App/Icons/AppIcon_Default@3x.png",
         "description": (
             "使用 SwiftUI 与 TCA 架构开发的非官方 E-Hentai 客户端。"
-            "注意：2.8.x 起最低要求 iOS 26.0，旧版 2.7.x 要求 iOS 17.0，"
+            "3.1.0 要求 iOS 27.0；iOS 26 用户可选择 2.8.1。旧版 2.7.x 要求 iOS 17.0，"
             "系统低于 17.0 无法安装。\n\n"
             "开源协议：MIT　·　项目主页：https://github.com/EhPanda-Team/EhPanda"
         ),
@@ -335,7 +335,7 @@ APPS = [
         ),
     },
     {
-        "repo": "huamidev/GestaltX",
+        "repo": "huami1314/GestaltX",
         "asset": lambda n: n.startswith("GestaltX_") and n.endswith(".ipa"),
         "name": "GestaltX",
         "developerName": "huami",
@@ -346,7 +346,7 @@ APPS = [
         "description": (
             "MobileGestalt 编辑器，可调整区域码、设备预设、备份配置，支持 7 种语言。"
             "需要 iOS 26.0 及以上；未签名安装包来自上游 GitHub Release。\n\n"
-            "开源协议：GPL-3.0　·　项目主页：https://github.com/huamidev/GestaltX"
+            "开源协议：GPL-3.0　·　项目主页：https://github.com/huami1314/GestaltX"
         ),
     },
     {
@@ -462,7 +462,7 @@ APPS = [
         ),
     },
     {
-        "repo": "drdon1234/Hentai-Park",
+        "repo": "twobirdsfly/Hentai-Park",
         "asset": lambda n: n.startswith("HentaiPark-") and n.endswith("-ios-arm64-unsigned.ipa"),
         "name": "HentaiPark",
         "developerName": "drdon1234",
@@ -474,7 +474,7 @@ APPS = [
             "本子、里番、JAV、写真、视频、小说与游戏的聚合客户端，跨站检索，阅读、观看与收藏统一管理。"
             "仅限成年人在当地法律允许的范围内使用；内容来自第三方站点，本应用不托管原站内容。"
             "IPA 为未签名包，需自行签名安装；覆盖安装应保持 Bundle ID 与签名身份。\n\n"
-            "开源协议：AGPL-3.0　·　项目主页：https://github.com/drdon1234/Hentai-Park"
+            "开源协议：AGPL-3.0　·　项目主页：https://github.com/twobirdsfly/Hentai-Park"
         ),
     },
     {
@@ -1194,6 +1194,20 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
                 print("  ↺ %-9s 探测全部失败，沿用上一次的数据" % cfg["name"])
             continue
         latest = stable_versions[0]
+        compat_tag = cfg.get("compatTag")
+        if compat_tag and all(v["releaseTag"] != compat_tag for v in stable_versions):
+            previous = prev.get(repo, {})
+            legacy = [v for v in previous.get("versions", []) if v.get("releaseTag") == compat_tag
+                      and previous.get("bundleIdentifier") == bundle_id]
+            if not legacy:
+                release = next((r for r in rels if r['tag_name'] == compat_tag), None)
+                if release is None:
+                    release = gh_json(f"https://api.github.com/repos/{repo}/releases/tags/{compat_tag}")
+                picks, _ = collect([release], cfg, 1)
+                legacy, _ = make_versions(picks, repo, bundle_id, reprobe)
+            if not legacy:
+                raise ValueError(f"Missing compatibility release {repo} {compat_tag}")
+            stable_versions.extend(legacy)
 
         channels = [{"track": "stable", "releases": stable_versions}]
         beta_versions = []

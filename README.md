@@ -55,10 +55,10 @@ https://github.com/laincat/AltStore/releases/download/latest/apps.json
 | AvPlay | `com.javdb.avplay2` | 2.3.1 | iOS 15.3+ | 无 | [javrocket.top](https://javrocket.top) |
 | Breeze | `com.zephyr.breeze` | 3.1.2 | iOS 15.0+ | 无 | [breeze-project-org/Breeze](https://github.com/breeze-project-org/Breeze) |
 | Camlo | `com.kianuni.Camlo` | 1.3.4 | iOS 26.0+ | 无 | [Kianuni/Camlo](https://github.com/Kianuni/Camlo) |
-| EhPanda | `app.ehpanda` | 2.8.1 | iOS 26.0+ | 无 | [EhPanda-Team/EhPanda](https://github.com/EhPanda-Team/EhPanda) |
+| EhPanda | `app.ehpanda` | 3.1.0 | iOS 27.0+ | 无 | [EhPanda-Team/EhPanda](https://github.com/EhPanda-Team/EhPanda) |
 | GestaltEdit | `me.ssus.gestaltedit` | 2.3.1 | iOS 26.0+ | 无 | [frs0n/GestaltEdit](https://github.com/frs0n/GestaltEdit) |
-| GestaltX | `com.huami.gestultx` | 1.1.1 | iOS 26.0+ | 无 | [huamidev/GestaltX](https://github.com/huamidev/GestaltX) |
-| HentaiPark | `com.hentaipark.hentaiPark` | 0.15.4 | iOS 15.0+ | 无 | [drdon1234/Hentai-Park](https://github.com/drdon1234/Hentai-Park) |
+| GestaltX | `com.huami.gestultx` | 1.1.1 | iOS 26.0+ | 无 | [huami1314/GestaltX](https://github.com/huami1314/GestaltX) |
+| HentaiPark | `com.hentaipark.hentaiPark` | 0.15.5 | iOS 15.0+ | 无 | [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) |
 | HGhubX | `com.hghubx.app` | 3.3.1 | iOS 15.0+ | 无 | [zxsos/HGhubX](https://github.com/zxsos/HGhubX) |
 | INSAV | `com.ios151.insav` | 1.3.1 | iOS 16.0+ | 无 | [ios151/Insav-releases](https://github.com/ios151/Insav-releases) |
 | Kazumi | `com.example.kazumi` | 2.4.7 | iOS 15.0+ | 无 | [Predidit/Kazumi](https://github.com/Predidit/Kazumi) |
