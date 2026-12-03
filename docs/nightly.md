@@ -18,7 +18,7 @@
 | Aidoku | 0.9.1 | 无 | 无预发布 |
 | AirCard | 1.3.2 | 无 | 无预发布 |
 | AniBaka | 5.2.5 | 无 | 无预发布 |
-| AniCh | 1.5.28 | 无 | 无预发布 |
+| AniCh | 1.5.29 | 无 | 无预发布 |
 | AnimeFlow | 2.7.1 | 无 | 无预发布 |
 | Animeko | 6.4.1 | v6.4.0-beta02 (2026-10-22) | 收录（nightly 轨道） |
 | ARMSX2 Nightly | 2.6.1-nightly.20261202.0547 | nightly-20261202 (2026-12-02) | 以预览版作为稳定版 |
@@ -38,13 +38,13 @@
 | PicaComic | 5.1.3 | 无 | 无预发布 |
 | PicaX | 1.2.5 | 无 | 无预发布 |
 | Placard | 2.0.3 | 无 | 无预发布 |
-| Swipt | 0.1.0 | nightly (2026-12-01) | 以预览版作为稳定版 |
+| Swipt | 0.1.0 | nightly (2026-12-03) | 以预览版作为稳定版 |
 | Venera Prime | 2.8.2 | 无 | 无预发布 |
 | Venera-SSR | 2.1.5 | 无 | 无预发布 |
-| VeneraNext | 1.18.6 | v1.18.4-rc.3 (2026-11-16) | 不收：比稳定版旧 |
+| VeneraNext | 1.19.0 | v1.18.4-rc.3 (2026-11-16) | 不收：比稳定版旧 |
 | VeneraX | 3.0.3 | v3.0.4-beta.2 (2026-11-30) | 不收：该预发布没有 iOS 包 |
 | 大富翁4重制版 | 1.3.0 | 无 | 无预发布 |
-| 真果鉴 | 2.0.6 | ios-native-deps (2026-12-02) | 不收：该预发布没有 iOS 包 |
+| 真果鉴 | 2.0.6 | app-pre-release (2026-12-02) | 不收：比稳定版旧 |
 <!-- nightly:end -->
 
 > 这张表由 `tools/render_docs.py` 按 `apps.json` 与 `cache/releases.json` 生成，每轮自动化后刷新：

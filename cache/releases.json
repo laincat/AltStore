@@ -2,20 +2,20 @@
   "zxsos/HGhubX": [
     {
       "tag": "test-pre",
-      "name": "HGhubX Test Preview (104bfc7)",
+      "name": "HGhubX Test Preview (bb0bc26)",
       "pre": true,
       "draft": false,
       "date": "2026-11-26",
       "published_at": "2026-11-26T15:05:45Z",
-      "body": "# HGhubX Test Preview\n\n基于 `main`（`e9e3ae5`）自动合成的全平台预览构建（更新时间：`2026-12-02T11:58:21Z`，测试提交：`104bfc7`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（1）\n1. #381 chore(release): prepare 3.3.2（@zxsos，`16c870b`）\n",
+      "body": "# HGhubX Test Preview\n\n基于 `main`（`793b6d3`）自动合成的全平台预览构建（更新时间：`2026-12-03T11:53:54Z`，测试提交：`bb0bc26`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（1）\n1. #389 fix(account): render favorites from a persisted detail snapshot before background revalidation（@zxsos，`f90bc99`）\n",
       "ipas": [
         {
           "name": "HGhubX_3.3.2_ios.ipa",
-          "size": 5673580,
+          "size": 5683871,
           "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.3.2_ios.ipa",
-          "id": 822095225,
-          "updated_at": "2026-12-02T12:13:16Z",
-          "digest": "sha256:c3cc92741895fc3dac72ffc4ea24c205f5adb20ecc2965ae490d3e72b09f92fd"
+          "id": 827016571,
+          "updated_at": "2026-12-03T12:06:32Z",
+          "digest": "sha256:1340c0c26dc52e7928e53fd59a55c64e832233cf0dfd74a9854af1af2b63733e"
         }
       ]
     },
@@ -999,6 +999,25 @@
   ],
   "Sle2p/AniCh": [
     {
+      "tag": "1.5.29",
+      "name": "1.5.29",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T00:07:41Z",
+      "body": "- 新增消息中心\r\n- 新增显示未识别剧集的功能\r\n- 新增番剧纠错功能\r\n- 新增网络图片缓存功能\r\n- 新增缓存清理功能\r\n- 观看记录页面新增搜索功能\r\n- 观看记录页面新增云端/本地/画廊(本地)\r\n- 安卓平台新增帧率设置功能\r\n- 优化性能\r\n- 优化错误页UI\r\n- 修复退出播放页面时系统媒体控制器不消失的问题\r\n- 修复安卓平台应用内更新没有存储权限的问题\r\n- 尝试修复平板会变成TV模式的问题",
+      "ipas": [
+        {
+          "name": "anich-ios-no_sign-1.5.29.ipa",
+          "size": 41583725,
+          "url": "https://github.com/Sle2p/AniCh/releases/download/1.5.29/anich-ios-no_sign-1.5.29.ipa",
+          "id": 824662285,
+          "updated_at": "2026-12-02T23:53:51Z",
+          "digest": "sha256:6c2dfc4752673425a5ffafaf7215a41c919707bf7c38053545e7e92086407627"
+        }
+      ]
+    },
+    {
       "tag": "1.5.28",
       "name": "1.5.28",
       "pre": false,
@@ -1358,25 +1377,6 @@
           "digest": "sha256:1040eeab903ebe4aa481f2055e6712c719317105514b5574aedeb565da1b1471"
         }
       ]
-    },
-    {
-      "tag": "1.5.9",
-      "name": "1.5.9",
-      "pre": false,
-      "draft": false,
-      "date": "2026-03-23",
-      "published_at": "2026-03-23T12:04:41Z",
-      "body": "- 新增上传截图作为剧集预览图的功能\r\n- 新增点击进度条上方的时间进行片头片尾的标记与上传功能\r\n- 修复拖动下方进度条调整进度时进度错位的问题",
-      "ipas": [
-        {
-          "name": "anich-ios-no_sign-1.5.9.ipa",
-          "size": 36073012,
-          "url": "https://github.com/Sle2p/AniCh/releases/download/1.5.9/anich-ios-no_sign-1.5.9.ipa",
-          "id": 379687855,
-          "updated_at": "2026-03-23T11:52:14Z",
-          "digest": "sha256:cfdb5ec1d275508ec07a613fcaa64de56e744ef3692cc237f986f025dcd8de68"
-        }
-      ]
     }
   ],
   "Xanerix/guoapp": [
@@ -1396,6 +1396,25 @@
           "id": 820505545,
           "updated_at": "2026-12-02T03:56:22Z",
           "digest": "sha256:01847b326afe3a51fc07436e7db231076c40de4f85cc594081e752a7e9ddf08b"
+        }
+      ]
+    },
+    {
+      "tag": "app-pre-release",
+      "name": "小果影视 2.0.7+119 每夜测试版（20261203）",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T17:48:08Z",
+      "body": "相对正式版 `app-v2.0.6-118` 的近期提交：\n\n- 674ebe7 feat(release): 新增 pre-release 每日全平台测试版构建与更新镜像加速下载（#300、#315）\n- 70c0876 fix(windows): 修复播放页退出全屏画面残留重叠与快速切全屏后单击暂停失灵（#314）\n- ad89b5e fix(player): 新增 HLS 插播广告过滤开关并防护播放进度异常归零（#312）\n- dbba40f fix(player): 调整桌面与平板播放页加载及错误遮罩层级避免遮挡播控栏（#301）\n- d63e83e feat(modules): 宿主新增批量重定向解析与 fetch 最终地址字段\n- e6954e4 fix(player): 修复 Android ExoPlayer 默认硬解黑屏与回退 mpv 漏判问题\n- 6cf9e52 fix(downloads): 修复已完成剧集占用下载队列上限并优化下载索引存储（#303）\n- fce6ac0 feat(windows): 新增小窗鼠标穿透、任务栏托盘菜单与首次提示通知并升至 2.0.7+119\n\n由 `pre-release` 分支每日自动构建的滚动测试版（版本基线 2.0.7+119，日期 20261203，提交 `674ebe7`）。\n与正式版使用相同包名和签名证书，可直接覆盖正式版或旧测试版安装；若需回退到低构建号正式版请先卸载或等待下一个正式版发布。\n安装包内置红果站源，其余站源在 设置 › 站源 › 模块管理 的模块商店安装。\n\nAndroid：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：适用于较老的安卓设备，电视推荐使用此版本\n- *-x86_64.apk：适用于模拟器\n\niOS：\n- *-ios-unsigned.ipa：未签名 IPA，可用相关工具安装\n\nWindows：\n- *-windows-x64-setup.exe：安装包，默认安装到当前用户，无需管理员权限；安装时可改为所有用户\n- *-windows-x64.zip：便携版，解压后运行 guoapp.exe；设置、记录、海报缓存和默认下载都保存在程序旁的 userdata 目录\n\nmacOS：\n- *-macos-universal.dmg：适用于 macOS 12 及以上的 Apple 芯片和 Intel 电脑，打开后拖入 Applications；未经公证，首次打开前在终端执行 xattr -dr com.apple.quarantine /Applications/小果影视.app\n\nLinux：\n- *-linux-x86_64.AppImage：适用于 x86_64 Linux 桌面（glibc 2.35 及以上），赋予执行权限（chmod +x）后运行\n\n国内下载加速：在任意安装包直链前加上镜像前缀即可下载，例如 https://gh-proxy.org/、https://gh-proxy.com/、https://edgeone.gh-proxy.org/、https://ghfast.top/ 。\n\nAndroid 签名证书 SHA-256：39ead05821dda5e60c820919eadac0f396edfd4bbf81f764f1d4a12bca889207\n\n<!-- pre-release-sha:674ebe761d718feb9a7eb898dc9945e36987ad7c -->\n",
+      "ipas": [
+        {
+          "name": "guoapp-2.0.7+119-pre.20261203.674ebe7-ios-unsigned.ipa",
+          "size": 49703582,
+          "url": "https://github.com/Xanerix/guoapp/releases/download/app-pre-release/guoapp-2.0.7%2B119-pre.20261203.674ebe7-ios-unsigned.ipa",
+          "id": 823386356,
+          "updated_at": "2026-12-02T17:48:03Z",
+          "digest": "sha256:3923f5cabfb69ecabff5e63239bc683dc9058e5eab18736e9dd4062664ee3358"
         }
       ]
     },
@@ -1802,33 +1821,6 @@
       "published_at": "2026-11-04T03:50:43Z",
       "body": "Windows 构建用的原生依赖镜像，不是应用发布。\n- mpv-dev-x86_64-20260921-git-e76a35ec95.7z：来自 shinchiro/mpv-winbuild-cmake 20260921，SHA256 361392d64a231830ac79d1c0f91ddb68c6a709accd282b2c87b13889d382fdec\n- ANGLE-v1.0.1.7z：来自 alexmercerind/flutter-windows-ANGLE-OpenGL-ES v1.0.1（ANGLE.7z），SHA256 cc5911bb15d596fd5a2b362613ad35b7093b427117269a7359054a65746a5f9a",
       "ipas": []
-    },
-    {
-      "tag": "app-v1.0.1-101",
-      "name": "红果鉴 / 真果鉴 1.0.1+101",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-29",
-      "published_at": "2026-10-29T10:39:52Z",
-      "body": "更新内容：\n\n- 修复红果搜索失效：改用红果 App 的剧集搜索，滑到底部继续加载下一页，不再频繁报错。\n- 手机和平板播放手势：竖屏短剧左右滑动快进快退；横屏全屏再加左半屏上下滑调亮度、右半屏上下滑调系统媒体音量，亮度只作用于播放页，退出后恢复；横屏双击两侧快退 / 快进和上下滑调亮度 / 音量可在设置 › 播放中分别关闭（iPhone / iPad 上为开发快照，未在设备上验证）。\n- 新增小窗播放：Android 手机和平板点播放页的「小窗」（竖屏短剧在长按画面弹出的「播放设置」里）进入系统画中画，小窗内可播放 / 暂停、切上下集；设置 › 播放可开启「离开应用时自动小窗」（默认关闭）。Windows 和 macOS 点播控栏的「画中画」把窗口缩成置顶小窗，可拖动、拖边缘等比缩放，悬停显示播控，双击或点「还原」回到原窗口，点「关闭」退出播放，会记住上次的位置和大小。iPhone / iPad 和电视不提供（macOS 上为开发快照，未在 Mac 上验证）。\n- 电脑播放页按 F11 进入或退出全屏，焦点在控件上时也能用。\n- 修复 Windows 上窗口最大化时进入全屏，标题栏不隐藏、两侧露出桌面；退出全屏后恢复原来的窗口状态。\n- 修复部分电视放完一集后卡住、不能自动播放下一集：设置 › 播放新增「预开下一集」，电视默认关闭，手机、平板和电脑默认开启。\n- 启动时检查新版本，有新版时每次启动都会提示，可选择更新、忽略、忽略此版本或不再提醒；另有匿名使用统计，只发送随机编号、版本号、平台和红果鉴 / 真果鉴。两项可在设置 › 关于中分别关闭；关于页另有「检查更新」，关掉启动检查或忽略过的版本也能手动查到（iPhone / iPad 上为开发快照，未在设备上验证）。\n- 新增 macOS 版：macOS 12 及以上，Apple 芯片和 Intel 通用 dmg，未经公证，首次打开前需在终端执行 `xattr -dr com.apple.quarantine`；跟随系统强调色和系统代理，播放页可进入全屏（开发快照：只出 Apple 芯片的版本曾在 Mac 上实机验证，改为通用包后未在 Mac 上验证，Intel、系统代理和导出备份均未验证）。\n- 恢复多集合并：已下载剧页点「编辑」选 2 集以上（可以像下载选集那样划选）再点「合并」，按集号顺序无损拼成一个 mp4，另存到自选位置（iPhone / iPad 存到「文件」App 里本应用的「合并视频」文件夹）；所选集的分辨率或编码不一致时不合并，并提示是哪几集；成品不在 App 里列出（Windows、Android 已验证；iPhone / iPad 和 macOS 上为开发快照，未在设备上验证）。\n- 电视顶栏在追剧、我的页也显示站源名、切换站源和搜索，焦点从 Tab 往右能直接走到这两个按钮。\n- 首页按返回键不再直接退出，提示「再按一次返回退出应用」，2 秒内再按一次才退出。\n- 修复小米电视等按确认键不弹输入法：电视上的搜索框（搜索、追剧、观看记录）改为由原生输入框唤起系统输入法，打的字实时显示在搜索框里；设置 › 外观新增「搜索用字母键盘」，开启后按确认键弹出字母键盘，可按拼音首字母输入，右侧实时列出匹配的剧。追剧和观看记录的搜索也支持拼音首字母（小米电视上为开发快照，未在设备上验证）。\n- 设置 › 目录与空间新增「恢复默认下载目录」，把已下载内容迁回应用默认目录；修复进入该页时报「无法读取下载目录」。\n- Android 默认下载目录改为 `Android/data/<包名>/files/downloads`，已在应用私有目录下载过的继续留在原处，可在目录与空间点「恢复默认下载目录」迁过去。新增导出到 `Movies/剧名/第01集.mp4`，相册和文件管理器可见、卸载后保留：已下载剧页「编辑」选集后点「导出」；设置 › 目录与空间可开启「下载完成后自动导出」，并分别设置自动导出、手动导出后是否删除 App 内副本（开发快照，未在设备上验证）。\n- 修复电脑断电或强制关机后打不开、报 `FormatException`：设置文件改为先写临时文件再替换，并保留上一版；文件损坏时自动改用上一版启动（开发快照，未在电脑上实际断电验证）。\n\n版本 1.0.1+101。两个版本功能相同，区别只在站源范围，按需选择：\n\n- 红果鉴 hongguojian：仅红果站源\n- 真果鉴 zhenguojian：全部站源\n\nAndroid：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：适用于较老的安卓设备，电视推荐使用此版本\n- *-x86_64.apk：适用于模拟器\n\niOS：\n- *-ios-unsigned.ipa：未签",
-      "ipas": [
-        {
-          "name": "hongguojian-1.0.1+101-ios-unsigned.ipa",
-          "size": 30489215,
-          "url": "https://github.com/Xanerix/guoapp/releases/download/app-v1.0.1-101/hongguojian-1.0.1%2B101-ios-unsigned.ipa",
-          "id": 688205924,
-          "updated_at": "2026-10-29T10:39:45Z",
-          "digest": "sha256:5e33377d042cfa0e05f38914bcb32bc7f0070e14c1a150b2eb01a11d15db2de9"
-        },
-        {
-          "name": "zhenguojian-1.0.1+101-ios-unsigned.ipa",
-          "size": 30492704,
-          "url": "https://github.com/Xanerix/guoapp/releases/download/app-v1.0.1-101/zhenguojian-1.0.1%2B101-ios-unsigned.ipa",
-          "id": 688206108,
-          "updated_at": "2026-10-29T10:39:49Z",
-          "digest": "sha256:162c656e1366c29799217e96f1b0ff53cd03c97a03c0b0b9962c9dd4810a92f4"
-        }
-      ]
     }
   ],
   "Aidoku/Aidoku": [
@@ -2865,17 +2857,17 @@
       "name": "Nightly build",
       "pre": true,
       "draft": false,
-      "date": "2026-12-01",
-      "published_at": "2026-12-01T13:56:58Z",
-      "body": "* Deliver signals on the stopped thread during iOS JIT attach\n* Compress native libraries in the Android APK\n* Keep protobuf-lite message fields in Android release builds\n* Raise iOS JIT page prepare batch size to 1024\n* Discover Swipt over host DNS in guests and lazy-load CLI commands\n* Bound debugserver exchanges and serialize iOS JIT attach\n* Remove 1-minute timeout from iOS JIT debugserver session\n* Add iOS JIT support to device, gRPC, JS API, and CLI\n* Discover wireless Android devices over mDNS\n* Fix secrets context in release_android job condition\n* Add Android release build and CI workflow\n* Support Android in sideload, setup, and dev commands\n* Add Android app and build tooling\n* Add Android core, device layer, graphics backend, and local app RPCs\n* Support multi-platform swiplet builds and availability checks in CLI\n* Split automation runtime and host by target OS with API level 4\n* Unify internal/graphics with event-driven Darwin cancellation\n* Extract api.Publish and api.Device\n* Extract tailscale.Controller and rename login Wait to Complete\n* Extract internal/fault, internal/screen, and internal/selector\n* Avoid redundant SpringBoard reads when dismissing setup alerts\n* Fix sideload setup stalling on permission alerts and reopening Settings\n* Discover vphone virtual machines without Launchpad\n* Request unicast mDNS responses in the CLI\n* Replace polling loops with event-driven notifications\n* Fix sideload setup opening Settings after the Always location alert\n* Stream discovered devices into the CLI device picker\n* Request Always location access for the background service\n* Fix pairing, language updates and container SQLite in the driver\n* Fix cellular data being detected on Wi-Fi\n* Fix wrong and unsourced claims in comments\n* Fix the inner display of iPhone Duo being ignored\n* Translate the CLI with i18next\n* Enable strict type checking for the CLI and the dev tools\n* Add contexts to the CLI translations\n* Rework the swipt-driver interface and add API ",
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T10:25:21Z",
+      "body": "* Fix missing and inaccurate translations\n* Fix connecting to iOS 17.0 to 17.3 devices from a computer\n* Support iOS 17.0 to 17.3\n* Download only changed files of the IPA when sideloading\n* Lower the minimum iOS version to 17 in the README\n* Update the developer disk image with the personalized variant\n* Deliver signals on the stopped thread during iOS JIT attach\n* Compress native libraries in the Android APK\n* Keep protobuf-lite message fields in Android release builds\n* Raise iOS JIT page prepare batch size to 1024\n* Discover Swipt over host DNS in guests and lazy-load CLI commands\n* Bound debugserver exchanges and serialize iOS JIT attach\n* Remove 1-minute timeout from iOS JIT debugserver session\n* Add iOS JIT support to device, gRPC, JS API, and CLI\n* Discover wireless Android devices over mDNS\n* Fix secrets context in release_android job condition\n* Add Android release build and CI workflow\n* Support Android in sideload, setup, and dev commands\n* Add Android app and build tooling\n* Add Android core, device layer, graphics backend, and local app RPCs\n* Support multi-platform swiplet builds and availability checks in CLI\n* Split automation runtime and host by target OS with API level 4\n* Unify internal/graphics with event-driven Darwin cancellation\n* Extract api.Publish and api.Device\n* Extract tailscale.Controller and rename login Wait to Complete\n* Extract internal/fault, internal/screen, and internal/selector\n* Avoid redundant SpringBoard reads when dismissing setup alerts\n* Fix sideload setup stalling on permission alerts and reopening Settings\n* Discover vphone virtual machines without Launchpad\n* Request unicast mDNS responses in the CLI\n* Replace polling loops with event-driven notifications\n* Fix sideload setup opening Settings after the Always location alert\n* Stream discovered devices into the CLI device picker\n* Request Always location access for the background service\n* Fix pairing, language updates and container SQLite in the driver\n* Fix cellular da",
       "ipas": [
         {
           "name": "Swipt.ipa",
-          "size": 48264251,
+          "size": 65347901,
           "url": "https://github.com/swipt-automation/swipt/releases/download/nightly/Swipt.ipa",
-          "id": 817653050,
-          "updated_at": "2026-12-01T13:56:54Z",
-          "digest": "sha256:d98e1d87bd5bce4bfe799660f41cdd2140a81c440d166790558cc02468d8bc85"
+          "id": 826673737,
+          "updated_at": "2026-12-03T10:25:18Z",
+          "digest": "sha256:f51f7a907490069e749c4078fc3a4be44e98982170ccce578984096d6eee47f8"
         }
       ]
     }
@@ -5168,6 +5160,25 @@
   ],
   "CyrilPeng/Venera-Next": [
     {
+      "tag": "v1.19.0",
+      "name": "v1.19.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T05:31:37Z",
+      "body": "### 新增\n\n- 支持在应用内下载新版本安装包，按平台、架构和手机／TV 版本选择。安装包下载遇到连接问题时自动使用公益 CDN，并用官方摘要验证文件。Android 可进入系统覆盖安装流程，Windows 安装版会先保存数据并退出，再启动安装程序。\n- 每次启动检查新版本，自动提醒默认开启，每个本地日历日最多提醒一次。可在「设置 → 关于」关闭自动提醒，手动检查随时可用。\n- 更新弹窗显示目标版本的更新内容，默认折叠；展开后可滚动查看，安装和取消按钮保持可见。\n- 连续与瀑布流阅读支持按本书手动裁剪左右白边，也可隔页交换两侧裁剪量，适配白边严格交替的扫描件。升级后停用旧自动裁剪设置（#139）。\n- 官网提供《春日车票》大窗试读，展示瀑布流、连续、画廊和跨页拆分，支持五种语言及示例漫画下载。\n\n### 改进\n\n- 应用和官网的赞助名单统一为「单独鸣谢」「集体鸣谢」，只显示昵称，去掉金额和皇冠。保留加粗与当前置顶权益，按首次赞助时间排序；集体鸣谢支持昵称搜索，改名、续费和小额赞助继续沿用同一账号的鸣谢记录。\n- 完善赞助者改名和爱心档同步，赞助名单通过 GitHub Pages 更新；应用、官网及项目说明统一采用自愿赞助口径。\n- 官网完善手机排版、安装说明和滚动转场，支持系统的「减少动态效果」偏好。\n\n### 修复\n\n- 修复详情页封面被首张正文图片或源站默认图标替换的问题，从列表打开时沿用列表封面（#221）。\n- 修复空章节黑屏和异常页码，显示暂无图片提示并允许重试（#223）。\n- 修复源站短暂返回空内容后封面持续加载失败的问题。已有的空缓存会在再次加载时清除（#233）。\n- 修复从首页「历史」打开本地漫画并返回后封面悬浮残留的问题（#216）。\n- 修复 Android 外链或文本分享拉起重复引擎，导致 SQLite 数据库锁冲突的问题（#209）。\n- 修复官网 Linux 安装说明错位、长文本挤占布局，以及封面越界遮挡内容的问题。\n- 鸿蒙更新提醒统一使用正式版本称呼，并明确覆盖升级需要沿用原签名密钥。\n\n鸿蒙安装指南 / HarmonyOS installation: [简体中文](https://github.com/CyrilPeng/Venera-Next/blob/v1.19.0/doc/distribution/harmonyos-reader.zh.md) · [English](https://github.com/CyrilPeng/Venera-Next/blob/v1.19.0/doc/distribution/harmonyos-reader.en.md)\n",
+      "ipas": [
+        {
+          "name": "VeneraNext-ios-1.19.0+256.ipa",
+          "size": 22073920,
+          "url": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.19.0/VeneraNext-ios-1.19.0%2B256.ipa",
+          "id": 825695355,
+          "updated_at": "2026-12-03T05:30:33Z",
+          "digest": "sha256:cbef9915dba2684a489fcea775913676038941d99657f997c70ee99b739148f1"
+        }
+      ]
+    },
+    {
       "tag": "v1.18.6",
       "name": "v1.18.6",
       "pre": false,
@@ -5525,25 +5536,6 @@
           "id": 503820304,
           "updated_at": "2026-08-06T10:47:07Z",
           "digest": "sha256:439d2bb67cb38b1d503412be2b8ce20e4a23e532ee79b8df1ec87853445ccb81"
-        }
-      ]
-    },
-    {
-      "tag": "v1.14.0-rc.1",
-      "name": "v1.14.0-rc.1",
-      "pre": true,
-      "draft": false,
-      "date": "2026-08-06",
-      "published_at": "2026-08-06T06:52:18Z",
-      "body": "### 新增\n\n- 新增阅读时长记录与统计：阅读器按前台有效阅读时间累计每部漫画时长，历史页可查看总时长、记录漫画数、阅读最久漫画和时长排行。\n- 本地漫画支持导入 PDF 和图片型 EPUB；导入后统一转换为现有本地图片漫画，PDF 逐页渲染并限制输出尺寸，EPUB 按 spine 顺序读取并保留有效元数据和章节导航。\n\n### 修复\n\n- 修复 EPUB 导出的图片 manifest 路径缺少扩展名分隔点，以及标题、作者或章节名含 XML 特殊字符时可能生成无效文件的问题。\n- 修复在线漫画下载完成后，AVIF 页面会被本地阅读列表过滤而表现为缺页的问题；未知或非图片响应现在会进入重试和错误流程，不再计为下载成功。\n- 修复桌面端鼠标悬停标题栏 logo 时，logo 消失并显示 `No Overlay widget found.` 的问题。\n",
-      "ipas": [
-        {
-          "name": "VeneraNext-ios-1.14.0-rc.1+217.ipa",
-          "size": 19248930,
-          "url": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.14.0-rc.1/VeneraNext-ios-1.14.0-rc.1%2B217.ipa",
-          "id": 503592916,
-          "updated_at": "2026-08-06T06:52:15Z",
-          "digest": "sha256:5cb141279b6215aded747dd1c925e4b4f82c4ae7ae38d3be28e82ad133195625"
         }
       ]
     }
