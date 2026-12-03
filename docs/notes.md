@@ -9,4 +9,4 @@
    - 四个 Venera 的 tint 有意分开：三个蓝（`#4A8FE7` / `#0784FC` / `#2090E0`）+ 一个黄（`#C4BA12`），列表里好认。黄会按白底可读性压过明度，别照着图标原色改。
 6. **HGhubX 的 Bundle ID 是 `com.hghubx.app`**（2.x 起）。它与旧版 `com.hghub.huangguo` 是两个应用，升级不会覆盖旧的，需要自己卸载旧包。
 7. **未签名安装包**：多数上游只提供未签名 IPA，需要用自己的 Apple ID 重签；TrollStore 可直接导入。签名后的应用一星期需续签一次（SideStore 自动处理）。
-8. **本仓库只做索引**，IPA 全部由各项目自己在 GitHub Release 发布，未重新打包、未修改任何二进制。开源应用请遵守各项目许可证；AvPlay 上游未提供应用源代码或开源许可证。
+8. **本仓库只做索引**，AvPlay 的 IPA 取自 javrocket.top，其余 IPA 取自各项目的 GitHub Release，未重新打包、未修改任何二进制。开源应用请遵守各项目许可证；AvPlay 上游未提供应用源代码或开源许可证。

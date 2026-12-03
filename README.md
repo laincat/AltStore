@@ -52,7 +52,7 @@ https://github.com/laincat/AltStore/releases/download/latest/apps.json
 | Animeko | `org.animeko.animeko` | 6.4.1 | iOS 16.0+ | 6.4.0 | [open-ani/animeko](https://github.com/open-ani/animeko) |
 | ARMSX2 Nightly | `com.armsx2.ios.nightly` | 2.6.1-nightly.20261202.0547 | iOS 17.4+ | 无 | [ARMSX2/ARMSX2](https://github.com/ARMSX2/ARMSX2) |
 | ARMSX3 | `com.armsx3.ARMSX3` | 0.0.5 | iOS 17.4+ | 无 | [ARMSX2/ARMSX3](https://github.com/ARMSX2/ARMSX3) |
-| AvPlay | `com.javdb.avplay2` | 2.2.2 | iOS 15.3+ | 无 | [anonymousjav/AvPlayRelease](https://github.com/anonymousjav/AvPlayRelease) |
+| AvPlay | `com.javdb.avplay2` | 2.3.1 | iOS 15.3+ | 无 | [javrocket.top](https://javrocket.top) |
 | Breeze | `com.zephyr.breeze` | 3.1.2 | iOS 15.0+ | 无 | [breeze-project-org/Breeze](https://github.com/breeze-project-org/Breeze) |
 | Camlo | `com.kianuni.Camlo` | 1.3.4 | iOS 26.0+ | 无 | [Kianuni/Camlo](https://github.com/Kianuni/Camlo) |
 | EhPanda | `app.ehpanda` | 2.8.1 | iOS 26.0+ | 无 | [EhPanda-Team/EhPanda](https://github.com/EhPanda-Team/EhPanda) |
@@ -94,4 +94,4 @@ https://github.com/laincat/AltStore/releases/download/latest/apps.json
 
 ## 说明
 
-本仓库**只做索引**：IPA 全部由各项目自己在 GitHub Release 发布，未重新打包、未修改任何二进制。开源应用请遵守各项目许可证；AvPlay 上游未提供应用源代码或开源许可证。
+本仓库**只做索引**：AvPlay 的 IPA 取自 javrocket.top，其余 IPA 取自各项目的 GitHub Release，未重新打包、未修改任何二进制。开源应用请遵守各项目许可证；AvPlay 上游未提供应用源代码或开源许可证。

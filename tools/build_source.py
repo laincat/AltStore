@@ -326,11 +326,12 @@ APPS = [
         "subtitle": "成人影音播放应用",
         "category": "entertainment",
         "tintColor": "#6B5CE7",
-        "icon": "resources/logo.png",
+        "iconURL": "https://javrocket.top/art/app_icon.png",
+        "homepage": "https://javrocket.top",
         "description": (
             "面向成年人的影音播放应用。此处提供上游发布的未签名 iOS 安装包，需自行签名安装；"
             "上游仓库未提供应用源代码或开源许可证。\n\n"
-            "项目主页：https://github.com/anonymousjav/AvPlayRelease"
+            "项目主页：https://javrocket.top"
         ),
     },
     {
@@ -966,6 +967,22 @@ def normalize_cached(r):
     }
 
 
+def avplay_releases(homepage):
+    page = fetch(homepage)[0].decode('utf-8')
+    version = re.search(r'当前版本\s*[:：]\s*(\d+(?:\.\d+)+)', page)
+    date = re.search(r'更新时间\s*[:：]\s*(\d{4}-\d{2}-\d{2})', page)
+    if not version or not date:
+        raise ValueError('AvPlay release metadata missing')
+    tag = 'v' + version[1]
+    name = 'AvPlay-' + version[1] + '.ipa'
+    url = 'https://dl.javrocket.top/' + tag + '/' + name
+    if url not in re.findall(r'''href=["']([^"']+)["']''', page):
+        raise ValueError('AvPlay iOS download missing')
+    published = datetime.date.fromisoformat(date[1]).isoformat() + 'T00:00:00Z'
+    return [{'tag_name': tag, 'published_at': published, 'body': '', 'source': homepage,
+             'assets': [{'name': name, 'browser_download_url': url}]}]
+
+
 def get_releases(repo, refresh=False):
     cache = _load("releases.json", {})
     if not refresh and repo in cache and cache[repo]:
@@ -1008,6 +1025,8 @@ def repo_of(app):
     for v in (app.get("versions") or []) + \
              [r for c in (app.get("releaseChannels") or []) for r in c.get("releases", [])]:
         src = v.get("source") or ""
+        if src == 'https://javrocket.top':
+            return 'anonymousjav/AvPlayRelease'
         if src.startswith("https://github.com/"):
             parts = src[len("https://github.com/"):].split("/")
             if len(parts) >= 2:
@@ -1086,10 +1105,10 @@ def make_versions(picks, repo, bundle_id=None, reprobe=False):
             "buildNumber": m["buildVersion"],
             "localizedDescription": notes_for(r),
             "downloadURL": a["browser_download_url"],
-            "size": a["size"],
+            "size": m["size"],
             "minOSVersion": m["minOSVersion"],
             "releaseTag": r["tag_name"],
-            "source": "https://github.com/%s/releases/tag/%s" % (repo, r["tag_name"]),
+            "source": r.get('source') or "https://github.com/%s/releases/tag/%s" % (repo, r["tag_name"]),
         })
     return sort_versions(out), bundle_id
 
@@ -1146,7 +1165,7 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
     for cfg in APPS:
         repo = cfg["repo"]
         try:
-            rels = get_releases(repo, refresh)
+            rels = avplay_releases(cfg['homepage']) if cfg.get('homepage') else get_releases(repo, refresh)
         except Exception as e:  # noqa: BLE001
             # 抓不到 Release（限流/断网）时绝不丢应用：沿用上一次生成的条目
             if repo in prev:
@@ -1258,7 +1277,7 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
     src["news"] = [{
         "title": "源已建立",
         "identifier": "source-created",
-        "caption": "收录 %d 款应用，IPA 直连各项目 GitHub Release。" % len(apps),
+        "caption": "收录 %d 款应用，IPA 直连各项目发布地址。" % len(apps),
         "date": max(a["versionDate"] for a in apps),
         "tintColor": SOURCE["tintColor"],
         "notify": False,

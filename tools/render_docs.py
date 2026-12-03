@@ -69,6 +69,8 @@ def beta(app: dict) -> dict | None:
 
 
 def upstream(app: dict) -> str:
+    if (stable(app) or {}).get('source') == 'https://javrocket.top':
+        return '[javrocket.top](https://javrocket.top)'
     match = REPO_RE.search(app.get("localizedDescription") or "")
     if not match:
         match = REPO_RE.search((stable(app) or {}).get("downloadURL") or "")
