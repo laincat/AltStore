@@ -2,20 +2,20 @@
   "zxsos/HGhubX": [
     {
       "tag": "test-pre",
-      "name": "HGhubX Test Preview (bb0bc26)",
+      "name": "HGhubX Test Preview (fef391d)",
       "pre": true,
       "draft": false,
       "date": "2026-11-26",
       "published_at": "2026-11-26T15:05:45Z",
-      "body": "# HGhubX Test Preview\n\n基于 `main`（`793b6d3`）自动合成的全平台预览构建（更新时间：`2026-12-03T11:53:54Z`，测试提交：`bb0bc26`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（1）\n1. #389 fix(account): render favorites from a persisted detail snapshot before background revalidation（@zxsos，`f90bc99`）\n",
+      "body": "# HGhubX Test Preview\n\n基于 `main`（`793b6d3`）自动合成的全平台预览构建（更新时间：`2026-12-03T14:00:55Z`，测试提交：`fef391d`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（2）\n1. #389 fix(account): render favorites from a persisted detail snapshot before background revalidation（@zxsos，`f90bc99`）\n2. #390 fix(net,source,settings): clarify cross-origin redirect errors and diagnostics (#377)（@zxsos，`c523d50`）\n",
       "ipas": [
         {
           "name": "HGhubX_3.3.2_ios.ipa",
-          "size": 5683871,
+          "size": 5685138,
           "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.3.2_ios.ipa",
-          "id": 827016571,
-          "updated_at": "2026-12-03T12:06:32Z",
-          "digest": "sha256:1340c0c26dc52e7928e53fd59a55c64e832233cf0dfd74a9854af1af2b63733e"
+          "id": 827494795,
+          "updated_at": "2026-12-03T14:14:04Z",
+          "digest": "sha256:ef5f988d25fe612317b878b34191f57d0527d506c2ce394bb512ff0ad6cc8f6b"
         }
       ]
     },
@@ -2528,6 +2528,16 @@
   ],
   "ARMSX2/ARMSX3": [
     {
+      "tag": "1.7.5",
+      "name": "ARMSX3 1.7.5 ",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T14:49:53Z",
+      "body": "# ARMSX3 1.7.5\r\n\r\n<img width=\"2400\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/1fbdcaae-20ff-4671-8602-012240ba3bc3\" />\r\n\r\n## Ridge Racer 7 and the RSX\r\n\r\n<img width=\"2400\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/133ed7fc-05a9-49cc-885f-cb0e37eba6b1\" />\r\n\r\nRidge Racer 7 could freeze on a loading screen with the music still playing, or stop with \"Dead FIFO commands queue state\". It now plays through its menus, loading screens and races, bug reproduced and tested on a Dimensity 9500. Thanks to user miguel8394 for extensive testing! \r\n\r\n<img width=\"2400\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/fc32eec4-3c9d-4146-9f17-97c02b29af21\" />\r\n\r\n- **The RSX reads a game's commands the way the PS3 does:** the PS3's graphics chip reads ahead in a game's command list, so the moment a game moves on to its next frame, the chip has already followed it there, and the game can start writing over the frame it left. ARMSX3's RSX now follows the game the same way, even while it is still waiting on the game.\r\n\r\n<img width=\"2400\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/4ae8b0f4-75ca-4c8d-a80f-9d72d7a18957\" />\r\n\r\n- **Not only Ridge Racer 7:** any game that hands over its frames this way gets the same fix.\r\n\r\n<img width=\"2400\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/4d68eadb-7eea-4a0a-baa2-a06efc8857aa\" />\r\n\r\n## New\r\n-**Layout follows ARMSX3's language:** pick Arabic or Persian in ARMSX3 and the app reads right to left, pick any other language and it reads left to right, whatever language your phone uses. This includes the Remote Play viewer and the second screen panel.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/8b7ad030-d377-4abd-856a-09cbc5538825\" />\r\n\r\n- **XMB Mode stays left to right** in every language, like the console, with its notices and keyboard. Touch controls never ",
+      "ipas": []
+    },
+    {
       "tag": "ios-0.0.5",
       "name": "ARMSX3 for iOS 0.0.5 beta",
       "pre": false,
@@ -2760,16 +2770,6 @@
       "date": "2026-10-31",
       "published_at": "2026-10-31T07:08:48Z",
       "body": "# ARMSX3 1.5.2\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/1f4a766f-f06d-4bef-9d3c-f378cdda6995\" />\r\n\r\n## XMB\r\n\r\n- **The XMB starts up and reaches its menu again.** \r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/9bbb8005-4257-4f1a-9c69-6d69be5a6032\" />\r\n\r\n- **Animated game icons keep playing smoothly**, however fast you scroll through your games. Each decoded video frame now carries the data of the frame it came from, which the icon player relies on, one less crash while using XMB.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/e24d160a-8d37-40e0-bef2-3e8805c4c333\" />\r\n\r\n- **Animated icons decode faster**, with FFmpeg 8.1.1 and its ARM NEON code (more below).\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/acdf7976-a879-4852-b924-b1bfd36ef9ab\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/940da7ef-923e-4b61-9504-0c9bc1b44da0\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/62bab886-762b-4d84-a653-534d6a421a48\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/0dcd06fb-153e-49f6-946d-802930dfd405\" />\r\n\r\n- **On Vulkan, the XMB keeps running** when you switch apps, pull down the notification shade, or turn the screen off and back on, XMB no longer crashes. \r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/d2e894e1-c484-4205-a8f0-62ee547644dd\" />\r\n\r\n- **On OpenGL with Adreno's own driver, the XMB takes a lot less of the render thread**: textures go to the GPU through a persistent upload buffer instead of a fresh copy for every upload. OpenGL games upload textures the same way.\r\n\r\n**GL before:**\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/asset",
-      "ipas": []
-    },
-    {
-      "tag": "1.5.1",
-      "name": "ARMSX3 1.5.1 ",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-30",
-      "published_at": "2026-10-30T21:50:43Z",
-      "body": "# ARMSX3 1.5.1\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/c1292621-255e-44ec-bc28-4f0a15aff67e\" />\r\n\r\n## Games\r\n\r\n- The God of War Collection, Everybody's Golf: World Tour and a few other games that use Multithreaded RSX start and close normally again, and each draw call hands its data to the GPU driver in one call instead of two. Those games were broken following the RSX rewrite. fixed by @kd-11 \r\n- Everybody Dance goes in-game. fixed by @Megamouse \r\n\r\n## App\r\n\r\n- **Changes made in the in-game menu were not kept on Apply & Restart.** With the addition of the new OpenGL backend, Apply and Restart now works as it should. Switch the renderer, driver, or any setting and tap Apply & Restart, and the game comes back with it. Switching between Vulkan and OpenGL while in-game now works as it should. \r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/b83d4a67-2418-4d10-94d7-8e9472b9d9da\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/dae1f02a-19ae-48bc-a918-b6322f3438cc\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/e7bca9f6-62d7-45b4-af38-eb57b3eeb586\" />\r\n\r\n- **What's new shows the pictures from the release notes**, and a controller scrolls through long notes and back to the top of the page. (Also in the next ARMSX2 nightly). \r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/6101b3c8-5629-4b38-a372-7df8888c49f4\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/789613a0-7ce9-4ee6-9d3e-855b34db6d49\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/a6cc356b-6e6a-4d72-a3a8-6db73acd051c\" />\r\n\r\nOh and as a reminder for new users since we've now reached over 50k+ downloads on the store and I don't even know how many from GitHub, on top of su",
       "ipas": []
     }
   ],
