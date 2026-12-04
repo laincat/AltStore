@@ -5,6 +5,59 @@
 
 <!-- changelog:begin -->
 
+## 2026-12-04 11:16 (UTC+8)
+
+- 新增 **AltStore** 2.3.1
+- 新增 **Apollo for Reddit - GLASS** 4.1.0
+- 新增 **Asspp** 4.2.0
+- 新增 **BCD** 0.1.724
+- 新增 **DLiPA** 1.4
+- 新增 **Doer** 1.8.8.1
+- 新增 **DolphiniOS** 5.0.0b6
+- 新增 **DukeX** 1.0.2
+- 新增 **Fathom** 1.0.0
+- 新增 **Feather** 2.9.0
+- 新增 **HermesEnabler** 1.0
+- 新增 **Husk** 3.4
+- 新增 **iDeck** 0.1.3
+- 新增 **iPadn** 2.3.5
+- 新增 **Iridium** 0.2.0
+- 新增 **iTorrent** 2.3.0
+- 新增 **Kazumi-Swift** 3.1.4
+- 新增 **KMusic** 2.3.0
+- 新增 **Kumone** 0.3.38
+- 新增 **LightNovelShelf** 1.13.3
+- 新增 **LinuxRunner** 1.1.3
+- 新增 **LiveContainer+SideStore** 3.8.0
+- 新增 **Madeira** 0.2.0
+- 新增 **ManicEMU** 2.0.2
+- 新增 **MeloX** 2.0
+- 新增 **MiniWatts** 1.7.0
+- 新增 **Mornye** 5.5.0
+- 新增 **MoviePilot** 2.1.0
+- 新增 **MoviePilotLite** 1.3.3
+- 新增 **Musly** 2.0.3
+- 新增 **Opaline** 1.12.0
+- 新增 **OpenParsec** 2.0.0
+- 新增 **Orchard** 0.2
+- 新增 **PiliPlus** 2.2.1
+- 新增 **Pixiv-SwiftUI** 0.16.3
+- 新增 **Playport** 0.5.0
+- 新增 **PSX3IOS** beta.0.2.7
+- 新增 **RewindBox** 0.0.8
+- 新增 **Roam Control** 0.9.9
+- 新增 **Rush Hours** 2.2.2
+- 新增 **SceneBox** 1.0.4
+- 新增 **SideStore** 0.7.0-20260911.328+6032424a
+- 新增 **Silverphase** 1.1.1
+- 新增 **StikDebug** 3.2.2
+- 新增 **TiebaPure** 1.4.15
+- 新增 **Tsumiru** 1.6.6
+- 新增 **UTM** 5.0.9
+- 新增 **YouProEXTRA** 21.33.6
+- 新增 **ZhihuMinusMinus** 0.10.1
+
+
 ## 2026-12-03 22:12 (UTC+8)
 
 - **EhPanda** 2.8.1 → 3.1.0

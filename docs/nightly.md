@@ -17,32 +17,81 @@
 |---|---|---|---|
 | Aidoku | 0.9.1 | 无 | 无预发布 |
 | AirCard | 1.3.2 | 无 | 无预发布 |
+| AltStore | 2.3.1 | 无 | 无预发布 |
 | AniBaka | 5.2.5 | 无 | 无预发布 |
 | AniCh | 1.5.29 | 无 | 无预发布 |
 | AnimeFlow | 2.7.1 | 无 | 无预发布 |
 | Animeko | 6.4.1 | v6.4.0-beta02 (2026-10-22) | 收录（nightly 轨道） |
+| Apollo for Reddit - GLASS | 4.1.0 | 无 | 无预发布 |
 | ARMSX2 Nightly | 2.6.1-nightly.20261202.0547 | nightly-20261202 (2026-12-02) | 以预览版作为稳定版 |
 | ARMSX3 | 0.0.5 | ios-0.0.3 (2026-11-17) | 以预览版作为稳定版 |
+| Asspp | 4.2.0 | 无 | 无预发布 |
 | AvPlay | 2.3.1 | 无 | 无预发布 |
+| BCD | 0.1.724 | 无 | 无预发布 |
 | Breeze | 3.1.2 | custom-issue-246 (2026-11-21) | 不收：该预发布没有 iOS 包 |
 | Camlo | 1.3.4 | 无 | 无预发布 |
+| DLiPA | 1.4 | 无 | 无预发布 |
+| Doer | 1.8.8.1 | 无 | 无预发布 |
+| DolphiniOS | 5.0.0b6 | v5.0.0b6 (2026-06-20) | 以预览版作为稳定版 |
+| DukeX | 1.0.2 | 无 | 无预发布 |
 | EhPanda | 3.1.0 | 无 | 无预发布 |
+| Fathom | 1.0.0 | 无 | 无预发布 |
+| Feather | 2.9.0 | 无 | 无预发布 |
 | GestaltEdit | 2.3.1 | 无 | 无预发布 |
 | GestaltX | 1.1.1 | 无 | 无预发布 |
 | HentaiPark | 0.15.5 | 无 | 无预发布 |
+| HermesEnabler | 1.0 | 无 | 无预发布 |
 | HGhubX | 3.3.1 | test-pre (2026-11-26) | 不收：比稳定版旧 |
+| Husk | 3.4 | 无 | 无预发布 |
+| iDeck | 0.1.3 | v0.1.3-alpha.6 (2026-11-06) | 以预览版作为稳定版 |
 | INSAV | 1.3.1 | 无 | 无预发布 |
+| iPadn | 2.3.5 | 无 | 无预发布 |
+| Iridium | 0.2.0 | 无 | 无预发布 |
+| iTorrent | 2.3.0 | 无 | 无预发布 |
 | Kazumi | 2.4.7 | 无 | 无预发布 |
+| Kazumi-Swift | 3.1.4 | 无 | 无预发布 |
+| KMusic | 2.3.0 | 无 | 无预发布 |
+| Kumone | 0.3.38 | 无 | 无预发布 |
+| LightNovelShelf | 1.13.3 | 无 | 无预发布 |
+| LinuxRunner | 1.1.3 | 无 | 无预发布 |
+| LiveContainer+SideStore | 3.8.0 | 无 | 无预发布 |
+| Madeira | 0.2.0 | 无 | 无预发布 |
+| ManicEMU | 2.0.2 | 无 | 无预发布 |
+| MeloX | 2.0 | 无 | 无预发布 |
+| MiniWatts | 1.7.0 | 无 | 无预发布 |
+| Mornye | 5.5.0 | 无 | 无预发布 |
+| MoviePilot | 2.1.0 | 无 | 无预发布 |
+| MoviePilotLite | 1.3.3 | 无 | 无预发布 |
+| Musly | 2.0.3 | 无 | 无预发布 |
 | Nekularity | 0.4.11 | 无 | 无预发布 |
 | One | 1.7.1 | 无 | 无预发布 |
+| Opaline | 1.12.0 | 无 | 无预发布 |
+| OpenParsec | 2.0.0 | 无 | 无预发布 |
+| Orchard | 0.2 | 无 | 无预发布 |
 | PicaComic | 5.1.3 | 无 | 无预发布 |
 | PicaX | 1.2.5 | 无 | 无预发布 |
+| PiliPlus | 2.2.1 | 无 | 无预发布 |
+| Pixiv-SwiftUI | 0.16.3 | 无 | 无预发布 |
 | Placard | 2.0.3 | 无 | 无预发布 |
+| Playport | 0.5.0 | 无 | 无预发布 |
+| PSX3IOS | beta.0.2.7 | v0.2.7-beta (2026-09-01) | 以预览版作为稳定版 |
+| RewindBox | 0.0.8 | 无 | 无预发布 |
+| Roam Control | 0.9.9 | 无 | 无预发布 |
+| Rush Hours | 2.2.2 | 无 | 无预发布 |
+| SceneBox | 1.0.4 | 无 | 无预发布 |
+| SideStore | 0.7.0-20260911.328+6032424a | 无 | 无预发布 |
+| Silverphase | 1.1.1 | 无 | 无预发布 |
+| StikDebug | 3.2.2 | 无 | 无预发布 |
 | Swipt | 0.1.0 | nightly (2026-12-03) | 以预览版作为稳定版 |
+| TiebaPure | 1.4.15 | 无 | 无预发布 |
+| Tsumiru | 1.6.6 | 无 | 无预发布 |
+| UTM | 5.0.9 | 无 | 无预发布 |
 | Venera Prime | 2.8.2 | 无 | 无预发布 |
 | Venera-SSR | 2.1.5 | 无 | 无预发布 |
 | VeneraNext | 1.19.0 | v1.18.4-rc.3 (2026-11-16) | 不收：比稳定版旧 |
 | VeneraX | 3.0.3 | v3.0.4-beta.2 (2026-11-30) | 不收：该预发布没有 iOS 包 |
+| YouProEXTRA | 21.33.6 | 无 | 无预发布 |
+| ZhihuMinusMinus | 0.10.1 | 无 | 无预发布 |
 | 大富翁4重制版 | 1.3.0 | 无 | 无预发布 |
 | 真果鉴 | 2.0.6 | app-pre-release (2026-12-02) | 不收：比稳定版旧 |
 <!-- nightly:end -->

@@ -94,7 +94,7 @@ VENERA_NOTE = (
     "但功能高度重叠，一般按需选一个。"
 )
 
-APPS = [
+BASE_APPS = [
     {
         "repo": "laincat/Nekularity",
         "asset": lambda n: n == "Nekularity.ipa",
@@ -631,6 +631,11 @@ APPS = [
 ]
 
 
+from apps_upstream import UPSTREAM_APPS  # noqa: E402
+
+APPS = BASE_APPS + UPSTREAM_APPS
+
+
 # ---------- 网络 ----------
 def https_url(url):
     parts = urllib.parse.urlsplit(url)
@@ -881,6 +886,10 @@ def probe_ipa(url, api_url=None):
             if not isinstance(pl, dict) or any(not isinstance(pl.get(k), str) or not pl[k].strip() for k in
                     ("CFBundleIdentifier", "CFBundleShortVersionString", "CFBundleVersion", "MinimumOSVersion")):
                 raise ValueError("Info.plist lacks required string fields")
+            platforms = pl.get("CFBundleSupportedPlatforms") or []
+            platform = pl.get("DTPlatformName")
+            if (platforms and "iPhoneOS" not in platforms) or (platform and platform != "iphoneos"):
+                raise ValueError("IPA targets a platform other than iOS")
             info = {
                 "bundleIdentifier": pl.get("CFBundleIdentifier"),
                 "version": pl.get("CFBundleShortVersionString"),
@@ -987,7 +996,8 @@ def get_releases(repo, refresh=False):
     cache = _load("releases.json", {})
     if not refresh and repo in cache and cache[repo]:
         return [normalize_cached(x) for x in cache[repo]]
-    rels = gh_json("https://api.github.com/repos/%s/releases?per_page=20" % repo)
+    page_size = 100 if any(cfg["repo"] == repo for cfg in UPSTREAM_APPS) else 20
+    rels = gh_json(f"https://api.github.com/repos/{repo}/releases?per_page={page_size}")
     cache[repo] = [{
         "tag": x["tag_name"], "name": x.get("name"), "pre": x.get("prerelease"),
         "draft": x.get("draft"), "date": (x.get("published_at") or "")[:10],
@@ -1186,7 +1196,9 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
                 print("!! %s 没有可用的 IPA 资产，已跳过" % repo, file=sys.stderr)
             continue
 
-        stable_versions, bundle_id = make_versions(stable_pick, repo, reprobe=reprobe)
+        stable_versions, bundle_id = make_versions(
+            stable_pick, repo, bundle_id=cfg.get("bundleIdentifier"), reprobe=reprobe
+        )
         if not stable_versions:
             if repo in prev:
                 apps.append(prev[repo])
@@ -1267,6 +1279,12 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
             # 我们两条都有，所以对它没有任何影响。
             app["beta"] = True
 
+        if cfg.get("screenshots"):
+            app["screenshots"] = cfg["screenshots"]
+        if cfg.get("installNotes"):
+            app["installNotes"] = cfg["installNotes"]
+            app["installNotesSource"] = cfg["installNotesSource"]
+
         apps.append(app)
         btag = ("；nightly %s" % beta_versions[0]["version"]) if beta_versions else "；无测试版"
         print("  ✓ %-10s %-24s stable %-8s minOS %-5s%s"
@@ -1280,6 +1298,10 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
 
     src = dict(SOURCE)
     src["apps"] = apps
+    if len(apps) > len(BASE_APPS):
+        src["description"] = (
+            f"收录 {len(apps)} 款 iOS 应用。IPA 来自各项目发布地址，按条目标明版本与最低系统。"
+        )
     if not apps:
         # 一个都没生成（首次运行且全网失败）：交给入口判失败，别写出半成品
         src["featuredApps"] = []

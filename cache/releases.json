@@ -9328,5 +9328,1146 @@
       "body": "## 中文\n\n### 改进\n- 重做纯音频播放界面，缩小控制区、扩大字幕区域，独立展示选集，将后台播放和拼接放入播放设置。\n- 拼接播放按曲目加载音频和字幕，减少开启等待；各曲时长完整后显示总进度。\n- 音声目录恢复卡片展示，无封面时显示耳机图标，目录内保留分层浏览。\n- 视频信息区增加常驻选集入口，缩短标题与简介之间的留白；普通点播画面支持左右双击快退和快进。\n- 短剧播放适应播放接口返回的 CDN 地址变化。\n\n### 修复\n- 修复 ASMRHoney 普通作品误入目录导致无法播放的问题。\n- 修复 Hentai ASMR 默认只展示中文字幕分类的问题，默认浏览全部作品。\n- 改善 ASMR Gay、ASMR Moon 搜索，默认查找目录并提供文件筛选。\n- 修复 Honey 筛选候选不随地区和内容类型联动的问题，合并 EroASMR 重复浏览入口。\n\n### 插件更新\n- ASMRHoney 0.0.4、ASMR Gay 0.0.4、ASMR Moon 0.0.4、Hentai ASMR 0.0.3、EroASMR 0.0.3。\n- 黄豆短剧 0.0.11、黄果短剧 0.0.14、91短剧 0.0.11。\n\n### 注意事项\n- 未读取所有曲目时显示当前曲目进度，可通过选集或字幕中的曲目标题跳转；切换曲目可能短暂缓冲。\n\n## English\n\n### Improvements\n- Redesigned audio-only playback with compact controls, more subtitle space, a separate track selector, and background and joined playback in settings.\n- Joined playback loads audio and subtitles per track to reduce startup waits; the combined timeline appears once all track durations are known.\n- Restored cards for audio directories, with headphone icons for missing covers and hierarchical browsing inside folders.\n- Added a persistent episode selector below videos, reduced the title-to-description gap, and enabled double-tap seeking at the sides of regular on-demand videos.\n- Short-drama playback adapts to CDN addresses returned by playback services.\n\n### Fixes\n- Fixed ordinary ASMRHoney works incorrectly opening as directories and failing to play.\n- Fixed Hentai ASMR defaulting to the Chinese-subtitled category; browsing now defaults to all works.\n- Improved ASMR Gay and ASMR Moon search with directories selected by default and an optional file filter.\n- Fixed Honey filter choices not following region and content type, and merged duplicate EroASMR browsing entries.\n\n### Plugin updates\n- ASMRHoney 0.0.4, ASMR Gay 0.0.4, ASMR Moon 0.0.4, Hentai ASMR 0.0.3, EroASMR 0.0.3.\n- Huangdou 0.0.11, Huangguo 0.0.14, 91 short dramas 0.0.11.\n\n### Notes\n- Until all tracks have been opened, the progress bar shows the current track. Use the track selector or track headings in subtitles to ",
       "ipas": []
     }
+  ],
+  "altstoreio/AltStore": [
+    {
+      "tag": "v2.3",
+      "name": "AltStore Classic 2.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-09-30",
+      "published_at": "2026-09-30T20:16:23Z",
+      "body": "### New\r\n\r\nRemote AltServer\r\n* Supports sideloading apps without a computer\r\n* Install, refresh, and (de-)activate apps from anywhere with a WiFi connection\r\n* Tap “Set up Remote AltServer” in AltStore settings to get started\r\n* Thanks @jkcoxson and the entire SideStore team for making this possible!\r\n\r\nLiquid Glass UI\r\n* Updated design to fit at home on iOS 26\r\n\r\n### Improved\r\n\r\n* Includes `ALT_CLASSIC_VER` header with current build version when fetching sources\r\n* Uses app's tint color as background color when loading app icon\r\n* Improved error messages for better troubleshooting guidance\r\n* Raised minimum iOS version to 17.4\r\n\r\n### Fixed\r\n* Fixed unreadable text in light mode for some news alerts (thanks @partyknightsdev!)\r\n* Fixed showing empty text view for updates with no description\r\n* Fixed extra space above version description for app updates\r\n* Fixed category cells not being accessible with VoiceOver\r\n* Fixed My Apps tab badge count showing incorrect number of app updates\r\n* Fixed memory leak due to strong-reference cycle in news tab",
+      "ipas": [
+        {
+          "name": "AltStore_Classic_Notarized_2_3.ipa",
+          "size": 40616419,
+          "url": "https://github.com/altstoreio/AltStore/releases/download/v2.3/AltStore_Classic_Notarized_2_3.ipa",
+          "id": 601889119,
+          "updated_at": "2026-09-30T22:08:53Z",
+          "digest": "sha256:3cffaf3045f34a6728f51f1462fa14de7555130a4342c62837604563bdabef34"
+        }
+      ]
+    }
+  ],
+  "Apollo-Reborn/Apollo-Reborn": [
+    {
+      "tag": "v1.15.11_4.1.0",
+      "name": "v4.1.0 - Classic subreddit switcher is back, jump to new comments, tinted tab bars, British spelling and a smoother iPhone Duo",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-14",
+      "published_at": "2026-11-14T03:22:21Z",
+      "body": "### Features\n\n- Add a **Subreddit Switcher** choice of **Classic** or **Modern** under Interface → Display & Navigation: Classic brings back Apollo's original Favorites popup for title taps and Posts tab holds, and Modern keeps the search sheet (#1604: @IllIIllIllIllII)\n  - Classic is the default on regular iPhones, so updating from 4.0.x brings the popup back; Modern is the default on iPhone Duo\n  - Modern now opens with the keyboard up and starts loading your pick right away, and on the iPhone Duo holding the Posts tab opens the switcher from the side rail and when unfolded\n- Add **Jump Button Navigation** so the comment jump button can step through comments posted since your last visit instead of top-level threads; press and hold to go back one (#1506: @IllIIllIllIllII)\n  - Choose Threads (default) or New Comments under Settings → General below Jump Button Position, or from a post's ••• menu; the button shows a NEW label in that mode\n- Add **Tint Tab Bar Icons** to give unselected tab icons a muted shade of your theme's accent, on the classic and Liquid Glass tab bars and the iPhone Duo side rail (#1684: @IllIIllIllIllII, @AcornElf)\n  - Add **Accent Navigation Buttons** on Liquid Glass to draw Back, toolbar and menu buttons in your theme's accent; titles stay neutral\n  - Both are off by default under Settings → Appearance → Theme Manager → Options\n- Add **Unread Badges** under Interface to show the Inbox's unread count as a small dot on the tab bar and on the Inbox's Notifications and Chat tabs, and to color unread badges with your theme's accent instead of red (#1680: @icpryde, @AcornElf)\n  - Compact Dot on Tab Bar, Compact Dot in Inbox (shown while modern Chat is on) and Theme Color are each off by default\n- Show **Hidden & Deleted** in Apollo's own post and comment lists, so results follow your post size, thumbnails, text size, themes, swipe actions and menus, and open their threads like anywhere else (#1485: @IllIIllIllIllII)\n  - Items keep their Hidden, Remo",
+      "ipas": [
+        {
+          "name": "Apollo-Reborn-4.1.0-GLASS-NOEXTENSIONS.ipa",
+          "size": 119160349,
+          "url": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.1.0/Apollo-Reborn-4.1.0-GLASS-NOEXTENSIONS.ipa",
+          "id": 746135519,
+          "updated_at": "2026-11-14T03:21:32Z",
+          "digest": "sha256:f48298f2b704aa555261699185c8bd9d5df446028454480977bbbacbae191ca0"
+        },
+        {
+          "name": "Apollo-Reborn-4.1.0-GLASS.ipa",
+          "size": 129416970,
+          "url": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.1.0/Apollo-Reborn-4.1.0-GLASS.ipa",
+          "id": 746135493,
+          "updated_at": "2026-11-14T03:21:33Z",
+          "digest": "sha256:d27316996dc65fc82cf700bbab1ae7bd66d4c9eea20ac25a76c770d12baa9487"
+        },
+        {
+          "name": "Apollo-Reborn-4.1.0-GLASSICONS-NOEXTENSIONS.ipa",
+          "size": 119160200,
+          "url": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.1.0/Apollo-Reborn-4.1.0-GLASSICONS-NOEXTENSIONS.ipa",
+          "id": 746135537,
+          "updated_at": "2026-11-14T03:21:33Z",
+          "digest": "sha256:5cbc0ea083d55f1964b387681dcd16fab0752854e6ab7ced811cf8b1131acfd7"
+        },
+        {
+          "name": "Apollo-Reborn-4.1.0-GLASSICONS.ipa",
+          "size": 129416823,
+          "url": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.1.0/Apollo-Reborn-4.1.0-GLASSICONS.ipa",
+          "id": 746135475,
+          "updated_at": "2026-11-14T03:21:36Z",
+          "digest": "sha256:e5a98ca1d905affd9e2d8691272a2223a6396dc517f37521f73ad4a6963cef6a"
+        },
+        {
+          "name": "Apollo-Reborn-4.1.0-NOEXTENSIONS.ipa",
+          "size": 87624080,
+          "url": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.1.0/Apollo-Reborn-4.1.0-NOEXTENSIONS.ipa",
+          "id": 746135484,
+          "updated_at": "2026-11-14T03:21:32Z",
+          "digest": "sha256:4f47f0bc0b3118f5df06e11772d85af4e1c36e2775210ddb8c1deeb31a309992"
+        },
+        {
+          "name": "Apollo-Reborn-4.1.0.ipa",
+          "size": 97880702,
+          "url": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.1.0/Apollo-Reborn-4.1.0.ipa",
+          "id": 746135508,
+          "updated_at": "2026-11-14T03:21:30Z",
+          "digest": "sha256:7e6abdff3042260d082fb0ea55c2e9effa1bca93fac876d9df0690c68b1fac85"
+        }
+      ]
+    }
+  ],
+  "Lakr233/Asspp": [
+    {
+      "tag": "4.2.2",
+      "name": "4.2.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-10-20",
+      "published_at": "2026-10-20T03:08:48Z",
+      "body": "## Changes\n\n- Recover downloads when Apple returns an empty HTTP 500 by retrying the version-pinned request through the bag’s update endpoint.\n- Update ApplePackage to 2.0.3 with Swift 6.2 compatibility fixes.\n- Report Keychain save failures before completing login, and preserve stored data when loading fails.\n- Improve empty account layout, editable device identifiers, and account table column widths.\n- Remove personal metadata from bundled installation certificates and omit the CA private key.\n- Explicitly clear development teams for release builds and check packaged artifacts before publication.\n\n## Installation certificate\n\nThe local installation CA was replaced to remove personal metadata. If you use OTA installation, install and trust the new certificate from Settings after updating.\n\nThe release contains an unsigned iOS IPA and a macOS ZIP without a personal development team.\n",
+      "ipas": [
+        {
+          "name": "Asspp.ipa",
+          "size": 16458246,
+          "url": "https://github.com/Lakr233/Asspp/releases/download/4.2.2/Asspp.ipa",
+          "id": 658153516,
+          "updated_at": "2026-10-20T03:30:09Z",
+          "digest": "sha256:a51a06be4f79ac1d1283701da87b45e2228f9fcc39ef4f88599f4abca986f388"
+        }
+      ]
+    }
+  ],
+  "thebcd69/bcd-games": [
+    {
+      "tag": "v0.1.724",
+      "name": "BCD 0.1.724 (alpha)",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-30",
+      "published_at": "2026-11-30T09:42:15Z",
+      "body": "BCD can put the game on an external display while keeping the controls on your device. This release also fixes specific shutdown and startup failures in Reignbreaker, Slay the Spire 2, Unravel and Trine 2, and adds new Auto-Tune options based on the logs players sent.\n\n## TV and external displays\n\n- Connect through AirPlay or a cable and start a game. When iOS provides BCD with an external display, BCD puts the game picture on that screen and keeps the touch controls and session menus on your iPhone or iPad. The picture uses the external screen's bounds and your **Aspect & scaling** setting.\n- Touch input on your device works as a trackpad for the game on the other screen. A connected mouse uses device-side pointer mapping while the picture is on the external display.\n- If the external display disconnects mid-game, the picture moves back to the device. When the game ends, iOS can return to mirroring.\n- To keep regular mirroring during games, choose **Mirror the device** under **Settings › All settings › External display or TV**, or set `tv-output = mirror` in `bcd.cfg`. The setting is read when the display connects.\n\n## Game and launcher fixes\n\n- **Reignbreaker.** BCD returns to the library when the game exits normally and the system Dock host subsequently crashes during shutdown and stays down. The game and the host are checked separately so a running game keeps its session.\n- **Slay the Spire 2.** Fixed a reservation bug in the `pool-window-cut` option. The temporary reservation now stops before the chosen address, leaving room for the JIT pool.\n- **Unravel and the EA app.** When the EA service's 64-bit child fails to map its Windows runtime under BCD's advisory address limit, BCD can retry above that limit if the optional hook zone is disabled.\n- **Trine 2 on Epic Games.** The signed-in launcher reads the effective Auto-Tune settings before deciding whether to hold BCD Host for the game start. This makes the host-start option take effect when supplied by Auto-Tun",
+      "ipas": [
+        {
+          "name": "BCD.ipa",
+          "size": 236294165,
+          "url": "https://github.com/thebcd69/bcd-games/releases/download/v0.1.724/BCD.ipa",
+          "id": 812027871,
+          "updated_at": "2026-11-30T09:40:49Z",
+          "digest": "sha256:6a85ef2006b1210c8ec63ca350cfccf2b4f33cb3a2b3b5b646dabc38fb905d15"
+        }
+      ]
+    }
+  ],
+  "AhmedBafkir/DLiPA": [
+    {
+      "tag": "v1.4",
+      "name": "DLiPA v1.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-08-03",
+      "published_at": "2026-08-03T08:46:29Z",
+      "body": "## What's Changed \r\n\r\n- Fixed authentication issues\r\n- Multi-language support (AI translations):\r\n  - Chinese, Simplified\r\n  - French\r\n  - German\r\n  - Hindi\r\n  - Indonesian\r\n  - Italian\r\n  - Japanese\r\n  - Korean\r\n  - Russian\r\n  - Spanish\r\n  - Turkish\r\n  - Vietnamese\r\n\r\n## Support the app ♡\r\nIf you find this project useful, I would be very grateful for your support in its continuation and development.\r\n\r\n[![Support DLiPA](https://img.shields.io/badge/PayPal-Support_DLiPA-blue?logo=paypal)](https://www.paypal.com/ncp/payment/RLKKWBYSKSPVU)",
+      "ipas": [
+        {
+          "name": "DLiPA_v1.4.ipa",
+          "size": 534245,
+          "url": "https://github.com/AhmedBafkir/DLiPA/releases/download/v1.4/DLiPA_v1.4.ipa",
+          "id": 499826096,
+          "updated_at": "2026-08-03T08:42:17Z",
+          "digest": "sha256:72012beabf55a12d70c5ad3bbe95384e7fd450c8de1bf6fbc62f8844512eea0f"
+        }
+      ]
+    }
+  ],
+  "moliango/doer": [
+    {
+      "tag": "v1.8.8.1",
+      "name": "Doer v1.8.8.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-17",
+      "published_at": "2026-11-17T09:01:54Z",
+      "body": "**Full Changelog**: https://github.com/moliango/doer/compare/v1.8.8...v1.8.8.1",
+      "ipas": [
+        {
+          "name": "doer-unsigned.ipa",
+          "size": 28504713,
+          "url": "https://github.com/moliango/doer/releases/download/v1.8.8.1/doer-unsigned.ipa",
+          "id": 758342890,
+          "updated_at": "2026-11-17T09:01:54Z",
+          "digest": "sha256:155f04d94d78c297672e22907bc9e0bfa7f49bb684ce4e99d36806dc5ab90769"
+        }
+      ]
+    }
+  ],
+  "OatmealDome/dolphin-ios": [
+    {
+      "tag": "v5.0.0b6",
+      "name": "5.0.0b6",
+      "pre": true,
+      "draft": false,
+      "date": "2026-06-20",
+      "published_at": "2026-06-20T07:01:54Z",
+      "body": "* Fixed JIT support on A13/A14/M1 devices running iOS 27 beta. (@CelloSerenity)\r\n* Fixed wrong app version number introduced in 5.0.0b5. (@CelloSerenity)\r\n\r\nThe next update will be sometime after the next official Dolphin release. It will include a core update.\r\n\r\n**Full Changelog**: https://github.com/OatmealDome/dolphin-ios/compare/v5.0.0b5...v5.0.0b6",
+      "ipas": [
+        {
+          "name": "Non-Jailbroken.ipa",
+          "size": 17963367,
+          "url": "https://github.com/OatmealDome/dolphin-ios/releases/download/v5.0.0b6/Non-Jailbroken.ipa",
+          "id": 452803474,
+          "updated_at": "2026-06-20T07:09:18Z",
+          "digest": "sha256:8460c194f0b24ab3a15594e800e1533cb14e90e0aa51527b3609c7ac0f9745c2"
+        }
+      ]
+    }
+  ],
+  "MaftyManicEMU/DukeX": [
+    {
+      "tag": "v1.0.2",
+      "name": "DukeX v1.0.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-06-30",
+      "published_at": "2026-06-30T12:21:27Z",
+      "body": "# DukeX v1.0.2 - Expanding the Xbox Experience\n\nDukeX v1.0.2 is our biggest step yet toward preserving the full original Xbox\nexperience, not just the games. This release introduces the first native macOS\nbuild, expands XB.Live integration, and brings richer community features to both\niOS and macOS.\n\n## What's New\n\n- Native macOS release: DukeX is now available as a Mac Catalyst desktop build\n  packaged with a nested Xemu fork, pairing desktop Xemu compatibility with the\n  DukeX interface.\n- XB.Live Rich Presence and playtime tracking: friends can see what you are\n  playing while DukeX tracks supported playtime sessions.\n- XB.Live messaging: threaded conversations, friend messaging, unread\n  indicators, supported game invites, and existing Xbox inbox support now live\n  inside DukeX.\n- XB.Live social expansion: friend requests, friend management, online presence,\n  and deeper community integration are available from the Profile experience.\n- Activity Feed: XB.Live news, friend online status, friend achievement unlocks,\n  and community updates now appear in a continuously refreshed timeline.\n- Controller Landscape Mode: on iOS, compatible controllers can switch DukeX\n  into a controller-first browsing and launch experience.\n- Expanded AirPlay and external display support: big-screen play is more\n  reliable across supported display configurations.\n\n## Improvements\n\n- Improved achievements with Games, Apps, and Cores grouping plus updated\n  artwork handling for XB.Live Core, DukeX Core, and special test titles.\n- Improved game tile spacing and cover handling across iOS and macOS.\n- Improved XB.Live cloud-save sync metadata with console identity v2,\n  content-hash dedupe, and server-assisted cross-console restore handling.\n- Fixed achievement progress rounding so time-based achievements do not show\n  100% before they are actually complete.\n\n## Availability\n\n- iOS: install `DukeX.v1.0.2.ipa` through StikStore, SideStore, or another\n  supported sideloading workflow.\n- macO",
+      "ipas": [
+        {
+          "name": "DukeX.v1.0.2.ipa",
+          "size": 20345841,
+          "url": "https://github.com/MaftyManicEMU/DukeX/releases/download/v1.0.2/DukeX.v1.0.2.ipa",
+          "id": 462159780,
+          "updated_at": "2026-06-30T12:54:48Z",
+          "digest": "sha256:06565826bc2279e9201d6ffd883c9947e7df97c96a9421f9fba7748e6628d63b"
+        }
+      ]
+    }
+  ],
+  "Leviidev/Fathom": [
+    {
+      "tag": "v1.0.0",
+      "name": "Fathom 1.0.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-09-14",
+      "published_at": "2026-09-14T23:13:23Z",
+      "body": "An x86-64 PC emulator for iOS, running guest code on FEXCore.\n\n2048 and tic tac toe both run. Add them from the Library tab and play with the on-screen arrow keys.\n\n**Downloads**\n- `Fathom.ipa` - the app, unsigned, for sideloading. Needs StikDebug attached for JIT.\n- `tictactoe` - arrows move, Enter places, against a minimax bot that cannot be beaten.\n- `play2048` - arrows slide the board.\n\nCopy the two game binaries into Fathom's Programs folder, or import them from the Library tab.\n",
+      "ipas": [
+        {
+          "name": "Fathom.ipa",
+          "size": 1175175,
+          "url": "https://github.com/Leviidev/Fathom/releases/download/v1.0.0/Fathom.ipa",
+          "id": 564422070,
+          "updated_at": "2026-09-14T23:13:24Z",
+          "digest": "sha256:5527909766a037d2a6c881244d5d68945ac75ac8b2e4aa57503cc11d7689f6d1"
+        }
+      ]
+    }
+  ],
+  "claration/feather": [
+    {
+      "tag": "v2.9.0",
+      "name": "Feather v2.9.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-07-05",
+      "published_at": "2026-07-05T02:11:53Z",
+      "body": "Thank you for all your feedback and contributions!\r\n\r\n> [!TIP]\r\n> For `idevice` configuration, you can use [Impactor](https://github.com/claration/Impactor?tab=readme-ov-file#pairing-file) for easily retrieving a pairing file for installing!\r\n\r\n## What's Changed\r\n* Added tweak options in default signing options.\r\n* Added ability to search for identifier's in Library @ismailcarlik in https://github.com/claration/Feather/pull/652\r\n* Fixed issue in the file enumeration logic, by using the path property instead of method.\r\n* Fixed credit links.\r\n* Fixed duplicate repository in recommended repositories.\r\n\r\n## New Contributors\r\n* @xiangfeidexiaohuo made their first contribution in https://github.com/claration/Feather/pull/634\r\n* @osageling made their first contribution in https://github.com/claration/Feather/pull/642\r\n\r\n**Full Changelog**: https://github.com/claration/Feather/compare/v2.8.2...v2.9.0",
+      "ipas": [
+        {
+          "name": "Feather.ipa",
+          "size": 14241853,
+          "url": "https://github.com/claration/feather/releases/download/v2.9.0/Feather.ipa",
+          "id": 466792685,
+          "updated_at": "2026-07-05T02:11:19Z",
+          "digest": "sha256:833c57d3c4bf4b4a9fe408be72e1c720cbb949f736a00286750f50e7915730ea"
+        }
+      ]
+    }
+  ],
+  "pookjw/HermesEnabler": [
+    {
+      "tag": "1.6.6",
+      "name": "1.6.6",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-30",
+      "published_at": "2026-11-30T15:21:19Z",
+      "body": "Added support for watchOS 27.0 beta 1~8\r\n**NOT 27.3 beta 2**\r\n**NOT 26.x**",
+      "ipas": [
+        {
+          "name": "HermesEnabler.ipa",
+          "size": 964996,
+          "url": "https://github.com/pookjw/HermesEnabler/releases/download/1.6.6/HermesEnabler.ipa",
+          "id": 813233249,
+          "updated_at": "2026-11-30T15:21:03Z",
+          "digest": "sha256:50afd920e0bd9e3599c4529429d93482bd619a165677967d746174cae4cd5e3a"
+        }
+      ]
+    }
+  ],
+  "Leviidev/Husk": [
+    {
+      "tag": "3.4",
+      "name": "3.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-05",
+      "published_at": "2026-11-05T03:33:53Z",
+      "body": "## What's new?\n\n3.4 is a compatibility release. About 97% of the 472 F-Droid apps we test now run, up from 85%. On the 169 Play Store apps we test, about 90% run, not counting apps with anti-tamper or fraud protection, which Husk doesn't try to bypass. All of these numbers are from testing on a Mac.\n\n### More Android apps\n- Microsoft Word opens (Excel and PowerPoint share its libraries)\n- Slack, Gmail, Teams, Deezer, Flipboard and Picsart get past the crashes that stopped them\n- More engines and frameworks start: React Native's new architecture, Qt 6 / QML, and apps using JavaScriptCore\n- libGDX and other OpenGL apps draw again (3.3 broke these)\n- Apps that keep secrets in Android's secure key store work better\n- Apps with big bundled databases open\n- UPnP and network discovery apps can start\n- Apps that declare their launch screen in a split APK can start\n\n### Looks better\n- Rounded buttons are proper pills instead of ellipses\n- Toolbars, window backgrounds and more color formats behave like they do on a phone\n\n### Less \"out of memory\"\n- Fewer `OutOfMemoryError: pthread_create` crashes on installs without extended address space\n- Unity games use less address space on sideloaded installs, and keep their frame rate up\n- New in Settings -> Performance: see whether Increased Memory Limit and Extended Address Space are on for your install\n\n### Also\n- Japanese, thanks to @Yuki-1018\n- Fixed Husk crashing when importing a `.p12`, or at launch with one saved on iOS 27 (#220)\n- The Remove and Uninstall dialogs open next to their buttons on iPad (#218)\n- Winlator's Settings page no longer crashes\n- Husk builds with Xcode 27 and the iOS 27 SDK\n\n## Known Issues\n- Without JIT, Minecraft, some Flutter apps and some LÖVE games can fail. Use StikJIT for those for now\n- Browsers (Firefox, Brave, Opera) don't run yet because they need separate helper processes\n- Husk's Java runtime still has no garbage collector, so big apps can run out of memory in long sessions (#191)\n- Touch doesn",
+      "ipas": [
+        {
+          "name": "Husk.ipa",
+          "size": 142303569,
+          "url": "https://github.com/Leviidev/Husk/releases/download/3.4/Husk.ipa",
+          "id": 711925305,
+          "updated_at": "2026-11-05T03:33:21Z",
+          "digest": "sha256:3907f099d91411c24d703d825276102d2ba213c628cd6701fb977c25fe398fab"
+        }
+      ]
+    }
+  ],
+  "kuscholar/iDeck": [
+    {
+      "tag": "v0.1.3-alpha.6",
+      "name": "iDeck v0.1.3-alpha.6 — Build 145 · Steam64 setup, one step at a time",
+      "pre": true,
+      "draft": false,
+      "date": "2026-11-06",
+      "published_at": "2026-11-06T05:45:57Z",
+      "body": "# Steam64 setup, one step at a time\n\n**Experimental prerelease · Build145 · Known issue: Steam can freeze after the third game exit. This update improves setup; it does not fix that stability issue.**\n\n## What’s new\n\n- **Install Steam64 in the launcher:** downloads the matched Steam/browser packages from Valve over HTTPS, verifies sizes/SHA-256 and installs with rollback. Cancel/retry, Verify/Repair and Return to previous environment are available.\n- **Four clear actions:** Install Steam → Connect LocalDevVPN → Pair this device → Enable JIT. Runtime preparation is automatic, signing/address checks remain mandatory, completed steps are checked/skipped and the view follows the next action.\n- **Pair in iDeck:** starts the existing on-device pairing immediately with live instructions/PIN, without hunting through JIT settings. iOS calls the pairing host Madeira. Advanced methods/import/recovery/account/auto-start settings are collapsed.\n- **Data stays yours:** the original environment remains intact; no auth cache, game or save is silently transferred. Use Valve’s own login and Steam Guard yourself.\n\n## Install and test\n\nDownload `iDeck-0.1.3-alpha.6-build145.ipa` and `SHA256SUMS`, verify the hash, then sign/sideload using your own coherent development main/helper profiles. Keep `MadeiraJITHelper.appex` and debugging permission; signing alone does not activate JIT. Back up saves and keep the same app identity when upgrading—uninstalling can erase local data.\n\nOpen iDeck and follow the highlighted setup step; fully close/reopen when prompted after installing Steam64. For on-device pairing use iOS27; iOS26 offers pairing-file import. Activate JIT again for each new app process.\n\nThe IPA includes the local runtime and pinned source-built open support components, **no Valve Steam client/libcef, games, accounts, maintainer profile or pairing file**. The installer acquires the client from Valve. Both source companions, relink, license/audit and inventory/checksum assets accomp",
+      "ipas": [
+        {
+          "name": "iDeck-0.1.3-alpha.6-build145.ipa",
+          "size": 173835258,
+          "url": "https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.6/iDeck-0.1.3-alpha.6-build145.ipa",
+          "id": 716063183,
+          "updated_at": "2026-11-06T05:44:25Z",
+          "digest": "sha256:caf3be231ec7968ca337287d603d90b2674179a362715292d2ddb302d5cacb65"
+        }
+      ]
+    }
+  ],
+  "mengangs/ipadn": [
+    {
+      "tag": "v2.3.5",
+      "name": "iPadn v2.3.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-23",
+      "published_at": "2026-11-23T15:22:43Z",
+      "body": "## iPadn 2.3.5\r\n\r\n**目录 / Contents**：[简体中文](#-核心修复与优化) · [TestFlight 说明与免责](#-testflight-实验性说明与免责声明) · [English](#english) · [TestFlight Notice](#testflight-experimental-notice--disclaimer)\r\n\r\n本次为 **v2.3.5** 稳定性修复与体验升级版：根治 **iOS 16.0–16.2 强链接符号闪退**、**iOS 27.2 beta 2 历史版本加载闪退** 与 **iPadOS 全屏/专业模式导航栏异常**；**TestFlight 现支持切换下载 Apple TV 等多平台测试包**并统一展示单色客户端标识，同时修复大型/多变体游戏误报「产物校验失败，已清理」及详情页顶部虚化异常；在「设置 › 外观与图标」开放**自定义全部 177 个 Apple 商店地区**（支持搜索筛选、勾选、拖拽排序与国旗展示）；并修复 FairPlay 高熵插件误拒、登录 `5020`/2FA 提示、未购免费应用首次获取旧版报错与「应用包」批量导入打断问题。安装包均未签名，请使用自用签名工具签名后安装。\r\n\r\n### 🔧 核心修复与优化\r\n\r\n- **修复 iOS 16/27 闪退与 iPadOS 专业模式导航异常**\r\n  - 移除强链接 iOS 17+/18+ 的 `UnevenRoundedRectangle` 与全部 `.onGeometryChange` 调用，改用向后兼容路径与几何读取实现，根治 iOS 16.0 / 16.0.2 / 16.2 打开界面或卡片时因动态符号缺失导致的闪退。\r\n  - 修复 iOS 27.2 beta 2 在应用详情页加载历史版本时偶发崩溃的问题（修正版本行布局优先级与骨架屏几何回调防抖阈值）。\r\n  - 修复 iPadOS 全屏及开启「专业模式」后导航栏切换错乱、标题丢失与工具栏按钮跨标签泄露的问题，改为按当前活动标签隔离独立导航栈。\r\n- **TestFlight 支持 Apple TV 多平台下载、校验修复与顶部优化**\r\n  - TestFlight 详情页新增多平台切换（如 `iOS` / `Apple TV`），支持直接下载 Apple TV（tvOS）测试包，并与同一应用的 iOS 测试包独立索引、互不覆盖。\r\n  - 在「下载」「应用包」「存储空间」「包体详情」「解密详情」等全应用页面为 Apple TV 等非 iPhone 包并列展示单色客户端图标（紧邻单色 TestFlight 图标）；点击 TestFlight 任务与安装包详情均可查看来源、客户端与对应最低系统版本（如 `tvOS`）；Apple TV 测试包下载后与常规商店包一致不显示「安装」按钮且不触发自动安装。\r\n  - 修复 TestFlight 下载大型/多变体游戏（如多架构或超大二进制包）误报「产物校验失败，已清理」的问题：改用流式读取 Mach-O 头部前缀并兼容 FAT 32/64 位架构 `cryptid` 校验，修正替换 SINF 计数与完整变体（`packages.full`）筛选逻辑。\r\n  - 修复进入 TestFlight 应用详情页时顶部状态栏与封面衔接处出现浅色虚化断层的显示异常，改用不透明模糊与导航栏原生外观平滑衔接。\r\n- **设置开放自定义 177 个商店地区（支持搜索筛选与排序）**\r\n  - 在「设置 › 外观与图标 › 商店地区」开放自定义管理搜索页显示的地区列表，覆盖全部 **177** 个 Apple App Store 商店地区（补齐 `AF`、`LI`）。\r\n  - 支持按中文名称、英文名称或 ISO‑2 地区代码实时搜索筛选（精确匹配代码优先置顶）、点击勾选、拖拽排序、国旗与代码同屏展示及一键「恢复默认」（至少保留 1 个地区）。\r\n- **修复 FairPlay 解密误拒、首次获取旧版报错与批量导入体验**\r\n  - 修复专业模式本机 FairPlay 解密部分高熵插件二进制（如 `_codecs_cn`）时被误判校验失败的问题，补充基于解码后指令特征的放行校验。\r\n  - 完善 App Store 登录诊断与错误文案：记录 `SAPSigner` 失败阶段详情，修正 `5020` 与双重认证提示文案，避免误导。\r\n  - 修复未获取过的免费应用首次「获取」并加载历史版本时因 Apple 许可延迟偶发失败的问题（获取许可后自动清理旧缓存并执行短退避重试）。\r\n  - 修复「应用包」批量导入多个 IPA 时中途自动跳进详情页打断队列的问题，新增实时导入计数（`正在添加安装包（已完成/总数）`",
+      "ipas": [
+        {
+          "name": "iPadn-2.3.5-lite-unsigned.ipa",
+          "size": 49971723,
+          "url": "https://github.com/mengangs/ipadn/releases/download/v2.3.5/iPadn-2.3.5-lite-unsigned.ipa",
+          "id": 783441122,
+          "updated_at": "2026-11-23T15:22:42Z",
+          "digest": "sha256:a9c0c64e1df8e2e707d2b5b4e66cff0c3714eac07b7e87bfa0ef99a3d8359310"
+        },
+        {
+          "name": "iPadn-2.3.5-unsigned.ipa",
+          "size": 50052300,
+          "url": "https://github.com/mengangs/ipadn/releases/download/v2.3.5/iPadn-2.3.5-unsigned.ipa",
+          "id": 783441115,
+          "updated_at": "2026-11-23T15:22:42Z",
+          "digest": "sha256:87fbae3a85be6a9dfea945e6697a19de87c18cb73f04aa2bad358986bdb9d7a3"
+        }
+      ]
+    }
+  ],
+  "intraducine/iridium": [
+    {
+      "tag": "v0.2.0",
+      "name": "Iridium 0.2.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-10-04",
+      "published_at": "2026-10-04T02:20:31Z",
+      "body": "# Iridium 0.2.0\n\nDownload your Steam games directly in Iridium, manage repairs and updates, and try the updated Windows runtime. Game support remains experimental.\n\n## Download\n\n**[Download Iridium (.ipa)](https://github.com/intraducine/iridium/releases/download/v0.2.0/Iridium-unsigned.ipa)**\n\nRequires **iOS or iPadOS 18+**, JIT, and games you own. You only need the IPA to install; supply your own game files or download owned games from Steam.\n\n## Install\n\n1. Sign and install the IPA and helper with a compatible sideloading tool, or import it into LiveContainer using its supported JIT setup.\n2. Open Iridium and configure JIT in **Launch Support**.\n3. Open **Downloads → Steam** to sign in and queue a game, or use **Add Game** to import a game folder. Choose its executable, add it to your library, then press **Play**.\n\nFor standalone installation, preserve `com.apple.developer.kernel.increased-memory-limit=true` in both Iridium's final app signature and provisioning profile. The anonymous ad-hoc carrier alone grants no installation or memory rights. In LiveContainer, the container process's signature, profile, and JIT setup determine effective rights; importing the guest IPA does not grant them. Both routes still need device validation.\n\nBack up your saves before updating. Update the existing app or LiveContainer entry without deleting its data. Steam repairs and updates keep older installations; saves stored inside an older game folder may need to be copied manually to the new one. Keep that older folder until you have checked your saves.\n\n## What's new\n\n- **Steam downloads in the app.** Sign in with a password or QR code, with Steam Guard support, browse your library, and choose download language, unprotected branch, 32/64-bit files, and owned DLC.\n- **A download queue with verification and repair.** Pause, resume, retry, and prioritize downloads. Check for updates or repair downloaded files while keeping the previous installation.\n- **Clearer storage warnings.** Do",
+      "ipas": [
+        {
+          "name": "Iridium-unsigned.ipa",
+          "size": 399916792,
+          "url": "https://github.com/intraducine/iridium/releases/download/v0.2.0/Iridium-unsigned.ipa",
+          "id": 608903695,
+          "updated_at": "2026-10-04T01:35:19Z",
+          "digest": "sha256:1934922a1fcf1509e305a29d6f0d26579a4318ba95dfcf5b406d5e38f88c9763"
+        }
+      ]
+    }
+  ],
+  "XITRIX/iTorrent": [
+    {
+      "tag": "v2.3.0-1",
+      "name": "v2.3.0-1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-01",
+      "published_at": "2026-12-01T13:25:01Z",
+      "body": "## What’s new:\r\n- iPhone Duo support.\r\n- iPhone Duo oriented VLC mode, in tabletop mode, watch on the top half and keep VLC’s playback controls within reach on the bottom half.\r\n- Pinch to fill. Pinch out in VLC to fill the screen, then pinch in to fit the whole picture again.\r\n- Tamil and Turkish are now available in iTorrent.\r\n\r\n## Improvements:\r\n- Polished navigation and toolbars for iOS 27.\r\n- Refreshed download Live Activities on the Lock Screen.\r\n- Updated libtorrent to 2.1.2 \r\n- Improved Picture in Picture and AirPlay playback in VLC.\r\n- Refreshed the Patreon supporters list.\r\n\r\n## Fixes:\r\n- Fixed false download-complete notifications when reopening the app.\r\n- Fixed crashes when browsing torrent files or managing trackers.\r\n- Improved stability when switching background download modes.\r\n\r\nFull Changelog [v2.2.0-1…v2.3.0-1](https://github.com/XITRIX/iTorrent/compare/v2.2.0-1...v2.3.0-1)",
+      "ipas": [
+        {
+          "name": "iTorrent.ipa",
+          "size": 25073464,
+          "url": "https://github.com/XITRIX/iTorrent/releases/download/v2.3.0-1/iTorrent.ipa",
+          "id": 817536762,
+          "updated_at": "2026-12-01T13:25:01Z",
+          "digest": "sha256:28bfb87d3b252623e0d3b933db583f851d0803824bbaf99940162c218e6dd721"
+        }
+      ]
+    }
+  ],
+  "LinkPass888/Kazumi-Swift": [
+    {
+      "tag": "v3.1.4",
+      "name": "v3.1.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T11:51:38Z",
+      "body": "\n### 推荐页\n\n- 主视觉改为可循环的 Cover Flow，突出当前封面并展示相邻封面，适配窄屏、横竖屏和 Duo/iPad 布局，支持系统的「减弱动态效果」设置\n- 优化封面尺寸、倒影、简介和播放入口；切换页面或转屏后重新校准轮播位置，避免转场错位\n- 调整货架布局和排序，主轮播扩至最多 10 部，并加入缓存、下拉刷新和收藏标记\n\n### 时间表与追番页\n\n- 时间表改用原生季度菜单，筛选集中到同一入口；快速切季时只应用最后一次选择，避免较早的缓存或网络结果覆盖当前列表，刷新失败时保留已有内容\n- 手动补番仅加入本季；查看往季时保留该季官方条目和手动设置的播出星期。首屏对齐所选日期，转屏后重新校准分页位置\n- 追番页的分类、排序、搜索和同步控件随列表滚动，标题由系统导航栏适配常规与窄窗口\n\n### 其他修正与回归\n\n- 修正播放器的 AniSkip 进度标记；验证页现在会等 WebKit 完成 Cookie 清理后再加载\n- 更新推荐页、时间表和追番页截图；PR 与发版工作流升级至 `actions/cache@v5`，仅改文档或截图的 PR 不再触发构建\n- 新增回归用例，覆盖推荐页轮播、布局和缓存，以及时间表切季、刷新失败和手动补番范围\n\n### 已知问题\n\n- 部分番剧的详情页侧滑退出无法打断，按钮悬空慢淡出。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n\n**安装：** 在 AltStore / SideStore / Feather 中添加软件源 `https://linkpass888.github.io/Sideload/source.json`，即可直接安装与更新，无需手动下载 IPA。入口页 <https://linkpass888.github.io/Sideload/>\n\n",
+      "ipas": [
+        {
+          "name": "Kazumi_ios_v3.1.4_no_sign.ipa",
+          "size": 21581388,
+          "url": "https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.1.4/Kazumi_ios_v3.1.4_no_sign.ipa",
+          "id": 822021754,
+          "updated_at": "2026-12-02T11:51:37Z",
+          "digest": "sha256:afd079025cb8c6a4234195f10b6b2bd8946579eb7d68809170a30752dfdceb4d"
+        }
+      ]
+    }
+  ],
+  "Mac-XK/KMusic": [
+    {
+      "tag": "歌一刀2.3.0",
+      "name": "歌一刀 2.3.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-03-12",
+      "published_at": "2026-03-12T08:39:59Z",
+      "body": "- 优化增加各种问题",
+      "ipas": [
+        {
+          "name": "_2.3.0_22.2.ipa",
+          "size": 3836900,
+          "url": "https://github.com/Mac-XK/KMusic/releases/download/%E6%AD%8C%E4%B8%80%E5%88%802.3.0/_2.3.0_22.2.ipa",
+          "id": 372194461,
+          "updated_at": "2026-03-12T08:39:56Z",
+          "digest": "sha256:f53c2363cad89ffe1b5cf64836daa6b39741bcf55ab7aadb0ed3f393ef83ad04"
+        }
+      ]
+    }
+  ],
+  "missuo/kumone": [
+    {
+      "tag": "v0.3.38",
+      "name": "Kumone 0.3.38",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-22",
+      "published_at": "2026-11-22T15:28:06Z",
+      "body": "### Added\n\n- **macOS**: an Add to Playlist button next to the heart in the player bar saves the playing song to one of your playlists in one click (#232, thanks @WillowBranch127).\n- **iOS**: a Swipe Left from Lyrics for Comments switch in Settings turns the swipe off for anyone who triggers it by accident; View Comments stays in the now-playing menu (#225).\n\n### Fixed\n\n- **iOS**: skipping to another song now stops the previous one straight away, instead of letting it play on for a few seconds under the new song's title and lyrics (#221).\n- **Now playing**: after a relaunch, the restored song's lyrics load right away instead of spinning until you press play (#219).\n- **macOS 26**: with Liquid Glass, the page no longer covers part of the floating sidebar; a gap now runs between them, also with the window inactive (#229).\n- **macOS**: opening Roam with a song loaded no longer pushes the sidebar up under the window buttons (#227).\n- **macOS**: dragging the desktop lyrics no longer brings a minimized or hidden main window back to the front (#187).\n- **Comments**: shared comment pictures no longer have a thin white line along the bottom.\n\n---\n\n### 新增\n\n- **macOS**：播放条爱心旁新增「收藏到歌单」按钮，一键把正在播放的歌收藏到歌单（#232，感谢 @WillowBranch127）。\n- **iOS**：设置中新增「左滑歌词查看评论」开关，容易误触的话可以关掉；关掉后播放页菜单中的「查看评论」仍然可用（#225）。\n\n### 修复\n\n- **iOS**：切歌时会立刻停掉上一首，不会再在新歌的歌名和歌词下继续播放上一首几秒（#221）。\n- **播放页**：重新打开应用后，恢复的歌曲会直接加载歌词，不用等按下播放才出来（#219）。\n- **macOS 26**：开启液态玻璃时，主界面不会再盖住悬浮侧边栏的一部分，两者之间留出间距，窗口失去焦点时也一样（#229）。\n- **macOS**：有歌曲时打开「漫游」，侧边栏不会再被顶到窗口按钮下面（#227）。\n- **macOS**：拖动桌面歌词时，不会再把已最小化或隐藏的主窗口带回前台（#187）。\n- **评论**：分享的评论图片底部不会再有一条细白线。\n",
+      "ipas": [
+        {
+          "name": "Kumone-iOS-0.3.38.ipa",
+          "size": 4420454,
+          "url": "https://github.com/missuo/kumone/releases/download/v0.3.38/Kumone-iOS-0.3.38.ipa",
+          "id": 779499330,
+          "updated_at": "2026-11-22T15:28:05Z",
+          "digest": "sha256:4a425a0331efd0b9623e60ef8da733f414f93ede4b51cddd46fc8f8d0f00a161"
+        }
+      ]
+    }
+  ],
+  "LightNovelShelf/Flutter": [
+    {
+      "tag": "v1.13.3",
+      "name": "v1.13.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-25",
+      "published_at": "2026-11-25T03:28:26Z",
+      "body": "**Full Changelog**: https://github.com/LightNovelShelf/Flutter/compare/v1.13.2...v1.13.3",
+      "ipas": [
+        {
+          "name": "app-ios-unsigned.ipa",
+          "size": 11911212,
+          "url": "https://github.com/LightNovelShelf/Flutter/releases/download/v1.13.3/app-ios-unsigned.ipa",
+          "id": 789890788,
+          "updated_at": "2026-11-25T03:28:25Z",
+          "digest": "sha256:f09d55bd4701178fcf8a01077c58c4cb99043e94592bd3e1fb4a5c26f8330e94"
+        }
+      ]
+    }
+  ],
+  "mxhm11cr/LinuxRunner": [
+    {
+      "tag": "v1.1.3",
+      "name": "LinuxRunner 1.1.3 — Build 915",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-29",
+      "published_at": "2026-11-29T21:20:14Z",
+      "body": "LinuxRunner brings ARM64 Linux applications and desktop environments to iPhone and iPad without a jailbreak. Version 1.1.3 puts Blender on the GPU, adds experimental Vulkan and OpenGL 4.6, and turns the iPhone into a 24/7 home server with Pi-hole and faster self-hosted services.\n\n## What's New\n\n- **Blender on the GPU:** every draw of the test scene now runs on Apple's GPU through the Mesa/Metal bridge. Measured on an iPhone 16 Pro (iOS 27.2): **about 20 FPS in Blender**. New on Metal: geometry-shader lines, integer outline textures, large uniform blocks, up to 256 instances, program point sizes, exact GPU texture copies and shared contexts. We keep working on Blender performance: upcoming releases aim for smoother viewports and higher frame rates.\n- **Vulkan 1.4 and OpenGL 4.6 · Experimental:** **Settings → Graphics → Vulkan** on Arch Linux ARM, Manjaro, Fedora, openSUSE and NixOS. Linux apps get Vulkan through Mesa's Venus driver on KosmicKrisp (Mesa's Vulkan driver for Metal); **Applications → Vulkan (Zink)** runs OpenGL apps on Vulkan. Needs Metal 4 (A14 or newer, iOS 26); off by default; OpenGL keeps working if Vulkan cannot start.\n- **Server Mode (24/7):** screen awake, Linux in the background, services restarted after a relaunch, a burn-in-safe screensaver (dim moving status at the lowest brightness), battery and temperature monitoring.\n- **Pi-hole:** network-wide ad blocking from Pi-hole's official releases; web interface on port 8053, DNS on port 53, blocklist built at install.\n- **Faster self-hosting:** Audiobookshelf starts in about 30 seconds instead of several minutes; Node.js programs (Claude Code, Codex, Code Server, npm tools) keep their compiled code between starts.\n- **New distributions · Experimental:** **NixOS 26.05** (genuine NixOS with the Nix package manager; Xfce), **Manjaro ARM** (Manjaro's repositories with Arch's desktops), **openSUSE Tumbleweed** (zypper; Xfce) and **Gentoo** (prebuilt binary packages; terminal). Install them from **Distri",
+      "ipas": [
+        {
+          "name": "LinuxRunner-1.1.3-build915.ipa",
+          "size": 31815793,
+          "url": "https://github.com/mxhm11cr/LinuxRunner/releases/download/v1.1.3/LinuxRunner-1.1.3-build915.ipa",
+          "id": 809887597,
+          "updated_at": "2026-11-29T21:07:53Z",
+          "digest": "sha256:905b5492001b3e7c1cf425a75d2cd3206e3c278612c2f6c02b1f3a9f69feffc0"
+        }
+      ]
+    }
+  ],
+  "LiveContainer/LiveContainer": [
+    {
+      "tag": "3.8.0",
+      "name": "3.8.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-07-17",
+      "published_at": "2026-07-17T07:44:20Z",
+      "body": "# ⚠️This build is OUTDATED. Please use [nightly version](https://github.com/LiveContainer/LiveContainer/releases/tag/nightly) instead.\r\n\r\n# LiveContainer 3.8.0\r\n\r\n> [!Warning]\r\n> The standalone version requires **SideStore 0.6.2+** or **AltStore 2.2.1+** for installation.\r\n> To install LiveContainer with built-in SideStore (`LiveContainer+SideStore.ipa`), please use [Impactor](https://github.com/khcrysalis/Impactor) or [iloader](https://github.com/nab138/iloader). See [our installation guide](https://livecontainer.github.io/docs/installation/lc_sidestore) for details.\r\n\r\n# New Features\r\n\r\n## Storage Management\r\n\r\n- Added a new storage management view with a breakdown of app bundles, containers, temporary files, app group data, tweaks, and other files. (Hidden apps' size is included in \"other\" section until unlocked)\r\n- Added per-app storage details, including app bundle size, container sizes, and last-used date.\r\n- Added actions to clean temporary files and caches, including guest app caches and LiveContainer's own caches.\r\n\r\n## Multiple LiveContainers\r\n- Added configurable launch priority for multiple LiveContainer instances, making shared-app shortcuts choose available instances in the order you prefer. (#1367)\r\n\r\n## Share to Apps in LiveContainer\r\nAdded a share extension to LiveContainer. When you share a URL or a file from iOS's share sheet, LiveContainer will ask which app you would like to open the URL/file in, so the old share to LiveContainer shortcut method is no longer needed. When an ipa file is shared in this way, LiveContainer will ask if you want to install it in LiveContainer or in the built-in SideStore (if installed) (#1357)\r\n\r\n## Multitasking\r\n\r\n- Added per-app multitask preferences. Each app can now follow the global setting, always launch in multitask mode, or avoid multitask mode. (#1208)\r\n- Improved multitask dock behavior: the dock can be made smaller, hidden more cleanly, and has improved padding. (#1228, #1250)\r\n- Added more multitask window",
+      "ipas": [
+        {
+          "name": "LiveContainer+SideStore.ipa",
+          "size": 35403538,
+          "url": "https://github.com/LiveContainer/LiveContainer/releases/download/3.8.0/LiveContainer%2BSideStore.ipa",
+          "id": 480113517,
+          "updated_at": "2026-07-17T07:44:08Z",
+          "digest": "sha256:97dc0fd2202fd4460efcab389943b8d5fdbb4988efff76b116b92b84a4662425"
+        },
+        {
+          "name": "LiveContainer.ipa",
+          "size": 4707271,
+          "url": "https://github.com/LiveContainer/LiveContainer/releases/download/3.8.0/LiveContainer.ipa",
+          "id": 480113563,
+          "updated_at": "2026-07-17T07:44:09Z",
+          "digest": "sha256:b6fea95e30083382e29ffef88fa1aaa40b5069e1112e5307d490dab04648bba6"
+        }
+      ]
+    }
+  ],
+  "willfaust/Madeira": [
+    {
+      "tag": "v0.2.0",
+      "name": "Madeira 0.2.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-04",
+      "published_at": "2026-11-04T03:29:04Z",
+      "body": "### New\n- **More stores.** Madeira has a new **GOG** section: sign in with GOG's own login page, see your library, download and update games with the DLC you own, verify and repair them, and play with Galaxy achievements and stats (Madeira stands in for GOG Galaxy). A new **EA app** section: sign in, see your library and download games without the EA app. A new **itch.io** store shows your itch.io games and free games, and downloads and installs them, .7z archives included. **Epic Games** now handles game downloads and cloud saves together.\n- **Store tabs.** With more than one store on the library page, a row of tabs at the top (All, Steam, Other, GOG, itch.io, Epic, EA) shows one store at a time. All is the page as before; the tab you pick is remembered.\n- **Steam:**\n  - DLC downloads with the game, with a switch per DLC\n  - beta branches, with beta codes\n  - a Workshop page per game\n  - achievements\n  - choosing the game's language\n  - downloading from a PC on the same network\n  - faster repairs\n  - a switch that turns Steam Cloud off\n- **A redesigned library.** Game details pages, a starting screen, and Settings split into pages. You can also turn on a zoomable grid in Settings › Appearance › New library grid.\n- **Recommended settings** for many games, with Reset to Recommended. Share Setup sends a game's setup to someone else.\n- **Get Help from Claude** on a game's page shares a fixes guide together with your log and config.\n- **Translations:** German, Spanish, Korean, Brazilian Portuguese and Russian.\n- **External drives**, save backups and Home Screen shortcuts.\n- **Games and downloads keep running** when you leave Madeira.\n- **Wine Mono and Wine Gecko** download for you, without Wine's download windows.\n- **Graphics:**\n  - MetalFX upscaling per game\n  - experimental frame generation\n  - a per-game picker for the graphics card the game sees\n  - FPS limits, including 40 FPS on 120 Hz screens\n  - an optional thermal frame cap\n- **The performance overlay** has a ",
+      "ipas": [
+        {
+          "name": "Madeira-0.2.0.ipa",
+          "size": 186400561,
+          "url": "https://github.com/willfaust/Madeira/releases/download/v0.2.0/Madeira-0.2.0.ipa",
+          "id": 708075502,
+          "updated_at": "2026-11-04T03:29:03Z",
+          "digest": "sha256:7cdab35d6029b9a7701775ac794ac2674cac501ec6503465775e7a35ae046154"
+        }
+      ]
+    }
+  ],
+  "Manic-EMU/ManicEMU": [
+    {
+      "tag": "v2.0.2",
+      "name": "v2.0.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-02",
+      "published_at": "2026-11-02T08:03:58Z",
+      "body": "- Improved 3DS performance\r\n- Nimbus in Artic Base now supports the latest Pretendo\r\n- Improved Home Menu performance on the Azahar core\r\n- Fixed Wii pointer behavior for affected users\r\n- Added MeloCafe Link support\r\n- iPad now supports windowed apps\r\n- Redesigned the SNES skin\r\n- Added skin fallback: iPad can use iPhone skins\r\n- Support for iPhone Duo\r\n- Fixed AirPlay not working on iOS 27 or later\r\n- Added BitBop, a new sister app to Manic EMU for retro game music\r\n- Other bug fixes and improvements",
+      "ipas": [
+        {
+          "name": "ManicEMU.v2.0.2.SideloadJIT.ipa",
+          "size": 293317769,
+          "url": "https://github.com/Manic-EMU/ManicEMU/releases/download/v2.0.2/ManicEMU.v2.0.2.SideloadJIT.ipa",
+          "id": 700962292,
+          "updated_at": "2026-11-02T07:56:25Z",
+          "digest": "sha256:fa3d1a272298b02de44eeec182ea5c2bb1f9800b65b3239a4f2ee1ea4f0d99a7"
+        }
+      ]
+    }
+  ],
+  "youshen2/MeloX": [
+    {
+      "tag": "v1.5.0",
+      "name": "MeloX iOS + Apple Watch v1.5.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-28",
+      "published_at": "2026-11-28T15:34:29Z",
+      "body": "## English\n\nThis MeloX iOS + Apple Watch release was built automatically by GitHub Actions.\n\n### MeloX Website\n\nVisit the [MeloX website](https://melox.luoxe.cn/) for project information and the latest news.\n\n### Download\n\n- `MeloX-iOS-unsigned.ipa`: unsigned iOS package containing the Apple Watch app\n\n### Installation\n\nThe IPA is unsigned and must be signed before installation.\n\n### Build Information\n\n- Version: `v1.5.0`\n- Commit: `4934cc9e7d1fff4961278070e6ac4eb3b6b91e55`\n- Build: `178`\n\n## 简体中文\n\n这是由 GitHub Actions 自动构建的 MeloX iOS + Apple Watch 发行版本。\n\n### MeloX 官网\n\n访问 [MeloX 官网](https://melox.luoxe.cn/) 了解项目与最新动态。\n\n### 下载说明\n\n- `MeloX-iOS-unsigned.ipa`：包含 Apple Watch App 的 iOS 未签名安装包\n\n### 安装说明\n\n该 IPA 未签名，需要自行签名后安装。\n\n### 版本信息\n\n- 版本：`v1.5.0`\n- Commit：`4934cc9e7d1fff4961278070e6ac4eb3b6b91e55`\n- 构建编号：`178`\n\n## What's New / 更新内容\n\n## 简体中文\n\n- 增加了「本地音乐」，可批量导入音频离线播放，也可扫描文件夹及其子目录，在原位置播放歌曲。再次扫描可更新曲库，支持按歌名、歌手或专辑搜索\n- 增加了本地歌词，可读取音频内嵌歌词或手动指定歌词文件，扫描的歌曲还会自动匹配同目录的同名歌词。LRC 随播放逐行高亮，TTML 支持逐词同步，TXT 可滚动阅读\n- 增加了自定义歌词源，支持通过 HTTPS 地址模板获取 LRC、TTML 或 JSON 歌词，并在歌词设置中切换来源\n- 增加了音乐源插件，可在通用设置中导入、配置和启用 .meisource 插件，搜索时可切换到内置的 QQ 音乐或 iTunes 试听源\n- 增加了歌单手动排序，可拖动调整音乐库中的歌单或自建歌单中的歌曲顺序，保存后同步到网易云音乐\n- 增加了 melox:// 跳转链接，可直接打开歌曲、歌单、专辑或歌手详情，例如 melox://song/186016\n- 增加了 iPad 原生侧栏和宽窗口底部播放条。侧栏可直接访问搜索、音乐库分类和账号，播放条可直接打开歌词或队列（感谢 @wobuhui666）\n- 增加了 iPad 歌单、榜单和专辑详情页的分栏布局，封面和简介并排显示，下方展示整宽歌曲列表（感谢 @wobuhui666）\n- 增加了适配 iPad 窗口宽度的卡片布局，首页推荐和音乐库网格随窗口调整，发现页的推荐竖卡与下方歌单网格对齐（感谢 @wobuhui666）\n- 增加了 iPad 全屏播放器对分屏和窗口旋转的适配，封面、歌词与队列随可用空间调整（感谢 @wobuhui666）\n- 增加了「一起听」的本机随机播放、单曲循环和列表循环选项（感谢 @Ranco7）\n- 增加了「混合播放」设置，开启后可同时听到音乐和其他 App 的声音（感谢 @Ranco7）\n- 增加了「搜索」标签的快捷输入功能，再次点按即可直接输入关键词\n- 修改了制作团队与歌手详情页的 UI，使其更贴合 Apple Music\n- 修复了快速拖动播放进度条时反复缓冲、播放卡顿的问题\n- 修复了 iOS「音乐」与「发现」内容重复的问题。「音乐」提供新歌与新碟，「发现」保留分类歌单和排行榜\n- 修复了深色播放器中歌词分享按钮的文字和图标不可见的问题\n- 修复了「一起听」切歌后进度跳回、本机播放操作偶尔未同步，以及更新歌单时重复执行旧播放指令的问题（感谢 @Ranco7）\n- 修复了播放地址暂时获取失败时立即提示歌曲不可播放的问题，现在会先自动重试（感谢 @Ranco7）\n\n## English\n\n- Added Local Music. Import audio files for offline playback or scan a folder and its su",
+      "ipas": [
+        {
+          "name": "MeloX-iOS-unsigned.ipa",
+          "size": 31272636,
+          "url": "https://github.com/youshen2/MeloX/releases/download/v1.5.0/MeloX-iOS-unsigned.ipa",
+          "id": 805050593,
+          "updated_at": "2026-11-28T15:34:28Z",
+          "digest": "sha256:e71a702b4a02c588c151b9e8564b389e4fa6308cd4df8d8f03e75593be25fe90"
+        }
+      ]
+    }
+  ],
+  "ResistanceTo/MiniWatts": [
+    {
+      "tag": "v1.7.0",
+      "name": "v1.7.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-07",
+      "published_at": "2026-11-07T08:08:32Z",
+      "body": "Unsigned build — sign it with your own Apple ID before installing.\nhttps://github.com/ResistanceTo/MiniWatts#install\n\n## 改进\n\n- **温度可以显示为华氏度。** 设置 → 单位 里可选\"自动 / °C / °F\"。\"自动\"跟随系统地区，以及\"设置 › 通用 › 语言与地区\"里的\"温度\"选项，所以地区使用华氏度的用户升级后会直接看到 °F。App 各页、图表、热力图、悬浮读数、实时活动和小组件都按所选单位显示；原始数据仍显示传感器给出的 °C。(#25)\n- **充电预估。** 充电时，功率页会显示充到 80% 和充到 100% 还要多久，以及大约几点。时间根据电量实际上升的速度推算，不依赖电池能量设置；要等电量变化两次才会出现，通常需要几分钟。80% 以后按典型充电曲线估算，只是近似值。(#27)\n- **显示版本号。** 设置 → 关于 里显示当前版本，原始数据导出的第一行也带上了版本号。(#27)\n- **iPad 布局。** iPad 横屏和 13 英寸竖屏时，各页分成两栏；窄屏时仍是一栏。历史记录里单次充电的详情页在 iPad 上不再横向铺满。(#22)\n- **iPad 热力图。** 在 iPad 上，发热页画的是 iPad 的轮廓，各区域按 iPad Pro 11 英寸的内部布局放置：主板在中间，两侧是电芯，充电芯片在 USB-C 接口旁。设备页和设置里的图标也换成了 iPad。(#13, #22)\n\n## 修复\n\n- 发热：CPU 簇（`pACC`、`eACC`）和图像处理器（`ISP`）等传感器以前被归入\"其他传感器\"，现在算作 SoC，SoC 区域的温度也会把它们算进去。iPhone 11 上 `FrontCameraDie`、`BCMLBSkin` 这类名字连写的传感器以前会被分错区（比如前摄像头被当成机身），现在会先拆词再归类。(#13, #14)\n- 适配器页里\"单次采样\"那段说明以前在中文界面下一直显示英文，现在已有中文。\n\n## 注意\n\n- iPad 相关的改动只在模拟器里验证过，我手上没有 iPad。如果在 iPad 上看到问题，请从 设置 → 原始数据 复制导出并反馈。\n- iPad 上\"来自充电器\"的功率偏低（#13）这次还没有修：要确认其余的输入由哪个传感器测量，需要一份**充电时**导出的原始数据。有 iPad 的话，请在充电时从 设置 → 原始数据 复制导出，贴到 #13。\n- 充电预估无法知道是否开启了充电上限或优化电池充电。如果开着，电池会在上限前停下，\"充到 100%\"的时间就不准。\n\n---\n\n## Improvements\n\n- **Temperatures can be shown in Fahrenheit.** Settings → Units offers Automatic, °C or °F. Automatic follows your region and the Temperature option under Settings › General › Language & Region, so if your region uses Fahrenheit you will see °F straight after updating. Every page, the charts, the heat map, the floating meter, the Live Activity and the widget follow the setting; Raw data still shows the sensors' own °C. (#25)\n- **Charge forecast.** While charging, the Power page shows how long until 80% and until 100%, and roughly when. It is worked out from how fast the battery level is actually rising, so it does not depend on the battery energy setting; it appears once the level has moved twice, usually within a few minutes. Past 80% it follows a typical charging curve and is approximate. (#27)\n- **Version number.** S",
+      "ipas": [
+        {
+          "name": "MiniWatts-unsigned.ipa",
+          "size": 3374224,
+          "url": "https://github.com/ResistanceTo/MiniWatts/releases/download/v1.7.0/MiniWatts-unsigned.ipa",
+          "id": 720061199,
+          "updated_at": "2026-11-07T08:08:32Z",
+          "digest": "sha256:c8f1332e6f41244be9309a465d17dadef571ffe88d6c650af8f04c2b485768f8"
+        }
+      ]
+    }
+  ],
+  "mornyeapp/Mornye": [
+    {
+      "tag": "v5.5.0",
+      "name": "Mornye v5.5.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-01",
+      "published_at": "2026-12-01T09:08:10Z",
+      "body": "## What's New\n\n### Added\n\n- **Live Radio, Podcasts and Audiobooks**: A new *Radio* tab plays live stations, follows podcasts with new episodes on Home, and plays audiobooks from your folders with chapters and bookmarks. Turn it on in *Settings > Podcasts and audiobooks*.\n- **Flatpak for Linux**: Install Mornye from the release bundle and open it from the application menu.\n- **Dolby Atmos on Windows**: Dolby Digital Plus and AC-4 songs play through Windows' own Dolby decoders. Thanks @xCrypti.\n- **CUE Sheets Play Directly**: An album kept as one file with a `.cue` sheet plays track by track from your Library, without gaps.\n- **Download Missing Songs of Every Album**: The *Incomplete albums* page on Home finds the songs your albums are missing and queues them.\n- **Artist Radio Stations**: Home offers stations built around the artists you play most.\n- **More Under an Album**: *More by* the artist, *Featured on* your playlists and *You might also like*.\n- **Share and More on Albums and Playlists**: A Share button and a More menu with the page's other actions.\n- **Mornye Link Syncs Your Profile and Settings**: Two new switches on the Link page, off until you turn them on.\n- **Lyrics in the Widget and the Notification**: The line being sung can show in the home screen widget and, on Android, in the notification.\n- **The Player Names Your Speaker**: \"Playing on\" with the name of your Bluetooth headphones, speaker, AirPlay device or TV. Thanks @pedroandresecheverria.\n- **Moving Background**: The cover's colours can drift slowly behind the player. Off by default. Thanks @pedroandresecheverria.\n- **Animated Covers Fill the Screen in Mornye**, with an option to hide the status bar too. Thanks @PrathxmOp.\n- **Edit Your Library in Mornye**: Hide Library sections and drag the rest into your own order.\n- **Skip Songs With the Headset Button**: On Android, press twice for the next song and three times for the previous one. Thanks @Mohitkadu16.\n- **Release Date Sort Keeps Albums Tog",
+      "ipas": [
+        {
+          "name": "Mornye-v5.5.0-ios-unsigned.ipa",
+          "size": 35990172,
+          "url": "https://github.com/mornyeapp/Mornye/releases/download/v5.5.0/Mornye-v5.5.0-ios-unsigned.ipa",
+          "id": 816613702,
+          "updated_at": "2026-12-01T09:08:06Z",
+          "digest": "sha256:6207c2942009df3e9942d8d3b5e1b511631439c2db215ccb63c6c06fb8ca9915"
+        }
+      ]
+    }
+  ],
+  "jxxghp/MoviePilot-App": [
+    {
+      "tag": "v2.1.0",
+      "name": "MoviePilot 2.1.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T23:36:18Z",
+      "body": "MoviePilot 现已全面提供 **iOS / iPadOS**、**Android** 与 **HarmonyOS NEXT** 三端全原生客户端（统一版本 **`2.1.0`**），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n\n### 本版本核心亮点\n\n- **播放体验全面升级**：章节列表支持 16:9 缩略图，Android 采用右侧章节抽屉，iOS 修复部分设备起播卡住与音频会话激活问题，三端补齐海报缩放与发现页视觉转场。\n- **多实例文件与整理流程**：文件浏览、媒体识别与整理支持实例级身份隔离，避免跨服务器误操作；管理员可在设置中查看服务器更新状态。\n- **插件与通知能力增强**：插件市场增加多维筛选，Android 支持通知驱动的按需刷新，iOS 通知扩展可展示海报、站点和插件图标。\n- **订阅工作台优化**：订阅编辑固定顶栏并独立滚动，搜索与筛选栏按需展开，取消操作移至表单底部独立展示；订阅文件详情支持跳转影片详情页。\n- **跨端认证与系统兼容性修复**：继续保留三端原生通行密钥、中文路径/IPv6/反代子路径规范化，以及 HarmonyOS 深浅色模式和应用图标兼容修复。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS** | `2.1.0` | `MoviePilot-2.1.0-ios-unsigned.ipa` | 需要 **iOS 16+**（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| **Android（推荐）** | `2.1.0` | `MoviePilot-2.1.0-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.1.0` | `MoviePilot-2.1.0-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.1.0` | `MoviePilot-2.1.0-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。本次发布的内部构建号为 `46`（Android 版本代码 `2010046`，HarmonyOS 版本代码 `2010046`）。\n\n原生通行密钥还要求最终签名与官方域名关联一致：iOS 公开 IPA 仍需正式重签，个人重签不自动继承官方 Associated Domains；Android 需支持通行密钥的凭据提供方；HarmonyOS 原生认证需 6.0 / API 20+。HarmonyOS 应用市场版审核状态独立于 GitHub 构建和发布。\n\n构建源码：[dbf0798c1128401e0d8c7daf2a2609826a22f1f2](https://github.com/jxxghp/MoviePilot-App/commit/dbf0798c1128401e0d8c7daf2a2609826a22f1f2)。\n",
+      "ipas": [
+        {
+          "name": "MoviePilot-2.1.0-ios-unsigned.ipa",
+          "size": 53444096,
+          "url": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.0/MoviePilot-2.1.0-ios-unsigned.ipa",
+          "id": 825056640,
+          "updated_at": "2026-12-03T02:02:19Z",
+          "digest": "sha256:2551f03ba2b57650b6d103664a8091600b7c81594e2b7de83166b29a53e74b37"
+        }
+      ]
+    }
+  ],
+  "singleton-altman/MoviePilotLite": [
+    {
+      "tag": "release-v1.3.3-2026-11-27",
+      "name": "v1.3.3-2026-11-27",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-27",
+      "published_at": "2026-11-27T07:03:46Z",
+      "body": "MoviePilot Release\n\n- Version: 1.3.3\n- Build Date: 2026-11-27\n- Android: Signed universal APK\n- Android: Signed arm64-v8a APK\n- iOS: Unsigned IPA\n\niOS 安装说明：\n- IPA 为未签名包\n- 请使用自己的 Apple Developer 账号通过 AltStore、Sideloadly 或 Xcode 进行签名安装\n\n\n## What's Changed\n* fix(push): iOS 设置 JPush Alias 报 6002 超时且提示原始异常串 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/166\n* feat: 适配 Vue 插件（PVE 守护神 / 爱快路由 / 豆瓣档案 / 夸克网盘 / 随机图床） by @xijin285 in https://github.com/singleton-altman/MoviePilotLite/pull/167\n* feat(media_detail): 豆瓣评论与详情页 UI 优化 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/169\n* feat(media_detail): 完善豆瓣评论列表 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/175\n* release: v1.3.2 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/176\n* style(download): 重设计下载资源弹窗 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/180\n* feat(widget): 订阅日历小组件支持多尺寸并修复 ColorOS 尺寸错乱 by @xijin285 in https://github.com/singleton-altman/MoviePilotLite/pull/181\n* release: v1.3.3 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/183\n\n\n**Full Changelog**: https://github.com/singleton-altman/MoviePilotLite/compare/release-v1.3.1-2026-11-06...release-v1.3.3-2026-11-27",
+      "ipas": [
+        {
+          "name": "ios-v1.3.3-2026-11-27.ipa",
+          "size": 37758539,
+          "url": "https://github.com/singleton-altman/MoviePilotLite/releases/download/release-v1.3.3-2026-11-27/ios-v1.3.3-2026-11-27.ipa",
+          "id": 799367937,
+          "updated_at": "2026-11-27T07:03:40Z",
+          "digest": "sha256:5d70bc9efaf6df7040e0f024113216241de84dd4c952b939b903c0e291b6360c"
+        }
+      ]
+    }
+  ],
+  "dddevid/Musly": [
+    {
+      "tag": "v2.0.3",
+      "name": "Musly v2.0.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-10-18",
+      "published_at": "2026-10-18T18:19:33Z",
+      "body": "## 🎉 Musly v2.0.3\n\n### 📦 Downloads\n\n**Android:**\n- `app-release.apk` (universal APK for all devices)\n\n**iOS:**\n- `musly-ios.ipa` (sideload with AltStore, Sideloadly, or similar — not signed, iOS 15.0+)\n\n**Windows:**\n- `musly-setup.exe` (setup installer, run to install Musly)\n- `musly-windows.zip` (portable version, extract and run)\n\n**macOS:**\n- `musly-macos.dmg` (drag Musly.app to Applications — not notarized)\n\n**Linux:**\n- `*.deb` (Debian, Ubuntu, Linux Mint)\n- `*.rpm` (Fedora, RHEL, openSUSE)\n- `*.pkg.tar.zst` (Arch Linux, Manjaro)\n- `*.AppImage` (Universal AppImage for any distro)\n- `*.flatpak` (Flatpak standalone bundle)\n- `*.snap` (Snap package)\n- `*.tar.gz` (portable standalone tarball)\n\n**Tizen Smart TV:**\n- `*.tpk` (Native version for Tizen 4.0+ / 2018 or newer TVs)\n\n### 📝 Changelog\nSee [CHANGELOG.md](https://github.com/dddevid/Musly/blob/master/CHANGELOG.md)\n\n### 🌍 Translations\nContribute translations at [Crowdin](https://crowdin.com/project/musly)\n",
+      "ipas": [
+        {
+          "name": "musly-ios.ipa",
+          "size": 14317899,
+          "url": "https://github.com/dddevid/Musly/releases/download/v2.0.3/musly-ios.ipa",
+          "id": 654151544,
+          "updated_at": "2026-10-18T18:19:29Z",
+          "digest": "sha256:669c35e111c30e6161bbc5eae192d6598f48d669397a06dfb1f6ea1af8bb1450"
+        }
+      ]
+    }
+  ],
+  "verback2308/Opaline": [
+    {
+      "tag": "1.12.0",
+      "name": "1.12.0 - Hold to seek, channel search, save a download to Files",
+      "pre": false,
+      "draft": false,
+      "date": "2026-09-10",
+      "published_at": "2026-09-10T02:02:27Z",
+      "body": "\n**New**\n\n- Hold anywhere on the video to seek ([#116](https://github.com/verback2308/Opaline/issues/116)). Press and hold on the picture, then drag sideways. The seek bar follows your finger and the video jumps where you let go, so you no longer have to hit the thin bar at the bottom. The taps you already know still work: the sides seek, the middle pauses.\n- Search inside a channel ([#117](https://github.com/verback2308/Opaline/issues/117)). Channel pages have a magnifier now, and whatever you type there searches that channel only. YouTube serves no filters for this kind of search, so there are none in the app either.\n- Get a downloaded video out of the app ([#115](https://github.com/verback2308/Opaline/issues/115)). The menu on a downloaded video has a new \"Save to Files\" row that hands the file to the usual iOS share sheet, so it can go to Files, Photos, AirDrop or another app. It is named after the video, and only the video leaves: subtitles, comments and the saved page stay where they were.\n- Clear the whole search history at once ([#121](https://github.com/verback2308/Opaline/issues/121)). The last row under Recent searches wipes the list, and it asks first.\n\n**Fixes**\n\n- The mini player no longer sits on top of the tab bar ([#118](https://github.com/verback2308/Opaline/issues/118)). Tapping a tab behind the collapsed player switches to that tab instead of reopening the video.\n- Stereo no longer gets spatialized on AirPods ([#119](https://github.com/verback2308/Opaline/issues/119)). Ordinary two-channel sound was being turned into a fake surround field that moved when you turned your head. Video that really is multichannel still spatializes.\n- The \"...\" menu stops closing on its own ([#128](https://github.com/verback2308/Opaline/issues/128)). It was reacting to the device being tilted or put down, which made it look random when you held the phone in your hand.\n\n**Also**\n\n- If your device is older than Opaline supports, the README now points at [a downport for ",
+      "ipas": [
+        {
+          "name": "Opaline_1.12.0.ipa",
+          "size": 6685919,
+          "url": "https://github.com/verback2308/Opaline/releases/download/1.12.0/Opaline_1.12.0.ipa",
+          "id": 554014895,
+          "updated_at": "2026-09-10T02:01:41Z",
+          "digest": "sha256:a254306109b09bcf4d3ba4de80592f7a89b3932e7484f41f570c4a81913141d1"
+        }
+      ]
+    }
+  ],
+  "hugeBlack/OpenParsec": [
+    {
+      "tag": "2.0.0",
+      "name": "v2.0.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-13",
+      "published_at": "2026-11-13T07:02:53Z",
+      "body": "## Welcome to OpenParsec v2.0.0!\r\n\r\nThis is the release promised back in 1.4.0, with everything that's been on the nightly since october.\r\n\r\nWe now have a Metal renderer, streams that hold and reconnect by themselves, new connecting screens,reworked settings, and other control-related improvements.\r\n\r\n---\r\n\r\nBefore you update:\r\n- auto reconnect is now switched on by default, see settings > developer for additional settings\r\n- everyone is now on the new Metal renderer. OpenGL is remains optional as a fallback\\\r\n- this is the last release for ios 14. it runs with some rough edges but remains functional. Future releases will be pinned, and we plan to require ios 15 starting from the next release. A seperate branch for iOS 14 will be created for backporting fixes as maintainer time allows\r\n\r\nstreaming\r\n- metal renderer, now the default (#118)\r\n- 120hz on ProMotion iphones (#118)\r\n- the stream stays connected in the background for as long as ios allows, and reconnects when you're back (#138)\r\n- the last frame stays up when the stream drops (#138)\r\n- auto reconnect waits for the network to come back, and reconnects right away on a wifi/cellular switch (#138)\r\n- resolution, bitrate and constant frame rate survive a reconnect (#119)\r\n\r\ninput\r\n- smoother trackpad scrolling, thanks @alantangok (#97)\r\n- reverse scrolling works for trackpad and mouse, thanks @MoustacheOff (#116)\r\n- menu edge swipe setting, thanks @alantangok (#100)\r\n- left edge swipe brings back a hidden menu button (#120)\r\n- show menu button off no longer hides the keyboard button (#120)\r\n- mouse side buttons (#120)\r\n- drag handle in direct mode when the keyboard covers the picture, three finger tap hides the keyboard (#120)\r\n- the next controller takes over when the active one disconnects (#120)\r\n\r\napp\r\n- settings rework, and settings open from the stream menu (#119, #129)\r\n- bitrate, constant frame rate and pinch to zoom are settings that carry over between streams (#119)\r\n- touch mode in the stream menu (#1",
+      "ipas": [
+        {
+          "name": "OpenParsec.ipa",
+          "size": 4445097,
+          "url": "https://github.com/NearFrame/OpenParsec/releases/download/2.0.0/OpenParsec.ipa",
+          "id": 742641261,
+          "updated_at": "2026-11-13T07:01:34Z",
+          "digest": "sha256:3407a4392082e3f5687e8f9b0435e64f473a2c3c908c94a515fa68e1c1b3660a"
+        }
+      ]
+    }
+  ],
+  "MakrSas/orchard-ios": [
+    {
+      "tag": "v0.2",
+      "name": "Orchard for iPhone 0.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-09-25",
+      "published_at": "2026-09-25T16:12:05Z",
+      "body": "Orchard for iPhone 0.2: a faster emulator and a faster Metal path, plus a fix for guests that end up in Recovery.\n\nSetup and settings: [README](https://github.com/MakrSas/orchard-ios#readme).\n\n## Faster\n\nOn an iPhone 15 (A16), light scenes now reach 30–40 frames a second. Dragging a window runs at 10–15 frames a second (in 0.1 it dropped to around 7 once the Dock and menu bar were up).\n\n- **CPU (QEMU TCG)**\n  - The jump cache is bigger and better hashed, and keeps each process's blocks across context switches. Block-lookup misses fell from ~15% to ~3%.\n  - Changing ASID flushes only the user half of the TLB.\n  - The PMU is off, and fewer system-register writes end a translation block or flush the TLB.\n- **Fast pointer authentication** (on by default, in Settings → Machine → Processor). The guest still sees PAC, but no signature is computed. That was 10–15% of the emulator's time. Turn it off if macOS stops booting.\n- **Metal path (reims-vgpu)**\n  - A guest render pass stays on the GPU as one Metal pass, instead of a GPU round trip, a full-frame readback and a re-upload for every draw.\n  - Draw buffers come from a shared ring.\n  - Shader keys hash faster.\n  - Stores write back only the drawn area, with a NEON channel swap straight into guest pages.\n- **Tip:** 960×540 at 30 Hz is the sweet spot. In the guest, Reduce transparency helps dragging windows.\n\n## Fixed\n\n- **Guest stuck in Recovery with no disk.** This was macOS installing an automatic update, which cannot complete on this machine. Turn automatic updates off first thing; the README has the settings and the Terminal commands.\n- **Disk safety.** The disk is flushed when the app goes to the background and on Shut Down, and the log records guest flushes and I/O errors.\n\n## Also since 0.1\n\n- Sound (experimental, Settings → Machine → Sound).\n- A shared folder: Files → Orchard → Shared, mounted in the guest at `http://10.0.2.2:8080`.\n- Internet in the guest works.\n\n## You need\n\n- iOS 16 or later, tested on an iPhone",
+      "ipas": [
+        {
+          "name": "Orchard.ipa",
+          "size": 18477287,
+          "url": "https://github.com/MakrSas/orchard-ios/releases/download/v0.2/Orchard.ipa",
+          "id": 588723911,
+          "updated_at": "2026-09-25T16:12:03Z",
+          "digest": "sha256:e8ebd32c325954d80dfaf0d3e1438cb1fc95bef040ee54edcd2d087ca46bbc81"
+        }
+      ]
+    }
+  ],
+  "bggRGjQaUbCoE/PiliPlus": [
+    {
+      "tag": "2.2.1",
+      "name": "2.2.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-14",
+      "published_at": "2026-11-14T08:11:53Z",
+      "body": "支持管理粉丝勋章\r\n支持进入直播间自动佩戴对应粉丝牌，默认关\r\n动态支持查看全文 https://github.com/bggRGjQaUbCoE/PiliPlus/issues/3420#issuecomment-6716986635\r\n支持更新已缓存视频的合集信息\r\n支持缓存/更新视频字幕、分段信息、音量均衡信息\r\n支持桌面端推荐 #3463 by @liaolon\r\n直播画中画、媒体通知添加刷新、弹幕显示按钮\r\n直播支持上报心跳、观看直播增加亲密度 #2073\r\n楼中楼评论支持线程式显示、保存评论链 #3351 by @My-Responsitories\r\n\r\n修复 bug\r\n修复音视频音频焦点问题 #2702\r\n修复部分视频评论显示不全 #3504\r\n修复私信失效卡片显示 #3481 by @HChaZZY\r\n修复动态详情页刷新指示器 #3477 by @PYH0809\r\n修复 iOS 登录验证码验证 #3484 by @ngbyspy\r\n修复 iOS 直播全屏底部边距 #3499 by @freejool\r\n修复 #3553 by @Tobiichi-Origuchi\r\n修复乐播旧控制地址导致的投屏失败 #3507 by @TG-Twilight\r\n修复 niri 退出画中画导致鼠标操作异常 #3471 by @Tobiichi-Origuchi\r\n修复播放器音量超过 100% 后的削波失真 #3448 by @No-World co-by @My-Responsitories",
+      "ipas": [
+        {
+          "name": "PiliPlus_ios_2.2.1+5655.ipa",
+          "size": 25053075,
+          "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.1/PiliPlus_ios_2.2.1%2B5655.ipa",
+          "id": 746800298,
+          "updated_at": "2026-11-14T08:14:54Z",
+          "digest": "sha256:79f2bea84ec9a89dc08cfbb67bc9a1c973a14eb6f58a4e8b90cb70f1f317ff79"
+        }
+      ]
+    }
+  ],
+  "Eslzzyl/Pixiv-SwiftUI": [
+    {
+      "tag": "v0.16.3",
+      "name": "v0.16.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-10-19",
+      "published_at": "2026-10-19T14:07:18Z",
+      "body": "pixiv-tags-data commit: 541521c99539d08d1aec7a5e01dbf15068eadca0\r\n\r\n**Full Changelog**: https://github.com/Eslzzyl/Pixiv-SwiftUI/compare/v0.16.2...v0.16.3\r\n\r\n这是一个专为 iPad 优化的版本，iOS 和 macOS 用户可以直接跳过此版本。\r\n\r\n## 问题修复\r\n\r\n- 修复 iPad 竖屏插画详情页宽度未随布局更新的问题。\r\n- 修复 iPad 网格列数设置未生效的问题。\r\n- 优化 iPad 新手引导页面的底部安全区域适配。\r\n- 修复 iPad 新手引导底部背景宽度显示异常的问题。",
+      "ipas": [
+        {
+          "name": "Pixiv-SwiftUI.ipa",
+          "size": 10379203,
+          "url": "https://github.com/Eslzzyl/Pixiv-SwiftUI/releases/download/v0.16.3/Pixiv-SwiftUI.ipa",
+          "id": 656456233,
+          "updated_at": "2026-10-19T14:07:17Z",
+          "digest": "sha256:8da30168148c9a1e4a1a2eeb53329653f897ec92fe50ef6267845f05ad2907eb"
+        }
+      ]
+    }
+  ],
+  "playportdev/playport": [
+    {
+      "tag": "v0.5.0",
+      "name": "Playport 0.5.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-02",
+      "published_at": "2026-11-02T10:13:17Z",
+      "body": "# Playport 0.5.0: World of Warcraft, Red Dead Redemption 2, The Witcher 3: Wild Hunt – Remastered and touch controls\n<!-- date: 2026-11-02 -->\n\n**This is the big one. World of Warcraft is on your iPhone.** Install it straight from\nBlizzard through Playport's new **Battle.net** store, sign in and step into Azeroth. **Red\nDead Redemption 2** rides out of Arthur's cabin, **The Witcher 3: Wild Hunt – Remastered**\nplays in Kaer Morhen, and **no controller is needed any more**: on-screen touch controls\nwith three layouts, a full layout editor, a touch keyboard, controller mapping and gyro\naim. Add a redesigned Library, a performance overlay and Vulkan for every game.\n\n> **❤️ Playport is free, and it stays free. If it put a PC game in your pocket, please\n> consider [supporting it on Ko-fi](https://ko-fi.com/playportdev).** Getting World of\n> Warcraft, Red Dead Redemption 2 and The Witcher 3 running on a phone took a lot of work,\n> and every donation buys time for the next release: more games and more fixes.\n>\n> [![Support Playport on Ko-fi](https://img.shields.io/badge/Support_Playport-on_Ko--fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/playportdev)\n>\n> A donation is a gift: it buys no licence, no extra rights and no different build, and\n> everyone may keep sharing Playport under its licence.\n\n**Updated IPA (2 November 2026).** The 0.5.0 IPA was replaced with a build that adds three\nfixes:\n\n- 32-bit games that unpack their own code at start-up (The Binding of Isaac: Rebirth, The\n  Witcher 2) no longer crash before their first frame.\n- Playport's Steam client now gives a game Steam's ownership ticket, so The Witcher 2's DRM\n  check passes.\n- A tap on a launcher's window goes to what you see under your finger: The Witcher 2\n  launcher's **Launch game** works.\n\nIf you installed 0.5.0 before this, download it again. `SHA256SUMS` lists the new files.\n\n![World of Warcraft in the world with the on-screen Keyboard & mouse controls and the performance",
+      "ipas": [
+        {
+          "name": "Playport-0.5.0.ipa",
+          "size": 413322913,
+          "url": "https://github.com/playportdev/playport/releases/download/v0.5.0/Playport-0.5.0.ipa",
+          "id": 701880528,
+          "updated_at": "2026-11-02T13:37:58Z",
+          "digest": "sha256:2620958cb60a0b452351976ec5d43fd179d1a2ada9d1cc4adef5b7b89beca04a"
+        }
+      ]
+    }
+  ],
+  "xmiguel911x/PSX3IOS": [
+    {
+      "tag": "v0.2.7-beta",
+      "name": "beta 0.2.7",
+      "pre": true,
+      "draft": false,
+      "date": "2026-09-01",
+      "published_at": "2026-09-01T12:12:58Z",
+      "body": "Various improvements added, jit fixed A15 iOS 17.0 TrollStore Go to settings, JIT mode detected, and leave it on automatic, and bugs fixed",
+      "ipas": [
+        {
+          "name": "PSX3IOS-beta.0.2.7-unsigned.ipa",
+          "size": 67644766,
+          "url": "https://github.com/xmiguel911x/PSX3IOS/releases/download/v0.2.7-beta/PSX3IOS-beta.0.2.7-unsigned.ipa",
+          "id": 541725194,
+          "updated_at": "2026-09-02T20:35:54Z",
+          "digest": "sha256:86401e2332ff0c139e3a07db834b18bdf48225d8df77af88640042211232a14f"
+        }
+      ]
+    }
+  ],
+  "TarbleFR/RewindBox": [
+    {
+      "tag": "0.0.11",
+      "name": "RewindBox 0.0.11",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-10",
+      "published_at": "2026-11-10T19:41:55Z",
+      "body": "# RewindBox 0.0.11 — Build 721\r\n\r\nEverything since RewindBox 0.0.10 (Build 559), brought together in one update.\r\n\r\n## 🎮 PlayStation 3 — RPCS3\r\n\r\n- **Assassin’s Creed:** audio mixing corrections prevent audio periods from being discarded during waits.\r\n- Reduced redundant rendering interruptions and repeated graphics work, including changes to **Vulkan/MoltenVK**.\r\n- Improved texture caching to reuse more previously calculated results.\r\n- **Black Ops II:** corrections to SPU synchronization, memory reservations and waits involved in stalls.\r\n- **Black Ops II:** earlier submission of pending occlusion results, with a separate bounded budget, targets waits on the game’s main CPU threads.\r\n- Corrected short active-wait timing on iPhones with a 1 GHz system counter and adjusted the BO2 writer-lock wait path.\r\n- **Assassin’s Creed:** corrected an atomic SPU write that could overwrite a newer main-CPU value during game exit.\r\n- Improved SPU program preparation and cache reuse to reduce recompilation during gameplay.\r\n- **God of War III:** removed the unintended 30 FPS limit and reduced unnecessary texture validation.\r\n- **God of War III v1.00:** the optional MLAA bypass now applies on a fresh boot as well.\r\n- **Assassin’s Creed IV and Dynasty Warriors 6:** corrected game profiles to use the LLVM PPU recompiler.\r\n- Corrected texture coherence, partial graphics commands and CPU/GPU synchronization paths.\r\n- More reliable retention of mounted ISO images.\r\n- Corrected JIT memory reservation when the usual address range is unavailable, including on certain iOS beta versions.\r\n- Repositioned the **Menu** and **Performance** buttons to better respect touch controls and safe areas.\r\n- Expanded per-game settings and diagnostic tools to identify the causes of stalls more precisely.\r\n\r\n## 🎨 Skins and touch controls\r\n\r\n- Added **GameCube Pocket, Wii Pocket and PS2 Pocket** skins.\r\n- Added **Pocket — Original** variants for GameCube, Wii and PS2 while keeping the existing designs.\r\n- ",
+      "ipas": [
+        {
+          "name": "RewindBox-0.0.11.ipa",
+          "size": 267033667,
+          "url": "https://github.com/TarbleFR/RewindBox/releases/download/0.0.11/RewindBox-0.0.11.ipa",
+          "id": 732661386,
+          "updated_at": "2026-11-10T19:26:52Z",
+          "digest": "sha256:bc640a83a01de8a623c16fb0b5977edf16ac6010b61c9c2489ae334d3db3c0d7"
+        }
+      ]
+    }
+  ],
+  "seanhowarthdev/Roam-Control": [
+    {
+      "tag": "v0.9.9",
+      "name": "Roam Control 0.9.9 - Build 105",
+      "pre": false,
+      "draft": false,
+      "date": "2026-10-20",
+      "published_at": "2026-10-20T19:33:03Z",
+      "body": "<!-- roam-control-distribution-update -->\n\n> [!IMPORTANT]\n> **Distribution update - 25 November 2026**\n>\n> Roam Control was released on the App Store on 24 November 2026. Following a subsequent re-evaluation by Apple, App Store and TestFlight availability have been disabled.\n>\n> The original [Roam Control 0.9.9 (Build 105)](https://github.com/seanhowarthdev/Roam-Control/releases/tag/v0.9.9) IPA is available again for independent sideloading. This is an existing release, not a new update.\n>\n> Apple has been contacted and clarification is pending.\n>\n> **Do not unnecessarily delete or uninstall your existing Roam Control installation.** Migration to the App Store remains suspended.\n>\n> Existing users are encouraged to create a backup through **Settings > Backup & Restore**, where supported, and save it safely outside the app.\n>\n> Roam Control has not been discontinued.\n>\n> See the [Installation Guide](https://github.com/seanhowarthdev/Roam-Control/blob/main/Documentation/Installation.md) for current guidance.\n\n**Available release:** Roam Control 0.9.9 (Build 105)\n\nOriginally released on 20 October 2026. Restored for independent sideloading on 25 November 2026.\n\nThe IPA attached below is the original, unchanged Build 105 release.\n\nBuild 108 was released on the App Store on 24 November 2026 and removed on 25 November 2026. Existing users should retain their working installation.\n\n[Download Build 105 IPA](https://github.com/seanhowarthdev/Roam-Control/releases/download/v0.9.9/RoamControl-0.9.9-Build105.ipa)\n\n---\n\n## Highlights\n\n### 🌍 Roam Control in 10 Languages\nChoose English, Hebrew, Arabic, Simplified Chinese, Traditional Chinese, Japanese, Vietnamese, French, German or Spanish, or use System Default to select from the supported languages based on your iPhone's language preferences. Switch languages immediately, with right-to-left layout support for Hebrew and Arabic.\n\n### 🗺️ Better Maps and Routes\nRefined map controls, route handling and coordinate compatibility, with",
+      "ipas": [
+        {
+          "name": "RoamControl-0.9.9-Build105.ipa",
+          "size": 4627321,
+          "url": "https://github.com/seanhowarthdev/Roam-Control/releases/download/v0.9.9/RoamControl-0.9.9-Build105.ipa",
+          "id": 791081972,
+          "updated_at": "2026-11-25T10:26:52Z",
+          "digest": "sha256:211f1057c70292da468226b39808d8777549c02923c14afc504d9e1d2daba86e"
+        }
+      ]
+    }
+  ],
+  "ekomlenovic/rush_hour_ios_android": [
+    {
+      "tag": "v2.2.2-b70",
+      "name": "Rush Hours v2.2.2 (Build 70)",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-10",
+      "published_at": "2026-11-10T17:40:40Z",
+      "body": "## Release v2.2.2\n\nWhat's new:\n• The 3 daily missions now give 200 XP\n• XP bonuses: every day in a row with your missions done or the daily challenge won boosts all the XP you earn, up to ×3\n• An \"XP bonus\" card in your profile, and your bonus at the end of your XP bar\n• Your level has its own emblem, also next to your nickname in multiplayer\n• The streak flame and the freeze snowflake open their own screen\n\nMulti-platform build from `044d3b3e2c5914f27d1754352b5586c6a456ebe4`.\n\n### iOS (unsigned IPA)\nInstall with SideStore / AltStore.\n\n### Android (APK)\nDirect install.\n\n### Checksums\n\n| File | MD5 | SHA-256 |\n|---|---|---|\n| `rush-hours-unsigned.ipa` | `720352e7379f5355addd2844488f5832` | `a5c80e3a17fc2b97a9de7e0666417edc219f79529dbf1ba200b99203bd5e18c5` |\n",
+      "ipas": [
+        {
+          "name": "rush-hours-unsigned.ipa",
+          "size": 19091977,
+          "url": "https://github.com/ekomlenovic/rush_hour_ios_android/releases/download/v2.2.2-b70/rush-hours-unsigned.ipa",
+          "id": 732352901,
+          "updated_at": "2026-11-10T17:40:40Z",
+          "digest": "sha256:a5c80e3a17fc2b97a9de7e0666417edc219f79529dbf1ba200b99203bd5e18c5"
+        }
+      ]
+    }
+  ],
+  "donbytyqi/scenebox": [
+    {
+      "tag": "v1.0.4",
+      "name": "SceneBox 1.0.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-09-23",
+      "published_at": "2026-09-23T15:44:54Z",
+      "body": "Important: accounts now need your own Firebase project\n\nSceneBox no longer connects to a shared Firebase project. Sign-in, profiles and sync between devices now run on a free Firebase project that you create and own. Your data stays in your own account, not mine.\n\n- Guest mode still works without any setup. Everything is kept on the device.\n- To sign in, tap Connect Firebase on the sign-in screen and import the GoogleService-Info.plist from your Firebase project (on Apple TV, type in the values). Step-by-step guide and the security rules: https://github.com/donbytyqi/scenebox#firebase-setup\n- Accounts made on the old shared project don't carry over. Create a new account on your own project.\n- Profile photos need Firebase Storage, which requires Google's Blaze plan (it has a free tier). Everything else works on the free Spark plan.\n\nNew\n\n- Support SceneBox page in Settings, for anyone who wants to donate.\n\nFixes\n\n- Downloading a second episode from a season pack works now. Before, every episode of a pack counted as the same download, so you had to delete the finished one before the next would start. (#9)\n- Apple TV: Trakt lists open when you click them. (#10)\n- Mac: signing in works on the unsigned build. macOS doesn't let unsigned apps use the Keychain, so the app keeps your sign-in session and any API keys you enter in a file inside its own sandbox container instead (readable only by your user account).\n\nStill open\n\n- A few people report that on iPhone the app closes shortly after a stream starts buffering. I can't reproduce it on the simulator or on Mac. If it hits you, please share the crash log: Settings > Privacy & Security > Analytics & Improvements > Analytics Data, look for a file starting with SceneBox, and attach it to the issue. Also say which iPhone and what you were playing (torrent or debrid, resolution). 1.0.2 doesn't have this problem if you need a fallback.\n- Apple TV install failing in Sideloadly with \"ApplicationVerificationFailed / Invalid file\" ",
+      "ipas": [
+        {
+          "name": "SceneBox-1.0.4-tvOS.ipa",
+          "size": 29820367,
+          "url": "https://github.com/donbytyqi/scenebox/releases/download/v1.0.4/SceneBox-1.0.4-tvOS.ipa",
+          "id": 601281527,
+          "updated_at": "2026-09-30T15:52:14Z",
+          "digest": "sha256:3e0b170a26a28f94f67da4bb2d492fcc5ed633c4f25d0be425c8866824193e62"
+        },
+        {
+          "name": "SceneBox-1.0.4.ipa",
+          "size": 30593765,
+          "url": "https://github.com/donbytyqi/scenebox/releases/download/v1.0.4/SceneBox-1.0.4.ipa",
+          "id": 601281524,
+          "updated_at": "2026-09-30T15:52:30Z",
+          "digest": "sha256:d8b57f581a9428815bf28c50b8cdbee82a584831b927963983797f29cad15a5e"
+        }
+      ]
+    }
+  ],
+  "SideStore/SideStore": [
+    {
+      "tag": "0.7.0-alpha",
+      "name": "0.7.0-alpha",
+      "pre": false,
+      "draft": false,
+      "date": "2026-09-15",
+      "published_at": "2026-09-15T11:12:49Z",
+      "body": "## Build Info\r\n\r\nBuilt at (UTC): `Fri Sep 11 21:25:58 2026`\r\nBuilt at (UTC date): `2026-09-11`\r\nCommit SHA: `6032424a0e56c1c319762e786099bdd9186a238b`\r\nVersion: `0.7.0-20260911.328+6032424a`\r\n\r\n#### What's Changed:\r\n- **fixes for 503 during sign-in**: There were some changes from apple server side which broke 0.6.4 and prior versions and prevent them from signing into sidestore. This temporary version addresses the sign-in issue with 503 status code\r\n\r\n#### Full Changelog: [0.6.4...0.7.0-alpha](https://github.com/SideStore/SideStore/compare/0.6.4...0.7.0-alpha)",
+      "ipas": [
+        {
+          "name": "SideStore.ipa",
+          "size": 27770821,
+          "url": "https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa",
+          "id": 565535942,
+          "updated_at": "2026-09-15T11:12:45Z",
+          "digest": "sha256:e334f86e6ceeab2e0d886c07611246533f474bb18838cf13ebc09ed1f0d622b5"
+        }
+      ]
+    }
+  ],
+  "akinal5765-byte/Silverphase": [
+    {
+      "tag": "v1.1.1",
+      "name": "Silverphase 1.1.1 — iOS",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-02",
+      "published_at": "2026-11-02T16:14:09Z",
+      "body": "## English\n\n**Historical iOS / iPadOS 1.1.1 (build 3).** Adds CineStill 800T to the shared catalog, including red halation with 0–8 EV highlight headroom and a new illustrated cover. It reuses the Vision3 500T emulsion data and print calibration with upstream attribution.\n\nThe arm64 IPA in Assets is **unsigned**, requires iOS/iPadOS 18 or later, and needs user-managed signing and provisioning. See `INSTALL.md`, `SHA256SUMS.txt` and the included entitlement file. The 800T simulator checks and public packaging passed; the full mobile smoke check later stopped at a memory limit, and the installed Duo development build was not exercised. [Validation record](https://github.com/akinal5765-byte/Silverphase/blob/0e0d354c6d4813ec7cdbf6a004a3c3c3fde9525a/performance/VALIDATION-CINESTILL-2026-11-02.md)\n\n---\n\n## 简体中文\n\n> **当前两端下载：** [macOS 1.0.1](https://github.com/akinal5765-byte/Silverphase/releases/tag/v1.0.1) · [iOS 1.1.1](https://github.com/akinal5765-byte/Silverphase/releases/tag/v1.1.1)\n\n新增 **CineStill 800T**，已接入 iOS 与 macOS 的共享胶片目录。\n\n- 采用上游的无防光晕背层回反射模型，提供红色光晕和 **0–8 EV 高光余量**控制。\n- 新增按通用提示词生成的包装风格封面；两端卡片短名称统一为 **800T**，列表保留完整名称 **CineStill 800T**。\n- 复用 Vision3 500T 的原始乳剂数据与印相校准，保留 Hanze Qiu、Andrea Volpato 的来源记录及 GPL / CC BY-SA 声明。\n\n两端独立编号：**macOS 1.0.1（2）**、**iOS 1.1.1（3）**。\n\n[PR #2](https://github.com/akinal5765-byte/Silverphase/pull/2) 已合并。安装包来自提交 `0e0d354c6d4813ec7cdbf6a004a3c3c3fde9525a`，其源码树与合并后的 `main` 一致。包内附构建来源与开源声明，公开包不包含个人照片、私有材料或签名凭据。\n\n## 下载与安装\n\n下载 **`Silverphase-1.1.1-iOS-unsigned.ipa`**，适用于 **arm64、iOS / iPadOS 18 及以上**。\n\n这是**未签名 IPA**，需要自行完成设备签名和描述文件配置；请保留 `Silverphase-iOS-RequiredEntitlements.plist` 中的 Increased Memory Limit 能力。包内不提供证书、私钥或设备描述文件。安装方法见附件 `INSTALL.md`；校验值见 `SHA256SUMS.txt`，构建与来源信息见 `ios-build.json`。\n\n## 验证范围\n\n800T 的模拟器专项检查通过，公共 Release 构建与打包通过。完整移动端冒烟检查在后续读取原图细节时因内存不足中止，因此仍属部分覆盖。\n\n签名开发版本已单独覆盖安装到 Duo，保留照片库和编辑记录；安装后未启动应用或操作验证。此版本不新增真机触控、相册权限、内存能力或全分辨率导出的验收结论。\n\n[详细验证记录](https://github.com/akinal5765-byte/Silverphase/blob/0e0d354c6d4813ec7cdbf6a0",
+      "ipas": [
+        {
+          "name": "Silverphase-1.1.1-iOS-unsigned.ipa",
+          "size": 92284015,
+          "url": "https://github.com/akinal5765-byte/Silverphase/releases/download/v1.1.1/Silverphase-1.1.1-iOS-unsigned.ipa",
+          "id": 702345576,
+          "updated_at": "2026-11-02T16:14:04Z",
+          "digest": "sha256:e0d9937c90a80ed68ae02beb672ad8ab4e7a4fb95ab901c5f2a4ff5d5242bba0"
+        }
+      ]
+    }
+  ],
+  "StikDebug/StikDebug": [
+    {
+      "tag": "3.2.2",
+      "name": "3.2.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-08",
+      "published_at": "2026-11-08T22:05:57Z",
+      "body": "- Fix Utsuro, Henge, and \"MeloCafe\"\n\n**Full Changelog**: https://github.com/StikDebug/StikDebug/compare/3.2.1...3.2.2",
+      "ipas": [
+        {
+          "name": "StikDebug-3.2.2.ipa",
+          "size": 16924687,
+          "url": "https://github.com/StikDebug/StikDebug/releases/download/3.2.2/StikDebug-3.2.2.ipa",
+          "id": 725349136,
+          "updated_at": "2026-11-08T22:07:37Z",
+          "digest": "sha256:2f238d89ba828d41b7830e4b1bae44ee6fd04e50d3d8c0ffe15ad47bd66af170"
+        }
+      ]
+    }
+  ],
+  "infinityf4p/TiebaPure-iOS": [
+    {
+      "tag": "v1.4.15",
+      "name": "TiebaPure-iOS v1.4.15",
+      "pre": false,
+      "draft": false,
+      "date": "2026-10-10",
+      "published_at": "2026-10-10T06:07:37Z",
+      "body": "## What's included\n\n- Stabilizes Home tab reselection and refresh behavior after scrolling.\n- Returning from a thread or search now closes that screen first; the next Home tap refreshes the feed.\n- A Home tap during an in-flight refresh returns to the top without creating a duplicate request.\n- Bumps the app and Open In extension to version `1.4.15` (build `59`).\n\n## Download\n\n`TiebaPure-v1.4.15-unsigned.ipa` is an intentionally unsigned arm64 IPA for local installation/signing.\n\n- Minimum iOS: `16.4`\n- Commit: `5a87225190d6a79b1e3ad3b7d846edd407d416c7`\n- SHA-256: `28fbe31e673b1f2769043456324521afd87d04ade8d92d33832e967c19c31123`\n\nCI `ci-ok` passed on PR #86, including unit tests, iOS compatibility checks, UI smoke tests, iPad layout tests, and the Release build.\n",
+      "ipas": [
+        {
+          "name": "TiebaPure-v1.4.15-unsigned.ipa",
+          "size": 9347637,
+          "url": "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.4.15/TiebaPure-v1.4.15-unsigned.ipa",
+          "id": 627163585,
+          "updated_at": "2026-10-10T06:07:36Z",
+          "digest": "sha256:28fbe31e673b1f2769043456324521afd87d04ade8d92d33832e967c19c31123"
+        }
+      ]
+    }
+  ],
+  "Suwayomi/Suwayomi-Tsumiru": [
+    {
+      "tag": "v1.6.6",
+      "name": "v1.6.6",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T17:52:32Z",
+      "body": "A manga and webtoon reader for your [Suwayomi](https://suwayomi.org/) server.\n\n### ✨ New Features\n\n- Added a **Page gap** slider to **Long strip with gaps**, saved per series and shared with WebUI (@aaronbamblett)\n- Added support for both iPhone Duo displays (@saralilyb)\n\n### ⚙️ Changes\n\n- Made **Open in browser** on Browse covers open the source page (@aaronbamblett)\n- Made finishing a chapter also mark its copies from other groups as read (@aaronbamblett)\n\n### 🚀 Improvements\n\n- Made the library appear sooner after launch (@yohanim)\n- Made the app settle on a server address within 2 seconds at launch, even on mobile data (@yohanim, @aaronbamblett)\n- Made long strip remember your position inside tall pages across devices (@yohanim)\n- Made **Split tall images** use less memory (@yohanim)\n- Made covers stay on the device after switching between the local and external server addresses (@yohanim)\n- Made the series header backdrop clearer and faster to draw (@aaronbamblett)\n\n### 🧩 Fixes\n\n- Fixed the library stuttering right after it loads (@yohanim)\n- Fixed the app picking a local address where your Suwayomi server isn't running (@yohanim)\n- Fixed every screen reloading when the app switches between the local and external server addresses (@yohanim)\n- Fixed the app retrying endlessly when the network drops (@yohanim)\n- Fixed the app getting stuck on **Tsumiru couldn't start** when no account is signed in (@saralilyb)\n- Fixed the failed updates count next to **Update** not refreshing after a library update (@aaronbamblett)\n- Fixed empty lists showing a blank screen instead of their message (@aaronbamblett)\n- Fixed **Server was updated** showing on every launch (@yohanim)\n- Fixed new-chapter notifications missing chapters after restarting the app or switching server addresses (@yohanim)\n- Fixed new-chapter notifications ignoring a series' custom cover (@yohanim)\n- Fixed wide and square covers not filling their tiles in Browse on desktop and tablet (@Kythros)\n- Fixed blurry",
+      "ipas": [
+        {
+          "name": "tsumiru-v1.6.6-ios.ipa",
+          "size": 17582268,
+          "url": "https://github.com/Suwayomi/Suwayomi-Tsumiru/releases/download/v1.6.6/tsumiru-v1.6.6-ios.ipa",
+          "id": 823397442,
+          "updated_at": "2026-12-02T17:51:18Z",
+          "digest": "sha256:12a61a8d12554ad4f71df09daf3ca8e9ba2beefbfa978e06ac774ee16d01f67f"
+        }
+      ]
+    }
+  ],
+  "utmapp/UTM": [
+    {
+      "tag": "v5.0.9-2",
+      "name": "v5.0.9",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-18",
+      "published_at": "2026-11-18T09:03:04Z",
+      "body": "## Highlights\n* (macOS) **DirectX graphics support for Windows**: Modern accelerated graphics for Windows 11 is now available on UTM for the first time. The driver is still experimental and games compatibility is currently limited.\n* **Vulkan 1.3 graphics support for Linux**: Vulkan 1.3 is now supported on Linux guests with VirtIO Venus drivers in Mesa. Additionally, OpenGL 4.1 is supported with the new Apple Core OpenGL backend (macOS only).\n* **Snapshots**: Save your VM at any point and go back to it later from the new Snapshots tab. Works with QEMU VMs on macOS and iOS 26, and with Apple Virtualization VMs on macOS 27.\n* (macOS) **Apple Virtualization on macOS 27**: Pass USB devices through to your VM, turn on Secure Boot for Linux, run a VM without saving changes, and let VMs talk to each other with new networking modes.\n* (macOS) **Smoother displays**: VMs now follow your display's refresh rate, so motion is fluid at up to 120 Hz on ProMotion displays.\n* **More reliable USB**: Fast external SSDs can now be shared with a VM, and disconnecting a drive no longer freezes UTM. On macOS, drives are safely unmounted before they are handed to a VM.\n* (iOS) **Better touch controls**: Gestures respond immediately, with new middle-click and right-drag actions and a new drag-to-scroll touch mode.\n* (iOS) **iPhone Duo**: Fold your iPhone Duo like a laptop, and the bottom half becomes a keyboard or touchpad for your VM.\n\n## Notes\n* Suspended VMs may not resume correctly after updating. We recommend shutting down all VMs before you update UTM.\n* The minimum supported versions are now macOS 12 and iOS 15.\n* (macOS) Check out [UTM Games Database](https://db.getutm.app/) to see and report game compatibility for the experimental 3D driver. Re-install the Windows guest tools to get the latest driver.\n* We now have a [development blog](https://blog.getutm.app)! Follow us for in-depth technical deep dives such as how we brought DirectX to QEMU.\n* (macOS) To use the new graphics driv",
+      "ipas": [
+        {
+          "name": "UTM-Remote-visionOS.ipa",
+          "size": 32922267,
+          "url": "https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM-Remote-visionOS.ipa",
+          "id": 762885797,
+          "updated_at": "2026-11-18T10:09:27Z",
+          "digest": "sha256:365eadaa000821f770ab35b2cd8e480eb424c3d8e99949e5d9f4fa043de14fd4"
+        },
+        {
+          "name": "UTM.ipa",
+          "size": 150730029,
+          "url": "https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM.ipa",
+          "id": 762886493,
+          "updated_at": "2026-11-18T10:09:42Z",
+          "digest": "sha256:81a01267b5785e10e868e6ad8a471efa66e267fb8f189fd971c6511a48bcc0c5"
+        },
+        {
+          "name": "UTM-visionOS.ipa",
+          "size": 145927341,
+          "url": "https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM-visionOS.ipa",
+          "id": 762886811,
+          "updated_at": "2026-11-18T10:09:47Z",
+          "digest": "sha256:970e5f5726cd92183544124bf37af87a44e0a546352bcfe1ad2f16901ffb7f18"
+        },
+        {
+          "name": "UTM-SE-visionOS.ipa",
+          "size": 232593109,
+          "url": "https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM-SE-visionOS.ipa",
+          "id": 762890842,
+          "updated_at": "2026-11-18T10:10:57Z",
+          "digest": "sha256:792ccce03fb9a4fda7913c47b8b68a4b1345a6bc719e3680b70a95ecfdf60ebc"
+        },
+        {
+          "name": "UTM-HV.ipa",
+          "size": 150730267,
+          "url": "https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM-HV.ipa",
+          "id": 762891124,
+          "updated_at": "2026-11-18T10:10:57Z",
+          "digest": "sha256:048fc1f3813ce12933a2c563a46361199fd91650a0af356435cdf8f599681748"
+        },
+        {
+          "name": "UTM-Remote.ipa",
+          "size": 37685697,
+          "url": "https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM-Remote.ipa",
+          "id": 762892512,
+          "updated_at": "2026-11-18T10:11:17Z",
+          "digest": "sha256:1b0911ebb7675312518c6e592a9d8d478688f893b5d500125ed2d5d434f69c0b"
+        },
+        {
+          "name": "UTM-SE.ipa",
+          "size": 237418770,
+          "url": "https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM-SE.ipa",
+          "id": 762893604,
+          "updated_at": "2026-11-18T10:11:45Z",
+          "digest": "sha256:cb640d26b6edf710ef2469c05d88b3a19225ff3a3169fa7a966bd2031fe10330"
+        }
+      ]
+    }
+  ],
+  "mrdrvt99/YouProEXTRA": [
+    {
+      "tag": "youproextra-ipa2",
+      "name": "YouProExtra_21.33.6_1.3.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-23",
+      "published_at": "2026-11-23T00:34:29Z",
+      "body": "### iOS16+ Release, ENJOY!!\r\n> [!NOTE]\r\n> - 📺Full 4KHDR support.\r\n> - 📦Downloads working partially. depending on hardware codecs. \r\n> - 🆕 `YTLowContrastMode` tweak, enabled by default.\r\n> \r\n> - - -\r\n> #### Extra Tweaks:\r\n> - `YouPip` `YTweaks` `YouSpeed` `YouMute` `YouLoop` `YTABConfig` `YouQuality` `YouChooseQuality`  `YouGetCaption` `YTLowContrastMode` \r\n> -  `Return-YouTube-Dislikes` `DontEatMyContent` `Open in YouTube (Safari Extension)`\r\n\r\n> [!WARNING]\r\n> - 21.34.3+ builds require iOS 17+ now.\r\n",
+      "ipas": [
+        {
+          "name": "YouProExtra_21.33.6_1.3.4.ipa",
+          "size": 126259311,
+          "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/youproextra-ipa2/YouProExtra_21.33.6_1.3.4.ipa",
+          "id": 780948750,
+          "updated_at": "2026-11-23T00:28:10Z",
+          "digest": "sha256:fcef29dcb1c9d497ab2a373cbc2fa53bcd329a6a5a5a09280e49ccbc52c489e8"
+        }
+      ]
+    }
+  ],
+  "huamurui/zhihu-minus-minus": [
+    {
+      "tag": "v0.10.1",
+      "name": "v0.10.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-25",
+      "published_at": "2026-11-25T07:00:41Z",
+      "body": "uiux小调整；安卓低版本登录修复与性能优化；安卓14+预测性返回（可关闭）；ios 换 xcode27 打包。\r\n\r\n### What's Changed\r\n\r\n* Android 单栏预测性返回与设备圆角（v0.10.1） by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/212\r\n* fix(android): 修复回答横滑误返回，让预览从起手侧露出 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/218\r\n* 增加可切换的信息流性能模式，并记录 Android 8.1 实测 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/223\r\n* 修复 Windows 本地 Release 包冷启动时的 Sentry 模块缺失 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/220\r\n* 修复 Android 8 平板冷启动后无法恢复登录的问题 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/221\r\n* 修复 Android 8 登录恢复，优化正文加载与信息流滚动 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/222\r\n* 固定「最近发布」顶栏并简化翻页控件 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/224\r\n* 统一自绘顶栏返回按钮，补齐文章和游客预览的返回入口 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/225\r\n* 调整回答详情顶栏显隐，增加滚动条越界压缩效果 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/226\r\n* 支持整张底部面板下拉关闭，优化弹出动效 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/227\r\n\r\n\r\n**Full Changelog**: https://github.com/huamurui/zhihu-minus-minus/compare/v0.10.0...v0.10.1",
+      "ipas": [
+        {
+          "name": "zhihu-minus-minus-v0.10.1-unsigned.ipa",
+          "size": 14916202,
+          "url": "https://github.com/huamurui/zhihu-minus-minus/releases/download/v0.10.1/zhihu-minus-minus-v0.10.1-unsigned.ipa",
+          "id": 790433297,
+          "updated_at": "2026-11-25T06:53:16Z",
+          "digest": "sha256:a5f8a78eeb5a4ebef918a96f39c6dfabd6236579a42fd3b5949a9673e9928669"
+        }
+      ]
+    }
   ]
 }

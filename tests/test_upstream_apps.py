@@ -1,0 +1,35 @@
+"""Verify the expanded catalog and its platform-specific release selectors."""
+import json
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import build_source as builder  # noqa: E402
+import verify_source as verifier  # noqa: E402
+
+
+class UpstreamAppsTests(unittest.TestCase):
+    def test_catalog_covers_configured_upstreams(self):
+        source = json.loads((ROOT / "apps.json").read_text(encoding="utf-8"))
+        self.assertEqual(verifier.validate(source, min_apps=len(builder.APPS)), [])
+        self.assertEqual(len(source["apps"]), len(builder.APPS))
+        published = {app["name"]: app for app in source["apps"]}
+        self.assertEqual(set(published), {app["name"] for app in builder.APPS})
+        for cfg in builder.UPSTREAM_APPS:
+            app = published[cfg["name"]]
+            with self.subTest(repo=cfg["repo"]):
+                self.assertEqual(app["bundleIdentifier"], cfg["bundleIdentifier"])
+                self.assertTrue(all(v["source"].startswith(f'https://github.com/{cfg["repo"]}/releases/')
+                                    for v in app["versions"]))
+                self.assertEqual(app.get("installNotes"), cfg.get("installNotes"))
+
+    def test_scenebox_ios_selector_ignores_tvos(self):
+        cfg = next(c for c in builder.APPS if c["repo"] == "donbytyqi/scenebox")
+        self.assertTrue(cfg["asset"]("SceneBox-1.0.4.ipa"))
+        self.assertFalse(cfg["asset"]("SceneBox-1.0.4-tvOS.ipa"))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,6 +1,6 @@
 # Laincat 工具箱 — SideStore / AltStore / LiveContainer 源文件
 
-自用的 iOS 侧载源（源名称 **Laincat 工具箱**，图标是 [@laincat](https://github.com/laincat) 的 GitHub 头像）：收录 30 个 iOS 应用，**自动跟随上游 GitHub Release 更新**。
+自用的 iOS 侧载源（源名称 **Laincat 工具箱**，图标是 [@laincat](https://github.com/laincat) 的 GitHub 头像）：收录 79 个 iOS 应用，**自动跟随上游 GitHub Release 更新**。
 
 三个客户端都能用：**SideStore / AltStore / LiveContainer**。
 
@@ -46,32 +46,81 @@ https://github.com/laincat/AltStore/releases/download/latest/apps.json
 |---|---|---|---|---|---|
 | Aidoku | `app.aidoku.Aidoku` | 0.9.1 | iOS 15.0+ | 无 | [Aidoku/Aidoku](https://github.com/Aidoku/Aidoku) |
 | AirCard | `com.mak5er.aircard` | 1.3.2 | iOS 18.0+ | 无 | [Mak5er/AirCard-iOS](https://github.com/Mak5er/AirCard-iOS) |
+| AltStore | `com.rileytestut.AltStore` | 2.3.1 | iOS 17.4+ | 无 | [altstoreio/AltStore](https://github.com/altstoreio/AltStore) |
 | AniBaka | `ani.baka` | 5.2.5 | iOS 13.0+ | 无 | [AniBakaBaka/AniBaka](https://github.com/AniBakaBaka/AniBaka) |
 | AniCh | `app.anich` | 1.5.29 | iOS 12.0+ | 无 | [Sle2p/AniCh](https://github.com/Sle2p/AniCh) |
 | AnimeFlow | `com.ligg.animeflow` | 2.7.1 | iOS 15.0+ | 无 | [openAnimeFlow/AnimeFlow](https://github.com/openAnimeFlow/AnimeFlow) |
 | Animeko | `org.animeko.animeko` | 6.4.1 | iOS 16.0+ | 6.4.0 | [open-ani/animeko](https://github.com/open-ani/animeko) |
+| Apollo for Reddit - GLASS | `com.christianselig.Apollo` | 4.1.0 | iOS 15.0+ | 无 | [Apollo-Reborn/Apollo-Reborn](https://github.com/Apollo-Reborn/Apollo-Reborn) |
 | ARMSX2 Nightly | `com.armsx2.ios.nightly` | 2.6.1-nightly.20261202.0547 | iOS 17.4+ | 无 | [ARMSX2/ARMSX2](https://github.com/ARMSX2/ARMSX2) |
 | ARMSX3 | `com.armsx3.ARMSX3` | 0.0.5 | iOS 17.4+ | 无 | [ARMSX2/ARMSX3](https://github.com/ARMSX2/ARMSX3) |
+| Asspp | `wiki.qaq.Asspp` | 4.2.0 | iOS 17.0+ | 无 | [Lakr233/Asspp](https://github.com/Lakr233/Asspp) |
 | AvPlay | `com.javdb.avplay2` | 2.3.1 | iOS 15.3+ | 无 | [javrocket.top](https://javrocket.top) |
+| BCD | `com.thebcd69.bcd` | 0.1.724 | iOS 18.0+ | 无 | [thebcd69/bcd-games](https://github.com/thebcd69/bcd-games) |
 | Breeze | `com.zephyr.breeze` | 3.1.2 | iOS 15.0+ | 无 | [breeze-project-org/Breeze](https://github.com/breeze-project-org/Breeze) |
 | Camlo | `com.kianuni.Camlo` | 1.3.4 | iOS 26.0+ | 无 | [Kianuni/Camlo](https://github.com/Kianuni/Camlo) |
+| DLiPA | `com.ahmedbafkir.dlipa` | 1.4 | iOS 13.0+ | 无 | [AhmedBafkir/DLiPA](https://github.com/AhmedBafkir/DLiPA) |
+| Doer | `com.naine.doer` | 1.8.8.1 | iOS 15.0+ | 无 | [moliango/doer](https://github.com/moliango/doer) |
+| DolphiniOS | `me.oatmealdome.DolphiniOS-njb-patreon-beta` | 5.0.0b6 | iOS 14.0+ | 无 | [OatmealDome/dolphin-ios](https://github.com/OatmealDome/dolphin-ios) |
+| DukeX | `com.mafty.dukex` | 1.0.2 | iOS 16.0+ | 无 | [MaftyManicEMU/DukeX](https://github.com/MaftyManicEMU/DukeX) |
 | EhPanda | `app.ehpanda` | 3.1.0 | iOS 27.0+ | 无 | [EhPanda-Team/EhPanda](https://github.com/EhPanda-Team/EhPanda) |
+| Fathom | `app.fathom.emulator` | 1.0.0 | iOS 18.0+ | 无 | [Leviidev/Fathom](https://github.com/Leviidev/Fathom) |
+| Feather | `thewonderofyou.Feather` | 2.9.0 | iOS 16.0+ | 无 | [claration/feather](https://github.com/claration/feather) |
 | GestaltEdit | `me.ssus.gestaltedit` | 2.3.1 | iOS 26.0+ | 无 | [frs0n/GestaltEdit](https://github.com/frs0n/GestaltEdit) |
 | GestaltX | `com.huami.gestultx` | 1.1.1 | iOS 26.0+ | 无 | [huami1314/GestaltX](https://github.com/huami1314/GestaltX) |
 | HentaiPark | `com.hentaipark.hentaiPark` | 0.15.5 | iOS 15.0+ | 无 | [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) |
+| HermesEnabler | `com.example.HermesEnabler` | 1.0 | iOS 17.0+ | 无 | [pookjw/HermesEnabler](https://github.com/pookjw/HermesEnabler) |
 | HGhubX | `com.hghubx.app` | 3.3.1 | iOS 15.0+ | 无 | [zxsos/HGhubX](https://github.com/zxsos/HGhubX) |
+| Husk | `com.husk.app` | 3.4 | iOS 15.5+ | 无 | [Leviidev/Husk](https://github.com/Leviidev/Husk) |
+| iDeck | `com.kuschqin.madeira.steamui` | 0.1.3 | iOS 26.0+ | 无 | [kuscholar/iDeck](https://github.com/kuscholar/iDeck) |
 | INSAV | `com.ios151.insav` | 1.3.1 | iOS 16.0+ | 无 | [ios151/Insav-releases](https://github.com/ios151/Insav-releases) |
+| iPadn | `app.local.iPadn` | 2.3.5 | iOS 16.0+ | 无 | [mengangs/ipadn](https://github.com/mengangs/ipadn) |
+| Iridium | `software.iridium` | 0.2.0 | iOS 18.0+ | 无 | [intraducine/iridium](https://github.com/intraducine/iridium) |
+| iTorrent | `com.xitrix.iTorrent2` | 2.3.0 | iOS 16.0+ | 无 | [XITRIX/iTorrent](https://github.com/XITRIX/iTorrent) |
 | Kazumi | `com.example.kazumi` | 2.4.7 | iOS 15.0+ | 无 | [Predidit/Kazumi](https://github.com/Predidit/Kazumi) |
+| Kazumi-Swift | `com.linkpass.kazumi` | 3.1.4 | iOS 26.0+ | 无 | [LinkPass888/Kazumi-Swift](https://github.com/LinkPass888/Kazumi-Swift) |
+| KMusic | `com.macxk.KMusic` | 2.3.0 | iOS 14.0+ | 无 | [Mac-XK/KMusic](https://github.com/Mac-XK/KMusic) |
+| Kumone | `sb.moe.kumone-ios` | 0.3.38 | iOS 16.0+ | 无 | [missuo/kumone](https://github.com/missuo/kumone) |
+| LightNovelShelf | `app.lightnovel.shelf` | 1.13.3 | iOS 15.0+ | 无 | [LightNovelShelf/Flutter](https://github.com/LightNovelShelf/Flutter) |
+| LinuxRunner | `dev.linuxrunner.app` | 1.1.3 | iOS 15.0+ | 无 | [mxhm11cr/LinuxRunner](https://github.com/mxhm11cr/LinuxRunner) |
+| LiveContainer+SideStore | `com.kdt.livecontainer` | 3.8.0 | iOS 15.0+ | 无 | [LiveContainer/LiveContainer](https://github.com/LiveContainer/LiveContainer) |
+| Madeira | `com.willfaust.madeora` | 0.2.0 | iOS 18.0+ | 无 | [willfaust/Madeira](https://github.com/willfaust/Madeira) |
+| ManicEMU | `com.aoshuang.manicemu` | 2.0.2 | iOS 15.0+ | 无 | [Manic-EMU/ManicEMU](https://github.com/Manic-EMU/ManicEMU) |
+| MeloX | `moye.MeloX` | 2.0 | iOS 26.0+ | 无 | [youshen2/MeloX](https://github.com/youshen2/MeloX) |
+| MiniWatts | `org.zhaohe.MiniWatts` | 1.7.0 | iOS 17.0+ | 无 | [ResistanceTo/MiniWatts](https://github.com/ResistanceTo/MiniWatts) |
+| Mornye | `com.zarz.mornye` | 5.5.0 | iOS 15.0+ | 无 | [mornyeapp/Mornye](https://github.com/mornyeapp/Mornye) |
+| MoviePilot | `com.moviepilot.app` | 2.1.0 | iOS 16.0+ | 无 | [jxxghp/MoviePilot-App](https://github.com/jxxghp/MoviePilot-App) |
+| MoviePilotLite | `com.altman.moviepilot` | 1.3.3 | iOS 15.0+ | 无 | [singleton-altman/MoviePilotLite](https://github.com/singleton-altman/MoviePilotLite) |
+| Musly | `com.dddevid.musly` | 2.0.3 | iOS 15.0+ | 无 | [dddevid/Musly](https://github.com/dddevid/Musly) |
 | Nekularity | `com.laincat.nekularity` | 0.4.11 | iOS 26.0+ | 无 | [laincat/Nekularity](https://github.com/laincat/Nekularity) |
 | One | `com.ios151.one` | 1.7.1 | iOS 16.0+ | 无 | [ios151/One-releases](https://github.com/ios151/One-releases) |
+| Opaline | `com.verback.YTLite` | 1.12.0 | iOS 12.0+ | 无 | [verback2308/Opaline](https://github.com/verback2308/Opaline) |
+| OpenParsec | `com.aigch.OpenParsec` | 2.0.0 | iOS 14.0+ | 无 | [hugeBlack/OpenParsec](https://github.com/hugeBlack/OpenParsec) |
+| Orchard | `com.makr.orchard` | 0.2 | iOS 16.0+ | 无 | [MakrSas/orchard-ios](https://github.com/MakrSas/orchard-ios) |
 | PicaComic | `com.github.pacalini.picaComic` | 5.1.3 | iOS 15.1+ | 无 | [ccbkv/PicaComic](https://github.com/ccbkv/PicaComic) |
 | PicaX | `moye.PicaX` | 1.2.5 | iOS 15.2+ | 无 | [youshen2/PicaX](https://github.com/youshen2/PicaX) |
+| PiliPlus | `com.example.piliplus` | 2.2.1 | iOS 15.0+ | 无 | [bggRGjQaUbCoE/PiliPlus](https://github.com/bggRGjQaUbCoE/PiliPlus) |
+| Pixiv-SwiftUI | `org.eu.eslzzyl.Pixiv-SwiftUI` | 0.16.3 | iOS 17.0+ | 无 | [Eslzzyl/Pixiv-SwiftUI](https://github.com/Eslzzyl/Pixiv-SwiftUI) |
 | Placard | `me.ssus.placard` | 2.0.3 | iOS 26.0+ | 无 | [frs0n/placard](https://github.com/frs0n/placard) |
+| Playport | `dev.playport.app` | 0.5.0 | iOS 26.0+ | 无 | [playportdev/playport](https://github.com/playportdev/playport) |
+| PSX3IOS | `com.miguel.psx3ios` | beta.0.2.7 | iOS 15.0+ | 无 | [xmiguel911x/PSX3IOS](https://github.com/xmiguel911x/PSX3IOS) |
+| RewindBox | `com.neogamelab.neostation` | 0.0.8 | iOS 18.0+ | 无 | [TarbleFR/RewindBox](https://github.com/TarbleFR/RewindBox) |
+| Roam Control | `com.roamcontrol` | 0.9.9 | iOS 27.0+ | 无 | [seanhowarthdev/Roam-Control](https://github.com/seanhowarthdev/Roam-Control) |
+| Rush Hours | `com.rushhours.app` | 2.2.2 | iOS 16.4+ | 无 | [ekomlenovic/rush_hour_ios_android](https://github.com/ekomlenovic/rush_hour_ios_android) |
+| SceneBox | `app.scenebox.SceneBox` | 1.0.4 | iOS 18.0+ | 无 | [donbytyqi/scenebox](https://github.com/donbytyqi/scenebox) |
+| SideStore | `com.SideStore.SideStore` | 0.7.0-20260911.328+6032424a | iOS 15.0+ | 无 | [SideStore/SideStore](https://github.com/SideStore/SideStore) |
+| Silverphase | `com.silverphase.editor` | 1.1.1 | iOS 18.0+ | 无 | [akinal5765-byte/Silverphase](https://github.com/akinal5765-byte/Silverphase) |
+| StikDebug | `com.stik.stikdebug` | 3.2.2 | iOS 17.4+ | 无 | [StikDebug/StikDebug](https://github.com/StikDebug/StikDebug) |
 | Swipt | `io.nekohasekai.swipt` | 0.1.0 | iOS 16.4+ | 无 | [swipt-automation/swipt](https://github.com/swipt-automation/swipt) |
+| TiebaPure | `dev.infinityf4p.tiebapure` | 1.4.15 | iOS 16.4+ | 无 | [infinityf4p/TiebaPure-iOS](https://github.com/infinityf4p/TiebaPure-iOS) |
+| Tsumiru | `com.suwayomi.tachideskSorayomi` | 1.6.6 | iOS 15.0+ | 无 | [Suwayomi/Suwayomi-Tsumiru](https://github.com/Suwayomi/Suwayomi-Tsumiru) |
+| UTM | `com.utmapp.UTM` | 5.0.9 | iOS 15.0+ | 无 | [utmapp/UTM](https://github.com/utmapp/UTM) |
 | Venera Prime | `com.github.wgh136.venera.prime` | 2.8.2 | iOS 14.0+ | 无 | [venera-app/venera-prime](https://github.com/venera-app/venera-prime) |
 | Venera-SSR | `com.github.kiastr.venera-ssr` | 2.1.5 | iOS 14.0+ | 无 | [Kiastr/Venera-SSR](https://github.com/Kiastr/Venera-SSR) |
 | VeneraNext | `com.github.cyrilpeng.veneranext` | 1.19.0 | iOS 14.0+ | 无 | [CyrilPeng/Venera-Next](https://github.com/CyrilPeng/Venera-Next) |
 | VeneraX | `io.github.kyosee.venera` | 3.0.3 | iOS 15.1+ | 无 | [Kyosee/VeneraX](https://github.com/Kyosee/VeneraX) |
+| YouProEXTRA | `com.google.ios.youtube` | 21.33.6 | iOS 16.0+ | 无 | [mrdrvt99/YouProEXTRA](https://github.com/mrdrvt99/YouProEXTRA) |
+| ZhihuMinusMinus | `com.huamurui.ZhihuMinusMinus` | 0.10.1 | iOS 16.4+ | 无 | [huamurui/zhihu-minus-minus](https://github.com/huamurui/zhihu-minus-minus) |
 | 大富翁4重制版 | `pro.areu.rich4` | 1.3.0 | iOS 15.0+ | 无 | [iam567/rich4-renew-app](https://github.com/iam567/rich4-renew-app) |
 | 真果鉴 | `com.yingshib.xg` | 2.0.6 | iOS 15.5+ | 无 | [Xanerix/guoapp](https://github.com/Xanerix/guoapp) |
 <!-- apps:end -->
