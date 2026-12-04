@@ -49,7 +49,7 @@
 | Iridium | 0.2.0 | 无 | 无预发布 |
 | iTorrent | 2.3.0 | v1.9-pre (2023-12-12) | 不收：未启用 nightly 轨道 |
 | Kazumi | 2.4.7 | 无 | 无预发布 |
-| Kazumi-Swift | 3.1.4 | 无 | 无预发布 |
+| Kazumi-Swift | 3.1.5 | 无 | 无预发布 |
 | KMusic | 2.3.0 | 无 | 无预发布 |
 | Kumone | 0.3.38 | 无 | 无预发布 |
 | LightNovelShelf | 1.13.3 | 无 | 无预发布 |
@@ -89,7 +89,7 @@
 | Venera Prime | 2.8.2 | 无 | 无预发布 |
 | Venera-SSR | 2.1.5 | 无 | 无预发布 |
 | VeneraNext | 1.19.0 | v1.18.4-rc.3 (2026-11-16) | 不收：未启用 nightly 轨道 |
-| VeneraX | 3.0.3 | v3.0.4-beta.2 (2026-11-30) | 不收：该预发布没有 iOS 包 |
+| VeneraX | 3.0.4 | v3.0.4-beta.2 (2026-11-30) | 不收：该预发布没有 iOS 包 |
 | YouProEXTRA | 21.47.6 | 无 | 无预发布 |
 | ZhihuMinusMinus | 0.10.1 | v0.9.6 (2026-10-30) | 不收：未启用 nightly 轨道 |
 | 大富翁4重制版 | 1.3.0 | 无 | 无预发布 |

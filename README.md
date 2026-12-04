@@ -58,7 +58,7 @@
 | Iridium | `software.iridium` | 0.2.0 | iOS 18.0+ | 无 | [intraducine/iridium](https://github.com/intraducine/iridium) |
 | iTorrent | `com.xitrix.iTorrent2` | 2.3.0 | iOS 16.0+ | 无 | [XITRIX/iTorrent](https://github.com/XITRIX/iTorrent) |
 | Kazumi | `com.example.kazumi` | 2.4.7 | iOS 15.0+ | 无 | [Predidit/Kazumi](https://github.com/Predidit/Kazumi) |
-| Kazumi-Swift | `com.linkpass.kazumi` | 3.1.4 | iOS 26.0+ | 无 | [LinkPass888/Kazumi-Swift](https://github.com/LinkPass888/Kazumi-Swift) |
+| Kazumi-Swift | `com.linkpass.kazumi` | 3.1.5 | iOS 26.0+ | 无 | [LinkPass888/Kazumi-Swift](https://github.com/LinkPass888/Kazumi-Swift) |
 | KMusic | `com.macxk.KMusic` | 2.3.0 | iOS 14.0+ | 无 | [Mac-XK/KMusic](https://github.com/Mac-XK/KMusic) |
 | Kumone | `sb.moe.kumone-ios` | 0.3.38 | iOS 16.0+ | 无 | [missuo/kumone](https://github.com/missuo/kumone) |
 | LightNovelShelf | `app.lightnovel.shelf` | 1.13.3 | iOS 15.0+ | 无 | [LightNovelShelf/Flutter](https://github.com/LightNovelShelf/Flutter) |
@@ -98,7 +98,7 @@
 | Venera Prime | `com.github.wgh136.venera.prime` | 2.8.2 | iOS 14.0+ | 无 | [venera-app/venera-prime](https://github.com/venera-app/venera-prime) |
 | Venera-SSR | `com.github.kiastr.venera-ssr` | 2.1.5 | iOS 14.0+ | 无 | [Kiastr/Venera-SSR](https://github.com/Kiastr/Venera-SSR) |
 | VeneraNext | `com.github.cyrilpeng.veneranext` | 1.19.0 | iOS 14.0+ | 无 | [CyrilPeng/Venera-Next](https://github.com/CyrilPeng/Venera-Next) |
-| VeneraX | `io.github.kyosee.venera` | 3.0.3 | iOS 15.1+ | 无 | [Kyosee/VeneraX](https://github.com/Kyosee/VeneraX) |
+| VeneraX | `io.github.kyosee.venera` | 3.0.4 | iOS 15.1+ | 无 | [Kyosee/VeneraX](https://github.com/Kyosee/VeneraX) |
 | YouProEXTRA | `com.google.ios.youtube` | 21.47.6 | iOS 17.0+ | 无 | [mrdrvt99/YouProEXTRA](https://github.com/mrdrvt99/YouProEXTRA) |
 | ZhihuMinusMinus | `com.huamurui.ZhihuMinusMinus` | 0.10.1 | iOS 16.4+ | 无 | [huamurui/zhihu-minus-minus](https://github.com/huamurui/zhihu-minus-minus) |
 | 大富翁4重制版 | `pro.areu.rich4` | 1.3.0 | iOS 15.0+ | 无 | [iam567/rich4-renew-app](https://github.com/iam567/rich4-renew-app) |
