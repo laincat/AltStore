@@ -10,7 +10,7 @@ import urllib.parse
 
 TRACKS = {"stable", "alpha", "nightly", "local", "unknown"}
 CRITICAL = ("version", "date", "downloadURL", "size", "minOSVersion", "buildVersion",
-            "buildNumber", "releaseTag", "source", "publishedAt")
+            "buildNumber", "releaseTag", "source", "publishedAt", "buildDate")
 
 
 def text(value):
@@ -60,6 +60,12 @@ def validate(src, min_apps=1):
             datetime.date.fromisoformat(v["date"])
         except (ValueError, TypeError):
             fail(where, "invalid calendar date")
+        if "buildDate" in v:
+            try:
+                if datetime.date.fromisoformat(v["buildDate"]).isoformat() != v["buildDate"]:
+                    raise ValueError()
+            except (ValueError, TypeError):
+                fail(where, "invalid build date")
         if "publishedAt" in v:
             try:
                 stamp = datetime.datetime.fromisoformat(v["publishedAt"].replace("Z", "+00:00"))
@@ -137,7 +143,7 @@ def validate(src, min_apps=1):
         if not errors:
             from build_source import sort_versions
             if valid_flat != sort_versions(valid_flat):
-                fail(where, "versions are not ordered by timestamp/version/build")
+                fail(where, "versions are not ordered by version/build evidence")
         if "beta" in a and type(a["beta"]) is not bool:
             fail(where, "beta must be boolean")
         if valid_flat:

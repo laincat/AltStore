@@ -141,12 +141,18 @@ class NetworkTests(unittest.TestCase):
             b.retry_transient(always, attempts=3, sleep=lambda _s: None)
         self.assertEqual(len(calls), 3)
 
+    def test_range_retries_an_interrupted_body(self):
+        short = Response(b'ab', Content_Range='bytes 2-4/10')
+        full = Response(b'abc', Content_Range='bytes 2-4/10')
+        with patch.object(b, 'open_url', side_effect=[short, full]):
+            data = b.retry_transient(lambda: b.fetch('https://github.com/a', 2, 4)[0], delays=())
+        self.assertEqual(data, b'abc')
+
     def test_range_rejects_wrong_status_bounds_and_body(self):
         responses = [Response(b'abc', status=200, Content_Range='bytes 2-4/10'),
                      Response(b'abc', Content_Range='bytes 0-2/10'),
                      Response(b'abc', Content_Range='bytes 2-4/*'),
                      Response(b'abc', Content_Range='bytes 2-4/4'),
-                     Response(b'ab', Content_Range='bytes 2-4/10'),
                      Response(b'abcd', Content_Range='bytes 2-4/10'),
                      Response(b'abc', Content_Range='bytes 2-4/10', Content_Encoding='gzip'),
                      Response(b'abc', Content_Range=f'bytes 2-4/{b.MAX_IPA+1}')]
@@ -259,18 +265,53 @@ class CacheAndOrderingTests(unittest.TestCase):
             self.assertEqual(probe.call_count, 2)
             save.assert_not_called()
 
-    def test_full_timestamp_and_build_sort(self):
-        early = {'version': '1', 'date': '2026-10-01', 'publishedAt': '2026-10-01T01:00:00Z', 'buildVersion': '99'}
-        late = dict(early, publishedAt='2026-10-01T02:00:00Z', buildVersion='2')
-        self.assertEqual(b.sort_versions([early, late]), [late, early])
-        self.assertEqual(b.sort_versions([dict(early, buildVersion='2'), early])[0], early)
+    def test_package_version_and_build_precede_publication_order(self):
+        version = {'version': '2.3.4.10', 'buildVersion': '99.1.2.10', 'publishedAt': '2026-10-01T01:00:00Z'}
+        late = dict(version, version='2.3.4.9', buildVersion='999', publishedAt='2026-10-01T02:00:00Z')
+        lower_build = dict(version, buildVersion='99.1.2.9', publishedAt=late['publishedAt'])
+        self.assertEqual(b.sort_versions([late, lower_build, version]), [version, lower_build, late])
+        beta = dict(version, version='5.0.0b6')
+        later_beta = dict(beta, version='5.0.0-beta.10', buildVersion='1')
+        final = dict(beta, version='5.0.0', buildVersion='1')
+        self.assertEqual(b.sort_versions([beta, later_beta, final]), [final, later_beta, beta])
 
-    def test_collect_sorts_api_records(self):
-        asset = {'name': 'a.ipa'}
-        old = {'published_at': '2026-01-01T00:00:00Z', 'assets': [asset]}
-        new = dict(old, published_at='2026-02-01T00:00:00Z')
-        stable, _ = b.collect([old, new], {'asset': lambda _: True}, 1)
-        self.assertEqual(stable[0][0], new)
+    def test_dated_and_opaque_versions_use_build_date_evidence(self):
+        numeric = {'version': '4.9', 'buildVersion': '5', 'buildDate': '2026-11-01'}
+        dated = {'version': '2026.11.03', 'buildVersion': '1', 'date': '2026-11-01'}
+        opaque = {'version': 'ci-build-1b8f3', 'buildVersion': 'hash42', 'buildDate': '2026-11-04'}
+        unknown = dict(opaque, buildDate=None, publishedAt='2026-12-01T01:00:00Z')
+        self.assertEqual(b.sort_versions([numeric, opaque, dated]), [opaque, dated, numeric])
+        self.assertEqual(b.sort_versions([numeric, unknown]), [numeric, unknown])
+        self.assertEqual(b.sort_versions([numeric, dict(dated, version='2026.99.99')])[0], numeric)
+        revision = dict(dated, version='2026.11.03.1', buildVersion='8')
+        rebuild = dict(revision, buildVersion='12')
+        self.assertEqual(b.sort_versions([revision, rebuild]), [rebuild, revision])
+        mixed = [numeric, dated, opaque, revision, unknown, rebuild]
+        self.assertEqual(b.sort_versions(b.sort_versions(mixed)), b.sort_versions(mixed))
+
+    def test_nightly_dates_and_build_times_with_constant_build_number(self):
+        old = {'version': '2.6.1-nightly.20261202.0547', 'buildVersion': '261'}
+        latest = dict(old, version='2.6.1-nightly.20261202.0601')
+        previous_day = dict(old, version='2.6.1-nightly.20261201.2359')
+        self.assertEqual(b.sort_versions([old, previous_day, latest]), [latest, old, previous_day])
+        sidestore = dict(old, version='0.7.0-20261027.1507+cd260851')
+        self.assertEqual(b.build_date(sidestore), '2026-10-27')
+
+    def test_collect_keeps_all_matching_uploaded_ipas_in_the_configured_track(self):
+        def asset(name, state='uploaded'):
+            return {'name': name, 'state': state, 'browser_download_url': 'https://example.com/' + name}
+
+        first, second = asset('a.ipa'), asset('b.ipa')
+        old = {'published_at': '2026-01-01T00:00:00Z', 'assets': [first]}
+        new = dict(old, published_at='2026-02-01T00:00:00Z', assets=[
+            asset('App.tipa'), asset('missing.ipa', 'starter'), first, second,
+        ])
+        beta = dict(new, prerelease=True, assets=[second])
+        draft = dict(new, draft=True)
+        cfg = {'asset': lambda _: True}
+        self.assertEqual(b.collect([old, new, beta, draft], cfg), ([(new, first), (new, second), (old, first)], []))
+        self.assertEqual(b.collect([beta], dict(cfg, nightly=True)), ([], [(beta, second)]))
+        self.assertEqual(b.collect([beta], dict(cfg, prereleaseAsStable=True)), ([(beta, second)], []))
 
     def test_release_cache_preserves_identity_timestamp(self):
         r = {'tag': 'v1', 'pre': False, 'draft': False, 'date': '2026-10-01',
@@ -279,6 +320,82 @@ class CacheAndOrderingTests(unittest.TestCase):
         converted = b.normalize_cached(r)
         self.assertEqual(converted['published_at'], r['published_at'])
         self.assertEqual(converted['assets'][0]['id'], 1)
+
+
+class BuildSelectionTests(unittest.TestCase):
+    @staticmethod
+    def release(tag, date, assets, **fields):
+        return dict(fields, tag_name=tag, published_at=date + 'T00:00:00Z', assets=[
+            {'name': name + '.ipa', 'browser_download_url': f'https://example.com/{tag}/{name}.ipa'}
+            for name in assets
+        ])
+
+    @staticmethod
+    def metadata(version, build, bundle='test.app', min_os='15.0'):
+        return {'version': version, 'buildVersion': build, 'bundleIdentifier': bundle,
+                'minOSVersion': min_os, 'size': 100}
+
+    def generate(self, records, metadata, previous=None, per_app=1, **settings):
+        cfg = dict(settings, name='Test', repo='test/app', asset=lambda _: True,
+                   developerName='Test', subtitle='Test', description='Test', tintColor='#123456', category='books')
+
+        def probe(url, *_args, **_kwargs):
+            result = metadata[url.rsplit('/', 1)[-1]]
+            if isinstance(result, Exception):
+                raise result
+            return result
+
+        with (patch.object(b, 'APPS', [cfg]), patch.object(b, 'get_releases', return_value=records),
+              patch.object(b, 'load_previous', return_value={'test/app': previous} if previous else {}),
+              patch.object(b, 'probe_cached', side_effect=probe)):
+            source, carried = b.build(prev_path='previous.json', per_app=per_app)
+        self.assertEqual(v.validate(source), [])
+        return source['apps'][0], carried
+
+    def test_youproextra_higher_version_published_first_and_ios16_compatibility(self):
+        compat = self.release('youproextra-ipa2', '2026-11-23', ['ios16'])
+        newer = self.release('youproextra-ipa3', '2026-11-23', ['wrong-bundle', 'ios17'])
+        compat['published_at'] = '2026-11-23T00:34:29Z'
+        newer['published_at'] = '2026-11-23T00:20:10Z'
+        meta = {'ios16.ipa': self.metadata('21.33.6', '21.33.6', min_os='16.0'),
+                'wrong-bundle.ipa': self.metadata('90.0', '90.0', bundle='another.app'),
+                'ios17.ipa': self.metadata('21.47.6', '21.47.6', min_os='17.0')}
+        app, _ = self.generate([newer, compat], meta, bundleIdentifier='test.app', compatTag=compat['tag_name'])
+        self.assertEqual([v['releaseTag'] for v in app['versions']], ['youproextra-ipa3', 'youproextra-ipa2'])
+        self.assertEqual([v['minOSVersion'] for v in app['releaseChannels'][0]['releases']], ['17.0', '16.0'])
+        self.assertEqual(app['version'], '21.47.6')
+
+    def test_enabled_beta_ranks_valid_assets_without_changing_stable_head(self):
+        stable = self.release('stable', '2026-11-11', ['stable', 'lower-build'])
+        beta = self.release('nightly-20261109', '2026-11-09', ['bad', 'nightly'], prerelease=True)
+        broken = self.release('bad-nightly', '2026-11-12', ['bad'], prerelease=True)
+        meta = {'stable.ipa': self.metadata('2.0', '3'), 'lower-build.ipa': self.metadata('2.0', '1'),
+                'nightly.ipa': self.metadata('2.1', '1'), 'bad.ipa': ValueError('not a usable iOS package')}
+        app, _ = self.generate([stable, beta, broken], meta, nightly=True, per_app=2)
+        self.assertEqual([r['version'] for r in app['versions']], ['2.1', '2.0'])
+        self.assertEqual(app['version'], '2.0')
+        self.assertTrue(app['beta'])
+        app, _ = self.generate([stable, beta, broken], meta)
+        self.assertEqual(app['version'], '2.0')
+        self.assertNotIn('beta', app)
+
+    def test_explicit_build_date_beats_release_page_timestamps(self):
+        old = self.release('edited', '2026-11-30', ['old'], body='- Build Date: 2026-11-20')
+        new = self.release('new', '2026-11-27', ['new'], body='- Build Date: 2026-11-27')
+        old['updated_at'] = '2026-12-01T00:00:00Z'
+        app, _ = self.generate([old, new], {key: self.metadata('1.3.3', '42') for key in ('old.ipa', 'new.ipa')})
+        self.assertEqual(app['versions'][0]['buildDate'], '2026-11-27')
+        self.assertEqual(app['versions'][0]['releaseTag'], 'new')
+
+    def test_transient_loss_of_current_asset_does_not_roll_back(self):
+        current = self.release('current', '2026-11-29', ['current'])
+        old = self.release('old', '2026-11-30', ['old'])
+        meta = {'current.ipa': self.metadata('3.0', '5'), 'old.ipa': self.metadata('2.9', '99')}
+        previous, _ = self.generate([current, old], meta)
+        meta['current.ipa'] = TimeoutError('temporary range failure')
+        app, carried = self.generate([current, old], meta, previous=previous)
+        self.assertEqual(app, previous)
+        self.assertEqual(carried, ['Test'])
 
 
 class SchemaTests(unittest.TestCase):
@@ -294,7 +411,7 @@ class SchemaTests(unittest.TestCase):
         self.source = {'name': 'Test', 'identifier': 'test.source', 'apps': [app]}
 
     def test_current_source_valid(self):
-        source = json.loads((Path(__file__).resolve().parents[1] / 'apps.json').read_text())
+        source = json.loads((Path(__file__).resolve().parents[1] / 'apps.json').read_text(encoding='utf-8'))
         self.assertEqual(v.validate(source, 9), [])
 
     def test_required_release_fields(self):
@@ -336,7 +453,7 @@ class SchemaTests(unittest.TestCase):
     def test_beta_first_gets_badge(self):
         app = self.source['apps'][0]
         beta = app['releaseChannels'][1]['releases'][0]
-        beta['date'] = '2099-01-01'
+        beta['version'] = '6.4.0'
         app['versions'] = b.sort_versions([copy.deepcopy(r) for c in app['releaseChannels'] for r in c['releases']])
         app['beta'] = True
         self.assertEqual(v.validate(self.source), [])
