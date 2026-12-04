@@ -4676,6 +4676,26 @@
   ],
   "Kyosee/VeneraX": [
     {
+      "tag": "v3.0.4",
+      "name": "v3.0.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T09:31:52Z",
+      "body": "## 下载安装 / Downloads\n\n**手动安装或更新请从下表选择完整安装包。** 不确定 Android 架构时请选择通用 APK。\n**For manual installs or updates, choose a full package below.** Use the universal APK if unsure of your Android architecture.\n\n> `.patch` 和 `update-manifest.json` 仅供应用自动更新使用，无法直接安装，无需手动下载。\n> `.patch` files and `update-manifest.json` are for in-app updates only. They cannot be installed manually.\n\n| 平台 / Platform | 安装包 / Package | 其他版本 / Alternatives |\n| --- | --- | --- |\n| Android | [通用 APK / Universal](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4/VeneraX-3.0.4.apk) | [ARM64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4/VeneraX-3.0.4-arm64-v8a.apk) · [ARMv7](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4/VeneraX-3.0.4-armeabi-v7a.apk) · [x86_64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4/VeneraX-3.0.4-x86_64.apk) |\n| Windows | [安装版 / Installer](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4/VeneraX-3.0.4-windows-installer.exe) | [便携版 / Portable ZIP](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4/VeneraX-3.0.4-windows.zip) |\n| macOS | [DMG](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4/VeneraX-3.0.4%2B270.dmg) | — |\n| iOS | [未签名 IPA / Unsigned](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4/VeneraX-ios-3.0.4%2B270.ipa) | — |\n| Linux | [AppImage x86_64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4/VeneraX-3.0.4-x86_64.AppImage) · [AppImage ARM64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4/VeneraX-3.0.4-aarch64.AppImage) | [Debian x86_64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4/VeneraX-3.0.4-amd64.deb) · [Debian ARM64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4/VeneraX-3.0.4-arm64.deb) · [Arch x86_64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4/VeneraX-3.0.4-270-x86_64.pkg.tar.zst) |\n| HarmonyOS | [ARM64 真机 / Unsigned HAP](https://github.com/Kyosee/VeneraX/releases/download/v3.0.4/VeneraX-3.0.4%2B270-harmonyos-unsign",
+      "ipas": [
+        {
+          "name": "VeneraX-ios-3.0.4+270.ipa",
+          "size": 41036114,
+          "url": "https://github.com/Kyosee/VeneraX/releases/download/v3.0.4/VeneraX-ios-3.0.4%2B270.ipa",
+          "id": 831431086,
+          "updated_at": "2026-12-04T09:31:45Z",
+          "digest": "sha256:1ceb20247bdc83475dfbe16847be205307c29442a34645e7730eda7f2be68eb5",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v3.0.4-beta.2",
       "name": "v3.0.4 Beta 2 (Android & Windows)",
       "pre": true,
@@ -4991,26 +5011,6 @@
           "id": 587181051,
           "updated_at": "2026-09-25T00:45:00Z",
           "digest": "sha256:2f297389b279b4346383364491f385356ed652d9278b41aee3ec627e380b0d3a",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v2.3.3",
-      "name": "v2.3.3",
-      "pre": false,
-      "draft": false,
-      "date": "2026-09-19",
-      "published_at": "2026-09-19T02:21:56Z",
-      "body": "> **Language / 语言**: [English](https://github.com/Kyosee/VeneraX/blob/v2.3.3/release-notes/v2.3.3.en.md) · [简体中文](https://github.com/Kyosee/VeneraX/blob/v2.3.3/release-notes/v2.3.3.zh-CN.md)\n\n## What's Changed\n\n### Added\n- Editable translation prompt\n- Batch actions for collections\n- Page count display on comic tiles\n- Visual indicator for comics already in a collection\n- Reading orientation toggle in reader\n\n### Changed\n- Moved reader overflow menu to the top bar for better accessibility\n- Folded rare reader actions into a menu to reduce clutter\n- Improved collection browsing experience\n\n### Fixed\n- AVIF images now fall back to WebP when decode fails\n- Type safety guards for episode loading responses\n- Deleted history records no longer reappear after background writes\n- Tag chips in search no longer crash when viewing collections\n- Local comics now correctly resume from last reading position\n\n**Full Changelog**: https://github.com/Kyosee/VeneraX/compare/v2.3.2...v2.3.3\n",
-      "ipas": [
-        {
-          "name": "VeneraX-ios-2.3.3+246.ipa",
-          "size": 35492246,
-          "url": "https://github.com/Kyosee/VeneraX/releases/download/v2.3.3/VeneraX-ios-2.3.3%2B246.ipa",
-          "id": 573896938,
-          "updated_at": "2026-09-19T02:21:51Z",
-          "digest": "sha256:a4986a909cad7ae55b54887435f1754aff11e98a6cd0b5c4e856c1d9a092e074",
           "state": "uploaded"
         }
       ]
@@ -16362,6 +16362,26 @@
     }
   ],
   "LinkPass888/Kazumi-Swift": [
+    {
+      "tag": "v3.1.5",
+      "name": "v3.1.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T08:50:01Z",
+      "body": "\n### 新增\n\n- Mac Catalyst 新增 Intel 版（`x86_64`）安装包，与 Apple Silicon 版分别打包，发版时两个 dmg 都提供\n\n### 优化\n\n- 搜索页改用系统导航栏搜索，区分草稿和已提交查询；清空搜索、结果保留和搜索控制行为一并调整\n- 以图搜番按链接实际响应内容校验，区分无法读取、图片过大和请求受限等失败原因，并补齐繁体中文文案\n- 下载列表把行尾操作收进同一处：下载中显示圆形进度环，点一下暂停，暂停后变回继续，已下载时这里改为播放按钮；同一集不会再重复入队\n- 设置备份编码和临时文件写入移至后台，文件面板默认从「下载」打开；修复导出卡住问题\n- 为播放器时间标签、详情页放送时刻、规则仓库预览和下载行预留空间，减少内容加载后的跳动；推荐页键盘弹出时轮播不再被压缩\n- 收藏页分类与排序选择器改为内嵌显示\n\n### 已知问题\n\n- 部分番剧的详情页侧滑退出无法打断。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n\n**安装：** 在 AltStore / SideStore / Feather 中添加软件源 `https://linkpass888.github.io/Sideload/source.json`，即可直接安装与更新，无需手动下载 IPA。入口页 <https://linkpass888.github.io/Sideload/>\n\n",
+      "ipas": [
+        {
+          "name": "Kazumi_ios_v3.1.5_no_sign.ipa",
+          "size": 21607361,
+          "url": "https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.1.5/Kazumi_ios_v3.1.5_no_sign.ipa",
+          "id": 831285025,
+          "updated_at": "2026-12-04T08:50:01Z",
+          "digest": "sha256:d0e2a4bcf1dc8b495a4a912ee7474bd7e82a2f6d25ab673078602f82100f5a7d",
+          "state": "uploaded"
+        }
+      ]
+    },
     {
       "tag": "v3.1.4",
       "name": "v3.1.4",
