@@ -674,16 +674,16 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.3.1",
-              "date": "2026-12-03",
-              "publishedAt": "2026-12-03T00:00:00Z",
-              "buildVersion": "2030101",
-              "buildNumber": "2030101",
+              "version": "2.3.2",
+              "date": "2026-12-04",
+              "publishedAt": "2026-12-04T00:00:00Z",
+              "buildVersion": "2030201",
+              "buildNumber": "2030201",
               "localizedDescription": "上游未填写本版更新说明，可到项目发布页查看。",
-              "downloadURL": "https://dl.javrocket.top/v2.3.1/AvPlay-2.3.1.ipa",
-              "size": 23322290,
+              "downloadURL": "https://dl.javrocket.top/v2.3.2/AvPlay-2.3.2.ipa",
+              "size": 23318678,
               "minOSVersion": "15.3",
-              "releaseTag": "v2.3.1",
+              "releaseTag": "v2.3.2",
               "source": "https://javrocket.top"
             }
           ]
@@ -691,24 +691,24 @@
       ],
       "versions": [
         {
-          "version": "2.3.1",
-          "date": "2026-12-03",
-          "publishedAt": "2026-12-03T00:00:00Z",
-          "buildVersion": "2030101",
-          "buildNumber": "2030101",
+          "version": "2.3.2",
+          "date": "2026-12-04",
+          "publishedAt": "2026-12-04T00:00:00Z",
+          "buildVersion": "2030201",
+          "buildNumber": "2030201",
           "localizedDescription": "上游未填写本版更新说明，可到项目发布页查看。",
-          "downloadURL": "https://dl.javrocket.top/v2.3.1/AvPlay-2.3.1.ipa",
-          "size": 23322290,
+          "downloadURL": "https://dl.javrocket.top/v2.3.2/AvPlay-2.3.2.ipa",
+          "size": 23318678,
           "minOSVersion": "15.3",
-          "releaseTag": "v2.3.1",
+          "releaseTag": "v2.3.2",
           "source": "https://javrocket.top"
         }
       ],
-      "version": "2.3.1",
-      "versionDate": "2026-12-03",
+      "version": "2.3.2",
+      "versionDate": "2026-12-04",
       "versionDescription": "上游未填写本版更新说明，可到项目发布页查看。",
-      "downloadURL": "https://dl.javrocket.top/v2.3.1/AvPlay-2.3.1.ipa",
-      "size": 23322290,
+      "downloadURL": "https://dl.javrocket.top/v2.3.2/AvPlay-2.3.2.ipa",
+      "size": 23318678,
       "minOSVersion": "15.3"
     },
     {
@@ -1536,7 +1536,7 @@
       "developerName": "zxsos",
       "subtitle": "沉浸式竖屏播放",
       "localizedDescription": "第三方客户端（Rust + Tauri 2），沉浸式竖屏播放，界面采用 Fluent 设计。上游仅提供未签名的 iOS 安装包，需自行用 Apple ID 签名安装（TrollStore 可直接导入）。\n\n上游协议为 PolyForm Noncommercial 1.0.0，仅限个人学习与非商业用途，禁止商业使用。项目主页：https://github.com/zxsos/HGhubX",
-      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.3.1/src-tauri/icons/ios/AppIcon-512@2x.png",
+      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.4.0/src-tauri/icons/ios/AppIcon-512@2x.png",
       "tintColor": "#38BDF8",
       "category": "entertainment",
       "appPermissions": {
@@ -1548,41 +1548,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "3.3.1",
-              "date": "2026-12-02",
-              "publishedAt": "2026-12-02T02:53:45Z",
-              "buildVersion": "3.3.1",
-              "buildNumber": "3.3.1",
-              "localizedDescription": "HGhubX v3.3.1\n\n本版本新增并完善桌面／Android 应用内更新下载与安装能力，接入源声明的通用备选封面回退，改进 MacCMS 订阅接口报错与包装地址兼容，并统一 v1 视频源开发工具包与清理反馈入口。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版。\n新增与优化\n1. 自动检查与桌面／Android 应用内更新（#363、#367）：发现正式版更新时在「设置 → 更新与关于」提示，不打断播放；桌面安装版（Windows NSIS、macOS、Linux DEB／RPM）与 Android 按平台架构校验安装包后交由系统安装，Windows 便携版及 iOS／HarmonyOS 自签包维持原有安装方式。\n2. 通用多图床备选封面回退（#369、#370）：视频源可在列表、详情、排行、帖子与专题返回可选 cover_fallbacks；主封面加载失败时自动依次尝试备选地址，全部失败再回退「HG」占位，客户端不硬编码任何站点域名。\n3. 统一 v1 视频源插件开发工具包（#368）：在 sdk/source-plugin/v1、docs/source-plugins/ 与 scripts/pack-source.mjs 统一 v1 接口类型、文档及预检／验签流程。\n4. 调整反馈入口（#366）：移除应用内 TG 反馈群链接，「导入视频源」保留 GitHub Issues 入口，「关于 HGhubX」保留项目仓库入口。\n修复\n1. 媒体空响应未在解密前拒绝（#369、#370）：媒体代理在判定／解密前拒绝上游 2x…",
-              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.3.1/HGhubX_3.3.1_ios.ipa",
-              "size": 5353722,
+              "version": "3.4.0",
+              "date": "2026-12-04",
+              "publishedAt": "2026-12-04T18:09:06Z",
+              "buildVersion": "3.4.0",
+              "buildNumber": "3.4.0",
+              "localizedDescription": "HGhubX v3.4.0\n\n本版引入可自定义的 Android 自适应播放轮盘、首页长按快捷切源、MP4 直链分段播放与跨源媒体 403 自动恢复，并全面加固多端容错边界、冷启动线路同步、iPhone Duo 折叠交互与发布产物校验。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 tv-v3.4.0 发布）。\n新增与优化\n1. Android 自适应播放轮盘与 3.3.1 回退开关（#398）：长按画面呼出可自定义动作扇区的玻璃轮盘，支持屏幕边缘／角落自适应贴边扇形、连续滑控、横竖屏联动与分界抓手调节；在「设置 → 播放 → 播放控件」支持关闭轮盘恢复 3.3.1 经典长按倍速，并可独立管理画面按钮显示。\n2. 多端首页快捷切源：移动端长按底栏「首页」、桌面端长按或右键侧栏「首页」（及键盘菜单键）可直接呼出「切换视频源」浮层一键切源，底部保留「管理视频源」直达设置。\n3. Android 外部 JSON 文件导入与源管理增强（#377、#391、#392）：支持直接从系统文件管理器或分享面板用 HGhubX 打开 JSON 视频源；应用内选文件免二次确认直接导入，在「设置 → 视频源」导入或切源后保留设置页不跳回主页；新增单源分享口令复制、按检测状态筛选与「清理未通过」批量清理。\n4. 长滚动页快速回顶／置底按钮与日志上限清理：为首页发现、分类、标签、专题、搜索、帖子、排行、关注、个人与设置等长列表补齐图标式回顶／置底按钮；在「设置 → 诊断与日志」支持设置日志体积上限与一键清理。\n5. 收藏…",
+              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.4.0/HGhubX_3.4.0_ios.ipa",
+              "size": 5519253,
               "minOSVersion": "15.0",
-              "releaseTag": "v3.3.1",
-              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.3.1"
+              "releaseTag": "v3.4.0",
+              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.4.0"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "3.3.1",
-          "date": "2026-12-02",
-          "publishedAt": "2026-12-02T02:53:45Z",
-          "buildVersion": "3.3.1",
-          "buildNumber": "3.3.1",
-          "localizedDescription": "HGhubX v3.3.1\n\n本版本新增并完善桌面／Android 应用内更新下载与安装能力，接入源声明的通用备选封面回退，改进 MacCMS 订阅接口报错与包装地址兼容，并统一 v1 视频源开发工具包与清理反馈入口。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版。\n新增与优化\n1. 自动检查与桌面／Android 应用内更新（#363、#367）：发现正式版更新时在「设置 → 更新与关于」提示，不打断播放；桌面安装版（Windows NSIS、macOS、Linux DEB／RPM）与 Android 按平台架构校验安装包后交由系统安装，Windows 便携版及 iOS／HarmonyOS 自签包维持原有安装方式。\n2. 通用多图床备选封面回退（#369、#370）：视频源可在列表、详情、排行、帖子与专题返回可选 cover_fallbacks；主封面加载失败时自动依次尝试备选地址，全部失败再回退「HG」占位，客户端不硬编码任何站点域名。\n3. 统一 v1 视频源插件开发工具包（#368）：在 sdk/source-plugin/v1、docs/source-plugins/ 与 scripts/pack-source.mjs 统一 v1 接口类型、文档及预检／验签流程。\n4. 调整反馈入口（#366）：移除应用内 TG 反馈群链接，「导入视频源」保留 GitHub Issues 入口，「关于 HGhubX」保留项目仓库入口。\n修复\n1. 媒体空响应未在解密前拒绝（#369、#370）：媒体代理在判定／解密前拒绝上游 2x…",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.3.1/HGhubX_3.3.1_ios.ipa",
-          "size": 5353722,
+          "version": "3.4.0",
+          "date": "2026-12-04",
+          "publishedAt": "2026-12-04T18:09:06Z",
+          "buildVersion": "3.4.0",
+          "buildNumber": "3.4.0",
+          "localizedDescription": "HGhubX v3.4.0\n\n本版引入可自定义的 Android 自适应播放轮盘、首页长按快捷切源、MP4 直链分段播放与跨源媒体 403 自动恢复，并全面加固多端容错边界、冷启动线路同步、iPhone Duo 折叠交互与发布产物校验。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 tv-v3.4.0 发布）。\n新增与优化\n1. Android 自适应播放轮盘与 3.3.1 回退开关（#398）：长按画面呼出可自定义动作扇区的玻璃轮盘，支持屏幕边缘／角落自适应贴边扇形、连续滑控、横竖屏联动与分界抓手调节；在「设置 → 播放 → 播放控件」支持关闭轮盘恢复 3.3.1 经典长按倍速，并可独立管理画面按钮显示。\n2. 多端首页快捷切源：移动端长按底栏「首页」、桌面端长按或右键侧栏「首页」（及键盘菜单键）可直接呼出「切换视频源」浮层一键切源，底部保留「管理视频源」直达设置。\n3. Android 外部 JSON 文件导入与源管理增强（#377、#391、#392）：支持直接从系统文件管理器或分享面板用 HGhubX 打开 JSON 视频源；应用内选文件免二次确认直接导入，在「设置 → 视频源」导入或切源后保留设置页不跳回主页；新增单源分享口令复制、按检测状态筛选与「清理未通过」批量清理。\n4. 长滚动页快速回顶／置底按钮与日志上限清理：为首页发现、分类、标签、专题、搜索、帖子、排行、关注、个人与设置等长列表补齐图标式回顶／置底按钮；在「设置 → 诊断与日志」支持设置日志体积上限与一键清理。\n5. 收藏…",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.4.0/HGhubX_3.4.0_ios.ipa",
+          "size": 5519253,
           "minOSVersion": "15.0",
-          "releaseTag": "v3.3.1",
-          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.3.1"
+          "releaseTag": "v3.4.0",
+          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.4.0"
         }
       ],
-      "version": "3.3.1",
-      "versionDate": "2026-12-02",
-      "versionDescription": "HGhubX v3.3.1\n\n本版本新增并完善桌面／Android 应用内更新下载与安装能力，接入源声明的通用备选封面回退，改进 MacCMS 订阅接口报错与包装地址兼容，并统一 v1 视频源开发工具包与清理反馈入口。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版。\n新增与优化\n1. 自动检查与桌面／Android 应用内更新（#363、#367）：发现正式版更新时在「设置 → 更新与关于」提示，不打断播放；桌面安装版（Windows NSIS、macOS、Linux DEB／RPM）与 Android 按平台架构校验安装包后交由系统安装，Windows 便携版及 iOS／HarmonyOS 自签包维持原有安装方式。\n2. 通用多图床备选封面回退（#369、#370）：视频源可在列表、详情、排行、帖子与专题返回可选 cover_fallbacks；主封面加载失败时自动依次尝试备选地址，全部失败再回退「HG」占位，客户端不硬编码任何站点域名。\n3. 统一 v1 视频源插件开发工具包（#368）：在 sdk/source-plugin/v1、docs/source-plugins/ 与 scripts/pack-source.mjs 统一 v1 接口类型、文档及预检／验签流程。\n4. 调整反馈入口（#366）：移除应用内 TG 反馈群链接，「导入视频源」保留 GitHub Issues 入口，「关于 HGhubX」保留项目仓库入口。\n修复\n1. 媒体空响应未在解密前拒绝（#369、#370）：媒体代理在判定／解密前拒绝上游 2x…",
-      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.3.1/HGhubX_3.3.1_ios.ipa",
-      "size": 5353722,
+      "version": "3.4.0",
+      "versionDate": "2026-12-04",
+      "versionDescription": "HGhubX v3.4.0\n\n本版引入可自定义的 Android 自适应播放轮盘、首页长按快捷切源、MP4 直链分段播放与跨源媒体 403 自动恢复，并全面加固多端容错边界、冷启动线路同步、iPhone Duo 折叠交互与发布产物校验。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 tv-v3.4.0 发布）。\n新增与优化\n1. Android 自适应播放轮盘与 3.3.1 回退开关（#398）：长按画面呼出可自定义动作扇区的玻璃轮盘，支持屏幕边缘／角落自适应贴边扇形、连续滑控、横竖屏联动与分界抓手调节；在「设置 → 播放 → 播放控件」支持关闭轮盘恢复 3.3.1 经典长按倍速，并可独立管理画面按钮显示。\n2. 多端首页快捷切源：移动端长按底栏「首页」、桌面端长按或右键侧栏「首页」（及键盘菜单键）可直接呼出「切换视频源」浮层一键切源，底部保留「管理视频源」直达设置。\n3. Android 外部 JSON 文件导入与源管理增强（#377、#391、#392）：支持直接从系统文件管理器或分享面板用 HGhubX 打开 JSON 视频源；应用内选文件免二次确认直接导入，在「设置 → 视频源」导入或切源后保留设置页不跳回主页；新增单源分享口令复制、按检测状态筛选与「清理未通过」批量清理。\n4. 长滚动页快速回顶／置底按钮与日志上限清理：为首页发现、分类、标签、专题、搜索、帖子、排行、关注、个人与设置等长列表补齐图标式回顶／置底按钮；在「设置 → 诊断与日志」支持设置日志体积上限与一键清理。\n5. 收藏…",
+      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.4.0/HGhubX_3.4.0_ios.ipa",
+      "size": 5519253,
       "minOSVersion": "15.0"
     },
     {
@@ -2710,17 +2710,17 @@
           "releases": [
             {
               "version": "1.3.3",
-              "date": "2026-11-27",
-              "publishedAt": "2026-11-27T07:03:46Z",
+              "date": "2026-12-04",
+              "publishedAt": "2026-12-04T13:12:49Z",
               "buildVersion": "42",
               "buildNumber": "42",
-              "localizedDescription": "MoviePilot Release\n\n- Version: 1.3.3\n- Build Date: 2026-11-27\n- Android: Signed universal APK\n- Android: Signed arm64-v8a APK\n- iOS: Unsigned IPA\n\niOS 安装说明：\n- IPA 为未签名包\n- 请使用自己的 Apple Developer 账号通过 AltStore、Sideloadly 或 Xcode 进行签名安装\nWhat's Changed\n* fix(push): iOS 设置 JPush Alias 报 6002 超时且提示原始异常串 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/166\n* feat: 适配 Vue 插件（PVE 守护神 / 爱快路由 / 豆瓣档案 / 夸克网盘 / 随机图床） by @xijin285 in https://github.com/singleton-altman/MoviePilotLite/pull/167\n* feat(media_detail): 豆瓣评论与详情页 UI 优化 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/169\n* feat(media_detail): 完善豆瓣评论列表 by @singleton-altman in https://gi…",
-              "downloadURL": "https://github.com/singleton-altman/MoviePilotLite/releases/download/release-v1.3.3-2026-11-27/ios-v1.3.3-2026-11-27.ipa",
-              "size": 37758539,
+              "localizedDescription": "MoviePilot Release\n\n- Version: 1.3.3\n- Build Date: 2026-12-04\n- Android: Signed universal APK\n- Android: Signed arm64-v8a APK\n- iOS: Unsigned IPA\n\niOS 安装说明：\n- IPA 为未签名包\n- 请使用自己的 Apple Developer 账号通过 AltStore、Sideloadly 或 Xcode 进行签名安装\nWhat's Changed\n* fix(push): iOS 设置 JPush Alias 报 6002 超时且提示原始异常串 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/166\n* feat: 适配 Vue 插件（PVE 守护神 / 爱快路由 / 豆瓣档案 / 夸克网盘 / 随机图床） by @xijin285 in https://github.com/singleton-altman/MoviePilotLite/pull/167\n* feat(media_detail): 豆瓣评论与详情页 UI 优化 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/169\n* feat(media_detail): 完善豆瓣评论列表 by @singleton-altman in https://gi…",
+              "downloadURL": "https://github.com/singleton-altman/MoviePilotLite/releases/download/release-v1.3.3-2026-12-04/ios-v1.3.3-2026-12-04.ipa",
+              "size": 37758545,
               "minOSVersion": "15.0",
-              "releaseTag": "release-v1.3.3-2026-11-27",
-              "source": "https://github.com/singleton-altman/MoviePilotLite/releases/tag/release-v1.3.3-2026-11-27",
-              "buildDate": "2026-11-27"
+              "releaseTag": "release-v1.3.3-2026-12-04",
+              "source": "https://github.com/singleton-altman/MoviePilotLite/releases/tag/release-v1.3.3-2026-12-04",
+              "buildDate": "2026-12-04"
             }
           ]
         }
@@ -2728,24 +2728,24 @@
       "versions": [
         {
           "version": "1.3.3",
-          "date": "2026-11-27",
-          "publishedAt": "2026-11-27T07:03:46Z",
+          "date": "2026-12-04",
+          "publishedAt": "2026-12-04T13:12:49Z",
           "buildVersion": "42",
           "buildNumber": "42",
-          "localizedDescription": "MoviePilot Release\n\n- Version: 1.3.3\n- Build Date: 2026-11-27\n- Android: Signed universal APK\n- Android: Signed arm64-v8a APK\n- iOS: Unsigned IPA\n\niOS 安装说明：\n- IPA 为未签名包\n- 请使用自己的 Apple Developer 账号通过 AltStore、Sideloadly 或 Xcode 进行签名安装\nWhat's Changed\n* fix(push): iOS 设置 JPush Alias 报 6002 超时且提示原始异常串 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/166\n* feat: 适配 Vue 插件（PVE 守护神 / 爱快路由 / 豆瓣档案 / 夸克网盘 / 随机图床） by @xijin285 in https://github.com/singleton-altman/MoviePilotLite/pull/167\n* feat(media_detail): 豆瓣评论与详情页 UI 优化 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/169\n* feat(media_detail): 完善豆瓣评论列表 by @singleton-altman in https://gi…",
-          "downloadURL": "https://github.com/singleton-altman/MoviePilotLite/releases/download/release-v1.3.3-2026-11-27/ios-v1.3.3-2026-11-27.ipa",
-          "size": 37758539,
+          "localizedDescription": "MoviePilot Release\n\n- Version: 1.3.3\n- Build Date: 2026-12-04\n- Android: Signed universal APK\n- Android: Signed arm64-v8a APK\n- iOS: Unsigned IPA\n\niOS 安装说明：\n- IPA 为未签名包\n- 请使用自己的 Apple Developer 账号通过 AltStore、Sideloadly 或 Xcode 进行签名安装\nWhat's Changed\n* fix(push): iOS 设置 JPush Alias 报 6002 超时且提示原始异常串 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/166\n* feat: 适配 Vue 插件（PVE 守护神 / 爱快路由 / 豆瓣档案 / 夸克网盘 / 随机图床） by @xijin285 in https://github.com/singleton-altman/MoviePilotLite/pull/167\n* feat(media_detail): 豆瓣评论与详情页 UI 优化 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/169\n* feat(media_detail): 完善豆瓣评论列表 by @singleton-altman in https://gi…",
+          "downloadURL": "https://github.com/singleton-altman/MoviePilotLite/releases/download/release-v1.3.3-2026-12-04/ios-v1.3.3-2026-12-04.ipa",
+          "size": 37758545,
           "minOSVersion": "15.0",
-          "releaseTag": "release-v1.3.3-2026-11-27",
-          "source": "https://github.com/singleton-altman/MoviePilotLite/releases/tag/release-v1.3.3-2026-11-27",
-          "buildDate": "2026-11-27"
+          "releaseTag": "release-v1.3.3-2026-12-04",
+          "source": "https://github.com/singleton-altman/MoviePilotLite/releases/tag/release-v1.3.3-2026-12-04",
+          "buildDate": "2026-12-04"
         }
       ],
       "version": "1.3.3",
-      "versionDate": "2026-11-27",
-      "versionDescription": "MoviePilot Release\n\n- Version: 1.3.3\n- Build Date: 2026-11-27\n- Android: Signed universal APK\n- Android: Signed arm64-v8a APK\n- iOS: Unsigned IPA\n\niOS 安装说明：\n- IPA 为未签名包\n- 请使用自己的 Apple Developer 账号通过 AltStore、Sideloadly 或 Xcode 进行签名安装\nWhat's Changed\n* fix(push): iOS 设置 JPush Alias 报 6002 超时且提示原始异常串 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/166\n* feat: 适配 Vue 插件（PVE 守护神 / 爱快路由 / 豆瓣档案 / 夸克网盘 / 随机图床） by @xijin285 in https://github.com/singleton-altman/MoviePilotLite/pull/167\n* feat(media_detail): 豆瓣评论与详情页 UI 优化 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/169\n* feat(media_detail): 完善豆瓣评论列表 by @singleton-altman in https://gi…",
-      "downloadURL": "https://github.com/singleton-altman/MoviePilotLite/releases/download/release-v1.3.3-2026-11-27/ios-v1.3.3-2026-11-27.ipa",
-      "size": 37758539,
+      "versionDate": "2026-12-04",
+      "versionDescription": "MoviePilot Release\n\n- Version: 1.3.3\n- Build Date: 2026-12-04\n- Android: Signed universal APK\n- Android: Signed arm64-v8a APK\n- iOS: Unsigned IPA\n\niOS 安装说明：\n- IPA 为未签名包\n- 请使用自己的 Apple Developer 账号通过 AltStore、Sideloadly 或 Xcode 进行签名安装\nWhat's Changed\n* fix(push): iOS 设置 JPush Alias 报 6002 超时且提示原始异常串 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/166\n* feat: 适配 Vue 插件（PVE 守护神 / 爱快路由 / 豆瓣档案 / 夸克网盘 / 随机图床） by @xijin285 in https://github.com/singleton-altman/MoviePilotLite/pull/167\n* feat(media_detail): 豆瓣评论与详情页 UI 优化 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/169\n* feat(media_detail): 完善豆瓣评论列表 by @singleton-altman in https://gi…",
+      "downloadURL": "https://github.com/singleton-altman/MoviePilotLite/releases/download/release-v1.3.3-2026-12-04/ios-v1.3.3-2026-12-04.ipa",
+      "size": 37758545,
       "minOSVersion": "15.0"
     },
     {
@@ -2864,7 +2864,7 @@
       "developerName": "ios151",
       "subtitle": "ONE·一个 原生 iOS 客户端",
       "localizedDescription": "ONE·一个 的第三方原生 iOS 客户端（SwiftUI，iOS 16+）。图文、影视点播、阅读、电台、写真、漫画，支持系统原生播放器与外部播放器、下载到「文件」App、收藏与搜索。未签名安装包来自上游 GitHub Release，需自行签名安装。\n\n上游仓库只发布安装包，不含源码。　·　项目主页：https://github.com/ios151/One-releases",
-      "iconURL": "https://raw.githubusercontent.com/ios151/One-releases/v1.7.1-22/icon.png",
+      "iconURL": "https://raw.githubusercontent.com/ios151/One-releases/v1.7.2-23/icon.png",
       "tintColor": "#007AFF",
       "category": "entertainment",
       "appPermissions": {
@@ -2876,41 +2876,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "1.7.1",
-              "date": "2026-11-04",
-              "publishedAt": "2026-11-04T16:15:28Z",
-              "buildVersion": "22",
-              "buildNumber": "22",
-              "localizedDescription": "1.7.1 (build 22)\n\n- 修复：开着系统「旋转锁定」时，视频全屏只显示半截画面\n- 改进：竖屏视频进全屏不再被强制转成横屏，全屏画面上多了「横 / 竖」小按钮，点一下就能切换\n- 新增：搜索结果里同一个合集的多期折成一行「共 N 期」，点开展开\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
-              "downloadURL": "https://github.com/ios151/One-releases/releases/download/v1.7.1-22/One-unsigned.ipa",
-              "size": 1692085,
+              "version": "1.7.2",
+              "date": "2026-12-04",
+              "publishedAt": "2026-12-04T17:49:08Z",
+              "buildVersion": "23",
+              "buildNumber": "23",
+              "localizedDescription": "1.7.2 (build 23)\n\n- 修复：同一条公告不再每次打开都弹；「有新版本」的提示也只在真有新版时才出现\n- 修复：个别 ASS 外挂字幕加载时会让 App 闪退\n- 修复：个别域名的证书出问题时，不再误报「检测到抓包」，会自动换别的域名重试\n- 改进：服务器临时抽风时更稳，重连失败不再让原本能用的页面跟着失效，也不会反复重试一直卡着\n- 改进：登录账号的令牌、手机号等敏感信息不再以明文留在本机缓存里\n- 新增：游客账号过期（提示「Expired token」）时，自动换一个新账号并重试，换好后弹一句「当前账号已自动更新」\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
+              "downloadURL": "https://github.com/ios151/One-releases/releases/download/v1.7.2-23/One-unsigned.ipa",
+              "size": 1705590,
               "minOSVersion": "16.0",
-              "releaseTag": "v1.7.1-22",
-              "source": "https://github.com/ios151/One-releases/releases/tag/v1.7.1-22"
+              "releaseTag": "v1.7.2-23",
+              "source": "https://github.com/ios151/One-releases/releases/tag/v1.7.2-23"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "1.7.1",
-          "date": "2026-11-04",
-          "publishedAt": "2026-11-04T16:15:28Z",
-          "buildVersion": "22",
-          "buildNumber": "22",
-          "localizedDescription": "1.7.1 (build 22)\n\n- 修复：开着系统「旋转锁定」时，视频全屏只显示半截画面\n- 改进：竖屏视频进全屏不再被强制转成横屏，全屏画面上多了「横 / 竖」小按钮，点一下就能切换\n- 新增：搜索结果里同一个合集的多期折成一行「共 N 期」，点开展开\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
-          "downloadURL": "https://github.com/ios151/One-releases/releases/download/v1.7.1-22/One-unsigned.ipa",
-          "size": 1692085,
+          "version": "1.7.2",
+          "date": "2026-12-04",
+          "publishedAt": "2026-12-04T17:49:08Z",
+          "buildVersion": "23",
+          "buildNumber": "23",
+          "localizedDescription": "1.7.2 (build 23)\n\n- 修复：同一条公告不再每次打开都弹；「有新版本」的提示也只在真有新版时才出现\n- 修复：个别 ASS 外挂字幕加载时会让 App 闪退\n- 修复：个别域名的证书出问题时，不再误报「检测到抓包」，会自动换别的域名重试\n- 改进：服务器临时抽风时更稳，重连失败不再让原本能用的页面跟着失效，也不会反复重试一直卡着\n- 改进：登录账号的令牌、手机号等敏感信息不再以明文留在本机缓存里\n- 新增：游客账号过期（提示「Expired token」）时，自动换一个新账号并重试，换好后弹一句「当前账号已自动更新」\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
+          "downloadURL": "https://github.com/ios151/One-releases/releases/download/v1.7.2-23/One-unsigned.ipa",
+          "size": 1705590,
           "minOSVersion": "16.0",
-          "releaseTag": "v1.7.1-22",
-          "source": "https://github.com/ios151/One-releases/releases/tag/v1.7.1-22"
+          "releaseTag": "v1.7.2-23",
+          "source": "https://github.com/ios151/One-releases/releases/tag/v1.7.2-23"
         }
       ],
-      "version": "1.7.1",
-      "versionDate": "2026-11-04",
-      "versionDescription": "1.7.1 (build 22)\n\n- 修复：开着系统「旋转锁定」时，视频全屏只显示半截画面\n- 改进：竖屏视频进全屏不再被强制转成横屏，全屏画面上多了「横 / 竖」小按钮，点一下就能切换\n- 新增：搜索结果里同一个合集的多期折成一行「共 N 期」，点开展开\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
-      "downloadURL": "https://github.com/ios151/One-releases/releases/download/v1.7.1-22/One-unsigned.ipa",
-      "size": 1692085,
+      "version": "1.7.2",
+      "versionDate": "2026-12-04",
+      "versionDescription": "1.7.2 (build 23)\n\n- 修复：同一条公告不再每次打开都弹；「有新版本」的提示也只在真有新版时才出现\n- 修复：个别 ASS 外挂字幕加载时会让 App 闪退\n- 修复：个别域名的证书出问题时，不再误报「检测到抓包」，会自动换别的域名重试\n- 改进：服务器临时抽风时更稳，重连失败不再让原本能用的页面跟着失效，也不会反复重试一直卡着\n- 改进：登录账号的令牌、手机号等敏感信息不再以明文留在本机缓存里\n- 新增：游客账号过期（提示「Expired token」）时，自动换一个新账号并重试，换好后弹一句「当前账号已自动更新」\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
+      "downloadURL": "https://github.com/ios151/One-releases/releases/download/v1.7.2-23/One-unsigned.ipa",
+      "size": 1705590,
       "minOSVersion": "16.0"
     },
     {
@@ -3918,13 +3918,13 @@
           "releases": [
             {
               "version": "0.1.0",
-              "date": "2026-12-03",
-              "publishedAt": "2026-12-03T10:25:21Z",
-              "buildVersion": "103",
-              "buildNumber": "103",
-              "localizedDescription": "🧪 预发布 nightly（2026-12-03）\n\n* Fix missing and inaccurate translations\n* Fix connecting to iOS 17.0 to 17.3 devices from a computer\n* Support iOS 17.0 to 17.3\n* Download only changed files of the IPA when sideloading\n* Lower the minimum iOS version to 17 in the README\n* Update the developer disk image with the personalized variant\n* Deliver signals on the stopped thread during iOS JIT attach\n* Compress native libraries in the Android APK\n* Keep protobuf-lite message fields in Android release builds\n* Raise iOS JIT page prepare batch size to 1024\n* Discover Swipt over host DNS in guests and lazy-load CLI commands\n* Bound debugserver exchanges and serialize iOS JIT attach\n* Remove 1-minute timeout from iOS JIT debugserver…",
+              "date": "2026-12-04",
+              "publishedAt": "2026-12-04T16:22:42Z",
+              "buildVersion": "105",
+              "buildNumber": "105",
+              "localizedDescription": "🧪 预发布 nightly（2026-12-04）\n\n* Fix CI runner assignment, caching and build parallelism\n* Rewrite the CLI in Go\n* Move Android core client and HTTP requests to libSwipt\n* Fix Android core disconnects in the background\n* Support multi-condition availability, version ranges and jailbreak requirements\n* Fix missing and inaccurate translations\n* Fix connecting to iOS 17.0 to 17.3 devices from a computer\n* Support iOS 17.0 to 17.3\n* Download only changed files of the IPA when sideloading\n* Lower the minimum iOS version to 17 in the README\n* Update the developer disk image with the personalized variant\n* Deliver signals on the stopped thread during iOS JIT attach\n* Compress native libraries in the Android APK\n* Keep protobuf-l…",
               "downloadURL": "https://github.com/swipt-automation/swipt/releases/download/nightly/Swipt.ipa",
-              "size": 65347901,
+              "size": 65373581,
               "minOSVersion": "16.4",
               "releaseTag": "nightly",
               "source": "https://github.com/swipt-automation/swipt/releases/tag/nightly"
@@ -3935,23 +3935,23 @@
       "versions": [
         {
           "version": "0.1.0",
-          "date": "2026-12-03",
-          "publishedAt": "2026-12-03T10:25:21Z",
-          "buildVersion": "103",
-          "buildNumber": "103",
-          "localizedDescription": "🧪 预发布 nightly（2026-12-03）\n\n* Fix missing and inaccurate translations\n* Fix connecting to iOS 17.0 to 17.3 devices from a computer\n* Support iOS 17.0 to 17.3\n* Download only changed files of the IPA when sideloading\n* Lower the minimum iOS version to 17 in the README\n* Update the developer disk image with the personalized variant\n* Deliver signals on the stopped thread during iOS JIT attach\n* Compress native libraries in the Android APK\n* Keep protobuf-lite message fields in Android release builds\n* Raise iOS JIT page prepare batch size to 1024\n* Discover Swipt over host DNS in guests and lazy-load CLI commands\n* Bound debugserver exchanges and serialize iOS JIT attach\n* Remove 1-minute timeout from iOS JIT debugserver…",
+          "date": "2026-12-04",
+          "publishedAt": "2026-12-04T16:22:42Z",
+          "buildVersion": "105",
+          "buildNumber": "105",
+          "localizedDescription": "🧪 预发布 nightly（2026-12-04）\n\n* Fix CI runner assignment, caching and build parallelism\n* Rewrite the CLI in Go\n* Move Android core client and HTTP requests to libSwipt\n* Fix Android core disconnects in the background\n* Support multi-condition availability, version ranges and jailbreak requirements\n* Fix missing and inaccurate translations\n* Fix connecting to iOS 17.0 to 17.3 devices from a computer\n* Support iOS 17.0 to 17.3\n* Download only changed files of the IPA when sideloading\n* Lower the minimum iOS version to 17 in the README\n* Update the developer disk image with the personalized variant\n* Deliver signals on the stopped thread during iOS JIT attach\n* Compress native libraries in the Android APK\n* Keep protobuf-l…",
           "downloadURL": "https://github.com/swipt-automation/swipt/releases/download/nightly/Swipt.ipa",
-          "size": 65347901,
+          "size": 65373581,
           "minOSVersion": "16.4",
           "releaseTag": "nightly",
           "source": "https://github.com/swipt-automation/swipt/releases/tag/nightly"
         }
       ],
       "version": "0.1.0",
-      "versionDate": "2026-12-03",
-      "versionDescription": "🧪 预发布 nightly（2026-12-03）\n\n* Fix missing and inaccurate translations\n* Fix connecting to iOS 17.0 to 17.3 devices from a computer\n* Support iOS 17.0 to 17.3\n* Download only changed files of the IPA when sideloading\n* Lower the minimum iOS version to 17 in the README\n* Update the developer disk image with the personalized variant\n* Deliver signals on the stopped thread during iOS JIT attach\n* Compress native libraries in the Android APK\n* Keep protobuf-lite message fields in Android release builds\n* Raise iOS JIT page prepare batch size to 1024\n* Discover Swipt over host DNS in guests and lazy-load CLI commands\n* Bound debugserver exchanges and serialize iOS JIT attach\n* Remove 1-minute timeout from iOS JIT debugserver…",
+      "versionDate": "2026-12-04",
+      "versionDescription": "🧪 预发布 nightly（2026-12-04）\n\n* Fix CI runner assignment, caching and build parallelism\n* Rewrite the CLI in Go\n* Move Android core client and HTTP requests to libSwipt\n* Fix Android core disconnects in the background\n* Support multi-condition availability, version ranges and jailbreak requirements\n* Fix missing and inaccurate translations\n* Fix connecting to iOS 17.0 to 17.3 devices from a computer\n* Support iOS 17.0 to 17.3\n* Download only changed files of the IPA when sideloading\n* Lower the minimum iOS version to 17 in the README\n* Update the developer disk image with the personalized variant\n* Deliver signals on the stopped thread during iOS JIT attach\n* Compress native libraries in the Android APK\n* Keep protobuf-l…",
       "downloadURL": "https://github.com/swipt-automation/swipt/releases/download/nightly/Swipt.ipa",
-      "size": 65347901,
+      "size": 65373581,
       "minOSVersion": "16.4"
     },
     {

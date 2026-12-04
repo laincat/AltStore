@@ -1,21 +1,51 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "v3.4.0",
+      "name": "v3.4.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T18:09:06Z",
+      "body": "# HGhubX v3.4.0\n\n本版引入可自定义的 Android 自适应播放轮盘、首页长按快捷切源、MP4 直链分段播放与跨源媒体 403 自动恢复，并全面加固多端容错边界、冷启动线路同步、iPhone Duo 折叠交互与发布产物校验。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 `tv-v3.4.0` 发布）。\n\n## 新增与优化\n1. **Android 自适应播放轮盘与 3.3.1 回退开关（#398）**：长按画面呼出可自定义动作扇区的玻璃轮盘，支持屏幕边缘／角落自适应贴边扇形、连续滑控、横竖屏联动与分界抓手调节；在「设置 → 播放 → 播放控件」支持关闭轮盘恢复 3.3.1 经典长按倍速，并可独立管理画面按钮显示。\n2. **多端首页快捷切源**：移动端长按底栏「首页」、桌面端长按或右键侧栏「首页」（及键盘菜单键）可直接呼出「切换视频源」浮层一键切源，底部保留「管理视频源」直达设置。\n3. **Android 外部 JSON 文件导入与源管理增强（#377、#391、#392）**：支持直接从系统文件管理器或分享面板用 HGhubX 打开 JSON 视频源；应用内选文件免二次确认直接导入，在「设置 → 视频源」导入或切源后保留设置页不跳回主页；新增单源分享口令复制、按检测状态筛选与「清理未通过」批量清理。\n4. **长滚动页快速回顶／置底按钮与日志上限清理**：为首页发现、分类、标签、专题、搜索、帖子、排行、关注、个人与设置等长列表补齐图标式回顶／置底按钮；在「设置 → 诊断与日志」支持设置日志体积上限与一键清理。\n5. **收藏详情快照秒开与默认系统字体（#386、#389、#406）**：冷启动「我的」优先从按源与账号隔离的本地快照渲染收藏卡片再后台刷新，显著缩短大收藏量首屏等待；默认采用系统字体栈并移除多余字体切换开关。\n6. **运行期错误边界与发布供应链校验（#409、#410）**：全端接入组件级 `ErrorBoundary` 与 Rust `panic` 脱敏落盘，异常时支持原地重试、返回或重载而不再整页白屏；正式发布起附带 `SHA256SUMS.txt` 校验清单与 SLSA 构建溯源证明，并新增 GitHub Bug 反馈表单。\n\n## 修复\n1. **MP4 直链分段播放与跨源媒体 403 自动恢复（#394、#411）**：直链 MP4 视频源改由 `/seg` 配合 2 MiB 有界 `Range` 透传原生播放，不再误入 HLS 管线；当第三方外链 CDN 拒收站点 `Referer` 返回 HTTP `403` 时自动去 `Referer` 重试并短时记忆，兼顾防盗链站点与无 `Referer` 外链媒体源。\n2. **冷启动源／线路分裂与可见性切回同步风暴（#408）**：`line.json` 记录所属源 ID，冷启动过滤其他源残留线路并按 `capabilities.account` 门控账号启动同步；对可见性切回同步加 300ms 防抖与 5 秒冷却，遇不支持账号的源自动熔断，消除切回设置页卡顿。\n3. **跨源重定向诊断与错误分类清晰化（#377、#390）**：网络诊断与源沙箱逐跳校验重定向，准确区分跨源跳转（`NET_REDIRECT`）与安全策略拒绝（`SEC_POLICY`），防止 URL 关键字误导归类。\n4. **iPhone Duo 折叠几何、移动端转屏安全区、画面增强与锁屏焦点（#373、#375、#380、#393、#399、#400、#403）**：修正 Duo 浅色主题控制台、坐姿半折图文与停靠侧栏避让及原生折痕坐标；保护 Android 首帧安全区与退出全屏方向防回弹；修复画面增强生命周期与跨域显示、锁屏解锁钮键盘焦点保留与定时提示。\n5. **桌面／移动端交互细节与老 WebView 兼容（#410）**：为 `:focus-visible`／`:hover` 伪类加兼容保护，修复帖子分类与快捷切源失败误显空态、扫码配对焦点陷阱与忙碌态防误关、轮盘抓手指针捕获丢失误提交及非 Android 端隐藏无效画面按钮选项。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包与便携压缩包（`x64`）；macOS 提供 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 `arm64`、`arm`、`x86_64` 分包的签名 APK，`versionCode=3004000`。沿用相同签名证书，可从 `v3.3.x` 直接覆盖升级，保留已导入视频源、收藏、观看记录与偏好设置。\n",
+      "ipas": [
+        {
+          "name": "HGhubX_3.4.0_ios.ipa",
+          "size": 5519253,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.4.0/HGhubX_3.4.0_ios.ipa",
+          "id": 833360669,
+          "updated_at": "2026-12-04T18:09:05Z",
+          "digest": "sha256:668ed0c90c765950ede35519d84d86192b58cb96ee111f862b258414a07d67a4",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "tv-v3.4.0",
+      "name": "HGhubX TV tv-v3.4.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T18:06:15Z",
+      "body": "# HGhubX TV tv-v3.4.0\n\n本版为 Android TV 带来首页长按快捷切源、全界面繁中／英文多语言支持、运行期错误边界、日志上限与清理设置，并同步内置 MP4 直链分段播放与跨源媒体 403 自动恢复能力。\n\n## 新增与优化\n1. **首页遥控器快捷切源**：在侧栏聚焦「首页」长按确认键（或按菜单键／鼠标右键）即可呼出快捷切源弹窗一键切换已安装视频源，并可直达「设置 → 视频源」。\n2. **TV 端全量多语言与日志设置（#410）**：完成 `src/tv/` 全部界面文案多语言适配（简体中文、繁体中文、英文）并纳入自动字典校验；在「设置」新增「语言」与「日志」（上限设置与清理）分组。\n3. **TV 错误边界、默认系统字体与发布校验（#406、#410）**：接入 `TvErrorBoundary` 与启动期全局异常捕获，渲染异常时提供遥控器可聚焦的原地恢复入口；默认使用系统字体栈；正式发布附带 `SHA256SUMS.txt` 与 SLSA 构建溯源证明。\n\n## 修复\n1. **MP4 直链分段播放与跨源媒体 403 自动恢复（#394、#411）**：直链 MP4 源改经 `/seg` 有界 `Range` 透传播放，第三方外链 CDN 拒收站点 `Referer` 返 `403` 时自动去 `Referer` 重试并短时记忆。\n2. **画面增强层级与冷启动源线路同步（#373、#400、#408）**：修复 TV 端画面增强与播放器叠层及跨域显示问题；冷启动按 `source_id` 过滤其他源残留线路。\n3. **TV 错误态、遥控焦点与片架冲突修复（#410）**：修复移除离线示例源报错静默吞错、快捷切源报错误显空态、清空观看记录弹窗初焦与忙碌期防重入、全部标签被屏蔽后残留空分组、详情／播放页与弹窗关闭焦点丢失，以及源频道命名与内置片架区域键冲突。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.4.0_arm64.apk`、`HGhubX-TV_3.4.0_arm.apk`、`HGhubX-TV_3.4.0_x86_64.apk`（`com.hghubx.tv`，`versionCode=3004000`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.3.1`／`tv-v3.3.0` 直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos，以及问题反馈者 `530734346`。\n\n## 验证\n- [TV CI #47390565224](https://github.com/zxsos/HGhubX/actions/runs/47390565224)：TV 构建、`test-tv-remote` 与 `test-tv-fixes` 全部通过（`1m36s`）。\n- [标准版 CI #47390565818](https://github.com/zxsos/HGhubX/actions/runs/47390565818)：共享 Rust 核心、网络媒体与字典校验全部通过。\n- 本地 `make test-tv` 与 `make docs i18n release-check purity` 全部通过（exit `0`）。\n",
+      "ipas": []
+    },
+    {
       "tag": "test-pre",
-      "name": "HGhubX Test Preview (27e283a)",
+      "name": "HGhubX Test Preview (b3d3d4f)",
       "pre": true,
       "draft": false,
       "date": "2026-11-26",
       "published_at": "2026-11-26T15:05:45Z",
-      "body": "# HGhubX Test Preview\n\n基于 `main`（`793b6d3`）自动合成的全平台预览构建（更新时间：`2026-12-03T20:05:20Z`，测试提交：`27e283a`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（3）\n1. #389 fix(account): render favorites from a persisted detail snapshot before background revalidation（@zxsos，`e39af1f`）\n2. #392 feat(source,settings): add share-code copy and failed-check batch cleanup (#377)（@zxsos，`7616072`）\n3. #396 docs(source): align v1 plugin docs and SDK types with runtime behavior（@zxsos，`0640b5a`）\n\n## 自动跳过的 PR（4）\n- #390 fix(net,source,settings): clarify cross-origin redirect errors and diagnostics (#377)（@zxsos）：与当前测试基线存在代码冲突，已跳过\n- #393 fix(playback): stabilize lock-screen focus, hover state, and nudge timer (#380)（@zxsos）：与当前测试基线存在代码冲突，已跳过\n- #394 fix(playback,media): route direct MP4 streams via /seg with bounded upstream Range passthrough（@zxsos）：与当前测试基线存在代码冲突，已跳过\n- #395 fix(ci): decouple macos runners and enforce xcode 27 sdk check（@zxsos）：与当前测试基线存在代码冲突，已跳过\n",
+      "body": "# HGhubX Test Preview\n\n基于 `main`（`5b0d561`）自动合成的全平台预览构建（更新时间：`2026-12-04T17:54:30Z`，测试提交：`b3d3d4f`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（0）\n- 无（当前直接基于 `main` 构建）\n",
       "ipas": [
         {
-          "name": "HGhubX_3.3.2_ios.ipa",
-          "size": 5684997,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.3.2_ios.ipa",
-          "id": 828887043,
-          "updated_at": "2026-12-03T20:22:34Z",
-          "digest": "sha256:b86b9d71a46e8263d3a763f600a07987de79900d30422ee7ec778566a48a5382",
+          "name": "HGhubX_3.4.0_ios.ipa",
+          "size": 5755091,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.4.0_ios.ipa",
+          "id": 833369579,
+          "updated_at": "2026-12-04T18:11:22Z",
+          "digest": "sha256:544551e5612275d278449bf34b11a552cfc22fc0c9581bd8dc200cbd51ef6908",
           "state": "uploaded"
         }
       ]
@@ -2996,17 +3026,17 @@
       "name": "Nightly build",
       "pre": true,
       "draft": false,
-      "date": "2026-12-03",
-      "published_at": "2026-12-03T10:25:21Z",
-      "body": "* Fix missing and inaccurate translations\n* Fix connecting to iOS 17.0 to 17.3 devices from a computer\n* Support iOS 17.0 to 17.3\n* Download only changed files of the IPA when sideloading\n* Lower the minimum iOS version to 17 in the README\n* Update the developer disk image with the personalized variant\n* Deliver signals on the stopped thread during iOS JIT attach\n* Compress native libraries in the Android APK\n* Keep protobuf-lite message fields in Android release builds\n* Raise iOS JIT page prepare batch size to 1024\n* Discover Swipt over host DNS in guests and lazy-load CLI commands\n* Bound debugserver exchanges and serialize iOS JIT attach\n* Remove 1-minute timeout from iOS JIT debugserver session\n* Add iOS JIT support to device, gRPC, JS API, and CLI\n* Discover wireless Android devices over mDNS\n* Fix secrets context in release_android job condition\n* Add Android release build and CI workflow\n* Support Android in sideload, setup, and dev commands\n* Add Android app and build tooling\n* Add Android core, device layer, graphics backend, and local app RPCs\n* Support multi-platform swiplet builds and availability checks in CLI\n* Split automation runtime and host by target OS with API level 4\n* Unify internal/graphics with event-driven Darwin cancellation\n* Extract api.Publish and api.Device\n* Extract tailscale.Controller and rename login Wait to Complete\n* Extract internal/fault, internal/screen, and internal/selector\n* Avoid redundant SpringBoard reads when dismissing setup alerts\n* Fix sideload setup stalling on permission alerts and reopening Settings\n* Discover vphone virtual machines without Launchpad\n* Request unicast mDNS responses in the CLI\n* Replace polling loops with event-driven notifications\n* Fix sideload setup opening Settings after the Always location alert\n* Stream discovered devices into the CLI device picker\n* Request Always location access for the background service\n* Fix pairing, language updates and container SQLite in the driver\n* Fix cellular da",
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T16:22:42Z",
+      "body": "* Fix CI runner assignment, caching and build parallelism\n* Rewrite the CLI in Go\n* Move Android core client and HTTP requests to libSwipt\n* Fix Android core disconnects in the background\n* Support multi-condition availability, version ranges and jailbreak requirements\n* Fix missing and inaccurate translations\n* Fix connecting to iOS 17.0 to 17.3 devices from a computer\n* Support iOS 17.0 to 17.3\n* Download only changed files of the IPA when sideloading\n* Lower the minimum iOS version to 17 in the README\n* Update the developer disk image with the personalized variant\n* Deliver signals on the stopped thread during iOS JIT attach\n* Compress native libraries in the Android APK\n* Keep protobuf-lite message fields in Android release builds\n* Raise iOS JIT page prepare batch size to 1024\n* Discover Swipt over host DNS in guests and lazy-load CLI commands\n* Bound debugserver exchanges and serialize iOS JIT attach\n* Remove 1-minute timeout from iOS JIT debugserver session\n* Add iOS JIT support to device, gRPC, JS API, and CLI\n* Discover wireless Android devices over mDNS\n* Fix secrets context in release_android job condition\n* Add Android release build and CI workflow\n* Support Android in sideload, setup, and dev commands\n* Add Android app and build tooling\n* Add Android core, device layer, graphics backend, and local app RPCs\n* Support multi-platform swiplet builds and availability checks in CLI\n* Split automation runtime and host by target OS with API level 4\n* Unify internal/graphics with event-driven Darwin cancellation\n* Extract api.Publish and api.Device\n* Extract tailscale.Controller and rename login Wait to Complete\n* Extract internal/fault, internal/screen, and internal/selector\n* Avoid redundant SpringBoard reads when dismissing setup alerts\n* Fix sideload setup stalling on permission alerts and reopening Settings\n* Discover vphone virtual machines without Launchpad\n* Request unicast mDNS responses in the CLI\n* Replace polling loops with event-driven notifications",
       "ipas": [
         {
           "name": "Swipt.ipa",
-          "size": 65347901,
+          "size": 65373581,
           "url": "https://github.com/swipt-automation/swipt/releases/download/nightly/Swipt.ipa",
-          "id": 826673737,
-          "updated_at": "2026-12-03T10:25:18Z",
-          "digest": "sha256:f51f7a907490069e749c4078fc3a4be44e98982170ccce578984096d6eee47f8",
+          "id": 832954465,
+          "updated_at": "2026-12-04T16:22:39Z",
+          "digest": "sha256:8a4820c9521d6b3a9bbe97e8aac3dd882c92dc51721dd724c483596664d2eeff",
           "state": "uploaded"
         }
       ]
@@ -4235,6 +4265,42 @@
           "id": 811944314,
           "updated_at": "2026-11-30T09:08:56Z",
           "digest": "sha256:5fac78fcb991b0f33651fd1fdaa33b3b2500c3fb8a2adefce4e55f8565178957",
+          "state": "uploaded"
+        },
+        {
+          "name": "EhPanda-AltStorePAL-a671a9ea-75f5-3394-a04b-e5d07a685143.ipa",
+          "size": 11704564,
+          "url": "https://github.com/EhPanda-Team/EhPanda/releases/download/3.1.0/EhPanda-AltStorePAL-a671a9ea-75f5-3394-a04b-e5d07a685143.ipa",
+          "id": 831993740,
+          "updated_at": "2026-12-04T12:06:17Z",
+          "digest": "sha256:69822467bf21a7f5a09b04faf86f2959ce196ba847a142560cb86ec655d41679",
+          "state": "uploaded"
+        },
+        {
+          "name": "EhPanda-AltStorePAL-d69423af-b784-33ec-a6f9-9bb93560771a.ipa",
+          "size": 17522893,
+          "url": "https://github.com/EhPanda-Team/EhPanda/releases/download/3.1.0/EhPanda-AltStorePAL-d69423af-b784-33ec-a6f9-9bb93560771a.ipa",
+          "id": 831993743,
+          "updated_at": "2026-12-04T12:06:17Z",
+          "digest": "sha256:6e5a9cdd67cd23bd9dd0e8bd0cebfc887d73e71be920284507a0d9f87960db35",
+          "state": "uploaded"
+        },
+        {
+          "name": "EhPanda-AltStorePAL-de28dd0c-12b7-354a-b801-ddd7ccd37d2e.ipa",
+          "size": 11704308,
+          "url": "https://github.com/EhPanda-Team/EhPanda/releases/download/3.1.0/EhPanda-AltStorePAL-de28dd0c-12b7-354a-b801-ddd7ccd37d2e.ipa",
+          "id": 831993735,
+          "updated_at": "2026-12-04T12:06:17Z",
+          "digest": "sha256:e12d40407884c9ae5ce414a0706518daf636e587b5159a531fb04b0720bebe54",
+          "state": "uploaded"
+        },
+        {
+          "name": "EhPanda-AltStorePAL-fbd2a0ec-5470-3fbe-9bb7-afe5939543d3.ipa",
+          "size": 17523454,
+          "url": "https://github.com/EhPanda-Team/EhPanda/releases/download/3.1.0/EhPanda-AltStorePAL-fbd2a0ec-5470-3fbe-9bb7-afe5939543d3.ipa",
+          "id": 831993739,
+          "updated_at": "2026-12-04T12:06:16Z",
+          "digest": "sha256:24ea739027b720c29235c66f4e30e649fd48e7de11fd9c2d73e4441494ce51ed",
           "state": "uploaded"
         },
         {
@@ -7566,6 +7632,26 @@
     }
   ],
   "ios151/One-releases": [
+    {
+      "tag": "v1.7.2-23",
+      "name": "One 1.7.2 (23)",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T17:49:08Z",
+      "body": "## 1.7.2 (build 23)\n\n- 修复：同一条公告不再每次打开都弹；「有新版本」的提示也只在真有新版时才出现\n- 修复：个别 ASS 外挂字幕加载时会让 App 闪退\n- 修复：个别域名的证书出问题时，不再误报「检测到抓包」，会自动换别的域名重试\n- 改进：服务器临时抽风时更稳，重连失败不再让原本能用的页面跟着失效，也不会反复重试一直卡着\n- 改进：登录账号的令牌、手机号等敏感信息不再以明文留在本机缓存里\n- 新增：游客账号过期（提示「Expired token」）时，自动换一个新账号并重试，换好后弹一句「当前账号已自动更新」\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。\n",
+      "ipas": [
+        {
+          "name": "One-unsigned.ipa",
+          "size": 1705590,
+          "url": "https://github.com/ios151/One-releases/releases/download/v1.7.2-23/One-unsigned.ipa",
+          "id": 833295146,
+          "updated_at": "2026-12-04T17:51:00Z",
+          "digest": "sha256:f2400a4f583bd149cd516907c06a7867c03b3b7aa4d9131d070985f544af4802",
+          "state": "uploaded"
+        }
+      ]
+    },
     {
       "tag": "v1.7.1-22",
       "name": "One 1.7.1 (22)",
@@ -21548,6 +21634,26 @@
     }
   ],
   "singleton-altman/MoviePilotLite": [
+    {
+      "tag": "release-v1.3.3-2026-12-04",
+      "name": "v1.3.3-2026-12-04",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T13:12:49Z",
+      "body": "MoviePilot Release\n\n- Version: 1.3.3\n- Build Date: 2026-12-04\n- Android: Signed universal APK\n- Android: Signed arm64-v8a APK\n- iOS: Unsigned IPA\n\niOS 安装说明：\n- IPA 为未签名包\n- 请使用自己的 Apple Developer 账号通过 AltStore、Sideloadly 或 Xcode 进行签名安装\n\n\n## What's Changed\n* fix(push): iOS 设置 JPush Alias 报 6002 超时且提示原始异常串 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/166\n* feat: 适配 Vue 插件（PVE 守护神 / 爱快路由 / 豆瓣档案 / 夸克网盘 / 随机图床） by @xijin285 in https://github.com/singleton-altman/MoviePilotLite/pull/167\n* feat(media_detail): 豆瓣评论与详情页 UI 优化 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/169\n* feat(media_detail): 完善豆瓣评论列表 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/175\n* release: v1.3.2 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/176\n* style(download): 重设计下载资源弹窗 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/180\n* feat(widget): 订阅日历小组件支持多尺寸并修复 ColorOS 尺寸错乱 by @xijin285 in https://github.com/singleton-altman/MoviePilotLite/pull/181\n* release: v1.3.3 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/183\n\n\n**Full Changelog**: https://github.com/singleton-altman/MoviePilotLite/compare/release-v1.3.1-2026-11-06...release-v1.3.3-2026-12-04",
+      "ipas": [
+        {
+          "name": "ios-v1.3.3-2026-12-04.ipa",
+          "size": 37758545,
+          "url": "https://github.com/singleton-altman/MoviePilotLite/releases/download/release-v1.3.3-2026-12-04/ios-v1.3.3-2026-12-04.ipa",
+          "id": 832227072,
+          "updated_at": "2026-12-04T13:12:39Z",
+          "digest": "sha256:bfc54727c56795ecc0a9bf4b4e1fb56ecda5a8e293dda76935744d0c29ffe210",
+          "state": "uploaded"
+        }
+      ]
+    },
     {
       "tag": "release-v1.3.3-2026-11-27",
       "name": "v1.3.3-2026-11-27",
