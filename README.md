@@ -8,36 +8,16 @@
 > 典型例子是测试版：LiveContainer 直接装 `versions[0]`，SideStore 得先开 Beta 开关。
 > 详见 [docs/clients.md](docs/clients.md)。
 
-## 添加这个源
+## 添加订阅
 
-三个地址内容完全一致，**任选一个**。
+| 订阅 | 内容 | CNB | GitHub |
+|---|---|---|---|
+| ACG 与视频 | 动画、漫画、轻小说、游戏、模拟器与影视，含 VeneraX 和真果鉴 | [订阅](https://cnb.cool/laincat/AltStore/-/git/raw/main/apps-acg.json) | [订阅](https://github.com/laincat/AltStore/releases/download/latest/apps-acg.json) |
+| 其他应用 | 工具、音乐、社交等 | [订阅](https://cnb.cool/laincat/AltStore/-/git/raw/main/apps-other.json) | [订阅](https://github.com/laincat/AltStore/releases/download/latest/apps-other.json) |
 
-国内访问更快，推荐用这个：
+在客户端的「源」页点 `+`，按需添加两份订阅。同一类选一个地址即可。LiveContainer 每个源的展示列表最多渲染 50 项，建议使用两份分类源。[LiveContainer 源码](https://github.com/LiveContainer/LiveContainer/blob/main/LiveContainerSwiftUI/Views/LCAltStoreSourcesView.swift)
 
-```
-https://cnb.cool/laincat/AltStore/-/git/raw/main/apps.json
-```
-
-GitHub 直链，作为备用（大陆可能被墙或极慢）：
-
-```
-https://raw.githubusercontent.com/laincat/AltStore/main/apps.json
-```
-
-GitHub Releases 的固定地址（走 release CDN；在浏览器里打开会直接触发下载）：
-
-```
-https://github.com/laincat/AltStore/releases/download/latest/apps.json
-```
-
-怎么加：
-
-- **SideStore / AltStore**：`Sources（源）` → 右上角 `+` → 粘贴上面的地址
-- **LiveContainer**：底部标签栏 `源`（英文是 `Sources`）→ 右上角 `+`（`添加源`）→ 粘贴同一地址
-
-> - cnb.cool 的原文直链必须是 `/-/git/raw/`，别用 `/-/raw/` —— 那个返回的是仓库网页的 HTML 外壳，不是文件内容。
-> - 三个地址的 `Content-Type` 并不相同（前两个 `text/plain; charset=utf-8`，Releases 是 `application/octet-stream`），但客户端只看 HTTP 状态码和 JSON 内容，三个都能用。
-> - Releases 那个地址背后**只有一个** release，tag 固定为 `latest`，内容在每次变化后被覆盖，地址永远不变。
+原「Laincat 工具箱」总源仍同步更新。已订阅总源的用户可以继续使用原地址，也可以换成两份分类源，避免重复显示应用。[CNB 总源](https://cnb.cool/laincat/AltStore/-/git/raw/main/apps.json) · [GitHub 总源](https://github.com/laincat/AltStore/releases/download/latest/apps.json)
 
 ## 应用清单
 

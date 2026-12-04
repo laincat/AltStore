@@ -138,6 +138,7 @@ jobs:
           #
           # 应用数低于生成器配置时，保留上一次发布的订阅。
           python tools/verify_source.py --min-apps auto
+          python tools/split_sources.py
 
       - name: 更新 README 应用清单与更新记录
         run: |
@@ -153,10 +154,9 @@ jobs:
           # 同一份 apps.json，两边读的字段完全不同：
           #   SideStore / AltStore → releaseChannels 里的轨道（beta 要用户手动开开关）
           #   LiveContainer        → 只读扁平 versions，且只取 [0]，没有开关也没有版本选择器
-          # EhPanda 的测试版就是靠「扁平 versions[0]」送到 LiveContainer 的，
-          # 一旦哪天生成逻辑改动把它挪走了，这里要能看出来。
-          python tools/simulate_client.py --client sidestore
-          python tools/simulate_client.py --client livecontainer
+          for source in apps.json apps-acg.json apps-other.json; do
+            python tools/simulate_client.py "$source" --client both
+          done
 
       - name: 提交到本仓库
         id: commit
@@ -167,7 +167,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add apps.json cache/*.json README.md docs/Changelog.md docs/nightly.md
+          git add apps.json apps-acg.json apps-other.json cache/*.json README.md docs/Changelog.md docs/nightly.md
           if git diff --cached --quiet; then
             echo "上游无新版本，无变更"
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -208,7 +208,7 @@ jobs:
           exists=false
           if gh release view "$TAG" >/dev/null 2>&1; then exists=true; fi
 
-          # ── 判据是「附件内容与当前 apps.json 是否一致」，不是「本轮有没有提交」──
+          # 比对每份订阅的附件哈希，补发缺失的附件。
           # 这里踩过一个坑（2026-09-18 实测）：push 触发的运行里，apps.json 本身
           # 就已经是新内容，「提交到本仓库」那步自然报 changed=false —— 于是这里
           # 直接跳过，结果 raw 与 cnb.cool 两份都更新了，唯独 Release 附件停在旧
@@ -218,18 +218,20 @@ jobs:
           # 拿不到 digest 时 have 为空 → 判定为「需要上传」，失败方向是安全的。
           #
           # 首次（release 还不存在）即使内容一致也要建一次，否则用户会以为没生效。
-          want=$(sha256sum apps.json | awk '{print $1}')
-          have=""
+          files=(apps.json apps-acg.json apps-other.json)
+          changed=()
           if [ "$exists" = "true" ]; then
-            have=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" \
-                     --jq '.assets[] | select(.name=="apps.json") | (.digest // "")' \
-                     2>/dev/null | sed 's|^sha256:||' || true)
-          fi
-          if [ "$exists" = "true" ] && [ "$have" = "$want" ]; then
-            echo "附件内容与 apps.json 一致（sha256 ${want:0:16}…）→ 跳过"
-            echo "url=https://github.com/${GITHUB_REPOSITORY}/releases/download/$TAG/apps.json" \
-              >> "$GITHUB_OUTPUT"
-            exit 0
+            assets=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" --jq '.assets')
+            for file in "${files[@]}"; do
+              want=$(sha256sum "$file" | awk '{print $1}')
+              have=$(jq -r --arg name "$file" '.[] | select(.name == $name) | .digest // ""' <<< "$assets")
+              if [ "$have" != "sha256:$want" ]; then changed+=("$file"); fi
+            done
+            if [ "${#changed[@]}" -eq 0 ]; then
+              echo "三份附件与当前源文件一致，跳过上传"
+              echo "url=https://github.com/${GITHUB_REPOSITORY}/releases/tag/$TAG" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
           fi
 
           # ⚠️ 用 git rev-parse HEAD，不要用 $GITHUB_SHA：
@@ -241,30 +243,24 @@ jobs:
           git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push -f origin "refs/tags/$TAG"
 
           if [ "$exists" = "true" ]; then
-            gh release upload "$TAG" apps.json --clobber
-            echo "已滚动覆盖 asset：apps.json（tag ${TAG} -> ${SHA:0:7}）"
+            gh release upload "$TAG" "${changed[@]}" --clobber
+            echo "已滚动更新：${changed[*]}（tag ${TAG} -> ${SHA:0:7}）"
           else
             cat > /tmp/release-notes.md <<'EOF'
-          本 release 的 tag 固定为 `latest`，其下的 `apps.json` 在每次内容变化后被覆盖。
-          也就是说本页永远只有这一个 release，tag 指向当前内容所在的那个提交。
+          固定 tag `latest` 提供三份订阅：
 
-          一个永久稳定的备用下载地址：
-
-          ```
-          https://github.com/laincat/AltStore/releases/download/latest/apps.json
-          ```
-
-          注意：订阅这个源并不需要走 Release —— `raw.githubusercontent.com` 的直链
-          一直是可用的。这里主要提供「点击下载」入口与内容快照。
+          - [ACG 与视频](https://github.com/laincat/AltStore/releases/download/latest/apps-acg.json)
+          - [其他应用](https://github.com/laincat/AltStore/releases/download/latest/apps-other.json)
+          - [全部应用](https://github.com/laincat/AltStore/releases/download/latest/apps.json)
           EOF
-            gh release create "$TAG" apps.json \
+            gh release create "$TAG" "${files[@]}" \
               --title "最新源文件（滚动更新）" \
               --notes-file /tmp/release-notes.md \
               --latest
             echo "已创建 release：$TAG"
           fi
 
-          echo "url=https://github.com/laincat/AltStore/releases/download/$TAG/apps.json" >> "$GITHUB_OUTPUT"
+          echo "url=https://github.com/${GITHUB_REPOSITORY}/releases/tag/$TAG" >> "$GITHUB_OUTPUT"
 
       - name: 同步到 cnb.cool（没配 secret 就跳过）
         env:
@@ -288,7 +284,7 @@ jobs:
           git -c credential.helper= -c credential.helper="$CRED" \
               clone -q "https://cnb.cool/${CNB_REPO}.git" /tmp/cnb-mirror
 
-          cp apps.json /tmp/cnb-mirror/apps.json
+          cp apps.json apps-acg.json apps-other.json /tmp/cnb-mirror/
           mkdir -p /tmp/cnb-mirror/cache /tmp/cnb-mirror/tools
           cp cache/*.json  /tmp/cnb-mirror/cache/
           cp tools/*.py    /tmp/cnb-mirror/tools/
@@ -310,14 +306,14 @@ jobs:
       # （同步只推分支历史，从不建 Release）。CNB 没有 releases/latest 别名，
       # 所以固定 tag `latest`，靠覆盖同名附件换稳定直链：
       #   https://cnb.cool/laincat/AltStore/-/releases/download/latest/apps.json
-      - name: 镜像 apps.json 到 cnb.cool Release
+      - name: 镜像源文件到 cnb.cool Release
         env:
           CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
           CNB_REPO_SLUG: ${{ env.CNB_REPO }}
         run: |
           set -euo pipefail
           if [ -z "$CNB_TOKEN" ]; then echo "CNB release mirror not configured"; exit 0; fi
-          python tools/publish_cnb_release.py --files apps.json --tag latest --ttl 0
+          python tools/publish_cnb_release.py --files apps.json apps-acg.json apps-other.json --tag latest --ttl 0
 
       - name: 小结
         if: always()
