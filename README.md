@@ -35,7 +35,7 @@
 | ARMSX2 Nightly | `com.armsx2.ios.nightly` | 2.6.1-nightly.20261202.0547 | iOS 17.4+ | 无 | [ARMSX2/ARMSX2](https://github.com/ARMSX2/ARMSX2) |
 | ARMSX3 | `com.armsx3.ARMSX3` | 0.0.5 | iOS 17.4+ | 无 | [ARMSX2/ARMSX3](https://github.com/ARMSX2/ARMSX3) |
 | Asspp | `wiki.qaq.Asspp` | 4.2.0 | iOS 17.0+ | 无 | [Lakr233/Asspp](https://github.com/Lakr233/Asspp) |
-| AvPlay | `com.javdb.avplay2` | 2.3.1 | iOS 15.3+ | 无 | [javrocket.top](https://javrocket.top) |
+| AvPlay | `com.javdb.avplay2` | 2.3.2 | iOS 15.3+ | 无 | [javrocket.top](https://javrocket.top) |
 | BCD | `com.thebcd69.bcd` | 0.1.1000 | iOS 18.0+ | 无 | [thebcd69/bcd-games](https://github.com/thebcd69/bcd-games) |
 | Breeze | `com.zephyr.breeze` | 3.1.2 | iOS 15.0+ | 无 | [breeze-project-org/Breeze](https://github.com/breeze-project-org/Breeze) |
 | Camlo | `com.kianuni.Camlo` | 1.3.4 | iOS 26.0+ | 无 | [Kianuni/Camlo](https://github.com/Kianuni/Camlo) |
@@ -50,7 +50,7 @@
 | GestaltX | `com.huami.gestultx` | 1.1.1 | iOS 26.0+ | 无 | [huami1314/GestaltX](https://github.com/huami1314/GestaltX) |
 | HentaiPark | `com.hentaipark.hentaiPark` | 0.15.5 | iOS 15.0+ | 无 | [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) |
 | HermesEnabler | `com.example.HermesEnabler` | 1.0 | iOS 17.0+ | 无 | [pookjw/HermesEnabler](https://github.com/pookjw/HermesEnabler) |
-| HGhubX | `com.hghubx.app` | 3.3.1 | iOS 15.0+ | 无 | [zxsos/HGhubX](https://github.com/zxsos/HGhubX) |
+| HGhubX | `com.hghubx.app` | 3.4.0 | iOS 15.0+ | 无 | [zxsos/HGhubX](https://github.com/zxsos/HGhubX) |
 | Husk | `com.husk.app` | 3.4 | iOS 15.5+ | 无 | [Leviidev/Husk](https://github.com/Leviidev/Husk) |
 | iDeck | `com.kuschqin.madeira.steamui` | 0.1.3 | iOS 26.0+ | 无 | [kuscholar/iDeck](https://github.com/kuscholar/iDeck) |
 | INSAV | `com.ios151.insav` | 1.3.1 | iOS 16.0+ | 无 | [ios151/Insav-releases](https://github.com/ios151/Insav-releases) |
@@ -73,7 +73,7 @@
 | MoviePilotLite | `com.altman.moviepilot` | 1.3.3 | iOS 15.0+ | 无 | [singleton-altman/MoviePilotLite](https://github.com/singleton-altman/MoviePilotLite) |
 | Musly | `com.dddevid.musly` | 2.0.3 | iOS 15.0+ | 无 | [dddevid/Musly](https://github.com/dddevid/Musly) |
 | Nekularity | `com.laincat.nekularity` | 0.4.11 | iOS 26.0+ | 无 | [laincat/Nekularity](https://github.com/laincat/Nekularity) |
-| One | `com.ios151.one` | 1.7.1 | iOS 16.0+ | 无 | [ios151/One-releases](https://github.com/ios151/One-releases) |
+| One | `com.ios151.one` | 1.7.2 | iOS 16.0+ | 无 | [ios151/One-releases](https://github.com/ios151/One-releases) |
 | Opaline | `com.verback.YTLite` | 1.12.0 | iOS 12.0+ | 无 | [verback2308/Opaline](https://github.com/verback2308/Opaline) |
 | OpenParsec | `com.aigch.OpenParsec` | 2.0.0 | iOS 14.0+ | 无 | [NearFrame/OpenParsec](https://github.com/NearFrame/OpenParsec) |
 | Orchard | `com.makr.orchard` | 0.2 | iOS 16.0+ | 无 | [MakrSas/orchard-ios](https://github.com/MakrSas/orchard-ios) |
