@@ -14,7 +14,7 @@ SideStore / AltStore 源文件生成器（仅用标准库，可离线复跑）
       {"track": "stable",  "releases": [...]},
       {"track": "nightly", "releases": [...]}   # 仅配置了 nightly 的应用
   ]
-  apps[].versions = 「所有轨道合并、按日期倒序」的扁平列表。
+  apps[].versions = 所有轨道合并、按包内版本和构建次序排列的扁平列表。
 
   ⚠️ 两个客户端的解析逻辑完全不同，改动这里前务必先看 tools/simulate_client.py：
 
@@ -43,6 +43,7 @@ SideStore / AltStore 源文件生成器（仅用标准库，可离线复跑）
   python build_source.py --refresh       # 强制联网重新抓取
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 import plistlib
@@ -51,6 +52,7 @@ import struct
 import datetime
 import urllib.parse
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -694,7 +696,7 @@ def fetch(url, start=None, end=None, timeout=60):
             raise ValueError("Unexpected HTTP status")
         data = read_bounded(r, limit)
         if start is not None and len(data) != limit:
-            raise ValueError("Truncated range response")
+            raise ConnectionError("Truncated range response")
         return data, r.headers
 
 
@@ -959,8 +961,10 @@ def _load(name, default):
 
 def _save(name, data):
     os.makedirs(CACHE_DIR, exist_ok=True)
-    with open(os.path.join(CACHE_DIR, name), "w", encoding="utf-8") as f:
+    path = os.path.join(CACHE_DIR, name)
+    with open(path + ".tmp", "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
+    os.replace(path + ".tmp", path)
 
 
 def normalize_cached(r):
@@ -972,7 +976,7 @@ def normalize_cached(r):
         "body": r.get("body", ""),
         "assets": [{"name": i["name"], "size": i["size"],
                     "browser_download_url": i["url"],
-                    **{k: i.get(k) for k in ("id", "updated_at", "digest")}} for i in r["ipas"]],
+                    **{k: i.get(k) for k in ("id", "updated_at", "digest", "state")}} for i in r["ipas"]],
     }
 
 
@@ -1005,11 +1009,14 @@ def get_releases(repo, refresh=False):
         "body": (x.get("body") or "")[:2000],
         "ipas": [{"name": a["name"], "size": a["size"],
                   "url": a["browser_download_url"],
-                  **{k: a.get(k) for k in ("id", "updated_at", "digest")}} for a in x.get("assets", [])
+                  **{k: a.get(k) for k in ("id", "updated_at", "digest", "state")}} for a in x.get("assets", [])
                  if a["name"].lower().endswith(".ipa")],
     } for x in rels]
     _save("releases.json", cache)
     return rels
+
+
+PROBE_CACHE_LOCK = threading.Lock()
 
 
 def probe_cached(url, force=False, asset=None, api_url=None):
@@ -1017,16 +1024,19 @@ def probe_cached(url, force=False, asset=None, api_url=None):
     asset = asset or {}
     identity = {k: asset.get(k) for k in ("id", "updated_at", "size", "digest")}
     cacheable = bool(identity["id"] and identity["updated_at"] and identity["size"])
-    cache = _load("probes.json", {})
-    entry = cache.get(url, {})
-    if not force and cacheable and entry.get("assetIdentity") == identity and entry.get("bundleIdentifier"):
-        return entry
+    if not force and cacheable:
+        with PROBE_CACHE_LOCK:
+            entry = _load("probes.json", {}).get(url, {})
+        if entry.get("assetIdentity") == identity and entry.get("bundleIdentifier"):
+            return entry
     info = probe_ipa(url, api_url)
     if asset.get("size") is not None and info["size"] != asset["size"]:
         raise ValueError("GitHub asset size differs from IPA response")
     if cacheable:
-        cache[url] = dict(info, assetIdentity=identity)
-        _save("probes.json", cache)
+        with PROBE_CACHE_LOCK:
+            cache = _load("probes.json", {})
+            cache[url] = dict(info, assetIdentity=identity)
+            _save("probes.json", cache)
     return info
 
 
@@ -1088,29 +1098,36 @@ def notes_for(r):
 
 
 def make_versions(picks, repo, bundle_id=None, reprobe=False):
-    """把 (release, asset) 列表探测成版本对象；bundleId 与首个不一致的会被丢弃。"""
-    out = []
-    for r, a in picks:
-        # 资源 id 存在时始终留一条 API 兜底路径：发布页直链被网关挡住时靠它。
-        api_url = ("https://api.github.com/repos/%s/releases/assets/%s" % (repo, a["id"])
-                   if a.get("id") else None)
+    """Probe all matching assets before selecting versions from the expected bundle."""
+    def probe(pick):
+        release, asset = pick
+        api_url = ("https://api.github.com/repos/%s/releases/assets/%s" % (repo, asset["id"])
+                   if asset.get("id") else None)
         try:
-            m = probe_cached(a["browser_download_url"], reprobe, asset=a, api_url=api_url)
-        except Exception as e:  # noqa: BLE001
-            print("   ! %-22s %-10s 探测失败：%r" % (repo, r["tag_name"], e), file=sys.stderr)
+            return probe_cached(asset["browser_download_url"], reprobe, asset=asset, api_url=api_url)
+        except Exception as exc:  # noqa: BLE001
+            print("   ! %s %s %s 探测失败：%r" %
+                  (repo, release["tag_name"], asset["name"], exc), file=sys.stderr)
+            return exc
+
+    out, failed = [], set()
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        results = list(pool.map(probe, picks))
+    for (r, a), m in zip(picks, results):
+        if isinstance(m, Exception):
+            if is_transient(m):
+                failed.add(a["browser_download_url"])
             continue
         if bundle_id is None:
             bundle_id = m["bundleIdentifier"]
         elif m["bundleIdentifier"] != bundle_id:
-            print("   ! %s 的 %s bundleId 不一致，已丢弃" % (repo, r["tag_name"]), file=sys.stderr)
+            print("   ! %s %s %s bundleId 不一致，已丢弃" %
+                  (repo, r["tag_name"], a["name"]), file=sys.stderr)
             continue
-        out.append({
+        version = {
             "version": m["version"],
             "date": r["published_at"][:10],
             "publishedAt": r["published_at"],
-            # buildVersion 是 AltStore 规范里的键名；
-            # buildNumber 是 LiveContainer 实际解码的键名（CodingKeys 里写死了 buildNumber）。
-            # 两个都写，谁也别说谁错 —— 多出来的键两边都会忽略。
             "buildVersion": m["buildVersion"],
             "buildNumber": m["buildVersion"],
             "localizedDescription": notes_for(r),
@@ -1119,53 +1136,164 @@ def make_versions(picks, repo, bundle_id=None, reprobe=False):
             "minOSVersion": m["minOSVersion"],
             "releaseTag": r["tag_name"],
             "source": r.get('source') or "https://github.com/%s/releases/tag/%s" % (repo, r["tag_name"]),
-        })
-    return sort_versions(out), bundle_id
+        }
+        if date := explicit_build_date(r, a):
+            version["buildDate"] = date
+        out.append(version)
+    return out, bundle_id, failed
 
 
 def release_identity(v):
     return tuple(v.get(k) for k in ("version", "buildVersion", "downloadURL", "releaseTag", "date"))
 
 
-def version_order(v):
-    stamp = v.get("publishedAt") or v.get("date") or "1970-01-01"
-    parsed = datetime.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
-    if parsed.tzinfo is None:
-        parsed = parsed.replace(tzinfo=datetime.timezone.utc)
-    return (parsed.timestamp(), semver_key(v.get("version")), semver_key(v.get("buildVersion")),
-            str(v.get("releaseTag") or ""), str(v.get("downloadURL") or ""))
+CALENDAR = r"(20\d{2})[-.]?(\d{2})[-.]?(\d{2})"
+DATED_VERSION = re.compile(r"v?" + CALENDAR + r"(?:[T.]?(\d{2})(\d{2})(\d{2})?)?", re.I)
+DATED_PREFIX = re.compile(r"v?" + CALENDAR + r"(?=$|[.+-])", re.I)
+DATED_NIGHTLY = re.compile(r"nightly[.-]" + CALENDAR + r"(?:\.(\d{2})(\d{2}))?(?!\d)", re.I)
+VERSION = re.compile(r"v?(\d+(?:\.\d+)*)([^+]*)(?:\+[\da-z.-]+)?", re.I)
+PREVIEW = re.compile(r"-?(alpha|beta|preview|dev|rc|a|b)(?:[.-]?(\d+(?:\.\d+)*))?", re.I)
+PREVIEW_ORDER = {"dev": 0, "a": 1, "alpha": 1, "b": 2, "beta": 2, "preview": 2, "rc": 3}
+
+
+def calendar_date(match):
+    if match:
+        try:
+            return datetime.date(*map(int, match.groups()[:3])).isoformat()
+        except ValueError:
+            pass
+    return ""
+
+
+def embedded_build_date(text):
+    # 部分 nightly 在包内版本附带 HHMM；普通日期后的小数段可能只是 CI run number。
+    match = DATED_VERSION.fullmatch(text) or DATED_NIGHTLY.search(text)
+    if match:
+        day = calendar_date(match)
+        if day and match[4] is not None:
+            try:
+                clock = datetime.time(*(int(part or 0) for part in match.groups()[3:]))
+                return day + "T" + clock.isoformat()
+            except ValueError:
+                pass
+        return day
+    return calendar_date(DATED_PREFIX.match(text)) or calendar_date(
+        re.match(r"v?\d+(?:\.\d+)*-" + CALENDAR + r"(?!\d)", text, re.I)
+    )
+
+
+def explicit_build_date(release, asset):
+    # 只取上游明标构建日期的字段，或明确标注日期的 nightly 标签、附件名。
+    declared = re.search(r"^\s*(?:[-*] )?(?:Build Date|Built at \(UTC date\)):\s*`?"
+                         + CALENDAR + r"(?!\d)", release.get("body") or "", re.I | re.M)
+    named = re.search(r"(?:^|[-_.])nightly[-_.]" + CALENDAR + r"(?!\d)", asset["name"], re.I)
+    tagged = re.fullmatch(r"nightly[-_.]" + CALENDAR, release.get("tag_name") or "", re.I)
+    return calendar_date(declared) or calendar_date(named) or calendar_date(tagged)
+
+
+def build_date(v):
+    return (embedded_build_date(v.get("version") or "")
+            or embedded_build_date(v.get("buildVersion") or "") or v.get("buildDate") or "")
+
+
+def numeric_key(text):
+    parts = [int(part) for part in text.split(".")]
+    while len(parts) > 1 and parts[-1] == 0:
+        parts.pop()
+    return tuple(parts)
+
+
+def version_key(text):
+    text = text or ""
+    if DATED_VERSION.fullmatch(text) or DATED_PREFIX.match(text):
+        return None
+    match = VERSION.fullmatch(text)
+    if not match:
+        return None
+    core, suffix = match.groups()
+    if not suffix or embedded_build_date(text):
+        return numeric_key(core), 4, ()
+    if preview := PREVIEW.fullmatch(suffix):
+        return numeric_key(core), PREVIEW_ORDER[preview[1].lower()], numeric_key(preview[2] or "0")
+    return None
+
+
+def merge_by_build_date(groups, dates, priority):
+    """Compare available builds by date while preserving each group's numeric order."""
+    queues = [iter(group) for group in groups if group]
+    heads = {i: next(queue) for i, queue in enumerate(queues)}
+    result = []
+    while heads:
+        # Previous catalog order (or initial discovery order) resolves missing evidence.
+        indexes = sorted(heads, key=lambda i: priority[id(heads[i])])
+        stamps = {i: dates[id(heads[i])] for i in indexes}
+        first = indexes[0]
+        if stamps[first]:
+            day = max(stamp[:10] for stamp in stamps.values())
+            matches = [i for i in indexes if stamps[i][:10] == day]
+            first = matches[0]
+            if len(stamps[first]) > 10:
+                first = max(matches, key=stamps.__getitem__)
+        result.append(heads[first])
+        successor = next(queues[first], None)
+        if successor is None:
+            del heads[first]
+        else:
+            heads[first] = successor
+    return result
+
+
+def sort_builds(versions, dates, priority):
+    builds, other_builds = {}, []
+    for v in versions:
+        build = v.get("buildVersion") or ""
+        if (re.fullmatch(r"\d+(?:\.\d+)*", build)
+                and not DATED_VERSION.fullmatch(build) and not DATED_PREFIX.match(build)):
+            builds.setdefault(numeric_key(build), []).append(v)
+        else:
+            other_builds.append(v)
+    ordered = [v for build in sorted(builds, reverse=True)
+               for v in merge_by_build_date([[v] for v in builds[build]], dates, priority)]
+    return merge_by_build_date([ordered] + [[v] for v in other_builds], dates, priority)
 
 
 def sort_versions(vs):
-    """Preserve publication time; deterministic version/build tie-breakers."""
-    return sorted(vs, key=version_order, reverse=True)
+    """Rank by verified version/build. Input order breaks ties without build evidence."""
+    priority = {id(v): i for i, v in enumerate(vs)}
+    dates = {id(v): build_date(v) for v in vs}
+    groups, opaque_groups = {}, {}
+    for v in vs:
+        label = v.get("version")
+        key = version_key(label)
+        if key is None:
+            opaque_groups.setdefault(label, []).append(v)
+        else:
+            groups.setdefault(key, []).append(v)
+    ranked = [v for key in sorted(groups, reverse=True) for v in sort_builds(groups[key], dates, priority)]
+    # Identical opaque labels can still have comparable builds. Different labels use dates.
+    opaque = [sort_builds(group, dates, priority) for group in opaque_groups.values()]
+    return merge_by_build_date([ranked] + opaque, dates, priority)
 
 
-def semver_key(text):
-    """把 3.0.0 / v2.3.2 / 6.1.0-beta01 转成可比元组（只取前三段数字）。"""
-    nums = re.findall(r"\d+", str(text or ""))
-    return tuple(int(n) for n in nums[:3]) + (0,) * (3 - min(3, len(nums)))
+def prefer_previous(versions, previous):
+    indexes = {release_identity(v): i for i, v in enumerate(previous)}
+    return sorted(versions, key=lambda v: indexes.get(release_identity(v), len(indexes)))
 
 
-def collect(rels, cfg, per_app):
-    """从发布列表里挑出：最近 per_app 个稳定版 + 最新的那个预发布版（若配置了 nightly）。"""
-    stable, beta = [], None
-    want_beta = bool(cfg.get("nightly"))
+def collect(rels, cfg):
+    """Gather eligible IPA assets without applying the output's history limit."""
+    stable, beta = [], []
     for r in sorted(rels, key=lambda r: r.get("published_at") or "", reverse=True):
-        if r.get("draft"):
+        if r.get("draft") or not r.get("published_at"):
             continue
-        a = next((x for x in r.get("assets", []) if cfg["asset"](x["name"])), None)
-        if not a:
-            continue
-        if r.get("prerelease"):
-            if cfg.get("prereleaseAsStable") and not stable:
-                stable.append((r, a))
-            elif want_beta and beta is None:
-                beta = (r, a)
-        elif len(stable) < per_app:
-            stable.append((r, a))
-        if len(stable) >= per_app and (beta or not want_beta):
-            break
+        track = stable
+        if r.get("prerelease") and not cfg.get("prereleaseAsStable"):
+            if not cfg.get("nightly"):
+                continue
+            track = beta
+        track.extend((r, a) for a in r.get("assets", [])
+                     if a.get("state") in (None, "uploaded") and a.get("browser_download_url")
+                     and a["name"].lower().endswith(".ipa") and cfg["asset"](a["name"]))
     return stable, beta
 
 
@@ -1174,68 +1302,82 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
     prev = load_previous(prev_path) if prev_path else {}
     for cfg in APPS:
         repo = cfg["repo"]
+        previous = prev.get(repo) or prev.get(cfg.get("previousRepo")) or {}
         try:
             rels = avplay_releases(cfg['homepage']) if cfg.get('homepage') else get_releases(repo, refresh)
         except Exception as e:  # noqa: BLE001
             # 抓不到 Release（限流/断网）时绝不丢应用：沿用上一次生成的条目
-            if repo in prev:
-                apps.append(prev[repo])
+            if previous:
+                apps.append(previous)
                 carried.append(cfg["name"])
                 print("  ↺ %-9s 抓取失败（%s），沿用上一次的数据" % (cfg["name"], type(e).__name__))
             else:
                 print("  ✗ %-9s 抓取失败且无历史数据，跳过：%r" % (cfg["name"], e), file=sys.stderr)
             continue
 
-        stable_pick, beta_pick = collect(rels, cfg, per_app)
+        previous_tracks = {c["track"]: c["releases"] for c in previous.get("releaseChannels", [])}
+        previous_stable = previous_tracks.get("stable", [])
+        stable_pick, beta_pick = collect(rels, cfg)
         if not stable_pick:
-            if repo in prev:
-                apps.append(prev[repo])
+            if previous:
+                apps.append(previous)
                 carried.append(cfg["name"])
                 print("  ↺ %-9s 没有可用 IPA，沿用上一次的数据" % cfg["name"])
             else:
                 print("!! %s 没有可用的 IPA 资产，已跳过" % repo, file=sys.stderr)
             continue
 
-        stable_versions, bundle_id = make_versions(
-            stable_pick, repo, bundle_id=cfg.get("bundleIdentifier"), reprobe=reprobe
+        stable_versions, bundle_id, failed = make_versions(
+            stable_pick, repo, bundle_id=cfg.get("bundleIdentifier") or previous.get("bundleIdentifier"),
+            reprobe=reprobe,
         )
+        # A temporary network failure on the current IPA must not promote an older build.
+        if previous_stable and previous_stable[0]["downloadURL"] in failed:
+            incumbent = previous_stable[0]
+            if sort_versions([incumbent] + stable_versions)[0] is incumbent:
+                apps.append(previous)
+                carried.append(cfg["name"])
+                continue
+        ranked_stable = {}
+        for v in sort_versions(prefer_previous(stable_versions, previous_stable)):
+            ranked_stable.setdefault(v["releaseTag"], v)
+        stable_versions = list(ranked_stable.values())[:per_app]
         if not stable_versions:
-            if repo in prev:
-                apps.append(prev[repo])
+            if previous:
+                apps.append(previous)
                 carried.append(cfg["name"])
                 print("  ↺ %-9s 探测全部失败，沿用上一次的数据" % cfg["name"])
             continue
         latest = stable_versions[0]
         compat_tag = cfg.get("compatTag")
         if compat_tag and all(v["releaseTag"] != compat_tag for v in stable_versions):
-            previous = prev.get(repo, {})
-            legacy = [v for v in previous.get("versions", []) if v.get("releaseTag") == compat_tag
-                      and previous.get("bundleIdentifier") == bundle_id]
+            legacy = [ranked_stable[compat_tag]] if compat_tag in ranked_stable else []
+            if not legacy and previous.get("bundleIdentifier") == bundle_id:
+                legacy = [v for v in previous_stable if v.get("releaseTag") == compat_tag]
             if not legacy:
                 release = next((r for r in rels if r['tag_name'] == compat_tag), None)
                 if release is None:
                     release = gh_json(f"https://api.github.com/repos/{repo}/releases/tags/{compat_tag}")
-                picks, _ = collect([release], cfg, 1)
-                legacy, _ = make_versions(picks, repo, bundle_id, reprobe)
+                picks, _ = collect([release], cfg)
+                legacy, _, _ = make_versions(picks, repo, bundle_id, reprobe)
             if not legacy:
                 raise ValueError(f"Missing compatibility release {repo} {compat_tag}")
-            stable_versions.extend(legacy)
+            stable_versions.append(sort_versions(legacy)[0])
 
         channels = [{"track": "stable", "releases": stable_versions}]
         beta_versions = []
         if beta_pick:
-            beta_versions, nbid = make_versions([beta_pick], repo, bundle_id, reprobe)
+            candidates, _, _ = make_versions(beta_pick, repo, bundle_id, reprobe)
+            beta_versions = sort_versions(prefer_previous(candidates, previous_tracks.get("nightly", [])))[:1]
             if beta_versions:
                 channels.append({"track": "nightly", "releases": beta_versions})
-            elif nbid and nbid != bundle_id:
-                print("   ! %s 的测试版 bundleId 与稳定版不一致，已丢弃" % repo, file=sys.stderr)
 
-        # 扁平 versions：所有轨道合并、按日期倒序、按 (版本号, build) 去重。
+        # 扁平 versions：合并已启用轨道，按同一套构建规则排序、去重。
         # 给不认 releaseChannels 的客户端用 —— 尤其是 LiveContainer，
         # 它只读这个数组、只取 [0] 安装，没有开关也没有版本选择器。
         # 对 SideStore 无副作用：它有 releaseChannels 时压根不读这个数组（源码已核实）。
         flat_versions, seen_keys = [], set()
-        for v in sort_versions(list(stable_versions) + list(beta_versions)):
+        for v in sort_versions(prefer_previous(stable_versions + beta_versions, previous.get("versions", []))):
             key = release_identity(v)
             if key in seen_keys:
                 continue
@@ -1332,6 +1474,8 @@ if __name__ == "__main__":
                     help="连 IPA 元数据也重新探测（默认仅复用资产身份一致的缓存）")
     ap.add_argument("--no-probe-icons", action="store_true", help="跳过图标可达性检查")
     args = ap.parse_args()
+    if args.versions < 1:
+        ap.error("--versions must be at least 1")
 
     if args.no_probe_icons:
         globals()["icon_url_ok"] = lambda url, tries=2: True

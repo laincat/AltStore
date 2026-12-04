@@ -545,16 +545,18 @@ UPSTREAM_APPS = [
     },
     {
         "bundleIdentifier": 'com.aigch.OpenParsec',
-        "repo": 'hugeBlack/OpenParsec',
+        "repo": 'NearFrame/OpenParsec',  # The upstream moved; authenticated API calls reject redirects.
+        "previousRepo": 'hugeBlack/OpenParsec',
         "asset": lambda n: re.match('^OpenParsec\\.ipa$', n) is not None,
         "name": 'OpenParsec',
         "developerName": 'hugeBlack',
+        "iconURL": 'https://github.com/hugeBlack.png?size=460',
         "subtitle": '实用工具 · 上游 hugeBlack',
         "category": 'utilities',
         "tintColor": '#CC6C38',
         "description": (
             'OpenParsec is a simple, open-source Parsec client for iOS/iPadOS written in Swift using the SwiftUI framework and the Parsec SDK'
-            "\n\n上游项目：https://github.com/hugeBlack/OpenParsec"
+            "\n\n上游项目：https://github.com/NearFrame/OpenParsec"
             "\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。"
         ),
     },
@@ -826,6 +828,7 @@ UPSTREAM_APPS = [
         "bundleIdentifier": 'com.google.ios.youtube',
         "repo": 'mrdrvt99/YouProEXTRA',
         "asset": lambda n: re.match('^YouProExtra_[0-9A-Za-z._+-]+\\.ipa$', n) is not None,
+        "compatTag": 'youproextra-ipa2',  # 21.33.6 supports iOS 16; newer upstream builds require iOS 17.
         "name": 'YouProEXTRA',
         "developerName": 'mrdrvt99',
         "subtitle": '影音娱乐 · 上游 mrdrvt99',

@@ -21,8 +21,11 @@ class UpstreamAppsTests(unittest.TestCase):
             app = published[cfg["name"]]
             with self.subTest(repo=cfg["repo"]):
                 self.assertEqual(app["bundleIdentifier"], cfg["bundleIdentifier"])
-                self.assertTrue(all(v["source"].startswith(f'https://github.com/{cfg["repo"]}/releases/')
-                                    for v in app["versions"]))
+                repos = [cfg["repo"]]
+                if cfg.get("previousRepo"):
+                    repos.append(cfg["previousRepo"])
+                prefixes = tuple(f'https://github.com/{repo}/releases/' for repo in repos)
+                self.assertTrue(all(v["source"].startswith(prefixes) for v in app["versions"]))
                 self.assertEqual(app.get("installNotes"), cfg.get("installNotes"))
 
     def test_scenebox_ios_selector_ignores_tvos(self):

@@ -23,8 +23,15 @@ cache/icons.json                             # 图标可达性缓存
 python tools/build_source.py                 # 用缓存，联网最少
 python tools/build_source.py --refresh       # 重新抓 Release 列表
 python tools/build_source.py --reprobe       # 连 IPA 元数据也重探（一般不需要）
-python tools/build_source.py --versions 4    # 稳定版轨道保留最近 4 个（便于回退）
+python tools/build_source.py --versions 4    # 稳定版轨道最多保留 4 个排在前面的 Release，另保留兼容版
 ```
+
+## 选版
+
+- 在现有 Release 查询范围内，检查各轨道匹配上传条件及文件名规则的 IPA，并用包内 Bundle ID 验证目标应用。稳定轨道、可选 nightly 和兼容版继续由配置控制。
+- 优先比较包内可比较的版本号，再比较同版本的构建号。日期版、难以比较的版本或构建号使用双方可证实的构建日期。日期可来自包内版本或构建号、上游明标的 Build Date、带构建日期的 nightly 标签或附件名。
+- 证据无法分出先后时保留已收录的构建。首次生成仍以发布时间初始化同等候选。订阅的 `date` / `publishedAt` 记录发布时间，明确来自上游说明或 nightly 名称的构建日期另存为 `buildDate`。
+- 配置的兼容版会保留供支持历史版本的客户端选择。LiveContainer 只取排序后的首个构建。
 
 ## 文档生成
 
