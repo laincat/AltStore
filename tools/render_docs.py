@@ -30,7 +30,6 @@ NIGHTLY_BEGIN = "<!-- nightly:begin -->"
 NIGHTLY_END = "<!-- nightly:end -->"
 
 REPO_RE = re.compile(r"https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
-NUM_RE = re.compile(r"\d+")
 
 
 def load(path: Path) -> list[dict]:
@@ -159,11 +158,6 @@ def append_changelog(lines: list[str], stamp: str) -> bool:
     return True
 
 
-def semver(text: str) -> tuple:
-    nums = NUM_RE.findall(str(text or ""))
-    return tuple(int(x) for x in nums[:3]) + (0,) * (3 - min(3, len(nums)))
-
-
 def app_configs() -> list[dict]:
     """生成器的应用配置（repo / nightly / prereleaseAsStable）。"""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -202,10 +196,10 @@ def render_nightly_table(apps: list[dict], releases: dict, configs: list[dict]) 
             note = "无预发布"
         elif not newest.get("ipas"):
             note = "不收：该预发布没有 iOS 包"
-        elif semver(newest.get("tag")) < semver(cur):
-            note = "不收：比稳定版旧"
-        else:
+        elif not cfg.get("nightly"):
             note = "不收：未启用 nightly 轨道"
+        else:
+            note = "未收录匹配的测试版 IPA"
         rows.append("| %s | %s | %s | %s |" % (cell(app["name"]), cur, cell(col), note))
     return chr(10).join(rows)
 

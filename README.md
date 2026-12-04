@@ -36,7 +36,7 @@
 | ARMSX3 | `com.armsx3.ARMSX3` | 0.0.5 | iOS 17.4+ | 无 | [ARMSX2/ARMSX3](https://github.com/ARMSX2/ARMSX3) |
 | Asspp | `wiki.qaq.Asspp` | 4.2.0 | iOS 17.0+ | 无 | [Lakr233/Asspp](https://github.com/Lakr233/Asspp) |
 | AvPlay | `com.javdb.avplay2` | 2.3.1 | iOS 15.3+ | 无 | [javrocket.top](https://javrocket.top) |
-| BCD | `com.thebcd69.bcd` | 0.1.724 | iOS 18.0+ | 无 | [thebcd69/bcd-games](https://github.com/thebcd69/bcd-games) |
+| BCD | `com.thebcd69.bcd` | 0.1.1000 | iOS 18.0+ | 无 | [thebcd69/bcd-games](https://github.com/thebcd69/bcd-games) |
 | Breeze | `com.zephyr.breeze` | 3.1.2 | iOS 15.0+ | 无 | [breeze-project-org/Breeze](https://github.com/breeze-project-org/Breeze) |
 | Camlo | `com.kianuni.Camlo` | 1.3.4 | iOS 26.0+ | 无 | [Kianuni/Camlo](https://github.com/Kianuni/Camlo) |
 | DLiPA | `com.ahmedbafkir.dlipa` | 1.4 | iOS 13.0+ | 无 | [AhmedBafkir/DLiPA](https://github.com/AhmedBafkir/DLiPA) |
@@ -75,7 +75,7 @@
 | Nekularity | `com.laincat.nekularity` | 0.4.11 | iOS 26.0+ | 无 | [laincat/Nekularity](https://github.com/laincat/Nekularity) |
 | One | `com.ios151.one` | 1.7.1 | iOS 16.0+ | 无 | [ios151/One-releases](https://github.com/ios151/One-releases) |
 | Opaline | `com.verback.YTLite` | 1.12.0 | iOS 12.0+ | 无 | [verback2308/Opaline](https://github.com/verback2308/Opaline) |
-| OpenParsec | `com.aigch.OpenParsec` | 2.0.0 | iOS 14.0+ | 无 | [hugeBlack/OpenParsec](https://github.com/hugeBlack/OpenParsec) |
+| OpenParsec | `com.aigch.OpenParsec` | 2.0.0 | iOS 14.0+ | 无 | [NearFrame/OpenParsec](https://github.com/NearFrame/OpenParsec) |
 | Orchard | `com.makr.orchard` | 0.2 | iOS 16.0+ | 无 | [MakrSas/orchard-ios](https://github.com/MakrSas/orchard-ios) |
 | PicaComic | `com.github.pacalini.picaComic` | 5.1.3 | iOS 15.1+ | 无 | [ccbkv/PicaComic](https://github.com/ccbkv/PicaComic) |
 | PicaX | `moye.PicaX` | 1.2.5 | iOS 15.2+ | 无 | [youshen2/PicaX](https://github.com/youshen2/PicaX) |
@@ -99,7 +99,7 @@
 | Venera-SSR | `com.github.kiastr.venera-ssr` | 2.1.5 | iOS 14.0+ | 无 | [Kiastr/Venera-SSR](https://github.com/Kiastr/Venera-SSR) |
 | VeneraNext | `com.github.cyrilpeng.veneranext` | 1.19.0 | iOS 14.0+ | 无 | [CyrilPeng/Venera-Next](https://github.com/CyrilPeng/Venera-Next) |
 | VeneraX | `io.github.kyosee.venera` | 3.0.3 | iOS 15.1+ | 无 | [Kyosee/VeneraX](https://github.com/Kyosee/VeneraX) |
-| YouProEXTRA | `com.google.ios.youtube` | 21.33.6 | iOS 16.0+ | 无 | [mrdrvt99/YouProEXTRA](https://github.com/mrdrvt99/YouProEXTRA) |
+| YouProEXTRA | `com.google.ios.youtube` | 21.47.6 | iOS 17.0+ | 无 | [mrdrvt99/YouProEXTRA](https://github.com/mrdrvt99/YouProEXTRA) |
 | ZhihuMinusMinus | `com.huamurui.ZhihuMinusMinus` | 0.10.1 | iOS 16.4+ | 无 | [huamurui/zhihu-minus-minus](https://github.com/huamurui/zhihu-minus-minus) |
 | 大富翁4重制版 | `pro.areu.rich4` | 1.3.0 | iOS 15.0+ | 无 | [iam567/rich4-renew-app](https://github.com/iam567/rich4-renew-app) |
 | 真果鉴 | `com.yingshib.xg` | 2.0.6 | iOS 15.5+ | 无 | [Xanerix/guoapp](https://github.com/Xanerix/guoapp) |
