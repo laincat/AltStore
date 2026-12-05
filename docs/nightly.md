@@ -41,7 +41,7 @@
 | GestaltX | 1.1.1 | 无 | 无预发布 |
 | HentaiPark | 0.15.5 | 无 | 无预发布 |
 | HermesEnabler | 1.0 | 1.6.1 (2026-11-15) | 不收：未启用 nightly 轨道 |
-| HGhubX | 3.4.1 | test-pre (2026-11-26) | 不收：未启用 nightly 轨道 |
+| HGhubX | 3.4.1 | test-pre (2026-12-05) | 不收：未启用 nightly 轨道 |
 | Husk | 3.4 | 无 | 无预发布 |
 | iDeck | 0.1.3 | v0.1.3-alpha.6 (2026-11-06) | 以预览版作为稳定版 |
 | INSAV | 1.3.1 | 无 | 无预发布 |
@@ -54,7 +54,7 @@
 | Kumone | 0.3.38 | 无 | 无预发布 |
 | LightNovelShelf | 1.13.3 | 无 | 无预发布 |
 | LinuxRunner | 1.1.3 | 无 | 无预发布 |
-| LiveContainer+SideStore | 3.8.0 | nightly (2026-11-27) | 不收：未启用 nightly 轨道 |
+| LiveContainer+SideStore | 3.8.0 | nightly (2026-12-05) | 不收：未启用 nightly 轨道 |
 | Madeira | 0.2.0 | 无 | 无预发布 |
 | ManicEMU | 2.0.2 | 无 | 无预发布 |
 | MeloX | 2.0 | 无 | 无预发布 |
@@ -66,10 +66,10 @@
 | Nekularity | 0.4.11 | 无 | 无预发布 |
 | One | 1.7.2 | 无 | 无预发布 |
 | Opaline | 1.12.0 | 无 | 无预发布 |
-| OpenParsec | 2.0.0 | nightly (2026-11-29) | 不收：未启用 nightly 轨道 |
+| OpenParsec | 2.0.0 | nightly (2026-12-05) | 不收：未启用 nightly 轨道 |
 | Orchard | 0.2 | ios-deps-1 (2026-09-23) | 不收：该预发布没有 iOS 包 |
 | PicaComic | 5.1.3 | 无 | 无预发布 |
-| PicaX | 1.2.5 | 无 | 无预发布 |
+| PicaX | 1.3.0 | 无 | 无预发布 |
 | PiliPlus | 2.2.1 | 1.1.4-pre6 (2025-08-21) | 不收：未启用 nightly 轨道 |
 | Pixiv-SwiftUI | 0.16.3 | v0.16.1 (2026-09-26) | 不收：未启用 nightly 轨道 |
 | Placard | 2.0.3 | 无 | 无预发布 |
@@ -80,9 +80,9 @@
 | Rush Hours | 2.2.2 | 无 | 无预发布 |
 | SceneBox | 1.0.4 | 无 | 无预发布 |
 | SideStore | 0.7.0-20260911.328+6032424a | alpha (2024-12-14) | 不收：未启用 nightly 轨道 |
-| Silverphase | 1.1.1 | v1.4.5 (2026-11-30) | 不收：该预发布没有 iOS 包 |
+| Silverphase | 1.1.1 | v1.4.6 (2026-12-05) | 不收：该预发布没有 iOS 包 |
 | StikDebug | 3.2.2 | 无 | 无预发布 |
-| Swipt | 0.1.0 | nightly (2026-12-04) | 以预览版作为稳定版 |
+| Swipt | 0.1.0 | nightly (2026-12-05) | 以预览版作为稳定版 |
 | TiebaPure | 1.4.15 | 无 | 无预发布 |
 | Tsumiru | 1.6.6 | v1.3.1 (2026-09-21) | 不收：未启用 nightly 轨道 |
 | UTM | 5.0.9 | v5.0.7 (2026-10-16) | 不收：未启用 nightly 轨道 |

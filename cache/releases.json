@@ -1,6 +1,36 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "test-pre",
+      "name": "HGhubX Test Preview (97c2e7f)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T09:10:12Z",
+      "body": "# HGhubX Test Preview\n\n基于 `main`（`1a8945e`）自动合成的全平台预览构建（更新时间：`2026-12-05T10:21:40Z`，测试提交：`97c2e7f`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（1）\n1. #441 feat(i18n,settings,source,ui): bundle built-in zh-TW/en, polish settings rail and source cards, and trim desktop OLED/right-click（@zxsos，`aa943a0`）\n",
+      "ipas": [
+        {
+          "name": "HGhubX_3.4.1_ios.ipa",
+          "size": 5895603,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.4.1_ios.ipa",
+          "id": 836250201,
+          "updated_at": "2026-12-05T10:31:24Z",
+          "digest": "sha256:7ab5b1a820f58ad4f2e00a462e095a2f27a05ecc38f589efa010616a7b4fa65c",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "i18n-packs",
+      "name": "HGhubX Official Language Packs",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T08:54:23Z",
+      "body": "HGhubX 官方可下载语言包滚动分发通道（仅包含经 PR 审查合入 main 的语言包）。",
+      "ipas": []
+    },
+    {
       "tag": "v3.4.1",
       "name": "v3.4.1",
       "pre": false,
@@ -29,26 +59,6 @@
       "published_at": "2026-12-04T18:06:15Z",
       "body": "# HGhubX TV tv-v3.4.0\n\n本版为 Android TV 带来首页长按快捷切源、全界面繁中／英文多语言支持、运行期错误边界、日志上限与清理设置，并同步内置 MP4 直链分段播放与跨源媒体 403 自动恢复能力。\n\n## 新增与优化\n1. **首页遥控器快捷切源**：在侧栏聚焦「首页」长按确认键（或按菜单键／鼠标右键）即可呼出快捷切源弹窗一键切换已安装视频源，并可直达「设置 → 视频源」。\n2. **TV 端全量多语言与日志设置（#410）**：完成 `src/tv/` 全部界面文案多语言适配（简体中文、繁体中文、英文）并纳入自动字典校验；在「设置」新增「语言」与「日志」（上限设置与清理）分组。\n3. **TV 错误边界、默认系统字体与发布校验（#406、#410）**：接入 `TvErrorBoundary` 与启动期全局异常捕获，渲染异常时提供遥控器可聚焦的原地恢复入口；默认使用系统字体栈；正式发布附带 `SHA256SUMS.txt` 与 SLSA 构建溯源证明。\n\n## 修复\n1. **MP4 直链分段播放与跨源媒体 403 自动恢复（#394、#411）**：直链 MP4 源改经 `/seg` 有界 `Range` 透传播放，第三方外链 CDN 拒收站点 `Referer` 返 `403` 时自动去 `Referer` 重试并短时记忆。\n2. **画面增强层级与冷启动源线路同步（#373、#400、#408）**：修复 TV 端画面增强与播放器叠层及跨域显示问题；冷启动按 `source_id` 过滤其他源残留线路。\n3. **TV 错误态、遥控焦点与片架冲突修复（#410）**：修复移除离线示例源报错静默吞错、快捷切源报错误显空态、清空观看记录弹窗初焦与忙碌期防重入、全部标签被屏蔽后残留空分组、详情／播放页与弹窗关闭焦点丢失，以及源频道命名与内置片架区域键冲突。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.4.0_arm64.apk`、`HGhubX-TV_3.4.0_arm.apk`、`HGhubX-TV_3.4.0_x86_64.apk`（`com.hghubx.tv`，`versionCode=3004000`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.3.1`／`tv-v3.3.0` 直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos，以及问题反馈者 `530734346`。\n\n## 验证\n- [TV CI #47390565224](https://github.com/zxsos/HGhubX/actions/runs/47390565224)：TV 构建、`test-tv-remote` 与 `test-tv-fixes` 全部通过（`1m36s`）。\n- [标准版 CI #47390565818](https://github.com/zxsos/HGhubX/actions/runs/47390565818)：共享 Rust 核心、网络媒体与字典校验全部通过。\n- 本地 `make test-tv` 与 `make docs i18n release-check purity` 全部通过（exit `0`）。\n",
       "ipas": []
-    },
-    {
-      "tag": "test-pre",
-      "name": "HGhubX Test Preview (979df00)",
-      "pre": true,
-      "draft": false,
-      "date": "2026-11-26",
-      "published_at": "2026-11-26T15:05:45Z",
-      "body": "# HGhubX Test Preview\n\n基于 `main`（`979df00`）自动合成的全平台预览构建（更新时间：`2026-12-04T23:15:45Z`，测试提交：`979df00`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（0）\n- 无（当前直接基于 `main` 构建）\n",
-      "ipas": [
-        {
-          "name": "HGhubX_3.4.1_ios.ipa",
-          "size": 5756577,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.4.1_ios.ipa",
-          "id": 834422160,
-          "updated_at": "2026-12-04T23:29:12Z",
-          "digest": "sha256:91442383598d1698a452b7fe4c1d8c6c3ded52b835b36767e5287adacd1c11db",
-          "state": "uploaded"
-        }
-      ]
     },
     {
       "tag": "v3.3.1",
@@ -3026,17 +3036,17 @@
       "name": "Nightly build",
       "pre": true,
       "draft": false,
-      "date": "2026-12-04",
-      "published_at": "2026-12-04T16:22:42Z",
-      "body": "* Fix CI runner assignment, caching and build parallelism\n* Rewrite the CLI in Go\n* Move Android core client and HTTP requests to libSwipt\n* Fix Android core disconnects in the background\n* Support multi-condition availability, version ranges and jailbreak requirements\n* Fix missing and inaccurate translations\n* Fix connecting to iOS 17.0 to 17.3 devices from a computer\n* Support iOS 17.0 to 17.3\n* Download only changed files of the IPA when sideloading\n* Lower the minimum iOS version to 17 in the README\n* Update the developer disk image with the personalized variant\n* Deliver signals on the stopped thread during iOS JIT attach\n* Compress native libraries in the Android APK\n* Keep protobuf-lite message fields in Android release builds\n* Raise iOS JIT page prepare batch size to 1024\n* Discover Swipt over host DNS in guests and lazy-load CLI commands\n* Bound debugserver exchanges and serialize iOS JIT attach\n* Remove 1-minute timeout from iOS JIT debugserver session\n* Add iOS JIT support to device, gRPC, JS API, and CLI\n* Discover wireless Android devices over mDNS\n* Fix secrets context in release_android job condition\n* Add Android release build and CI workflow\n* Support Android in sideload, setup, and dev commands\n* Add Android app and build tooling\n* Add Android core, device layer, graphics backend, and local app RPCs\n* Support multi-platform swiplet builds and availability checks in CLI\n* Split automation runtime and host by target OS with API level 4\n* Unify internal/graphics with event-driven Darwin cancellation\n* Extract api.Publish and api.Device\n* Extract tailscale.Controller and rename login Wait to Complete\n* Extract internal/fault, internal/screen, and internal/selector\n* Avoid redundant SpringBoard reads when dismissing setup alerts\n* Fix sideload setup stalling on permission alerts and reopening Settings\n* Discover vphone virtual machines without Launchpad\n* Request unicast mDNS responses in the CLI\n* Replace polling loops with event-driven notifications",
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T06:19:10Z",
+      "body": "* Fix Android JavaScriptCore library linking on Linux\n* Fix vertical alignment of developer command blocks on iOS\n* Dynamically link iOS and Android dependencies and download APKs incrementally\n* Wait for npm package availability before publishing CLI\n* Fix mDNS discovery, driver lifecycle and CLI command handling\n* Split Swiplet builder into @swipt/builder\n* Fix CI runner assignment, caching and build parallelism\n* Rewrite the CLI in Go\n* Move Android core client and HTTP requests to libSwipt\n* Fix Android core disconnects in the background\n* Support multi-condition availability, version ranges and jailbreak requirements\n* Fix missing and inaccurate translations\n* Fix connecting to iOS 17.0 to 17.3 devices from a computer\n* Support iOS 17.0 to 17.3\n* Download only changed files of the IPA when sideloading\n* Lower the minimum iOS version to 17 in the README\n* Update the developer disk image with the personalized variant\n* Deliver signals on the stopped thread during iOS JIT attach\n* Compress native libraries in the Android APK\n* Keep protobuf-lite message fields in Android release builds\n* Raise iOS JIT page prepare batch size to 1024\n* Discover Swipt over host DNS in guests and lazy-load CLI commands\n* Bound debugserver exchanges and serialize iOS JIT attach\n* Remove 1-minute timeout from iOS JIT debugserver session\n* Add iOS JIT support to device, gRPC, JS API, and CLI\n* Discover wireless Android devices over mDNS\n* Fix secrets context in release_android job condition\n* Add Android release build and CI workflow\n* Support Android in sideload, setup, and dev commands\n* Add Android app and build tooling\n* Add Android core, device layer, graphics backend, and local app RPCs\n* Support multi-platform swiplet builds and availability checks in CLI\n* Split automation runtime and host by target OS with API level 4\n* Unify internal/graphics with event-driven Darwin cancellation\n* Extract api.Publish and api.Device\n* Extract tailscale.Controller and rename login Wait to Compl",
       "ipas": [
         {
           "name": "Swipt.ipa",
-          "size": 65373581,
+          "size": 65547249,
           "url": "https://github.com/swipt-automation/swipt/releases/download/nightly/Swipt.ipa",
-          "id": 832954465,
-          "updated_at": "2026-12-04T16:22:39Z",
-          "digest": "sha256:8a4820c9521d6b3a9bbe97e8aac3dd882c92dc51721dd724c483596664d2eeff",
+          "id": 835520164,
+          "updated_at": "2026-12-05T06:19:08Z",
+          "digest": "sha256:2f9e02d3b3a62b3aecb4e9d9367d26dc5235edc3782708efce32b02dcc8ffb50",
           "state": "uploaded"
         }
       ]
@@ -6411,6 +6421,35 @@
     }
   ],
   "youshen2/PicaX": [
+    {
+      "tag": "v1.3.0",
+      "name": "PicaX v1.3.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T02:33:12Z",
+      "body": "这是由 GitHub Actions 自动构建的发行版本。\n\n## 下载说明\n\n请在下方 Assets 中下载对应平台的构建产物。\n\n- `PicaX-unsigned.ipa`：iOS 未签名 IPA\n- `PicaX-with-watch-unsigned.ipa`：iOS + Watch 未签名 IPA\n- `PicaX-WatchApp-unsigned.zip`：Watch App 未签名 ZIP\n- `PicaX.dmg`：macOS 未签名 DMG\n\n## 安装说明\n\n这些产物均为未签名构建，不能像 App Store 应用一样直接安装。\n\niOS 版本通常需要自行签名后安装。\nWatch 版本通常需要自行通过XCode编译安装到Apple Watch。\nmacOS 版本如遇到系统安全拦截，需要在系统设置中手动允许打开，或自行重新签名。\n\n## 版本信息\n\n- 版本：`v1.3.0`\n- Commit：`6f173e15d3bfcda512c0bf93c53b75a2c30323e1`\n- 构建编号：`70`\n\n## 更新内容\n\n- 重构了 macOS 桌面端界面，提供带「浏览 / 资料库」分组的侧边栏、独立系统设置窗口（`⌘,`）、完整菜单栏与快捷键导航，并统一优化了引导页、协议确认、更新日志、漫画详情页、设置页与各类弹窗的桌面排版\n- 增加了 macOS 多窗口阅读与详情浏览功能，支持在独立窗口中并排阅读多部漫画、阅读窗口置顶与全屏切换，并在右键菜单中提供“在新窗口中打开详情 / 在新窗口中阅读”\n- 增加了 macOS 专属桌面集成与设置项，支持程序坞图标显示下载与追更角标、拖放 ZIP/CBZ/PDF 本地导入或拖入链接直达、在访达中直接定位已下载漫画与缓存目录，以及支持触控 ID 与 Mac 密码的应用锁（`⌃⌘L` 立即锁定）\n- 增加了 macOS 阅读器桌面交互支持，支持触控板捏合、双击、Option + 滚轮与 `⌘+` / `⌘-` / `⌘0` 缩放、平滑自动翻页、滚动自动隐藏控制栏、阅读时保持显示器常亮，以及已下载列表多选批量删除\n- 增加了对 iPhone Duo 的初步适配，支持动态窗口尺寸变化时的阅读位置与缩放焦点保持\n- 增加了 iPhone Duo 与大屏双页跨页阅读模式，支持单章与整卷横向翻页自动切换、封面单页、宽幅跨页原图自适应单页，以及默认无缝贴合中缝（像实体书一样连在一起）与“半折避让 / 固定微缝”中缝样式设置\n- 增加了 E-Hentai / ExHentai、NHentai、绅士漫画、JMComic、Hitomi 的 Cookie 登录功能，支持快捷字段与多格式（Cookie 头、多行键值、TSV、cookies.txt、JSON）粘贴导入、联网验证及一键复制已保存 Cookie\n- 增加了连续滚动阅读宽屏居中宽度设置与阅读器/全局折叠屏与大屏适配设置项\n- 增加了漫画详情页在 iPhone Duo 展开内屏与书本折叠姿态下的左右双栏自适应布局（iOS 27.1+ 使用原生 ArrangementView）\n- 增加了阅读器底部页码进度滑块与快捷阅读设置面板，支持阅读背景、护眼压暗强度、屏幕常亮和滚动自动隐藏控制栏\n- 增加了阅读器外接键盘快捷键支持\n- 增加了漫画列表滑动快捷操作，支持快速收藏、加入稍后再读与移除\n- 增加了漫画列表与浏览页分页加载失败后的页脚重试\n- 增加了漫画详情页本地收藏夹一键移除、章节已读/已下载状态徽标、章节搜索与定位当前章节\n- 增加了漫画封面双击缩放、下拉关闭与系统分享功能\n- 增加了默认启动页面设置\n- 增加了首页追更未读角标与追更左滑标为已读\n- 增加了历史记录搜索与一键清空功能\n- 增加了本地收藏排序选项，以及发现、收藏与标签页的列表/瀑布流一键切换\n- 增加了下载队列状态横幅、批量暂停/继续/重试失败及错误详情复制\n- 增加了已下载列表搜索、容量统计、多选批量删除与选章批量全选/反选\n- 增加了图片内存缓存档位设置与手动释放内存缓存入口\n- 增加了原生触感反馈开关\n- 增加了非阻塞轻提示（Toast）反馈\n- 增加了 Apple Watch 互联连接状态诊断与手动“立即同步”功能\n- 修复了 macOS 下漫画详情页未能触发宽屏左右双栏布局的问题\n- 修复了搜索框展开后工具栏选项消失的问题\n- 修复了 iOS 15.2–16.x 环境下阅读器分页滚动失效、暗色工具栏外观异常与失效图标的问题\n- 修复了应用锁界面未跟随深浅色外观设置的问题\n- 修复了数字设置项在输入过程中实时截断历史记录或缓存数据的问题\n- 修复了评论发送失败时清空已加载评论列表的问题\n- 修复了图片缓存并发锁隐患\n- 修复了分类页取消加载误报失败的问题\n- 修",
+      "ipas": [
+        {
+          "name": "PicaX-unsigned.ipa",
+          "size": 13053895,
+          "url": "https://github.com/youshen2/PicaX/releases/download/v1.3.0/PicaX-unsigned.ipa",
+          "id": 834929351,
+          "updated_at": "2026-12-05T02:33:13Z",
+          "digest": "sha256:be527e5f643f9831f6ecdace4dfa1e97f7035a437566265f0a15817af4de8501",
+          "state": "uploaded"
+        },
+        {
+          "name": "PicaX-with-watch-unsigned.ipa",
+          "size": 16133386,
+          "url": "https://github.com/youshen2/PicaX/releases/download/v1.3.0/PicaX-with-watch-unsigned.ipa",
+          "id": 834929347,
+          "updated_at": "2026-12-05T02:33:13Z",
+          "digest": "sha256:5dc7343e24e7be842321f50b7e720aa6e7193e8a58856167f71586e4d9b1270f",
+          "state": "uploaded"
+        }
+      ]
+    },
     {
       "tag": "v1.2.5",
       "name": "PicaX v1.2.5",
@@ -19034,29 +19073,29 @@
   "LiveContainer/LiveContainer": [
     {
       "tag": "nightly",
-      "name": "Nightly Release @ 20261127",
+      "name": "Nightly Release @ 20261205",
       "pre": true,
       "draft": false,
-      "date": "2026-11-27",
-      "published_at": "2026-11-27T08:54:37Z",
-      "body": "**Commit:** [f7965ef83fe281f008de180c2ac4a90f093451f9](https://github.com/LiveContainer/LiveContainer/commit/f7965ef83fe281f008de180c2ac4a90f093451f9)\n**Message:** Fix Launch App Intent open-url parameter handling\n\nThis is a nightly release [created automatically with GitHub Actions workflow](https://github.com/LiveContainer/LiveContainer/actions/runs/45969131746/attempts/1).",
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T05:58:08Z",
+      "body": "**Commit:** [5e25b29094b47cce3112de078d5cf63ac363bb8d](https://github.com/LiveContainer/LiveContainer/commit/5e25b29094b47cce3112de078d5cf63ac363bb8d)\n**Message:** show device model in sidestore info overlay, bump version\n\nThis is a nightly release [created automatically with GitHub Actions workflow](https://github.com/LiveContainer/LiveContainer/actions/runs/47486313520/attempts/1).",
       "ipas": [
         {
           "name": "LiveContainer+SideStore.ipa",
-          "size": 23997759,
+          "size": 22028267,
           "url": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer%2BSideStore.ipa",
-          "id": 799719808,
-          "updated_at": "2026-11-27T08:54:40Z",
-          "digest": "sha256:9cc00834bc7256e8f8c1923dfaf01e8aafa8d8338188378268fd82b07ad90027",
+          "id": 835469889,
+          "updated_at": "2026-12-05T05:58:10Z",
+          "digest": "sha256:93b87a10032519c51a37b404a5fab6f35633aea80aa439443453952fcf93982c",
           "state": "uploaded"
         },
         {
           "name": "LiveContainer.ipa",
-          "size": 5042963,
+          "size": 3073442,
           "url": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer.ipa",
-          "id": 799719807,
-          "updated_at": "2026-11-27T08:54:38Z",
-          "digest": "sha256:a5555e22ed96906f9107e002aee001ed803594ea166956648765206ec1e40ede",
+          "id": 835469895,
+          "updated_at": "2026-12-05T05:58:10Z",
+          "digest": "sha256:9f31f32a0ac0aaccfc5f603403e7197a15a79b9269d76b4f29ca8a67bdedad7f",
           "state": "uploaded"
         }
       ]
@@ -28134,6 +28173,26 @@
   ],
   "akinal5765-byte/Silverphase": [
     {
+      "tag": "v1.4.6",
+      "name": "Silverphase 1.4.6 — iOS",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T03:54:12Z",
+      "body": "## English\n\n**iOS / iPadOS 1.4.6 (build 14)** requires iOS or iPadOS 18 or later. This GitHub release is a source milestone, not an installer. Check the [App Store](https://apps.apple.com/app/id6829987567) for the currently available version.\n\n- **Film Damage (experimental).** Add dust and fibers or scratches independently under Scan / Output. Both effects are off by default.\n- **Browse photos at their original aspect ratio.** The gallery now offers an evenly spaced original-ratio layout alongside the square grid, with smoother scrolling and thumbnail loading.\n- **Smoother photo browsing.** Improved zooming, the filmstrip, and the transition back to the gallery.\n- **iPhone Duo camera fix.** Fixed a black edge at the bottom of some ultra-wide photos.\n\n[Corresponding source and licenses](https://github.com/akinal5765-byte/Silverphase/tree/v1.4.6)\n\n---\n\n## 简体中文\n\nSilverphase **1.4.6（构建 14）**，适用于 **iOS／iPadOS 18 或更高版本**。此处只记录源码版本，不提供安装包。可安装版本以 [App Store](https://apps.apple.com/cn/app/id6829987567) 显示为准。\n\n## 本版更新\n\n- **胶片瑕疵（实验）。** 在「扫描／输出」中可分别添加灰尘与毛发、划痕，两项默认关闭。\n- **按照片原始比例浏览。** 图库新增等间距的原始比例布局，仍可切回正方形网格。滚动和缩略图加载更流畅。\n- **照片浏览更顺手。** 优化详情页缩放、缩略图条和返回图库的过渡。\n- **修复 iPhone Duo 拍摄问题。** 修复部分超广角照片底部出现黑边的问题。\n\n[对应源码与许可](https://github.com/akinal5765-byte/Silverphase/tree/v1.4.6)\n",
+      "ipas": []
+    },
+    {
+      "tag": "macos-v1.4.6",
+      "name": "Silverphase 1.4.6 — macOS",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T03:10:20Z",
+      "body": "## English\n\nmacOS 1.4.6 (build 9) requires Apple Silicon and macOS 15 or later. This is the desktop release; iPhone and iPad builds are distributed separately.\n\n### What's new\n\n- **Experimental film damage.** Add dust and fibers or film-transport scratches independently. Both effects are off by default.\n- **Control the scan character.** Choose scan cleanliness for dust and fibers, set the direction for scratches, or regenerate the pattern. Marks scale to the film format, and the effect works offline.\n\n### Install, upgrade and validation\n\nDownload `Silverphase-1.4.6-macOS-arm64.dmg` from Assets and verify it against `SHA256SUMS.txt`. This build is ad-hoc signed, with no Developer ID signature or notarization. [Installation and checksum guide](https://github.com/akinal5765-byte/Silverphase/blob/main/docs/BINARY-RELEASES.md) · [Upgrade and migration guide](https://github.com/akinal5765-byte/Silverphase/blob/main/docs/MACOS-IDENTITY-UPGRADE.md)\n\nThe Release build, disk image integrity, app signature, and bundled materials were verified. Test exports for Super 8, 135, and 120 reproduced the same marks with the same seed. [Corresponding source](https://github.com/akinal5765-byte/Silverphase/tree/macos-v1.4.6)\n\n---\n\n## 简体中文\n\nSilverphase macOS 1.4.6（构建 9），适用于 Apple 芯片 Mac，系统要求 macOS 15 或更新版本。这是桌面版更新，iPhone 和 iPad 另行分发。\n\n[公开下载与安装说明](https://github.com/akinal5765-byte/Silverphase/blob/main/docs/BINARY-RELEASES.zh-CN.md) · [升级与迁移指南](https://github.com/akinal5765-byte/Silverphase/blob/main/docs/MACOS-IDENTITY-UPGRADE.md)\n\n## 本版更新\n\n- **实验性胶片瑕疵。** 灰尘与毛发、过片划痕可分别开启，两项均默认关闭。\n- **调整扫描痕迹。** 可选择扫描洁净度、切换划痕方向，或重生成一组痕迹。效果随胶片规格缩放，离线可用。\n\n## 验证与限制\n\n已验证 Release 构建、DMG 完整性、应用签名与内置素材。Super 8、135 和 120 的测试导出在相同种子下可复现同样的痕迹。安装包使用 ad-hoc 签名，未经公证；下载后可用 `SHA256SUMS.txt` 核对。\n\n[上一版 macOS 1.4.5](https://github.com/akinal5765-byte/Silverphase/releases/tag/macos-v1.4.5) · [对应源码](https://github.com/akinal5765-byte/Silverphase/tree/macos-v1.4.6)\n",
+      "ipas": []
+    },
+    {
       "tag": "v1.4.5",
       "name": "Silverphase 1.4.5 — iOS",
       "pre": true,
@@ -35128,20 +35187,20 @@
   "NearFrame/OpenParsec": [
     {
       "tag": "nightly",
-      "name": "Nightly Release @ 20261129",
+      "name": "Nightly Release @ 20261205",
       "pre": true,
       "draft": false,
-      "date": "2026-11-29",
-      "published_at": "2026-11-29T08:06:31Z",
-      "body": "This is a nightly release [created automatically with GitHub Actions workflow](https://github.com/NearFrame/OpenParsec/actions/runs/46240918556/attempts/1).",
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T04:34:25Z",
+      "body": "This is a nightly release [created automatically with GitHub Actions workflow](https://github.com/NearFrame/OpenParsec/actions/runs/47479282924/attempts/1).",
       "ipas": [
         {
           "name": "OpenParsec.ipa",
-          "size": 4465346,
+          "size": 4482439,
           "url": "https://github.com/NearFrame/OpenParsec/releases/download/nightly/OpenParsec.ipa",
-          "id": 807620964,
-          "updated_at": "2026-11-29T08:06:32Z",
-          "digest": "sha256:b5103aef2c63de7628e6d3641c14d8545f6c84fd8d89ae2b238a2d720ae69b15",
+          "id": 835260234,
+          "updated_at": "2026-12-05T04:34:26Z",
+          "digest": "sha256:7ec9c2d6b1f488daab67c6593a53e4c1dbb09fbe4b5806d36037a369dd99470d",
           "state": "uploaded"
         }
       ]
