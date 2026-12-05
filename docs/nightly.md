@@ -22,7 +22,7 @@
 | AniCh | 1.5.29 | 无 | 无预发布 |
 | AnimeFlow | 2.7.1 | 无 | 无预发布 |
 | Animeko | 6.4.1 | v6.4.0-beta02 (2026-10-22) | 收录（nightly 轨道） |
-| Apollo for Reddit - GLASS | 4.1.0 | login-fix-375-test (2026-06-05) | 不收：未启用 nightly 轨道 |
+| Apollo for Reddit - GLASS | 4.2.0 | login-fix-375-test (2026-06-05) | 不收：未启用 nightly 轨道 |
 | ARMSX2 Nightly | 2.6.1-nightly.20261202.0547 | nightly-20261202 (2026-12-02) | 以预览版作为稳定版 |
 | ARMSX3 | 0.0.5 | ios-0.0.3 (2026-11-17) | 以预览版作为稳定版 |
 | Asspp | 4.2.0 | 无 | 无预发布 |
@@ -41,7 +41,7 @@
 | GestaltX | 1.1.1 | 无 | 无预发布 |
 | HentaiPark | 0.15.5 | 无 | 无预发布 |
 | HermesEnabler | 1.0 | 1.6.1 (2026-11-15) | 不收：未启用 nightly 轨道 |
-| HGhubX | 3.4.0 | test-pre (2026-11-26) | 不收：未启用 nightly 轨道 |
+| HGhubX | 3.4.1 | test-pre (2026-11-26) | 不收：未启用 nightly 轨道 |
 | Husk | 3.4 | 无 | 无预发布 |
 | iDeck | 0.1.3 | v0.1.3-alpha.6 (2026-11-06) | 以预览版作为稳定版 |
 | INSAV | 1.3.1 | 无 | 无预发布 |

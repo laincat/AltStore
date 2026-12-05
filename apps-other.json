@@ -136,41 +136,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "4.1.0",
-              "date": "2026-11-14",
-              "publishedAt": "2026-11-14T03:22:21Z",
-              "buildVersion": "304",
-              "buildNumber": "304",
-              "localizedDescription": "Features\n\n- Add a Subreddit Switcher choice of Classic or Modern under Interface → Display & Navigation: Classic brings back Apollo's original Favorites popup for title taps and Posts tab holds, and Modern keeps the search sheet (#1604: @IllIIllIllIllII)\n  - Classic is the default on regular iPhones, so updating from 4.0.x brings the popup back; Modern is the default on iPhone Duo\n  - Modern now opens with the keyboard up and starts loading your pick right away, and on the iPhone Duo holding the Posts tab opens the switcher from the side rail and when unfolded\n- Add Jump Button Navigation so the comment jump button can step through comments posted since your last visit instead of top-level t…",
-              "downloadURL": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.1.0/Apollo-Reborn-4.1.0-GLASS.ipa",
-              "size": 129416970,
+              "version": "4.2.0",
+              "date": "2026-12-04",
+              "publishedAt": "2026-12-04T21:05:49Z",
+              "buildVersion": "305",
+              "buildNumber": "305",
+              "localizedDescription": "Features\n\n- Add Reddit's For You feed to Home: pick For You in Home's Sort by… menu to see the posts Reddit picks for you, drawn with Apollo's own post cards (#1641: @jordanearle)\n  - It needs a signed-in account: API-Key-Free accounts load it right away, and API-key accounts sign in to reddit.com once, the same sign-in Polls use. It stays on across launches until you pick another sort\n- Add GraphQL (Beta) for API-Key-Free accounts: with Use GraphQL on, Apollo loads a subreddit's posts, a post's comments and their \"more replies\" through Reddit's GraphQL API, the one Reddit's own apps use, which Reddit counts separately from the usual rate limit (#1811, #1818: @DeltAndy123, @icpryde)\n  - Off…",
+              "downloadURL": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.0/Apollo-Reborn-4.2.0-GLASS.ipa",
+              "size": 135015868,
               "minOSVersion": "15.0",
-              "releaseTag": "v1.15.11_4.1.0",
-              "source": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/tag/v1.15.11_4.1.0"
+              "releaseTag": "v1.15.11_4.2.0",
+              "source": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/tag/v1.15.11_4.2.0"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "4.1.0",
-          "date": "2026-11-14",
-          "publishedAt": "2026-11-14T03:22:21Z",
-          "buildVersion": "304",
-          "buildNumber": "304",
-          "localizedDescription": "Features\n\n- Add a Subreddit Switcher choice of Classic or Modern under Interface → Display & Navigation: Classic brings back Apollo's original Favorites popup for title taps and Posts tab holds, and Modern keeps the search sheet (#1604: @IllIIllIllIllII)\n  - Classic is the default on regular iPhones, so updating from 4.0.x brings the popup back; Modern is the default on iPhone Duo\n  - Modern now opens with the keyboard up and starts loading your pick right away, and on the iPhone Duo holding the Posts tab opens the switcher from the side rail and when unfolded\n- Add Jump Button Navigation so the comment jump button can step through comments posted since your last visit instead of top-level t…",
-          "downloadURL": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.1.0/Apollo-Reborn-4.1.0-GLASS.ipa",
-          "size": 129416970,
+          "version": "4.2.0",
+          "date": "2026-12-04",
+          "publishedAt": "2026-12-04T21:05:49Z",
+          "buildVersion": "305",
+          "buildNumber": "305",
+          "localizedDescription": "Features\n\n- Add Reddit's For You feed to Home: pick For You in Home's Sort by… menu to see the posts Reddit picks for you, drawn with Apollo's own post cards (#1641: @jordanearle)\n  - It needs a signed-in account: API-Key-Free accounts load it right away, and API-key accounts sign in to reddit.com once, the same sign-in Polls use. It stays on across launches until you pick another sort\n- Add GraphQL (Beta) for API-Key-Free accounts: with Use GraphQL on, Apollo loads a subreddit's posts, a post's comments and their \"more replies\" through Reddit's GraphQL API, the one Reddit's own apps use, which Reddit counts separately from the usual rate limit (#1811, #1818: @DeltAndy123, @icpryde)\n  - Off…",
+          "downloadURL": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.0/Apollo-Reborn-4.2.0-GLASS.ipa",
+          "size": 135015868,
           "minOSVersion": "15.0",
-          "releaseTag": "v1.15.11_4.1.0",
-          "source": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/tag/v1.15.11_4.1.0"
+          "releaseTag": "v1.15.11_4.2.0",
+          "source": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/tag/v1.15.11_4.2.0"
         }
       ],
-      "version": "4.1.0",
-      "versionDate": "2026-11-14",
-      "versionDescription": "Features\n\n- Add a Subreddit Switcher choice of Classic or Modern under Interface → Display & Navigation: Classic brings back Apollo's original Favorites popup for title taps and Posts tab holds, and Modern keeps the search sheet (#1604: @IllIIllIllIllII)\n  - Classic is the default on regular iPhones, so updating from 4.0.x brings the popup back; Modern is the default on iPhone Duo\n  - Modern now opens with the keyboard up and starts loading your pick right away, and on the iPhone Duo holding the Posts tab opens the switcher from the side rail and when unfolded\n- Add Jump Button Navigation so the comment jump button can step through comments posted since your last visit instead of top-level t…",
-      "downloadURL": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.1.0/Apollo-Reborn-4.1.0-GLASS.ipa",
-      "size": 129416970,
+      "version": "4.2.0",
+      "versionDate": "2026-12-04",
+      "versionDescription": "Features\n\n- Add Reddit's For You feed to Home: pick For You in Home's Sort by… menu to see the posts Reddit picks for you, drawn with Apollo's own post cards (#1641: @jordanearle)\n  - It needs a signed-in account: API-Key-Free accounts load it right away, and API-key accounts sign in to reddit.com once, the same sign-in Polls use. It stays on across launches until you pick another sort\n- Add GraphQL (Beta) for API-Key-Free accounts: with Use GraphQL on, Apollo loads a subreddit's posts, a post's comments and their \"more replies\" through Reddit's GraphQL API, the one Reddit's own apps use, which Reddit counts separately from the usual rate limit (#1811, #1818: @DeltAndy123, @icpryde)\n  - Off…",
+      "downloadURL": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.0/Apollo-Reborn-4.2.0-GLASS.ipa",
+      "size": 135015868,
       "minOSVersion": "15.0",
       "screenshots": [
         "https://raw.githubusercontent.com/Apollo-Reborn/Apollo-Reborn/main/Resources/ApolloRebornPreviewBanner.jpg",
