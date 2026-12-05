@@ -1,21 +1,21 @@
 {
   "zxsos/HGhubX": [
     {
-      "tag": "v3.4.0",
-      "name": "v3.4.0",
+      "tag": "v3.4.1",
+      "name": "v3.4.1",
       "pre": false,
       "draft": false,
       "date": "2026-12-04",
-      "published_at": "2026-12-04T18:09:06Z",
-      "body": "# HGhubX v3.4.0\n\n本版引入可自定义的 Android 自适应播放轮盘、首页长按快捷切源、MP4 直链分段播放与跨源媒体 403 自动恢复，并全面加固多端容错边界、冷启动线路同步、iPhone Duo 折叠交互与发布产物校验。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 `tv-v3.4.0` 发布）。\n\n## 新增与优化\n1. **Android 自适应播放轮盘与 3.3.1 回退开关（#398）**：长按画面呼出可自定义动作扇区的玻璃轮盘，支持屏幕边缘／角落自适应贴边扇形、连续滑控、横竖屏联动与分界抓手调节；在「设置 → 播放 → 播放控件」支持关闭轮盘恢复 3.3.1 经典长按倍速，并可独立管理画面按钮显示。\n2. **多端首页快捷切源**：移动端长按底栏「首页」、桌面端长按或右键侧栏「首页」（及键盘菜单键）可直接呼出「切换视频源」浮层一键切源，底部保留「管理视频源」直达设置。\n3. **Android 外部 JSON 文件导入与源管理增强（#377、#391、#392）**：支持直接从系统文件管理器或分享面板用 HGhubX 打开 JSON 视频源；应用内选文件免二次确认直接导入，在「设置 → 视频源」导入或切源后保留设置页不跳回主页；新增单源分享口令复制、按检测状态筛选与「清理未通过」批量清理。\n4. **长滚动页快速回顶／置底按钮与日志上限清理**：为首页发现、分类、标签、专题、搜索、帖子、排行、关注、个人与设置等长列表补齐图标式回顶／置底按钮；在「设置 → 诊断与日志」支持设置日志体积上限与一键清理。\n5. **收藏详情快照秒开与默认系统字体（#386、#389、#406）**：冷启动「我的」优先从按源与账号隔离的本地快照渲染收藏卡片再后台刷新，显著缩短大收藏量首屏等待；默认采用系统字体栈并移除多余字体切换开关。\n6. **运行期错误边界与发布供应链校验（#409、#410）**：全端接入组件级 `ErrorBoundary` 与 Rust `panic` 脱敏落盘，异常时支持原地重试、返回或重载而不再整页白屏；正式发布起附带 `SHA256SUMS.txt` 校验清单与 SLSA 构建溯源证明，并新增 GitHub Bug 反馈表单。\n\n## 修复\n1. **MP4 直链分段播放与跨源媒体 403 自动恢复（#394、#411）**：直链 MP4 视频源改由 `/seg` 配合 2 MiB 有界 `Range` 透传原生播放，不再误入 HLS 管线；当第三方外链 CDN 拒收站点 `Referer` 返回 HTTP `403` 时自动去 `Referer` 重试并短时记忆，兼顾防盗链站点与无 `Referer` 外链媒体源。\n2. **冷启动源／线路分裂与可见性切回同步风暴（#408）**：`line.json` 记录所属源 ID，冷启动过滤其他源残留线路并按 `capabilities.account` 门控账号启动同步；对可见性切回同步加 300ms 防抖与 5 秒冷却，遇不支持账号的源自动熔断，消除切回设置页卡顿。\n3. **跨源重定向诊断与错误分类清晰化（#377、#390）**：网络诊断与源沙箱逐跳校验重定向，准确区分跨源跳转（`NET_REDIRECT`）与安全策略拒绝（`SEC_POLICY`），防止 URL 关键字误导归类。\n4. **iPhone Duo 折叠几何、移动端转屏安全区、画面增强与锁屏焦点（#373、#375、#380、#393、#399、#400、#403）**：修正 Duo 浅色主题控制台、坐姿半折图文与停靠侧栏避让及原生折痕坐标；保护 Android 首帧安全区与退出全屏方向防回弹；修复画面增强生命周期与跨域显示、锁屏解锁钮键盘焦点保留与定时提示。\n5. **桌面／移动端交互细节与老 WebView 兼容（#410）**：为 `:focus-visible`／`:hover` 伪类加兼容保护，修复帖子分类与快捷切源失败误显空态、扫码配对焦点陷阱与忙碌态防误关、轮盘抓手指针捕获丢失误提交及非 Android 端隐藏无效画面按钮选项。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包与便携压缩包（`x64`）；macOS 提供 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 `arm64`、`arm`、`x86_64` 分包的签名 APK，`versionCode=3004000`。沿用相同签名证书，可从 `v3.3.x` 直接覆盖升级，保留已导入视频源、收藏、观看记录与偏好设置。\n",
+      "published_at": "2026-12-04T23:11:15Z",
+      "body": "# HGhubX v3.4.1\n\n本版升级移动端播放交互、向桌面端开放「平衡音量」、补齐 iOS／HarmonyOS 原生体验与全平台外部源文件直接导入，并加入首页快捷切源、MP4 直链播放及多端稳定性修复。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 `tv-v3.4.0`）。\n\n## 新增与优化\n1. **移动端播放交互与画面按钮自定义（#418、#423）**：支持长按画面加速并单手上滑锁速、顶栏点击 `HD/SD` 切换清晰度；竖屏、全屏与 iPhone Duo 统一接入「更多」快捷控制中心；全移动端可在「设置 → 播放 → 播放控件」自定义画面按钮显隐。\n2. **桌面端开放「平衡音量」（#419）**：Windows 与 macOS 桌面端现与移动端一致开放「平衡音量」。\n3. **iOS 与 HarmonyOS 原生体验补齐（#420、#421）**：接入原生触觉震动反馈，支持全屏沉浸隐藏系统栏及 HarmonyOS 原生横竖屏旋转。\n4. **全平台外部源文件直接打开与源管理增强（#377、#391、#392、#422）**：支持在桌面全平台与 iOS／Android 直接从系统文件管理器或分享面板打开 `.json`／`.hgsrc` 视频源（不抢占默认 JSON 编辑器）；应用内选文件免二次确认，导入后留在设置页，并新增分享口令复制与「清理未通过」。\n5. **快捷切源、回顶／置底与启动加速（#386、#389、#406）**：长按或右键「首页」呼出快捷切源；长列表新增回顶／置底按钮；「我的」收藏优先从本地快照秒开；默认采用系统字体。\n6. **容错保护、日志清理与反馈入口（#409、#410、#417）**：全端接入错误边界（异常可原地重试／返回）；支持日志体积上限与一键清理；「关于与反馈」提供 Telegram 反馈群与 GitHub 反馈表单；发布资产附带 `SHA256SUMS.txt` 与 SLSA 构建溯源证明。\n\n## 修复\n1. **播放与媒体加载（#394、#411）**：修复 MP4 直链视频源无法播放的问题；跨源媒体遇 `403` 自动去 `Referer` 重试并短时记忆。\n2. **启动线路同步与卡顿（#408）**：修复切源冷启动保留旧源线路及切回应用高频同步导致的设置页卡顿。\n3. **跨源诊断与多端交互（#373、#375、#377、#380、#390、#410）**：清晰区分跨源重定向与安全拦截；修复 iPhone Duo 布局与折痕、转屏安全区、画面增强、锁屏焦点、老 WebView 兼容及窄屏／浅色显示问题。\n4. **构建与告警清理（#424、#425、#426）**：清理跨平台构建、打包与 CI 告警。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包与便携包（`x64`）；macOS 提供 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3004001`），可从 `v3.3.x` 直接覆盖升级，保留全部本地数据。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 见独立 `tv-v3.4.0`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos，以及问题反馈者 `530734346`、`haodayitiaolong`、`enjue`。\n\n## 验证\n- [标准版 CI #47441465143](https://github.com/zxsos/HGhubX/actions/runs/47441465143) 与 [TV CI #47441465111](https://github.com/zxsos/HGhubX/actions/runs/47441465111) 全量通过。\n- [Release · v3.4.1 #47442579826](https://github.com/zxsos/HGhubX/actions/runs/47442579826) 六平台构建与发布全部通过。\n",
       "ipas": [
         {
-          "name": "HGhubX_3.4.0_ios.ipa",
-          "size": 5519253,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.4.0/HGhubX_3.4.0_ios.ipa",
-          "id": 833360669,
-          "updated_at": "2026-12-04T18:09:05Z",
-          "digest": "sha256:668ed0c90c765950ede35519d84d86192b58cb96ee111f862b258414a07d67a4",
+          "name": "HGhubX_3.4.1_ios.ipa",
+          "size": 5519883,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.4.1/HGhubX_3.4.1_ios.ipa",
+          "id": 834370194,
+          "updated_at": "2026-12-04T23:11:14Z",
+          "digest": "sha256:114db4d7159383781a3f68d653dd498fe6a1f066a5d24807537616db2c5f01cb",
           "state": "uploaded"
         }
       ]
@@ -32,20 +32,20 @@
     },
     {
       "tag": "test-pre",
-      "name": "HGhubX Test Preview (b3d3d4f)",
+      "name": "HGhubX Test Preview (979df00)",
       "pre": true,
       "draft": false,
       "date": "2026-11-26",
       "published_at": "2026-11-26T15:05:45Z",
-      "body": "# HGhubX Test Preview\n\n基于 `main`（`5b0d561`）自动合成的全平台预览构建（更新时间：`2026-12-04T17:54:30Z`，测试提交：`b3d3d4f`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（0）\n- 无（当前直接基于 `main` 构建）\n",
+      "body": "# HGhubX Test Preview\n\n基于 `main`（`979df00`）自动合成的全平台预览构建（更新时间：`2026-12-04T23:15:45Z`，测试提交：`979df00`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（0）\n- 无（当前直接基于 `main` 构建）\n",
       "ipas": [
         {
-          "name": "HGhubX_3.4.0_ios.ipa",
-          "size": 5755091,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.4.0_ios.ipa",
-          "id": 833369579,
-          "updated_at": "2026-12-04T18:11:22Z",
-          "digest": "sha256:544551e5612275d278449bf34b11a552cfc22fc0c9581bd8dc200cbd51ef6908",
+          "name": "HGhubX_3.4.1_ios.ipa",
+          "size": 5756577,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.4.1_ios.ipa",
+          "id": 834422160,
+          "updated_at": "2026-12-04T23:29:12Z",
+          "digest": "sha256:91442383598d1698a452b7fe4c1d8c6c3ded52b835b36767e5287adacd1c11db",
           "state": "uploaded"
         }
       ]
@@ -2416,6 +2416,16 @@
   ],
   "ARMSX2/ARMSX2": [
     {
+      "tag": "3.0.2",
+      "name": "ARMSX2 3.0.2 ",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T00:18:55Z",
+      "body": "# ARMSX2 3.0.2\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/e9bedb4c-612c-44e9-9a1c-ea628c0602be\" />\r\n\r\n## What's new:\r\n\r\n**Crash Twinsanity.** Since 2.9.7, the ground, grass and sea could show as flat grey-blue. They draw in full colour again: VU0 now catches up with the EE before the game hands it the next batch of data. done by @bmdhacks\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/9e18e926-6b7d-4fa8-a2be-eded532d26d4\" />\r\n\r\n**Dragon Quest VIII.** Since 2.9.6, the ground could paint over the cliffs in front of it. The draw states the renderer remembers (new in 2.9.6) could mix up draws that differ only in whether they write depth, so a cliff could be drawn without its depth. Those draws now get states of their own, which fixes the same mix-up in other games too. done by @bmdhacks\r\n\r\n**Adreno 6xx with Turnip.** Since 2.9.4, some games could stop with a GPU error on Adreno 6xx GPUs (Snapdragon 845, 855, 888 and others) with the Turnip driver. These GPUs now handle batched draws the way the Adreno 650 already did. The Adreno 613 doesn't need this and stays as it was. done by @bmdhacks\r\n\r\n**Save states during videos.** Loading a save state made while a game's video was playing could crash ARMSX2, or show broken, off-colour blocks in the video. These states now pick the video up exactly where it was. States made with earlier versions load without crashing too. done by @bmdhacks\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/3e5c0366-1047-4a3b-926c-1af15e680922\" />\r\n\r\n**MTVU and save states.** With MTVU on, save states missed a few values the PS2 uses to unpack graphics data for VU1, so some graphics could come out wrong after loading a state. They're saved now, and carried across when MTVU is turned on or off, whether by you or by the game database as a game starts. ARMSX2 also ignores the writes to these unpack settings t",
+      "ipas": []
+    },
+    {
       "tag": "3.0.1",
       "name": "ARMSX2 3.0.1 ",
       "pre": false,
@@ -2673,16 +2683,6 @@
       "date": "2026-10-17",
       "published_at": "2026-10-17T14:16:45Z",
       "body": "# ARMSX2 2.8.4\r\n\r\nWhat's new:\r\n\r\n## Remote play\r\n\r\nStart a game, open the in-game menu, tap on the blue Friends icon, then pick Host on this Wi-Fi or Invite online. Your friend opens Remote play from their library menu and joins. On the same Wi-Fi your game shows up there by itself. Online, they enter the six-character code you send them (a code lasts 10 minutes), or paste the invite. Your game streams to their device and they play as player 2 with their own controller, or with their ARMSX2 touch controls. They don't need the game.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/89687f27-2924-4a80-a02b-d0ec9f065be2\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/59b0c8b7-35a0-4fa2-a93f-0d97b285cb73\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/1f59a1e7-995b-4f32-9db5-6574813d2f81\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/5f80b8d6-dc28-42a3-b725-73ca79c4b58e\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/cf8428d0-fb9d-40be-a25e-1bbc91e3150c\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/d64ad8c2-e30e-430c-b1d8-b5b5df91e008\" />\r\n\r\n<img width=\"1280\" height=\"960\" alt=\"image\" src=\"https://github.com/user-attachments/assets/440e6b61-70ef-4d99-9a88-9a17114903f6\" />\r\n\r\n<img width=\"1280\" height=\"960\" alt=\"image\" src=\"https://github.com/user-attachments/assets/7d9eea79-958b-4566-87ea-b9c4c20ac7a7\" />\r\n\r\n- You choose who gets in. When a friend asks to join, the in-game menu opens with Accept and Decline, and nothing streams until you accept. An OSD popup tells you when they join and when they leave.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/bf9584fe-d9d8-421b-a4a5-f9a1770ad48a\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt",
-      "ipas": []
-    },
-    {
-      "tag": "2.8.3",
-      "name": "ARMSX2 2.8.3 ",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-11",
-      "published_at": "2026-10-11T17:16:38Z",
-      "body": "# ARMSX2 2.8.3\r\n\r\nWhat's new: \r\n\r\n## MaliSX2 for Mali GPUs\r\n\r\nMaliSX2 is a Vulkan driver for Mali GPUs that @bmdhacks built for ARMSX2. In 2.8.2 it was offered only on the Mali-G615 and G715, under its old name, libmali. Now it also covers the Mali-G57, G68, G77 and G78 (including the G78AE), which a lot of handhelds use, the Anbernic RG 476H among them.\r\n\r\n<img width=\"2340\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/884734d3-d2b8-4651-a87c-1149d34c2c9b\" />\r\n\r\nWhat it does for a game: on @DIB1998 Mali G57, Ace Combat 4 and Ace Combat 5 were unplayable on the stock driver. With ARMSX2's driver MaliSX2 0.1.4 both run at full speed, as well as many other games that previously did not.\r\n\r\n<img width=\"2340\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/80fd3194-a831-4603-890f-e7e5fa296d0d\" />\r\n\r\n<img width=\"2340\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/543d4a85-83ec-4a17-b71c-7287369441b0\" />\r\n\r\nOn those GPUs:\r\n- The GPU driver list (Renderer settings, or the in-game menu) offers MaliSX2 to download.\r\n- Auto now picks Vulkan.\r\n- If Vulkan ends up on Arm's driver instead, a notice tells you to get MaliSX2.\r\n- With MaliSX2 loaded, several Mali workarounds are switched off, since it doesn't need them.\r\n\r\nMaliSX2 needs a fairly recent Mali kernel driver. On an older one it can't load, and the game runs on Arm's driver instead. done by @bmdhacks\r\n\r\n<img width=\"2340\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/35c42fec-e3bf-411d-a931-d4c0f81e689a\" />\r\n\r\n<img width=\"2340\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/915a73a0-04e3-46d5-91b4-c95bf3a5050e\" />\r\n\r\n<img width=\"2340\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/a378ff23-8b03-4e8c-a1c3-34b03fefc0d7\" />\r\n\r\n<img width=\"2340\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/a8464a7c-7612-4dd8-9e85-4570dbd975c0\" />\r\n\r\n<i",
       "ipas": []
     }
   ],
@@ -9876,6 +9876,71 @@
     }
   ],
   "Apollo-Reborn/Apollo-Reborn": [
+    {
+      "tag": "v1.15.11_4.2.0",
+      "name": "v4.2.0 - For You on Home, a new composer, GIF galleries, API-Key-Free GraphQL (Beta) feeds and threads, more privacy and the iPhone Duo Feed Sidebar",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T21:05:49Z",
+      "body": "### Features\n\n- Add Reddit's **For You** feed to Home: pick For You in Home's Sort by… menu to see the posts Reddit picks for you, drawn with Apollo's own post cards (#1641: @jordanearle)\n  - It needs a signed-in account: API-Key-Free accounts load it right away, and API-key accounts sign in to reddit.com once, the same sign-in Polls use. It stays on across launches until you pick another sort\n- Add **GraphQL (Beta)** for **API-Key-Free** accounts: with **Use GraphQL** on, Apollo loads a subreddit's posts, a post's comments and their \"more replies\" through Reddit's GraphQL API, the one Reddit's own apps use, which Reddit counts separately from the usual rate limit (#1811, #1818: @DeltAndy123, @icpryde)\n  - Off by default under Accounts & API Keys → Routes → GraphQL (Beta). It covers a subreddit's Best, Hot, New and Top, its details, threads and lookups by ID such as your subreddits' icons; Home, r/all, profiles, search and everything you post take the usual route, as does anything it can't answer\n  - While the usual route waits out a rate limit, a subreddit's next page and a thread's \"more replies\" keep loading through GraphQL\n- Turn the composer's **formatting bar** into a floating Liquid Glass capsule with every option in one strip you swipe sideways, including Spoiler, Strikethrough, Header, lists, Code, Text Faces and SpongeText that used to sit behind ••• (#1718, #1799: @IllIIllIllIllII, @icpryde)\n  - r/ and u/ suggestions and Add Title To Link now show inside the capsule, and the strip scrolls even with Disable Left Swipes and Disable Right Swipes on; the classic look keeps Apollo's bar\n- Give the **comment and post composers** a modern look on iOS 26: on Liquid Glass, Distinguish and Sticky become capsules, the \"replying to\" text sits in a rounded card and Post fills with your accent, and new posts' Media, Link and Text tabs use rounded cards like Poll (#1723: @IllIIllIllIllII)\n  - The rounded post tabs show on the classic look on iOS 26 too, and on the close",
+      "ipas": [
+        {
+          "name": "Apollo-Reborn-4.2.0-GLASS-NOEXTENSIONS.ipa",
+          "size": 124759278,
+          "url": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.0/Apollo-Reborn-4.2.0-GLASS-NOEXTENSIONS.ipa",
+          "id": 833958779,
+          "updated_at": "2026-12-04T21:04:41Z",
+          "digest": "sha256:cffbbb9ff8fb041c3f644f69a0883c9325d2f94d8ef2cdf020084b151d7e6f05",
+          "state": "uploaded"
+        },
+        {
+          "name": "Apollo-Reborn-4.2.0-GLASS.ipa",
+          "size": 135015868,
+          "url": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.0/Apollo-Reborn-4.2.0-GLASS.ipa",
+          "id": 833958733,
+          "updated_at": "2026-12-04T21:04:37Z",
+          "digest": "sha256:f6f1915c06bebee64cce819be417f580494b337932d6472eafeff9038af5ecd3",
+          "state": "uploaded"
+        },
+        {
+          "name": "Apollo-Reborn-4.2.0-GLASSICONS-NOEXTENSIONS.ipa",
+          "size": 124759129,
+          "url": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.0/Apollo-Reborn-4.2.0-GLASSICONS-NOEXTENSIONS.ipa",
+          "id": 833958856,
+          "updated_at": "2026-12-04T21:04:39Z",
+          "digest": "sha256:674f77936d223989621757b983312ce66d0dd5bfd56069e710b800cda8e01dbc",
+          "state": "uploaded"
+        },
+        {
+          "name": "Apollo-Reborn-4.2.0-GLASSICONS.ipa",
+          "size": 135015721,
+          "url": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.0/Apollo-Reborn-4.2.0-GLASSICONS.ipa",
+          "id": 833958681,
+          "updated_at": "2026-12-04T21:04:39Z",
+          "digest": "sha256:9d23972c67d88c1a4086bfca583ffae71eee8fd085172ac0b0d4d3bca8e3d466",
+          "state": "uploaded"
+        },
+        {
+          "name": "Apollo-Reborn-4.2.0-NOEXTENSIONS.ipa",
+          "size": 88089309,
+          "url": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.0/Apollo-Reborn-4.2.0-NOEXTENSIONS.ipa",
+          "id": 833958632,
+          "updated_at": "2026-12-04T21:04:35Z",
+          "digest": "sha256:9204880d8994c475ed5fb1cf1f92f9b38cd91338d28ecc78cdb351fc6ea65daf",
+          "state": "uploaded"
+        },
+        {
+          "name": "Apollo-Reborn-4.2.0.ipa",
+          "size": 98345899,
+          "url": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.0/Apollo-Reborn-4.2.0.ipa",
+          "id": 833958819,
+          "updated_at": "2026-12-04T21:04:35Z",
+          "digest": "sha256:37a128ead1ad2698d972ad7ba5d2560f24c0592dc84097736b88fe685f6779b2",
+          "state": "uploaded"
+        }
+      ]
+    },
     {
       "tag": "v1.15.11_4.1.0",
       "name": "v4.1.0 - Classic subreddit switcher is back, jump to new comments, tinted tab bars, British spelling and a smoother iPhone Duo",

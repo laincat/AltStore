@@ -442,41 +442,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "4.1.0",
-              "date": "2026-11-14",
-              "publishedAt": "2026-11-14T03:22:21Z",
-              "buildVersion": "304",
-              "buildNumber": "304",
-              "localizedDescription": "Features\n\n- Add a Subreddit Switcher choice of Classic or Modern under Interface → Display & Navigation: Classic brings back Apollo's original Favorites popup for title taps and Posts tab holds, and Modern keeps the search sheet (#1604: @IllIIllIllIllII)\n  - Classic is the default on regular iPhones, so updating from 4.0.x brings the popup back; Modern is the default on iPhone Duo\n  - Modern now opens with the keyboard up and starts loading your pick right away, and on the iPhone Duo holding the Posts tab opens the switcher from the side rail and when unfolded\n- Add Jump Button Navigation so the comment jump button can step through comments posted since your last visit instead of top-level t…",
-              "downloadURL": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.1.0/Apollo-Reborn-4.1.0-GLASS.ipa",
-              "size": 129416970,
+              "version": "4.2.0",
+              "date": "2026-12-04",
+              "publishedAt": "2026-12-04T21:05:49Z",
+              "buildVersion": "305",
+              "buildNumber": "305",
+              "localizedDescription": "Features\n\n- Add Reddit's For You feed to Home: pick For You in Home's Sort by… menu to see the posts Reddit picks for you, drawn with Apollo's own post cards (#1641: @jordanearle)\n  - It needs a signed-in account: API-Key-Free accounts load it right away, and API-key accounts sign in to reddit.com once, the same sign-in Polls use. It stays on across launches until you pick another sort\n- Add GraphQL (Beta) for API-Key-Free accounts: with Use GraphQL on, Apollo loads a subreddit's posts, a post's comments and their \"more replies\" through Reddit's GraphQL API, the one Reddit's own apps use, which Reddit counts separately from the usual rate limit (#1811, #1818: @DeltAndy123, @icpryde)\n  - Off…",
+              "downloadURL": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.0/Apollo-Reborn-4.2.0-GLASS.ipa",
+              "size": 135015868,
               "minOSVersion": "15.0",
-              "releaseTag": "v1.15.11_4.1.0",
-              "source": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/tag/v1.15.11_4.1.0"
+              "releaseTag": "v1.15.11_4.2.0",
+              "source": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/tag/v1.15.11_4.2.0"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "4.1.0",
-          "date": "2026-11-14",
-          "publishedAt": "2026-11-14T03:22:21Z",
-          "buildVersion": "304",
-          "buildNumber": "304",
-          "localizedDescription": "Features\n\n- Add a Subreddit Switcher choice of Classic or Modern under Interface → Display & Navigation: Classic brings back Apollo's original Favorites popup for title taps and Posts tab holds, and Modern keeps the search sheet (#1604: @IllIIllIllIllII)\n  - Classic is the default on regular iPhones, so updating from 4.0.x brings the popup back; Modern is the default on iPhone Duo\n  - Modern now opens with the keyboard up and starts loading your pick right away, and on the iPhone Duo holding the Posts tab opens the switcher from the side rail and when unfolded\n- Add Jump Button Navigation so the comment jump button can step through comments posted since your last visit instead of top-level t…",
-          "downloadURL": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.1.0/Apollo-Reborn-4.1.0-GLASS.ipa",
-          "size": 129416970,
+          "version": "4.2.0",
+          "date": "2026-12-04",
+          "publishedAt": "2026-12-04T21:05:49Z",
+          "buildVersion": "305",
+          "buildNumber": "305",
+          "localizedDescription": "Features\n\n- Add Reddit's For You feed to Home: pick For You in Home's Sort by… menu to see the posts Reddit picks for you, drawn with Apollo's own post cards (#1641: @jordanearle)\n  - It needs a signed-in account: API-Key-Free accounts load it right away, and API-key accounts sign in to reddit.com once, the same sign-in Polls use. It stays on across launches until you pick another sort\n- Add GraphQL (Beta) for API-Key-Free accounts: with Use GraphQL on, Apollo loads a subreddit's posts, a post's comments and their \"more replies\" through Reddit's GraphQL API, the one Reddit's own apps use, which Reddit counts separately from the usual rate limit (#1811, #1818: @DeltAndy123, @icpryde)\n  - Off…",
+          "downloadURL": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.0/Apollo-Reborn-4.2.0-GLASS.ipa",
+          "size": 135015868,
           "minOSVersion": "15.0",
-          "releaseTag": "v1.15.11_4.1.0",
-          "source": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/tag/v1.15.11_4.1.0"
+          "releaseTag": "v1.15.11_4.2.0",
+          "source": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/tag/v1.15.11_4.2.0"
         }
       ],
-      "version": "4.1.0",
-      "versionDate": "2026-11-14",
-      "versionDescription": "Features\n\n- Add a Subreddit Switcher choice of Classic or Modern under Interface → Display & Navigation: Classic brings back Apollo's original Favorites popup for title taps and Posts tab holds, and Modern keeps the search sheet (#1604: @IllIIllIllIllII)\n  - Classic is the default on regular iPhones, so updating from 4.0.x brings the popup back; Modern is the default on iPhone Duo\n  - Modern now opens with the keyboard up and starts loading your pick right away, and on the iPhone Duo holding the Posts tab opens the switcher from the side rail and when unfolded\n- Add Jump Button Navigation so the comment jump button can step through comments posted since your last visit instead of top-level t…",
-      "downloadURL": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.1.0/Apollo-Reborn-4.1.0-GLASS.ipa",
-      "size": 129416970,
+      "version": "4.2.0",
+      "versionDate": "2026-12-04",
+      "versionDescription": "Features\n\n- Add Reddit's For You feed to Home: pick For You in Home's Sort by… menu to see the posts Reddit picks for you, drawn with Apollo's own post cards (#1641: @jordanearle)\n  - It needs a signed-in account: API-Key-Free accounts load it right away, and API-key accounts sign in to reddit.com once, the same sign-in Polls use. It stays on across launches until you pick another sort\n- Add GraphQL (Beta) for API-Key-Free accounts: with Use GraphQL on, Apollo loads a subreddit's posts, a post's comments and their \"more replies\" through Reddit's GraphQL API, the one Reddit's own apps use, which Reddit counts separately from the usual rate limit (#1811, #1818: @DeltAndy123, @icpryde)\n  - Off…",
+      "downloadURL": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.0/Apollo-Reborn-4.2.0-GLASS.ipa",
+      "size": 135015868,
       "minOSVersion": "15.0",
       "screenshots": [
         "https://raw.githubusercontent.com/Apollo-Reborn/Apollo-Reborn/main/Resources/ApolloRebornPreviewBanner.jpg",
@@ -1536,7 +1536,7 @@
       "developerName": "zxsos",
       "subtitle": "沉浸式竖屏播放",
       "localizedDescription": "第三方客户端（Rust + Tauri 2），沉浸式竖屏播放，界面采用 Fluent 设计。上游仅提供未签名的 iOS 安装包，需自行用 Apple ID 签名安装（TrollStore 可直接导入）。\n\n上游协议为 PolyForm Noncommercial 1.0.0，仅限个人学习与非商业用途，禁止商业使用。项目主页：https://github.com/zxsos/HGhubX",
-      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.4.0/src-tauri/icons/ios/AppIcon-512@2x.png",
+      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.4.1/src-tauri/icons/ios/AppIcon-512@2x.png",
       "tintColor": "#38BDF8",
       "category": "entertainment",
       "appPermissions": {
@@ -1548,41 +1548,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "3.4.0",
+              "version": "3.4.1",
               "date": "2026-12-04",
-              "publishedAt": "2026-12-04T18:09:06Z",
-              "buildVersion": "3.4.0",
-              "buildNumber": "3.4.0",
-              "localizedDescription": "HGhubX v3.4.0\n\n本版引入可自定义的 Android 自适应播放轮盘、首页长按快捷切源、MP4 直链分段播放与跨源媒体 403 自动恢复，并全面加固多端容错边界、冷启动线路同步、iPhone Duo 折叠交互与发布产物校验。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 tv-v3.4.0 发布）。\n新增与优化\n1. Android 自适应播放轮盘与 3.3.1 回退开关（#398）：长按画面呼出可自定义动作扇区的玻璃轮盘，支持屏幕边缘／角落自适应贴边扇形、连续滑控、横竖屏联动与分界抓手调节；在「设置 → 播放 → 播放控件」支持关闭轮盘恢复 3.3.1 经典长按倍速，并可独立管理画面按钮显示。\n2. 多端首页快捷切源：移动端长按底栏「首页」、桌面端长按或右键侧栏「首页」（及键盘菜单键）可直接呼出「切换视频源」浮层一键切源，底部保留「管理视频源」直达设置。\n3. Android 外部 JSON 文件导入与源管理增强（#377、#391、#392）：支持直接从系统文件管理器或分享面板用 HGhubX 打开 JSON 视频源；应用内选文件免二次确认直接导入，在「设置 → 视频源」导入或切源后保留设置页不跳回主页；新增单源分享口令复制、按检测状态筛选与「清理未通过」批量清理。\n4. 长滚动页快速回顶／置底按钮与日志上限清理：为首页发现、分类、标签、专题、搜索、帖子、排行、关注、个人与设置等长列表补齐图标式回顶／置底按钮；在「设置 → 诊断与日志」支持设置日志体积上限与一键清理。\n5. 收藏…",
-              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.4.0/HGhubX_3.4.0_ios.ipa",
-              "size": 5519253,
+              "publishedAt": "2026-12-04T23:11:15Z",
+              "buildVersion": "3.4.1",
+              "buildNumber": "3.4.1",
+              "localizedDescription": "HGhubX v3.4.1\n\n本版升级移动端播放交互、向桌面端开放「平衡音量」、补齐 iOS／HarmonyOS 原生体验与全平台外部源文件直接导入，并加入首页快捷切源、MP4 直链播放及多端稳定性修复。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 tv-v3.4.0）。\n新增与优化\n1. 移动端播放交互与画面按钮自定义（#418、#423）：支持长按画面加速并单手上滑锁速、顶栏点击 HD/SD 切换清晰度；竖屏、全屏与 iPhone Duo 统一接入「更多」快捷控制中心；全移动端可在「设置 → 播放 → 播放控件」自定义画面按钮显隐。\n2. 桌面端开放「平衡音量」（#419）：Windows 与 macOS 桌面端现与移动端一致开放「平衡音量」。\n3. iOS 与 HarmonyOS 原生体验补齐（#420、#421）：接入原生触觉震动反馈，支持全屏沉浸隐藏系统栏及 HarmonyOS 原生横竖屏旋转。\n4. 全平台外部源文件直接打开与源管理增强（#377、#391、#392、#422）：支持在桌面全平台与 iOS／Android 直接从系统文件管理器或分享面板打开 .json／.hgsrc 视频源（不抢占默认 JSON 编辑器）；应用内选文件免二次确认，导入后留在设置页，并新增分享口令复制与「清理未通过」。\n5. 快捷切源、回顶／置底与启动加速（#386、#389、#406）：长按或右键「首页」呼出快捷切源；长列表新增回顶／置底按钮；「我的」收藏优先从本地快照秒开；默认采用系统字体。\n6.…",
+              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.4.1/HGhubX_3.4.1_ios.ipa",
+              "size": 5519883,
               "minOSVersion": "15.0",
-              "releaseTag": "v3.4.0",
-              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.4.0"
+              "releaseTag": "v3.4.1",
+              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.4.1"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "3.4.0",
+          "version": "3.4.1",
           "date": "2026-12-04",
-          "publishedAt": "2026-12-04T18:09:06Z",
-          "buildVersion": "3.4.0",
-          "buildNumber": "3.4.0",
-          "localizedDescription": "HGhubX v3.4.0\n\n本版引入可自定义的 Android 自适应播放轮盘、首页长按快捷切源、MP4 直链分段播放与跨源媒体 403 自动恢复，并全面加固多端容错边界、冷启动线路同步、iPhone Duo 折叠交互与发布产物校验。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 tv-v3.4.0 发布）。\n新增与优化\n1. Android 自适应播放轮盘与 3.3.1 回退开关（#398）：长按画面呼出可自定义动作扇区的玻璃轮盘，支持屏幕边缘／角落自适应贴边扇形、连续滑控、横竖屏联动与分界抓手调节；在「设置 → 播放 → 播放控件」支持关闭轮盘恢复 3.3.1 经典长按倍速，并可独立管理画面按钮显示。\n2. 多端首页快捷切源：移动端长按底栏「首页」、桌面端长按或右键侧栏「首页」（及键盘菜单键）可直接呼出「切换视频源」浮层一键切源，底部保留「管理视频源」直达设置。\n3. Android 外部 JSON 文件导入与源管理增强（#377、#391、#392）：支持直接从系统文件管理器或分享面板用 HGhubX 打开 JSON 视频源；应用内选文件免二次确认直接导入，在「设置 → 视频源」导入或切源后保留设置页不跳回主页；新增单源分享口令复制、按检测状态筛选与「清理未通过」批量清理。\n4. 长滚动页快速回顶／置底按钮与日志上限清理：为首页发现、分类、标签、专题、搜索、帖子、排行、关注、个人与设置等长列表补齐图标式回顶／置底按钮；在「设置 → 诊断与日志」支持设置日志体积上限与一键清理。\n5. 收藏…",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.4.0/HGhubX_3.4.0_ios.ipa",
-          "size": 5519253,
+          "publishedAt": "2026-12-04T23:11:15Z",
+          "buildVersion": "3.4.1",
+          "buildNumber": "3.4.1",
+          "localizedDescription": "HGhubX v3.4.1\n\n本版升级移动端播放交互、向桌面端开放「平衡音量」、补齐 iOS／HarmonyOS 原生体验与全平台外部源文件直接导入，并加入首页快捷切源、MP4 直链播放及多端稳定性修复。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 tv-v3.4.0）。\n新增与优化\n1. 移动端播放交互与画面按钮自定义（#418、#423）：支持长按画面加速并单手上滑锁速、顶栏点击 HD/SD 切换清晰度；竖屏、全屏与 iPhone Duo 统一接入「更多」快捷控制中心；全移动端可在「设置 → 播放 → 播放控件」自定义画面按钮显隐。\n2. 桌面端开放「平衡音量」（#419）：Windows 与 macOS 桌面端现与移动端一致开放「平衡音量」。\n3. iOS 与 HarmonyOS 原生体验补齐（#420、#421）：接入原生触觉震动反馈，支持全屏沉浸隐藏系统栏及 HarmonyOS 原生横竖屏旋转。\n4. 全平台外部源文件直接打开与源管理增强（#377、#391、#392、#422）：支持在桌面全平台与 iOS／Android 直接从系统文件管理器或分享面板打开 .json／.hgsrc 视频源（不抢占默认 JSON 编辑器）；应用内选文件免二次确认，导入后留在设置页，并新增分享口令复制与「清理未通过」。\n5. 快捷切源、回顶／置底与启动加速（#386、#389、#406）：长按或右键「首页」呼出快捷切源；长列表新增回顶／置底按钮；「我的」收藏优先从本地快照秒开；默认采用系统字体。\n6.…",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.4.1/HGhubX_3.4.1_ios.ipa",
+          "size": 5519883,
           "minOSVersion": "15.0",
-          "releaseTag": "v3.4.0",
-          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.4.0"
+          "releaseTag": "v3.4.1",
+          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.4.1"
         }
       ],
-      "version": "3.4.0",
+      "version": "3.4.1",
       "versionDate": "2026-12-04",
-      "versionDescription": "HGhubX v3.4.0\n\n本版引入可自定义的 Android 自适应播放轮盘、首页长按快捷切源、MP4 直链分段播放与跨源媒体 403 自动恢复，并全面加固多端容错边界、冷启动线路同步、iPhone Duo 折叠交互与发布产物校验。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 tv-v3.4.0 发布）。\n新增与优化\n1. Android 自适应播放轮盘与 3.3.1 回退开关（#398）：长按画面呼出可自定义动作扇区的玻璃轮盘，支持屏幕边缘／角落自适应贴边扇形、连续滑控、横竖屏联动与分界抓手调节；在「设置 → 播放 → 播放控件」支持关闭轮盘恢复 3.3.1 经典长按倍速，并可独立管理画面按钮显示。\n2. 多端首页快捷切源：移动端长按底栏「首页」、桌面端长按或右键侧栏「首页」（及键盘菜单键）可直接呼出「切换视频源」浮层一键切源，底部保留「管理视频源」直达设置。\n3. Android 外部 JSON 文件导入与源管理增强（#377、#391、#392）：支持直接从系统文件管理器或分享面板用 HGhubX 打开 JSON 视频源；应用内选文件免二次确认直接导入，在「设置 → 视频源」导入或切源后保留设置页不跳回主页；新增单源分享口令复制、按检测状态筛选与「清理未通过」批量清理。\n4. 长滚动页快速回顶／置底按钮与日志上限清理：为首页发现、分类、标签、专题、搜索、帖子、排行、关注、个人与设置等长列表补齐图标式回顶／置底按钮；在「设置 → 诊断与日志」支持设置日志体积上限与一键清理。\n5. 收藏…",
-      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.4.0/HGhubX_3.4.0_ios.ipa",
-      "size": 5519253,
+      "versionDescription": "HGhubX v3.4.1\n\n本版升级移动端播放交互、向桌面端开放「平衡音量」、补齐 iOS／HarmonyOS 原生体验与全平台外部源文件直接导入，并加入首页快捷切源、MP4 直链播放及多端稳定性修复。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 tv-v3.4.0）。\n新增与优化\n1. 移动端播放交互与画面按钮自定义（#418、#423）：支持长按画面加速并单手上滑锁速、顶栏点击 HD/SD 切换清晰度；竖屏、全屏与 iPhone Duo 统一接入「更多」快捷控制中心；全移动端可在「设置 → 播放 → 播放控件」自定义画面按钮显隐。\n2. 桌面端开放「平衡音量」（#419）：Windows 与 macOS 桌面端现与移动端一致开放「平衡音量」。\n3. iOS 与 HarmonyOS 原生体验补齐（#420、#421）：接入原生触觉震动反馈，支持全屏沉浸隐藏系统栏及 HarmonyOS 原生横竖屏旋转。\n4. 全平台外部源文件直接打开与源管理增强（#377、#391、#392、#422）：支持在桌面全平台与 iOS／Android 直接从系统文件管理器或分享面板打开 .json／.hgsrc 视频源（不抢占默认 JSON 编辑器）；应用内选文件免二次确认，导入后留在设置页，并新增分享口令复制与「清理未通过」。\n5. 快捷切源、回顶／置底与启动加速（#386、#389、#406）：长按或右键「首页」呼出快捷切源；长列表新增回顶／置底按钮；「我的」收藏优先从本地快照秒开；默认采用系统字体。\n6.…",
+      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.4.1/HGhubX_3.4.1_ios.ipa",
+      "size": 5519883,
       "minOSVersion": "15.0"
     },
     {

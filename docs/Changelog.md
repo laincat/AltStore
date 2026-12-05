@@ -5,6 +5,12 @@
 
 <!-- changelog:begin -->
 
+## 2026-12-05 09:45 (UTC+8)
+
+- **Apollo for Reddit - GLASS** 4.1.0 → 4.2.0
+- **HGhubX** 3.4.0 → 3.4.1
+
+
 ## 2026-12-05 02:59 (UTC+8)
 
 - **AvPlay** 2.3.1 → 2.3.2

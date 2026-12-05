@@ -31,7 +31,7 @@
 | AniCh | `app.anich` | 1.5.29 | iOS 12.0+ | 无 | [Sle2p/AniCh](https://github.com/Sle2p/AniCh) |
 | AnimeFlow | `com.ligg.animeflow` | 2.7.1 | iOS 15.0+ | 无 | [openAnimeFlow/AnimeFlow](https://github.com/openAnimeFlow/AnimeFlow) |
 | Animeko | `org.animeko.animeko` | 6.4.1 | iOS 16.0+ | 6.4.0 | [open-ani/animeko](https://github.com/open-ani/animeko) |
-| Apollo for Reddit - GLASS | `com.christianselig.Apollo` | 4.1.0 | iOS 15.0+ | 无 | [Apollo-Reborn/Apollo-Reborn](https://github.com/Apollo-Reborn/Apollo-Reborn) |
+| Apollo for Reddit - GLASS | `com.christianselig.Apollo` | 4.2.0 | iOS 15.0+ | 无 | [Apollo-Reborn/Apollo-Reborn](https://github.com/Apollo-Reborn/Apollo-Reborn) |
 | ARMSX2 Nightly | `com.armsx2.ios.nightly` | 2.6.1-nightly.20261202.0547 | iOS 17.4+ | 无 | [ARMSX2/ARMSX2](https://github.com/ARMSX2/ARMSX2) |
 | ARMSX3 | `com.armsx3.ARMSX3` | 0.0.5 | iOS 17.4+ | 无 | [ARMSX2/ARMSX3](https://github.com/ARMSX2/ARMSX3) |
 | Asspp | `wiki.qaq.Asspp` | 4.2.0 | iOS 17.0+ | 无 | [Lakr233/Asspp](https://github.com/Lakr233/Asspp) |
@@ -50,7 +50,7 @@
 | GestaltX | `com.huami.gestultx` | 1.1.1 | iOS 26.0+ | 无 | [huami1314/GestaltX](https://github.com/huami1314/GestaltX) |
 | HentaiPark | `com.hentaipark.hentaiPark` | 0.15.5 | iOS 15.0+ | 无 | [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) |
 | HermesEnabler | `com.example.HermesEnabler` | 1.0 | iOS 17.0+ | 无 | [pookjw/HermesEnabler](https://github.com/pookjw/HermesEnabler) |
-| HGhubX | `com.hghubx.app` | 3.4.0 | iOS 15.0+ | 无 | [zxsos/HGhubX](https://github.com/zxsos/HGhubX) |
+| HGhubX | `com.hghubx.app` | 3.4.1 | iOS 15.0+ | 无 | [zxsos/HGhubX](https://github.com/zxsos/HGhubX) |
 | Husk | `com.husk.app` | 3.4 | iOS 15.5+ | 无 | [Leviidev/Husk](https://github.com/Leviidev/Husk) |
 | iDeck | `com.kuschqin.madeira.steamui` | 0.1.3 | iOS 26.0+ | 无 | [kuscholar/iDeck](https://github.com/kuscholar/iDeck) |
 | INSAV | `com.ios151.insav` | 1.3.1 | iOS 16.0+ | 无 | [ios151/Insav-releases](https://github.com/ios151/Insav-releases) |
