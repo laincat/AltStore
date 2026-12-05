@@ -2,20 +2,20 @@
   "zxsos/HGhubX": [
     {
       "tag": "test-pre",
-      "name": "HGhubX Test Preview (97c2e7f)",
+      "name": "HGhubX Test Preview (4118e67)",
       "pre": true,
       "draft": false,
       "date": "2026-12-05",
       "published_at": "2026-12-05T09:10:12Z",
-      "body": "# HGhubX Test Preview\n\n基于 `main`（`1a8945e`）自动合成的全平台预览构建（更新时间：`2026-12-05T10:21:40Z`，测试提交：`97c2e7f`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（1）\n1. #441 feat(i18n,settings,source,ui): bundle built-in zh-TW/en, polish settings rail and source cards, and trim desktop OLED/right-click（@zxsos，`aa943a0`）\n",
+      "body": "# HGhubX Test Preview\n\n基于 `main`（`7c6810c`）自动合成的全平台预览构建（更新时间：`2026-12-05T18:12:35Z`，测试提交：`4118e67`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（2）\n1. #461 feat(lan,ui,tv): add unified cross-platform LAN interconnect and play handoff（@zxsos，`4b96d52`）\n2. #462 fix(ohos,playback,net,account): align HarmonyOS GPU/cache guards, deduplicate immersive IPC, and guard OOM/freeze paths（@zxsos，`96ee24d`）\n",
       "ipas": [
         {
           "name": "HGhubX_3.4.1_ios.ipa",
-          "size": 5895603,
+          "size": 6005081,
           "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.4.1_ios.ipa",
-          "id": 836250201,
-          "updated_at": "2026-12-05T10:31:24Z",
-          "digest": "sha256:7ab5b1a820f58ad4f2e00a462e095a2f27a05ecc38f589efa010616a7b4fa65c",
+          "id": 837739562,
+          "updated_at": "2026-12-05T18:22:06Z",
+          "digest": "sha256:3130dfadc066ff7f1b5fa2adf4f67e7688e8c597b63f57df2327aa44416d9ec4",
           "state": "uploaded"
         }
       ]
@@ -2426,6 +2426,26 @@
   ],
   "ARMSX2/ARMSX2": [
     {
+      "tag": "nightly-20261205",
+      "name": "ARMSX2 nightly 20261205 (5288308cc8)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T17:48:44Z",
+      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- External launch: open a disc sent as a file:// link\n- Library: say how to reach a playlist outside the game folders\n- Disc names: show the file name of a disc opened through a games folder\n- Library: open a playlist through its games folder without All files access\n- Library: read .m3u playlists of a game's discs\n- PS2 Mode: leave out Quick menu side\n- tests: VifRows checks that the MTVU arm ran the unpack on the VU1 thread\n- VIF: carry VIF1's row registers across an MTVU switch\n- Savestate: save VIF1's row registers from the VU1 thread under MTVU\n- VIF: ignore EE stores to MODE, CYCLE and MASK\n- VIF: ignore EE stores to the row and column registers\n- LSFG: give each present a display time so the frames are evenly spaced\n- LSFG: a new device gets a fresh attempt after a failed start\n- LSFG: allow frame generation on Mali under malisx2\n- MTVU: notify the VU1 thread ",
+      "ipas": [
+        {
+          "name": "ARMSX2-nightly-20261205-5288308cc8-iOS-arm64.ipa",
+          "size": 41414625,
+          "url": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261205/ARMSX2-nightly-20261205-5288308cc8-iOS-arm64.ipa",
+          "id": 837632754,
+          "updated_at": "2026-12-05T17:48:48Z",
+          "digest": "sha256:86949b87bfb27d009c5e0e44b0723eef2ae6ad3d4939f40e9643703eedf79db0",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "3.0.2",
       "name": "ARMSX2 3.0.2 ",
       "pre": false,
@@ -2601,26 +2621,6 @@
           "id": 789484168,
           "updated_at": "2026-11-25T00:49:08Z",
           "digest": "sha256:ec8ffd0f687e66ff19a2d3d9e2dee34e3d4ef8a88b2e4a8ad8185600f0bd1730",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "nightly-20261123",
-      "name": "ARMSX2 nightly 20261123 (d8d9a02783)",
-      "pre": true,
-      "draft": false,
-      "date": "2026-11-23",
-      "published_at": "2026-11-23T20:48:17Z",
-      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- EE: charge taking an exception 9 cycles, as the console takes\n- EE: charge ERET 6 cycles, as the console takes\n- EE rec: do not charge a cycle the interpreter does not after ERET, SYSCALL and EI\n- EE: charge SYNC.P 5 cycles, as the console takes\n- microVU: keep the program cache in a few large blocks, bounded by the RAM cap\n- iOS: put EmulatorBridge on the main actor\n- iOS: put ExternalGameLibrary on the main actor\n- iOS: type NumberRowActivity's closure for the main actor\n- iOS: drop @unchecked Sendable from the controller image cache\n- iOS: put PadLayoutStore on the main actor\n- iOS: put the pad preset and skin library stores on the main actor\n- iOS: enable cheats through SettingsStore\n- iOS: read the boot and logging keys through SettingsStore\n- iOS: make the dynamic thumbstick settings a SettingsStore sub-store\n- iOS: read the RetroAchievements keys through Set",
-      "ipas": [
-        {
-          "name": "ARMSX2-nightly-20261123-d8d9a02783-iOS-arm64.ipa",
-          "size": 40949886,
-          "url": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261123/ARMSX2-nightly-20261123-d8d9a02783-iOS-arm64.ipa",
-          "id": 784490616,
-          "updated_at": "2026-11-23T20:48:23Z",
-          "digest": "sha256:077cc48628786c03b9575d323f4b395efdde530b577fbe58b57df8ffea11d1f5",
           "state": "uploaded"
         }
       ]
@@ -5094,20 +5094,60 @@
   ],
   "venera-app/venera-prime": [
     {
+      "tag": "v2.8.4",
+      "name": "Venera Prime 2.8.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T13:40:56Z",
+      "body": "# Venera Prime 2.8.4\n\n## 本次更新\n\n- **本地收藏夹标题与重命名 #66**（@suppermanzero）：简洁模式的漫画标题可显示两行。进入收藏夹后，顶栏也能显示两行，长按可查看完整名称。重命名时会选中原名，便于直接替换。\n- **备份下载漫画 #65**（@suppermanzero）：在「设置 → 应用 → 导出应用数据」可选择仅导出账号与配置，或同时备份由应用管理的下载漫画。导入后可继续离线阅读，已有同一来源、同一编号的漫画会跳过。WebDAV 同步仍只传配置及用户数据。\n- **阅读时点击截停 #64**（@suppermanzero）：惯性滑动中点一下只截停，停稳后再点中央才打开工具栏。请特别复查翻页模式和章节边缘。\n- **Android 在线下载写盘 #63**（@JieZhiF）：下载到系统文件选择器授权的目录（SAF）时，在新建漫画目录写入普通页面可复用章节目录句柄，并发保存，减少逐页查找文件。实际速度取决于设备与存储提供方。\n- **Android 下载目录迁移 #62**（@JieZhiF）：迁移到 SAF 目录时并发复制文件，可查看进度、切到后台或取消。复制成功后才切换目录。感谢 @JieZhiF 提供实现。\n- **Windows 下载目录保护 #61**（@libai4hao）：恢复下载队列后，即使任务路径和目录列表使用不同的分隔符，「清理已放弃的下载」也会保留任务正在使用的目录。\n- **本地分类布局 #52**（@suppermanzero）：「本地」页顶部的分类默认自动换行。通过布局按钮可选一至四列或单行横滑，下次打开会沿用所选布局。\n- **禁漫源偶发黑图 #49**（@sakana155）：针对 Android 在线阅读超长图片，增加了解码尺寸限制并保留宽高比。尚未复现报告中的偶发黑图，请用之前出现问题的漫画和页码复查。\n\n## 验证范围\n\n本地针对性回归覆盖下载备份的恢复、重复导入和失败回滚，下载目录保护、图片刷新以及瀑布流截停。SAF 真机吞吐、Windows 原机复现、禁漫源真实黑图和 Android 真机覆盖升级仍待验证。\n\n## 请更新后验证并反馈\n\n请相关 issue 的提出者安装 2.8.4，按原步骤复查。若已解决，请在原 issue 确认并关闭。若仍能复现，请附版本、设备与系统、漫画源、步骤，以及必要的日志或录屏；已关闭的问题也可留言或重新打开。请遮盖账号、密码、令牌和 WebDAV 私有地址。关联 issue 不会自动关闭，测试覆盖范围见上文。\n",
+      "ipas": [
+        {
+          "name": "venera-prime-ios-2.8.4+284.ipa",
+          "size": 16744578,
+          "url": "https://github.com/venera-app/venera-prime/releases/download/v2.8.4/venera-prime-ios-2.8.4%2B284.ipa",
+          "id": 836840345,
+          "updated_at": "2026-12-05T13:40:52Z",
+          "digest": "sha256:76c14385ca395c555c9baf171b3354bdc16f1d5ab3c1f8d7cadd3750d0106041",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v2.8.3",
+      "name": "Venera Prime 2.8.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T11:40:58Z",
+      "body": "# Venera Prime 2.8.3\r\n\r\n库迁移测试包，重新重置库了，各位大佬有fork过分支的请删除一下～\r\n\r\n欢迎大家重新star仓库+加入telegram群～\r\n",
+      "ipas": [
+        {
+          "name": "venera-prime-ios-2.8.3+283.ipa",
+          "size": 16739226,
+          "url": "https://github.com/venera-app/venera-prime/releases/download/v2.8.3/venera-prime-ios-2.8.3%2B283.ipa",
+          "id": 836459705,
+          "updated_at": "2026-12-05T11:40:54Z",
+          "digest": "sha256:96c3b830f625c9aa9f6b8ca19b8bb9b8c9dd1c3d0b1507eb1c5cdc597efafdaa",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v2.8.2",
       "name": "Venera Prime 2.8.2",
       "pre": false,
       "draft": false,
-      "date": "2026-11-28",
-      "published_at": "2026-11-28T14:42:39Z",
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T11:07:50Z",
       "body": "# Venera Prime 2.8.2\n\n## 本次更新\n\n- **取消下载后清理残留 #60**（@JieZhiF）：取消时会等正在写入的文件结束，清理本次任务创建的内容，保留原有页面。刷新本地库时会跳过带有未完成下载标记的目录。此前留下的目录可在「设置 → 应用 → 清理已放弃的下载」中选择并确认清理。\n- **Android 授权目录续传 #59**（@JieZhiF）：使用系统文件选择器授权的目录时，恢复下载会在后台按章节批量读取文件名和大小，减少逐页查询造成的界面停顿。空文件和标记为失败的页面会重新下载。\n- **阅读页边距实时预览 #57**（@suppermanzero）：拖动页边距滑块即可看到当前页面宽度变化，瀑布流也会应用新边距。高度较小的横屏下，页边距与进度控件并排显示。\n\n## 请更新后验证并反馈\n\n请以上问题的提出者安装 2.8.2，按原步骤复查。已解决请在原 issue 留言确认并关闭；仍可复现请附版本、系统与设备、漫画源、步骤和必要的日志或录屏。已关闭的问题也可继续留言或重新打开。请遮盖账号、密码、令牌和 WebDAV 私有地址。关联 issue 将保持开放，等待原设备、漫画源及服务端的实际反馈。\n\n## 历史待确认问题\n\n以下为此前版本已有改动的复查项。\n\n| 相关 issue | 提出者 | 请复查的行为 |\n| --- | --- | --- |\n| #45 | @Arteiimis | 在原 Windows 环境导入约 674.7 MiB 的 ZIP/CBZ，检查能否完成解压。 |\n\n## 验证范围\n\n下载取消和续传、阅读页边距和瀑布流已做本地自动化回归。Android 真机此前使用测试存储提供程序批量读取了 1,327 张模拟图片，并检查了零字节文件识别。反馈者设备上整本漫画暂停后续传的表现，以及取消下载和调整边距的实际手势操作，仍待复查。\n",
       "ipas": [
         {
           "name": "venera-prime-ios-2.8.2+282.ipa",
           "size": 16738680,
           "url": "https://github.com/venera-app/venera-prime/releases/download/v2.8.2/venera-prime-ios-2.8.2%2B282.ipa",
-          "id": 804891183,
-          "updated_at": "2026-11-28T14:42:34Z",
+          "id": 836353225,
+          "updated_at": "2026-12-05T11:07:27Z",
           "digest": "sha256:bb2f1ca74b9505a214db9cd9d005dd99db1c6c2e4bea650f17adbc414d444ee6",
           "state": "uploaded"
         }
@@ -5118,16 +5158,16 @@
       "name": "Venera Prime 2.8.1",
       "pre": false,
       "draft": false,
-      "date": "2026-11-10",
-      "published_at": "2026-11-10T18:00:24Z",
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T11:04:40Z",
       "body": "# Venera Prime 2.8.1\n\n## 本次更新\n\n- **网络请求取消时闪退 #55**（@fanhua2006）：修复请求超时或取消后，延迟返回的网络回调触发原生库 abort 的问题；同时处理无效请求方法、缺失上传流、自定义 DNS 异常等相似错误路径。已复现并消除与反馈相同的原生崩溃堆栈，仍请在原设备、不挂 VPN 的启动场景复查。\n- **非默认目录刷新与恢复 #53**（@lzx377z）：补齐 Android 授权目录的属性查询和文本读写。“设置 → 应用 → 刷新本地库”与“导入 → 恢复本地下载”可读取漫画元数据，不再因缺少 stat/readAsString 实现抛出 UnimplementedError；未知修改时间不会覆盖已有漫画的创建时间。\n- **通用 SAF 存储目录 #54**（@GalahadVi）：保留 DocumentsProvider 的完整目录标识，按真实文档 ID 读写、创建和扫描，不再假定所有授权目录都是系统本地存储。兼容旧目录配置；服务暂时离线时保留用户所选目录，写入失败如实报告，兼容仅支持 wt 的 Provider。下载、阅读、导出与目录迁移共用修正后的文件访问链路。\n- **阅读图片刷新与长按 #49**（@sakana155）：刷新时清除实际图片缓存，防止此前的下载晚返回后覆盖刷新结果；长按缩放等待控制器就绪，退出阅读器后取消延迟手势。**JM 偶发纯黑图本身仍未稳定复现，不能据此认定所有黑图已解决。**\n- **更多主题色与自选颜色**：在“设置 → 外观 → 主题颜色”选择系统色、18 种预设色或自定义色；支持 RGB 滑块和六位 HEX 输入、错误提示与取消编辑，重启后保留选择。\n- **外部链接冷启动与页码跳转**：等待漫画源、首页导航和启动解锁完成后再处理外部链接，避免应用未启动时丢失跳转。识别 nhentai 与 e-hentai/exhentai 已知链接结构中的末尾页码，详情加载成功后进入指定页；未知链接不盲目删除末尾数字。阅读器打开时收到普通漫画链接，详情现在显示在阅读器上方。\n\n## 请更新后验证并反馈\n\n请关联 issue 的提出者安装 **2.8.1**，按原来的复现步骤复查。已解决时，请在原 issue 确认，并及时关闭尚未关闭的 issue；仍存在时，请提供版本号、系统与设备、漫画源、复现步骤及必要的日志或录屏。已关闭的问题也可继续留言或重新打开。\n\n日志、截图和录屏请遮盖账号、密码、令牌及 WebDAV 私有地址等敏感信息。闪退请尽可能附系统 crash/logcat，应用内日志可能记录不到原生崩溃。关联 issue 不代表所有设备、漫画源与服务端均已验证，本次发布不会自动关闭 issue。\n\n## 历史待确认问题\n\n以下改动属于此前版本，本次再次关联用于收集升级后的验证结果，并非本次新增功能。发布前已重新核对开放状态及最新评论。\n\n| 相关 issue | 提出者 | 请复查的行为 |\n| --- | --- | --- |\n| #45 | @Arteiimis | 导入原约 674.7 MiB 的 ZIP/CBZ，检查大压缩包读取与内存限制表现。 |\n\n## 验证范围\n\n- Flutter 3.41.4/Linux：发布前全量自动化测试 **404 项通过、2 项跳过**（启用原生库回归）；静态分析无 error/warning，仅有 about.dart 原有参数排序提示。版本一致性与 diff 空白检查通过。\n- HUAWEI TAS-AN00 / Android 12 独立测试包：真实原生网络库的响应/错误回调取消竞态回归通过；修复后的 Release 诊断包空闲 60 秒仍存活。回环服务测试不等同于原用户网络环境。\n- 同一设备的测试 DocumentsProvider 覆盖不透明文档 ID、未知时间、文本元数据、管道读取、写入失败、权限持久化、重启、下载、EPUB、复制删除、普通目录与 Provider 间迁移、离线保留配置。完整应用界面中刷新正常，恢复成功导入 1 本测试漫画。未连接真实 WebDAV 服务，尚未覆盖反馈者 ColorOS 17 和荣耀 90 GT 环境。\n- 完整应用 ADB 调试验证冷启动及运行中带页码跳转、阅读器上方打开普通链接；主题预设、HEX 校验、RGB 滑块、取消编辑、深色模式及强制停止后设置保留均通过。正式应用未被测试包覆盖或卸载。\n- 本轮实际界面调试未观察到应用崩溃；现有 comic_walker 源脚本仍有 response is not defined 报错，本版未修复该源脚本。其他平台真机、原设备正式包覆盖升级及所有第三方源/Provider 未完整验证。\n\n六平台构建与机器",
       "ipas": [
         {
           "name": "venera-prime-ios-2.8.1+281.ipa",
           "size": 16730617,
           "url": "https://github.com/venera-app/venera-prime/releases/download/v2.8.1/venera-prime-ios-2.8.1%2B281.ipa",
-          "id": 732408286,
-          "updated_at": "2026-11-10T18:00:19Z",
+          "id": 836343361,
+          "updated_at": "2026-12-05T11:04:20Z",
           "digest": "sha256:1ba149cce21ecd7e227901acc99f030b20b3102b55365436019f793753205482",
           "state": "uploaded"
         }
@@ -5138,357 +5178,17 @@
       "name": "Venera Prime 2.8.0",
       "pre": false,
       "draft": false,
-      "date": "2026-11-06",
-      "published_at": "2026-11-06T17:18:11Z",
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T11:01:32Z",
       "body": "# Venera Prime 2.8.0\n\n## 本次更新\n\n- **搜索记录新旧切换 #51**（@suppermanzero）：搜索页“清空”左侧新增切换按钮。旧版仅显示去重关键词，点击后按当前选择的漫画源及筛选条件重新搜索；新版保留来源、筛选和页码恢复。切换选择在重启后保留，两种记录同时保存，多个来源／筛选组合不再挤掉关键词模式中的其他历史词。默认仍为新版。\n- **自定义本地目录的 EPUB 与大小统计 #43**（@lzx377z）：修正 Android 授权目录扫描返回的文件句柄，导出 EPUB 时在工作线程内重新打开文件，修复已有漫画重新加载后导出失败及大小显示为 0 B 的问题。请在原存储目录中重启应用后复查已有漫画，并检查导出图片完整性。\n- **目录扫描与线程生命周期 #43**（@lzx377z）：扫描句柄数组改为显式复制和释放，修正压力测试中 384 个文件仅返回 64 个的遗漏；补齐 JNI 线程附着／解除的作用域管理。**用户报告的启动一段时间后闪退仍未复现，尚未确认根因，不能视为已修复。**\n- **连续音量键翻页**：翻页动画尚未结束时，下一次按键从待到达页继续计算，避免快速按两三次只翻一页，并修正快速反向操作。\n\n## 请更新后验证并反馈\n\n请关联 issue 的提出者安装 **2.8.0**，按原复现步骤检查。已解决时，请在原 issue 确认，并及时关闭尚未关闭的问题；仍存在时，请提供版本号、系统与设备、漫画源、复现步骤及必要的日志或录屏。已关闭的问题也可继续留言或重新打开。\n\n请遮盖账号、密码、令牌及 WebDAV 私有地址等敏感信息。关联 issue 不代表所有设备、漫画源与服务端均已验证，本次发布不会自动关闭 issue。闪退请尽可能提供系统 crash/logcat 或进程退出记录，应用内错误日志可能不包含原生崩溃。\n\n## 历史待确认问题\n\n以下改动已包含在此前版本，本次再次关联用于收集新版复查结果，并非本次新增功能。发布前重新核对，仅保留仍开放且需要复查的条目。\n\n| 相关 issue | 提出者 | 请复查的行为 |\n| --- | --- | --- |\n| #34 | @MisakaTukasa | 首页单张时前后移动一张图片，检查首页与第二组的配对是否符合预期，复查后续回归反馈。 |\n| #45 | @Arteiimis | 导入原约 674.7 MiB 的 ZIP/CBZ，检查大压缩包读取与内存限制表现。 |\n| #49 | @sakana155 | 原手机与 JM 源出现黑图时检查重新加载表现；最新反馈仍称需要重启应用，本次未确认解决黑图根因。 |\n\n## 验证范围\n\n- Flutter 3.41.4/Linux：发布前全量自动化测试 **392 项通过、2 项跳过**（启用原生压缩测试）；C++ SAF 短读、零长度管道、EOF 与读取错误回归通过。全仓静态分析无 error/warning，仅有 about.dart 原有的组件参数排序提示。版本一致性与 git diff --check 通过。\n- Android HUAWEI TAS-AN00 / Android 12，独立测试包：已验证授权目录同步／异步扫描、大小统计、本地数据库重新打开后的实际 EPUB 导出，导出封面和页图与测试输入逐字节一致。扫描数组改动的两次 Release 压测共检查 18,432 个文件条目，均完整且无读取错误；撤回该改动后再次出现目录遗漏。新版搜索切换已构建并经 ADB 安装，搜索记录保存／恢复和结果列表相关 11 项自动化测试通过。\n- 闪退对照包括旧版 JNI 的 32 并发 worker、最长 180 秒空闲、目录并发压力，以及去敏备份的 2.6.3 → 2.7.2 覆盖升级（保留 2,158 条历史，心跳观察 6 分钟），均未捕获 Venera 崩溃。这些测试用于本轮修复排查，不能替代 2.8.0 正式包在原设备上的升级验证。\n- 三份用户备份的 ZIP 与数据库完整性检查通过，但不含本地漫画文件和 local.db，未完整还原原漫画库；未导入账号／Cookie／WebDAV 或执行备份内漫画源脚本。荣耀 90 GT / MagicOS 7.2、真实第三方源及其他平台真机仍待复查。\n\n六平台构建与机器人发布结果以本次 GitHub Actions 为准；构建成功不等于对应平台真机功能验证。\n",
       "ipas": [
         {
           "name": "venera-prime-ios-2.8.0+280.ipa",
           "size": 16717141,
           "url": "https://github.com/venera-app/venera-prime/releases/download/v2.8.0/venera-prime-ios-2.8.0%2B280.ipa",
-          "id": 717920599,
-          "updated_at": "2026-11-06T17:18:06Z",
+          "id": 836334583,
+          "updated_at": "2026-12-05T11:01:12Z",
           "digest": "sha256:ba41382e08d291541e9ea573273b4990f7d85a5ff873fe0407d4f664ec64ad33",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v2.7.2",
-      "name": "Venera Prime 2.7.2",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-04",
-      "published_at": "2026-11-04T16:17:55Z",
-      "body": "# Venera Prime 2.7.2\n\n## 本次更新\n\n- **WebDAV 自动同步触发**：补齐稍后阅读、阅读历史删除、阅读统计删除与图片收藏增删后的自动上传通知。关闭自动同步时仍不会自动上传，恢复备份不会再次触发上传；阅读进度继续在退出阅读器时保存同步。\n- **WebDAV 最新备份选择**：优先按数据修订号选择和保留备份，避免两端日期不一致或设备时钟回退时把较新的数据当作旧备份。恢复不含详细搜索记录字段的旧版备份时保留本地记录，明确为空的记录仍可清空。\n- **同步卡住与网络超时**：为 WebDAV 设置连接、发送与接收超时，并补齐网络适配器对请求取消、上传停滞、等待响应和接收停滞的处理；单次请求超时后仍可继续发起请求。慢速但持续传输的上传不会被响应等待计时提前中断。\n- **首页收藏卡片界面**：添加收藏夹改用应用统一的弹出面板、文件夹图标和列表样式，首页自定义页与设置弹窗沿用公共组件，并修正窄屏长标题溢出。\n- **首页收藏夹返回**：从首页卡片进入收藏夹后显示返回按钮，正常浏览时点击返回或使用系统返回可直接回到首页，不再先返回收藏夹主页。搜索和多选模式仍先退出当前模式。\n\n## 请更新后验证并反馈\n\n请相关 issue 的提出者更新至 **2.7.2**，按原复现步骤复查。已解决时，请在原 issue 确认并及时关闭尚未关闭的问题；仍存在时，请提供版本号、系统与设备、漫画源、复现步骤，以及必要的日志或录屏。已关闭的问题也可继续留言或重新打开。\n\n请遮盖账号、密码、令牌及 WebDAV 私有地址等敏感信息。关联 issue 不代表所有设备、漫画源或服务端均已验证，本次发布不会自动关闭 issue。\n\n## 历史待确认问题\n\n以下相关改动已包含在此前版本，本次列出是为了收集新版复查结果，并非本次新增功能。发布前已重新核对，表内 issue 当前均为开放状态。\n\n| 相关 issue | 提出者 | 请复查的行为 |\n| --- | --- | --- |\n| #34 | @MisakaTukasa | 首张单页时前后调整双页配对，检查 P1/P2 等配对是否符合预期，复查后续回归反馈。 |\n| #43 | @lzx377z | 在原荣耀设备及漫画上导出 EPUB，检查图片是否完整、是否仍出现 Empty image data。 |\n| #45 | @Arteiimis | 打开原约 674.7 MiB 的 ZIP/CBZ，检查大压缩包读取与内存限制表现。 |\n| #47 | @zklall | 检查双页等高显示、宽图跨页、手动配对保存与双击定位。 |\n| #48 | @zklall | 检查数字、中文与英文章节标签混合时是否按实际章节号排序。 |\n| #49 | @sakana155 | 移动端 JM 源遇到黑图时尝试重新加载并反馈；原始偶发黑图原因尚未在原环境复现。 |\n| #50 | @lzx377z | 在 Windows 图片收藏页检查横向滚动操作。 |\n\n## 验证范围\n\n- Linux 环境、Flutter 3.41.4：完整自动化测试 **392 项通过、2 项跳过**，启用原生压缩与传输测试。覆盖同步触发、备份选择／恢复、上传与接收超时、取消后继续请求、首页收藏卡片添加及窄屏／宽屏返回。\n- 本次修改涉及的 20 个 Dart 文件静态分析通过；全仓分析存在 1 条原有提示（about.dart 的组件参数排序），无新增问题。\n- 版本一致性检查与 git diff --check 通过。\n\nWebDAV 测试使用本地服务与模拟数据，未连接用户实际 WebDAV 账户；未完成各平台真机升级、侧边返回手势及原 issue 设备／漫画源验证。同步仍为整份快照，不支持多端同时修改的自动合并；系统挂起或终止应用时不保证后台上传完成。本地下载文件及下载分类不在同步范围内。平台构建状态以本次 GitHub Actions 发布工作流结果为准，构建成功不等于真机功能验证。\n",
-      "ipas": [
-        {
-          "name": "venera-prime-ios-2.7.2+272.ipa",
-          "size": 16716650,
-          "url": "https://github.com/venera-app/venera-prime/releases/download/v2.7.2/venera-prime-ios-2.7.2%2B272.ipa",
-          "id": 711534821,
-          "updated_at": "2026-11-05T00:59:05Z",
-          "digest": "sha256:133db8fd236e3089e2f0f6290bc07bc5d297a66228b43ba872c942386cf98c0c",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v2.7.1",
-      "name": "Venera Prime 2.7.1",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-04",
-      "published_at": "2026-11-04T08:08:02Z",
-      "body": "# Venera Prime 2.7.1\n\n## 本次更新\n\n- **瀑布流跨章节阅读**：在阅读设置中选择“连续（从上到下）”，再开启“瀑布流阅读（跨章节）”，即可沿同一滚动列表继续阅读同组的前后章节；章节之间显示分隔线和章节名。向上加载时保留可见位置，阅读记录随实际可见章节和页码更新；遵循章节阅读方向，加载失败可在边界重试。横向连续及画廊模式仍沿用原有行为。\n- **收藏夹首页模块**：从现有“自定义首页”入口进入，点击右上角加号选择本地收藏夹，以横向封面列表展示；可排序、隐藏或删除模块，点击标题进入对应收藏夹。删除模块不会删除收藏内容；收藏夹被删除或重命名时会提示重新添加。\n- **紧凑首页**：在“自定义首页”右上角设置中开启“紧凑首页”，压缩控件高度和模块留白；历史、待读、本地及收藏夹预览的封面宽高同比缩小，并计入内边距，避免仅压缩高度造成额外裁切。继续使用原有自定义入口，不增加重复按钮。\n- **漫画源页面白屏**：修复源设置的下拉选项文字过长时占满整行、触发布局异常并使整页无法显示的问题。选择框移到标题下方，闭合状态的长文字按可用宽度省略，展开菜单仍能查看完整选项。\n\n## 请更新后验证并反馈\n\n**请关联 issue 的提出者安装 2.7.1，按原来的复现步骤复查。**\n\n- 已解决时，请在原 issue 中确认，并及时关闭尚未关闭的 issue。\n- 仍存在时，请在原 issue 提供版本号、系统与设备、漫画源、复现步骤，以及必要的日志或录屏；已关闭的问题也可继续留言或重新打开。\n- 日志、截图和录屏请遮盖账号、密码、令牌及 WebDAV 私有地址等敏感信息。\n- 关联 issue 不代表所有设备、漫画源及服务端都已验证，也不会自动关闭这些 issue。\n\n## 历史待确认问题\n\n以下相关改动已包含在 2.7.0，本次仅收集升级验证结果，不作为本次新增功能。表内仅列发布前重新核实仍开放且需要复查的问题；已关闭问题不再列入。\n\n| 相关 issue | 提出者 | 请复查的行为 |\n| --- | --- | --- |\n| #34 | @MisakaTukasa | 首页单张开启时，前后移一张能否正确调整首页配对 |\n| #38 | @suppermanzero | 本地下载的体积、来源、分类排序、批量移动及直接选章阅读 |\n| #43 | @lzx377z | 原荣耀设备与原漫画的 EPUB 导出缺图、本地阅读空图片问题 |\n| #45 | @Arteiimis | 原大 ZIP／CBZ 归档能否在现有展开大小限制内完成导入或解压 |\n| #46 | @GalahadVi | 连续阅读按约一屏翻动，长图中途不直接跳过整张图片 |\n| #47 | @zklall | 双页统一页高、宽图独占、手动配对及双击聚焦后的还原 |\n| #48 | @zklall | 纯数字、中英文前缀等混合章名按实际话号排列 |\n| #49 | @sakana155 | 阅读页重新加载操作及原禁漫黑图场景；原始黑图根因尚未复现 |\n| #50 | @lzx377z | 原 Windows 环境下图片收藏列表的横向滑动和滚动条拖动 |\n\n## 验证范围\n\n- 本次使用 Flutter 3.41.4 / Linux 执行全量自动化回归：376 项通过、13 项跳过；配置本机原生库并开启原生测试后，对 ZIP、备份、更新下载、HTTP 连接池、网络缓存与 WebDAV 补测，12 项通过、1 项外部更新源测试跳过（补齐全量中 11 项原生用例）。最终仍有 2 项外部配置用例未执行：真实更新源与 TLS 探测地址。静态分析无错误或警告，仅保留原有一条属性顺序信息提示。\n- 新增回归覆盖瀑布流向上插入章节、双向跨章、倒序阅读和阅读记录，以及首页模块配置保存、紧凑开关、窄屏漫画源长选项布局及菜单展开。章节与漫画源布局用例包含本地生成图片和模拟漫画源，不代表所有第三方源均已验证。\n- 开发调试包通过 ADB 覆盖安装到华为 TAS-AN00，保留应用数据；实机复现漫画源白屏的布局断言，修正后再次进入漫画源页面正常显示。此为开发构建验证，不是正式附件的真机升级验证；瀑布流与各漫画源、桌面及 iOS 环境仍需用户复查。\n- 正式发布采用 Android、iOS、macOS、Windows、Linux x64、Linux ARM64 六平台及十四个标准附件的机器人流程，以六平台及 Release 任务全部成功作为发布完成条件。iOS 为未签名 IPA；构建成功不等于平台真机验证。不额外下载或核验线上附件及签名。\n",
-      "ipas": [
-        {
-          "name": "venera-prime-ios-2.7.1+271.ipa",
-          "size": 16708609,
-          "url": "https://github.com/venera-app/venera-prime/releases/download/v2.7.1/venera-prime-ios-2.7.1%2B271.ipa",
-          "id": 708751910,
-          "updated_at": "2026-11-04T08:07:58Z",
-          "digest": "sha256:ff66c5ac51cacd6cf3f35b791e65371c1e52948511d7222ba666855ba441c68b",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v2.7.0",
-      "name": "Venera Prime 2.7.0",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-03",
-      "published_at": "2026-11-03T18:31:30Z",
-      "body": "# Venera Prime 2.7.0\n\n## 本次更新\n\n- **搜索历史与页码恢复**：历史条目显示搜索词、漫画源胶囊、源定义的筛选属性和上次浏览页码；同词不同源或不同筛选分别记录。点击条目恢复来源、筛选及对应页顶部。聚合搜索单独记录，从聚合进入单源列表也会建立记录。连续模式记录实际可见结果所属页，预加载不会提前推进历史，回滚也会更新页码；页与页之间增加细虚线和小号页码。只能使用游标翻页的源逐页恢复并显示进度，可取消；来源失效时提示重新选择，选项变化时回退到当前默认值及第一页。保留旧历史及复制、删除、清空功能，翻页合并本地保存，离开搜索时再同步。\n- **本地下载管理 #38**（@suppermanzero）：本地列表显示漫画体积和来源，操作菜单可进入详情、继续阅读或直接选择已下载章节；新增漫画及分类排序、新建／重命名／删除分类、批量移动。分类为应用内虚拟分类，不移动实际文件；删除分类不会删除漫画。离线进度指向未下载章节时回退到已下载章节。\n- **双页排版与跨页 #47**（@zklall）：双页保持各自比例并统一页高，宽图可独占展开页；支持手动固定配对、逐图调整和恢复自动排版，按漫画及章节保存。双击可聚焦单页，再次双击还原；保留阅读方向、封面单页、尾页空位及切换后的原图位置。参考并整合提出者提供的实现。\n- **首页单张时的图片移位 #34**（@MisakaTukasa）：开启首页单张后，“后移一张图片”可将下一张并入首页；从第二组前移到首页时也会调整首组配对。\n- **连续阅读按屏幕翻页 #46**（@GalahadVi）：连续阅读的点击、按键等翻页操作每次移动约 90% 视口，保留少量重叠，长图不会整张跳过；只有到达章节实际滚动边界后才进入相邻章节。\n- **章节混合名称排序 #48**（@zklall）：统一按卷号、话号比较纯数字及中英文前缀章名，支持中文数字、全角数字和小数话数；同话号保持原顺序，章节 ID 与阅读记录映射不变。本地导入及扫描同时接入，“源默认排序”仍保留源顺序。整合提出者提供的修复。\n- **大 ZIP／CBZ 导入 #45**（@Arteiimis）：归档预检和解压改用文件后备流，压缩文件上限从 512 MiB 调整为 2 GiB，避免将整包读入内存；继续保留总展开量 1 GiB、单条 256 MiB、条目数量、压缩比和路径等安全限制。\n- **EPUB 导出与 Android 文件读写 #43**（@lzx377z）：修正 EPUB 图片引用、XML 转义和并发导出临时目录冲突；Android 系统文档目录读写处理短读、短写和长度未知的文件，并收紧并发句柄及 JNI 引用生命周期。请在原荣耀设备及原漫画上复查导出缺图与本地空图片。\n- **阅读页重新加载与图片处理 #49**（@sakana155）：顶部新增重新加载入口，清理当前可见页缓存后重载并保留位置；修正异步图片处理失败后等待不结束、旧取消流干扰新加载、像素通道及编码偏移等问题。原始禁漫黑图未复现，不能据此保证其根因已解决。\n- **图片收藏横向滚动 #50**（@lzx377z）：每条图片收藏列表使用独立滚动控制器，支持桌面鼠标拖动及可拖动滚动条；仍需在原 Windows 环境复查。\n- **更新检查期间的 WebDAV 上传**：检查收藏更新时，漫画源保存数据产生的自动上传请求合并，在最后一批检查结束后触发一次；异常和取消也会释放批处理。手动上传仍可执行，关闭自动同步会阻止最终自动上传。\n- **Windows 代理与存储路径切换**：修正系统代理读取失败、协议代理列表解析及原生内存释放；迁移存储目录改为分块复制，完整复制并持久化后再切换路径，旧目录因文件占用清理失败时保留旧文件并记录错误。仍须选择空目录、完成或取消排队下载；Windows WebDAV 原环境尚未验证。\n- **下载暂停／继续及完成入库**：同一任务的异步运行串行化，旧任务回调不再调度新章节；完成入库和队列保存可等待，入库失败保留可重试任务。结合 Android 文件读写修正降低竞争与资源泄漏风险；尚未取得原始拷贝漫画闪退任务，仍需原环境复查。\n- **项目说明与交流入口**：增加仅在本机首次确认前展示的项目说明，老用户升级后也会看到；说明非官方分支、LLM 辅助维护、个人本地／NAS 漫画阅读用途及通过 Fork + Issue 请求合并的贡献方式。“设置 → 关于”可重看说明，提供独立 Telegram 群及标明归属的上游群入口。README 同步更新英文说明。\n- **历史界面**：移除常驻的“尚未检查”等更新状态文字，相关任务信息仍在后台任务中查看。\n\n## 请更新后验证并反馈\n\n**请关联 issue 的提出者安装 2.7.0，按原来的复现步骤",
-      "ipas": [
-        {
-          "name": "venera-prime-ios-2.7.0+270.ipa",
-          "size": 16692937,
-          "url": "https://github.com/venera-app/venera-prime/releases/download/v2.7.0/venera-prime-ios-2.7.0%2B270.ipa",
-          "id": 706652009,
-          "updated_at": "2026-11-03T18:31:23Z",
-          "digest": "sha256:ac764cd2eb2dcfa8cb8df80bc0c6b1bcc84ef77db908a1eaa0ca27bc31be05b7",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v2.6.3",
-      "name": "Venera Prime 2.6.3",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-17",
-      "published_at": "2026-10-17T13:58:24Z",
-      "body": "# Venera Prime 2.6.3\n\n## 本次更新\n\n- **旧备份导入后重启白屏**：部分旧版 `.venera` 备份的“稍后阅读”数据库使用旧字段，导入后首页读取失败，即使稍后阅读列表为空也会触发白屏。本版补齐数据库迁移，恢复后可正常进入首页，并继续添加、删除稍后阅读条目；已有条目、来源和加入时间会保留。已在受影响手机上覆盖安装修复构建，保留原有数据后正常启动。\n- **数据库迁移失败时保留数据**：旧表转换使用事务，失败时回滚；不支持的表结构会报告初始化或导入失败，避免将结构不兼容的完整数据库误当成损坏文件而重建。\n\n## 请更新后验证并反馈\n\n请遇到导入后白屏的用户安装 2.6.3 后重新启动应用，无须先卸载或清除数据。关联 issue 的提出者也请按原来的复现步骤复查。\n\n- 如果问题已解决，请在原 issue 中确认，并及时关闭尚未关闭的 issue。\n- 如果问题仍存在，请在原 issue 提供版本号、系统与设备、漫画源、复现步骤，以及必要的日志或录屏；已关闭的问题也可继续留言或重新打开。\n- 日志、截图和录屏请遮盖账号、密码、令牌及 WebDAV 私有地址等敏感信息。\n- 关联 issue 不代表所有设备、漫画源及服务端都已验证，也不会自动关闭这些 issue。\n\n## 历史待确认问题\n\n以下改动属于此前版本，本次再次关联仅为收集新版验证结果。已核对当前正文及评论，尚未发现提出者明确确认升级后验证通过的文字反馈；已关闭的条目仍请按下表复查。\n\n| 相关 issue | 提出者 | 请复查的行为 |\n| --- | --- | --- |\n| #26（已关闭） | @tkp206093 | 双页布局、阅读方向和切换后的阅读位置；最近反馈为截图，尚无明确文字结论 |\n| #33（已关闭） | @suppermanzero | 阅读页底部页边距按钮的实时预览、拖动和精确输入 |\n| #35（已关闭） | @suppermanzero | 收藏夹顶部不再常驻检测信息，进度和结果仍可在后台任务查看 |\n| #36（已关闭） | @zklall | 连续阅读在章节实际边界通过滑动、边缘点击、滚轮、触控板及方向键进入相邻章节 |\n| #37（已关闭） | @h0stg | AltStore 源能显示 Prime 新版并用于更新；源已由上一版机器人流程更新，仍需客户端复查 |\n| #39 | @lzx377z | 关闭自动同步后仍可手动上传、下载；WebDAV 配置页点击“继续”执行选中的操作 |\n| #40（已关闭） | @zklall | 折叠屏设置入口、悬浮球完整显示、目录排序与实际跨章方向，以及返回上一章章末的位置 |\n\n## 验证范围\n\n- 本次修复的 Linux 定向回归 7 项通过，覆盖旧表空数据及有数据的迁移、时间保留、条目读写、重开数据库、备份导入，以及原生 ZIP 和 WAL 快照。相关 Dart 静态分析无问题。\n- 华为 TAS-AN00 独立测试包 6 项通过、1 项仅供主机执行的 WAL 导出测试跳过，覆盖数据库迁移及导入后重新初始化。\n- 受影响手机已覆盖安装包含本次修复的 2.6.2 临时构建，未卸载、未清除应用数据；首页可见原有 291 条历史记录及阅读统计，再次冷启动成功，日志不再出现缺字段或相应渲染错误。这是实际受影响数据的升级恢复验证，不是 2.6.3 正式附件的真机安装验证。\n- 自动化用例采用与旧备份相同表结构的合成数据；未在手机上重新完整导入两份原始备份。部分导入漫画源脚本仍有独立的解析或配置错误，不属于本次数据库修复范围；未验证全部第三方漫画源、WebDAV 服务和其他设备。\n- 本版按 Android、iOS、macOS、Windows、Linux x64、Linux ARM64 六平台及十四个标准附件发布，以六平台构建及机器人 Release 任务全部成功作为发布完成条件。不额外下载核验线上附件；iOS 工作流生成未签名 IPA，构建成功不表示各平台真机验证完成。\n",
-      "ipas": [
-        {
-          "name": "venera-prime-ios-2.6.3+263.ipa",
-          "size": 16597545,
-          "url": "https://github.com/venera-app/venera-prime/releases/download/v2.6.3/venera-prime-ios-2.6.3%2B263.ipa",
-          "id": 650609683,
-          "updated_at": "2026-10-17T13:58:19Z",
-          "digest": "sha256:8a95b0f6b486549fa439eb2aeb6a98553591c2a337d692645faa1edaeb87f374",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v2.6.2",
-      "name": "Venera Prime 2.6.2",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-17",
-      "published_at": "2026-10-17T10:04:49Z",
-      "body": "# Venera Prime 2.6.2\n\n## 本次更新\n\n- **收藏夹导入与导出入口**：在收藏夹概览和本地“全部”页面的右上角菜单增加“从文件导入”和“导出”，导出时可选择一个本地收藏夹，沿用原有 JSON 格式。具体收藏夹原有的重命名、排序、导出、更新漫画信息和删除操作继续保留；补充导入导出失败提示，并修正菜单长文本溢出。\n- **WebDAV 手动同步 #39**（@lzx377z）：配置 WebDAV 后，即使关闭“自动同步数据”，主页仍可手动上传、下载；配置页点击“继续”会执行选中的上传或下载，“保存”只保存配置。自动同步仍受各设备独立开关控制，排队的自动上传在执行前重新检查开关。\n- **备份内容停留在旧数据**：修复 SQLite WAL 模式下直接复制主数据库、遗漏日志中已提交记录的问题。自动同步和手动导出的历史、收藏、稍后阅读、阅读统计及 Cookie 数据库均改为生成完整快照。旧备份无法补回原先未打包的记录；升级后请先从数据最完整的设备重新上传，再让其他设备下载。\n- **多设备 WebDAV 备份识别**：上传版本会递增到本地及远端已知版本之后，并使用独立文件名，避免多个设备从同一备份开始使用时生成同名文件。备份日期和版本按数字排序，下载根据实际备份标识判断是否已同步，避免相同版本号的不同内容被跳过；兼容旧格式的 ETag、修改时间及缺少元数据的服务端。上传失败不再空增版本，恢复数据产生的通知不再立即触发回传。同步仍采用整包快照，不会自动合并多台设备同时产生的不同修改。\n- **折叠屏侧栏和后台任务悬浮球 #40**（@zklall）：扩大侧栏设置入口的有效点击区域，并避开底部系统导航安全区；悬浮球贴边后完整保留在可见区域内，继续支持拖动和窗口尺寸变化。\n- **倒序目录与跨章阅读 #40**（@zklall）：将目录显示排序与实际阅读顺序分开，分组目录同样提供排序入口。自动模式优先复用已缓存页面中的明确章节链接，无法识别时可独立指定实际阅读顺序；目录正序或倒序不再直接决定上一章、下一章的方向。连续模式返回上一章时，等待可见图片解码后对齐章末。该问题与悬浮球问题统一在 #40 跟踪，原 #41、#42 已由提出者合并到该 issue。\n- **AltStore 源 #37**（@h0stg）：修正源中继承的旧应用包名和版本信息，使用 Venera Prime 实际 IPA 的版本、构建号、下载地址和大小。加入正式 Release 成功后由机器人更新源的工作流，跳过草稿和预发布版本，缺少完整 IPA 元数据时保留原源文件。\n\n感谢 @zklall 提供 #40 的修复分支和回归测试。本版不包含 #38 的下载管理新功能提案。\n\n## 请更新后验证并反馈\n\n请关联 issue 的提出者安装 2.6.2 后，按原来的复现步骤复查；遇到备份内容停留在旧数据的用户，也请重新上传并在其他设备下载检查。\n\n- 如果问题已解决，请在原 issue 中确认，并及时关闭尚未关闭的 issue。\n- 如果问题仍存在，请在原 issue 提供版本号、系统与设备、漫画源、复现步骤，以及必要的日志或录屏；已关闭的问题也可继续留言或重新打开。\n- 日志、截图和录屏请遮盖账号、密码、令牌及 WebDAV 私有地址等敏感信息。\n- 关联 issue 不代表所有设备、漫画源及服务端都已验证，也不会自动关闭这些 issue。\n\n## 历史待确认问题\n\n以下改动属于此前版本，本次再次关联仅为收集新版验证结果。表中 issue 虽已关闭，但当前没有提出者明确确认验证通过的文字反馈；#34 已由提出者确认符合预期，不再列为待确认。\n\n| 相关 issue | 提出者 | 请复查的行为 |\n| --- | --- | --- |\n| #26 | @tkp206093 | 双页布局、阅读方向和切换后的阅读位置；最新反馈只有截图，尚无明确验证结论 |\n| #33 | @suppermanzero | 阅读页底部页边距按钮的实时预览、拖动和精确输入 |\n| #35 | @suppermanzero | 收藏夹顶部不再常驻检测信息，进度和结果仍可在后台任务查看 |\n| #36 | @zklall | 连续阅读在章节实际边界通过滑动、边缘点击、滚轮、触控板及方向键进入相邻章节；本版对倒序目录的进一步修正在 #40 跟踪 |\n\n## 验证范围\n\n- Linux、Flutter 3.41.4 环境下，完整 Flutter 回归 334 项通过、2 项需要外部配置的测试跳过。已启用本地原生 ZIP 库，覆盖收藏夹导入导出、WebDAV 同步、多设备备份、WAL 快照、章节顺序、六种阅读模式、折叠屏布局和后台任务。\n- AltStore 脚本测试 3 项、发布身",
-      "ipas": [
-        {
-          "name": "venera-prime-ios-2.6.2+262.ipa",
-          "size": 16596993,
-          "url": "https://github.com/venera-app/venera-prime/releases/download/v2.6.2/venera-prime-ios-2.6.2%2B262.ipa",
-          "id": 650139721,
-          "updated_at": "2026-10-17T10:04:46Z",
-          "digest": "sha256:d6859724d4652a164971a4ee6c27b573b19605b8dda84ec9c19071c54a273dba",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v2.6.1",
-      "name": "Venera Prime 2.6.1",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-16",
-      "published_at": "2026-10-16T12:39:57Z",
-      "body": "# Venera Prime 2.6.1\n\n## 本次更新\n\n- **收藏更新检查进度**：修复启动后的自动检查在漫画因检查间隔被跳过时显示 `0/0` 的问题。进度保留收藏夹的漫画总数，并将跳过项计入已处理数量；完成后分别显示检查数与跳过数。空收藏夹显示“没有需要检查的漫画”，后台任务列表和详情不再显示无意义的 `0/0`。\n- **备份导入兼容性**：导入 `.venera` 备份时，空文件或仅含空白的图源脚本不再阻断整份数据恢复；跳过这些脚本并列出文件名，本机同名非空脚本会保留。手动导入和 WebDAV 恢复均提供提示，并补充简体、繁体中文翻译。配置、账号数据、数据库、备份清单和压缩包安全校验仍然保留，导入失败时继续执行原有回滚。\n\n## 请更新后验证并反馈\n\n请关联 issue 的提出者安装 2.6.1 后，按原来的复现步骤复查；遇到上述两项问题的用户也请复查自动检查进度和备份导入结果。\n\n- 如果问题已解决，请在原 issue 中确认，并及时关闭尚未关闭的 issue。\n- 如果问题仍存在，请在原 issue 提供版本号、系统与设备、漫画源、复现步骤，以及必要的日志或录屏；已关闭的问题也可继续留言或重新打开。\n- 日志、截图和录屏请遮盖账号、密码、令牌及 WebDAV 私有地址等敏感信息。\n- 关联 issue 不代表所有设备、漫画源及服务端都已验证，也不会自动关闭这些 issue。\n\n## 历史待确认问题\n\n以下改动属于此前版本，本次再次关联仅为收集新版验证结果。发布前已重新核对正文、作者和最新评论；已关闭但没有明确验证结论的条目仍列出并注明状态。\n\n| 相关 issue | 提出者 | 请复查的行为 |\n| --- | --- | --- |\n| #21 | @huangshengshi | 更换本地漫画存储目录后能否正常下载 |\n| #22 | @18258163996 | 更换本地漫画存储目录后的下载；其他用户已反馈 2.4.1 有效，仍待提出者确认 |\n| #26 | @tkp206093 | 双页布局、阅读方向和切换后的阅读位置；issue 已关闭，最新反馈只有截图，尚无明确验证结论 |\n| #28 | @Arteiimis | 自动同步开启时，相同源数据是否仍重复上传，以及追更遇到 HTTP 429 后的请求与上传频率；关闭开关已有确认，后续上传风暴仍待复查 |\n| #32 | @akschy | 探索页设为初始页面时，图源后台加载完成后是否自动显示内容 |\n| #33 | @suppermanzero | 阅读页底部页边距按钮的实时预览、拖动和精确输入；issue 已关闭，尚无提出者明确验证反馈 |\n| #34 | @MisakaTukasa | 双页和多图画廊能否前移、后移一张图片以调整跨页配对；issue 已关闭，尚无提出者明确验证反馈 |\n| #35 | @suppermanzero | 收藏夹顶部不再常驻检测信息，进度和结果仍可在后台任务查看；issue 已关闭，尚无提出者明确验证反馈 |\n| #36 | @zklall | 连续阅读在章节实际边界通过滑动、边缘点击、滚轮、触控板及方向键进入相邻章节，短章节和边界回弹时也能继续阅读 |\n\n## 验证范围\n\n- Linux、Flutter 3.41.4 环境下，已完成本次更新进度与后台任务显示的相关回归，以及备份导入、旧 ZIP 兼容、文件回滚、压缩包安全、同步门禁、备份保留策略和凭据恢复相关回归；相关 Dart 静态分析与差异检查通过。\n- 导入回归使用合成备份和模拟图源，覆盖有无清单、空白脚本、保留本机同名脚本、账号数据恢复，以及清单缺失文件、损坏账号数据和数据库时拒绝导入。未执行用户原始备份的完整应用恢复，也未连接用户 WebDAV 服务验证。\n- 本版执行 Android、iOS、macOS、Windows、Linux x64 和 Linux ARM64 六平台构建，标准产物范围为十四个附件；以六平台构建及机器人 Release 任务全部成功作为发布完成条件。不额外执行附件下载、哈希比对或签名复核。\n- 尚未执行本版正式包的真机安装、从上一版本应用内升级、原始备份在各平台的导入及系统权限交互验证。iOS 工作流生成未签名 IPA；构建成功不表示完成签名安装或各平台真机验证。\n",
-      "ipas": [
-        {
-          "name": "venera-prime-ios-2.6.1+261.ipa",
-          "size": 16570331,
-          "url": "https://github.com/venera-app/venera-prime/releases/download/v2.6.1/venera-prime-ios-2.6.1%2B261.ipa",
-          "id": 647297967,
-          "updated_at": "2026-10-16T12:39:52Z",
-          "digest": "sha256:c4e271d63d8cbc51ba43044dd1854d180a1cb59b89bd1c9deb9917879159c75a",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v2.6.0",
-      "name": "Venera Prime 2.6.0",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-15",
-      "published_at": "2026-10-15T12:37:41Z",
-      "body": "# Venera Prime 2.6.0\n\n## 本次更新\n\n- **阅读页实时调节页边距 #33**（@suppermanzero）：底部工具栏新增页边距按钮，可展开开关、连续滑杆和精确数值输入。拖动时立即预览，松手后保存，无需退出设置页查看效果；沿用漫画、设备和全局设置的优先级，保留阅读位置与单图画廊已有的相对缩放。\n- **双页与多图画廊单张移位 #34**（@MisakaTukasa）：底部工具栏新增前移、后移一张图片的操作，可将 `P3 | P4` 调整为 `P4 | P5`，方便对齐跨页图；普通翻页仍按每屏图片数量前进。支持阅读方向、首页单张和旋转后的位置换算，切换章节时重置临时分组偏移。\n- **收藏夹检测信息 #35**（@suppermanzero）：移除漫画列表顶部常驻的“尚未检查”和上次检查时间；检查操作仍可使用，进度与结果保留在后台任务中。\n- **连续阅读跨章节 #36**（@zklall）：到已加载章节的实际边界后，普通滑动、边缘点击、滚轮、触控板及阅读方向对应的方向键可继续进入相邻章节；整章不足一屏时也能继续阅读，边界回弹不再吞掉翻页点击。保留章节分组、反向点击及长图未读完时先滚动的行为，小幅移动、取消手势和多指缩放不触发切章。整合了 @zklall 提供的修复及回归覆盖，感谢贡献。\n- **后台任务面板重复打开**：连续点击悬浮球或使用键盘重复激活时，只保留一个任务列表面板；查看任务详情时再次点击也不会叠加列表，关闭后仍可重新打开。\n\n## 请更新后验证并反馈\n\n请关联 issue 的提出者安装 2.6.0 后，按原来的复现步骤复查。\n\n- 如果问题已解决，请在原 issue 中确认，并及时关闭尚未关闭的 issue。\n- 如果问题仍存在，请在原 issue 提供版本号、系统与设备、漫画源、复现步骤，以及必要的日志或录屏；已关闭的问题也可继续留言或重新打开。\n- 日志、截图和录屏请遮盖账号、密码、令牌及 WebDAV 私有地址等敏感信息。\n- 关联 issue 不代表所有设备、漫画源及服务端都已验证，也不会自动关闭这些 issue。\n\n## 历史待确认问题\n\n以下改动属于此前版本，本次再次关联仅为收集新版验证结果。发布前已重新核对作者、正文和最新评论；#13 已由提出者确认解决，不再列为待确认。\n\n| 相关 issue | 提出者 | 请复查的行为 |\n| --- | --- | --- |\n| #21 | @huangshengshi | 更换本地漫画存储目录后能否正常下载 |\n| #22 | @18258163996 | 更换本地漫画存储目录后的下载；其他用户已反馈 2.4.1 有效，仍待提出者确认 |\n| #26 | @tkp206093 | 双页布局、阅读方向和切换后的阅读位置；issue 已关闭，最新反馈只有截图，尚无明确验证结论 |\n| #28 | @Arteiimis | 自动同步开启时，相同源数据是否仍重复上传，以及追更遇到 HTTP 429 后的请求与上传频率；关闭开关已有确认，后续上传风暴仍待复查 |\n| #32 | @akschy | 探索页设为初始页面时，图源后台加载完成后是否自动显示内容 |\n\n## 验证范围\n\n- 本版发布前在 Linux、Flutter 3.41.4 环境执行完整自动化回归：303 项通过，12 项需要额外原生库或外部网络配置的可选测试跳过。修改范围的 Dart 静态分析、版本一致性与差异检查通过；全仓静态分析仍报告“关于”页一处既有的构造参数顺序提示。\n- 本版执行 Android、iOS、macOS、Windows、Linux x64 和 Linux ARM64 六平台构建，标准产物范围为十四个附件；以六平台构建及机器人 Release 任务全部成功作为发布完成条件。根据本轮要求，不再执行发布后的附件下载、哈希比对或签名复核。\n- 阅读器自动化测试使用模拟图片与漫画源，不能代替实际折叠屏硬件、第三方漫画源及用户服务端验证。尚未执行 2.6.0 正式包的真机阅读、系统安装权限、从上一版本应用内升级及升级后数据保留验证。\n- iOS 工作流生成未签名 IPA，构建成功不表示已完成签名安装或真机验证；其他平台构建成功同样不代表已完成各平台设备测试。\n",
-      "ipas": [
-        {
-          "name": "venera-prime-ios-2.6.0+260.ipa",
-          "size": 16571605,
-          "url": "https://github.com/venera-app/venera-prime/releases/download/v2.6.0/venera-prime-ios-2.6.0%2B260.ipa",
-          "id": 643823343,
-          "updated_at": "2026-10-15T12:37:36Z",
-          "digest": "sha256:94a3afb63e98b3c5886a1fcbdd0f8849d05518ea816cd49e863bd7865ba7d79a",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v2.5.6",
-      "name": "Venera Prime 2.5.6",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-14",
-      "published_at": "2026-10-14T11:08:09Z",
-      "body": "# Venera Prime 2.5.6\n\n## 本次更新\n\n- **一键更新测试版本**：在 2.5.5 修复版基础上仅递增版本和构建号，没有新增功能变更。用于检查 2.5.5 是否能够发现新版、查看详情、后台下载完整 APK、进入待安装状态，并通过系统安装器升级到 2.5.6。\n- **发布范围说明**：现有更新器只检测正式 Release，因此本版按正式 Release 发布，不是预发布版；所有启用更新检查的用户都能看到。下载完成后误报不完整、超时配置和诊断调整已包含在 2.5.5，不作为本版新增修复。\n\n## 一键更新验证\n\n1. 2.5.4 及更早版本的旧更新器可能无法完成下载校验；请先从 Release 手动下载对应架构 APK，覆盖安装 2.5.5，不要卸载或清除应用数据。\n2. 在 2.5.5 的“关于”页检测更新，确认可以查看 2.5.6 详情；关闭检测弹窗时，结果应保留在后台任务中，不突然弹出。\n3. 点击更新，检查后台下载进度。下载完成后应进入待安装状态，不再对完整文件提示 `Update download is incomplete`；从完成任务启动系统安装器，并按系统要求确认权限和安装。\n4. 安装后确认版本为 2.5.6，收藏、历史记录和设置仍保留。也可另行检查“启动时检查更新”的流程。\n\n上述是正式版本的待执行验证步骤，不表示 2.5.5 → 2.5.6 已通过真机升级测试。失败时请提供设备与系统、源版本和目标版本、操作步骤，以及任务中的错误信息。\n\n## 请更新后验证并反馈\n\n请相关 issue 的提出者安装 2.5.6 后，按原来的复现步骤复查。\n\n- 如果问题已解决，请在原 issue 中确认，并及时关闭尚未关闭的 issue。\n- 如果问题仍存在，请在原 issue 提供版本号、系统与设备、漫画源、复现步骤，以及必要的日志或录屏；已关闭的问题也可继续留言或重新打开。\n- 日志、截图和录屏请遮盖账号、密码、令牌及 WebDAV 私有地址等敏感信息。\n- 关联 issue 不代表所有设备、漫画源及服务端都已验证，也不会自动关闭这些 issue。\n\n## 历史待确认问题\n\n以下改动属于此前版本，本次再次关联仅为收集新版复查反馈。发布前重新检查提出者、评论和确认状态；已确认的自动同步关闭行为不列为待确认。\n\n| 相关 issue | 提出者 | 请复查的行为 |\n| --- | --- | --- |\n| #13 | @suppermanzero | 更新漫画信息失败时的提示、任务结果和错误复制；issue 已关闭，尚无明确复查反馈 |\n| #21 | @huangshengshi | 更换本地漫画存储目录后的下载 |\n| #22 | @18258163996 | 更换本地漫画存储目录后的下载；其他用户已反馈 2.4.1 有效，仍欢迎提出者确认 |\n| #26 | @tkp206093 | 双页布局、阅读方向和切换后的阅读位置；issue 已关闭，尚无明确复查反馈 |\n| #28 | @Arteiimis | 自动同步开启时，相同源数据是否仍重复上传，以及追更遇到 HTTP 429 后的请求与上传频率；关闭开关已有确认，后续上传风暴仍待复查 |\n| #32 | @akschy | 探索页设为初始页面时，图源后台加载完成后是否自动显示内容 |\n\n## 验证范围\n\n- 针对 2.5.6 的版本信息单独执行的 58 项相关自动化回归通过，相关 Dart 静态分析、格式和差异检查通过；执行结果保存于本版发布验证记录，未把 2.5.5 的测试结果直接当作本版通过声明。\n- 本版按规范执行 Android、iOS、macOS、Windows、Linux x64 和 Linux ARM64 六平台构建，并核对十四个附件、构建产物哈希、Android 签名和递增版本号。\n- 2.5.5 的问题定位已通过本地诊断包验证一台 Android 设备上的下载与校验，最终安装通过 ADB 完成；不是本版正式 APK 的端到端升级验证。\n- 尚未执行正式 2.5.5 → 2.5.6 真机升级、系统权限交互和升级后数据保留检查，也未验证所有硬件、第三方漫画源与用户服务端。提供测试目标、构建成功和签名一致不表示上述场景已通过。\n",
-      "ipas": [
-        {
-          "name": "venera-prime-ios-2.5.6+256.ipa",
-          "size": 16566312,
-          "url": "https://github.com/venera-app/venera-prime/releases/download/v2.5.6/venera-prime-ios-2.5.6%2B256.ipa",
-          "id": 640126043,
-          "updated_at": "2026-10-14T11:08:04Z",
-          "digest": "sha256:1f325c265cfa937da7d6e64ebb2bf5fb78eee240e2f42aac295bf6166edeab9d",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v2.5.5",
-      "name": "Venera Prime 2.5.5",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-14",
-      "published_at": "2026-10-14T09:31:37Z",
-      "body": "# Venera Prime 2.5.5\n\n## 本次更新\n\n- **修复更新下载完成后误报不完整**：在“关于”页检测更新并下载 APK 后，应用的文件类型查询可能把已完整下载的文件误判为不存在，继而显示 `FormatException: Update download is incomplete`。修正文件类型查询的原生路径传递，完整且校验通过的 APK 可进入待安装状态；仍拒绝非普通文件、字节数不符或 SHA-256 不符的文件。\n- **保留更新下载的超时配置**：网络日志拦截器不再把下载设置的两分钟接收超时覆盖为十五秒，未指定超时的请求继续采用默认值；这不是整个下载过程的总时限，也不保证所有网络都能完成下载。\n- **改善下载失败诊断**：区分文件类型错误与下载字节数不足；字节数不足时显示预期与实际大小，并记录响应状态及相关长度信息。新增诊断不记录下载地址。\n\n## 一键更新验证\n\n1. 2.5.3、2.5.4 的旧更新器可能在下载完成后误报不完整；请先从本版 Release 手动下载对应架构 APK，覆盖安装 2.5.5，无需卸载或清除数据。2.5.1、2.5.2 的旧下载实现也需先手动升级。\n2. 随后发布 2.5.6 作为更新目标。在 2.5.5 的“关于”页检测更新，确认打开详情后可以后台下载，并从完成任务进入系统安装器。\n3. 安装后检查版本号、收藏、历史记录和设置是否保留。新 Release 无法回写修复到已安装的旧更新器。\n\n这些是本轮待执行的正式版本升级步骤，不表示 2.5.5 → 2.5.6 已通过真机测试。\n\n## 请更新后验证并反馈\n\n请相关 issue 的提出者安装 2.5.5 后，按原来的复现步骤复查。\n\n- 如果问题已解决，请在原 issue 中确认，并及时关闭尚未关闭的 issue。\n- 如果问题仍存在，请在原 issue 提供版本号、系统与设备、漫画源、复现步骤，以及必要的日志或录屏；已关闭的问题也可继续留言或重新打开。\n- 日志、截图和录屏请遮盖账号、密码、令牌及 WebDAV 私有地址等敏感信息。\n- 关联 issue 不代表所有设备、漫画源及服务端都已验证，也不会自动关闭这些 issue。\n\n## 历史待确认问题\n\n以下改动属于此前版本，本次再次关联仅为收集新版复查反馈。已重新检查提出者、评论和确认状态；未将已确认的自动同步关闭行为继续列为待确认。\n\n| 相关 issue | 提出者 | 请复查的行为 |\n| --- | --- | --- |\n| #13 | @suppermanzero | 更新漫画信息失败时的提示、任务结果和错误复制；issue 已关闭，尚无明确复查反馈 |\n| #21 | @huangshengshi | 更换本地漫画存储目录后的下载 |\n| #22 | @18258163996 | 更换本地漫画存储目录后的下载；其他用户已反馈 2.4.1 有效，仍欢迎提出者确认 |\n| #26 | @tkp206093 | 双页布局、阅读方向和切换后的阅读位置；issue 已关闭，尚无明确复查反馈 |\n| #28 | @Arteiimis | 自动同步开启时，相同源数据是否仍重复上传，以及追更遇到 HTTP 429 后的请求与上传频率；关闭开关已有确认，后续上传风暴仍待复查 |\n| #32 | @akschy | 探索页设为初始页面时，图源后台加载完成后是否自动显示内容 |\n\n## 验证范围\n\n- 本次发布准备的 58 项相关自动化回归通过，覆盖更新器、后台任务、缓存维护、网络日志和文件类型；相关 Dart 静态分析、格式和差异检查通过，未沿用旧版测试数字。\n- 问题定位时，已在一台 Android 真机上复现 2.5.3 下载官方 2.5.4 APK 后误报不完整，并用本地修正的诊断包验证下载与校验完成；独立下载结果为 22,551,440 字节，SHA-256 与官方附件一致。此诊断不是正式 2.5.5 APK 的升级验证。\n- 本轮按规范执行 Android、iOS、macOS、Windows、Linux x64 和 Linux ARM64 六平台构建，并核对十四个附件、构建产物哈希、Android 签名和递增版本号。\n- 诊断时系统安装器要求锁屏密码，最终以 ADB 覆盖安装官方 2.5.4，应用数据保留；未宣称完成应用内端到端安装。尚未执行正式 2.5.5 → 2.5.6 真机升级，也未覆盖所有设备、安装权限交互、第三方漫画源或用户服务端。\n",
-      "ipas": [
-        {
-          "name": "venera-prime-ios-2.5.5+255.ipa",
-          "size": 16566116,
-          "url": "https://github.com/venera-app/venera-prime/releases/download/v2.5.5/venera-prime-ios-2.5.5%2B255.ipa",
-          "id": 639893019,
-          "updated_at": "2026-10-14T09:31:32Z",
-          "digest": "sha256:5815a0650ff62de588a9242b0bf48fc093f4c8e5512618ec4d99810b2d7083a4",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v2.5.4",
-      "name": "Venera Prime 2.5.4",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-14",
-      "published_at": "2026-10-14T06:07:49Z",
-      "body": "# Venera Prime 2.5.4\n\n## 本次更新\n\n- **一键更新测试版本**：在 2.5.3 修复版基础上仅递增版本与构建号，未增加功能变更。用于验证 2.5.3 能发现新版本、查看详情、在后台下载更新，并通过系统安装器升级到 2.5.4。\n- **发布范围说明**：当前更新器只检测正式 Release，因此本版按正式 Release 发布，不是预发布标签；所有启用更新检查的用户均可看到本版。每日缓存维护、更新交互和下载实现的修复已经包含在 2.5.3 中，不作为本版新增功能。\n\n## 一键更新验证\n\n1. 仍使用 2.5.1 或 2.5.2 时，请先从 Release 下载对应架构 APK，手动安装 2.5.3；旧版下载逻辑可能报 UnimplementedError，无法由新 Release 自动修复。\n2. 在 2.5.3 的“关于”页手动检测更新，检查是否直接打开 2.5.4 详情；关闭检测弹窗时，结果应保留在后台任务中，不突然弹出。\n3. 点击更新，查看后台任务的下载进度与错误信息；下载完成后通过任务入口启动系统安装，按系统要求授予安装权限。\n4. 安装后确认版本为 2.5.4，收藏、历史记录和设置仍保留。也可另行检查启用“启动时检查更新”后的检测流程。\n\n上述为用户可执行的验证步骤，不表示已完成真机升级测试。发现失败时，请提供设备、系统、源版本和目标版本、操作步骤，以及后台任务中的错误信息。\n\n## 请更新后验证并反馈\n\n请相关 issue 的提出者安装 2.5.4 后，按原来的复现步骤复查。\n\n- 如果问题已解决，请在原 issue 中确认，并及时关闭尚未关闭的 issue。\n- 如果问题仍存在，请在原 issue 提供版本号、系统与设备、漫画源、复现步骤，以及必要的日志或录屏；已关闭的问题也可继续留言或重新打开。\n- 日志、截图和录屏请遮盖账号、密码、令牌及 WebDAV 私有地址等敏感信息。\n- 关联 issue 不代表所有设备、漫画源及服务端都已验证，也不会自动关闭这些 issue。\n\n## 历史待确认问题\n\n以下改动已包含在此前版本中，本次再次关联是为了收集升级后的复查反馈，不代表本次新增修复。已重新检查提出者、最新评论与确认状态。\n\n| 相关 issue | 提出者 | 请复查的行为 |\n| --- | --- | --- |\n| #13 | @suppermanzero | 更新漫画信息失败时的提示、任务结果和错误复制；issue 已关闭，尚未看到明确的复查反馈 |\n| #21 | @huangshengshi | 更换本地漫画存储目录后的下载 |\n| #22 | @18258163996 | 更换本地漫画存储目录后的下载；已有其他用户反馈 2.4.1 有效，仍欢迎提出者确认 |\n| #26 | @tkp206093 | 双页布局、左右阅读方向及切换后的阅读位置；issue 已关闭，尚未看到明确的复查反馈 |\n| #28 | @Arteiimis | 自动同步开启时，相同漫画源数据是否仍触发重复上传，以及追更遇到 HTTP 429 后的请求与上传频率；关闭开关修复已有确认，后续上传风暴仍待复查 |\n| #32 | @akschy | 将探索页设为初始页面后，图源后台加载完成时是否自动显示内容 |\n\n## 验证范围\n\n- 针对 2.5.4 版本信息重新运行的 80 项相关自动化回归通过，相关 Dart 静态分析、格式和差异检查通过；未将 2.5.3 的执行结果直接作为本版通过声明。\n- 下载回归使用本地 HTTP 服务与应用的 AppDio 客户端，测试中替换 HTTP 适配器；覆盖下载进度、取消、文件长度和 SHA-256 校验，不等同于真实 GitHub 网络、代理或所有设备上的原生网络桥接验证。\n- 发布由机器人执行 Android、iOS、macOS、Windows、Linux x64 和 Linux ARM64 六平台构建，发布产物按项目规范核对附件、构建产物哈希及 Android 签名和版本。\n- 尚未执行 2.5.3 → 2.5.4 真机升级、权限交互或升级后数据保留验证，也未验证第三方漫画源及用户服务端；提供更新目标、构建成功及签名一致不表示升级功能已通过真实设备测试。\n",
-      "ipas": [
-        {
-          "name": "venera-prime-ios-2.5.4+254.ipa",
-          "size": 16566364,
-          "url": "https://github.com/venera-app/venera-prime/releases/download/v2.5.4/venera-prime-ios-2.5.4%2B254.ipa",
-          "id": 639426262,
-          "updated_at": "2026-10-14T06:07:44Z",
-          "digest": "sha256:a60e1c8e8df894db5fa567d94a909a250941118a30c9b4bcd3ee5a4625f73a94",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v2.5.3",
-      "name": "Venera Prime 2.5.3",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-14",
-      "published_at": "2026-10-14T05:48:49Z",
-      "body": "# Venera Prime 2.5.3\n\n## 本次更新\n\n- **减少自动缓存清理频率**：日常自动维护按本地日期每天执行一次，同一天重启应用或返回前台不再重复扫描；手动清理、缓存保留时间或容量配置变更、超过容量上限时的清理仍可正常触发。\n- **调整手动检测更新交互**：检测弹窗仍在前台时，发现新版本后直接打开更新详情；已关闭弹窗时保留后台结果，不突然弹出。关于页检测到更新后显示“查看更新”，任务结果与更新操作使用主按钮，“关闭”作为次要按钮，复用现有简体中文、繁体中文和英文翻译。\n- **修复更新下载的 UnimplementedError**：应用网络客户端改为复用 Dio 的原生下载实现，继续使用现有网络适配器、下载进度、取消、完整性和校验和验证流程。\n\n## 一键更新验证\n\n- 2.5.1、2.5.2 的旧下载实现可能报 UnimplementedError；首次请从 Release 下载对应架构 APK，手动安装 2.5.3。修复不会自动回写到已安装的旧版本。\n- 随后将发布 2.5.4，作为本轮一键更新的测试目标。请在 2.5.3 的“关于”页检测更新，确认能查看 2.5.4 详情、后台下载，并通过任务入口启动系统安装。\n- 安装后检查版本号、收藏、历史记录和设置是否保留。这是待实际设备执行的验证步骤，不表示该升级链路已通过真机测试。\n\n## 请更新后验证并反馈\n\n请相关 issue 的提出者安装 2.5.3 后，按原来的复现步骤复查。\n\n- 如果问题已解决，请在原 issue 中确认，并及时关闭尚未关闭的 issue。\n- 如果问题仍存在，请在原 issue 提供版本号、系统与设备、漫画源、复现步骤，以及必要的日志或录屏；已关闭的问题也可继续留言或重新打开。\n- 日志、截图和录屏请遮盖账号、密码、令牌及 WebDAV 私有地址等敏感信息。\n- 关联 issue 不代表所有设备、漫画源及服务端都已验证，也不会自动关闭这些 issue。\n\n## 历史待确认问题\n\n以下改动已包含在此前版本中，本次再次关联是为了收集升级后的复查反馈，不代表本次新增修复。已重新检查提出者、最新评论与确认状态。\n\n| 相关 issue | 提出者 | 请复查的行为 |\n| --- | --- | --- |\n| #13 | @suppermanzero | 更新漫画信息失败时的提示、任务结果和错误复制；issue 已关闭，尚未看到明确的复查反馈 |\n| #21 | @huangshengshi | 更换本地漫画存储目录后的下载 |\n| #22 | @18258163996 | 更换本地漫画存储目录后的下载；已有其他用户反馈 2.4.1 有效，仍欢迎提出者确认 |\n| #26 | @tkp206093 | 双页布局、左右阅读方向及切换后的阅读位置；issue 已关闭，尚未看到明确的复查反馈 |\n| #28 | @Arteiimis | 自动同步开启时，相同漫画源数据是否仍触发重复上传，以及追更遇到 HTTP 429 后的请求与上传频率；关闭开关修复已有确认，后续上传风暴仍待复查 |\n| #32 | @akschy | 将探索页设为初始页面后，图源后台加载完成时是否自动显示内容 |\n\n## 验证范围\n\n- 本次修复的 80 项相关自动化回归通过，相关 Dart 静态分析、格式和差异检查通过。覆盖按日缓存维护、重启与跨日节流、策略变更、更新结果按钮和前台跳转、后台任务及更新服务。\n- 下载回归使用本地 HTTP 服务与应用的 AppDio 客户端，测试中替换 HTTP 适配器；已复现旧实现的 UnimplementedError，并验证修复后的进度、取消、文件长度和 SHA-256 校验。此结果不等同于真实 GitHub 网络、代理或所有设备上的原生网络桥接验证。\n- 发布由机器人执行 Android、iOS、macOS、Windows、Linux x64 和 Linux ARM64 六平台构建，发布产物按项目规范核对附件、构建产物哈希及 Android 签名和版本。\n- 未进行真机升级安装、权限交互、升级后数据保留或第三方漫画源和用户服务端验证；构建成功、附件完整及签名一致不表示上述场景已测试通过。\n",
-      "ipas": [
-        {
-          "name": "venera-prime-ios-2.5.3+253.ipa",
-          "size": 16566250,
-          "url": "https://github.com/venera-app/venera-prime/releases/download/v2.5.3/venera-prime-ios-2.5.3%2B253.ipa",
-          "id": 639386460,
-          "updated_at": "2026-10-14T05:48:44Z",
-          "digest": "sha256:7b8269e3622f9815216d8634074625c463f5824bf9500c4e0daa0c8a5187a73a",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v2.5.2",
-      "name": "Venera Prime 2.5.2",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-14",
-      "published_at": "2026-10-14T04:37:47Z",
-      "body": "# Venera Prime 2.5.2\n\n## 本次更新\n\n- 优化/调整了一些配置。\n\n## 请更新后验证并反馈\n\n请相关 issue 的提出者安装 2.5.2 后，按原来的复现步骤复查。\n\n- 如果问题已解决，请在原 issue 中确认，并及时关闭尚未关闭的 issue。\n- 如果问题仍存在，请在原 issue 提供版本号、系统与设备、漫画源、复现步骤，以及必要的日志或录屏；已关闭的问题也可继续留言或重新打开。\n- 日志、截图和录屏请遮盖账号、密码、令牌及 WebDAV 私有地址等敏感信息。\n- 关联 issue 不代表所有设备、漫画源及服务端都已验证，也不会自动关闭这些 issue。\n\n## 历史待确认问题\n\n以下改动已包含在此前版本中，本次再次关联是为了收集升级后的复查反馈，不代表本次新增修复。\n\n| 相关 issue | 提出者 | 请复查的行为 |\n| --- | --- | --- |\n| #13 | @suppermanzero | 更新漫画信息失败时的提示、任务结果和错误复制；issue 已关闭，尚未看到明确的复查反馈 |\n| #21 | @huangshengshi | 更换本地漫画存储目录后的下载 |\n| #22 | @18258163996 | 更换本地漫画存储目录后的下载；已有其他用户反馈 2.4.1 有效，仍欢迎提出者确认 |\n| #26 | @tkp206093 | 双页布局、左右阅读方向及切换后的阅读位置 |\n| #28 | @Arteiimis | 自动同步开启时，相同漫画源数据是否仍触发重复上传，以及追更遇到 HTTP 429 后的请求与上传频率；此前的关闭开关修复已有确认，后续上传风暴仍待复查 |\n| #32 | @akschy | 将探索页设为初始页面后，图源后台加载完成时是否自动显示内容 |\n\n## 验证范围\n\n- 本次按要求不重新执行静态分析、自动化回归或真机测试，仅执行正式发布构建及安装包核验；此前版本的测试结果不作为本次通过声明。\n- 2.5.1 的应用内一键更新功能本次未进行真机升级验证，也未验证升级后的数据保留。构建成功和签名一致不等于真实升级流程已通过测试，其余平台运行效果仍需实际环境复查。\n",
-      "ipas": [
-        {
-          "name": "venera-prime-ios-2.5.2+252.ipa",
-          "size": 16564534,
-          "url": "https://github.com/venera-app/venera-prime/releases/download/v2.5.2/venera-prime-ios-2.5.2%2B252.ipa",
-          "id": 639232696,
-          "updated_at": "2026-10-14T04:37:43Z",
-          "digest": "sha256:b804b3f19d2b9020902b4341caaf0c69cd6a0a1f59a7c3a23577d6801daaaff1",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v2.5.1",
-      "name": "Venera Prime 2.5.1",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-14",
-      "published_at": "2026-10-14T02:08:32Z",
-      "body": "# Venera Prime 2.5.1\n\n## 本次更新\n\n- **探索页启动 #32**（@akschy）：将探索页设为初始页面时，图源后台加载完成后会自动显示内容，无需切换页面或手动检查更新。同名图源更新后，探索页也会使用新的加载逻辑。\n- **WebDAV 重复上传 #28**（@Arteiimis）：漫画源保存相同数据时跳过重复写盘和全量上传；源重载及并发保存共用串行队列，备份过程中不再出现正式数据文件短暂缺失。追更收到明确的 HTTP 429 时停止该批次同源后续请求，失败尝试按配置间隔退避，保留首次成功检查、章节基线及未读状态。\n- **应用内后台更新**：Android 自动选择适合设备的 APK；点击更新后显示提示并在后台下载，可在任务中心查看进度或取消。校验完成后更新任务置顶、悬浮球呼吸提醒，点击任务才打开系统安装器；重启可恢复已下载包，包丢失或损坏后支持重新下载。关闭悬浮球不影响任务，减少动画模式下使用静态高亮。\n- **更新包校验与重试**：核对文件大小、校验值、包名、新版本号及当前签名集合；安装权限返回后重新校验文件。拒绝权限或退出安装器后可以重试，取消或失败的临时下载不会妨碍后续下载。\n- **漫画源可读性检查**：安装或更新源后检查样例漫画列表、详情、章节和可解码图片，提供阶段、样图及可复制的错误；检查可在后台继续，也支持手动指定漫画 ID。\n- **翻页与跨章**：统一边缘点击、画廊键盘、滚轮和音量键的阅读方向与章节边界；连续模式的首末长图尚未滚完时先滚动本章内容，避免提前跨章，兼容反转点击及页边距。\n- **任务入口键盘操作**：桌面可用 F6 聚焦悬浮球，再按 Enter 或空格打开任务中心。\n\n本次包含 PR #31，感谢 @zklall 提供漫画源可读性检查、阅读导航及 Android 更新的基础实现；已适配现有后台任务并补充整合修复。\n\n## 请更新后验证并反馈\n\n**请相关 issue 的提出者安装 2.5.1 后，按原来的复现步骤复查。**\n\n- 如果问题已解决，请在原 issue 中确认，并及时关闭尚未关闭的 issue。\n- 如果问题仍存在，请继续在原 issue 提供版本号、系统与设备、漫画源、复现步骤，以及必要的日志或录屏；已关闭的问题也可留言或重新打开。\n- 日志请遮盖账号、密码、令牌和 WebDAV 私有地址。关联不代表所有设备、漫画源及服务端都已验证，也不会自动关闭 issue。\n\n此前版本已包含下列改动，但尚未看到提出者的明确复查确认，欢迎升级后一并反馈：\n\n| 相关 issue | 提出者 | 请复查的行为 |\n| --- | --- | --- |\n| #13 | @suppermanzero | 更新漫画信息失败时的提示、任务结果和错误复制 |\n| #21 | @huangshengshi | 更换本地漫画存储目录后的下载 |\n| #22 | @18258163996 | Downloading after changing the local storage path；已有其他用户反馈 2.4.1 有效，仍欢迎提出者确认 |\n| #26 | @tkp206093 | 双页布局、左右阅读方向及切换后的阅读位置 |\n\n历史问题的相关实现来自此前版本，本次列出是为了收集升级后的确认，不代表这些都是本次新功能。\n\n## 验证范围\n\n- 发布前已完成的 Flutter 回归 295 项通过，1 项需外部地址的可选 TLS 探测按配置跳过；静态分析通过。Android 主应用 Profile 与 Linux x64 Release 构建成功。\n- 华为 TAS-AN00 独立测试包验证了 APK 路径、格式、包名、新版本及签名校验，包含单签名、多签名全集接受及签名子集拒绝。\n- 真机安装交互验证了拒绝权限后返回、权限等待期间 APK 被替换后拦截、正确包启动系统安装器；取消了测试安装，未执行真实版本升级。\n- 组合真机回归中的 3 项探索页检查因前序追更测试遗留不完整的模拟图源而失败；已修正组合夹具隔离，按要求停止测试，未重跑。探索页对应桌面回归通过，不将其写成真机已通过。\n- 漫画源与 WebDAV 使用模拟图源和本地 HTTP 服务；用户坚果云账户、实际受限漫画站、完整保留数据升级及其余平台运行效果仍需实际环境验证。\n",
-      "ipas": [
-        {
-          "name": "venera-prime-ios-2.5.1+251.ipa",
-          "size": 16564866,
-          "url": "https://github.com/venera-app/venera-prime/releases/download/v2.5.1/venera-prime-ios-2.5.1%2B251.ipa",
-          "id": 638913580,
-          "updated_at": "2026-10-14T02:08:29Z",
-          "digest": "sha256:a6dbf23d06f272ed37892ac2636bf74664982e30aa4f3f2fca6e5759e8d51a4b",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v2.5.0",
-      "name": "Venera Prime 2.5.0",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-13",
-      "published_at": "2026-10-13T14:35:13Z",
-      "body": "# Venera Prime 2.5.0\n\n## 本次更新\n\n- **阅读页边距**：新增可开关的每侧页边距，支持 0–40% 调整，兼容单页、双页及连续阅读，保留双指缩放。连续模式仅在阅读区域两侧留边。\n- **缓存自动清理**：可按闲置 1 天、3 天、7 天、30 天或永不清理；默认保留 7 天，读取图片后重新计时。下载和本地漫画不受影响，容量上限仍然生效。优化启动缓存核对，减少大量缓存时首张图片等待。\n- **统一后台任务**：新增全局半透明悬浮入口与任务列表，查看任务数量、进度和结果。支持拖动贴边及角落吸附；“设置 → 应用”可关闭悬浮球，默认开启，关闭后仍可从设置查看任务。\n- **后台继续**：漫画信息刷新、检查更新及其他适合的任务可离开操作页面继续执行；下载、同步、导入导出、扫描和缓存维护等任务统一显示实际状态。\n- **漫画源更新**：支持一键更新已添加的漫画源，以及从绑定源目录自动更新；相关入口显示上次检查或完成时间。\n- **失败信息复制**：任务失败详情支持文本选择、单条复制及复制全部错误，方便定位漫画和反馈问题。\n- **追更列表左滑**：向左滑动将当前更新标记为“已看完最新章节”，仅从当前更新列表隐藏，保留收藏和追更条目；出现新章节后会再次提醒。\n\n## 验证范围\n\n- Flutter 静态分析通过；完整回归 236 项通过，1 项需要外部地址的可选 TLS 探测按配置跳过；Linux x64 发布构建已验证。\n- Android 真机独立测试覆盖缓存、阅读页边距、悬浮入口、后台继续、收藏及历史更新；追更左滑已在桌面和 Android 测试。\n- 华为 TAS-AN00 已实测悬浮球开关、重启保存、设置任务入口和拖动贴边。关闭悬浮球不影响任务服务的生命周期。\n- 本次真机手动测试未覆盖长时间后台任务在系统强制回收后的行为；其他平台运行效果仍需相应设备反馈。\n",
-      "ipas": [
-        {
-          "name": "venera-prime-ios-2.5.0+250.ipa",
-          "size": 16530565,
-          "url": "https://github.com/venera-app/venera-prime/releases/download/v2.5.0/venera-prime-ios-2.5.0%2B250.ipa",
-          "id": 637299047,
-          "updated_at": "2026-10-13T14:35:08Z",
-          "digest": "sha256:2c12ec0fc1518fb28f39cd0a6a7bc2f3b0cf3347b31d26433e2bcccaa9c32547",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v2.4.6",
-      "name": "Venera Prime 2.4.6",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-11",
-      "published_at": "2026-10-11T12:05:43Z",
-      "body": "# Venera Prime 2.4.6\n\n## 本次更新\n\n- **AVIF 图片支持 #30**：增加独立的 AVIF 解码能力，解决 Flutter 或系统解码器不支持该格式时图片加载失败的问题。适用于阅读页及使用公共图片加载组件的封面、历史、收藏和本地图片。\n- **AVIF 文件识别与缓存**：识别不同长度的文件头及兼容品牌，避免合法 AVIF 被误判为非图片而重新下载。\n- **透明度、动画与缩放**：保留透明像素、动画帧时长和循环次数，兼容图片缓存缩放；后台按需解码，不一次性展开所有动画帧。\n- **图片处理**：自定义图片处理及 Windows/Linux 图片复制共用兼容解码路径，本地封面查找增加 AVIF 格式。\n- **Android 兼容性**：三种 Android 架构的 AVIF 解码库均采用 16KB ELF 页对齐。\n\n## 验证范围\n\n- 完整回归测试 162 项通过；1 项需要外部地址的可选 TLS 探测按配置跳过。修改文件静态分析通过。\n- Android 真机独立 Profile 测试包的 11 项 AVIF 测试通过，覆盖静态图、透明图、动画、损坏文件、缩放、自定义图片处理及取消排队中的解码请求。\n- Linux x64 发布构建通过，Android 与 Linux 打包后的解码库校验值已核对。\n- 测试使用自制图片。反馈漫画站在验证环境返回 HTTP 403，尚未取得反馈中的原始图片；请 #30 的反馈者升级后按原场景复查。\n- 16KB ELF 检查不等于已在真实 16KB 页设备完成测试；Windows、macOS、iOS、Linux ARM64 的运行效果仍需相应设备反馈。Linux AVIF 解码库要求 glibc 2.34 或更新版本。\n\n## 请更新后验证并反馈\n\n如仍有图片加载失败，请在原 issue 提供设备、系统、漫画源、章节和错误日志；方便时可提供失败图片的原始文件。请遮盖账号、密码、令牌和私有地址。本次发布不会自动关闭 issue。\n",
-      "ipas": [
-        {
-          "name": "venera-prime-ios-2.4.6+246.ipa",
-          "size": 16459736,
-          "url": "https://github.com/venera-app/venera-prime/releases/download/v2.4.6/venera-prime-ios-2.4.6%2B246.ipa",
-          "id": 630648029,
-          "updated_at": "2026-10-11T12:05:38Z",
-          "digest": "sha256:b2399f5f97a6be81a4eab6135bf0ac192076b63bc9111f8041c565d1586f90ea",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v2.4.5",
-      "name": "Venera Prime 2.4.5",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-11",
-      "published_at": "2026-10-11T10:41:28Z",
-      "body": "# Venera Prime 2.4.5\n\n## 本次更新\n\n- **发现页滚动 #29**：刷新按钮显隐改为局部更新，避免滚动方向变化时重建整个发现页及漫画网格，减少已确认的 UI 停顿。\n- **网络连接复用**：封面等请求共享 HTTP 客户端，减少重复建立连接；修改代理、DNS、SNI 或证书校验设置后切换连接池，保留正在读取的响应流，各请求认证头独立。\n- **历史批量删除**：使用事务批量删除，完成后统一刷新列表，避免逐条删除反复查询整张历史表。\n- **收藏列表**：“全部”模式不再逐本查询阅读历史，减少大收藏夹进入及重建时的额外开销。\n- **收藏图片**：修复已下载漫画的图片无法正确命中本地文件的问题；按漫画和章节标识读取本地图片，文件缺失时仍可回退到缓存或网络。\n- **滚动条**：无日期等拖动标签时取消多余的下一帧重建，保留历史页日期提示更新。\n\n## 验证范围\n\n- 完成自动化回归与修改文件静态检查。\n- Android 真机 Profile 集成测试覆盖 HTTP 连接复用、并发复用、请求认证头隔离、代理/DNS 切换、活动响应流保留、本地图片读取及临时数据库批量删除。\n- 在 60Hz Android 设备上复测发现、历史及收藏页面。发现页重复滑动的整页重建尖峰明显减少；首次绘制新文字或图片仍可能存在额外开销，尚不能保证所有设备上的持续卡顿或残影均已解决。\n- 连接数与数据库耗时使用受控本地服务、临时数据库验证，不代表所有漫画源的外网速度或所有设备的性能。\n\n## 请更新后验证并反馈\n\n请 #29 的反馈者安装 2.4.5 后，使用相同漫画源和原来的滑动方式复查。若仍有问题，请反馈设备型号、系统、屏幕刷新率、漫画源，以及首次浏览和重复浏览是否有区别；本次发布不会自动关闭 issue。\n",
-      "ipas": [
-        {
-          "name": "venera-prime-ios-2.4.5+245.ipa",
-          "size": 16058056,
-          "url": "https://github.com/venera-app/venera-prime/releases/download/v2.4.5/venera-prime-ios-2.4.5%2B245.ipa",
-          "id": 630473363,
-          "updated_at": "2026-10-11T10:41:23Z",
-          "digest": "sha256:b1daafc27ee36e4a756fed9c28786a7d18d3f478eccf4c67d955dcff4ba6372c",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v2.4.4",
-      "name": "Venera Prime 2.4.4",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-10",
-      "published_at": "2026-10-10T17:19:02Z",
-      "body": "# Venera Prime 2.4.4\n\n## 本次更新\n\n- **双页阅读 #26**（@tkp206093）：阅读设置中选择左右翻页的画廊模式后，可开启“双页模式”。横竖屏每屏并排两页，支持从左到右、从右到左、首页单独显示和奇数末页留白；单双页切换保留阅读位置。\n- **作者搜索 #27**（@fanhua2006）：点击详情页作者名称可跳转到当前漫画源搜索，优先沿用源自定义的作者跳转规则；作者标签缺少规则时回退到普通搜索，保留文字选择和复制。\n- **WebDAV 自动同步 #28**（@Arteiimis）：关闭自动同步后，应用及漫画源保存数据不再触发全量上传，也不会递增数据版本。手动上传仍可使用；重叠请求合并为一个后续上传任务，排队任务执行前重新检查开关，避免保存同步设置后重复上传。\n- **历史记录 #25**（@suppermanzero）：修复搜索框多余的返回箭头和顶部留白，新增右侧可拖动滚动条，拖动时显示当前可见记录的日期。\n- **旧备份收藏夹排序**：导入上游旧数据时，排序值相同或缺失的收藏夹保留原始顺序，已有手动排序继续生效。\n\n## 请更新后验证并反馈\n\n**请各位 issue 提出者安装 2.4.4 后，按原来的复现步骤检查。**\n\n- 如果问题已解决，请在原 issue 中确认，并及时关闭尚未关闭的 issue。\n- 如果问题仍存在，请继续在原 issue 反馈版本号、系统与设备、漫画源、复现步骤及必要的日志或录屏；已关闭的问题也可继续留言或重新打开。\n- 日志请遮盖账号、密码、令牌和 WebDAV 私有地址。此次关联不代表所有设备、漫画源及服务端都已验证，也不会自动关闭这些 issue。\n\n除本次 #26、#27、#28 外，也请此前相关问题的提出者在新版中复查：\n\n| 相关 issue | 提出者 | 请复查的行为 |\n| --- | --- | --- |\n| #12、#13、#14、#19、#25 | @suppermanzero | 百宝箱遮挡、收藏更新失败提示、横屏滚动、阅读进度条、历史时间与搜索 |\n| #15 | @Teresian | WebDAV 上传、下载及排队状态提示 |\n| #17 | @Arteiimis | 漫画源未加载或移除后的本地漫画展示 |\n| #20 | @lzx377z | 手动代理配置及请求 |\n| #21 | @huangshengshi | 更换本地漫画存储目录后的下载 |\n| #22 | @18258163996 | Downloading after changing the local storage path |\n| #23 | @tkp206093 | Linux AppImage 的 WebKit 依赖及启动 |\n| #24 | @meaninglesslyy | 漫画源目录中的描述显示 |\n\n以上历史问题对应的相关改动已包含在此前版本中，本次再次关联以便收集升级后的验证结果。特别是 #13、#15、#21、#22 仍待提出者确认。\n\n## 验证范围\n\n- 本次改动完成 Flutter 自动化回归及静态分析。\n- Android 真机集成测试覆盖双页排列与翻页、作者搜索跳转、历史搜索与日期滚动提示、模拟旧备份导入及 WebDAV 同步门禁。\n- WebDAV 使用本地测试服务验证真实 HTTP 请求；未连接用户的坚果云账户。作者搜索使用模拟漫画源验证。\n- 折叠屏硬件的折叠行为、具体第三方漫画源与 WebDAV 服务，以及反馈者的原始备份，仍需要实际使用环境验证。\n",
-      "ipas": [
-        {
-          "name": "venera-prime-ios-2.4.4+244.ipa",
-          "size": 16053526,
-          "url": "https://github.com/venera-app/venera-prime/releases/download/v2.4.4/venera-prime-ios-2.4.4%2B244.ipa",
-          "id": 628539128,
-          "updated_at": "2026-10-10T17:18:57Z",
-          "digest": "sha256:ef99a5122feea4eab3f1401daa4343b70ce21946436135f1018e82860d27eb2e",
           "state": "uploaded"
         }
       ]
@@ -16553,6 +16253,26 @@
   ],
   "LinkPass888/Kazumi-Swift": [
     {
+      "tag": "v3.1.6",
+      "name": "v3.1.6",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T11:38:27Z",
+      "body": "\n**交流群：** <https://t.me/kazumiswift>\n\n### 优化\n\n- 播放器时间标签恢复按实际文字宽度排列，短视频不再在进度条旁留出大段空档；横屏进度条两侧仍按是否满一小时保留最小宽度\n- 第三方许可证页同步移除已不再随包分发的许可条目\n\n### 已知问题\n\n- 番剧详情页的侧滑退出无法打断。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n\n**安装：** 在 AltStore / SideStore / Feather 中添加软件源 `https://linkpass888.github.io/Sideload/source.json`，即可直接安装与更新，无需手动下载 IPA。入口页 <https://linkpass888.github.io/Sideload/>\n\n",
+      "ipas": [
+        {
+          "name": "Kazumi_ios_v3.1.6_no_sign.ipa",
+          "size": 21472249,
+          "url": "https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.1.6/Kazumi_ios_v3.1.6_no_sign.ipa",
+          "id": 836452800,
+          "updated_at": "2026-12-05T11:38:26Z",
+          "digest": "sha256:25a12fc214754520642a38a3a22c2b520c4872738896131d41e662bd74d7c99c",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v3.1.5",
       "name": "v3.1.5",
       "pre": false,
@@ -19990,6 +19710,45 @@
     }
   ],
   "youshen2/MeloX": [
+    {
+      "tag": "v1.6.0",
+      "name": "MeloX iOS + Apple Watch v1.6.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T12:37:23Z",
+      "body": "## English\n\nThis MeloX iOS + Apple Watch release was built automatically by GitHub Actions.\n\n### MeloX Website\n\nVisit the [MeloX website](https://melox.luoxe.cn/) for project information and the latest news.\n\n### Downloads\n\n- `MeloX-iOS-unsigned.ipa`: unsigned iOS package containing the Apple Watch app\n- `MeloX-iOS-no-watch-unsigned.ipa`: unsigned package for iPhone and iPad only\n\n### Installation\n\nSign the IPA you choose before installing it.\n\n### Build Information\n\n- Version: `v1.6.0`\n- Commit: `8dc1142308582a4e26e11598bd0d26e6418365a9`\n- Build: `188`\n\n## 简体中文\n\n这是由 GitHub Actions 自动构建的 MeloX iOS + Apple Watch 发行版本。\n\n### MeloX 官网\n\n访问 [MeloX 官网](https://melox.luoxe.cn/) 了解项目与最新动态。\n\n### 下载说明\n\n- `MeloX-iOS-unsigned.ipa`：包含 Apple Watch App 的 iOS 未签名安装包\n- `MeloX-iOS-no-watch-unsigned.ipa`：仅供 iPhone 和 iPad 使用的未签名安装包\n\n### 安装说明\n\n请选择所需的 IPA，签名后安装。\n\n### 版本信息\n\n- 版本：`v1.6.0`\n- Commit：`8dc1142308582a4e26e11598bd0d26e6418365a9`\n- 构建编号：`188`\n\n## What's New / 更新内容\n\n## 简体中文\n\n- 增加了仅含 iPhone 和 iPad 应用的 IPA，可在 CI 构建和 GitHub Release 中与含 Apple Watch 应用的版本按需选择\n- 增加了网易云音乐扫码和短信验证码登录，可切换到官方网页继续登录\n- 增加了独立的音乐插件源设置，支持 QQ 音乐扫码登录和插件提供的网页登录，搜索与播放可沿用已登录的账号\n- 增加了首页、音乐库和底部标签栏的独立显示开关与排序，同一页面可在多处显示，首页的推荐也可隐藏或移动\n- 增加了歌单、排行榜和专辑曲目列表的封面展示，封面与序号并排显示，可在通用设置中关闭\n- 增加了锁屏全屏封面，可在系统播放设置中开启。支持网易云动态封面，没有动态素材时显示静态封面（感谢 @Hurt-In-Dream）\n- 增加了锁屏和控制中心的歌曲收藏按钮，可收藏或取消收藏当前播放的网易云歌曲\n- 增加了播放器内的 AirPlay 输出选择，连接 AirPlay 设备时歌词会按系统报告的输出延迟自动对齐\n- 增加了对第三方开源歌词库 MelismaKit 的支持，可在歌词外观设置中启用。支持逐字高亮、暂停时查看歌词，以及点按跳转时的逐行跟随动画。开启歌词模糊时，自动换行会同时虚化上一句的原文和翻译\n- 增加了播放器外观中的背景渲染画质选项，可在自动、高、标准和低之间选择以平衡观感与续航\n- 修复了 iPad 播放器歌词栏边缘裁掉间奏圆点和逐字高亮的问题\n- 修复了 iPad 常规宽度下从侧栏或顶部标签打开搜索时页面空白的问题\n- 修复了 iPad 底部迷你播放器在旋转屏幕或调整窗口大小时，歌曲可能从头播放的问题\n- 修复了私人漫游只播放首批歌曲的问题。播放到队尾或向下浏览队列时会继续获取推荐\n- 修复了点击音乐插件源的信息按钮后，详情页可能立即关闭的问题\n- 修复了 QQ 音乐插件搜索提示 UNAVAILABLE 的问题。主搜索不可用时，会显示 QQ 音乐搜索建议中的匹配歌曲\n- 修复了逐字强调时歌词字体容易抖动，以及点按歌词跳转时有时缺少相邻歌词依次跟随动画的问题\n- 优化了歌词滚动与换行动效的流畅度，减少进度同步和逐帧渲染带来的卡顿\n- 优化了 Apple Music、流光和模糊封面背景的性能与功耗，预烘焙背景模糊并按系统电量与温控自动调整渲染负载\n\n## English\n\n- Added an iPhone and iPad only IPA to CI builds an",
+      "ipas": [
+        {
+          "name": "MeloX-iOS-no-watch-unsigned.ipa",
+          "size": 29832862,
+          "url": "https://github.com/youshen2/MeloX/releases/download/v1.6.0/MeloX-iOS-no-watch-unsigned.ipa",
+          "id": 836633403,
+          "updated_at": "2026-12-05T12:37:22Z",
+          "digest": "sha256:cb554b1d13b1c0b34eefb7db00e0ddea47e56a8e1e090224c16391dd92e296ac",
+          "state": "uploaded"
+        },
+        {
+          "name": "MeloX-iOS-unsigned.ipa",
+          "size": 34402925,
+          "url": "https://github.com/youshen2/MeloX/releases/download/v1.6.0/MeloX-iOS-unsigned.ipa",
+          "id": 836633405,
+          "updated_at": "2026-12-05T12:37:22Z",
+          "digest": "sha256:ddcb94897e038de07a4754dfc2e53c318cf35685d3f6abaf36870a1525d8d211",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v0.6.0_mac",
+      "name": "MeloX macOS v0.6.0_mac",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T12:46:26Z",
+      "body": "## English\n\nThis MeloX macOS release was built automatically by GitHub Actions.\n\n### MeloX Website\n\nVisit the [MeloX website](https://melox.luoxe.cn/) for project information, notarized downloads, and the latest news.\n\n### Downloads\n\n- `MeloX-macOS-Apple-Silicon.dmg`: unsigned image for Apple silicon (M-series, `arm64`)\n- `MeloX-macOS-Intel.dmg`: unsigned image for Intel Macs (`x86_64`)\n\n### Installation\n\nDrag MeloX Desktop into Applications. These GitHub Actions builds are neither Developer ID signed nor notarized by Apple.\n\nIf macOS reports that the app is damaged or cannot verify its developer, open Terminal and run:\n\n```bash\nxattr -dr com.apple.quarantine \"/Applications/MeloX Desktop.app\"\n```\n\nReopen MeloX Desktop afterward. Only run this command for files downloaded from this project's official Releases or website links.\n\n### Build Information\n\n- Version: `v0.6.0_mac`\n- Commit: `8dc1142308582a4e26e11598bd0d26e6418365a9`\n- Build: `189`\n\n## 简体中文\n\n这是由 GitHub Actions 自动构建的 MeloX macOS 发行版本。\n\n### MeloX 官网\n\n访问 [MeloX 官网](https://melox.luoxe.cn/) 了解项目、获取已公证版本与查看最新动态。\n\n### 下载说明\n\n- `MeloX-macOS-Apple-Silicon.dmg`：Apple 芯片（M 系列，`arm64`）未签名安装镜像\n- `MeloX-macOS-Intel.dmg`：Intel（`x86_64`）未签名安装镜像\n\n### 安装说明\n\n将 MeloX Desktop 拖入“应用程序”。该 GitHub Actions 构建未使用 Developer ID 签名，也未经 Apple 公证。\n\n如果 macOS 提示应用“已损坏”或无法验证开发者，请打开“终端”并运行：\n\n```bash\nxattr -dr com.apple.quarantine \"/Applications/MeloX Desktop.app\"\n```\n\n运行后重新打开 MeloX Desktop。只有从本项目官方 Release 或官网链接下载时才应执行该命令。\n\n### 版本信息\n\n- 版本：`v0.6.0_mac`\n- Commit：`8dc1142308582a4e26e11598bd0d26e6418365a9`\n- 构建编号：`189`\n\n## What's New / 更新内容\n\n## 简体中文\n\n- 增加了网易云音乐扫码和短信验证码登录，可切换到官方网页继续登录\n- 增加了独立的音乐插件源设置，支持 QQ 音乐扫码登录和插件提供的网页登录，搜索与播放可沿用已登录的账号\n- 增加了专辑曲目封面，歌单和排行榜也统一在序号左侧显示封面，可在通用设置中关闭\n- 增加了歌手全部歌曲和专辑的浏览与搜索。歌曲列表和迷你播放器中的歌手与专辑署名可点击跳转，文字沿用原有配色（感谢 @hellomyonly55）\n- 增加了悬浮歌词的上一首和下一首按钮，歌名跟随歌词对齐，前奏显示三点提示，背景透明度可调至零\n- 增加了对第三方开源歌词库 MelismaKit 的支持，可在歌词外观设置中启用。支持逐字高亮、暂停时查看歌词，以及点按跳转时的逐行跟随动画\n- 修复了切换播放队列时旧播放器释放后，音频输出回调仍可能运行并导致闪退的问题\n- 修复了收藏歌曲页的听歌识曲按钮背景被拉长、与搜索框连在一起的问题\n- 修复了悬",
+      "ipas": []
+    },
     {
       "tag": "v1.5.0",
       "name": "MeloX iOS + Apple Watch v1.5.0",

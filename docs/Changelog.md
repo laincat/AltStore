@@ -5,6 +5,13 @@
 
 <!-- changelog:begin -->
 
+## 2026-12-06 03:13 (UTC+8)
+
+- **ARMSX2 Nightly** 2.6.1-nightly.20261202.0547 → 2.6.1-nightly.20261205.1714
+- **Kazumi-Swift** 3.1.5 → 3.1.6
+- **Venera Prime** 2.8.2 → 2.8.4
+
+
 ## 2026-12-05 18:36 (UTC+8)
 
 - **PicaX** 1.2.5 → 1.3.0
