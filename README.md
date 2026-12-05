@@ -32,7 +32,7 @@
 | AnimeFlow | `com.ligg.animeflow` | 2.7.1 | iOS 15.0+ | 无 | [openAnimeFlow/AnimeFlow](https://github.com/openAnimeFlow/AnimeFlow) |
 | Animeko | `org.animeko.animeko` | 6.4.1 | iOS 16.0+ | 6.4.0 | [open-ani/animeko](https://github.com/open-ani/animeko) |
 | Apollo for Reddit - GLASS | `com.christianselig.Apollo` | 4.2.0 | iOS 15.0+ | 无 | [Apollo-Reborn/Apollo-Reborn](https://github.com/Apollo-Reborn/Apollo-Reborn) |
-| ARMSX2 Nightly | `com.armsx2.ios.nightly` | 2.6.1-nightly.20261202.0547 | iOS 17.4+ | 无 | [ARMSX2/ARMSX2](https://github.com/ARMSX2/ARMSX2) |
+| ARMSX2 Nightly | `com.armsx2.ios.nightly` | 2.6.1-nightly.20261205.1714 | iOS 17.4+ | 无 | [ARMSX2/ARMSX2](https://github.com/ARMSX2/ARMSX2) |
 | ARMSX3 | `com.armsx3.ARMSX3` | 0.0.5 | iOS 17.4+ | 无 | [ARMSX2/ARMSX3](https://github.com/ARMSX2/ARMSX3) |
 | Asspp | `wiki.qaq.Asspp` | 4.2.0 | iOS 17.0+ | 无 | [Lakr233/Asspp](https://github.com/Lakr233/Asspp) |
 | AvPlay | `com.javdb.avplay2` | 2.3.2 | iOS 15.3+ | 无 | [javrocket.top](https://javrocket.top) |
@@ -58,7 +58,7 @@
 | Iridium | `software.iridium` | 0.2.0 | iOS 18.0+ | 无 | [intraducine/iridium](https://github.com/intraducine/iridium) |
 | iTorrent | `com.xitrix.iTorrent2` | 2.3.0 | iOS 16.0+ | 无 | [XITRIX/iTorrent](https://github.com/XITRIX/iTorrent) |
 | Kazumi | `com.example.kazumi` | 2.4.7 | iOS 15.0+ | 无 | [Predidit/Kazumi](https://github.com/Predidit/Kazumi) |
-| Kazumi-Swift | `com.linkpass.kazumi` | 3.1.5 | iOS 26.0+ | 无 | [LinkPass888/Kazumi-Swift](https://github.com/LinkPass888/Kazumi-Swift) |
+| Kazumi-Swift | `com.linkpass.kazumi` | 3.1.6 | iOS 26.0+ | 无 | [LinkPass888/Kazumi-Swift](https://github.com/LinkPass888/Kazumi-Swift) |
 | KMusic | `com.macxk.KMusic` | 2.3.0 | iOS 14.0+ | 无 | [Mac-XK/KMusic](https://github.com/Mac-XK/KMusic) |
 | Kumone | `sb.moe.kumone-ios` | 0.3.38 | iOS 16.0+ | 无 | [missuo/kumone](https://github.com/missuo/kumone) |
 | LightNovelShelf | `app.lightnovel.shelf` | 1.13.3 | iOS 15.0+ | 无 | [LightNovelShelf/Flutter](https://github.com/LightNovelShelf/Flutter) |
@@ -95,7 +95,7 @@
 | TiebaPure | `dev.infinityf4p.tiebapure` | 1.4.15 | iOS 16.4+ | 无 | [infinityf4p/TiebaPure-iOS](https://github.com/infinityf4p/TiebaPure-iOS) |
 | Tsumiru | `com.suwayomi.tachideskSorayomi` | 1.6.6 | iOS 15.0+ | 无 | [Suwayomi/Suwayomi-Tsumiru](https://github.com/Suwayomi/Suwayomi-Tsumiru) |
 | UTM | `com.utmapp.UTM` | 5.0.9 | iOS 15.0+ | 无 | [utmapp/UTM](https://github.com/utmapp/UTM) |
-| Venera Prime | `com.github.wgh136.venera.prime` | 2.8.2 | iOS 14.0+ | 无 | [venera-app/venera-prime](https://github.com/venera-app/venera-prime) |
+| Venera Prime | `com.github.wgh136.venera.prime` | 2.8.4 | iOS 14.0+ | 无 | [venera-app/venera-prime](https://github.com/venera-app/venera-prime) |
 | Venera-SSR | `com.github.kiastr.venera-ssr` | 2.1.5 | iOS 14.0+ | 无 | [Kiastr/Venera-SSR](https://github.com/Kiastr/Venera-SSR) |
 | VeneraNext | `com.github.cyrilpeng.veneranext` | 1.19.0 | iOS 14.0+ | 无 | [CyrilPeng/Venera-Next](https://github.com/CyrilPeng/Venera-Next) |
 | VeneraX | `io.github.kyosee.venera` | 3.0.4 | iOS 15.1+ | 无 | [Kyosee/VeneraX](https://github.com/Kyosee/VeneraX) |

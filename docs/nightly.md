@@ -23,7 +23,7 @@
 | AnimeFlow | 2.7.1 | 无 | 无预发布 |
 | Animeko | 6.4.1 | v6.4.0-beta02 (2026-10-22) | 收录（nightly 轨道） |
 | Apollo for Reddit - GLASS | 4.2.0 | login-fix-375-test (2026-06-05) | 不收：未启用 nightly 轨道 |
-| ARMSX2 Nightly | 2.6.1-nightly.20261202.0547 | nightly-20261202 (2026-12-02) | 以预览版作为稳定版 |
+| ARMSX2 Nightly | 2.6.1-nightly.20261205.1714 | nightly-20261205 (2026-12-05) | 以预览版作为稳定版 |
 | ARMSX3 | 0.0.5 | ios-0.0.3 (2026-11-17) | 以预览版作为稳定版 |
 | Asspp | 4.2.0 | 无 | 无预发布 |
 | AvPlay | 2.3.2 | 无 | 无预发布 |
@@ -49,7 +49,7 @@
 | Iridium | 0.2.0 | 无 | 无预发布 |
 | iTorrent | 2.3.0 | v1.9-pre (2023-12-12) | 不收：未启用 nightly 轨道 |
 | Kazumi | 2.4.7 | 无 | 无预发布 |
-| Kazumi-Swift | 3.1.5 | 无 | 无预发布 |
+| Kazumi-Swift | 3.1.6 | 无 | 无预发布 |
 | KMusic | 2.3.0 | 无 | 无预发布 |
 | Kumone | 0.3.38 | 无 | 无预发布 |
 | LightNovelShelf | 1.13.3 | 无 | 无预发布 |
@@ -86,7 +86,7 @@
 | TiebaPure | 1.4.15 | 无 | 无预发布 |
 | Tsumiru | 1.6.6 | v1.3.1 (2026-09-21) | 不收：未启用 nightly 轨道 |
 | UTM | 5.0.9 | v5.0.7 (2026-10-16) | 不收：未启用 nightly 轨道 |
-| Venera Prime | 2.8.2 | 无 | 无预发布 |
+| Venera Prime | 2.8.4 | 无 | 无预发布 |
 | Venera-SSR | 2.1.5 | 无 | 无预发布 |
 | VeneraNext | 1.19.0 | v1.18.4-rc.3 (2026-11-16) | 不收：未启用 nightly 轨道 |
 | VeneraX | 3.0.4 | v3.0.4-beta.2 (2026-11-30) | 不收：该预发布没有 iOS 包 |
