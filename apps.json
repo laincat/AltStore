@@ -3146,7 +3146,7 @@
       "developerName": "youshen2",
       "subtitle": "iOS 原生聚合漫画阅读器",
       "localizedDescription": "使用 SwiftUI 开发、面向 iOS 的聚合漫画阅读器。此处选用不含 Watch 组件的未签名包，避免免费账号签名时因附加 Target 失败。\n\n开源协议：MPL-2.0　·　项目主页：https://github.com/youshen2/PicaX",
-      "iconURL": "https://raw.githubusercontent.com/youshen2/PicaX/v1.2.5/PicaX/Assets.xcassets/AppIcon.appiconset/app_icon_1024.png",
+      "iconURL": "https://raw.githubusercontent.com/youshen2/PicaX/v1.3.0/PicaX/Assets.xcassets/AppIcon.appiconset/app_icon_1024.png",
       "tintColor": "#FF5C7A",
       "category": "books",
       "appPermissions": {
@@ -3158,41 +3158,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "1.2.5",
-              "date": "2026-10-16",
-              "publishedAt": "2026-10-16T12:14:42Z",
+              "version": "1.3.0",
+              "date": "2026-12-05",
+              "publishedAt": "2026-12-05T02:33:12Z",
               "buildVersion": "2610161",
               "buildNumber": "2610161",
-              "localizedDescription": "这是由 GitHub Actions 自动构建的发行版本。\n下载说明\n\n请在下方 Assets 中下载对应平台的构建产物。\n\n- PicaX-unsigned.ipa：iOS 未签名 IPA\n- PicaX-with-watch-unsigned.ipa：iOS + Watch 未签名 IPA\n- PicaX-WatchApp-unsigned.zip：Watch App 未签名 ZIP\n- PicaX.dmg：macOS 未签名 DMG\n安装说明\n\n这些产物均为未签名构建，不能像 App Store 应用一样直接安装。\n\niOS 版本通常需要自行签名后安装。\nWatch 版本通常需要自行通过XCode编译安装到Apple Watch。\nmacOS 版本如遇到系统安全拦截，需要在系统设置中手动允许打开，或自行重新签名。\n版本信息\n\n- 版本：v1.2.5\n- Commit：04a9f1b93158605a6f92f250e09e079bb6c9f2fa\n- 构建编号：64\n更新内容\n\n- 修改了搜索页UI\n- 增加了阅读器内放大后的跨页支持\n\n---\n\n由 GitHub Actions 自动发布。",
-              "downloadURL": "https://github.com/youshen2/PicaX/releases/download/v1.2.5/PicaX-unsigned.ipa",
-              "size": 12107911,
+              "localizedDescription": "这是由 GitHub Actions 自动构建的发行版本。\n下载说明\n\n请在下方 Assets 中下载对应平台的构建产物。\n\n- PicaX-unsigned.ipa：iOS 未签名 IPA\n- PicaX-with-watch-unsigned.ipa：iOS + Watch 未签名 IPA\n- PicaX-WatchApp-unsigned.zip：Watch App 未签名 ZIP\n- PicaX.dmg：macOS 未签名 DMG\n安装说明\n\n这些产物均为未签名构建，不能像 App Store 应用一样直接安装。\n\niOS 版本通常需要自行签名后安装。\nWatch 版本通常需要自行通过XCode编译安装到Apple Watch。\nmacOS 版本如遇到系统安全拦截，需要在系统设置中手动允许打开，或自行重新签名。\n版本信息\n\n- 版本：v1.3.0\n- Commit：6f173e15d3bfcda512c0bf93c53b75a2c30323e1\n- 构建编号：70\n更新内容\n\n- 重构了 macOS 桌面端界面，提供带「浏览 / 资料库」分组的侧边栏、独立系统设置窗口（⌘,）、完整菜单栏与快捷键导航，并统一优化了引导页、协议确认、更新日志、漫画详情页、设置页与各类弹窗的桌面排版\n- 增加了 macOS 多窗口阅读与详情浏览功能，支持在独立窗口中并排阅读多部漫画、阅读窗口置顶与全屏切换，并在右键菜单中提供“在新窗口中打开详情 / 在新窗口中阅读”\n- 增加了 macOS 专属桌面集成与设置项，支持程序坞图标显示下载与追更角标、拖放 ZIP/CBZ/PDF 本地导入或拖入链…",
+              "downloadURL": "https://github.com/youshen2/PicaX/releases/download/v1.3.0/PicaX-unsigned.ipa",
+              "size": 13053895,
               "minOSVersion": "15.2",
-              "releaseTag": "v1.2.5",
-              "source": "https://github.com/youshen2/PicaX/releases/tag/v1.2.5"
+              "releaseTag": "v1.3.0",
+              "source": "https://github.com/youshen2/PicaX/releases/tag/v1.3.0"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "1.2.5",
-          "date": "2026-10-16",
-          "publishedAt": "2026-10-16T12:14:42Z",
+          "version": "1.3.0",
+          "date": "2026-12-05",
+          "publishedAt": "2026-12-05T02:33:12Z",
           "buildVersion": "2610161",
           "buildNumber": "2610161",
-          "localizedDescription": "这是由 GitHub Actions 自动构建的发行版本。\n下载说明\n\n请在下方 Assets 中下载对应平台的构建产物。\n\n- PicaX-unsigned.ipa：iOS 未签名 IPA\n- PicaX-with-watch-unsigned.ipa：iOS + Watch 未签名 IPA\n- PicaX-WatchApp-unsigned.zip：Watch App 未签名 ZIP\n- PicaX.dmg：macOS 未签名 DMG\n安装说明\n\n这些产物均为未签名构建，不能像 App Store 应用一样直接安装。\n\niOS 版本通常需要自行签名后安装。\nWatch 版本通常需要自行通过XCode编译安装到Apple Watch。\nmacOS 版本如遇到系统安全拦截，需要在系统设置中手动允许打开，或自行重新签名。\n版本信息\n\n- 版本：v1.2.5\n- Commit：04a9f1b93158605a6f92f250e09e079bb6c9f2fa\n- 构建编号：64\n更新内容\n\n- 修改了搜索页UI\n- 增加了阅读器内放大后的跨页支持\n\n---\n\n由 GitHub Actions 自动发布。",
-          "downloadURL": "https://github.com/youshen2/PicaX/releases/download/v1.2.5/PicaX-unsigned.ipa",
-          "size": 12107911,
+          "localizedDescription": "这是由 GitHub Actions 自动构建的发行版本。\n下载说明\n\n请在下方 Assets 中下载对应平台的构建产物。\n\n- PicaX-unsigned.ipa：iOS 未签名 IPA\n- PicaX-with-watch-unsigned.ipa：iOS + Watch 未签名 IPA\n- PicaX-WatchApp-unsigned.zip：Watch App 未签名 ZIP\n- PicaX.dmg：macOS 未签名 DMG\n安装说明\n\n这些产物均为未签名构建，不能像 App Store 应用一样直接安装。\n\niOS 版本通常需要自行签名后安装。\nWatch 版本通常需要自行通过XCode编译安装到Apple Watch。\nmacOS 版本如遇到系统安全拦截，需要在系统设置中手动允许打开，或自行重新签名。\n版本信息\n\n- 版本：v1.3.0\n- Commit：6f173e15d3bfcda512c0bf93c53b75a2c30323e1\n- 构建编号：70\n更新内容\n\n- 重构了 macOS 桌面端界面，提供带「浏览 / 资料库」分组的侧边栏、独立系统设置窗口（⌘,）、完整菜单栏与快捷键导航，并统一优化了引导页、协议确认、更新日志、漫画详情页、设置页与各类弹窗的桌面排版\n- 增加了 macOS 多窗口阅读与详情浏览功能，支持在独立窗口中并排阅读多部漫画、阅读窗口置顶与全屏切换，并在右键菜单中提供“在新窗口中打开详情 / 在新窗口中阅读”\n- 增加了 macOS 专属桌面集成与设置项，支持程序坞图标显示下载与追更角标、拖放 ZIP/CBZ/PDF 本地导入或拖入链…",
+          "downloadURL": "https://github.com/youshen2/PicaX/releases/download/v1.3.0/PicaX-unsigned.ipa",
+          "size": 13053895,
           "minOSVersion": "15.2",
-          "releaseTag": "v1.2.5",
-          "source": "https://github.com/youshen2/PicaX/releases/tag/v1.2.5"
+          "releaseTag": "v1.3.0",
+          "source": "https://github.com/youshen2/PicaX/releases/tag/v1.3.0"
         }
       ],
-      "version": "1.2.5",
-      "versionDate": "2026-10-16",
-      "versionDescription": "这是由 GitHub Actions 自动构建的发行版本。\n下载说明\n\n请在下方 Assets 中下载对应平台的构建产物。\n\n- PicaX-unsigned.ipa：iOS 未签名 IPA\n- PicaX-with-watch-unsigned.ipa：iOS + Watch 未签名 IPA\n- PicaX-WatchApp-unsigned.zip：Watch App 未签名 ZIP\n- PicaX.dmg：macOS 未签名 DMG\n安装说明\n\n这些产物均为未签名构建，不能像 App Store 应用一样直接安装。\n\niOS 版本通常需要自行签名后安装。\nWatch 版本通常需要自行通过XCode编译安装到Apple Watch。\nmacOS 版本如遇到系统安全拦截，需要在系统设置中手动允许打开，或自行重新签名。\n版本信息\n\n- 版本：v1.2.5\n- Commit：04a9f1b93158605a6f92f250e09e079bb6c9f2fa\n- 构建编号：64\n更新内容\n\n- 修改了搜索页UI\n- 增加了阅读器内放大后的跨页支持\n\n---\n\n由 GitHub Actions 自动发布。",
-      "downloadURL": "https://github.com/youshen2/PicaX/releases/download/v1.2.5/PicaX-unsigned.ipa",
-      "size": 12107911,
+      "version": "1.3.0",
+      "versionDate": "2026-12-05",
+      "versionDescription": "这是由 GitHub Actions 自动构建的发行版本。\n下载说明\n\n请在下方 Assets 中下载对应平台的构建产物。\n\n- PicaX-unsigned.ipa：iOS 未签名 IPA\n- PicaX-with-watch-unsigned.ipa：iOS + Watch 未签名 IPA\n- PicaX-WatchApp-unsigned.zip：Watch App 未签名 ZIP\n- PicaX.dmg：macOS 未签名 DMG\n安装说明\n\n这些产物均为未签名构建，不能像 App Store 应用一样直接安装。\n\niOS 版本通常需要自行签名后安装。\nWatch 版本通常需要自行通过XCode编译安装到Apple Watch。\nmacOS 版本如遇到系统安全拦截，需要在系统设置中手动允许打开，或自行重新签名。\n版本信息\n\n- 版本：v1.3.0\n- Commit：6f173e15d3bfcda512c0bf93c53b75a2c30323e1\n- 构建编号：70\n更新内容\n\n- 重构了 macOS 桌面端界面，提供带「浏览 / 资料库」分组的侧边栏、独立系统设置窗口（⌘,）、完整菜单栏与快捷键导航，并统一优化了引导页、协议确认、更新日志、漫画详情页、设置页与各类弹窗的桌面排版\n- 增加了 macOS 多窗口阅读与详情浏览功能，支持在独立窗口中并排阅读多部漫画、阅读窗口置顶与全屏切换，并在右键菜单中提供“在新窗口中打开详情 / 在新窗口中阅读”\n- 增加了 macOS 专属桌面集成与设置项，支持程序坞图标显示下载与追更角标、拖放 ZIP/CBZ/PDF 本地导入或拖入链…",
+      "downloadURL": "https://github.com/youshen2/PicaX/releases/download/v1.3.0/PicaX-unsigned.ipa",
+      "size": 13053895,
       "minOSVersion": "15.2"
     },
     {
@@ -3918,13 +3918,13 @@
           "releases": [
             {
               "version": "0.1.0",
-              "date": "2026-12-04",
-              "publishedAt": "2026-12-04T16:22:42Z",
-              "buildVersion": "105",
-              "buildNumber": "105",
-              "localizedDescription": "🧪 预发布 nightly（2026-12-04）\n\n* Fix CI runner assignment, caching and build parallelism\n* Rewrite the CLI in Go\n* Move Android core client and HTTP requests to libSwipt\n* Fix Android core disconnects in the background\n* Support multi-condition availability, version ranges and jailbreak requirements\n* Fix missing and inaccurate translations\n* Fix connecting to iOS 17.0 to 17.3 devices from a computer\n* Support iOS 17.0 to 17.3\n* Download only changed files of the IPA when sideloading\n* Lower the minimum iOS version to 17 in the README\n* Update the developer disk image with the personalized variant\n* Deliver signals on the stopped thread during iOS JIT attach\n* Compress native libraries in the Android APK\n* Keep protobuf-l…",
+              "date": "2026-12-05",
+              "publishedAt": "2026-12-05T06:19:10Z",
+              "buildVersion": "106",
+              "buildNumber": "106",
+              "localizedDescription": "🧪 预发布 nightly（2026-12-05）\n\n* Fix Android JavaScriptCore library linking on Linux\n* Fix vertical alignment of developer command blocks on iOS\n* Dynamically link iOS and Android dependencies and download APKs incrementally\n* Wait for npm package availability before publishing CLI\n* Fix mDNS discovery, driver lifecycle and CLI command handling\n* Split Swiplet builder into @swipt/builder\n* Fix CI runner assignment, caching and build parallelism\n* Rewrite the CLI in Go\n* Move Android core client and HTTP requests to libSwipt\n* Fix Android core disconnects in the background\n* Support multi-condition availability, version ranges and jailbreak requirements\n* Fix missing and inaccurate translations\n* Fix connecting to iOS 17.0…",
               "downloadURL": "https://github.com/swipt-automation/swipt/releases/download/nightly/Swipt.ipa",
-              "size": 65373581,
+              "size": 65547249,
               "minOSVersion": "16.4",
               "releaseTag": "nightly",
               "source": "https://github.com/swipt-automation/swipt/releases/tag/nightly"
@@ -3935,23 +3935,23 @@
       "versions": [
         {
           "version": "0.1.0",
-          "date": "2026-12-04",
-          "publishedAt": "2026-12-04T16:22:42Z",
-          "buildVersion": "105",
-          "buildNumber": "105",
-          "localizedDescription": "🧪 预发布 nightly（2026-12-04）\n\n* Fix CI runner assignment, caching and build parallelism\n* Rewrite the CLI in Go\n* Move Android core client and HTTP requests to libSwipt\n* Fix Android core disconnects in the background\n* Support multi-condition availability, version ranges and jailbreak requirements\n* Fix missing and inaccurate translations\n* Fix connecting to iOS 17.0 to 17.3 devices from a computer\n* Support iOS 17.0 to 17.3\n* Download only changed files of the IPA when sideloading\n* Lower the minimum iOS version to 17 in the README\n* Update the developer disk image with the personalized variant\n* Deliver signals on the stopped thread during iOS JIT attach\n* Compress native libraries in the Android APK\n* Keep protobuf-l…",
+          "date": "2026-12-05",
+          "publishedAt": "2026-12-05T06:19:10Z",
+          "buildVersion": "106",
+          "buildNumber": "106",
+          "localizedDescription": "🧪 预发布 nightly（2026-12-05）\n\n* Fix Android JavaScriptCore library linking on Linux\n* Fix vertical alignment of developer command blocks on iOS\n* Dynamically link iOS and Android dependencies and download APKs incrementally\n* Wait for npm package availability before publishing CLI\n* Fix mDNS discovery, driver lifecycle and CLI command handling\n* Split Swiplet builder into @swipt/builder\n* Fix CI runner assignment, caching and build parallelism\n* Rewrite the CLI in Go\n* Move Android core client and HTTP requests to libSwipt\n* Fix Android core disconnects in the background\n* Support multi-condition availability, version ranges and jailbreak requirements\n* Fix missing and inaccurate translations\n* Fix connecting to iOS 17.0…",
           "downloadURL": "https://github.com/swipt-automation/swipt/releases/download/nightly/Swipt.ipa",
-          "size": 65373581,
+          "size": 65547249,
           "minOSVersion": "16.4",
           "releaseTag": "nightly",
           "source": "https://github.com/swipt-automation/swipt/releases/tag/nightly"
         }
       ],
       "version": "0.1.0",
-      "versionDate": "2026-12-04",
-      "versionDescription": "🧪 预发布 nightly（2026-12-04）\n\n* Fix CI runner assignment, caching and build parallelism\n* Rewrite the CLI in Go\n* Move Android core client and HTTP requests to libSwipt\n* Fix Android core disconnects in the background\n* Support multi-condition availability, version ranges and jailbreak requirements\n* Fix missing and inaccurate translations\n* Fix connecting to iOS 17.0 to 17.3 devices from a computer\n* Support iOS 17.0 to 17.3\n* Download only changed files of the IPA when sideloading\n* Lower the minimum iOS version to 17 in the README\n* Update the developer disk image with the personalized variant\n* Deliver signals on the stopped thread during iOS JIT attach\n* Compress native libraries in the Android APK\n* Keep protobuf-l…",
+      "versionDate": "2026-12-05",
+      "versionDescription": "🧪 预发布 nightly（2026-12-05）\n\n* Fix Android JavaScriptCore library linking on Linux\n* Fix vertical alignment of developer command blocks on iOS\n* Dynamically link iOS and Android dependencies and download APKs incrementally\n* Wait for npm package availability before publishing CLI\n* Fix mDNS discovery, driver lifecycle and CLI command handling\n* Split Swiplet builder into @swipt/builder\n* Fix CI runner assignment, caching and build parallelism\n* Rewrite the CLI in Go\n* Move Android core client and HTTP requests to libSwipt\n* Fix Android core disconnects in the background\n* Support multi-condition availability, version ranges and jailbreak requirements\n* Fix missing and inaccurate translations\n* Fix connecting to iOS 17.0…",
       "downloadURL": "https://github.com/swipt-automation/swipt/releases/download/nightly/Swipt.ipa",
-      "size": 65373581,
+      "size": 65547249,
       "minOSVersion": "16.4"
     },
     {
@@ -4616,7 +4616,7 @@
       "title": "源已建立",
       "identifier": "source-created",
       "caption": "收录 79 款应用，IPA 直连各项目发布地址。",
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "tintColor": "#7C5CFF",
       "notify": false
     }

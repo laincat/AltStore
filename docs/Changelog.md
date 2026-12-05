@@ -5,6 +5,11 @@
 
 <!-- changelog:begin -->
 
+## 2026-12-05 18:36 (UTC+8)
+
+- **PicaX** 1.2.5 → 1.3.0
+
+
 ## 2026-12-05 09:45 (UTC+8)
 
 - **Apollo for Reddit - GLASS** 4.1.0 → 4.2.0
