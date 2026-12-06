@@ -547,7 +547,7 @@
       "developerName": "deretame",
       "subtitle": "插件化漫画阅读器",
       "localizedDescription": "使用 Flutter 构建的漫画阅读器，通过插件机制提供漫画源支持，已支持哔咔、禁漫、E-Hentai、nhentai、拷贝漫画、包子漫画等多个图源。\n\n开源协议：MPL-2.0　·　项目主页：https://github.com/breeze-project-org/Breeze",
-      "iconURL": "https://raw.githubusercontent.com/breeze-project-org/Breeze/v3.1.2/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "iconURL": "https://raw.githubusercontent.com/breeze-project-org/Breeze/v3.1.3/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "tintColor": "#4FB3F5",
       "category": "books",
       "appPermissions": {
@@ -559,41 +559,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "3.1.2",
-              "date": "2026-12-01",
-              "publishedAt": "2026-12-01T15:26:28Z",
+              "version": "3.1.3",
+              "date": "2026-12-06",
+              "publishedAt": "2026-12-06T05:42:29Z",
               "buildVersion": "2226",
               "buildNumber": "2226",
-              "localizedDescription": "📝 更新日志\n[v3.1.2]\n功能更新\n\n- 手机端书架筛选新增「网格列数」设置，支持选择自动或固定每行 2 / 3 / 4 / 5 列\n- 阅读器章节选择弹窗支持点击遮罩关闭，手机端支持下滑关闭\n修复\n\n- 修复开启插件同步后导致同步失败的问题\n- 修复搜索图源选择与聚合搜索中仍显示已禁用插件的问题\n- 修复阅读器顶栏返回按钮缺失的问题\n- 修复平板端侧边导航栏未避开顶部状态栏安全区的问题\n- 修复底部安全区重复留白及插件商店、评论区底部背景未铺到底的问题\n- 修复漫画详情页元数据标签胶囊与可点击标签高度未对齐的问题\n优化\n\n- 移动端界面接入按屏幕尺寸自适应的字号、图标与控件尺度，改善观感与触控体验\nui调整\n\n- 统一首页、云收藏与书架的顶栏及下划线标签栏样式，并对调发现页顶部搜索与排序按钮位置\n\n---\n📦 推荐下载\n| 平台 | 下载链接 |\n| :--- | :--- |\n| Windows | windows-installer-v3.1.2.exe |\n| macOS | Breeze-macOS-v3.1.2.dmg |\n| Android | app-arm64-v8a-release-v3.1.2.apk |\n| iOS | Breeze-iOS-v3.1.2.ipa |\n| Linux | breeze-v3.1.2.flatpak |\n| Linux (DEB) | breeze_3.1.2_amd64-v3.1.2.deb |\n| HarmonyOS | Breeze-ohos-arm64-v3.1.2.hap |\n\n> 💡 不知道该下载哪个文件？…",
-              "downloadURL": "https://github.com/breeze-project-org/Breeze/releases/download/v3.1.2/Breeze-iOS-v3.1.2.ipa",
-              "size": 27840901,
+              "localizedDescription": "📝 更新日志\n[v3.1.3]\n功能更新\n\n- 漫画列表筛选面板新增固定「跳转页面」功能，支持直接输入页码跳转\n- 漫画下载支持批量选章与指定目标文件夹，下载任务页支持按漫画分组展示\n- 漫画封面新增本地收藏星标，可在外观设置中通过「封面收藏标记」开关控制显示\n- 阅读器章节选择弹窗新增正序 / 倒序切换\n- 阅读设置新增「章节衔接卡片」开关，并优化卡片在不同屏幕下的视觉适配\n- 鸿蒙端新增图像超分（waifu2x）支持\n修复\n\n- 修复标题栏与阅读页页数弹窗的文字显示错误\n- 修复书架文件夹选择器与书架列表显示顺序不一致的问题\n- 修复关于页版本加载会等待贡献者列表网络请求的问题\n- 修复手机底部弹窗与筛选面板的底部安全区、导航遮罩及拖动关闭问题 by wCSnDb\n- 修复发现页账号头像内缩与顶部状态栏色差问题 by wCSnDb\n- 修复搜索框聚焦跳动、书架就地编辑搜索词与空文件夹下多选工具栏不可用等问题 by wCSnDb\n优化\n\n- 漫画详情页的章节已读状态改为实时刷新，阅读返回后即刻更新\n- 多选悬浮操作栏改为单行可横向滚动布局，避免窄屏下换行遮挡内容\n- 优化平板端侧边导航栏尺寸与触控热区\n- 优化插件调用与本地数据读写性能\nui调整\n\n- 默认主题色调整为「晴空」（本次升级会自动切为晴空主题并关闭动态取色，可在外观设置中随时重新修改）\n- 优化漫画详情页排版，去除多层卡片嵌套、改进桌面端宽屏双栏展示，并将收藏按钮文案统一为「收藏」与「云收藏」\n- 为简略与详情模式下的漫画卡片及文件夹卡片统一添加投影效果\n- 调整搜索结果栏、插件管理卡片、下拉框与标签指示线等界面…",
+              "downloadURL": "https://github.com/breeze-project-org/Breeze/releases/download/v3.1.3/Breeze-iOS-v3.1.3.ipa",
+              "size": 28853719,
               "minOSVersion": "15.0",
-              "releaseTag": "v3.1.2",
-              "source": "https://github.com/breeze-project-org/Breeze/releases/tag/v3.1.2"
+              "releaseTag": "v3.1.3",
+              "source": "https://github.com/breeze-project-org/Breeze/releases/tag/v3.1.3"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "3.1.2",
-          "date": "2026-12-01",
-          "publishedAt": "2026-12-01T15:26:28Z",
+          "version": "3.1.3",
+          "date": "2026-12-06",
+          "publishedAt": "2026-12-06T05:42:29Z",
           "buildVersion": "2226",
           "buildNumber": "2226",
-          "localizedDescription": "📝 更新日志\n[v3.1.2]\n功能更新\n\n- 手机端书架筛选新增「网格列数」设置，支持选择自动或固定每行 2 / 3 / 4 / 5 列\n- 阅读器章节选择弹窗支持点击遮罩关闭，手机端支持下滑关闭\n修复\n\n- 修复开启插件同步后导致同步失败的问题\n- 修复搜索图源选择与聚合搜索中仍显示已禁用插件的问题\n- 修复阅读器顶栏返回按钮缺失的问题\n- 修复平板端侧边导航栏未避开顶部状态栏安全区的问题\n- 修复底部安全区重复留白及插件商店、评论区底部背景未铺到底的问题\n- 修复漫画详情页元数据标签胶囊与可点击标签高度未对齐的问题\n优化\n\n- 移动端界面接入按屏幕尺寸自适应的字号、图标与控件尺度，改善观感与触控体验\nui调整\n\n- 统一首页、云收藏与书架的顶栏及下划线标签栏样式，并对调发现页顶部搜索与排序按钮位置\n\n---\n📦 推荐下载\n| 平台 | 下载链接 |\n| :--- | :--- |\n| Windows | windows-installer-v3.1.2.exe |\n| macOS | Breeze-macOS-v3.1.2.dmg |\n| Android | app-arm64-v8a-release-v3.1.2.apk |\n| iOS | Breeze-iOS-v3.1.2.ipa |\n| Linux | breeze-v3.1.2.flatpak |\n| Linux (DEB) | breeze_3.1.2_amd64-v3.1.2.deb |\n| HarmonyOS | Breeze-ohos-arm64-v3.1.2.hap |\n\n> 💡 不知道该下载哪个文件？…",
-          "downloadURL": "https://github.com/breeze-project-org/Breeze/releases/download/v3.1.2/Breeze-iOS-v3.1.2.ipa",
-          "size": 27840901,
+          "localizedDescription": "📝 更新日志\n[v3.1.3]\n功能更新\n\n- 漫画列表筛选面板新增固定「跳转页面」功能，支持直接输入页码跳转\n- 漫画下载支持批量选章与指定目标文件夹，下载任务页支持按漫画分组展示\n- 漫画封面新增本地收藏星标，可在外观设置中通过「封面收藏标记」开关控制显示\n- 阅读器章节选择弹窗新增正序 / 倒序切换\n- 阅读设置新增「章节衔接卡片」开关，并优化卡片在不同屏幕下的视觉适配\n- 鸿蒙端新增图像超分（waifu2x）支持\n修复\n\n- 修复标题栏与阅读页页数弹窗的文字显示错误\n- 修复书架文件夹选择器与书架列表显示顺序不一致的问题\n- 修复关于页版本加载会等待贡献者列表网络请求的问题\n- 修复手机底部弹窗与筛选面板的底部安全区、导航遮罩及拖动关闭问题 by wCSnDb\n- 修复发现页账号头像内缩与顶部状态栏色差问题 by wCSnDb\n- 修复搜索框聚焦跳动、书架就地编辑搜索词与空文件夹下多选工具栏不可用等问题 by wCSnDb\n优化\n\n- 漫画详情页的章节已读状态改为实时刷新，阅读返回后即刻更新\n- 多选悬浮操作栏改为单行可横向滚动布局，避免窄屏下换行遮挡内容\n- 优化平板端侧边导航栏尺寸与触控热区\n- 优化插件调用与本地数据读写性能\nui调整\n\n- 默认主题色调整为「晴空」（本次升级会自动切为晴空主题并关闭动态取色，可在外观设置中随时重新修改）\n- 优化漫画详情页排版，去除多层卡片嵌套、改进桌面端宽屏双栏展示，并将收藏按钮文案统一为「收藏」与「云收藏」\n- 为简略与详情模式下的漫画卡片及文件夹卡片统一添加投影效果\n- 调整搜索结果栏、插件管理卡片、下拉框与标签指示线等界面…",
+          "downloadURL": "https://github.com/breeze-project-org/Breeze/releases/download/v3.1.3/Breeze-iOS-v3.1.3.ipa",
+          "size": 28853719,
           "minOSVersion": "15.0",
-          "releaseTag": "v3.1.2",
-          "source": "https://github.com/breeze-project-org/Breeze/releases/tag/v3.1.2"
+          "releaseTag": "v3.1.3",
+          "source": "https://github.com/breeze-project-org/Breeze/releases/tag/v3.1.3"
         }
       ],
-      "version": "3.1.2",
-      "versionDate": "2026-12-01",
-      "versionDescription": "📝 更新日志\n[v3.1.2]\n功能更新\n\n- 手机端书架筛选新增「网格列数」设置，支持选择自动或固定每行 2 / 3 / 4 / 5 列\n- 阅读器章节选择弹窗支持点击遮罩关闭，手机端支持下滑关闭\n修复\n\n- 修复开启插件同步后导致同步失败的问题\n- 修复搜索图源选择与聚合搜索中仍显示已禁用插件的问题\n- 修复阅读器顶栏返回按钮缺失的问题\n- 修复平板端侧边导航栏未避开顶部状态栏安全区的问题\n- 修复底部安全区重复留白及插件商店、评论区底部背景未铺到底的问题\n- 修复漫画详情页元数据标签胶囊与可点击标签高度未对齐的问题\n优化\n\n- 移动端界面接入按屏幕尺寸自适应的字号、图标与控件尺度，改善观感与触控体验\nui调整\n\n- 统一首页、云收藏与书架的顶栏及下划线标签栏样式，并对调发现页顶部搜索与排序按钮位置\n\n---\n📦 推荐下载\n| 平台 | 下载链接 |\n| :--- | :--- |\n| Windows | windows-installer-v3.1.2.exe |\n| macOS | Breeze-macOS-v3.1.2.dmg |\n| Android | app-arm64-v8a-release-v3.1.2.apk |\n| iOS | Breeze-iOS-v3.1.2.ipa |\n| Linux | breeze-v3.1.2.flatpak |\n| Linux (DEB) | breeze_3.1.2_amd64-v3.1.2.deb |\n| HarmonyOS | Breeze-ohos-arm64-v3.1.2.hap |\n\n> 💡 不知道该下载哪个文件？…",
-      "downloadURL": "https://github.com/breeze-project-org/Breeze/releases/download/v3.1.2/Breeze-iOS-v3.1.2.ipa",
-      "size": 27840901,
+      "version": "3.1.3",
+      "versionDate": "2026-12-06",
+      "versionDescription": "📝 更新日志\n[v3.1.3]\n功能更新\n\n- 漫画列表筛选面板新增固定「跳转页面」功能，支持直接输入页码跳转\n- 漫画下载支持批量选章与指定目标文件夹，下载任务页支持按漫画分组展示\n- 漫画封面新增本地收藏星标，可在外观设置中通过「封面收藏标记」开关控制显示\n- 阅读器章节选择弹窗新增正序 / 倒序切换\n- 阅读设置新增「章节衔接卡片」开关，并优化卡片在不同屏幕下的视觉适配\n- 鸿蒙端新增图像超分（waifu2x）支持\n修复\n\n- 修复标题栏与阅读页页数弹窗的文字显示错误\n- 修复书架文件夹选择器与书架列表显示顺序不一致的问题\n- 修复关于页版本加载会等待贡献者列表网络请求的问题\n- 修复手机底部弹窗与筛选面板的底部安全区、导航遮罩及拖动关闭问题 by wCSnDb\n- 修复发现页账号头像内缩与顶部状态栏色差问题 by wCSnDb\n- 修复搜索框聚焦跳动、书架就地编辑搜索词与空文件夹下多选工具栏不可用等问题 by wCSnDb\n优化\n\n- 漫画详情页的章节已读状态改为实时刷新，阅读返回后即刻更新\n- 多选悬浮操作栏改为单行可横向滚动布局，避免窄屏下换行遮挡内容\n- 优化平板端侧边导航栏尺寸与触控热区\n- 优化插件调用与本地数据读写性能\nui调整\n\n- 默认主题色调整为「晴空」（本次升级会自动切为晴空主题并关闭动态取色，可在外观设置中随时重新修改）\n- 优化漫画详情页排版，去除多层卡片嵌套、改进桌面端宽屏双栏展示，并将收藏按钮文案统一为「收藏」与「云收藏」\n- 为简略与详情模式下的漫画卡片及文件夹卡片统一添加投影效果\n- 调整搜索结果栏、插件管理卡片、下拉框与标签指示线等界面…",
+      "downloadURL": "https://github.com/breeze-project-org/Breeze/releases/download/v3.1.3/Breeze-iOS-v3.1.3.ipa",
+      "size": 28853719,
       "minOSVersion": "15.0"
     },
     {
@@ -854,7 +854,7 @@
       "developerName": "zxsos",
       "subtitle": "沉浸式竖屏播放",
       "localizedDescription": "第三方客户端（Rust + Tauri 2），沉浸式竖屏播放，界面采用 Fluent 设计。上游仅提供未签名的 iOS 安装包，需自行用 Apple ID 签名安装（TrollStore 可直接导入）。\n\n上游协议为 PolyForm Noncommercial 1.0.0，仅限个人学习与非商业用途，禁止商业使用。项目主页：https://github.com/zxsos/HGhubX",
-      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.4.1/src-tauri/icons/ios/AppIcon-512@2x.png",
+      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.5.4/src-tauri/icons/ios/AppIcon-512@2x.png",
       "tintColor": "#38BDF8",
       "category": "entertainment",
       "appPermissions": {
@@ -866,41 +866,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "3.4.1",
-              "date": "2026-12-04",
-              "publishedAt": "2026-12-04T23:11:15Z",
-              "buildVersion": "3.4.1",
-              "buildNumber": "3.4.1",
-              "localizedDescription": "HGhubX v3.4.1\n\n本版升级移动端播放交互、向桌面端开放「平衡音量」、补齐 iOS／HarmonyOS 原生体验与全平台外部源文件直接导入，并加入首页快捷切源、MP4 直链播放及多端稳定性修复。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 tv-v3.4.0）。\n新增与优化\n1. 移动端播放交互与画面按钮自定义（#418、#423）：支持长按画面加速并单手上滑锁速、顶栏点击 HD/SD 切换清晰度；竖屏、全屏与 iPhone Duo 统一接入「更多」快捷控制中心；全移动端可在「设置 → 播放 → 播放控件」自定义画面按钮显隐。\n2. 桌面端开放「平衡音量」（#419）：Windows 与 macOS 桌面端现与移动端一致开放「平衡音量」。\n3. iOS 与 HarmonyOS 原生体验补齐（#420、#421）：接入原生触觉震动反馈，支持全屏沉浸隐藏系统栏及 HarmonyOS 原生横竖屏旋转。\n4. 全平台外部源文件直接打开与源管理增强（#377、#391、#392、#422）：支持在桌面全平台与 iOS／Android 直接从系统文件管理器或分享面板打开 .json／.hgsrc 视频源（不抢占默认 JSON 编辑器）；应用内选文件免二次确认，导入后留在设置页，并新增分享口令复制与「清理未通过」。\n5. 快捷切源、回顶／置底与启动加速（#386、#389、#406）：长按或右键「首页」呼出快捷切源；长列表新增回顶／置底按钮；「我的」收藏优先从本地快照秒开；默认采用系统字体。\n6.…",
-              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.4.1/HGhubX_3.4.1_ios.ipa",
-              "size": 5519883,
+              "version": "3.5.4",
+              "date": "2026-12-06",
+              "publishedAt": "2026-12-06T08:24:15Z",
+              "buildVersion": "3.5.4",
+              "buildNumber": "3.5.4",
+              "localizedDescription": "HGhubX v3.5.4\n\n本版带来视频源插件同源 Cookie 会话框架、移动端「我的」页整页顶部下拉刷新、分类页频道胶囊单行横滑、GitHub API 限流自动回退、iOS 播放流切滑防卡死加固，以及 Apple WebKit「画面增强」门控与网络诊断错误码翻译修复；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 tv-v3.5.0）。\n新增与优化\n1. 视频源插件同源 Cookie 会话、手动重定向与业务错误透传（#481）：host.fetch() 现支持在授权同源业务域收发结构化 cookies、res.cookies、res.cookieHeader 与 redirect: \"manual\"（跨 origin 重定向自动剥离 Cookie 与 Authorization，严格隔离发布页与一键检测），并支持插件通过 APP_ERROR / userFacing 透传单行可读错误文案，完整适配 Cookie 会话型视频源注册与登录。\n2. 频道分类胶囊改为单行横滑（#484）：分类页频道标签切换为单行横向滚动条，右侧排序菜单固定不跟随横滑，溢出时右缘渐隐并在切换分类后自动居中当前项；保留内容区左右滑切分类手势。\n3. 移动端「我的」页整页顶部下拉刷新（#486）：移动端在「我的」页顶部任意位置均可整体下拉刷新（同步云端账号、「继续观看」与当前列表，同时覆盖「我的收藏」与「观看历史」双页签），下拉时整页平滑下移并在顶部展开刷新指示条，松手平滑回弹且不干扰左右切页手势。\n4. iOS /…",
+              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.5.4/HGhubX_3.5.4_ios.ipa",
+              "size": 6137346,
               "minOSVersion": "15.0",
-              "releaseTag": "v3.4.1",
-              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.4.1"
+              "releaseTag": "v3.5.4",
+              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.5.4"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "3.4.1",
-          "date": "2026-12-04",
-          "publishedAt": "2026-12-04T23:11:15Z",
-          "buildVersion": "3.4.1",
-          "buildNumber": "3.4.1",
-          "localizedDescription": "HGhubX v3.4.1\n\n本版升级移动端播放交互、向桌面端开放「平衡音量」、补齐 iOS／HarmonyOS 原生体验与全平台外部源文件直接导入，并加入首页快捷切源、MP4 直链播放及多端稳定性修复。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 tv-v3.4.0）。\n新增与优化\n1. 移动端播放交互与画面按钮自定义（#418、#423）：支持长按画面加速并单手上滑锁速、顶栏点击 HD/SD 切换清晰度；竖屏、全屏与 iPhone Duo 统一接入「更多」快捷控制中心；全移动端可在「设置 → 播放 → 播放控件」自定义画面按钮显隐。\n2. 桌面端开放「平衡音量」（#419）：Windows 与 macOS 桌面端现与移动端一致开放「平衡音量」。\n3. iOS 与 HarmonyOS 原生体验补齐（#420、#421）：接入原生触觉震动反馈，支持全屏沉浸隐藏系统栏及 HarmonyOS 原生横竖屏旋转。\n4. 全平台外部源文件直接打开与源管理增强（#377、#391、#392、#422）：支持在桌面全平台与 iOS／Android 直接从系统文件管理器或分享面板打开 .json／.hgsrc 视频源（不抢占默认 JSON 编辑器）；应用内选文件免二次确认，导入后留在设置页，并新增分享口令复制与「清理未通过」。\n5. 快捷切源、回顶／置底与启动加速（#386、#389、#406）：长按或右键「首页」呼出快捷切源；长列表新增回顶／置底按钮；「我的」收藏优先从本地快照秒开；默认采用系统字体。\n6.…",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.4.1/HGhubX_3.4.1_ios.ipa",
-          "size": 5519883,
+          "version": "3.5.4",
+          "date": "2026-12-06",
+          "publishedAt": "2026-12-06T08:24:15Z",
+          "buildVersion": "3.5.4",
+          "buildNumber": "3.5.4",
+          "localizedDescription": "HGhubX v3.5.4\n\n本版带来视频源插件同源 Cookie 会话框架、移动端「我的」页整页顶部下拉刷新、分类页频道胶囊单行横滑、GitHub API 限流自动回退、iOS 播放流切滑防卡死加固，以及 Apple WebKit「画面增强」门控与网络诊断错误码翻译修复；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 tv-v3.5.0）。\n新增与优化\n1. 视频源插件同源 Cookie 会话、手动重定向与业务错误透传（#481）：host.fetch() 现支持在授权同源业务域收发结构化 cookies、res.cookies、res.cookieHeader 与 redirect: \"manual\"（跨 origin 重定向自动剥离 Cookie 与 Authorization，严格隔离发布页与一键检测），并支持插件通过 APP_ERROR / userFacing 透传单行可读错误文案，完整适配 Cookie 会话型视频源注册与登录。\n2. 频道分类胶囊改为单行横滑（#484）：分类页频道标签切换为单行横向滚动条，右侧排序菜单固定不跟随横滑，溢出时右缘渐隐并在切换分类后自动居中当前项；保留内容区左右滑切分类手势。\n3. 移动端「我的」页整页顶部下拉刷新（#486）：移动端在「我的」页顶部任意位置均可整体下拉刷新（同步云端账号、「继续观看」与当前列表，同时覆盖「我的收藏」与「观看历史」双页签），下拉时整页平滑下移并在顶部展开刷新指示条，松手平滑回弹且不干扰左右切页手势。\n4. iOS /…",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.5.4/HGhubX_3.5.4_ios.ipa",
+          "size": 6137346,
           "minOSVersion": "15.0",
-          "releaseTag": "v3.4.1",
-          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.4.1"
+          "releaseTag": "v3.5.4",
+          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.5.4"
         }
       ],
-      "version": "3.4.1",
-      "versionDate": "2026-12-04",
-      "versionDescription": "HGhubX v3.4.1\n\n本版升级移动端播放交互、向桌面端开放「平衡音量」、补齐 iOS／HarmonyOS 原生体验与全平台外部源文件直接导入，并加入首页快捷切源、MP4 直链播放及多端稳定性修复。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 tv-v3.4.0）。\n新增与优化\n1. 移动端播放交互与画面按钮自定义（#418、#423）：支持长按画面加速并单手上滑锁速、顶栏点击 HD/SD 切换清晰度；竖屏、全屏与 iPhone Duo 统一接入「更多」快捷控制中心；全移动端可在「设置 → 播放 → 播放控件」自定义画面按钮显隐。\n2. 桌面端开放「平衡音量」（#419）：Windows 与 macOS 桌面端现与移动端一致开放「平衡音量」。\n3. iOS 与 HarmonyOS 原生体验补齐（#420、#421）：接入原生触觉震动反馈，支持全屏沉浸隐藏系统栏及 HarmonyOS 原生横竖屏旋转。\n4. 全平台外部源文件直接打开与源管理增强（#377、#391、#392、#422）：支持在桌面全平台与 iOS／Android 直接从系统文件管理器或分享面板打开 .json／.hgsrc 视频源（不抢占默认 JSON 编辑器）；应用内选文件免二次确认，导入后留在设置页，并新增分享口令复制与「清理未通过」。\n5. 快捷切源、回顶／置底与启动加速（#386、#389、#406）：长按或右键「首页」呼出快捷切源；长列表新增回顶／置底按钮；「我的」收藏优先从本地快照秒开；默认采用系统字体。\n6.…",
-      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.4.1/HGhubX_3.4.1_ios.ipa",
-      "size": 5519883,
+      "version": "3.5.4",
+      "versionDate": "2026-12-06",
+      "versionDescription": "HGhubX v3.5.4\n\n本版带来视频源插件同源 Cookie 会话框架、移动端「我的」页整页顶部下拉刷新、分类页频道胶囊单行横滑、GitHub API 限流自动回退、iOS 播放流切滑防卡死加固，以及 Apple WebKit「画面增强」门控与网络诊断错误码翻译修复；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 tv-v3.5.0）。\n新增与优化\n1. 视频源插件同源 Cookie 会话、手动重定向与业务错误透传（#481）：host.fetch() 现支持在授权同源业务域收发结构化 cookies、res.cookies、res.cookieHeader 与 redirect: \"manual\"（跨 origin 重定向自动剥离 Cookie 与 Authorization，严格隔离发布页与一键检测），并支持插件通过 APP_ERROR / userFacing 透传单行可读错误文案，完整适配 Cookie 会话型视频源注册与登录。\n2. 频道分类胶囊改为单行横滑（#484）：分类页频道标签切换为单行横向滚动条，右侧排序菜单固定不跟随横滑，溢出时右缘渐隐并在切换分类后自动居中当前项；保留内容区左右滑切分类手势。\n3. 移动端「我的」页整页顶部下拉刷新（#486）：移动端在「我的」页顶部任意位置均可整体下拉刷新（同步云端账号、「继续观看」与当前列表，同时覆盖「我的收藏」与「观看历史」双页签），下拉时整页平滑下移并在顶部展开刷新指示条，松手平滑回弹且不干扰左右切页手势。\n4. iOS /…",
+      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.5.4/HGhubX_3.5.4_ios.ipa",
+      "size": 6137346,
       "minOSVersion": "15.0"
     },
     {
@@ -1379,41 +1379,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.1.1",
-              "date": "2026-12-05",
-              "publishedAt": "2026-12-05T23:12:45Z",
-              "buildVersion": "47",
-              "buildNumber": "47",
-              "localizedDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.1），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 订阅卡片更简洁：三端统一收起卡片底部按钮，搜索、文件、详情、编辑、暂停或恢复、取消订阅均可通过长按菜单操作。\n- 订阅上线时间一目了然：显示电影上映日期或当前首个缺集的播出日期，区分即将上线、今天、已过和待定；支持剧集组、跳集和洗版进度，下拉刷新同步更新排期。\n- 三端文件管理补齐：支持新建文件夹、文件识别、刮削、整理、批量智能重命名和删除，完善多实例隔离与操作反馈。\n- Android 插件管理完善：补齐原生管理菜单，修复多行配置保存和草稿丢失；插件仪表盘与自定义「我的」模块整合，移除四项展示限制。\n- 播放与电视操作修复：修复 Android / iOS MPV 跳转、Android 章节缩略图和电视详情页遥控器焦点问题，以及鸿蒙章节缩略图鉴权续期。\n- 设置与模块布局同步：三端遵循服务端全局功能策略，鸿蒙持久化「发现」与「我的」模块编排；修复 iOS Access OAuth 请求头和 Android 前台更新检查。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.1 | MoviePilot-2.1.1-ios-unsigned.ipa | 需要 iOS 16+（小组件需 iOS 17+），下载后使用…",
-              "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.1/MoviePilot-2.1.1-ios-unsigned.ipa",
-              "size": 53644288,
+              "version": "2.1.2",
+              "date": "2026-12-06",
+              "publishedAt": "2026-12-06T09:23:56Z",
+              "buildVersion": "48",
+              "buildNumber": "48",
+              "localizedDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.2），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 三端播前多版本选择与起播透传：iOS、Android 与 HarmonyOS 均支持在媒体服务器电影与剧集详情页播前切换版本、音轨与字幕；点击多版本分集未预先确认版本时自动弹出版本选择，并将所选 media_source_id 完整透传至起播接口。\n- 修复 iPad 登录后卡死闪退：修复 iPad 宽屏下发现页嵌套 LazyVStack 与未约束高度占位触发的主线程无限布局循环，并同步修复登录切壳时的悬浮助手状态发布时机与表单滚动边界。\n- Android 插件自动刷新与登录体验优化：插件配置保存及自定义动作执行成功后自动刷新原生详情与数据页；规范登录验证码输入并明确多因素认证错误提示。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.2 | MoviePilot-2.1.2-ios-unsigned.ipa | 需要 iOS 16+（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| Android（推荐） | 2.1.2 | MoviePilot-2.1.2-android-arm64-v8a.apk | 适用于绝大多数现代 64 位…",
+              "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.2/MoviePilot-2.1.2-ios-unsigned.ipa",
+              "size": 53713610,
               "minOSVersion": "16.0",
-              "releaseTag": "v2.1.1",
-              "source": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.1"
+              "releaseTag": "v2.1.2",
+              "source": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.2"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "2.1.1",
-          "date": "2026-12-05",
-          "publishedAt": "2026-12-05T23:12:45Z",
-          "buildVersion": "47",
-          "buildNumber": "47",
-          "localizedDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.1），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 订阅卡片更简洁：三端统一收起卡片底部按钮，搜索、文件、详情、编辑、暂停或恢复、取消订阅均可通过长按菜单操作。\n- 订阅上线时间一目了然：显示电影上映日期或当前首个缺集的播出日期，区分即将上线、今天、已过和待定；支持剧集组、跳集和洗版进度，下拉刷新同步更新排期。\n- 三端文件管理补齐：支持新建文件夹、文件识别、刮削、整理、批量智能重命名和删除，完善多实例隔离与操作反馈。\n- Android 插件管理完善：补齐原生管理菜单，修复多行配置保存和草稿丢失；插件仪表盘与自定义「我的」模块整合，移除四项展示限制。\n- 播放与电视操作修复：修复 Android / iOS MPV 跳转、Android 章节缩略图和电视详情页遥控器焦点问题，以及鸿蒙章节缩略图鉴权续期。\n- 设置与模块布局同步：三端遵循服务端全局功能策略，鸿蒙持久化「发现」与「我的」模块编排；修复 iOS Access OAuth 请求头和 Android 前台更新检查。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.1 | MoviePilot-2.1.1-ios-unsigned.ipa | 需要 iOS 16+（小组件需 iOS 17+），下载后使用…",
-          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.1/MoviePilot-2.1.1-ios-unsigned.ipa",
-          "size": 53644288,
+          "version": "2.1.2",
+          "date": "2026-12-06",
+          "publishedAt": "2026-12-06T09:23:56Z",
+          "buildVersion": "48",
+          "buildNumber": "48",
+          "localizedDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.2），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 三端播前多版本选择与起播透传：iOS、Android 与 HarmonyOS 均支持在媒体服务器电影与剧集详情页播前切换版本、音轨与字幕；点击多版本分集未预先确认版本时自动弹出版本选择，并将所选 media_source_id 完整透传至起播接口。\n- 修复 iPad 登录后卡死闪退：修复 iPad 宽屏下发现页嵌套 LazyVStack 与未约束高度占位触发的主线程无限布局循环，并同步修复登录切壳时的悬浮助手状态发布时机与表单滚动边界。\n- Android 插件自动刷新与登录体验优化：插件配置保存及自定义动作执行成功后自动刷新原生详情与数据页；规范登录验证码输入并明确多因素认证错误提示。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.2 | MoviePilot-2.1.2-ios-unsigned.ipa | 需要 iOS 16+（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| Android（推荐） | 2.1.2 | MoviePilot-2.1.2-android-arm64-v8a.apk | 适用于绝大多数现代 64 位…",
+          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.2/MoviePilot-2.1.2-ios-unsigned.ipa",
+          "size": 53713610,
           "minOSVersion": "16.0",
-          "releaseTag": "v2.1.1",
-          "source": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.1"
+          "releaseTag": "v2.1.2",
+          "source": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.2"
         }
       ],
-      "version": "2.1.1",
-      "versionDate": "2026-12-05",
-      "versionDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.1），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 订阅卡片更简洁：三端统一收起卡片底部按钮，搜索、文件、详情、编辑、暂停或恢复、取消订阅均可通过长按菜单操作。\n- 订阅上线时间一目了然：显示电影上映日期或当前首个缺集的播出日期，区分即将上线、今天、已过和待定；支持剧集组、跳集和洗版进度，下拉刷新同步更新排期。\n- 三端文件管理补齐：支持新建文件夹、文件识别、刮削、整理、批量智能重命名和删除，完善多实例隔离与操作反馈。\n- Android 插件管理完善：补齐原生管理菜单，修复多行配置保存和草稿丢失；插件仪表盘与自定义「我的」模块整合，移除四项展示限制。\n- 播放与电视操作修复：修复 Android / iOS MPV 跳转、Android 章节缩略图和电视详情页遥控器焦点问题，以及鸿蒙章节缩略图鉴权续期。\n- 设置与模块布局同步：三端遵循服务端全局功能策略，鸿蒙持久化「发现」与「我的」模块编排；修复 iOS Access OAuth 请求头和 Android 前台更新检查。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.1 | MoviePilot-2.1.1-ios-unsigned.ipa | 需要 iOS 16+（小组件需 iOS 17+），下载后使用…",
-      "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.1/MoviePilot-2.1.1-ios-unsigned.ipa",
-      "size": 53644288,
+      "version": "2.1.2",
+      "versionDate": "2026-12-06",
+      "versionDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.2），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 三端播前多版本选择与起播透传：iOS、Android 与 HarmonyOS 均支持在媒体服务器电影与剧集详情页播前切换版本、音轨与字幕；点击多版本分集未预先确认版本时自动弹出版本选择，并将所选 media_source_id 完整透传至起播接口。\n- 修复 iPad 登录后卡死闪退：修复 iPad 宽屏下发现页嵌套 LazyVStack 与未约束高度占位触发的主线程无限布局循环，并同步修复登录切壳时的悬浮助手状态发布时机与表单滚动边界。\n- Android 插件自动刷新与登录体验优化：插件配置保存及自定义动作执行成功后自动刷新原生详情与数据页；规范登录验证码输入并明确多因素认证错误提示。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.2 | MoviePilot-2.1.2-ios-unsigned.ipa | 需要 iOS 16+（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| Android（推荐） | 2.1.2 | MoviePilot-2.1.2-android-arm64-v8a.apk | 适用于绝大多数现代 64 位…",
+      "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.2/MoviePilot-2.1.2-ios-unsigned.ipa",
+      "size": 53713610,
       "minOSVersion": "16.0"
     },
     {
@@ -2645,7 +2645,7 @@
       "title": "源已建立",
       "identifier": "source-created-acg",
       "caption": "ACG 与视频源收录 45 款 iOS 应用。",
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "tintColor": "#7C5CFF",
       "notify": false
     }
