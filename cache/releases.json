@@ -2,20 +2,20 @@
   "zxsos/HGhubX": [
     {
       "tag": "test-pre",
-      "name": "HGhubX Test Preview (4118e67)",
+      "name": "HGhubX Test Preview (4a48af5)",
       "pre": true,
       "draft": false,
       "date": "2026-12-05",
       "published_at": "2026-12-05T09:10:12Z",
-      "body": "# HGhubX Test Preview\n\n基于 `main`（`7c6810c`）自动合成的全平台预览构建（更新时间：`2026-12-05T18:12:35Z`，测试提交：`4118e67`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（2）\n1. #461 feat(lan,ui,tv): add unified cross-platform LAN interconnect and play handoff（@zxsos，`4b96d52`）\n2. #462 fix(ohos,playback,net,account): align HarmonyOS GPU/cache guards, deduplicate immersive IPC, and guard OOM/freeze paths（@zxsos，`96ee24d`）\n",
+      "body": "# HGhubX Test Preview\n\n基于 `main`（`4a48af5`）自动合成的全平台预览构建（更新时间：`2026-12-06T01:21:52Z`，测试提交：`4a48af5`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（0）\n- 无（当前直接基于 `main` 构建）\n",
       "ipas": [
         {
           "name": "HGhubX_3.4.1_ios.ipa",
-          "size": 6005081,
+          "size": 6082167,
           "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.4.1_ios.ipa",
-          "id": 837739562,
-          "updated_at": "2026-12-05T18:22:06Z",
-          "digest": "sha256:3130dfadc066ff7f1b5fa2adf4f67e7688e8c597b63f57df2327aa44416d9ec4",
+          "id": 838996154,
+          "updated_at": "2026-12-06T01:29:42Z",
+          "digest": "sha256:b9a370df430c336bf766b87989b736037bf40e4f97d4e370d62a34f315d74a7e",
           "state": "uploaded"
         }
       ]
@@ -9332,6 +9332,26 @@
   ],
   "twobirdsfly/Hentai-Park": [
     {
+      "tag": "v0.15.6",
+      "name": "HentaiPark v0.15.6",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T19:42:57Z",
+      "body": "## 中文\n\n### 新功能\n- Android 可以从 Pornhub 作者页按原站顺序播放全部视频，也可以从书架继续上次的队列和进度。无痕播放时，队列位置仅保留在当前会话中。\n\n### 修复\n- 修复查看开源许可证后界面意外变成英文的问题。跟随系统语言时，世界书术语也会随语言切换。\n- 修复应用检查更新时提示“软件版本信息无效”的问题。\n- 修复 Windows 上部分 AI 短剧无法获取播放地址，以及站点请求失败时看不到原始错误提示的问题。\n- 修复 Windows 打开站点后关闭窗口可能卡在“应用正在关闭”的问题。\n- Windows 快捷方式、任务栏、标题栏和安装程序现在显示应用图标。\n\n### 插件更新\n- Pornhub 0.0.14 支持逐页浏览作者的完整视频列表。\n\n### 注意事项\n- 如果旧版应用提示“软件版本信息无效”，请从本次 GitHub 发布页下载适合设备的安装包并覆盖安装。\n\n## English\n\n### New\n- On Android, play all videos from a Pornhub creator in their original order, or resume the queue and playback position from your library. In incognito mode, your queue position is kept only for the current session.\n\n### Fixes\n- Opening the license page no longer switches the interface to English. Worldbook terms now update when the app follows a system language change.\n- Fixed an error that reported invalid version information when checking for app updates.\n- Fixed playback links failing to load for some AI dramas on Windows and restored the original error message when a site request fails.\n- Fixed a Windows shutdown hang that could occur after opening a site.\n- Windows shortcuts, the taskbar, the title bar and the installer now show the app icon.\n\n### Plugin updates\n- Pornhub 0.0.14 supports browsing a creator’s full video list page by page.\n\n### Notes\n- If an older version reports invalid version information, download the package for your device from this GitHub release and install it over your existing copy.\n",
+      "ipas": [
+        {
+          "name": "HentaiPark-0.15.6-87-ios-arm64-unsigned.ipa",
+          "size": 18053575,
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.6/HentaiPark-0.15.6-87-ios-arm64-unsigned.ipa",
+          "id": 837991403,
+          "updated_at": "2026-12-05T19:42:54Z",
+          "digest": "sha256:7c49ac2b84940e353f48f5e77b3488d701e9f0f1bc28051ef45faa2df1e28657",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.15.5",
       "name": "HentaiPark v0.15.5",
       "pre": false,
@@ -9579,16 +9599,6 @@
       "date": "2026-11-12",
       "published_at": "2026-11-12T12:00:02Z",
       "body": "## 中文\n\n### 修复\n- 修复在线游戏及网页播放中空白子框架被误拦截，导致部分短链接验证无法完成的问题。\n- 修复次元茶馆登录后默认游戏列表无法读取的问题，默认展示热门游戏，保留最新列表与分页。\n- 改善浏览器验证交互，避免验证框尚未就绪时的一次输入使后续验证永久停止。\n\n### 插件更新\n- 次元茶馆 0.0.13。\n\n## English\n\n### Fixes\n- Fixed blank subframes being blocked in online games and web playback, preventing some short-link verification flows from completing.\n- Fixed the default game list failing after signing in to Cycg. Browsing now defaults to popular games, with the latest list and pagination retained.\n- Improved browser verification so an input sent before a challenge is ready does not permanently stop further verification attempts.\n\n### Plugin updates\n- Cycg 0.0.13.\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.13.3",
-      "name": "HentaiPark v0.13.3",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-12",
-      "published_at": "2026-11-12T11:06:10Z",
-      "body": "## 中文\n\n### 改进\n- 重做纯音频播放界面，缩小控制区、扩大字幕区域，独立展示选集，将后台播放和拼接放入播放设置。\n- 拼接播放按曲目加载音频和字幕，减少开启等待；各曲时长完整后显示总进度。\n- 音声目录恢复卡片展示，无封面时显示耳机图标，目录内保留分层浏览。\n- 视频信息区增加常驻选集入口，缩短标题与简介之间的留白；普通点播画面支持左右双击快退和快进。\n- 短剧播放适应播放接口返回的 CDN 地址变化。\n\n### 修复\n- 修复 ASMRHoney 普通作品误入目录导致无法播放的问题。\n- 修复 Hentai ASMR 默认只展示中文字幕分类的问题，默认浏览全部作品。\n- 改善 ASMR Gay、ASMR Moon 搜索，默认查找目录并提供文件筛选。\n- 修复 Honey 筛选候选不随地区和内容类型联动的问题，合并 EroASMR 重复浏览入口。\n\n### 插件更新\n- ASMRHoney 0.0.4、ASMR Gay 0.0.4、ASMR Moon 0.0.4、Hentai ASMR 0.0.3、EroASMR 0.0.3。\n- 黄豆短剧 0.0.11、黄果短剧 0.0.14、91短剧 0.0.11。\n\n### 注意事项\n- 未读取所有曲目时显示当前曲目进度，可通过选集或字幕中的曲目标题跳转；切换曲目可能短暂缓冲。\n\n## English\n\n### Improvements\n- Redesigned audio-only playback with compact controls, more subtitle space, a separate track selector, and background and joined playback in settings.\n- Joined playback loads audio and subtitles per track to reduce startup waits; the combined timeline appears once all track durations are known.\n- Restored cards for audio directories, with headphone icons for missing covers and hierarchical browsing inside folders.\n- Added a persistent episode selector below videos, reduced the title-to-description gap, and enabled double-tap seeking at the sides of regular on-demand videos.\n- Short-drama playback adapts to CDN addresses returned by playback services.\n\n### Fixes\n- Fixed ordinary ASMRHoney works incorrectly opening as directories and failing to play.\n- Fixed Hentai ASMR defaulting to the Chinese-subtitled category; browsing now defaults to all works.\n- Improved ASMR Gay and ASMR Moon search with directories selected by default and an optional file filter.\n- Fixed Honey filter choices not following region and content type, and merged duplicate EroASMR browsing entries.\n\n### Plugin updates\n- ASMRHoney 0.0.4, ASMR Gay 0.0.4, ASMR Moon 0.0.4, Hentai ASMR 0.0.3, EroASMR 0.0.3.\n- Huangdou 0.0.11, Huangguo 0.0.14, 91 short dramas 0.0.11.\n\n### Notes\n- Until all tracks have been opened, the progress bar shows the current track. Use the track selector or track headings in subtitles to ",
       "ipas": []
     }
   ],
@@ -20494,6 +20504,26 @@
   ],
   "mornyeapp/Mornye": [
     {
+      "tag": "v5.5.1",
+      "name": "Mornye v5.5.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T19:55:03Z",
+      "body": "## What's New\n\n### Added\n\n- **Direct USB volume on Android**: The phone's volume buttons can now adjust a compatible USB DAC while keeping playback bit-perfect.\n- **Back up your listening history and recommendations**: A backup can now include your listening statistics and what personalized autoplay, mixes and recommendations learned from your listening. Restore it on a new phone or after reinstalling and they carry on where you left off. Turn off *Listening history and recommendations* on the Backup page to leave them out.\n- **Artist pictures in your Library**: Artists in the Library can show their own picture instead of one of their album covers. Mornye uses the picture from an artist's page once you have opened it. To use an image of your own, hold an artist (right-click on a computer) and choose *Choose Picture*; *Remove Picture* goes back. Turn on *Settings > Library > Find artist pictures* and Mornye also looks pictures up by name through your extensions as you browse. Only an artist with exactly the same name counts, but another artist with that name can still show up, so it is off until you turn it on.\n- **A menu for the sidebar's playlists on a computer**: In the Mornye style, right-click a playlist in the sidebar to play or shuffle it, open it, rename it, pin it to Home or delete it.\n- **Sleep timer on a computer**: The menu of the playing song now has *Sleep timer*. Stop playback after 15 to 60 minutes or at the end of the song, episode or chapter; while a timer runs, the menu shows when it stops.\n- **Share or delete the playing song's file on a computer**: The menu of the playing song now has *Share File*, which sends the audio file itself (Windows and macOS), and *Delete Song*, which removes the file after you confirm and moves on to the next song.\n- **The earlier Songs list on a computer**: In the Mornye style, turn off *Songs as a full table* in Settings > Appearance to list Songs as before 5.5: a narrower list with fewer columns instead of the stripe",
+      "ipas": [
+        {
+          "name": "Mornye-v5.5.1-ios-unsigned.ipa",
+          "size": 36222344,
+          "url": "https://github.com/mornyeapp/Mornye/releases/download/v5.5.1/Mornye-v5.5.1-ios-unsigned.ipa",
+          "id": 838028112,
+          "updated_at": "2026-12-05T19:54:59Z",
+          "digest": "sha256:88fa7b9e0444eaa576c76e1a86344890874ea62b937bb4742aa19a4830d4308b",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v5.5.0",
       "name": "Mornye v5.5.0",
       "pre": false,
@@ -20655,6 +20685,26 @@
     }
   ],
   "jxxghp/MoviePilot-App": [
+    {
+      "tag": "v2.1.1",
+      "name": "MoviePilot 2.1.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T23:12:45Z",
+      "body": "MoviePilot 现已全面提供 **iOS / iPadOS**、**Android** 与 **HarmonyOS NEXT** 三端全原生客户端（统一版本 **`2.1.1`**），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n\n### 本版本核心亮点\n\n- **订阅卡片更简洁**：三端统一收起卡片底部按钮，搜索、文件、详情、编辑、暂停或恢复、取消订阅均可通过长按菜单操作。\n- **订阅上线时间一目了然**：显示电影上映日期或当前首个缺集的播出日期，区分即将上线、今天、已过和待定；支持剧集组、跳集和洗版进度，下拉刷新同步更新排期。\n- **三端文件管理补齐**：支持新建文件夹、文件识别、刮削、整理、批量智能重命名和删除，完善多实例隔离与操作反馈。\n- **Android 插件管理完善**：补齐原生管理菜单，修复多行配置保存和草稿丢失；插件仪表盘与自定义「我的」模块整合，移除四项展示限制。\n- **播放与电视操作修复**：修复 Android / iOS MPV 跳转、Android 章节缩略图和电视详情页遥控器焦点问题，以及鸿蒙章节缩略图鉴权续期。\n- **设置与模块布局同步**：三端遵循服务端全局功能策略，鸿蒙持久化「发现」与「我的」模块编排；修复 iOS Access OAuth 请求头和 Android 前台更新检查。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS** | `2.1.1` | `MoviePilot-2.1.1-ios-unsigned.ipa` | 需要 **iOS 16+**（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| **Android（推荐）** | `2.1.1` | `MoviePilot-2.1.1-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.1.1` | `MoviePilot-2.1.1-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.1.1` | `MoviePilot-2.1.1-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。本次发布的内部构建号为 `47`（Android 版本代码 `2010147`，HarmonyOS 版本代码 `2010147`）。\n\n原生通行密钥还要求最终签名与官方域名关联一致：iOS 公开 IPA 仍需正式重签，个人重签不自动继承官方 Associated Domains；Android 需支持通行密钥的凭据提供方；HarmonyOS 原生认证需 6.0 / API 20+。HarmonyOS 应用市场版审核状态独立于 GitHub 构建和发布。\n\n构建源码：[15b5e10bed72da430f4e7e3e4f83f8fb03feb3e3](https://github.com/jxxghp/MoviePilot-App/commit/15b5e10bed72da430f4e7e3e4f83f8fb03feb3e3)。\n",
+      "ipas": [
+        {
+          "name": "MoviePilot-2.1.1-ios-unsigned.ipa",
+          "size": 53644288,
+          "url": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.1/MoviePilot-2.1.1-ios-unsigned.ipa",
+          "id": 838614424,
+          "updated_at": "2026-12-05T23:12:42Z",
+          "digest": "sha256:ab4e9a3fa03ccdc3a094614567f0c462614b1580070cb94c5876bfc29950c45a",
+          "state": "uploaded"
+        }
+      ]
+    },
     {
       "tag": "v2.1.0",
       "name": "MoviePilot 2.1.0",
