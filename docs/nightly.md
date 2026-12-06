@@ -39,7 +39,7 @@
 | Feather | 2.9.0 | 无 | 无预发布 |
 | GestaltEdit | 2.3.1 | 无 | 无预发布 |
 | GestaltX | 1.1.1 | 无 | 无预发布 |
-| HentaiPark | 0.15.5 | 无 | 无预发布 |
+| HentaiPark | 0.15.6 | 无 | 无预发布 |
 | HermesEnabler | 1.0 | 1.6.1 (2026-11-15) | 不收：未启用 nightly 轨道 |
 | HGhubX | 3.4.1 | test-pre (2026-12-05) | 不收：未启用 nightly 轨道 |
 | Husk | 3.4 | 无 | 无预发布 |
@@ -59,8 +59,8 @@
 | ManicEMU | 2.0.2 | 无 | 无预发布 |
 | MeloX | 2.0 | 无 | 无预发布 |
 | MiniWatts | 1.7.0 | 无 | 无预发布 |
-| Mornye | 5.5.0 | 无 | 无预发布 |
-| MoviePilot | 2.1.0 | 无 | 无预发布 |
+| Mornye | 5.5.1 | 无 | 无预发布 |
+| MoviePilot | 2.1.1 | 无 | 无预发布 |
 | MoviePilotLite | 1.3.3 | 无 | 无预发布 |
 | Musly | 2.0.3 | v1.0.0 (2026-01-01) | 不收：该预发布没有 iOS 包 |
 | Nekularity | 0.4.11 | 无 | 无预发布 |

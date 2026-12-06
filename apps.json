@@ -1423,7 +1423,7 @@
       "developerName": "drdon1234",
       "subtitle": "成人内容聚合客户端（18+）",
       "localizedDescription": "本子、里番、JAV、写真、视频、小说与游戏的聚合客户端，跨站检索，阅读、观看与收藏统一管理。仅限成年人在当地法律允许的范围内使用；内容来自第三方站点，本应用不托管原站内容。IPA 为未签名包，需自行签名安装；覆盖安装应保持 Bundle ID 与签名身份。\n\n开源协议：AGPL-3.0　·　项目主页：https://github.com/twobirdsfly/Hentai-Park",
-      "iconURL": "https://raw.githubusercontent.com/twobirdsfly/Hentai-Park/v0.15.5/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "iconURL": "https://raw.githubusercontent.com/twobirdsfly/Hentai-Park/v0.15.6/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "tintColor": "#C96442",
       "category": "entertainment",
       "appPermissions": {
@@ -1435,41 +1435,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "0.15.5",
-              "date": "2026-11-29",
-              "publishedAt": "2026-11-29T00:11:59Z",
-              "buildVersion": "86",
-              "buildNumber": "86",
-              "localizedDescription": "中文\n新功能\n- 在作品详情选择多个标签后，可在支持的站点搜索同时包含这些标签的作品；订阅入口也会随站点支持的功能显示。\n改进\n- 折叠屏和分屏布局会按可用窗口、铰链及系统栏调整；从发现页返回时可继续浏览原来的位置。\n- Windows 可从文章详情阅读正文，从游戏详情进入在线游戏或资源渠道，从角色卡打开或开始本地酒馆会话。\n- Windows 与移动端可交换阅读标注、酒馆资源、编辑历史和会话；Web 与 Android 可交换收藏分类、进度、历史、标注、订阅、酒馆、共享设置和选择导出的站点登录状态。部分项目无法恢复时会显示提示。\n修复\n- 修复 Android 视频全屏后意外转回竖屏并重新加载，以及分屏、切到后台后播放和恢复进度异常的问题。\n- 修复部分网络下媒体无法连接，以及 iOS 中文字体回退与小说排版异常的问题。\n- 修复 Windows 分发包缺少界面资源导致的启动崩溃，以及备份恢复被中断后设置、站点会话与书库状态不一致的问题。\n- Web 导出的备份会排除酒馆模型连接、参数和 API 密钥；导入旧文件时会保留本机模型配置。\n插件更新\n- E-Hentai 0.0.23、nhentai 0.0.14、禁漫天堂 0.0.13、绅士漫画 0.0.9 支持按多个标签筛选作品。\n- 51吃瓜网、黑料网、每日大赛均更新至 0.0.11，改进帖子视频解析。\n- yande.re 0.0.11、Gelbooru 0.0.11 和 HentaiHaven 0.0.6 改进作品详情读取，yande.re 同时修复原图读取。\n- 哔咔漫画 0.0.14 修复列表解析与分页判断。\n注意事…",
-              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.5/HentaiPark-0.15.5-86-ios-arm64-unsigned.ipa",
-              "size": 18037274,
+              "version": "0.15.6",
+              "date": "2026-12-05",
+              "publishedAt": "2026-12-05T19:42:57Z",
+              "buildVersion": "87",
+              "buildNumber": "87",
+              "localizedDescription": "中文\n新功能\n- Android 可以从 Pornhub 作者页按原站顺序播放全部视频，也可以从书架继续上次的队列和进度。无痕播放时，队列位置仅保留在当前会话中。\n修复\n- 修复查看开源许可证后界面意外变成英文的问题。跟随系统语言时，世界书术语也会随语言切换。\n- 修复应用检查更新时提示“软件版本信息无效”的问题。\n- 修复 Windows 上部分 AI 短剧无法获取播放地址，以及站点请求失败时看不到原始错误提示的问题。\n- 修复 Windows 打开站点后关闭窗口可能卡在“应用正在关闭”的问题。\n- Windows 快捷方式、任务栏、标题栏和安装程序现在显示应用图标。\n插件更新\n- Pornhub 0.0.14 支持逐页浏览作者的完整视频列表。\n注意事项\n- 如果旧版应用提示“软件版本信息无效”，请从本次 GitHub 发布页下载适合设备的安装包并覆盖安装。\nEnglish\nNew\n- On Android, play all videos from a Pornhub creator in their original order, or resume the queue and playback position from your library. In incognito mode, your queue position is kept only for the current session.\nFixes\n- Opening the license page no longer switches the interface to English. Worldboo…",
+              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.6/HentaiPark-0.15.6-87-ios-arm64-unsigned.ipa",
+              "size": 18053575,
               "minOSVersion": "15.0",
-              "releaseTag": "v0.15.5",
-              "source": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.5"
+              "releaseTag": "v0.15.6",
+              "source": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.6"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "0.15.5",
-          "date": "2026-11-29",
-          "publishedAt": "2026-11-29T00:11:59Z",
-          "buildVersion": "86",
-          "buildNumber": "86",
-          "localizedDescription": "中文\n新功能\n- 在作品详情选择多个标签后，可在支持的站点搜索同时包含这些标签的作品；订阅入口也会随站点支持的功能显示。\n改进\n- 折叠屏和分屏布局会按可用窗口、铰链及系统栏调整；从发现页返回时可继续浏览原来的位置。\n- Windows 可从文章详情阅读正文，从游戏详情进入在线游戏或资源渠道，从角色卡打开或开始本地酒馆会话。\n- Windows 与移动端可交换阅读标注、酒馆资源、编辑历史和会话；Web 与 Android 可交换收藏分类、进度、历史、标注、订阅、酒馆、共享设置和选择导出的站点登录状态。部分项目无法恢复时会显示提示。\n修复\n- 修复 Android 视频全屏后意外转回竖屏并重新加载，以及分屏、切到后台后播放和恢复进度异常的问题。\n- 修复部分网络下媒体无法连接，以及 iOS 中文字体回退与小说排版异常的问题。\n- 修复 Windows 分发包缺少界面资源导致的启动崩溃，以及备份恢复被中断后设置、站点会话与书库状态不一致的问题。\n- Web 导出的备份会排除酒馆模型连接、参数和 API 密钥；导入旧文件时会保留本机模型配置。\n插件更新\n- E-Hentai 0.0.23、nhentai 0.0.14、禁漫天堂 0.0.13、绅士漫画 0.0.9 支持按多个标签筛选作品。\n- 51吃瓜网、黑料网、每日大赛均更新至 0.0.11，改进帖子视频解析。\n- yande.re 0.0.11、Gelbooru 0.0.11 和 HentaiHaven 0.0.6 改进作品详情读取，yande.re 同时修复原图读取。\n- 哔咔漫画 0.0.14 修复列表解析与分页判断。\n注意事…",
-          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.5/HentaiPark-0.15.5-86-ios-arm64-unsigned.ipa",
-          "size": 18037274,
+          "version": "0.15.6",
+          "date": "2026-12-05",
+          "publishedAt": "2026-12-05T19:42:57Z",
+          "buildVersion": "87",
+          "buildNumber": "87",
+          "localizedDescription": "中文\n新功能\n- Android 可以从 Pornhub 作者页按原站顺序播放全部视频，也可以从书架继续上次的队列和进度。无痕播放时，队列位置仅保留在当前会话中。\n修复\n- 修复查看开源许可证后界面意外变成英文的问题。跟随系统语言时，世界书术语也会随语言切换。\n- 修复应用检查更新时提示“软件版本信息无效”的问题。\n- 修复 Windows 上部分 AI 短剧无法获取播放地址，以及站点请求失败时看不到原始错误提示的问题。\n- 修复 Windows 打开站点后关闭窗口可能卡在“应用正在关闭”的问题。\n- Windows 快捷方式、任务栏、标题栏和安装程序现在显示应用图标。\n插件更新\n- Pornhub 0.0.14 支持逐页浏览作者的完整视频列表。\n注意事项\n- 如果旧版应用提示“软件版本信息无效”，请从本次 GitHub 发布页下载适合设备的安装包并覆盖安装。\nEnglish\nNew\n- On Android, play all videos from a Pornhub creator in their original order, or resume the queue and playback position from your library. In incognito mode, your queue position is kept only for the current session.\nFixes\n- Opening the license page no longer switches the interface to English. Worldboo…",
+          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.6/HentaiPark-0.15.6-87-ios-arm64-unsigned.ipa",
+          "size": 18053575,
           "minOSVersion": "15.0",
-          "releaseTag": "v0.15.5",
-          "source": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.5"
+          "releaseTag": "v0.15.6",
+          "source": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.6"
         }
       ],
-      "version": "0.15.5",
-      "versionDate": "2026-11-29",
-      "versionDescription": "中文\n新功能\n- 在作品详情选择多个标签后，可在支持的站点搜索同时包含这些标签的作品；订阅入口也会随站点支持的功能显示。\n改进\n- 折叠屏和分屏布局会按可用窗口、铰链及系统栏调整；从发现页返回时可继续浏览原来的位置。\n- Windows 可从文章详情阅读正文，从游戏详情进入在线游戏或资源渠道，从角色卡打开或开始本地酒馆会话。\n- Windows 与移动端可交换阅读标注、酒馆资源、编辑历史和会话；Web 与 Android 可交换收藏分类、进度、历史、标注、订阅、酒馆、共享设置和选择导出的站点登录状态。部分项目无法恢复时会显示提示。\n修复\n- 修复 Android 视频全屏后意外转回竖屏并重新加载，以及分屏、切到后台后播放和恢复进度异常的问题。\n- 修复部分网络下媒体无法连接，以及 iOS 中文字体回退与小说排版异常的问题。\n- 修复 Windows 分发包缺少界面资源导致的启动崩溃，以及备份恢复被中断后设置、站点会话与书库状态不一致的问题。\n- Web 导出的备份会排除酒馆模型连接、参数和 API 密钥；导入旧文件时会保留本机模型配置。\n插件更新\n- E-Hentai 0.0.23、nhentai 0.0.14、禁漫天堂 0.0.13、绅士漫画 0.0.9 支持按多个标签筛选作品。\n- 51吃瓜网、黑料网、每日大赛均更新至 0.0.11，改进帖子视频解析。\n- yande.re 0.0.11、Gelbooru 0.0.11 和 HentaiHaven 0.0.6 改进作品详情读取，yande.re 同时修复原图读取。\n- 哔咔漫画 0.0.14 修复列表解析与分页判断。\n注意事…",
-      "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.5/HentaiPark-0.15.5-86-ios-arm64-unsigned.ipa",
-      "size": 18037274,
+      "version": "0.15.6",
+      "versionDate": "2026-12-05",
+      "versionDescription": "中文\n新功能\n- Android 可以从 Pornhub 作者页按原站顺序播放全部视频，也可以从书架继续上次的队列和进度。无痕播放时，队列位置仅保留在当前会话中。\n修复\n- 修复查看开源许可证后界面意外变成英文的问题。跟随系统语言时，世界书术语也会随语言切换。\n- 修复应用检查更新时提示“软件版本信息无效”的问题。\n- 修复 Windows 上部分 AI 短剧无法获取播放地址，以及站点请求失败时看不到原始错误提示的问题。\n- 修复 Windows 打开站点后关闭窗口可能卡在“应用正在关闭”的问题。\n- Windows 快捷方式、任务栏、标题栏和安装程序现在显示应用图标。\n插件更新\n- Pornhub 0.0.14 支持逐页浏览作者的完整视频列表。\n注意事项\n- 如果旧版应用提示“软件版本信息无效”，请从本次 GitHub 发布页下载适合设备的安装包并覆盖安装。\nEnglish\nNew\n- On Android, play all videos from a Pornhub creator in their original order, or resume the queue and playback position from your library. In incognito mode, your queue position is kept only for the current session.\nFixes\n- Opening the license page no longer switches the interface to English. Worldboo…",
+      "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.6/HentaiPark-0.15.6-87-ios-arm64-unsigned.ipa",
+      "size": 18053575,
       "minOSVersion": "15.0"
     },
     {
@@ -2595,41 +2595,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "5.5.0",
-              "date": "2026-12-01",
-              "publishedAt": "2026-12-01T09:08:10Z",
-              "buildVersion": "181",
-              "buildNumber": "181",
-              "localizedDescription": "What's New\nAdded\n\n- Live Radio, Podcasts and Audiobooks: A new *Radio* tab plays live stations, follows podcasts with new episodes on Home, and plays audiobooks from your folders with chapters and bookmarks. Turn it on in *Settings > Podcasts and audiobooks*.\n- Flatpak for Linux: Install Mornye from the release bundle and open it from the application menu.\n- Dolby Atmos on Windows: Dolby Digital Plus and AC-4 songs play through Windows' own Dolby decoders. Thanks @xCrypti.\n- CUE Sheets Play Directly: An album kept as one file with a .cue sheet plays track by track from your Library, without gaps.\n- Download Missing Songs of Every Album: The *Incomplete albums* page on Home finds the songs yo…",
-              "downloadURL": "https://github.com/mornyeapp/Mornye/releases/download/v5.5.0/Mornye-v5.5.0-ios-unsigned.ipa",
-              "size": 35990172,
+              "version": "5.5.1",
+              "date": "2026-12-05",
+              "publishedAt": "2026-12-05T19:55:03Z",
+              "buildVersion": "182",
+              "buildNumber": "182",
+              "localizedDescription": "What's New\nAdded\n\n- Direct USB volume on Android: The phone's volume buttons can now adjust a compatible USB DAC while keeping playback bit-perfect.\n- Back up your listening history and recommendations: A backup can now include your listening statistics and what personalized autoplay, mixes and recommendations learned from your listening. Restore it on a new phone or after reinstalling and they carry on where you left off. Turn off *Listening history and recommendations* on the Backup page to leave them out.\n- Artist pictures in your Library: Artists in the Library can show their own picture instead of one of their album covers. Mornye uses the picture from an artist's page once you have ope…",
+              "downloadURL": "https://github.com/mornyeapp/Mornye/releases/download/v5.5.1/Mornye-v5.5.1-ios-unsigned.ipa",
+              "size": 36222344,
               "minOSVersion": "15.0",
-              "releaseTag": "v5.5.0",
-              "source": "https://github.com/mornyeapp/Mornye/releases/tag/v5.5.0"
+              "releaseTag": "v5.5.1",
+              "source": "https://github.com/mornyeapp/Mornye/releases/tag/v5.5.1"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "5.5.0",
-          "date": "2026-12-01",
-          "publishedAt": "2026-12-01T09:08:10Z",
-          "buildVersion": "181",
-          "buildNumber": "181",
-          "localizedDescription": "What's New\nAdded\n\n- Live Radio, Podcasts and Audiobooks: A new *Radio* tab plays live stations, follows podcasts with new episodes on Home, and plays audiobooks from your folders with chapters and bookmarks. Turn it on in *Settings > Podcasts and audiobooks*.\n- Flatpak for Linux: Install Mornye from the release bundle and open it from the application menu.\n- Dolby Atmos on Windows: Dolby Digital Plus and AC-4 songs play through Windows' own Dolby decoders. Thanks @xCrypti.\n- CUE Sheets Play Directly: An album kept as one file with a .cue sheet plays track by track from your Library, without gaps.\n- Download Missing Songs of Every Album: The *Incomplete albums* page on Home finds the songs yo…",
-          "downloadURL": "https://github.com/mornyeapp/Mornye/releases/download/v5.5.0/Mornye-v5.5.0-ios-unsigned.ipa",
-          "size": 35990172,
+          "version": "5.5.1",
+          "date": "2026-12-05",
+          "publishedAt": "2026-12-05T19:55:03Z",
+          "buildVersion": "182",
+          "buildNumber": "182",
+          "localizedDescription": "What's New\nAdded\n\n- Direct USB volume on Android: The phone's volume buttons can now adjust a compatible USB DAC while keeping playback bit-perfect.\n- Back up your listening history and recommendations: A backup can now include your listening statistics and what personalized autoplay, mixes and recommendations learned from your listening. Restore it on a new phone or after reinstalling and they carry on where you left off. Turn off *Listening history and recommendations* on the Backup page to leave them out.\n- Artist pictures in your Library: Artists in the Library can show their own picture instead of one of their album covers. Mornye uses the picture from an artist's page once you have ope…",
+          "downloadURL": "https://github.com/mornyeapp/Mornye/releases/download/v5.5.1/Mornye-v5.5.1-ios-unsigned.ipa",
+          "size": 36222344,
           "minOSVersion": "15.0",
-          "releaseTag": "v5.5.0",
-          "source": "https://github.com/mornyeapp/Mornye/releases/tag/v5.5.0"
+          "releaseTag": "v5.5.1",
+          "source": "https://github.com/mornyeapp/Mornye/releases/tag/v5.5.1"
         }
       ],
-      "version": "5.5.0",
-      "versionDate": "2026-12-01",
-      "versionDescription": "What's New\nAdded\n\n- Live Radio, Podcasts and Audiobooks: A new *Radio* tab plays live stations, follows podcasts with new episodes on Home, and plays audiobooks from your folders with chapters and bookmarks. Turn it on in *Settings > Podcasts and audiobooks*.\n- Flatpak for Linux: Install Mornye from the release bundle and open it from the application menu.\n- Dolby Atmos on Windows: Dolby Digital Plus and AC-4 songs play through Windows' own Dolby decoders. Thanks @xCrypti.\n- CUE Sheets Play Directly: An album kept as one file with a .cue sheet plays track by track from your Library, without gaps.\n- Download Missing Songs of Every Album: The *Incomplete albums* page on Home finds the songs yo…",
-      "downloadURL": "https://github.com/mornyeapp/Mornye/releases/download/v5.5.0/Mornye-v5.5.0-ios-unsigned.ipa",
-      "size": 35990172,
+      "version": "5.5.1",
+      "versionDate": "2026-12-05",
+      "versionDescription": "What's New\nAdded\n\n- Direct USB volume on Android: The phone's volume buttons can now adjust a compatible USB DAC while keeping playback bit-perfect.\n- Back up your listening history and recommendations: A backup can now include your listening statistics and what personalized autoplay, mixes and recommendations learned from your listening. Restore it on a new phone or after reinstalling and they carry on where you left off. Turn off *Listening history and recommendations* on the Backup page to leave them out.\n- Artist pictures in your Library: Artists in the Library can show their own picture instead of one of their album covers. Mornye uses the picture from an artist's page once you have ope…",
+      "downloadURL": "https://github.com/mornyeapp/Mornye/releases/download/v5.5.1/Mornye-v5.5.1-ios-unsigned.ipa",
+      "size": 36222344,
       "minOSVersion": "15.0",
       "screenshots": [
         "https://raw.githubusercontent.com/mornyeapp/Mornye/main/assets/readme/showcase-dark.png",
@@ -2654,41 +2654,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.1.0",
-              "date": "2026-12-02",
-              "publishedAt": "2026-12-02T23:36:18Z",
-              "buildVersion": "46",
-              "buildNumber": "46",
-              "localizedDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.0），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 播放体验全面升级：章节列表支持 16:9 缩略图，Android 采用右侧章节抽屉，iOS 修复部分设备起播卡住与音频会话激活问题，三端补齐海报缩放与发现页视觉转场。\n- 多实例文件与整理流程：文件浏览、媒体识别与整理支持实例级身份隔离，避免跨服务器误操作；管理员可在设置中查看服务器更新状态。\n- 插件与通知能力增强：插件市场增加多维筛选，Android 支持通知驱动的按需刷新，iOS 通知扩展可展示海报、站点和插件图标。\n- 订阅工作台优化：订阅编辑固定顶栏并独立滚动，搜索与筛选栏按需展开，取消操作移至表单底部独立展示；订阅文件详情支持跳转影片详情页。\n- 跨端认证与系统兼容性修复：继续保留三端原生通行密钥、中文路径/IPv6/反代子路径规范化，以及 HarmonyOS 深浅色模式和应用图标兼容修复。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.0 | MoviePilot-2.1.0-ios-unsigned.ipa | 需要 iOS 16+（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| Android（推荐） | 2.1.0…",
-              "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.0/MoviePilot-2.1.0-ios-unsigned.ipa",
-              "size": 53444096,
+              "version": "2.1.1",
+              "date": "2026-12-05",
+              "publishedAt": "2026-12-05T23:12:45Z",
+              "buildVersion": "47",
+              "buildNumber": "47",
+              "localizedDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.1），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 订阅卡片更简洁：三端统一收起卡片底部按钮，搜索、文件、详情、编辑、暂停或恢复、取消订阅均可通过长按菜单操作。\n- 订阅上线时间一目了然：显示电影上映日期或当前首个缺集的播出日期，区分即将上线、今天、已过和待定；支持剧集组、跳集和洗版进度，下拉刷新同步更新排期。\n- 三端文件管理补齐：支持新建文件夹、文件识别、刮削、整理、批量智能重命名和删除，完善多实例隔离与操作反馈。\n- Android 插件管理完善：补齐原生管理菜单，修复多行配置保存和草稿丢失；插件仪表盘与自定义「我的」模块整合，移除四项展示限制。\n- 播放与电视操作修复：修复 Android / iOS MPV 跳转、Android 章节缩略图和电视详情页遥控器焦点问题，以及鸿蒙章节缩略图鉴权续期。\n- 设置与模块布局同步：三端遵循服务端全局功能策略，鸿蒙持久化「发现」与「我的」模块编排；修复 iOS Access OAuth 请求头和 Android 前台更新检查。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.1 | MoviePilot-2.1.1-ios-unsigned.ipa | 需要 iOS 16+（小组件需 iOS 17+），下载后使用…",
+              "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.1/MoviePilot-2.1.1-ios-unsigned.ipa",
+              "size": 53644288,
               "minOSVersion": "16.0",
-              "releaseTag": "v2.1.0",
-              "source": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.0"
+              "releaseTag": "v2.1.1",
+              "source": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.1"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "2.1.0",
-          "date": "2026-12-02",
-          "publishedAt": "2026-12-02T23:36:18Z",
-          "buildVersion": "46",
-          "buildNumber": "46",
-          "localizedDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.0），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 播放体验全面升级：章节列表支持 16:9 缩略图，Android 采用右侧章节抽屉，iOS 修复部分设备起播卡住与音频会话激活问题，三端补齐海报缩放与发现页视觉转场。\n- 多实例文件与整理流程：文件浏览、媒体识别与整理支持实例级身份隔离，避免跨服务器误操作；管理员可在设置中查看服务器更新状态。\n- 插件与通知能力增强：插件市场增加多维筛选，Android 支持通知驱动的按需刷新，iOS 通知扩展可展示海报、站点和插件图标。\n- 订阅工作台优化：订阅编辑固定顶栏并独立滚动，搜索与筛选栏按需展开，取消操作移至表单底部独立展示；订阅文件详情支持跳转影片详情页。\n- 跨端认证与系统兼容性修复：继续保留三端原生通行密钥、中文路径/IPv6/反代子路径规范化，以及 HarmonyOS 深浅色模式和应用图标兼容修复。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.0 | MoviePilot-2.1.0-ios-unsigned.ipa | 需要 iOS 16+（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| Android（推荐） | 2.1.0…",
-          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.0/MoviePilot-2.1.0-ios-unsigned.ipa",
-          "size": 53444096,
+          "version": "2.1.1",
+          "date": "2026-12-05",
+          "publishedAt": "2026-12-05T23:12:45Z",
+          "buildVersion": "47",
+          "buildNumber": "47",
+          "localizedDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.1），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 订阅卡片更简洁：三端统一收起卡片底部按钮，搜索、文件、详情、编辑、暂停或恢复、取消订阅均可通过长按菜单操作。\n- 订阅上线时间一目了然：显示电影上映日期或当前首个缺集的播出日期，区分即将上线、今天、已过和待定；支持剧集组、跳集和洗版进度，下拉刷新同步更新排期。\n- 三端文件管理补齐：支持新建文件夹、文件识别、刮削、整理、批量智能重命名和删除，完善多实例隔离与操作反馈。\n- Android 插件管理完善：补齐原生管理菜单，修复多行配置保存和草稿丢失；插件仪表盘与自定义「我的」模块整合，移除四项展示限制。\n- 播放与电视操作修复：修复 Android / iOS MPV 跳转、Android 章节缩略图和电视详情页遥控器焦点问题，以及鸿蒙章节缩略图鉴权续期。\n- 设置与模块布局同步：三端遵循服务端全局功能策略，鸿蒙持久化「发现」与「我的」模块编排；修复 iOS Access OAuth 请求头和 Android 前台更新检查。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.1 | MoviePilot-2.1.1-ios-unsigned.ipa | 需要 iOS 16+（小组件需 iOS 17+），下载后使用…",
+          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.1/MoviePilot-2.1.1-ios-unsigned.ipa",
+          "size": 53644288,
           "minOSVersion": "16.0",
-          "releaseTag": "v2.1.0",
-          "source": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.0"
+          "releaseTag": "v2.1.1",
+          "source": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.1"
         }
       ],
-      "version": "2.1.0",
-      "versionDate": "2026-12-02",
-      "versionDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.0），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 播放体验全面升级：章节列表支持 16:9 缩略图，Android 采用右侧章节抽屉，iOS 修复部分设备起播卡住与音频会话激活问题，三端补齐海报缩放与发现页视觉转场。\n- 多实例文件与整理流程：文件浏览、媒体识别与整理支持实例级身份隔离，避免跨服务器误操作；管理员可在设置中查看服务器更新状态。\n- 插件与通知能力增强：插件市场增加多维筛选，Android 支持通知驱动的按需刷新，iOS 通知扩展可展示海报、站点和插件图标。\n- 订阅工作台优化：订阅编辑固定顶栏并独立滚动，搜索与筛选栏按需展开，取消操作移至表单底部独立展示；订阅文件详情支持跳转影片详情页。\n- 跨端认证与系统兼容性修复：继续保留三端原生通行密钥、中文路径/IPv6/反代子路径规范化，以及 HarmonyOS 深浅色模式和应用图标兼容修复。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.0 | MoviePilot-2.1.0-ios-unsigned.ipa | 需要 iOS 16+（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| Android（推荐） | 2.1.0…",
-      "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.0/MoviePilot-2.1.0-ios-unsigned.ipa",
-      "size": 53444096,
+      "version": "2.1.1",
+      "versionDate": "2026-12-05",
+      "versionDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.1），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 订阅卡片更简洁：三端统一收起卡片底部按钮，搜索、文件、详情、编辑、暂停或恢复、取消订阅均可通过长按菜单操作。\n- 订阅上线时间一目了然：显示电影上映日期或当前首个缺集的播出日期，区分即将上线、今天、已过和待定；支持剧集组、跳集和洗版进度，下拉刷新同步更新排期。\n- 三端文件管理补齐：支持新建文件夹、文件识别、刮削、整理、批量智能重命名和删除，完善多实例隔离与操作反馈。\n- Android 插件管理完善：补齐原生管理菜单，修复多行配置保存和草稿丢失；插件仪表盘与自定义「我的」模块整合，移除四项展示限制。\n- 播放与电视操作修复：修复 Android / iOS MPV 跳转、Android 章节缩略图和电视详情页遥控器焦点问题，以及鸿蒙章节缩略图鉴权续期。\n- 设置与模块布局同步：三端遵循服务端全局功能策略，鸿蒙持久化「发现」与「我的」模块编排；修复 iOS Access OAuth 请求头和 Android 前台更新检查。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.1 | MoviePilot-2.1.1-ios-unsigned.ipa | 需要 iOS 16+（小组件需 iOS 17+），下载后使用…",
+      "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.1/MoviePilot-2.1.1-ios-unsigned.ipa",
+      "size": 53644288,
       "minOSVersion": "16.0"
     },
     {
