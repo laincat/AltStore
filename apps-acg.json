@@ -854,7 +854,7 @@
       "developerName": "zxsos",
       "subtitle": "沉浸式竖屏播放",
       "localizedDescription": "第三方客户端（Rust + Tauri 2），沉浸式竖屏播放，界面采用 Fluent 设计。上游仅提供未签名的 iOS 安装包，需自行用 Apple ID 签名安装（TrollStore 可直接导入）。\n\n上游协议为 PolyForm Noncommercial 1.0.0，仅限个人学习与非商业用途，禁止商业使用。项目主页：https://github.com/zxsos/HGhubX",
-      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.5.4/src-tauri/icons/ios/AppIcon-512@2x.png",
+      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.5.7/src-tauri/icons/ios/AppIcon-512@2x.png",
       "tintColor": "#38BDF8",
       "category": "entertainment",
       "appPermissions": {
@@ -866,41 +866,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "3.5.4",
+              "version": "3.5.7",
               "date": "2026-12-06",
-              "publishedAt": "2026-12-06T08:24:15Z",
-              "buildVersion": "3.5.4",
-              "buildNumber": "3.5.4",
-              "localizedDescription": "HGhubX v3.5.4\n\n本版带来视频源插件同源 Cookie 会话框架、移动端「我的」页整页顶部下拉刷新、分类页频道胶囊单行横滑、GitHub API 限流自动回退、iOS 播放流切滑防卡死加固，以及 Apple WebKit「画面增强」门控与网络诊断错误码翻译修复；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 tv-v3.5.0）。\n新增与优化\n1. 视频源插件同源 Cookie 会话、手动重定向与业务错误透传（#481）：host.fetch() 现支持在授权同源业务域收发结构化 cookies、res.cookies、res.cookieHeader 与 redirect: \"manual\"（跨 origin 重定向自动剥离 Cookie 与 Authorization，严格隔离发布页与一键检测），并支持插件通过 APP_ERROR / userFacing 透传单行可读错误文案，完整适配 Cookie 会话型视频源注册与登录。\n2. 频道分类胶囊改为单行横滑（#484）：分类页频道标签切换为单行横向滚动条，右侧排序菜单固定不跟随横滑，溢出时右缘渐隐并在切换分类后自动居中当前项；保留内容区左右滑切分类手势。\n3. 移动端「我的」页整页顶部下拉刷新（#486）：移动端在「我的」页顶部任意位置均可整体下拉刷新（同步云端账号、「继续观看」与当前列表，同时覆盖「我的收藏」与「观看历史」双页签），下拉时整页平滑下移并在顶部展开刷新指示条，松手平滑回弹且不干扰左右切页手势。\n4. iOS /…",
-              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.5.4/HGhubX_3.5.4_ios.ipa",
-              "size": 6137346,
+              "publishedAt": "2026-12-06T17:36:13Z",
+              "buildVersion": "3.5.7",
+              "buildNumber": "3.5.7",
+              "localizedDescription": "HGhubX v3.5.7\n\n本版继 v3.5.5 后正式发布（v3.5.6 因 iOS 与 HarmonyOS 打包报错未对外发版），新增视频源插件异步执行、严格 HTTPS 子域通配符与白名单播放请求头，提供全端零权限无痕「浏览源站」兜底窗口，升级完整 Android Material Design 3 动态主题与 Windows NSIS 原地免卸载覆盖安装向导，并修复 iOS 取消静音被动暂停、浅色模式全黑界面系统栏图标发黑、收藏筛选乱序及 iOS/HarmonyOS 构建问题；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 tv-v3.5.1）。\n新增与优化\n1. 视频源插件异步方法、HTTPS 子域通配符与安全播放请求头（#517）：QuickJS 插件沙箱支持 async/Promise 方法在超时窗口内自动解析；manifest.network.origins 与 mediaOrigins 上限扩至 64 项并支持严格 https://*.<domain>.<tld> 通配符；PlayInfo.headers 支持白名单 Referer 与 User-Agent（剥离敏感凭据并在切线、切源时自动隔离）。\n2. 全端零权限无痕「浏览源站」独立窗口兜底（#523）：针对启用浏览器校验的源站，报错恢复操作栏与「设置 → 视频源」单源更多菜单新增「浏览源站」，在桌面端（Windows / macOS / Linux）与移动端（Android / iOS / HarmonyOS）应用内打开…",
+              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.5.7/HGhubX_3.5.7_ios.ipa",
+              "size": 6253778,
               "minOSVersion": "15.0",
-              "releaseTag": "v3.5.4",
-              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.5.4"
+              "releaseTag": "v3.5.7",
+              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.5.7"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "3.5.4",
+          "version": "3.5.7",
           "date": "2026-12-06",
-          "publishedAt": "2026-12-06T08:24:15Z",
-          "buildVersion": "3.5.4",
-          "buildNumber": "3.5.4",
-          "localizedDescription": "HGhubX v3.5.4\n\n本版带来视频源插件同源 Cookie 会话框架、移动端「我的」页整页顶部下拉刷新、分类页频道胶囊单行横滑、GitHub API 限流自动回退、iOS 播放流切滑防卡死加固，以及 Apple WebKit「画面增强」门控与网络诊断错误码翻译修复；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 tv-v3.5.0）。\n新增与优化\n1. 视频源插件同源 Cookie 会话、手动重定向与业务错误透传（#481）：host.fetch() 现支持在授权同源业务域收发结构化 cookies、res.cookies、res.cookieHeader 与 redirect: \"manual\"（跨 origin 重定向自动剥离 Cookie 与 Authorization，严格隔离发布页与一键检测），并支持插件通过 APP_ERROR / userFacing 透传单行可读错误文案，完整适配 Cookie 会话型视频源注册与登录。\n2. 频道分类胶囊改为单行横滑（#484）：分类页频道标签切换为单行横向滚动条，右侧排序菜单固定不跟随横滑，溢出时右缘渐隐并在切换分类后自动居中当前项；保留内容区左右滑切分类手势。\n3. 移动端「我的」页整页顶部下拉刷新（#486）：移动端在「我的」页顶部任意位置均可整体下拉刷新（同步云端账号、「继续观看」与当前列表，同时覆盖「我的收藏」与「观看历史」双页签），下拉时整页平滑下移并在顶部展开刷新指示条，松手平滑回弹且不干扰左右切页手势。\n4. iOS /…",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.5.4/HGhubX_3.5.4_ios.ipa",
-          "size": 6137346,
+          "publishedAt": "2026-12-06T17:36:13Z",
+          "buildVersion": "3.5.7",
+          "buildNumber": "3.5.7",
+          "localizedDescription": "HGhubX v3.5.7\n\n本版继 v3.5.5 后正式发布（v3.5.6 因 iOS 与 HarmonyOS 打包报错未对外发版），新增视频源插件异步执行、严格 HTTPS 子域通配符与白名单播放请求头，提供全端零权限无痕「浏览源站」兜底窗口，升级完整 Android Material Design 3 动态主题与 Windows NSIS 原地免卸载覆盖安装向导，并修复 iOS 取消静音被动暂停、浅色模式全黑界面系统栏图标发黑、收藏筛选乱序及 iOS/HarmonyOS 构建问题；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 tv-v3.5.1）。\n新增与优化\n1. 视频源插件异步方法、HTTPS 子域通配符与安全播放请求头（#517）：QuickJS 插件沙箱支持 async/Promise 方法在超时窗口内自动解析；manifest.network.origins 与 mediaOrigins 上限扩至 64 项并支持严格 https://*.<domain>.<tld> 通配符；PlayInfo.headers 支持白名单 Referer 与 User-Agent（剥离敏感凭据并在切线、切源时自动隔离）。\n2. 全端零权限无痕「浏览源站」独立窗口兜底（#523）：针对启用浏览器校验的源站，报错恢复操作栏与「设置 → 视频源」单源更多菜单新增「浏览源站」，在桌面端（Windows / macOS / Linux）与移动端（Android / iOS / HarmonyOS）应用内打开…",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.5.7/HGhubX_3.5.7_ios.ipa",
+          "size": 6253778,
           "minOSVersion": "15.0",
-          "releaseTag": "v3.5.4",
-          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.5.4"
+          "releaseTag": "v3.5.7",
+          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.5.7"
         }
       ],
-      "version": "3.5.4",
+      "version": "3.5.7",
       "versionDate": "2026-12-06",
-      "versionDescription": "HGhubX v3.5.4\n\n本版带来视频源插件同源 Cookie 会话框架、移动端「我的」页整页顶部下拉刷新、分类页频道胶囊单行横滑、GitHub API 限流自动回退、iOS 播放流切滑防卡死加固，以及 Apple WebKit「画面增强」门控与网络诊断错误码翻译修复；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 tv-v3.5.0）。\n新增与优化\n1. 视频源插件同源 Cookie 会话、手动重定向与业务错误透传（#481）：host.fetch() 现支持在授权同源业务域收发结构化 cookies、res.cookies、res.cookieHeader 与 redirect: \"manual\"（跨 origin 重定向自动剥离 Cookie 与 Authorization，严格隔离发布页与一键检测），并支持插件通过 APP_ERROR / userFacing 透传单行可读错误文案，完整适配 Cookie 会话型视频源注册与登录。\n2. 频道分类胶囊改为单行横滑（#484）：分类页频道标签切换为单行横向滚动条，右侧排序菜单固定不跟随横滑，溢出时右缘渐隐并在切换分类后自动居中当前项；保留内容区左右滑切分类手势。\n3. 移动端「我的」页整页顶部下拉刷新（#486）：移动端在「我的」页顶部任意位置均可整体下拉刷新（同步云端账号、「继续观看」与当前列表，同时覆盖「我的收藏」与「观看历史」双页签），下拉时整页平滑下移并在顶部展开刷新指示条，松手平滑回弹且不干扰左右切页手势。\n4. iOS /…",
-      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.5.4/HGhubX_3.5.4_ios.ipa",
-      "size": 6137346,
+      "versionDescription": "HGhubX v3.5.7\n\n本版继 v3.5.5 后正式发布（v3.5.6 因 iOS 与 HarmonyOS 打包报错未对外发版），新增视频源插件异步执行、严格 HTTPS 子域通配符与白名单播放请求头，提供全端零权限无痕「浏览源站」兜底窗口，升级完整 Android Material Design 3 动态主题与 Windows NSIS 原地免卸载覆盖安装向导，并修复 iOS 取消静音被动暂停、浅色模式全黑界面系统栏图标发黑、收藏筛选乱序及 iOS/HarmonyOS 构建问题；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 tv-v3.5.1）。\n新增与优化\n1. 视频源插件异步方法、HTTPS 子域通配符与安全播放请求头（#517）：QuickJS 插件沙箱支持 async/Promise 方法在超时窗口内自动解析；manifest.network.origins 与 mediaOrigins 上限扩至 64 项并支持严格 https://*.<domain>.<tld> 通配符；PlayInfo.headers 支持白名单 Referer 与 User-Agent（剥离敏感凭据并在切线、切源时自动隔离）。\n2. 全端零权限无痕「浏览源站」独立窗口兜底（#523）：针对启用浏览器校验的源站，报错恢复操作栏与「设置 → 视频源」单源更多菜单新增「浏览源站」，在桌面端（Windows / macOS / Linux）与移动端（Android / iOS / HarmonyOS）应用内打开…",
+      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.5.7/HGhubX_3.5.7_ios.ipa",
+      "size": 6253778,
       "minOSVersion": "15.0"
     },
     {
@@ -1078,7 +1078,7 @@
       "developerName": "Predidit",
       "subtitle": "自定义规则的番剧采集与在线观看",
       "localizedDescription": "基于自定义规则的番剧采集 App，支持流媒体在线观看、弹幕与实时超分辨率。支持多平台，此处为未签名 iOS 构建，需自行签名安装。\n\n开源协议：GPL-3.0　·　项目主页：https://github.com/Predidit/Kazumi",
-      "iconURL": "https://raw.githubusercontent.com/Predidit/Kazumi/2.4.7/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "iconURL": "https://raw.githubusercontent.com/Predidit/Kazumi/2.4.8/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "tintColor": "#E86AA6",
       "category": "entertainment",
       "appPermissions": {
@@ -1090,41 +1090,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.4.7",
-              "date": "2026-11-26",
-              "publishedAt": "2026-11-26T05:31:42Z",
-              "buildVersion": "20407",
-              "buildNumber": "20407",
-              "localizedDescription": "- 修复 Linux 平台偶发的崩溃问题 (@Predidit)\r\n- 修复 windows 平台偶发的崩溃问题 (#2876) (@Predidit)\r\n- 修复部分规则来源下载只能下载到首个片段的问题 (#2886) (@wanxinlei1)\r\n- 修复桌面平台调整窗体大小时图片闪烁的问题 (@LiggMax)\r\n- 优化 windows/Linux 平台超分辨率性能 (@Predidit)",
-              "downloadURL": "https://github.com/Predidit/Kazumi/releases/download/2.4.7/Kazumi_ios_2.4.7_no_sign.ipa",
-              "size": 30376353,
+              "version": "2.4.8",
+              "date": "2026-12-06",
+              "publishedAt": "2026-12-06T14:02:10Z",
+              "buildVersion": "20408",
+              "buildNumber": "20408",
+              "localizedDescription": "- 新增 windows/Linux 平台计算着色器支持以加速超分辨率计算\r\n- 修复 windows 平台 msix 打包格式特定情况下的存储初始化问题\r\n- 修复 Linux 平台多屏输出下的缩放问题",
+              "downloadURL": "https://github.com/Predidit/Kazumi/releases/download/2.4.8/Kazumi_ios_2.4.8_no_sign.ipa",
+              "size": 30473508,
               "minOSVersion": "15.0",
-              "releaseTag": "2.4.7",
-              "source": "https://github.com/Predidit/Kazumi/releases/tag/2.4.7"
+              "releaseTag": "2.4.8",
+              "source": "https://github.com/Predidit/Kazumi/releases/tag/2.4.8"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "2.4.7",
-          "date": "2026-11-26",
-          "publishedAt": "2026-11-26T05:31:42Z",
-          "buildVersion": "20407",
-          "buildNumber": "20407",
-          "localizedDescription": "- 修复 Linux 平台偶发的崩溃问题 (@Predidit)\r\n- 修复 windows 平台偶发的崩溃问题 (#2876) (@Predidit)\r\n- 修复部分规则来源下载只能下载到首个片段的问题 (#2886) (@wanxinlei1)\r\n- 修复桌面平台调整窗体大小时图片闪烁的问题 (@LiggMax)\r\n- 优化 windows/Linux 平台超分辨率性能 (@Predidit)",
-          "downloadURL": "https://github.com/Predidit/Kazumi/releases/download/2.4.7/Kazumi_ios_2.4.7_no_sign.ipa",
-          "size": 30376353,
+          "version": "2.4.8",
+          "date": "2026-12-06",
+          "publishedAt": "2026-12-06T14:02:10Z",
+          "buildVersion": "20408",
+          "buildNumber": "20408",
+          "localizedDescription": "- 新增 windows/Linux 平台计算着色器支持以加速超分辨率计算\r\n- 修复 windows 平台 msix 打包格式特定情况下的存储初始化问题\r\n- 修复 Linux 平台多屏输出下的缩放问题",
+          "downloadURL": "https://github.com/Predidit/Kazumi/releases/download/2.4.8/Kazumi_ios_2.4.8_no_sign.ipa",
+          "size": 30473508,
           "minOSVersion": "15.0",
-          "releaseTag": "2.4.7",
-          "source": "https://github.com/Predidit/Kazumi/releases/tag/2.4.7"
+          "releaseTag": "2.4.8",
+          "source": "https://github.com/Predidit/Kazumi/releases/tag/2.4.8"
         }
       ],
-      "version": "2.4.7",
-      "versionDate": "2026-11-26",
-      "versionDescription": "- 修复 Linux 平台偶发的崩溃问题 (@Predidit)\r\n- 修复 windows 平台偶发的崩溃问题 (#2876) (@Predidit)\r\n- 修复部分规则来源下载只能下载到首个片段的问题 (#2886) (@wanxinlei1)\r\n- 修复桌面平台调整窗体大小时图片闪烁的问题 (@LiggMax)\r\n- 优化 windows/Linux 平台超分辨率性能 (@Predidit)",
-      "downloadURL": "https://github.com/Predidit/Kazumi/releases/download/2.4.7/Kazumi_ios_2.4.7_no_sign.ipa",
-      "size": 30376353,
+      "version": "2.4.8",
+      "versionDate": "2026-12-06",
+      "versionDescription": "- 新增 windows/Linux 平台计算着色器支持以加速超分辨率计算\r\n- 修复 windows 平台 msix 打包格式特定情况下的存储初始化问题\r\n- 修复 Linux 平台多屏输出下的缩放问题",
+      "downloadURL": "https://github.com/Predidit/Kazumi/releases/download/2.4.8/Kazumi_ios_2.4.8_no_sign.ipa",
+      "size": 30473508,
       "minOSVersion": "15.0"
     },
     {
@@ -1145,41 +1145,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "3.1.6",
-              "date": "2026-12-05",
-              "publishedAt": "2026-12-05T11:38:27Z",
-              "buildVersion": "30106",
-              "buildNumber": "30106",
-              "localizedDescription": "交流群： <https://t.me/kazumiswift>\n优化\n\n- 播放器时间标签恢复按实际文字宽度排列，短视频不再在进度条旁留出大段空档；横屏进度条两侧仍按是否满一小时保留最小宽度\n- 第三方许可证页同步移除已不再随包分发的许可条目\n已知问题\n\n- 番剧详情页的侧滑退出无法打断。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n\n安装： 在 AltStore / SideStore / Feather 中添加软件源 https://linkpass888.github.io/Sideload/source.json，即可直接安装与更新，无需手动下载 IPA。入口页 <https://linkpass888.github.io/Sideload/>",
-              "downloadURL": "https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.1.6/Kazumi_ios_v3.1.6_no_sign.ipa",
-              "size": 21472249,
+              "version": "3.1.7",
+              "date": "2026-12-06",
+              "publishedAt": "2026-12-06T14:49:48Z",
+              "buildVersion": "30107",
+              "buildNumber": "30107",
+              "localizedDescription": "优化\n\n- 改追番状态时界面立即生效，不再等 Bangumi 返回；「自动同步追番」开着时改为后台推送，推送期间切到后台也会继续完成\n- 推送失败时自动把状态改回修改前的样子，并提示具体原因；收藏页同步期间那颗按钮会变淡\n- 推荐页「开始观看」按钮改为进入番剧详情页并自动弹出选源面板，以减少轮播封面尺寸变化；不再按观看历史直接跳到播放器\n- 推荐页轮播优先加载当前页与左右相邻封面，其余封面按顺序加载，切页时不再先看到空图\n- 海报格子按自身显示尺寸解码，不再统一按较大尺寸处理\n修复\n\n- 修复 HLS 视频在分片较多时频繁新建连接导致的卡顿：恢复默认的持久连接，保留短超时与断线重连，并兼容后缀与实际格式不符的源\n- 修复播放器续播位置在总时长还没就绪时就跳转、导致续播失效的问题\n调整\n\n- 片尾不再弹出「下一集 / 取消」提示，与片头一致，统一走「跳过 + 撤销」倒计时；仍按播放设置里的「自动连播」决定播完是否切下一集\n- 图片磁盘缓存上限由 120MB 放宽到 300MB\n已知问题\n\n- 番剧详情页的侧滑退出无法打断。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n\n安装： 在 AltStore / SideStore / Feather 中添加软件源 https://linkpass888.github.io/Sideload/source.json，即可直接安装与更新，无需手动下载 IPA。入口页 <https://linkpass888.github.io/Sideload/>\n\n交流群： <https://t.me/kazumiswift>",
+              "downloadURL": "https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.1.7/Kazumi_ios_v3.1.7_no_sign.ipa",
+              "size": 21460605,
               "minOSVersion": "26.0",
-              "releaseTag": "v3.1.6",
-              "source": "https://github.com/LinkPass888/Kazumi-Swift/releases/tag/v3.1.6"
+              "releaseTag": "v3.1.7",
+              "source": "https://github.com/LinkPass888/Kazumi-Swift/releases/tag/v3.1.7"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "3.1.6",
-          "date": "2026-12-05",
-          "publishedAt": "2026-12-05T11:38:27Z",
-          "buildVersion": "30106",
-          "buildNumber": "30106",
-          "localizedDescription": "交流群： <https://t.me/kazumiswift>\n优化\n\n- 播放器时间标签恢复按实际文字宽度排列，短视频不再在进度条旁留出大段空档；横屏进度条两侧仍按是否满一小时保留最小宽度\n- 第三方许可证页同步移除已不再随包分发的许可条目\n已知问题\n\n- 番剧详情页的侧滑退出无法打断。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n\n安装： 在 AltStore / SideStore / Feather 中添加软件源 https://linkpass888.github.io/Sideload/source.json，即可直接安装与更新，无需手动下载 IPA。入口页 <https://linkpass888.github.io/Sideload/>",
-          "downloadURL": "https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.1.6/Kazumi_ios_v3.1.6_no_sign.ipa",
-          "size": 21472249,
+          "version": "3.1.7",
+          "date": "2026-12-06",
+          "publishedAt": "2026-12-06T14:49:48Z",
+          "buildVersion": "30107",
+          "buildNumber": "30107",
+          "localizedDescription": "优化\n\n- 改追番状态时界面立即生效，不再等 Bangumi 返回；「自动同步追番」开着时改为后台推送，推送期间切到后台也会继续完成\n- 推送失败时自动把状态改回修改前的样子，并提示具体原因；收藏页同步期间那颗按钮会变淡\n- 推荐页「开始观看」按钮改为进入番剧详情页并自动弹出选源面板，以减少轮播封面尺寸变化；不再按观看历史直接跳到播放器\n- 推荐页轮播优先加载当前页与左右相邻封面，其余封面按顺序加载，切页时不再先看到空图\n- 海报格子按自身显示尺寸解码，不再统一按较大尺寸处理\n修复\n\n- 修复 HLS 视频在分片较多时频繁新建连接导致的卡顿：恢复默认的持久连接，保留短超时与断线重连，并兼容后缀与实际格式不符的源\n- 修复播放器续播位置在总时长还没就绪时就跳转、导致续播失效的问题\n调整\n\n- 片尾不再弹出「下一集 / 取消」提示，与片头一致，统一走「跳过 + 撤销」倒计时；仍按播放设置里的「自动连播」决定播完是否切下一集\n- 图片磁盘缓存上限由 120MB 放宽到 300MB\n已知问题\n\n- 番剧详情页的侧滑退出无法打断。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n\n安装： 在 AltStore / SideStore / Feather 中添加软件源 https://linkpass888.github.io/Sideload/source.json，即可直接安装与更新，无需手动下载 IPA。入口页 <https://linkpass888.github.io/Sideload/>\n\n交流群： <https://t.me/kazumiswift>",
+          "downloadURL": "https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.1.7/Kazumi_ios_v3.1.7_no_sign.ipa",
+          "size": 21460605,
           "minOSVersion": "26.0",
-          "releaseTag": "v3.1.6",
-          "source": "https://github.com/LinkPass888/Kazumi-Swift/releases/tag/v3.1.6"
+          "releaseTag": "v3.1.7",
+          "source": "https://github.com/LinkPass888/Kazumi-Swift/releases/tag/v3.1.7"
         }
       ],
-      "version": "3.1.6",
-      "versionDate": "2026-12-05",
-      "versionDescription": "交流群： <https://t.me/kazumiswift>\n优化\n\n- 播放器时间标签恢复按实际文字宽度排列，短视频不再在进度条旁留出大段空档；横屏进度条两侧仍按是否满一小时保留最小宽度\n- 第三方许可证页同步移除已不再随包分发的许可条目\n已知问题\n\n- 番剧详情页的侧滑退出无法打断。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n\n安装： 在 AltStore / SideStore / Feather 中添加软件源 https://linkpass888.github.io/Sideload/source.json，即可直接安装与更新，无需手动下载 IPA。入口页 <https://linkpass888.github.io/Sideload/>",
-      "downloadURL": "https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.1.6/Kazumi_ios_v3.1.6_no_sign.ipa",
-      "size": 21472249,
+      "version": "3.1.7",
+      "versionDate": "2026-12-06",
+      "versionDescription": "优化\n\n- 改追番状态时界面立即生效，不再等 Bangumi 返回；「自动同步追番」开着时改为后台推送，推送期间切到后台也会继续完成\n- 推送失败时自动把状态改回修改前的样子，并提示具体原因；收藏页同步期间那颗按钮会变淡\n- 推荐页「开始观看」按钮改为进入番剧详情页并自动弹出选源面板，以减少轮播封面尺寸变化；不再按观看历史直接跳到播放器\n- 推荐页轮播优先加载当前页与左右相邻封面，其余封面按顺序加载，切页时不再先看到空图\n- 海报格子按自身显示尺寸解码，不再统一按较大尺寸处理\n修复\n\n- 修复 HLS 视频在分片较多时频繁新建连接导致的卡顿：恢复默认的持久连接，保留短超时与断线重连，并兼容后缀与实际格式不符的源\n- 修复播放器续播位置在总时长还没就绪时就跳转、导致续播失效的问题\n调整\n\n- 片尾不再弹出「下一集 / 取消」提示，与片头一致，统一走「跳过 + 撤销」倒计时；仍按播放设置里的「自动连播」决定播完是否切下一集\n- 图片磁盘缓存上限由 120MB 放宽到 300MB\n已知问题\n\n- 番剧详情页的侧滑退出无法打断。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n\n安装： 在 AltStore / SideStore / Feather 中添加软件源 https://linkpass888.github.io/Sideload/source.json，即可直接安装与更新，无需手动下载 IPA。入口页 <https://linkpass888.github.io/Sideload/>\n\n交流群： <https://t.me/kazumiswift>",
+      "downloadURL": "https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.1.7/Kazumi_ios_v3.1.7_no_sign.ipa",
+      "size": 21460605,
       "minOSVersion": "26.0",
       "screenshots": [
         "https://raw.githubusercontent.com/LinkPass888/Kazumi-Swift/main/static/screenshot/01-recommend.png",
@@ -1384,9 +1384,9 @@
               "publishedAt": "2026-12-06T09:23:56Z",
               "buildVersion": "48",
               "buildNumber": "48",
-              "localizedDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.2），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 三端播前多版本选择与起播透传：iOS、Android 与 HarmonyOS 均支持在媒体服务器电影与剧集详情页播前切换版本、音轨与字幕；点击多版本分集未预先确认版本时自动弹出版本选择，并将所选 media_source_id 完整透传至起播接口。\n- 修复 iPad 登录后卡死闪退：修复 iPad 宽屏下发现页嵌套 LazyVStack 与未约束高度占位触发的主线程无限布局循环，并同步修复登录切壳时的悬浮助手状态发布时机与表单滚动边界。\n- Android 插件自动刷新与登录体验优化：插件配置保存及自定义动作执行成功后自动刷新原生详情与数据页；规范登录验证码输入并明确多因素认证错误提示。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.2 | MoviePilot-2.1.2-ios-unsigned.ipa | 需要 iOS 16+（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| Android（推荐） | 2.1.2 | MoviePilot-2.1.2-android-arm64-v8a.apk | 适用于绝大多数现代 64 位…",
+              "localizedDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.2），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 三端播前多版本选择与起播透传：iOS、Android 与 HarmonyOS 均支持在媒体服务器电影与剧集详情页播前切换版本、音轨与字幕；点击多版本分集未预先确认版本时自动弹出版本选择，并将所选 media_source_id 完整透传至起播接口。\n- 修复 iPad 登录后卡死闪退与 3D 勋章渲染崩溃：修复 iPad 宽屏下发现页嵌套 LazyVStack 与未约束高度占位触发的主线程无限布局循环，推迟悬浮助手独立窗口挂载与状态发布并适配分屏窗口边界，同时统一社区 3D 勋章 Metal 纹理为标准 8-bit sRGB RGBA8 格式。\n- Android 插件自动刷新与登录体验优化：插件配置保存及自定义动作执行成功后自动刷新原生详情与数据页；规范登录验证码输入并明确多因素认证错误提示。\n- 三端设置与服务器更新页重构：将「服务器更新」统一归入「服务与账号」分组，服务器更新页收敛为单张聚合卡片与统一检测按钮，主程序与站点资源均有更新时支持同时下载并在一次重启中合并安装。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.2 | MoviePilot-2.1.2-ios-unsigned.ipa | 需要…",
               "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.2/MoviePilot-2.1.2-ios-unsigned.ipa",
-              "size": 53713610,
+              "size": 53718920,
               "minOSVersion": "16.0",
               "releaseTag": "v2.1.2",
               "source": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.2"
@@ -1401,9 +1401,9 @@
           "publishedAt": "2026-12-06T09:23:56Z",
           "buildVersion": "48",
           "buildNumber": "48",
-          "localizedDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.2），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 三端播前多版本选择与起播透传：iOS、Android 与 HarmonyOS 均支持在媒体服务器电影与剧集详情页播前切换版本、音轨与字幕；点击多版本分集未预先确认版本时自动弹出版本选择，并将所选 media_source_id 完整透传至起播接口。\n- 修复 iPad 登录后卡死闪退：修复 iPad 宽屏下发现页嵌套 LazyVStack 与未约束高度占位触发的主线程无限布局循环，并同步修复登录切壳时的悬浮助手状态发布时机与表单滚动边界。\n- Android 插件自动刷新与登录体验优化：插件配置保存及自定义动作执行成功后自动刷新原生详情与数据页；规范登录验证码输入并明确多因素认证错误提示。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.2 | MoviePilot-2.1.2-ios-unsigned.ipa | 需要 iOS 16+（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| Android（推荐） | 2.1.2 | MoviePilot-2.1.2-android-arm64-v8a.apk | 适用于绝大多数现代 64 位…",
+          "localizedDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.2），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 三端播前多版本选择与起播透传：iOS、Android 与 HarmonyOS 均支持在媒体服务器电影与剧集详情页播前切换版本、音轨与字幕；点击多版本分集未预先确认版本时自动弹出版本选择，并将所选 media_source_id 完整透传至起播接口。\n- 修复 iPad 登录后卡死闪退与 3D 勋章渲染崩溃：修复 iPad 宽屏下发现页嵌套 LazyVStack 与未约束高度占位触发的主线程无限布局循环，推迟悬浮助手独立窗口挂载与状态发布并适配分屏窗口边界，同时统一社区 3D 勋章 Metal 纹理为标准 8-bit sRGB RGBA8 格式。\n- Android 插件自动刷新与登录体验优化：插件配置保存及自定义动作执行成功后自动刷新原生详情与数据页；规范登录验证码输入并明确多因素认证错误提示。\n- 三端设置与服务器更新页重构：将「服务器更新」统一归入「服务与账号」分组，服务器更新页收敛为单张聚合卡片与统一检测按钮，主程序与站点资源均有更新时支持同时下载并在一次重启中合并安装。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.2 | MoviePilot-2.1.2-ios-unsigned.ipa | 需要…",
           "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.2/MoviePilot-2.1.2-ios-unsigned.ipa",
-          "size": 53713610,
+          "size": 53718920,
           "minOSVersion": "16.0",
           "releaseTag": "v2.1.2",
           "source": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.2"
@@ -1411,9 +1411,9 @@
       ],
       "version": "2.1.2",
       "versionDate": "2026-12-06",
-      "versionDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.2），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 三端播前多版本选择与起播透传：iOS、Android 与 HarmonyOS 均支持在媒体服务器电影与剧集详情页播前切换版本、音轨与字幕；点击多版本分集未预先确认版本时自动弹出版本选择，并将所选 media_source_id 完整透传至起播接口。\n- 修复 iPad 登录后卡死闪退：修复 iPad 宽屏下发现页嵌套 LazyVStack 与未约束高度占位触发的主线程无限布局循环，并同步修复登录切壳时的悬浮助手状态发布时机与表单滚动边界。\n- Android 插件自动刷新与登录体验优化：插件配置保存及自定义动作执行成功后自动刷新原生详情与数据页；规范登录验证码输入并明确多因素认证错误提示。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.2 | MoviePilot-2.1.2-ios-unsigned.ipa | 需要 iOS 16+（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| Android（推荐） | 2.1.2 | MoviePilot-2.1.2-android-arm64-v8a.apk | 适用于绝大多数现代 64 位…",
+      "versionDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.2），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 三端播前多版本选择与起播透传：iOS、Android 与 HarmonyOS 均支持在媒体服务器电影与剧集详情页播前切换版本、音轨与字幕；点击多版本分集未预先确认版本时自动弹出版本选择，并将所选 media_source_id 完整透传至起播接口。\n- 修复 iPad 登录后卡死闪退与 3D 勋章渲染崩溃：修复 iPad 宽屏下发现页嵌套 LazyVStack 与未约束高度占位触发的主线程无限布局循环，推迟悬浮助手独立窗口挂载与状态发布并适配分屏窗口边界，同时统一社区 3D 勋章 Metal 纹理为标准 8-bit sRGB RGBA8 格式。\n- Android 插件自动刷新与登录体验优化：插件配置保存及自定义动作执行成功后自动刷新原生详情与数据页；规范登录验证码输入并明确多因素认证错误提示。\n- 三端设置与服务器更新页重构：将「服务器更新」统一归入「服务与账号」分组，服务器更新页收敛为单张聚合卡片与统一检测按钮，主程序与站点资源均有更新时支持同时下载并在一次重启中合并安装。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.2 | MoviePilot-2.1.2-ios-unsigned.ipa | 需要…",
       "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.2/MoviePilot-2.1.2-ios-unsigned.ipa",
-      "size": 53713610,
+      "size": 53718920,
       "minOSVersion": "16.0"
     },
     {

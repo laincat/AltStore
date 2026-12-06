@@ -41,15 +41,15 @@
 | GestaltX | 1.1.1 | 无 | 无预发布 |
 | HentaiPark | 0.15.6 | 无 | 无预发布 |
 | HermesEnabler | 1.0 | 1.6.1 (2026-11-15) | 不收：未启用 nightly 轨道 |
-| HGhubX | 3.5.4 | test-pre (2026-12-05) | 不收：未启用 nightly 轨道 |
+| HGhubX | 3.5.7 | test-pre (2026-12-05) | 不收：未启用 nightly 轨道 |
 | Husk | 3.4 | 无 | 无预发布 |
 | iDeck | 0.1.3 | v0.1.3-alpha.6 (2026-11-06) | 以预览版作为稳定版 |
 | INSAV | 1.3.1 | 无 | 无预发布 |
 | iPadn | 2.3.5 | 无 | 无预发布 |
 | Iridium | 0.2.0 | 无 | 无预发布 |
 | iTorrent | 2.3.0 | v1.9-pre (2023-12-12) | 不收：未启用 nightly 轨道 |
-| Kazumi | 2.4.7 | 无 | 无预发布 |
-| Kazumi-Swift | 3.1.6 | 无 | 无预发布 |
+| Kazumi | 2.4.8 | 无 | 无预发布 |
+| Kazumi-Swift | 3.1.7 | 无 | 无预发布 |
 | KMusic | 2.3.0 | 无 | 无预发布 |
 | Kumone | 0.3.38 | 无 | 无预发布 |
 | LightNovelShelf | 1.13.3 | 无 | 无预发布 |
@@ -93,7 +93,7 @@
 | YouProEXTRA | 21.47.6 | 无 | 无预发布 |
 | ZhihuMinusMinus | 0.10.1 | v0.9.6 (2026-10-30) | 不收：未启用 nightly 轨道 |
 | 大富翁4重制版 | 1.3.0 | 无 | 无预发布 |
-| 真果鉴 | 2.0.6 | app-pre-release (2026-12-02) | 不收：未启用 nightly 轨道 |
+| 真果鉴 | 2.0.6 | linux-native-deps (2026-12-06) | 不收：该预发布没有 iOS 包 |
 <!-- nightly:end -->
 
 > 这张表由 `tools/render_docs.py` 按 `apps.json` 与 `cache/releases.json` 生成，每轮自动化后刷新：
