@@ -37,7 +37,7 @@
 | Asspp | `wiki.qaq.Asspp` | 4.2.0 | iOS 17.0+ | 无 | [Lakr233/Asspp](https://github.com/Lakr233/Asspp) |
 | AvPlay | `com.javdb.avplay2` | 2.3.2 | iOS 15.3+ | 无 | [javrocket.top](https://javrocket.top) |
 | BCD | `com.thebcd69.bcd` | 0.1.1000 | iOS 18.0+ | 无 | [thebcd69/bcd-games](https://github.com/thebcd69/bcd-games) |
-| Breeze | `com.zephyr.breeze` | 3.1.2 | iOS 15.0+ | 无 | [breeze-project-org/Breeze](https://github.com/breeze-project-org/Breeze) |
+| Breeze | `com.zephyr.breeze` | 3.1.3 | iOS 15.0+ | 无 | [breeze-project-org/Breeze](https://github.com/breeze-project-org/Breeze) |
 | Camlo | `com.kianuni.Camlo` | 1.3.4 | iOS 26.0+ | 无 | [Kianuni/Camlo](https://github.com/Kianuni/Camlo) |
 | DLiPA | `com.ahmedbafkir.dlipa` | 1.4 | iOS 13.0+ | 无 | [AhmedBafkir/DLiPA](https://github.com/AhmedBafkir/DLiPA) |
 | Doer | `com.naine.doer` | 1.8.8.1 | iOS 15.0+ | 无 | [moliango/doer](https://github.com/moliango/doer) |
@@ -50,7 +50,7 @@
 | GestaltX | `com.huami.gestultx` | 1.1.1 | iOS 26.0+ | 无 | [huami1314/GestaltX](https://github.com/huami1314/GestaltX) |
 | HentaiPark | `com.hentaipark.hentaiPark` | 0.15.6 | iOS 15.0+ | 无 | [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) |
 | HermesEnabler | `com.example.HermesEnabler` | 1.0 | iOS 17.0+ | 无 | [pookjw/HermesEnabler](https://github.com/pookjw/HermesEnabler) |
-| HGhubX | `com.hghubx.app` | 3.4.1 | iOS 15.0+ | 无 | [zxsos/HGhubX](https://github.com/zxsos/HGhubX) |
+| HGhubX | `com.hghubx.app` | 3.5.4 | iOS 15.0+ | 无 | [zxsos/HGhubX](https://github.com/zxsos/HGhubX) |
 | Husk | `com.husk.app` | 3.4 | iOS 15.5+ | 无 | [Leviidev/Husk](https://github.com/Leviidev/Husk) |
 | iDeck | `com.kuschqin.madeira.steamui` | 0.1.3 | iOS 26.0+ | 无 | [kuscholar/iDeck](https://github.com/kuscholar/iDeck) |
 | INSAV | `com.ios151.insav` | 1.3.1 | iOS 16.0+ | 无 | [ios151/Insav-releases](https://github.com/ios151/Insav-releases) |
@@ -67,9 +67,9 @@
 | Madeira | `com.willfaust.madeora` | 0.2.0 | iOS 18.0+ | 无 | [willfaust/Madeira](https://github.com/willfaust/Madeira) |
 | ManicEMU | `com.aoshuang.manicemu` | 2.0.2 | iOS 15.0+ | 无 | [Manic-EMU/ManicEMU](https://github.com/Manic-EMU/ManicEMU) |
 | MeloX | `moye.MeloX` | 2.0 | iOS 26.0+ | 无 | [youshen2/MeloX](https://github.com/youshen2/MeloX) |
-| MiniWatts | `org.zhaohe.MiniWatts` | 1.7.0 | iOS 17.0+ | 无 | [ResistanceTo/MiniWatts](https://github.com/ResistanceTo/MiniWatts) |
+| MiniWatts | `org.zhaohe.MiniWatts` | 1.7.1 | iOS 17.0+ | 无 | [ResistanceTo/MiniWatts](https://github.com/ResistanceTo/MiniWatts) |
 | Mornye | `com.zarz.mornye` | 5.5.1 | iOS 15.0+ | 无 | [mornyeapp/Mornye](https://github.com/mornyeapp/Mornye) |
-| MoviePilot | `com.moviepilot.app` | 2.1.1 | iOS 16.0+ | 无 | [jxxghp/MoviePilot-App](https://github.com/jxxghp/MoviePilot-App) |
+| MoviePilot | `com.moviepilot.app` | 2.1.2 | iOS 16.0+ | 无 | [jxxghp/MoviePilot-App](https://github.com/jxxghp/MoviePilot-App) |
 | MoviePilotLite | `com.altman.moviepilot` | 1.3.3 | iOS 15.0+ | 无 | [singleton-altman/MoviePilotLite](https://github.com/singleton-altman/MoviePilotLite) |
 | Musly | `com.dddevid.musly` | 2.0.3 | iOS 15.0+ | 无 | [dddevid/Musly](https://github.com/dddevid/Musly) |
 | Nekularity | `com.laincat.nekularity` | 0.4.11 | iOS 26.0+ | 无 | [laincat/Nekularity](https://github.com/laincat/Nekularity) |
