@@ -39,7 +39,7 @@
 | Feather | 2.9.0 | 无 | 无预发布 |
 | GestaltEdit | 2.3.1 | 无 | 无预发布 |
 | GestaltX | 1.1.1 | 无 | 无预发布 |
-| HentaiPark | 0.16.0 | 无 | 无预发布 |
+| HentaiPark | 0.16.1 | 无 | 无预发布 |
 | HermesEnabler | 1.0 | 1.6.1 (2026-11-15) | 不收：未启用 nightly 轨道 |
 | HGhubX | 3.6.2 | i18n-packs (2026-12-05) | 不收：该预发布没有 iOS 包 |
 | Husk | 3.4 | 无 | 无预发布 |

@@ -9362,6 +9362,26 @@
   ],
   "twobirdsfly/Hentai-Park": [
     {
+      "tag": "v0.16.1",
+      "name": "HentaiPark v0.16.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T17:03:44Z",
+      "body": "## 中文\n\n### 新功能\n\n- 每个站点都可以单独设置 User-Agent、添加 HTTPS 请求头和手动导入 Cookie。\n\n### 修复\n\n- 修复 iOS 打开 91 视频等站点时，完成原站验证后仍无法重新读取内容的问题。\n- 修复 SWAG 短视频在原生播放器中可能一直停在首帧或无法起播的问题。\n\n## English\n\n### New\n\n- Each site now has settings for a custom User-Agent, HTTPS request headers, and manual cookie import.\n\n### Fixes\n\n- Fixed an issue on iOS where content from sites such as 91porn could still fail to load after completing site verification.\n- Fixed SWAG short videos getting stuck on the first frame or failing to start in the native player.\n",
+      "ipas": [
+        {
+          "name": "HentaiPark-0.16.1-90-ios-arm64-unsigned.ipa",
+          "size": 15545295,
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.16.1/HentaiPark-0.16.1-90-ios-arm64-unsigned.ipa",
+          "id": 846547517,
+          "updated_at": "2026-12-07T17:03:37Z",
+          "digest": "sha256:a8cd854c60455cbb8634a657999c8b8473fabd6bb05b8cec11fa8784bdcb76ce",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.16.0",
       "name": "HentaiPark v0.16.0",
       "pre": false,
@@ -9629,16 +9649,6 @@
       "date": "2026-11-13",
       "published_at": "2026-11-13T03:14:49Z",
       "body": "## 中文\n\n### 新功能\n- 移动端游戏资源通过弹窗展示分享链接、提取码与解压密码，支持分别复制和一键复制全部。\n\n### 改进\n- 补齐阅读、下载、资料、音声字幕与弹幕等页面的文本翻译，已命中词包的内容直接使用译名，编号、链接、密码和账号保持原文。\n- 屏蔽预设区分普通规则与扩大范围规则，支持分别编辑和删除，减少歧义词造成的误判。\n- 次元茶馆与 Literotica Audio 站内使用文字列表，搜索与筛选结果保持一致；主页和域页继续使用卡片。\n- 无封面作品使用手柄、耳机、书本等内容图标，退出账号时显示处理进度并防止重复点击。\n- 播放支持原站返回的新 CDN 地址，减少站点更换播放域名或表单参数造成的失效。\n\n### 修复\n- EH 联想支持本地词库原词、译名及简繁输入匹配。\n- 修复结构化标签缓存与详情屏蔽遗漏，统一屏蔽提示并补齐页面临时显隐入口。\n- 详情顶部标题与副标题完整换行，避免长译文被行数限制截断。\n- 修复次元茶馆回复获取分享链接时提示站点表单地址无效的问题。\n- 修复部分站点表单、分页与跳转地址变化后无法继续浏览的问题。\n\n## English\n\n### New\n- Mobile game resources now show sharing links, access codes, and archive passwords in a dialog, with individual and copy-all actions.\n\n### Improvements\n- Expanded text translation across reading, downloads, metadata, voice subtitles, and live comments. Dictionary matches use their translations directly, while IDs, links, passwords, and accounts remain unchanged.\n- Blocking presets now separate standard and expanded rules, with independent editing and deletion to reduce ambiguous matches.\n- Cycg and Literotica Audio now use text lists within the site, including search and filtered results; Home and domain pages retain cards.\n- Works without covers use content icons such as gamepads, headphones, and books. Signing out shows progress and prevents repeated taps.\n- Playback accepts new CDN addresses returned by sites, reducing failures when playback domains or form parameters change.\n\n### Fixes\n- EH suggestions now match local original names, translations, and simplified or traditional Chinese input.\n- Fixed lost structured tags in cached lists and missing detail filtering, with consistent notices and temporary visibility controls.\n- Detail titles and subtitles wrap fully, avoiding line limits that cut off longer translations.\n- Fixed the invalid site form address error when replying to retrieve sharing links on Cycg.\n- Fixed browsing failures caused by changes to site forms, pagination, and redirect addresses.\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.13.5",
-      "name": "HentaiPark v0.13.5",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-13",
-      "published_at": "2026-11-13T01:01:31Z",
-      "body": "## 中文\n\n### 修复\n- 修复部分站点退出登录后仍保留登录状态、刷新后重新显示已登录的问题。\n- 修复退出登录依赖原站联网验证，导致网络异常或网页验证时无法正常完成退出的问题。\n- 修复后台浏览器验证过早停止重试，导致次元茶馆等站点登录或内容读取失败的问题。\n\n## English\n\n### Fixes\n- Fixed some sites retaining their login session after signing out and showing the account as signed in again after refreshing.\n- Fixed sign-out depending on an online account check, which could prevent completion during network failures or browser verification.\n- Fixed background browser verification stopping retries too early, causing sign-in or content loading to fail on Cycg and other sites.\n",
       "ipas": []
     }
   ],
