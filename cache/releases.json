@@ -3085,12 +3085,12 @@
   "laincat/Nekularity": [
     {
       "tag": "v0.5.0",
-      "name": "v0.5.0",
+      "name": "0.5.0 — 新界面的正式版",
       "pre": false,
       "draft": false,
       "date": "2026-12-07",
       "published_at": "2026-12-07T14:43:29Z",
-      "body": "**Full Changelog**: https://github.com/laincat/Nekularity/compare/v0.4.11...v0.5.0",
+      "body": "**0.5.0 是新的稳定版，取代 `v0.4.11`。** 这一版就是此前在 nightly 通道试过的 `0.5.0-beta.2`，去掉预发布后缀、从同一棵树重新构建，构建号仍是 `35`。\n\n## 这一版改了什么\n\n- **界面整体重写**：阅读页按可用宽度自适应（手机单栏、平板与分屏双栏），媒体库与设置页重做，没有主题记录时默认暗色。\n- **加载 / 空 / 失败 / 离线四种状态共用一套组件**，四个页面不再各写一套提示。\n- **备份变成独立页面**：先给计划，再显示正在执行的步骤，失败时列出具体是哪些源失败。\n- **设置 → 外观**绑定读者真正选过的值；没选过显示「跟随系统」，不替用户写入默认值，界面仍默认暗色。\n- **阅读位置**：已下载的章节直接从归档出页，不再走网络；段落与首页位置在阅读导航之间保留。\n- **源 API 级别对齐桌面端 `1.16.0`**。\n- 发现页与媒体库展示源封面和归档预览，不改动阅读进度；新增源时预填项目自带的漫画索引。\n- 关闭字幕后不再残留原生字幕辅助文本；导入结果与它取代的状态分开命名。\n- 播放引擎跟 `AetherEngine` 上游 `main`（FFmpegBuild 4.0.0）。\n\n## 已经过了的\n\n发布 CI 在标签 `v0.5.0`（提交 `b7a15d2`）上跑的完整作业：\n\n- Kit 单测：Swift Testing **589 tests / 102 suites** 通过，XCTest 部分 **34 tests，0 失败**\n- Magpie 回环 HTTP 验收（7 项，真实 HTTP，无账号）\n- 文档配对与 Swift 语法检查\n- 设备构建（Release、`iphoneos`、无签名）与 ATS 校验\n- 界面测试 target 编译通过（模拟器 + Xcode 27.2）\n\n界面用例最近一次真实运行在 `8c9011d`（定向 `ZZFirstLaunchAppearanceTests`，1/1 通过）。`0.5.0-beta.2` 那棵树（`6325a54`）的 CI 同样全绿，但没有跑界面用例；这一版从同一棵树重出，唯一差别是版本字符串。\n\n**这些是单测和模拟器证据，不是真机证据。**\n\n## 还没有验证，真机上请重点看\n\n- 签名安装、首次启动，以及从 `0.4.11` 覆盖升级\n- 后台与锁屏播放、画中画（模拟器里 `isPictureInPictureSupported` 恒为 false，PiP 只能在真机验）\n- 字幕在 AirPlay / 外接显示器上的呈现\n- 实际扬声器出声（CI 夹具没有音轨）\n- 下载 Live Activity 在锁屏与灵动岛上的呈现、通知授权后的送达\n- VoiceOver、动态字体大字号、减少动态效果\n- 标准 AI 与 Magpie 真实供应商、Jellyfin / Emby / Plex 等真实服务器\n\n完整清单见仓库里的 `docs/UNVERIFIED.md`。\n\n关于冷启动续读：会话里提到的 `632 → 159 ms` 是 **Nekophage（macOS）** 的实测数字，本仓库这一版没有对应的计时数据，不套用。\n\n## 安装、升级与回退\n\n未签名 IPA，需用 SideStore / AltStore / LiveContainer 之类的工具签名后安装。已装 `0.4.11` 的设备可直接覆盖升级。\n\n- **nightly 轨道保留**：`0.5.0-beta.2`（构建 35）仍在，未关闭。\n- **回退**：装回 [`v0.4.11`（构建 33）](https://github.com/laincat/Nekularity/releases/tag/v0.4.11)。这一版没有改动存储格式（只新增了外观与主题相关的偏好键），降级不会丢书架、下载或阅读进度。\n- 从 `0.5.0-beta.2` 升上来的设备：两个包的构建号都是 `35`，个别客户端可能按构建号判重而提示「已是最新」。遇到这种情况删掉旧包重装，或从源的稳定轨道重新安装即可。\n\n本版 Info.plist：`0.5.0`（build `35`），最低 iOS 26.0，Bundle ID `com.laincat.nekularity`。\n",
       "ipas": [
         {
           "name": "Nekularity.ipa",
