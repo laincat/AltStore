@@ -16303,6 +16303,26 @@
   ],
   "LinkPass888/Kazumi-Swift": [
     {
+      "tag": "v3.1.8",
+      "name": "v3.1.8",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T16:28:35Z",
+      "body": "\n### 优化\n\n- 番剧条目加速设为「镜像」时，详情、关联、角色、制作人员、剧集与日历等公开接口也改走镜像，不再只有热门与季度榜单走镜像；带登录状态的请求和镜像端要求应用签名的搜索、评论接口保持直连（[#52](https://github.com/LinkPass888/Kazumi-Swift/issues/52)）\n- 详情页保存封面时跟随「图片加速」设置，与列表、详情页的封面加载走同一条网络设置\n- 播放器进度条新增已缓冲区间，显示在轨道底色和已播放部分之间\n- 全屏顶栏在标题上方显示当前时间；标题过长时先截断，集数始终保留\n\n### 修复\n\n- 修复点击时容易误触拖动：点按不再被拖动抢走，拖动松手也不再补一次点击；加 24pt 方向锁定，斜向拖动不触发调节，起手那段距离不计入进度、亮度与音量，不足 1 秒的调整不提交\n- 修复拖动进度时进度条与时间标签不同步，以及进度条两端和 AniSkip 标记露角的问题\n\n### 已知问题\n\n- 番剧详情页的侧滑退出无法打断。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n\n**安装：** 在 AltStore / SideStore / Feather 中添加软件源 `https://linkpass888.github.io/Sideload/source.json`，即可直接安装与更新，无需手动下载 IPA。入口页 <https://linkpass888.github.io/Sideload/>\n\n**交流群：** <https://t.me/kazumiswift>\n\n",
+      "ipas": [
+        {
+          "name": "Kazumi_ios_v3.1.8_no_sign.ipa",
+          "size": 21469654,
+          "url": "https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.1.8/Kazumi_ios_v3.1.8_no_sign.ipa",
+          "id": 846412018,
+          "updated_at": "2026-12-07T16:28:35Z",
+          "digest": "sha256:340e5e172f06790e5670770d9e8633f9a01d07220bb4360af494cc648e47813c",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v3.1.7",
       "name": "v3.1.7",
       "pre": false,

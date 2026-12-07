@@ -49,7 +49,7 @@
 | Iridium | 0.2.0 | 无 | 无预发布 |
 | iTorrent | 2.3.0 | v1.9-pre (2023-12-12) | 不收：未启用 nightly 轨道 |
 | Kazumi | 2.4.9 | 无 | 无预发布 |
-| Kazumi-Swift | 3.1.7 | 无 | 无预发布 |
+| Kazumi-Swift | 3.1.8 | 无 | 无预发布 |
 | KMusic | 2.3.0 | 无 | 无预发布 |
 | Kumone | 0.3.38 | 无 | 无预发布 |
 | LightNovelShelf | 1.13.3 | 无 | 无预发布 |
