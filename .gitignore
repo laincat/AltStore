@@ -9,10 +9,6 @@ __pycache__/
 .cnbcred*
 *.credential
 
-# 本机上游轮询的状态与锁（只在一台电脑上有效）
-.upstream-watch.json
-.upstream-watch.dispatched
-.upstream-watch.lock
 node_modules/
 .wrangler/
 watch/login.log
