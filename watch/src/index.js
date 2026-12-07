@@ -3,6 +3,7 @@
 // signature in KV so a repeated run costs nothing.
 
 const GITHUB = "https://api.github.com";
+let SUBREQUESTS = 0;
 const CONCURRENCY = 8;
 
 const TARGETS = [
@@ -41,6 +42,7 @@ function headers(env) {
 }
 
 async function get(url, env, init = {}) {
+  SUBREQUESTS += 1;
   const response = await fetch(url, { ...init, headers: { ...headers(env), ...init.headers } });
   if (!response.ok) throw new Error(`${response.status} ${url}`);
   return response;
@@ -83,23 +85,41 @@ function catalogTags(catalog) {
   return tags;
 }
 
+// Free Workers allow 50 subrequests per invocation, so releases are read in batches
+// through one GraphQL query per chunk instead of one request per repository.
+const BATCH = 20;
+const GRAPHQL = "https://api.github.com/graphql";
+
+async function batchReleases(repos, env) {
+  const fields = repos.map((repo, index) => {
+    const [owner, name] = repo.split("/");
+    return `r${index}: repository(owner: ${JSON.stringify(owner)}, name: ${JSON.stringify(name)})` +
+      ` { releases(first: 3, orderBy: {field: CREATED_AT, direction: DESC})` +
+      ` { nodes { tagName isDraft releaseAssets(first: 15) { nodes { name } } } } }`;
+  });
+  const response = await json(GRAPHQL, env, {
+    method: "POST",
+    body: JSON.stringify({ query: `query { ${fields.join(" ")} }` }),
+  });
+  const out = {};
+  repos.forEach((repo, index) => {
+    const node = response.data?.[`r${index}`];
+    const release = (node?.releases?.nodes || [])
+      .filter((item) => !item.isDraft && versionLike(item.tagName))
+      .find((item) => (item.releaseAssets?.nodes || []).some((asset) => asset.name.toLowerCase().endsWith(".ipa")));
+    out[repo] = release ? release.tagName : null;
+  });
+  return out;
+}
+
 async function catalogSignature(target, env) {
   const catalog = await json(target.catalog, env);
   const known = catalogTags(catalog);
-  const upstream = await mapLimit([...known.keys()], CONCURRENCY, async (repo) => {
-    try {
-      const releases = await json(`${GITHUB}/repos/${repo}/releases?per_page=5`, env);
-      const release = (releases || [])
-        .filter((item) => !item.draft)
-        // Rolling channel tags such as "nightly" never become the stable entry this
-        // catalog tracks, so only version-like tags count.
-        .filter((item) => versionLike(item.tag_name))
-        .find(hasIpa);
-      return release ? release.tag_name : null;
-    } catch (error) {
-      return null;
-    }
-  });
+  const repos = [...known.keys()];
+  const chunks = [];
+  for (let index = 0; index < repos.length; index += BATCH) chunks.push(repos.slice(index, index + BATCH));
+  const upstream = {};
+  for (const chunk of chunks) Object.assign(upstream, await batchReleases(chunk, env));
   const pending = Object.entries(upstream)
     .filter(([repo, tag]) => tag && tag !== known.get(repo))
     .map(([repo, tag]) => `${repo} ${known.get(repo)} -> ${tag}`);
@@ -107,11 +127,14 @@ async function catalogSignature(target, env) {
 }
 
 function urlsFrom(target, text) {
-  const urls = [...new Set((text.match(/https:\/\/[^"'\s\\]+/g) || []).filter((url) => /\.(txt|json|gz|conf|yaml|yml|list|dat|csv)$/i.test(url)))];
-  return urls.slice(0, 40);
+  // Extensionless feeds (cloudflare/ips-v4, telegram CIDR) matter as much as the
+  // .txt/.json ones, so keep any https URL and only bound the count.
+  const urls = [...new Set(text.match(/https:\/\/[^"'\s\\]+/g) || [])];
+  return urls.slice(0, 12);
 }
 
 async function probe(url) {
+  SUBREQUESTS += 1;
   const response = await fetch(url, {
     method: "HEAD",
     headers: { "user-agent": "altstore-upstream-watch", "accept-encoding": "identity" },
@@ -149,9 +172,11 @@ async function busy(target, env) {
 }
 
 async function dispatch(target, env) {
-  await get(`${GITHUB}/repos/${target.repo}/actions/workflows/${target.workflow}/dispatches`, env, {
+  // Every watched workflow listens on repository_dispatch; the workflow_dispatch
+  // endpoint takes inputs instead of an event type and would reject this payload.
+  await get(`${GITHUB}/repos/${target.repo}/dispatches`, env, {
     method: "POST",
-    body: JSON.stringify({ ref: "main", event_type: "upstream-release" }),
+    body: JSON.stringify({ event_type: "upstream-release" }),
   });
 }
 
@@ -187,13 +212,15 @@ export async function checkTarget(target, env, log = console) {
 export async function check(env, log = console) {
   const results = [];
   for (const target of TARGETS) {
+    const before = SUBREQUESTS;
     try {
-      results.push(await checkTarget(target, env, log));
+      const result = await checkTarget(target, env, log);
+      results.push({ ...result, subrequests: SUBREQUESTS - before });
     } catch (error) {
-      results.push({ target: target.id, error: error.message });
+      results.push({ target: target.id, error: error.message, subrequests: SUBREQUESTS - before });
     }
   }
-  return results;
+  return { total: SUBREQUESTS, results };
 }
 
 export default {
