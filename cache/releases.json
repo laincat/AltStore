@@ -1519,6 +1519,26 @@
   ],
   "Xanerix/guoapp": [
     {
+      "tag": "app-pre-release",
+      "name": "小果影视 2.0.7+119 每夜测试版（20261207）",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T17:48:08Z",
+      "body": "相对正式版 `app-v2.0.6-118` 的近期提交：\n\n- ed104a3 feat(module): 新增模块 API v2 双档动态域名与全版本重定向校验\n- 692288c docs(changelog): 红果剧集下架提示已通过实机验证\n- 261c817 fix(source): 红果剧集下架时提示已下架或不存在\n- b3216f3 fix(player): 隐藏 Windows 端无效的后台播放开关\n- 46d525f feat(player): 新增退出播放页后继续播放开关与主界面迷你控制条（#329）\n- 40d1b89 fix(network): 完善 DoH 兜底触发条件与 IP 备选端点，修复 Windows DNS 返回 NODATA 时设备注册失败（#331）\n- a64d2d3 fix(player,network): 修复 Windows 切集卡帧闪退、移动端网络卡死转圈及 iOS 画中画误弹（#336）\n- 853e67c perf(player): 优化移动端播放与待机功耗，启用 Android 原生 SurfaceView 直通输出（#328）\n- 2dec26a feat(player): 本地已下载剧集切集复用预加载与无缝续播队列（#323）\n- 6e7ee56 feat(users): 取消多用户前置管理员密码限制并允许按需设密\n- 9cde6e2 feat(privacy): 新增用户级无痕浏览模式并阻止数据与缓存落盘（#311）\n- 6a56e0e build(linux): 默认下载校验 mpv 0.42.0 预编译依赖包并精简工作流依赖\n- 2149ed3 fix(linux): 升级自包含 libmpv 0.42.0 并修复 AppImage 依赖冲突、X11 EGL、音频与退出崩溃（#271）\n- 1a8ec66 fix(release): 增强 iOS 侧载更新源跨工具兼容性并补充 SHA-256 校验（#330）\n- b83ecd4 build(apple): 默认下载校验 mpv 0.42.0 三端预编译依赖包\n- c74dd9e fix(player): 修复 iOS PiP 更新节流、mpv 队列切集竞态、macOS 退出兜底与 Windows 下载父目录校验（#332）\n- e55ae6e fix(covers): 清理夹带工作流、还原版本号并优化单字节 XOR 封面解密（#325）\n- 13df39d fix(follow): 修复系列目录基线传播、目录归一化校验与代表季元数据合并优先级（#319）\n- 5f5e9ec test(storage): 验证 WebDAV 快照在存储格式迁移后可恢复\n- 43a0bb9 fix(danmaku): 整合本地视频在线弹幕与离线缓存\n- bf83e63 build(apple): 升级 mpv 至 0.42.0 并统一原生依赖构建\n- 512358a fix(ios): 修复画中画连播控件闪现和 mpv 提前入队\n- 86ec3c7 fix(ios): 修复画中画进度同步与换集\n- 5ba95c5 fix(preload): 按站源返回的限流时间重试预加载\n- 21cbf25 fix(backup): 统一备份开关字段并恢复历史标签页设置\n- 54fb302 fix(storage): 迁移旧快照时保留自动导出设置\n- 0dd0e55 fix(storage): 将收藏列表与追剧状态作为一条记录原子保存\n- 9198087 fix(downloads): 在移动转换视频前持久化输出路径\n- c874623 fix(downloads): 修复下载目录检查失败时的无限重试\n- 23f251d fix(macos): 修复播放中退出应用时的播放器释放顺序\n\n由 `pre-release` 分支每日自动构建的滚动测试版（版本基线 2.0.7+119，日期 20261207，提交 `ed104a3`）。\n与正式版使用相同包名和签名证书，可直接覆盖正式版或旧测试版安装；若需回退到低构建号正式版请先卸载或等待下一个正式版发布。\n安装包内置红果站源，其余站源在 设置 › 站源 › 模块管理 的模块商店安装。\n\nAndroid：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：适用于较老的安卓设备，电视推荐使用此版本\n- *-x86_64.apk：适用于模拟器\n\niOS：\n- *-ios-unsigned.ipa：未签名 IPA，可用相关工具安装\n- AltStore / SideStore 更新源：https://github.com/Xanerix/guoapp/releas",
+      "ipas": [
+        {
+          "name": "guoapp-2.0.7+119-pre.20261207.ed104a3-ios-unsigned.ipa",
+          "size": 54973777,
+          "url": "https://github.com/Xanerix/guoapp/releases/download/app-pre-release/guoapp-2.0.7%2B119-pre.20261207.ed104a3-ios-unsigned.ipa",
+          "id": 845629218,
+          "updated_at": "2026-12-07T13:13:24Z",
+          "digest": "sha256:6f3ea3970f4ef01f681e88a693bbce69d735bdbdc302684400fc9d2ceae9eb84",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "linux-native-deps",
       "name": "Linux 构建依赖镜像",
       "pre": true,
@@ -1527,26 +1547,6 @@
       "published_at": "2026-12-06T10:58:45Z",
       "body": "Linux 构建用的原生依赖镜像，不是应用发布。",
       "ipas": []
-    },
-    {
-      "tag": "app-pre-release",
-      "name": "小果影视 2.0.7+119 每夜测试版（20261206）",
-      "pre": true,
-      "draft": false,
-      "date": "2026-12-02",
-      "published_at": "2026-12-02T17:48:08Z",
-      "body": "相对正式版 `app-v2.0.6-118` 的近期提交：\n\n- b83ecd4 build(apple): 默认下载校验 mpv 0.42.0 三端预编译依赖包\n- c74dd9e fix(player): 修复 iOS PiP 更新节流、mpv 队列切集竞态、macOS 退出兜底与 Windows 下载父目录校验（#332）\n- e55ae6e fix(covers): 清理夹带工作流、还原版本号并优化单字节 XOR 封面解密（#325）\n- 13df39d fix(follow): 修复系列目录基线传播、目录归一化校验与代表季元数据合并优先级（#319）\n- 5f5e9ec test(storage): 验证 WebDAV 快照在存储格式迁移后可恢复\n- 43a0bb9 fix(danmaku): 整合本地视频在线弹幕与离线缓存\n- bf83e63 build(apple): 升级 mpv 至 0.42.0 并统一原生依赖构建\n- 512358a fix(ios): 修复画中画连播控件闪现和 mpv 提前入队\n- 86ec3c7 fix(ios): 修复画中画进度同步与换集\n- 5ba95c5 fix(preload): 按站源返回的限流时间重试预加载\n- 21cbf25 fix(backup): 统一备份开关字段并恢复历史标签页设置\n- 54fb302 fix(storage): 迁移旧快照时保留自动导出设置\n- 0dd0e55 fix(storage): 将收藏列表与追剧状态作为一条记录原子保存\n- 9198087 fix(downloads): 在移动转换视频前持久化输出路径\n- c874623 fix(downloads): 修复下载目录检查失败时的无限重试\n- 23f251d fix(macos): 修复播放中退出应用时的播放器释放顺序\n- ec6cbdd Add GitHub Actions workflow for building debug APK\n- 1f52c52 fix(covers): 新增封面单字节 XOR 解密分支\n- d5bc4b4 feat(release): 新增 AltStore / SideStore 更新源（#317）\n- 65e37ea feat(follow): 追剧页支持同系列多季聚合及封面右下角季数角标\n- 674ebe7 feat(release): 新增 pre-release 每日全平台测试版构建与更新镜像加速下载（#300、#315）\n- 70c0876 fix(windows): 修复播放页退出全屏画面残留重叠与快速切全屏后单击暂停失灵（#314）\n- ad89b5e fix(player): 新增 HLS 插播广告过滤开关并防护播放进度异常归零（#312）\n- dbba40f fix(player): 调整桌面与平板播放页加载及错误遮罩层级避免遮挡播控栏（#301）\n- d63e83e feat(modules): 宿主新增批量重定向解析与 fetch 最终地址字段\n- e6954e4 fix(player): 修复 Android ExoPlayer 默认硬解黑屏与回退 mpv 漏判问题\n- 6cf9e52 fix(downloads): 修复已完成剧集占用下载队列上限并优化下载索引存储（#303）\n- fce6ac0 feat(windows): 新增小窗鼠标穿透、任务栏托盘菜单与首次提示通知并升至 2.0.7+119\n\n由 `pre-release` 分支每日自动构建的滚动测试版（版本基线 2.0.7+119，日期 20261206，提交 `b83ecd4`）。\n与正式版使用相同包名和签名证书，可直接覆盖正式版或旧测试版安装；若需回退到低构建号正式版请先卸载或等待下一个正式版发布。\n安装包内置红果站源，其余站源在 设置 › 站源 › 模块管理 的模块商店安装。\n\nAndroid：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：适用于较老的安卓设备，电视推荐使用此版本\n- *-x86_64.apk：适用于模拟器\n\niOS：\n- *-ios-unsigned.ipa：未签名 IPA，可用相关工具安装\n- AltStore / SideStore 更新源：https://github.com/Xanerix/guoapp/releases/download/app-pre-release/altstore.json\n\nWindows：\n- *-windows-x64-setup.exe：安装包，默认安装到当前用户，无需管理员权限；安装时可改为所有用户\n- *-windows-x64.zip：便携版，解压后运行",
-      "ipas": [
-        {
-          "name": "guoapp-2.0.7+119-pre.20261206.b83ecd4-ios-unsigned.ipa",
-          "size": 54839258,
-          "url": "https://github.com/Xanerix/guoapp/releases/download/app-pre-release/guoapp-2.0.7%2B119-pre.20261206.b83ecd4-ios-unsigned.ipa",
-          "id": 839374242,
-          "updated_at": "2026-12-06T03:50:58Z",
-          "digest": "sha256:f95811f049a8d19ddb0198f69b7a7a104d665fb907b38db98b047cede2050bb1",
-          "state": "uploaded"
-        }
-      ]
     },
     {
       "tag": "app-v2.0.6-118",
