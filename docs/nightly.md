@@ -63,7 +63,7 @@
 | MoviePilot | 2.1.2 | 无 | 无预发布 |
 | MoviePilotLite | 1.3.3 | 无 | 无预发布 |
 | Musly | 2.0.3 | v1.0.0 (2026-01-01) | 不收：该预发布没有 iOS 包 |
-| Nekularity | 0.4.11 | v0.5.0-beta.1 (2026-12-07) | 不收：未启用 nightly 轨道 |
+| Nekularity | 0.4.11 | v0.5.0-beta.1 (2026-12-07) | 收录（nightly 轨道） |
 | One | 1.7.2 | 无 | 无预发布 |
 | Opaline | 1.12.0 | 无 | 无预发布 |
 | OpenParsec | 2.0.0 | nightly (2026-12-05) | 不收：未启用 nightly 轨道 |
