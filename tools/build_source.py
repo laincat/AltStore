@@ -100,6 +100,11 @@ BASE_APPS = [
     {
         "repo": "laincat/Nekularity",
         "asset": lambda n: n == "Nekularity.ipa",
+        # 界面重写（0.5.0）先以 v0.5.0-beta.x 预发布给真机试，正式版仍旧发 stable。
+        # 同 Animeko：开了 nightly 后扁平 versions[0] 会变成预发布，
+        # LiveContainer 直接装它；SideStore 侧 stable 轨道仍是 0.4.11，
+        # beta 要用户自己开 Beta Testing 开关。
+        "nightly": True,
         "name": "Nekularity",
         "developerName": "laincat",
         "subtitle": "漫画阅读与源管理",
