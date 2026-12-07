@@ -8,3 +8,8 @@ __pycache__/
 # 绝不入库的凭据文件（历史上踩过：git add -A 把 token 一起提交了）
 .cnbcred*
 *.credential
+
+# 本机上游轮询的状态与锁（只在一台电脑上有效）
+.upstream-watch.json
+.upstream-watch.dispatched
+.upstream-watch.lock

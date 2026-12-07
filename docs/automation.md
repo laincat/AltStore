@@ -27,7 +27,13 @@
 
 所以现实可行的就是短间隔轮询。按官方文档，定时任务最短只能 5 分钟一次，且负载高时会被延迟、甚至丢弃排队中的任务（整点前后最严重，所以这里错开了整点）。对轮询来说偶尔丢一轮无所谓，下一轮会补上。
 
-真想要「秒级」的话，工作流已经留了 `repository_dispatch` 入口（事件类型 `upstream-release`）：用 Cloudflare Workers 的 1 分钟定时之类去轮询上游 release，命中就打一次这个接口即可。
+真想要「秒级」的话，工作流已经留了 `repository_dispatch` 入口（事件类型 `upstream-release`）。现在用一台常开的电脑补这块延迟：`tools/watch_upstreams.py` 每 **15 分钟**读一次每个上游的最新发布标签（每个仓库 1 次 API 调用，79 个上游约 8 秒），**只有标签真的变了才** `gh workflow run` 触发一次。
+
+- 去重：已有运行在排队/进行中、或 10 分钟内刚触发过，就跳过，不会堆出一串运行。
+- 额度：每轮 79 次调用，约 4 轮/小时 ≈ 320 次/小时，远低于已登录账号 5000 次/小时的限制；工作流本身用的是 `GITHUB_TOKEN`，公开仓库 Actions 不计分钟。
+- 凭据：直接复用本机 `gh` 的登录态，不新增令牌，也不写任何密钥文件；缓存状态在 gitignored 的 `.upstream-watch.json`。
+- 关掉：`Unregister-ScheduledTask -TaskName AltStore-UpstreamWatch`（Windows 计划任务，每 15 分钟一次）。
+- cron 仍然保留作为兜底：电脑关机或脚本没跑时，整点那轮照样会把版本补上，不会漏。
 
 > 为什么不用 cnb.cool 自带的定时构建：CNB 免费额度只有 160 核时/月，且构建前要预冻结 5 分钟（0.08 核时），额度见底时**所有构建**都会在 Prepare 阶段失败（2026-09 就被 `laincat/Rules` 一个仓库烧光了）。GitHub 公开仓库的 Actions 分钟数免费不限量，且 runner 原生直连 GitHub Release，不需要任何镜像代理。
 
