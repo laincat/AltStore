@@ -111,6 +111,26 @@
       "ipas": []
     },
     {
+      "tag": "test-pre",
+      "name": "HGhubX Test Preview (44da19c)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T17:15:04Z",
+      "body": "# HGhubX Test Preview\n\n基于 `main`（`efe8353`）自动合成的全平台预览构建（更新时间：`2026-12-07T16:57:20Z`，测试提交：`44da19c`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（1）\n1. #574 fix(source,ui): fix browser-mode challenge subframes and use compact themed verification dialogs（@zxsos，`d27063c`）\n",
+      "ipas": [
+        {
+          "name": "HGhubX_3.6.2_ios.ipa",
+          "size": 6743287,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.6.2_ios.ipa",
+          "id": 846589811,
+          "updated_at": "2026-12-07T17:15:01Z",
+          "digest": "sha256:0e63a01b53283d3243c68c244a8de4f422c25a60db35d53e31387c32c91dedd4",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v3.5.7",
       "name": "v3.5.7",
       "pre": false,
@@ -289,26 +309,6 @@
       "published_at": "2026-12-01T03:47:31Z",
       "body": "# HGhubX TV tv-v3.3.0\n\n这次 Android TV 更新精简了导入、设置和应用内更新提示，并修正已安装视频源的测试结果。\n\n## 新增与优化\n1. **导入与设置文案精简（#352）**：「导入视频源」去掉重复标题，保留「试用离线示例源」按钮。「设置 → 播放偏好」的「OLED 防烧屏」去掉副标题，待机保护行为不变；「画面边距」中的「使用系统字体」仅说明开启后的效果。\n2. **应用内更新提示更简洁（#352）**：「设置 → 关于」不再展示无操作时的说明卡片，仍显示检查状态、下载进度、安装提示和错误。更新包完整性验证及覆盖安装流程不变。\n\n## 修复\n1. **单个视频源的测试结果更准确（#348）**：「设置 → 视频源 → 测试」按被测试视频源自身的配置检测，不借用当前线路或登录会话。返回格式缺少条目列表时显示测试失败，不再误报通过。\n\n## 安装与兼容提示\n- Android TV 按 ABI 提供 `HGhubX-TV_3.3.0_arm64.apk`、`HGhubX-TV_3.3.0_arm.apk`、`HGhubX-TV_3.3.0_x86_64.apk`，应用包名为 `com.hghubx.tv`，`versionCode=3003000`。\n- 沿用与现有 TV 版相同的签名证书。从 `tv-v3.2.1` 选择匹配设备架构的 APK 覆盖安装即可，保留已导入的视频源、本机片库、收藏、观看记录、启动 PIN 与偏好设置。\n\n## 致谢\n- 感谢 @zxsos，以及视频源管理建议反馈者 `enjue`。\n\n## 验证\n- [主线 TV CI #46520431871](https://github.com/zxsos/HGhubX/actions/runs/46520431871)：TV 前端构建与浏览器遥控器验收通过。\n- [TV 预览打包 #46512010307](https://github.com/zxsos/HGhubX/actions/runs/46512010307)：`arm`、`arm64`、`x86_64` 三种架构签名打包通过。以上为预览及自动化验证，未记录本轮电视实机回归。\n",
       "ipas": []
-    },
-    {
-      "tag": "v3.3.0",
-      "name": "v3.3.0",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-30",
-      "published_at": "2026-11-30T22:01:11Z",
-      "body": "# HGhubX v3.3.0\r\n\r\n本次更新把手机播放手势、视频源管理和设置界面整理到一起，并修复横屏错切、桌面切集及安卓返回问题。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版。\r\n\r\n## 新增与优化\r\n1. **手机播放手势（#358）**：双击画面左侧／右侧后退／前进 10 秒，双击中间暂停／播放。长按后左右滑动调节 1.5 至 3 倍速；滑入画面上方区域后松手即可锁定，松手前滑出则取消待锁定。顶部半透明倍速提示适配横竖屏，点按已锁定的倍速提示即可解锁。\r\n2. **播放控件闲置后先淡化、再隐藏（#353）**：在「设置 → 播放」可调整淡化透明度，全屏和非全屏均可使用。手机首页播放时，底栏与播放控件一起淡化和隐藏，轻点画面恢复；OLED 防烧屏仍保留静止待机时的暗屏保护。\r\n3. **视频源置顶、备注、分组和检测（#348）**：在「设置 → 视频源与连接 → 视频源」可置顶常用源、编辑备注或分组，也可以一键检测已安装的源并查看最近结果。\r\n4. **分类预览和横向视频卡片（#349、#356）**：预览数量和「更多」去向随视频源配置，保留既有分类布局与帖子入口。横向卡片补回播放量并区分连载与完结；帖子列表移除与图文无关的分栏和重复的小标题。\r\n5. **设置整理与反馈入口（#352、#359、#360）**：设置按用途重新分组，「启动时打开的页面」归入「通用」。统一设置弹窗、搜索栏和常用操作样式；首页「导入视频源」和「关于 HGhubX」可加入 TG 反馈群，导入页另提供项目 GitHub Issues 入口。\r\n\r\n## 修复\r\n1. **横屏或进出全屏时误切到其他视频（#270、#337、#350）**：手动切换全屏或旋转屏幕后继续播放当前视频，不跳到列表中的其他条目。\r\n2. **桌面切集与切换视频混淆（#361）**：开启「上下划切集」时，底栏按钮、右侧箭头、方向键和滚轮按实际选集顺序切换；选集尚未取得时留在当前视频，不跳到下一部。\r\n3. **安卓子页的系统返回误退到桌面（#361）**：系统重建应用窗口后，从设置等子页使用系统左缘滑动或三键返回，回到上一层而不是直接退到桌面。\r\n4. **自定义镜像输入错误与更新弹窗排版（#360）**：错误地址在输入框下方提示；更新弹窗按标题、段落和列表展示发布说明。\r\n\r\n## 安装与兼容提示\r\n- Windows 提供 NSIS 安装包和便携压缩包；macOS 提供 Universal DMG；Linux 提供 amd64 `.deb` 与 x86_64 `.rpm`。\r\n- Android 提供按 `arm64`、`arm`、`x86_64` 分包的签名 APK，`versionCode=3003000`。从标准版 `v3.2.1` 使用同签名的标准版包直接覆盖升级，原有视频源、收藏、观看记录和设置保留；不需要先卸载。\r\n- iOS 的 IPA 需自行重签后侧载；HarmonyOS 的 HAP 未签名，需自行签名后安装。Android TV 独立发布，TV APK 不在本次标准版安装包中。\r\n\r\n## 致谢\r\n- 感谢代码贡献者 @zxsos、@makisekurisu-jp，以及问题反馈者 `enjue`、`fanwenwow-wow`、`leeikaros`、`SuperBlackWednesday`。\r\n\r\n## 验证\r\n- [整合预览标准版 CI #46508163493](https://github.com/zxsos/HGhubX/actions/runs/46508163493)：前端构建、Rust、浏览器冒烟及两组播放回归通过。\r\n- [桌面定向播放回归 #46507925809](https://github.com/zxsos/HGhubX/actions/runs/46507925809)：现有场景 1 项通过、0 项失败，覆盖开启切集时滚轮切集及关闭后底栏切换视频。\r\n- [整合预览打包 #46512004244](https://github.com/zxsos/HGhubX/actions/runs/46512004244)：Windows、macOS、Linux、Android、iOS 与 HarmonyOS 六个平台均构建通过。预览版 DEB 和三星手机 arm64 APK 已覆盖安装并校验。\r\n- [安卓修复预览打包 #46508145220](https://github.com/zxsos/HGhubX/actions/runs/46508145220)：Android 15 模拟器在冷启动及系统重建窗口后，真实左缘滑动和三键返回四组均通过。Android 12 用于",
-      "ipas": [
-        {
-          "name": "HGhubX_3.3.0_ios.ipa",
-          "size": 5341310,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.3.0/HGhubX_3.3.0_ios.ipa",
-          "id": 814631874,
-          "updated_at": "2026-11-30T22:01:10Z",
-          "digest": "sha256:599df37a0badb31ae0398d97dafe543e3270047deeed0b430146320b3cef343a",
-          "state": "uploaded"
-        }
-      ]
     }
   ],
   "openAnimeFlow/AnimeFlow": [
