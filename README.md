@@ -50,7 +50,7 @@
 | GestaltX | `com.huami.gestultx` | 1.1.1 | iOS 26.0+ | 无 | [huami1314/GestaltX](https://github.com/huami1314/GestaltX) |
 | HentaiPark | `com.hentaipark.hentaiPark` | 0.15.6 | iOS 15.0+ | 无 | [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) |
 | HermesEnabler | `com.example.HermesEnabler` | 1.0 | iOS 17.0+ | 无 | [pookjw/HermesEnabler](https://github.com/pookjw/HermesEnabler) |
-| HGhubX | `com.hghubx.app` | 3.5.7 | iOS 15.0+ | 无 | [zxsos/HGhubX](https://github.com/zxsos/HGhubX) |
+| HGhubX | `com.hghubx.app` | 3.6.1 | iOS 15.0+ | 无 | [zxsos/HGhubX](https://github.com/zxsos/HGhubX) |
 | Husk | `com.husk.app` | 3.4 | iOS 15.5+ | 无 | [Leviidev/Husk](https://github.com/Leviidev/Husk) |
 | iDeck | `com.kuschqin.madeira.steamui` | 0.1.3 | iOS 26.0+ | 无 | [kuscholar/iDeck](https://github.com/kuscholar/iDeck) |
 | INSAV | `com.ios151.insav` | 1.3.1 | iOS 16.0+ | 无 | [ios151/Insav-releases](https://github.com/ios151/Insav-releases) |
@@ -99,7 +99,7 @@
 | Venera-SSR | `com.github.kiastr.venera-ssr` | 2.1.5 | iOS 14.0+ | 无 | [Kiastr/Venera-SSR](https://github.com/Kiastr/Venera-SSR) |
 | VeneraNext | `com.github.cyrilpeng.veneranext` | 1.19.0 | iOS 14.0+ | 无 | [CyrilPeng/Venera-Next](https://github.com/CyrilPeng/Venera-Next) |
 | VeneraX | `io.github.kyosee.venera` | 3.0.4 | iOS 15.1+ | 无 | [Kyosee/VeneraX](https://github.com/Kyosee/VeneraX) |
-| YouProEXTRA | `com.google.ios.youtube` | 21.47.6 | iOS 17.0+ | 无 | [mrdrvt99/YouProEXTRA](https://github.com/mrdrvt99/YouProEXTRA) |
+| YouProEXTRA | `com.google.ios.youtube` | 21.49.5 | iOS 17.0+ | 无 | [mrdrvt99/YouProEXTRA](https://github.com/mrdrvt99/YouProEXTRA) |
 | ZhihuMinusMinus | `com.huamurui.ZhihuMinusMinus` | 0.10.1 | iOS 16.4+ | 无 | [huamurui/zhihu-minus-minus](https://github.com/huamurui/zhihu-minus-minus) |
 | 大富翁4重制版 | `pro.areu.rich4` | 1.3.0 | iOS 15.0+ | 无 | [iam567/rich4-renew-app](https://github.com/iam567/rich4-renew-app) |
 | 真果鉴 | `com.yingshib.xg` | 2.0.6 | iOS 15.5+ | 无 | [Xanerix/guoapp](https://github.com/Xanerix/guoapp) |

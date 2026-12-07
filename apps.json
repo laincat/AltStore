@@ -1536,7 +1536,7 @@
       "developerName": "zxsos",
       "subtitle": "沉浸式竖屏播放",
       "localizedDescription": "第三方客户端（Rust + Tauri 2），沉浸式竖屏播放，界面采用 Fluent 设计。上游仅提供未签名的 iOS 安装包，需自行用 Apple ID 签名安装（TrollStore 可直接导入）。\n\n上游协议为 PolyForm Noncommercial 1.0.0，仅限个人学习与非商业用途，禁止商业使用。项目主页：https://github.com/zxsos/HGhubX",
-      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.5.7/src-tauri/icons/ios/AppIcon-512@2x.png",
+      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.6.1/src-tauri/icons/ios/AppIcon-512@2x.png",
       "tintColor": "#38BDF8",
       "category": "entertainment",
       "appPermissions": {
@@ -1548,41 +1548,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "3.5.7",
-              "date": "2026-12-06",
-              "publishedAt": "2026-12-06T17:36:13Z",
-              "buildVersion": "3.5.7",
-              "buildNumber": "3.5.7",
-              "localizedDescription": "HGhubX v3.5.7\n\n本版继 v3.5.5 后正式发布（v3.5.6 因 iOS 与 HarmonyOS 打包报错未对外发版），新增视频源插件异步执行、严格 HTTPS 子域通配符与白名单播放请求头，提供全端零权限无痕「浏览源站」兜底窗口，升级完整 Android Material Design 3 动态主题与 Windows NSIS 原地免卸载覆盖安装向导，并修复 iOS 取消静音被动暂停、浅色模式全黑界面系统栏图标发黑、收藏筛选乱序及 iOS/HarmonyOS 构建问题；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 tv-v3.5.1）。\n新增与优化\n1. 视频源插件异步方法、HTTPS 子域通配符与安全播放请求头（#517）：QuickJS 插件沙箱支持 async/Promise 方法在超时窗口内自动解析；manifest.network.origins 与 mediaOrigins 上限扩至 64 项并支持严格 https://*.<domain>.<tld> 通配符；PlayInfo.headers 支持白名单 Referer 与 User-Agent（剥离敏感凭据并在切线、切源时自动隔离）。\n2. 全端零权限无痕「浏览源站」独立窗口兜底（#523）：针对启用浏览器校验的源站，报错恢复操作栏与「设置 → 视频源」单源更多菜单新增「浏览源站」，在桌面端（Windows / macOS / Linux）与移动端（Android / iOS / HarmonyOS）应用内打开…",
-              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.5.7/HGhubX_3.5.7_ios.ipa",
-              "size": 6253778,
+              "version": "3.6.1",
+              "date": "2026-12-07",
+              "publishedAt": "2026-12-07T07:06:38Z",
+              "buildVersion": "3.6.1",
+              "buildNumber": "3.6.1",
+              "localizedDescription": "HGhubX v3.6.1\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），为 Android 标准版新增「界面风格」（Material 3 / 经典）实时切换，允许在原生 Material Design 3 与原版 iOS 视觉风格之间免重启自由切换（Android TV 维持 tv-v3.6.0，本次未发版）。\n新增与优化\n1. Android 端新增「界面风格」（Material 3 / 经典）实时切换（#561）：在「设置 → 通用 → 界面风格」中提供「Material 3」（默认）与「经典」两档即时切换，无需重启应用；切至「经典」后立即退回纯原版 iOS 视觉、配色、玻璃底栏、返回箭头、开关与加载动画，并自动收起 Material You 动态取色相关选项（原有动态取色、色彩风格与色彩标准偏好保留不删，切回「Material 3」时自动恢复）；选择「经典」后冷启动跳过 MD3 样式表、水波纹与壁纸取色加载，其他平台与 Android TV 不受影响。\n安装与兼容提示\n- Windows 提供支持原地免卸载升级的精装 NSIS 安装包与便携包（x64），保留既有应用内自动更新与本机数据；macOS 提供定制背景的 Universal DMG；Linux 提供 amd64.deb 与 x86_64.rpm。\n- Android 提供按 ABI 分包的签名 APK（versionCode=3006001），可从 v3.6.0/v3.5.x 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录；默认延续 Ma…",
+              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.1/HGhubX_3.6.1_ios.ipa",
+              "size": 6761737,
               "minOSVersion": "15.0",
-              "releaseTag": "v3.5.7",
-              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.5.7"
+              "releaseTag": "v3.6.1",
+              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.6.1"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "3.5.7",
-          "date": "2026-12-06",
-          "publishedAt": "2026-12-06T17:36:13Z",
-          "buildVersion": "3.5.7",
-          "buildNumber": "3.5.7",
-          "localizedDescription": "HGhubX v3.5.7\n\n本版继 v3.5.5 后正式发布（v3.5.6 因 iOS 与 HarmonyOS 打包报错未对外发版），新增视频源插件异步执行、严格 HTTPS 子域通配符与白名单播放请求头，提供全端零权限无痕「浏览源站」兜底窗口，升级完整 Android Material Design 3 动态主题与 Windows NSIS 原地免卸载覆盖安装向导，并修复 iOS 取消静音被动暂停、浅色模式全黑界面系统栏图标发黑、收藏筛选乱序及 iOS/HarmonyOS 构建问题；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 tv-v3.5.1）。\n新增与优化\n1. 视频源插件异步方法、HTTPS 子域通配符与安全播放请求头（#517）：QuickJS 插件沙箱支持 async/Promise 方法在超时窗口内自动解析；manifest.network.origins 与 mediaOrigins 上限扩至 64 项并支持严格 https://*.<domain>.<tld> 通配符；PlayInfo.headers 支持白名单 Referer 与 User-Agent（剥离敏感凭据并在切线、切源时自动隔离）。\n2. 全端零权限无痕「浏览源站」独立窗口兜底（#523）：针对启用浏览器校验的源站，报错恢复操作栏与「设置 → 视频源」单源更多菜单新增「浏览源站」，在桌面端（Windows / macOS / Linux）与移动端（Android / iOS / HarmonyOS）应用内打开…",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.5.7/HGhubX_3.5.7_ios.ipa",
-          "size": 6253778,
+          "version": "3.6.1",
+          "date": "2026-12-07",
+          "publishedAt": "2026-12-07T07:06:38Z",
+          "buildVersion": "3.6.1",
+          "buildNumber": "3.6.1",
+          "localizedDescription": "HGhubX v3.6.1\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），为 Android 标准版新增「界面风格」（Material 3 / 经典）实时切换，允许在原生 Material Design 3 与原版 iOS 视觉风格之间免重启自由切换（Android TV 维持 tv-v3.6.0，本次未发版）。\n新增与优化\n1. Android 端新增「界面风格」（Material 3 / 经典）实时切换（#561）：在「设置 → 通用 → 界面风格」中提供「Material 3」（默认）与「经典」两档即时切换，无需重启应用；切至「经典」后立即退回纯原版 iOS 视觉、配色、玻璃底栏、返回箭头、开关与加载动画，并自动收起 Material You 动态取色相关选项（原有动态取色、色彩风格与色彩标准偏好保留不删，切回「Material 3」时自动恢复）；选择「经典」后冷启动跳过 MD3 样式表、水波纹与壁纸取色加载，其他平台与 Android TV 不受影响。\n安装与兼容提示\n- Windows 提供支持原地免卸载升级的精装 NSIS 安装包与便携包（x64），保留既有应用内自动更新与本机数据；macOS 提供定制背景的 Universal DMG；Linux 提供 amd64.deb 与 x86_64.rpm。\n- Android 提供按 ABI 分包的签名 APK（versionCode=3006001），可从 v3.6.0/v3.5.x 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录；默认延续 Ma…",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.1/HGhubX_3.6.1_ios.ipa",
+          "size": 6761737,
           "minOSVersion": "15.0",
-          "releaseTag": "v3.5.7",
-          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.5.7"
+          "releaseTag": "v3.6.1",
+          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.6.1"
         }
       ],
-      "version": "3.5.7",
-      "versionDate": "2026-12-06",
-      "versionDescription": "HGhubX v3.5.7\n\n本版继 v3.5.5 后正式发布（v3.5.6 因 iOS 与 HarmonyOS 打包报错未对外发版），新增视频源插件异步执行、严格 HTTPS 子域通配符与白名单播放请求头，提供全端零权限无痕「浏览源站」兜底窗口，升级完整 Android Material Design 3 动态主题与 Windows NSIS 原地免卸载覆盖安装向导，并修复 iOS 取消静音被动暂停、浅色模式全黑界面系统栏图标发黑、收藏筛选乱序及 iOS/HarmonyOS 构建问题；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 tv-v3.5.1）。\n新增与优化\n1. 视频源插件异步方法、HTTPS 子域通配符与安全播放请求头（#517）：QuickJS 插件沙箱支持 async/Promise 方法在超时窗口内自动解析；manifest.network.origins 与 mediaOrigins 上限扩至 64 项并支持严格 https://*.<domain>.<tld> 通配符；PlayInfo.headers 支持白名单 Referer 与 User-Agent（剥离敏感凭据并在切线、切源时自动隔离）。\n2. 全端零权限无痕「浏览源站」独立窗口兜底（#523）：针对启用浏览器校验的源站，报错恢复操作栏与「设置 → 视频源」单源更多菜单新增「浏览源站」，在桌面端（Windows / macOS / Linux）与移动端（Android / iOS / HarmonyOS）应用内打开…",
-      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.5.7/HGhubX_3.5.7_ios.ipa",
-      "size": 6253778,
+      "version": "3.6.1",
+      "versionDate": "2026-12-07",
+      "versionDescription": "HGhubX v3.6.1\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），为 Android 标准版新增「界面风格」（Material 3 / 经典）实时切换，允许在原生 Material Design 3 与原版 iOS 视觉风格之间免重启自由切换（Android TV 维持 tv-v3.6.0，本次未发版）。\n新增与优化\n1. Android 端新增「界面风格」（Material 3 / 经典）实时切换（#561）：在「设置 → 通用 → 界面风格」中提供「Material 3」（默认）与「经典」两档即时切换，无需重启应用；切至「经典」后立即退回纯原版 iOS 视觉、配色、玻璃底栏、返回箭头、开关与加载动画，并自动收起 Material You 动态取色相关选项（原有动态取色、色彩风格与色彩标准偏好保留不删，切回「Material 3」时自动恢复）；选择「经典」后冷启动跳过 MD3 样式表、水波纹与壁纸取色加载，其他平台与 Android TV 不受影响。\n安装与兼容提示\n- Windows 提供支持原地免卸载升级的精装 NSIS 安装包与便携包（x64），保留既有应用内自动更新与本机数据；macOS 提供定制背景的 Universal DMG；Linux 提供 amd64.deb 与 x86_64.rpm。\n- Android 提供按 ABI 分包的签名 APK（versionCode=3006001），可从 v3.6.0/v3.5.x 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录；默认延续 Ma…",
+      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.1/HGhubX_3.6.1_ios.ipa",
+      "size": 6761737,
       "minOSVersion": "15.0"
     },
     {
@@ -3918,13 +3918,13 @@
           "releases": [
             {
               "version": "0.1.0",
-              "date": "2026-12-06",
-              "publishedAt": "2026-12-06T06:04:44Z",
-              "buildVersion": "108",
-              "buildNumber": "108",
-              "localizedDescription": "🧪 预发布 nightly（2026-12-06）\n\n* Support local device backend without Developer Disk Image on jailbroken iOS\n* Support unsandboxed background assertions and privileges on jailbroken iOS\n* Fix iOS build tags in computer package\n* Build and publish jailbreak iOS packages\n* Support accessibility on jailbroken iOS\n* Fix dynamic imports in Swiplet extension bundles\n* Fix CLI startup without Node.js and package resolution\n* Fix Android JavaScriptCore library linking on Linux\n* Fix vertical alignment of developer command blocks on iOS\n* Dynamically link iOS and Android dependencies and download APKs incrementally\n* Wait for npm package availability before publishing CLI\n* Fix mDNS discovery, driver lifecycle and CLI command hand…",
+              "date": "2026-12-07",
+              "publishedAt": "2026-12-07T10:51:27Z",
+              "buildVersion": "111",
+              "buildNumber": "111",
+              "localizedDescription": "🧪 预发布 nightly（2026-12-07）\n\n* Pre-authorize notifications on jailbroken iOS\n* Fix background assertion crash on iOS\n* Update README and deb metadata for jailbroken iOS\n* Refactor jailbroken iOS backend\n* Support jailbroken iOS down to 16.4\n* Add jailbroken iOS backend and deb packaging\n* Fix Bonjour advertisement disconnects\n* Fix tapping table cells on iOS\n* Fix iOS build tags in computer package\n* Fix dynamic imports in Swiplet extension bundles\n* Fix CLI startup without Node.js and package resolution\n* Fix Android JavaScriptCore library linking on Linux\n* Fix vertical alignment of developer command blocks on iOS\n* Dynamically link iOS and Android dependencies and download APKs incrementally\n* Wait for npm package av…",
               "downloadURL": "https://github.com/swipt-automation/swipt/releases/download/nightly/Swipt.ipa",
-              "size": 65676016,
+              "size": 65661138,
               "minOSVersion": "16.4",
               "releaseTag": "nightly",
               "source": "https://github.com/swipt-automation/swipt/releases/tag/nightly"
@@ -3935,23 +3935,23 @@
       "versions": [
         {
           "version": "0.1.0",
-          "date": "2026-12-06",
-          "publishedAt": "2026-12-06T06:04:44Z",
-          "buildVersion": "108",
-          "buildNumber": "108",
-          "localizedDescription": "🧪 预发布 nightly（2026-12-06）\n\n* Support local device backend without Developer Disk Image on jailbroken iOS\n* Support unsandboxed background assertions and privileges on jailbroken iOS\n* Fix iOS build tags in computer package\n* Build and publish jailbreak iOS packages\n* Support accessibility on jailbroken iOS\n* Fix dynamic imports in Swiplet extension bundles\n* Fix CLI startup without Node.js and package resolution\n* Fix Android JavaScriptCore library linking on Linux\n* Fix vertical alignment of developer command blocks on iOS\n* Dynamically link iOS and Android dependencies and download APKs incrementally\n* Wait for npm package availability before publishing CLI\n* Fix mDNS discovery, driver lifecycle and CLI command hand…",
+          "date": "2026-12-07",
+          "publishedAt": "2026-12-07T10:51:27Z",
+          "buildVersion": "111",
+          "buildNumber": "111",
+          "localizedDescription": "🧪 预发布 nightly（2026-12-07）\n\n* Pre-authorize notifications on jailbroken iOS\n* Fix background assertion crash on iOS\n* Update README and deb metadata for jailbroken iOS\n* Refactor jailbroken iOS backend\n* Support jailbroken iOS down to 16.4\n* Add jailbroken iOS backend and deb packaging\n* Fix Bonjour advertisement disconnects\n* Fix tapping table cells on iOS\n* Fix iOS build tags in computer package\n* Fix dynamic imports in Swiplet extension bundles\n* Fix CLI startup without Node.js and package resolution\n* Fix Android JavaScriptCore library linking on Linux\n* Fix vertical alignment of developer command blocks on iOS\n* Dynamically link iOS and Android dependencies and download APKs incrementally\n* Wait for npm package av…",
           "downloadURL": "https://github.com/swipt-automation/swipt/releases/download/nightly/Swipt.ipa",
-          "size": 65676016,
+          "size": 65661138,
           "minOSVersion": "16.4",
           "releaseTag": "nightly",
           "source": "https://github.com/swipt-automation/swipt/releases/tag/nightly"
         }
       ],
       "version": "0.1.0",
-      "versionDate": "2026-12-06",
-      "versionDescription": "🧪 预发布 nightly（2026-12-06）\n\n* Support local device backend without Developer Disk Image on jailbroken iOS\n* Support unsandboxed background assertions and privileges on jailbroken iOS\n* Fix iOS build tags in computer package\n* Build and publish jailbreak iOS packages\n* Support accessibility on jailbroken iOS\n* Fix dynamic imports in Swiplet extension bundles\n* Fix CLI startup without Node.js and package resolution\n* Fix Android JavaScriptCore library linking on Linux\n* Fix vertical alignment of developer command blocks on iOS\n* Dynamically link iOS and Android dependencies and download APKs incrementally\n* Wait for npm package availability before publishing CLI\n* Fix mDNS discovery, driver lifecycle and CLI command hand…",
+      "versionDate": "2026-12-07",
+      "versionDescription": "🧪 预发布 nightly（2026-12-07）\n\n* Pre-authorize notifications on jailbroken iOS\n* Fix background assertion crash on iOS\n* Update README and deb metadata for jailbroken iOS\n* Refactor jailbroken iOS backend\n* Support jailbroken iOS down to 16.4\n* Add jailbroken iOS backend and deb packaging\n* Fix Bonjour advertisement disconnects\n* Fix tapping table cells on iOS\n* Fix iOS build tags in computer package\n* Fix dynamic imports in Swiplet extension bundles\n* Fix CLI startup without Node.js and package resolution\n* Fix Android JavaScriptCore library linking on Linux\n* Fix vertical alignment of developer command blocks on iOS\n* Dynamically link iOS and Android dependencies and download APKs incrementally\n* Wait for npm package av…",
       "downloadURL": "https://github.com/swipt-automation/swipt/releases/download/nightly/Swipt.ipa",
-      "size": 65676016,
+      "size": 65661138,
       "minOSVersion": "16.4"
     },
     {
@@ -4371,17 +4371,17 @@
           "track": "stable",
           "releases": [
             {
-              "version": "21.47.6",
-              "date": "2026-11-23",
-              "publishedAt": "2026-11-23T00:20:10Z",
-              "buildVersion": "21.47.6",
-              "buildNumber": "21.47.6",
-              "localizedDescription": "Latest Release, ENJOY!!\r\n> [!NOTE]\r\n> - 📺Full 4KHDR support.\r\n> - 📦Downloads working partially. depending on hardware codecs. \r\n> - 🫧 Liquid Glass and iPhone Duo support.\r\n> - 🆕 YTLowContrastMode tweak, enabled by default.\r\n> \r\n> - - -\r\n> #### Extra Tweaks:\r\n> - YouPip YTweaks YouSpeed YouMute YouLoop YTABConfig YouQuality YouChooseQuality  YouGetCaption YTLowContrastMode \r\n> -  Return-YouTube-Dislikes DontEatMyContent Open in YouTube (Safari Extension)\r\n\r\n> [!WARNING]\r\n> - 21.34.3+ builds require iOS 17+ now.",
-              "downloadURL": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/youproextra-ipa3/YouProExtra_21.47.6_1.3.4.ipa",
-              "size": 135736769,
+              "version": "21.49.5",
+              "date": "2026-12-07",
+              "publishedAt": "2026-12-07T09:39:34Z",
+              "buildVersion": "21.49.5",
+              "buildNumber": "21.49.5",
+              "localizedDescription": "Latest Release, ENJOY!!\r\n> [!NOTE]\r\n> - 📺Full 4KHDR support.\r\n> - 📦Downloads working partially. depending on hardware codecs. \r\n> - 🫧 Liquid Glass and iPhone Duo support.\r\n> \r\n> - - -\r\n> #### Extra Tweaks:\r\n> - YouPip YTweaks YouSpeed YouMute YouLoop YTABConfig YouQuality YouChooseQuality  YouGetCaption YTLowContrastMode \r\n> -  Return-YouTube-Dislikes DontEatMyContent Open in YouTube (Safari Extension)\r\n\r\n> [!WARNING]\r\n> - 21.34.3+ builds require iOS 17+ now.",
+              "downloadURL": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/youproextra-ipa4/YouProExtra_21.49.5_1.3.4.ipa",
+              "size": 137252271,
               "minOSVersion": "17.0",
-              "releaseTag": "youproextra-ipa3",
-              "source": "https://github.com/mrdrvt99/YouProEXTRA/releases/tag/youproextra-ipa3"
+              "releaseTag": "youproextra-ipa4",
+              "source": "https://github.com/mrdrvt99/YouProEXTRA/releases/tag/youproextra-ipa4"
             },
             {
               "version": "21.33.6",
@@ -4401,17 +4401,17 @@
       ],
       "versions": [
         {
-          "version": "21.47.6",
-          "date": "2026-11-23",
-          "publishedAt": "2026-11-23T00:20:10Z",
-          "buildVersion": "21.47.6",
-          "buildNumber": "21.47.6",
-          "localizedDescription": "Latest Release, ENJOY!!\r\n> [!NOTE]\r\n> - 📺Full 4KHDR support.\r\n> - 📦Downloads working partially. depending on hardware codecs. \r\n> - 🫧 Liquid Glass and iPhone Duo support.\r\n> - 🆕 YTLowContrastMode tweak, enabled by default.\r\n> \r\n> - - -\r\n> #### Extra Tweaks:\r\n> - YouPip YTweaks YouSpeed YouMute YouLoop YTABConfig YouQuality YouChooseQuality  YouGetCaption YTLowContrastMode \r\n> -  Return-YouTube-Dislikes DontEatMyContent Open in YouTube (Safari Extension)\r\n\r\n> [!WARNING]\r\n> - 21.34.3+ builds require iOS 17+ now.",
-          "downloadURL": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/youproextra-ipa3/YouProExtra_21.47.6_1.3.4.ipa",
-          "size": 135736769,
+          "version": "21.49.5",
+          "date": "2026-12-07",
+          "publishedAt": "2026-12-07T09:39:34Z",
+          "buildVersion": "21.49.5",
+          "buildNumber": "21.49.5",
+          "localizedDescription": "Latest Release, ENJOY!!\r\n> [!NOTE]\r\n> - 📺Full 4KHDR support.\r\n> - 📦Downloads working partially. depending on hardware codecs. \r\n> - 🫧 Liquid Glass and iPhone Duo support.\r\n> \r\n> - - -\r\n> #### Extra Tweaks:\r\n> - YouPip YTweaks YouSpeed YouMute YouLoop YTABConfig YouQuality YouChooseQuality  YouGetCaption YTLowContrastMode \r\n> -  Return-YouTube-Dislikes DontEatMyContent Open in YouTube (Safari Extension)\r\n\r\n> [!WARNING]\r\n> - 21.34.3+ builds require iOS 17+ now.",
+          "downloadURL": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/youproextra-ipa4/YouProExtra_21.49.5_1.3.4.ipa",
+          "size": 137252271,
           "minOSVersion": "17.0",
-          "releaseTag": "youproextra-ipa3",
-          "source": "https://github.com/mrdrvt99/YouProEXTRA/releases/tag/youproextra-ipa3"
+          "releaseTag": "youproextra-ipa4",
+          "source": "https://github.com/mrdrvt99/YouProEXTRA/releases/tag/youproextra-ipa4"
         },
         {
           "version": "21.33.6",
@@ -4427,11 +4427,11 @@
           "source": "https://github.com/mrdrvt99/YouProEXTRA/releases/tag/youproextra-ipa2"
         }
       ],
-      "version": "21.47.6",
-      "versionDate": "2026-11-23",
-      "versionDescription": "Latest Release, ENJOY!!\r\n> [!NOTE]\r\n> - 📺Full 4KHDR support.\r\n> - 📦Downloads working partially. depending on hardware codecs. \r\n> - 🫧 Liquid Glass and iPhone Duo support.\r\n> - 🆕 YTLowContrastMode tweak, enabled by default.\r\n> \r\n> - - -\r\n> #### Extra Tweaks:\r\n> - YouPip YTweaks YouSpeed YouMute YouLoop YTABConfig YouQuality YouChooseQuality  YouGetCaption YTLowContrastMode \r\n> -  Return-YouTube-Dislikes DontEatMyContent Open in YouTube (Safari Extension)\r\n\r\n> [!WARNING]\r\n> - 21.34.3+ builds require iOS 17+ now.",
-      "downloadURL": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/youproextra-ipa3/YouProExtra_21.47.6_1.3.4.ipa",
-      "size": 135736769,
+      "version": "21.49.5",
+      "versionDate": "2026-12-07",
+      "versionDescription": "Latest Release, ENJOY!!\r\n> [!NOTE]\r\n> - 📺Full 4KHDR support.\r\n> - 📦Downloads working partially. depending on hardware codecs. \r\n> - 🫧 Liquid Glass and iPhone Duo support.\r\n> \r\n> - - -\r\n> #### Extra Tweaks:\r\n> - YouPip YTweaks YouSpeed YouMute YouLoop YTABConfig YouQuality YouChooseQuality  YouGetCaption YTLowContrastMode \r\n> -  Return-YouTube-Dislikes DontEatMyContent Open in YouTube (Safari Extension)\r\n\r\n> [!WARNING]\r\n> - 21.34.3+ builds require iOS 17+ now.",
+      "downloadURL": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/youproextra-ipa4/YouProExtra_21.49.5_1.3.4.ipa",
+      "size": 137252271,
       "minOSVersion": "17.0",
       "installNotes": "YouTube 改包（YTLite/YouPro），故意使用官方 YouTube 的 Bundle ID com.google.ios.youtube；安装前须先卸载设备上同 ID 的 App，否则上游提示不要直接点 Update，应先删除再全新安装。上游另有自己的官方源 mrdrvt99/Altstore-Repository。README 说明自制构建需自备解密 IPA（作者因法律原因不提供）。",
       "installNotesSource": "https://github.com/mrdrvt99/YouProEXTRA#main-features"
@@ -4616,7 +4616,7 @@
       "title": "源已建立",
       "identifier": "source-created",
       "caption": "收录 79 款应用，IPA 直连各项目发布地址。",
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "tintColor": "#7C5CFF",
       "notify": false
     }
