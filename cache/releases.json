@@ -61,6 +61,16 @@
       ]
     },
     {
+      "tag": "tv-v3.6.1",
+      "name": "HGhubX TV tv-v3.6.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T12:53:36Z",
+      "body": "# HGhubX TV tv-v3.6.1\n\n本版面向 Android TV 独立版，重点修复 Android 11+ 电视盒子局域网互联误显 `127.0.0.1:17656` 与失效二维码的问题，补齐「设置 → 关于」完整发布说明滚动阅读，并同步合入多源切源防卡顿与视频源后台静默浏览器模式取页能力。\n\n## 新增与优化\n1. **视频源后台静默浏览器模式取页（#568）**：Android TV 端同步支持插件的 `manifest.network.mode: \"browser\"` 与 `host.browserFetch` 后台独立进程静默取页及同源 `window.fetch()` 快路径（因遥控器方向键无法可靠操作第三方网页人机验证框，按硬件限制不弹出交互窗口并给出明确提示）。\n2. **多源切源防卡顿提速（#569）**：切源时即时取消旧活动源排队与在途请求、按源去重冷编译字节码并复用事件快照，减少安装多个视频源时的切源等待。\n\n## 修复\n1. **Android TV 局域网互联显示 `127.0.0.1:17656` 与失效回环二维码（#571）**：此前在 Android 11+ 电视盒子上，旧逻辑因系统隐藏网卡标志位而误删物理 `wlan0`/`eth0` 并回退显示 `127.0.0.1:17656` 及失效二维码，且点击「刷新」不会重测本机 IP -> 新增 `SIOCGIFFLAGS`/`SIOCGIFCONF`/`RTM_GETADDR` 多层物理网卡枚举并屏蔽 `/30`–`/32` VPN TUN 与虚拟接口，彻底取消非测试态 `127.0.0.1` 回退；未检测到局域网 IP 时隐藏失效二维码、保留 4 位连接码与端口、提示检查 Wi-Fi / 有线网络或暂时关闭 VPN 并提供遥控器可聚焦「刷新」按钮，网络恢复或切回前台时自动重探。\n2. **TV 关于页更新日志截断且残留 Markdown 语法（#570）**：此前后端硬截断 800 字符且 TV 端仅保留前 5 条并残留链接语法 -> 放宽说明上限并在 TV 端完整清洗保留全部章节，提供遥控器上下滚动阅读区。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.6.1_arm64.apk`、`HGhubX-TV_3.6.1_arm.apk`、`HGhubX-TV_3.6.1_x86_64.apk`（`com.hghubx.tv`，`versionCode=3006001`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.6.0`/`tv-v3.5.x` 直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- [PR #572 TV CI #47822238488](https://github.com/zxsos/HGhubX/actions/runs/47822238488) 与 [标准版 CI #47822238643](https://github.com/zxsos/HGhubX/actions/runs/47822238643)：TV 构建、`test-tv-remote`、`test-tv-fixes` 及共享 Rust 核心全部通过。\n- [PR #571 TV CI #47814380032](https://github.com/zxsos/HGhubX/actions/runs/47814380032) 与 [标准版 CI #47814380035](https://github.com/zxsos/HGhubX/actions/runs/47814380035) 全量通过。\n",
+      "ipas": []
+    },
+    {
       "tag": "tv-v3.6.0",
       "name": "HGhubX TV tv-v3.6.0",
       "pre": false,
@@ -299,16 +309,6 @@
           "state": "uploaded"
         }
       ]
-    },
-    {
-      "tag": "tv-v3.2.1",
-      "name": "HGhubX TV tv-v3.2.1",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-29",
-      "published_at": "2026-11-29T15:36:23Z",
-      "body": "# HGhubX TV tv-v3.2.1\n\nHGhubX TV 3.2.1 维护更新（`com.hghubx.tv`）：新增 TV 端 OLED 防烧屏保护与「使用系统字体」开关，遥控器设置直达控制。\n\n## 新增与优化\n1. **OLED 防烧屏保护（#343）**：在 TV「设置 → 播放偏好」新增「OLED 防烧屏」开关（默认关闭），支持静态界面 `±2px` 微像素位移，并仅在无活跃在播视频且无操作 2 分钟后渐入纯黑暗屏遮罩（正常播放期间绝不黑屏），按遥控器任意键即刻唤醒。\n2. **使用系统字体开关（#345）**：在 TV「设置 → 画面边距」新增「使用系统字体」开关（默认关闭），开启后首帧切换至系统默认字体栈（`system-ui`），停用内置具名字体回退链。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.2.1_arm64.apk`、`HGhubX-TV_3.2.1_arm.apk`、`HGhubX-TV_3.2.1_x86_64.apk`（`com.hghubx.tv`，`versionCode=3002001`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.0.0`–`tv-v3.2.0` 直接覆盖安装，保留已导入视频源、本机片库、观看记录、启动 PIN 与偏好设置。\n\n## 致谢\n- 感谢 @zxsos 对 TV 大屏防烧屏与字体体验的迭代。\n\n## 验证\n- 本地通过 `make check`、`make test-tv`（`3.2.1` / `versionCode=3002001`）与 `node scripts/test-tv-remote.mjs`（`14/14`）；GitHub Actions `TV Release` 工作流执行全 ABI 签名构建与发布。\n",
-      "ipas": []
     }
   ],
   "openAnimeFlow/AnimeFlow": [
