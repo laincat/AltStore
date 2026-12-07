@@ -9362,6 +9362,26 @@
   ],
   "twobirdsfly/Hentai-Park": [
     {
+      "tag": "v0.16.0",
+      "name": "HentaiPark v0.16.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T13:01:58Z",
+      "body": "## 中文\n\n### 新功能\n- iPhone、iPad 与 macOS 提供原生客户端。可使用书库、收藏、阅读、播放与站点插件。\n\n### 改进\n- Android 手机和平板更新为原生界面，继续使用原应用的书库、进度及下载。\n- Windows 和 Web 更新书库、下载及备份界面。\n\n### 修复\n- 修复 Android 黑料网文章内的视频起播失败。\n- 修复 JMComic 在首页加载时未正确发送线路所需信息的问题。\n\n### 插件更新\n- JMComic 更新到 0.0.14，色文网更新到 0.0.12。\n\n### 注意事项\n- iPhone 和 iPad 的 unsigned IPA 需要侧载签名，覆盖安装时使用与原包一致的 Bundle ID 和签名身份。\n- macOS ZIP 是原型体验包，采用临时签名，尚未通过 Apple 公证。\n\n## English\n\n### New\n- Native clients are available for iPhone, iPad, and macOS, with access to the library, favorites, reading, playback, and site plugins.\n\n### Improvements\n- Android phones and tablets have a native interface that works with the existing library, progress, and downloads.\n- Windows and Web have updated library, download, and backup screens.\n\n### Fixes\n- Fixed video startup inside Feedheiliao articles on Android.\n- Fixed JMComic home requests missing required information for its API servers.\n\n### Plugin updates\n- Updated JMComic to 0.0.14 and Book18 to 0.0.12.\n\n### Notes\n- The unsigned IPA for iPhone and iPad requires sideload signing. Keep the same bundle ID and signing identity when upgrading an existing installation.\n- The macOS ZIP is a preview with ad hoc signing and has not been notarized by Apple.\n",
+      "ipas": [
+        {
+          "name": "HentaiPark-0.16.0-89-ios-arm64-unsigned.ipa",
+          "size": 15463896,
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.16.0/HentaiPark-0.16.0-89-ios-arm64-unsigned.ipa",
+          "id": 845580507,
+          "updated_at": "2026-12-07T13:00:28Z",
+          "digest": "sha256:06914f8112e8df644555d9788a7b08e451e15d84de9c56bcd6f65ba1789e06d0",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.15.6",
       "name": "HentaiPark v0.15.6",
       "pre": false,
@@ -9619,16 +9639,6 @@
       "date": "2026-11-13",
       "published_at": "2026-11-13T01:01:31Z",
       "body": "## 中文\n\n### 修复\n- 修复部分站点退出登录后仍保留登录状态、刷新后重新显示已登录的问题。\n- 修复退出登录依赖原站联网验证，导致网络异常或网页验证时无法正常完成退出的问题。\n- 修复后台浏览器验证过早停止重试，导致次元茶馆等站点登录或内容读取失败的问题。\n\n## English\n\n### Fixes\n- Fixed some sites retaining their login session after signing out and showing the account as signed in again after refreshing.\n- Fixed sign-out depending on an online account check, which could prevent completion during network failures or browser verification.\n- Fixed background browser verification stopping retries too early, causing sign-in or content loading to fail on Cycg and other sites.\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.13.4",
-      "name": "HentaiPark v0.13.4",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-12",
-      "published_at": "2026-11-12T12:00:02Z",
-      "body": "## 中文\n\n### 修复\n- 修复在线游戏及网页播放中空白子框架被误拦截，导致部分短链接验证无法完成的问题。\n- 修复次元茶馆登录后默认游戏列表无法读取的问题，默认展示热门游戏，保留最新列表与分页。\n- 改善浏览器验证交互，避免验证框尚未就绪时的一次输入使后续验证永久停止。\n\n### 插件更新\n- 次元茶馆 0.0.13。\n\n## English\n\n### Fixes\n- Fixed blank subframes being blocked in online games and web playback, preventing some short-link verification flows from completing.\n- Fixed the default game list failing after signing in to Cycg. Browsing now defaults to popular games, with the latest list and pagination retained.\n- Improved browser verification so an input sent before a challenge is ready does not permanently stop further verification attempts.\n\n### Plugin updates\n- Cycg 0.0.13.\n",
       "ipas": []
     }
   ],
