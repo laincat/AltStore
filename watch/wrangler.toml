@@ -1,0 +1,14 @@
+name = "altstore-upstream-watch"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# 上游发版后尽快触发 update-source.yml；cron 每 5 分钟是 Workers 免费额度允许的最小粒度。
+[triggers]
+crons = ["*/5 * * * *"]
+
+[observability]
+enabled = true
+
+[[kv_namespaces]]
+binding = "STATE"
+id = "REPLACE_WITH_KV_ID"
