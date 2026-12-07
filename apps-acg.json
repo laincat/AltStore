@@ -811,41 +811,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "0.16.0",
+              "version": "0.16.1",
               "date": "2026-12-07",
-              "publishedAt": "2026-12-07T13:01:58Z",
-              "buildVersion": "89",
-              "buildNumber": "89",
-              "localizedDescription": "中文\n新功能\n- iPhone、iPad 与 macOS 提供原生客户端。可使用书库、收藏、阅读、播放与站点插件。\n改进\n- Android 手机和平板更新为原生界面，继续使用原应用的书库、进度及下载。\n- Windows 和 Web 更新书库、下载及备份界面。\n修复\n- 修复 Android 黑料网文章内的视频起播失败。\n- 修复 JMComic 在首页加载时未正确发送线路所需信息的问题。\n插件更新\n- JMComic 更新到 0.0.14，色文网更新到 0.0.12。\n注意事项\n- iPhone 和 iPad 的 unsigned IPA 需要侧载签名，覆盖安装时使用与原包一致的 Bundle ID 和签名身份。\n- macOS ZIP 是原型体验包，采用临时签名，尚未通过 Apple 公证。\nEnglish\nNew\n- Native clients are available for iPhone, iPad, and macOS, with access to the library, favorites, reading, playback, and site plugins.\nImprovements\n- Android phones and tablets have a native interface that works with the existing library, progress, and downloads.\n- Windows and Web have updated library, download, and backup screens.…",
-              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.16.0/HentaiPark-0.16.0-89-ios-arm64-unsigned.ipa",
-              "size": 15463896,
+              "publishedAt": "2026-12-07T17:03:44Z",
+              "buildVersion": "90",
+              "buildNumber": "90",
+              "localizedDescription": "中文\n新功能\n\n- 每个站点都可以单独设置 User-Agent、添加 HTTPS 请求头和手动导入 Cookie。\n修复\n\n- 修复 iOS 打开 91 视频等站点时，完成原站验证后仍无法重新读取内容的问题。\n- 修复 SWAG 短视频在原生播放器中可能一直停在首帧或无法起播的问题。\nEnglish\nNew\n\n- Each site now has settings for a custom User-Agent, HTTPS request headers, and manual cookie import.\nFixes\n\n- Fixed an issue on iOS where content from sites such as 91porn could still fail to load after completing site verification.\n- Fixed SWAG short videos getting stuck on the first frame or failing to start in the native player.",
+              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.16.1/HentaiPark-0.16.1-90-ios-arm64-unsigned.ipa",
+              "size": 15545295,
               "minOSVersion": "15.0",
-              "releaseTag": "v0.16.0",
-              "source": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.16.0"
+              "releaseTag": "v0.16.1",
+              "source": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.16.1"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "0.16.0",
+          "version": "0.16.1",
           "date": "2026-12-07",
-          "publishedAt": "2026-12-07T13:01:58Z",
-          "buildVersion": "89",
-          "buildNumber": "89",
-          "localizedDescription": "中文\n新功能\n- iPhone、iPad 与 macOS 提供原生客户端。可使用书库、收藏、阅读、播放与站点插件。\n改进\n- Android 手机和平板更新为原生界面，继续使用原应用的书库、进度及下载。\n- Windows 和 Web 更新书库、下载及备份界面。\n修复\n- 修复 Android 黑料网文章内的视频起播失败。\n- 修复 JMComic 在首页加载时未正确发送线路所需信息的问题。\n插件更新\n- JMComic 更新到 0.0.14，色文网更新到 0.0.12。\n注意事项\n- iPhone 和 iPad 的 unsigned IPA 需要侧载签名，覆盖安装时使用与原包一致的 Bundle ID 和签名身份。\n- macOS ZIP 是原型体验包，采用临时签名，尚未通过 Apple 公证。\nEnglish\nNew\n- Native clients are available for iPhone, iPad, and macOS, with access to the library, favorites, reading, playback, and site plugins.\nImprovements\n- Android phones and tablets have a native interface that works with the existing library, progress, and downloads.\n- Windows and Web have updated library, download, and backup screens.…",
-          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.16.0/HentaiPark-0.16.0-89-ios-arm64-unsigned.ipa",
-          "size": 15463896,
+          "publishedAt": "2026-12-07T17:03:44Z",
+          "buildVersion": "90",
+          "buildNumber": "90",
+          "localizedDescription": "中文\n新功能\n\n- 每个站点都可以单独设置 User-Agent、添加 HTTPS 请求头和手动导入 Cookie。\n修复\n\n- 修复 iOS 打开 91 视频等站点时，完成原站验证后仍无法重新读取内容的问题。\n- 修复 SWAG 短视频在原生播放器中可能一直停在首帧或无法起播的问题。\nEnglish\nNew\n\n- Each site now has settings for a custom User-Agent, HTTPS request headers, and manual cookie import.\nFixes\n\n- Fixed an issue on iOS where content from sites such as 91porn could still fail to load after completing site verification.\n- Fixed SWAG short videos getting stuck on the first frame or failing to start in the native player.",
+          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.16.1/HentaiPark-0.16.1-90-ios-arm64-unsigned.ipa",
+          "size": 15545295,
           "minOSVersion": "15.0",
-          "releaseTag": "v0.16.0",
-          "source": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.16.0"
+          "releaseTag": "v0.16.1",
+          "source": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.16.1"
         }
       ],
-      "version": "0.16.0",
+      "version": "0.16.1",
       "versionDate": "2026-12-07",
-      "versionDescription": "中文\n新功能\n- iPhone、iPad 与 macOS 提供原生客户端。可使用书库、收藏、阅读、播放与站点插件。\n改进\n- Android 手机和平板更新为原生界面，继续使用原应用的书库、进度及下载。\n- Windows 和 Web 更新书库、下载及备份界面。\n修复\n- 修复 Android 黑料网文章内的视频起播失败。\n- 修复 JMComic 在首页加载时未正确发送线路所需信息的问题。\n插件更新\n- JMComic 更新到 0.0.14，色文网更新到 0.0.12。\n注意事项\n- iPhone 和 iPad 的 unsigned IPA 需要侧载签名，覆盖安装时使用与原包一致的 Bundle ID 和签名身份。\n- macOS ZIP 是原型体验包，采用临时签名，尚未通过 Apple 公证。\nEnglish\nNew\n- Native clients are available for iPhone, iPad, and macOS, with access to the library, favorites, reading, playback, and site plugins.\nImprovements\n- Android phones and tablets have a native interface that works with the existing library, progress, and downloads.\n- Windows and Web have updated library, download, and backup screens.…",
-      "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.16.0/HentaiPark-0.16.0-89-ios-arm64-unsigned.ipa",
-      "size": 15463896,
+      "versionDescription": "中文\n新功能\n\n- 每个站点都可以单独设置 User-Agent、添加 HTTPS 请求头和手动导入 Cookie。\n修复\n\n- 修复 iOS 打开 91 视频等站点时，完成原站验证后仍无法重新读取内容的问题。\n- 修复 SWAG 短视频在原生播放器中可能一直停在首帧或无法起播的问题。\nEnglish\nNew\n\n- Each site now has settings for a custom User-Agent, HTTPS request headers, and manual cookie import.\nFixes\n\n- Fixed an issue on iOS where content from sites such as 91porn could still fail to load after completing site verification.\n- Fixed SWAG short videos getting stuck on the first frame or failing to start in the native player.",
+      "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.16.1/HentaiPark-0.16.1-90-ios-arm64-unsigned.ipa",
+      "size": 15545295,
       "minOSVersion": "15.0"
     },
     {
