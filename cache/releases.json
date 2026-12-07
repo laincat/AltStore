@@ -1,24 +1,84 @@
 {
   "zxsos/HGhubX": [
     {
-      "tag": "test-pre",
-      "name": "HGhubX Test Preview (8422143)",
-      "pre": true,
+      "tag": "v3.6.1",
+      "name": "v3.6.1",
+      "pre": false,
       "draft": false,
-      "date": "2026-12-05",
-      "published_at": "2026-12-05T09:10:12Z",
-      "body": "# HGhubX Test Preview\n\n基于 `main`（`5ddd5e7`）自动合成的全平台预览构建（更新时间：`2026-12-07T01:32:55Z`，测试提交：`8422143`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（1）\n1. #534 feat(source): use shz.al only and auto-shard large share bundles（@zxsos，`cf4e18f`）\n",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T07:06:38Z",
+      "body": "# HGhubX v3.6.1\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），为 Android 标准版新增「界面风格」（Material 3 / 经典）实时切换，允许在原生 Material Design 3 与原版 iOS 视觉风格之间免重启自由切换（Android TV 维持 `tv-v3.6.0`，本次未发版）。\n\n## 新增与优化\n1. **Android 端新增「界面风格」（Material 3 / 经典）实时切换（#561）**：在「设置 → 通用 → 界面风格」中提供「Material 3」（默认）与「经典」两档即时切换，无需重启应用；切至「经典」后立即退回纯原版 iOS 视觉、配色、玻璃底栏、返回箭头、开关与加载动画，并自动收起 Material You 动态取色相关选项（原有动态取色、色彩风格与色彩标准偏好保留不删，切回「Material 3」时自动恢复）；选择「经典」后冷启动跳过 MD3 样式表、水波纹与壁纸取色加载，其他平台与 Android TV 不受影响。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的精装 NSIS 安装包与便携包（`x64`），保留既有应用内自动更新与本机数据；macOS 提供定制背景的 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3006001`），可从 `v3.6.0`/`v3.5.x` 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录；默认延续 Material 3 风格，可在「设置 → 通用 → 界面风格」随时切回「经典」。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 维持 `tv-v3.6.0`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- [PR #561 标准版 CI #47766242272](https://github.com/zxsos/HGhubX/actions/runs/47766242272)（`Frontend build`、`Rust check and test`、`Browser smoke (1/4)`–`(4/4)`、`Playback (core)`、`Playback (extended)`）、[TV CI #47766242392](https://github.com/zxsos/HGhubX/actions/runs/47766242392) 与 [i18n Packs Check #47766242340](https://github.com/zxsos/HGhubX/actions/runs/47766242340) 全量通过；本地构建产物 Chromium 5 场景模拟验证（默认 Material 3、热切经典、经典冷启零 MD3 样式与 JNI 拉取、热切回 Material 3 按需恢复、iOS 隔离）通过。\n",
       "ipas": [
         {
-          "name": "HGhubX_3.5.7_ios.ipa",
-          "size": 6283639,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.5.7_ios.ipa",
-          "id": 843386985,
-          "updated_at": "2026-12-07T01:41:15Z",
-          "digest": "sha256:64d3ac2ede174677ae882f1b173705944f205d53290100a20a4d3ff4178757c2",
+          "name": "HGhubX_3.6.1_ios.ipa",
+          "size": 6761737,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.6.1/HGhubX_3.6.1_ios.ipa",
+          "id": 844334279,
+          "updated_at": "2026-12-07T07:06:37Z",
+          "digest": "sha256:64d9c8aeb59c29dfc913a0e847dbf3922e1069632ff703fe0e1b8d08d7fba999",
           "state": "uploaded"
         }
       ]
+    },
+    {
+      "tag": "v3.6.0",
+      "name": "v3.6.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T06:23:40Z",
+      "body": "# HGhubX v3.6.0\n\n本版带来 Android 端原生 Material Design 3 Expressive 视觉与交互体系升级，同步完成覆盖前端冷启动、播放切集、本地媒体流转发、QuickJS 插件沙箱与 Rust 核心的全栈性能优化，并集中修复多平台后台耗电发热、空闲唤醒、原生媒体会话泄漏与 Linux 显卡驱动打包问题；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见同步发布的独立 `tv-v3.6.0`）。\n\n## 新增与优化\n1. **Android 原生 Material Design 3 Expressive 界面体系与按需样式拆分（#551、#558、#559）**：Android 标准版全面适配 Material Design 3 Expressive 设计语言，重构动态色阶表面、胶囊底部导航栏、顶栏、筛选标签、弹窗、底抽屉、菜单、设置分组卡片、滑块、开关与轻提示；Android 专属 MD3 样式拆分为独立按需样式表，iOS、桌面端、HarmonyOS 与 TV 端零额外加载开销，并将按钮水波纹改为全局单监听器事件委托，消除空闲波纹节点与强制回流。\n2. **全链路冷启动、列表渲染与交互流畅度优化（#545、#546、#550、#552）**：按需懒加载动态取色模块与桌面窗口控件，去重启动期 IPC 并精简本地存储写入；恢复视频卡片记忆化渲染、削减无关 GPU 合成层与列表热路径开销，并将阻塞主线程的 Android JNI 调用与同步 Rust 文件 I/O 移出界面关键路径，滚动与切页更跟手。\n3. **播放切换、本地媒体流与 QuickJS 视频源执行提速（#542、#544、#552、#553、#554）**：切集与切线时复用 HLS 播放实例并按需延迟接入音频分析节点，显著缩短起播与切集等待；本地媒体层新增 MP4 快启 Range 缓存、零拷贝流转发与向量化回环 I/O，并对超大与按字节范围预取增加防护；Rust 核心新增隔离 QuickJS 运行时池、读多写少网络池与异步缓存释放，同时加速 MacCMS/TVBox 订阅导入、AES-CBC 解密与 `htmlQuery` 解析。\n\n## 修复\n1. **多平台发热、后台耗电与空闲 GPU/定时器唤醒（#547、#548、#549、#556、#557）**：此前播放暂停、退入后台或页面静止时仍存在 HLS 继续预载、进度条过渡动画持续合成、后台解码器未挂起、移动端原生媒体会话与观察者泄漏及无用轮询定时器唤醒 -> 暂停时立即停止 HLS 分片拉取，后台挂起解码器并清理原生媒体会话与监听泄漏，移除视频上方的重型毛玻璃模糊、静止状态合成层与空转定时器，显著降低待机与播放发热耗电。\n2. **桌面端双显卡误唤醒、Linux VA-API 打包与后端运行时稳定性（#541、#555、#557）**：Linux Optimus 双显卡笔记本播放时易误唤醒独显、VA-API 打包缺失部分运行时依赖，且局域网发现重试过频、Tokio 工作线程未收口 -> 对双显卡场景限制 VA-API 硬件解码优先级并补齐 Linux 打包配置，局域网发现采用退避策略、延长代理缓存有效期、中止过期预取，并收口 Tokio 运行时线程上限与修复 Rust 会话、媒体及局域网回归问题。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的精装 NSIS 安装包与便携包（`x64`），保留既有应用内自动更新与本机数据；macOS 提供定制背景的 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3006000`），可从 `v3.5.x`/`v3.4.x` 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 见同步发布的独立 `tv-v3.6.0`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- [main 合并树标准版 CI #47758788558](https://github.com/zxsos/HGhubX/actions/runs/47758788558)（`Frontend build`、`Rust check and test`、`Browser smoke (1/4)`–`(4/4)`、`Playback (core)`、`Playback (extended)`）、[TV CI ",
+      "ipas": [
+        {
+          "name": "HGhubX_3.6.0_ios.ipa",
+          "size": 6759280,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.6.0/HGhubX_3.6.0_ios.ipa",
+          "id": 844199094,
+          "updated_at": "2026-12-07T06:23:39Z",
+          "digest": "sha256:29546dd18e9c9f850ce1ddc4ee90ac2ee67fbab2fab9b2dd2087bfa9c3a05a26",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v3.5.8",
+      "name": "v3.5.8",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T02:29:42Z",
+      "body": "# HGhubX v3.5.8\n\n本版新增按视频源隔离的账号会话与本机凭据、媒体层 PNG 自定义 chunk 封装 HLS 直接解包、Android Material 3 动态配色风格与规范选择、官方语言包 Ed25519 强制验签及千源自动分片短链与导入导出旋转进度，同时大幅优化大源包导入导出与千源列表性能，并修复外部打开大 JSON 源包卡死、Linux 桌面视频源分组崩溃及选定分组导入未归组问题；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见同步发布的独立 `tv-v3.5.2`）。\n\n## 新增与优化\n1. **按视频源隔离账号会话与本机凭据（#533、#538）**：每个视频源拥有独立的登录会话槽位与静默重登凭据；切换或移除其他视频源不再覆盖或清空原源登录态，不同视频源拥有相同账号 ID 时本地账号桶与收藏详情快照互不串号。\n2. **媒体层支持 PNG 自定义 chunk 封装 HLS 解包与诊断（#530、#536）**：支持视频源通过 `manifest.media.hlsUnwrap`（`png-chunk`）声明将封装在 PNG 辅助块中的 m3u8 播放列表与 MPEG-TS 分片由本地媒体层直接解包播放，无需额外架设外部中继；遇到非法清单时在诊断日志中输出脱敏后的响应类型与前 8 字节魔数。\n3. **多源短链分片扩容至 1000 源、导入导出进度反馈与大包性能优化（#534）**：短链导出精简为仅使用 `shz.al`，支持单次最多 1000 个视频源自动按体积分片与单层嵌套索引合并；导入与导出全流程展示旋转加载与阶段进度条；通过磁盘原字节并行直读、多线程分片压缩、轻量并发校验、锁外并行写盘与前端每批 60 张渐进渲染，消除百源至千源包的导入导出与列表操作卡顿。\n4. **Android Material 3 动态配色风格与规范选择（#535）**：在「设置 → 通用 → Material You 动态取色」中新增配色风格与规范选择项，可按偏好切换动态主题色彩表现。\n5. **官方语言包内置 Ed25519 验签公钥（#529）**：内置官方 `i18n-packs` 通道公钥 `k1`，在语言包目录拉取与更新时强制执行签名与防回滚校验。\n\n## 修复\n1. **从外部应用选择 HGhubX 打开大体积 JSON 源包卡死（#531）**：系统文件管理器或第三方应用打开约 5 MB 多源 JSON 包时因跨桥高频轮询导致界面卡死 -> 改为元数据与 ID 接力读取并在导入期间展示进度弹窗，打开大包即时响应。\n2. **Linux 桌面点开视频源分组下拉崩溃，且选定分组后导入未自动归组（#532）**：Linux WebKitGTK 点击「视频源」分组下拉框触发渲染进程崩溃卡死，且创建并选中自定义分组后导入的新源仍落入未分组 -> 改用列表内真实漫游焦点彻底规避崩溃，所有导入与扫码入口在选中自定义分组时自动将新源归入该分组。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的精装 NSIS 安装包与便携包（`x64`），保留既有应用内自动更新与本机数据；macOS 提供定制背景的 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3005008`），可从 `v3.5.x`/`v3.4.x` 直接覆盖升级，保留全部本地数据；既有账号会话与凭据自动迁移至按源隔离格式。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 见同步发布的独立 `tv-v3.5.2`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos；感谢问题反馈者 `fengxi555`。\n\n## 验证\n- [main 合并树标准版 CI #47734038429](https://github.com/zxsos/HGhubX/actions/runs/47734038429)（`Frontend build`、`Rust check and test`、`Browser smoke 1/4–4/4`、`Playback core/extended`）、[TV CI #47734038366](https://github.com/zxsos/HGhubX/actions/runs/47734038366) 与 [Publish i18n Packs #47734038218](https://github.com/zxsos/HGhubX/action",
+      "ipas": [
+        {
+          "name": "HGhubX_3.5.8_ios.ipa",
+          "size": 6370082,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.5.8/HGhubX_3.5.8_ios.ipa",
+          "id": 843522690,
+          "updated_at": "2026-12-07T02:29:41Z",
+          "digest": "sha256:4066d95d413c3496128a94cdd8d276071d4e1ededc081823408b368e13e03ca7",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "tv-v3.6.0",
+      "name": "HGhubX TV tv-v3.6.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T06:21:16Z",
+      "body": "# HGhubX TV tv-v3.6.0\n\n本版面向 Android TV 独立版，大幅优化电视端冷启动、切集、OSD 浮层、搜索片库与老版本 WebView 渲染性能，同步合入共享 Rust 核心、QuickJS 插件池与本地媒体层提速成果，并集中修复电视端进度保存、片库索引与局域网互联的后台耗电和播放发热问题。\n\n## 新增与优化\n1. **电视端冷启动、切集、OSD 与搜索网格全面提速（#543、#550）**：精简启动期重复 IPC 与本地存储写入，优化电视端片库搜索网格、选集切换、播控 OSD 更新以及适配老版本 Android WebView 的样式渲染路径，遥控器浏览与切集响应更迅速。\n2. **播放器切集复用与本地媒体流转发提速（#544、#552、#553）**：切集与切线时复用 HLS 播放实例并延迟接入音频分析节点；本地媒体层支持 MP4 快启 Range 缓存、零拷贝流转发、向量化回环 I/O 与超大预取防护，减少起播卡顿与内存峰值。\n3. **QuickJS 视频源运行时池与 Rust 底层热路径加速（#542、#546、#554）**：复用隔离 QuickJS 插件运行时并优化网络客户端读锁池与异步缓存回收，将阻塞主线程的同步 I/O 移出关键路径，同时加快 MacCMS/TVBox 订阅导入、AES-CBC 解密与 `htmlQuery` 解析。\n\n## 修复\n1. **电视端播放与后台待机耗电、发热及空闲唤醒（#547、#549、#556、#557）**：此前电视端存在暂停播放后仍拉取 HLS 分片、全片库搜索索引与进度保存高频写入、局域网互联页面无谓轮询及静止界面持续 GPU 合成的问题 -> 暂停时停止分片下载并在退入后台时挂起解码器，收口电视端搜索片库抓取、观看进度同步与局域网互联后台唤醒，移除视频上方的重型模糊与空闲定时器，降低盒子长期运行的负载与发热。\n2. **后端运行时并发上限与跨模块稳定性（#541、#555）**：收口 Tokio 工作线程数，为局域网发现增加退避、中止过期预取并修复 Rust 会话、媒体与局域网子系统的稳定性回归问题。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.6.0_arm64.apk`、`HGhubX-TV_3.6.0_arm.apk`、`HGhubX-TV_3.6.0_x86_64.apk`（`com.hghubx.tv`，`versionCode=3006000`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.5.x`/`tv-v3.4.x` 直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- [TV CI #47758788553](https://github.com/zxsos/HGhubX/actions/runs/47758788553)：TV 构建、`test-tv-remote` 与 `test-tv-fixes` 全部通过。\n- [标准版 CI #47758788558](https://github.com/zxsos/HGhubX/actions/runs/47758788558)：共享 Rust 核心、前端构建、浏览器 smoke 与播放回归全部通过。\n",
+      "ipas": []
+    },
+    {
+      "tag": "tv-v3.5.2",
+      "name": "HGhubX TV tv-v3.5.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T02:29:04Z",
+      "body": "# HGhubX TV tv-v3.5.2\n\n本版面向 Android TV 独立版，同步合入视频源插件异步执行与子域通配符、媒体层 PNG 自定义 chunk 封装 HLS 解包、千源自动分片短链与深链导入旋转进度、大包导入性能优化、按视频源隔离会话及官方语言包 Ed25519 验签。\n\n## 新增与优化\n1. **视频源插件异步执行、子域通配符、安全播放头与自定义排序（#506、#517）**：QuickJS 沙箱支持 `async`/`Promise` 方法与严格 `https://*.<domain>.<tld>` 通配符，支持白名单 `Referer`/`User-Agent` 播放请求头与源声明的片库排序方式。\n2. **媒体层支持 PNG 自定义 chunk 封装 HLS 解包与直通流式代理（#492、#530、#536）**：支持声明式 `manifest.media.hlsUnwrap`（`png-chunk`）在本地媒体层直接解包 m3u8 清单与分片播放并记录脱敏诊断魔数；优化动态视频时长同步与直链流式代理。\n3. **千源短链自动分片、深链导入进度与大包导入提速（#502、#510、#534）**：支持导入高达 2 MiB 单源、20 MiB 源包与最多 1000 源的 `shz.al` 自动分片嵌套短链；电视端深链导入时展示旋转加载与阶段进度条，底层并行校验与锁外写盘大幅缩短大包导入耗时。\n4. **按视频源隔离账号会话与官方语言包验签（#529、#533、#538）**：底层会话按视频源分槽隔离，多源切换或移除互不干扰；内置官方 `i18n-packs` 通道 Ed25519 公钥 `k1`，拉取与更新语言包时强制验签防回滚。\n\n## 修复\n1. **外部打开大体积 JSON 源包卡顿（#531）**：外部文件导入改为元数据与 ID 接力读取，避免大体积源包在跨桥轮询中拖慢或卡死界面。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.5.2_arm64.apk`、`HGhubX-TV_3.5.2_arm.apk`、`HGhubX-TV_3.5.2_x86_64.apk`（`com.hghubx.tv`，`versionCode=3005002`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.5.1`/`tv-v3.5.0`/`tv-v3.4.x` 直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos、@makisekurisu-jp；感谢问题反馈者 `fengxi555`。\n\n## 验证\n- [TV CI #47734038366](https://github.com/zxsos/HGhubX/actions/runs/47734038366)：TV 构建、`test-tv-remote` 与 `test-tv-fixes` 全部通过。\n- [标准版 CI #47734038429](https://github.com/zxsos/HGhubX/actions/runs/47734038429)：共享 Rust 核心、前端构建、浏览器 smoke 与播放回归全部通过。\n",
+      "ipas": []
     },
     {
       "tag": "v3.5.7",
@@ -249,76 +309,6 @@
       "published_at": "2026-11-29T15:36:23Z",
       "body": "# HGhubX TV tv-v3.2.1\n\nHGhubX TV 3.2.1 维护更新（`com.hghubx.tv`）：新增 TV 端 OLED 防烧屏保护与「使用系统字体」开关，遥控器设置直达控制。\n\n## 新增与优化\n1. **OLED 防烧屏保护（#343）**：在 TV「设置 → 播放偏好」新增「OLED 防烧屏」开关（默认关闭），支持静态界面 `±2px` 微像素位移，并仅在无活跃在播视频且无操作 2 分钟后渐入纯黑暗屏遮罩（正常播放期间绝不黑屏），按遥控器任意键即刻唤醒。\n2. **使用系统字体开关（#345）**：在 TV「设置 → 画面边距」新增「使用系统字体」开关（默认关闭），开启后首帧切换至系统默认字体栈（`system-ui`），停用内置具名字体回退链。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.2.1_arm64.apk`、`HGhubX-TV_3.2.1_arm.apk`、`HGhubX-TV_3.2.1_x86_64.apk`（`com.hghubx.tv`，`versionCode=3002001`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.0.0`–`tv-v3.2.0` 直接覆盖安装，保留已导入视频源、本机片库、观看记录、启动 PIN 与偏好设置。\n\n## 致谢\n- 感谢 @zxsos 对 TV 大屏防烧屏与字体体验的迭代。\n\n## 验证\n- 本地通过 `make check`、`make test-tv`（`3.2.1` / `versionCode=3002001`）与 `node scripts/test-tv-remote.mjs`（`14/14`）；GitHub Actions `TV Release` 工作流执行全 ABI 签名构建与发布。\n",
       "ipas": []
-    },
-    {
-      "tag": "v3.2.0",
-      "name": "v3.2.0",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-28",
-      "published_at": "2026-11-28T14:12:09Z",
-      "body": "# HGhubX v3.2.0\r\n\r\nHGhubX 3.2.0 正式版：新增 MacCMS v10 订阅源导入与端到端可用性探测、自定义跳过片头与 5 秒可取消跳过片尾倒计时、缓冲实时网速、全量诊断日志原生分享、源自定义排序标签、评论触底自动加载与按源分桶片库，同时修复切源后线路与个人页错乱、限区/超时源长时间无提示转圈、重复刷新叠提示卡片及全端交互细节；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS。\r\n\r\n## 新增与优化\r\n1. **MacCMS v10 订阅清单导入与端到端测活（#309）**：在「设置 → 视频源管理」与首启「导入视频源」支持导入 Base58 / Base64 / JSON（`{ api_site }`）及 TVBox `type: 1` 订阅清单，自动探测叶分类并隐藏空专题；新增「测试可用性」「停止测试」「一键选可用」「仅看可用」，端到端实测接口与直链片源连通性并实时反馈延迟与本地化失败原因；统一扫码与深链对订阅清单的识别，并对 TV / 局域网单源入口误传订阅清单提供明确引导；批量移除源新增内联二次确认并保持搜索筛选栏可见。\r\n2. **自定义跳过片头与 5 秒可取消跳过片尾（#309）**：在「设置 → 播放设置」新增「跳过片头 / 跳过片尾」（`0–600s`、默认 `0`，支持快捷挡位与自定义秒数）；到达片尾跳过窗口时展示 5 秒可取消倒计时胶囊，支持随时「取消」本次跳过或「立即下一集」，跨集保留跳过提示。\r\n3. **缓冲实时网速与限区/超时快速提示（#309）**：Rust 媒体代理层流式统计接收速率，在缓冲转圈下方按需展示实时网速（持续 `0 KB/s` 超过 2.5 秒置琥珀色提示）；媒体代理透传上游 `403`/`404`/`410`/`451`，并将 22 秒内未响应的黑洞或限区请求收口为 `504`，前端对 `403`/`451` 与 `504` 清单超时快速失败并提示切换网络或视频源，同时保留 `404`/`410` 的 4 次有界恢复契约。\r\n4. **全量诊断日志一键原生分享（#309）**：在「设置 → 播放与网络诊断」新增「分享全量诊断日志」，打通 Android（`FileProvider` + 系统分享面板）、iOS / iPadOS（原生 `UIActivityViewController`）、HarmonyOS（含鸿蒙 PC 原生分享/保存桥接）与桌面端导出；本地化日志导出与分享报错，修复移动端失败时误报「已保存」及私有路径暴露。\r\n5. **源自定义排序标签、评论自动加载与页面交互统一（#310）**：\r\n   - `catalog.channels` / `catalog.shortcuts` 的 `sorts` 支持 `{ key, name, default? }` 对象形态，按源声明顺序展示自定义文案并支持指定默认排序标签（兼容旧字符串数组）。\r\n   - 评论面板移除底部「查看更多」按钮，滚动接近底部自动加载下一页并在末页展示「— 到底啦 —」。\r\n   - 统一分类/标签/作者页默认排序入口为 `IFilter` 图标；无服务端排序标签的快捷频道将排序入口收入顶栏并移除冗余空行；作者列表页顶栏新增搜索入口；搜索页「搜索历史」标题补齐红色时钟图标；「我的」页右上角设置入口升级实心齿轮图标。\r\n6. **按源分桶的本地片库与全端交互打磨（#309）**：未登录本地片库（`hghubx_source_library_v1`）按当前视频源独立隔离，避免切源后收藏与历史串源；移动端浮空导航栏升级液态玻璃材质与动态高光（支持系统降低透明度与高对比度自动回退），左缘侧滑返回支持动态跟手并反显真实上一页预览，显著优化页签滑切顺滑度。\r\n\r\n## 修复\r\n1. **切换自定义源回主源后个人页报错（#309）**：跨源共享 `TRUSTED_MIRRORS` 且未恢复目标源持久化线路 -> 按 `source_id` 隔离镜像与线路状态，切回主源时自动恢复持久化线路并推进会话代次。\r\n2. **地区受限或黑洞 CDN 长时间卡在「正在加载 · 0 KB/s」（#309）**：上游长时间无响应触发 Android `wry` 自定义协议 30 秒通道超时丢响应，导致前端持续重试 -> 将 Rust 媒体抓取总超时收口至 22 秒并映射为 HTTP `504`，前端 24 秒清单超时内快速弹出地区或网络受限提示。\r\n3. **首页与收藏连续刷新叠出多张提示卡片、切回「我的」重复加载收藏详情（#310）**：连点首页刷新或连续下拉收藏会叠出多张重复提示，切页再返回「我的」会重新拉取收藏详情 -> 首页与收藏刷新提示改为单槽覆",
-      "ipas": [
-        {
-          "name": "HGhubX_3.2.0_ios.ipa",
-          "size": 5320793,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.2.0/HGhubX_3.2.0_ios.ipa",
-          "id": 804796023,
-          "updated_at": "2026-11-28T14:12:06Z",
-          "digest": "sha256:ecc7f62b7301d063d8a2fee95514f94a696774e471b26b074d40e63c023439d1",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "tv-v3.2.0",
-      "name": "HGhubX TV tv-v3.2.0",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-28",
-      "published_at": "2026-11-28T14:11:53Z",
-      "body": "# HGhubX TV tv-v3.2.0\r\n\r\nHGhubX TV 3.2.0 正式版（`com.hghubx.tv`）：新增自定义跳过片头与 5 秒可取消跳过片尾倒计时、缓冲实时网速、限区/超时快速错误提示、按源分桶本机片库、源自定义默认排序标签与详情页「简介」全文弹窗，并完善遥控器焦点与批量管理交互。\r\n\r\n## 新增与优化\r\n1. **自定义跳过片头与 5 秒可取消跳过片尾（#309）**：在 TV「设置 → 播放设置」新增「跳过片头 / 跳过片尾」（`0–600s`，关闭自动续集时明确提示依赖关系）；进入片尾跳过窗口时展示 5 秒可取消倒计时提示条，按遥控器返回键即可取消本次跳过，亦可立即切换至下一集。\r\n2. **缓冲实时网速与限区/超时快速提示（#309）**：加载状态条按需显示媒体代理实时速率（连续 `0 KB/s` 超过 2.5 秒置琥珀色提示）；后端透传 `403`/`404`/`410`/`451` 并将黑洞/限区请求收口在 22 秒内返回 `504`，快速给出地区限制或切源提示。\r\n3. **按源隔离片库、源自定义排序与详情页「简介」全文弹窗（#309、#310）**：TV 本机 IndexedDB 收藏与观看历史按视频源独立分桶，支持按当前源清空历史；首页片架与分类浏览支持源声明的 `{ key, name, default? }` 自定义排序与默认项；详情页新增遥控器可上下滚动的「简介」全文弹窗，长简介阅读更清晰。\r\n\r\n## 修复\r\n1. **TV 端地区不可用或黑洞源长期无报错提示（#309）**：此前上游超长超时触发 Android `wry` 30 秒通道超时丢响应，导致播放器长期停留在「正在加载 · 0 KB/s」 -> 后端 22 秒总截止返回 `504`，前端立即弹出地区或网络受限提示。\r\n2. **批量移除报错遮挡与清空历史弹窗标题不统一（#309）**：修复片库批量移除失败时错误提示被确认弹窗遮挡的问题，统一清空历史弹窗标题；TV / 局域网推源入口收到多站点订阅清单时给出明确引导提示。\r\n\r\n## 安装与兼容提示\r\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.2.0_arm64.apk`、`HGhubX-TV_3.2.0_arm.apk`、`HGhubX-TV_3.2.0_x86_64.apk`（`com.hghubx.tv`，`versionCode=3002000`）。\r\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.0.0`–`tv-v3.1.2` 直接覆盖安装，保留已导入视频源、本机片库、观看记录、启动 PIN 与偏好设置。\r\n\r\n## 致谢\r\n- 感谢 @zxsos 与所有参与 Android TV 大屏体验验收与播放超时排查的社区成员。\r\n\r\n## 验证\r\n- 本地全量通过 `make test-tv`、`node scripts/test-tv-remote.mjs`（14/14）、`cargo test --lib`（110 passed）、`check-version-sync --target tv`（`3.2.0` / `versionCode=3002000`）、`check-i18n`（1038 条）、`check-doc-links`、`check-size-budgets` 与 `check-shell-purity`，并在 Android 平板完成 TV 版实机验证；GitHub Actions `TV CI` 与 `TV Release` 工作流执行全套遥控器验收与全 ABI 签名构建发布。\r\n",
-      "ipas": []
-    },
-    {
-      "tag": "v3.1.2",
-      "name": "v3.1.2",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-27",
-      "published_at": "2026-11-27T19:01:14Z",
-      "body": "# HGhubX v3.1.2\n\nHGhubX 3.1.2 正式版：正式纳入 HarmonyOS 鸿蒙未签名安装包（自签可用），新增视频加载 DNS 并发竞速与 Rust 媒体代理层 HLS 后台并发预取，统一全端网络、视频源与播放器错误代号层，并修复安卓端返回退出后重新打开闪退与切后台继续拉流问题；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS。\n\n## 新增与优化\n1. **正式纳入 HarmonyOS 鸿蒙自签版（#283）**：同步标准版全部功能与界面，随本版同步提供 `HGhubX_3.1.2_ohos_arm64_unsigned.hap` 未签名安装包；前端自动识别 HarmonyOS 平台，内置更新检查支持优先匹配 `.hap` 产物。\n2. **视频加载与首播提速**：\n   - 底层客户端构建与域名解析引入同主机 single-flight 合并与 900ms 系统 DNS / 阿里 DoH 并发竞速（保留严格模式既有 IP 与重定向安全校验），降低冷启动并发排队与弱网 DNS 阻塞。\n   - Rust 媒体代理层新增 HLS 后台并发预取：解析播放列表后即并发预热加密 Key、初始化片段与前 2 个分片，播放期间按当前分片自动预取后续 `N+1` / `N+2` 分片（全局并发限流 3，切线、切集或清缓存即时取消），显著提升起播与续播缓冲速度。\n3. **统一错误代号层与历史同步自动重试**：\n   - 后端网络请求、视频源脚本与播放器错误统一收口为带语义代号的可读提示（如 `NET_TIMEOUT`、`NET_DNS`、`NET_PROXY`、`HTTP_*`、`SRC_*`、`MEDIA_*`），不再向界面直接暴露原始英文报错、请求 URL 或 QuickJS `eval_script` 调用栈。\n   - 「观看历史」接口（`api_account_history`）纳入只读瞬态超时自动重试，减少「我的」页同步失败。\n4. **桌面端与移动端 UI/UX 全面打磨**：\n   - 桌面端按面板容器宽度自适应至 960px（有效宽度增至 ~904px，频道/标签/帖子/「我的」统一 5 列对齐），分类快捷入口收敛为单行 5 卡均分，横向片架新增边缘渐隐与悬停翻页按钮，侧栏进入二级页保留来源高亮，根级「设置」「排行榜」去冗余返回键，设置分组新增图标与实时状态摘要且双选择器等宽对齐。\n   - 移动端横向片架通栏延展消除右侧截断感，修复浅色主题帖子操作胶囊对比度与「我的」页「视频/帖子」激活态反转，收紧圆角至 12 / 20 / 28px 三档，统一所有抽屉 44px 关闭键、描线图标与滚动标题分隔线，播放异常卡片上移并升级毛玻璃胶囊，排序/筛选菜单选中项满足 WCAG AA（≥ 4.5:1）对比度。\n\n## 修复\n1. **安卓端返回退出后重新打开闪退**：根页面双击返回直接触发 `finishAffinity()` 后，延迟的 `onDestroy()` 进程退出逻辑会在短时间重开时误杀新实例 -> 改为通过安卓原生桥调用 `moveTaskToBack(true)` 退回后台，避免重开闪退。\n2. **应用切入后台后仍继续拉取视频分片**：退回后台时播放器未及时停流导致后台流量消耗与恢复状态错乱 -> 监听页面不可见事件同步暂停并调用 `hls.stopLoad()`，回到前台后按原播放意图或显式暂停状态恢复。\n3. **详情/选集抽屉滑动方向错乱与滑到相关推荐后无法滚动**：强制横屏旋转态（`.fs-landscape`）下，选集无法右滑回详情、详情下滑会误切选集，且详情上滑至「相关推荐」后整页卡死无法回滑 -> 为 `PanelSwipeArea` 补齐 90° 旋转坐标换算、主轴锁定、横向 `preventDefault` 与 click 抑制，并在旋转态对调 `.scroll-x` 的 `overscroll-behavior` 轴向以恢复纵向滚动链。\n4. **图文帖子仍显示未来时间**：部分帖子排期/置顶或异常时间戳穿透显示为未来日期 -> 将有效时间上限收紧至当前时间 + 5 分钟并对全部日期时间格式执行严格校验，自动跳过未来值回退有效字段或隐藏。\n5. **各页面弹出菜单返回键穿透与滑切后误吞点击**：频道排序、标签状态、作品状态、收藏筛选与桌面倍速菜单展开时按 `Escape` 或安卓返回键可能直接退页/退全屏，排行榜/频道/帖子滑切后 360ms 内立即点「返回」或卡片会被吞掉，帖子页横滑易误点进详情 -> 统一为全部弹出菜单补齐 `registerOverlayBack` 与捕获阶段 `Escape` 拦截（含 `inert` 与",
-      "ipas": [
-        {
-          "name": "HGhubX_3.1.2_ios.ipa",
-          "size": 5216729,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.1.2/HGhubX_3.1.2_ios.ipa",
-          "id": 801683204,
-          "updated_at": "2026-11-27T19:01:13Z",
-          "digest": "sha256:ff9058ee3a20e532be82f20b133add80a18999d660ddb53ccf1c2c6aeb7c89a1",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v3.1.1",
-      "name": "v3.1.1",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-27",
-      "published_at": "2026-11-27T14:18:54Z",
-      "body": "# HGhubX v3.1.1\r\n\r\nHGhubX 3.1.1 正式版：全量流畅度与视频加载性能优化、片尾下一集预热、AI 画质增强、桌面深链与底栏跟随手势切换，并进一步修复评论显示/计数异常与切页闪烁问题；覆盖 Windows、macOS、Linux、Android 与 iOS。\r\n\r\n## 新增与优化\r\n1. **全量流畅度与视频加载优化（#303）**：底层网络启用 HTTP/2 连接复用、延长客户端连接池生命周期并缓存系统代理探测，合并并发 HLS 清单请求且将封面解密移至后台线程池；前端收紧移动端播放缓冲策略、启用首片预取与按尺寸自适应码率，离页 20 秒自动挂起闲置解码器，并降低毛玻璃重绘与微光采样开销。\r\n2. **片尾预热下一集与推荐流预加载（#299）**：播放临近片尾时自动并发预热下一集 HLS 清单与首片，首页推荐流在当前视频稳定播放 3 秒后同步预热下一条推荐视频，切集与切流接近秒开。\r\n3. **AI 画质增强与 WebGL 渲染优化（#279、#281）**：新增「画质增强」播放设置，支持细节增强与自然胶片颗粒；通过 FBO 缓存、`texSubImage2D` 逐帧上传与 `ResizeObserver` 尺寸监听消除逐帧同步 GPU 检查带来的卡顿。\r\n4. **移动端底栏跟随手势滑动（#292）**：在底部导航胶囊上左右滑动时实时带动主页面跟随切换；滑动期间自动暂停后台视频并合并逐帧位移写入以保持跟手顺滑。\r\n5. **桌面端 `hghubx://` 深链与单实例转发（#282）**：Windows、macOS 与 Linux 注册 `hghubx://` 协议并在单实例间转发深链导入请求。\r\n6. **首页跨页随机推荐与去重（#290）**：记录各视频源已知总页数并按未观看优先跨页随机采样，减少刷首页重复条目；再次点击底部「首页」按钮可直接刷新推荐流。\r\n7. **图文帖子页直达首个分类（#294）**：移除冗余的「全部」标签，进入后默认展示首个源分类并支持左右滑动切类。\r\n8. **「我的」页面下拉刷新收束（#289）**：移除重复的「刷新收藏」按钮并将下拉刷新手势收束至列表有效区。\r\n\r\n## 修复\r\n1. **评论面板与评论计数显示异常**：修复无评论空态偏上与误用心形图标、评论输入栏贴边挤压弹层圆角及浅色分割线/按钮对比度不足；兼容 `counts.comment` / `comment_count` 与数字字符串并避免分页返回 `total: 0` 时覆盖实际已加载评论数；补齐特殊昵称兜底与弹层挂载容器可见性校验。\r\n2. **切换页面与底栏滑动闪烁**：修复底栏滑动落定前提前清理位移导致的离场页回闪、滑块拖拽抢写、重点击或二级页返回重播入场动画，以及切页起始透明度过低引发的露底闪烁。\r\n3. **「我的」页面资料卡在多收藏时显示异常（#289）**：收藏超出首屏时顶部资料卡与分段栏被挤压变形 -> 增加独立弹性内容容器并锁定资料卡与头部控件高度不收缩。\r\n4. **横屏全屏选集与详情弹层位置错误（#305）**：横屏或强制旋转全屏播放时，选集、详情、评论与更多弹层仍从竖屏底部弹出 -> 统一挂载至当前可见横屏播放舞台内，并以右侧抽屉形态展开。\r\n5. **多选项胶囊切换特效冲出边界（#300）**：含多个选项的分段胶囊与移动底栏跨多格切换时滑块冲出外缘再弹回 -> 改用无过冲平滑曲线并约束胶囊容器裁剪边界。\r\n6. **图文帖子与评论时间显示异常（#304）**：秒级/毫秒级时间戳或零值占位导致日期错乱 -> 统一按本地时区格式化并过滤无效零值，同时在切换内联视频片段时重置播放进度。\r\n7. **移动端触觉反馈滚动误触（#298）**：列表滚动时触发多余震动 -> 仅在完成有效点击及胶囊滑动切换时震动。\r\n8. **Linux WebKitGTK 播放首帧卡死（#291、#297）**：Linux WebKitGTK 硬件解码下开启微光采样导致黑屏无响应 -> 自动在 Linux WebKitGTK 禁用微光采样并隐藏对应设置开关。\r\n9. **「全部标签」页 0 作品标签回退（#271、#293）**：恢复渲染前非空探测与本地缓存，手动刷新时强制重探。\r\n10. **分类页频道标题行与搜索页热门作者误触（#295、#301）**：分类页频道标题行仅保留「全部」按钮可点击；搜索页热门作者移除长按关注，仅在作者页保留长按关注/取消关注。\r\n11. **收藏筛选菜单 `Escape` 键偶发无法关闭（#288）**：改为文档捕获阶段监听 `Escape` 并归还焦点至触发按钮。\r\n\r\n## 安装与兼容提示\r\n- Windows 提供 NSIS 安装包与便携压缩包；macOS 提供 U",
-      "ipas": [
-        {
-          "name": "HGhubX_3.1.1_ios.ipa",
-          "size": 5196736,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.1.1/HGhubX_3.1.1_ios.ipa",
-          "id": 800773660,
-          "updated_at": "2026-11-27T14:18:53Z",
-          "digest": "sha256:0501008ed5491f3282796140b1ffffe8b113bb70a01fb30d7ec979f9b92633da",
-          "state": "uploaded"
-        }
-      ]
     }
   ],
   "openAnimeFlow/AnimeFlow": [
@@ -3076,17 +3066,17 @@
       "name": "Nightly build",
       "pre": true,
       "draft": false,
-      "date": "2026-12-06",
-      "published_at": "2026-12-06T06:04:44Z",
-      "body": "* Support local device backend without Developer Disk Image on jailbroken iOS\n* Support unsandboxed background assertions and privileges on jailbroken iOS\n* Fix iOS build tags in computer package\n* Build and publish jailbreak iOS packages\n* Support accessibility on jailbroken iOS\n* Fix dynamic imports in Swiplet extension bundles\n* Fix CLI startup without Node.js and package resolution\n* Fix Android JavaScriptCore library linking on Linux\n* Fix vertical alignment of developer command blocks on iOS\n* Dynamically link iOS and Android dependencies and download APKs incrementally\n* Wait for npm package availability before publishing CLI\n* Fix mDNS discovery, driver lifecycle and CLI command handling\n* Split Swiplet builder into @swipt/builder\n* Fix CI runner assignment, caching and build parallelism\n* Rewrite the CLI in Go\n* Move Android core client and HTTP requests to libSwipt\n* Fix Android core disconnects in the background\n* Support multi-condition availability, version ranges and jailbreak requirements\n* Fix missing and inaccurate translations\n* Fix connecting to iOS 17.0 to 17.3 devices from a computer\n* Support iOS 17.0 to 17.3\n* Download only changed files of the IPA when sideloading\n* Lower the minimum iOS version to 17 in the README\n* Update the developer disk image with the personalized variant\n* Deliver signals on the stopped thread during iOS JIT attach\n* Compress native libraries in the Android APK\n* Keep protobuf-lite message fields in Android release builds\n* Raise iOS JIT page prepare batch size to 1024\n* Discover Swipt over host DNS in guests and lazy-load CLI commands\n* Bound debugserver exchanges and serialize iOS JIT attach\n* Remove 1-minute timeout from iOS JIT debugserver session\n* Add iOS JIT support to device, gRPC, JS API, and CLI\n* Discover wireless Android devices over mDNS\n* Fix secrets context in release_android job condition\n* Add Android release build and CI workflow\n* Support Android in sideload, setup, and dev commands\n* Add Android app",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T10:51:27Z",
+      "body": "* Pre-authorize notifications on jailbroken iOS\n* Fix background assertion crash on iOS\n* Update README and deb metadata for jailbroken iOS\n* Refactor jailbroken iOS backend\n* Support jailbroken iOS down to 16.4\n* Add jailbroken iOS backend and deb packaging\n* Fix Bonjour advertisement disconnects\n* Fix tapping table cells on iOS\n* Fix iOS build tags in computer package\n* Fix dynamic imports in Swiplet extension bundles\n* Fix CLI startup without Node.js and package resolution\n* Fix Android JavaScriptCore library linking on Linux\n* Fix vertical alignment of developer command blocks on iOS\n* Dynamically link iOS and Android dependencies and download APKs incrementally\n* Wait for npm package availability before publishing CLI\n* Fix mDNS discovery, driver lifecycle and CLI command handling\n* Split Swiplet builder into @swipt/builder\n* Fix CI runner assignment, caching and build parallelism\n* Rewrite the CLI in Go\n* Move Android core client and HTTP requests to libSwipt\n* Fix Android core disconnects in the background\n* Support multi-condition availability, version ranges and jailbreak requirements\n* Fix missing and inaccurate translations\n* Fix connecting to iOS 17.0 to 17.3 devices from a computer\n* Support iOS 17.0 to 17.3\n* Download only changed files of the IPA when sideloading\n* Lower the minimum iOS version to 17 in the README\n* Update the developer disk image with the personalized variant\n* Deliver signals on the stopped thread during iOS JIT attach\n* Compress native libraries in the Android APK\n* Keep protobuf-lite message fields in Android release builds\n* Raise iOS JIT page prepare batch size to 1024\n* Discover Swipt over host DNS in guests and lazy-load CLI commands\n* Bound debugserver exchanges and serialize iOS JIT attach\n* Remove 1-minute timeout from iOS JIT debugserver session\n* Add iOS JIT support to device, gRPC, JS API, and CLI\n* Discover wireless Android devices over mDNS\n* Fix secrets context in release_android job condition\n* Add Android release bu",
       "ipas": [
         {
           "name": "Swipt.ipa",
-          "size": 65676016,
+          "size": 65661138,
           "url": "https://github.com/swipt-automation/swipt/releases/download/nightly/Swipt.ipa",
-          "id": 839718941,
-          "updated_at": "2026-12-06T06:04:42Z",
-          "digest": "sha256:9f0b0dc3bf6102dbe72c71ca551b673c02dcc5871b862b28d1bef716e43e718d",
+          "id": 845114062,
+          "updated_at": "2026-12-07T10:51:23Z",
+          "digest": "sha256:0a5a3e8f15fd68bbaf5ccb299cb64de0b0b172ef4c5a014a897e2bbc57caa4a5",
           "state": "uploaded"
         }
       ]
@@ -33901,21 +33891,21 @@
   ],
   "mrdrvt99/YouProEXTRA": [
     {
-      "tag": "ytl-ipa7",
-      "name": "YouTubePlus_21.47.6_6.0.1",
+      "tag": "ytl-ipa8",
+      "name": "YouTubePlus_21.49.5_6.0.1",
       "pre": false,
       "draft": false,
-      "date": "2026-12-02",
-      "published_at": "2026-12-02T20:50:50Z",
-      "body": "### Latest Release, ENJOY!!\r\n\r\n**Cracked by** [@Spy_G](https://t.me/spyg_vault)\r\n\r\n> [!NOTE]\r\n> - 🔑 No subscription required. \r\n> - ✅ New Downloads manager.\r\n> - 📺 Full 4KHDR support.\r\n> - 📝 [6.0.1 release notes](https://github.com/dayanch96/YTLite/releases/tag/v6.0.1)\r\n> - 🫧  Liquid Glass and iPhone Duo support.\r\n> - 🆕 `YTLowContrastMode` tweak\r\n>\r\n> - - -\r\n> #### Extra Tweaks: \r\n> - `YouPip` `YTweaks` `YTABConfig` `YouQuality` `YouChooseQuality` `YouGetCaption` `YTHoldForSpeed` `YTNativeShare`  `YTLowContrastMode` \r\n> -  `Return-YouTube-Dislikes` `DontEatMyContent` `Open in YouTube (Safari Extension)` `VolumeBoostYT`\r\n\r\n> [!WARNING]\r\n> - 21.34.3+ builds require iOS 17+ now.\r\n> - ⚠Video player bar is still glitched in latest release(liquid glass bug). You can use 21.33.6 instead.",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T09:28:54Z",
+      "body": "### Latest Release, ENJOY!!\r\n\r\n**Cracked by** [@Spy_G](https://t.me/spyg_vault)\r\n\r\n> [!NOTE]\r\n> - 🔑 No subscription required. \r\n> - ✅ New Downloads manager.\r\n> - 📺 Full 4KHDR support.\r\n> - 📝 [6.0.1 release notes](https://github.com/dayanch96/YTLite/releases/tag/v6.0.1)\r\n> - 🫧  Liquid Glass and iPhone Duo support. disable native tab bar option.\r\n> - 📝 Video player bar glitch is fixed now\r\n> - - -\r\n> #### Extra Tweaks: \r\n> - `YouPip` `YTweaks` `YTABConfig` `YouQuality` `YouChooseQuality` `YouGetCaption` `YTHoldForSpeed` `YTNativeShare`  `YTLowContrastMode` \r\n> -  `Return-YouTube-Dislikes` `DontEatMyContent` `Open in YouTube (Safari Extension)` `VolumeBoostYT`\r\n\r\n> [!WARNING]\r\n> - 21.34.3+ builds require iOS 17+ now.",
       "ipas": [
         {
-          "name": "YouTubePlus_21.47.6_6.0.1.ipa",
-          "size": 154843952,
-          "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/ytl-ipa7/YouTubePlus_21.47.6_6.0.1.ipa",
-          "id": 823620343,
-          "updated_at": "2026-12-02T18:59:00Z",
-          "digest": "sha256:9cf0623b01b61622ad14984039a94f0c4817ecbc58c886205188a9dabcb6e6d3",
+          "name": "YouTubePlus_21.49.5_6.0.1.ipa",
+          "size": 156325581,
+          "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/ytl-ipa8/YouTubePlus_21.49.5_6.0.1.ipa",
+          "id": 844788867,
+          "updated_at": "2026-12-07T09:19:41Z",
+          "digest": "sha256:28af5a237972faa6f46f7d9bc9c7ea407213b53697a11ea36d6b567f178c89a6",
           "state": "uploaded"
         }
       ]
@@ -33981,21 +33971,21 @@
       ]
     },
     {
-      "tag": "ytkace-ipa2",
-      "name": "YTKACE_21.47.6_1.2.0",
+      "tag": "ytkace-ipa3",
+      "name": "YTKACE_21.49.5_1.2.0",
       "pre": false,
       "draft": false,
-      "date": "2026-12-02",
-      "published_at": "2026-12-02T20:58:59Z",
-      "body": "### Latest Release, ENJOY!!\r\n#### A YouTube enhancer for iOS with downloads, iSponsorBlock, DeArrow, player controls, and interface customization.\r\n> [!NOTE]\r\n> - 📝[v1.2.0 release notes](https://github.com/itzzace/ytkace/releases/tag/v1.2.0)\r\n> - 🔽Set Download Button to Both in settings to enable Downloads. \r\n> - 📺 Functional YT Cast \r\n> - 🆕 `YTLowContrastMode` tweak\r\n> - 📦 `YTHoldForSpeed` `YTNativeShare` and  `Return-YouTube-Dislikes` are inside YTKACE\r\n> - 🔨 Full reinstall is recommended if there's glitches/black screens. \r\n> - 🔨 Set Liquid Glass to YT default.\r\n>\r\n> - - -\r\n>\r\n> #### Extra Tweaks:\r\n> - `YouPip` `YTABConfig` `YouQuality` `YouChooseQuality`  `YouGetCaption` `YTweaks` `YTLowContrastMode`\r\n> -  `DontEatMyContent` `Open in YouTube (Safari Extension)` `VolumeBoostYT`\r\n\r\n> [!WARNING]\r\n> -  21.34.3+ builds require iOS 17+ now.",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T09:37:21Z",
+      "body": "### Latest Release, ENJOY!!\r\n#### A YouTube enhancer for iOS with downloads, iSponsorBlock, DeArrow, player controls, and interface customization.\r\n> [!NOTE]\r\n> - 📝[v1.2.0 release notes](https://github.com/itzzace/ytkace/releases/tag/v1.2.0)\r\n> - 📺 Functional YT Cast \r\n> - 🔽Set Download Button to Both in settings to enable Downloads. \r\n> - 📦 `YTHoldForSpeed` `YTNativeShare` and  `Return-YouTube-Dislikes` are inside YTKACE now.\r\n> - 🔨 Full reinstall is recommended if there's glitches/black screens. \r\n>\r\n> - - -\r\n>\r\n> #### Extra Tweaks:\r\n> - `YouPip` `YTABConfig` `YouQuality` `YouChooseQuality`  `YouGetCaption` `YTweaks` `YTLowContrastMode`\r\n> -  `DontEatMyContent` `Open in YouTube (Safari Extension)` `VolumeBoostYT`\r\n\r\n> [!WARNING]\r\n> -  21.34.3+ builds require iOS 17+ now.",
       "ipas": [
         {
-          "name": "YTKACE_21.47.6_1.2.0.ipa",
-          "size": 138861124,
-          "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/ytkace-ipa2/YTKACE_21.47.6_1.2.0.ipa",
-          "id": 823700035,
-          "updated_at": "2026-12-02T19:21:05Z",
-          "digest": "sha256:5e5ee1e4affaaec2cd64c1abcb691f247a496acced52afa442ace62e19b4acc6",
+          "name": "YTKACE_21.49.5_1.2.0.ipa",
+          "size": 140479106,
+          "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/ytkace-ipa3/YTKACE_21.49.5_1.2.0.ipa",
+          "id": 844819069,
+          "updated_at": "2026-12-07T09:28:17Z",
+          "digest": "sha256:5865fac9cc010d6faccb20fce18a687d26b05596e3052adbc1b15be71d541205",
           "state": "uploaded"
         }
       ]
@@ -34021,21 +34011,21 @@
       ]
     },
     {
-      "tag": "youproextra-ipa3",
-      "name": "YouProExtra_21.47.6_1.3.4",
+      "tag": "youproextra-ipa4",
+      "name": "YouProExtra_21.49.5_1.3.4",
       "pre": false,
       "draft": false,
-      "date": "2026-11-23",
-      "published_at": "2026-11-23T00:20:10Z",
-      "body": "### Latest Release, ENJOY!!\r\n> [!NOTE]\r\n> - 📺Full 4KHDR support.\r\n> - 📦Downloads working partially. depending on hardware codecs. \r\n> - 🫧 Liquid Glass and iPhone Duo support.\r\n> - 🆕 `YTLowContrastMode` tweak, enabled by default.\r\n> \r\n> - - -\r\n> #### Extra Tweaks:\r\n> - `YouPip` `YTweaks` `YouSpeed` `YouMute` `YouLoop` `YTABConfig` `YouQuality` `YouChooseQuality`  `YouGetCaption` `YTLowContrastMode` \r\n> -  `Return-YouTube-Dislikes` `DontEatMyContent` `Open in YouTube (Safari Extension)`\r\n\r\n> [!WARNING]\r\n> - 21.34.3+ builds require iOS 17+ now.\r\n",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T09:39:34Z",
+      "body": "### Latest Release, ENJOY!!\r\n> [!NOTE]\r\n> - 📺Full 4KHDR support.\r\n> - 📦Downloads working partially. depending on hardware codecs. \r\n> - 🫧 Liquid Glass and iPhone Duo support.\r\n> \r\n> - - -\r\n> #### Extra Tweaks:\r\n> - `YouPip` `YTweaks` `YouSpeed` `YouMute` `YouLoop` `YTABConfig` `YouQuality` `YouChooseQuality`  `YouGetCaption` `YTLowContrastMode` \r\n> -  `Return-YouTube-Dislikes` `DontEatMyContent` `Open in YouTube (Safari Extension)`\r\n\r\n> [!WARNING]\r\n> - 21.34.3+ builds require iOS 17+ now.\r\n",
       "ipas": [
         {
-          "name": "YouProExtra_21.47.6_1.3.4.ipa",
-          "size": 135736769,
-          "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/youproextra-ipa3/YouProExtra_21.47.6_1.3.4.ipa",
-          "id": 780883942,
-          "updated_at": "2026-11-22T23:58:30Z",
-          "digest": "sha256:e241458fdc146919cb484770f9f790ea15dc7a45722a07cbda1fbb9469680920",
+          "name": "YouProExtra_21.49.5_1.3.4.ipa",
+          "size": 137252271,
+          "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/youproextra-ipa4/YouProExtra_21.49.5_1.3.4.ipa",
+          "id": 844819502,
+          "updated_at": "2026-12-07T09:28:24Z",
+          "digest": "sha256:21d75bfd0bbc8cbbbab372683a39a1ac988e89d4d4103d5fcaaa0b37beca38f0",
           "state": "uploaded"
         }
       ]
@@ -34061,21 +34051,21 @@
       ]
     },
     {
-      "tag": "youmod-ipa2",
-      "name": "YouMod_21.47.6_2.0.0",
+      "tag": "youmod-ipa3",
+      "name": "YouMod_21.49.5_2.0.0",
       "pre": false,
       "draft": false,
-      "date": "2026-11-23",
-      "published_at": "2026-11-23T00:23:16Z",
-      "body": "### Latest Release, ENJOY!!\r\n\r\n> [!NOTE]\r\n> - 📝[v2.0.0 release notes](https://github.com/Tonwalter888/YouMod/releases/tag/v2.0.0)\r\n> - 🫧 Liquid Glass Support\r\n> - ❕ Restart app after first launch\r\n> - 🆕 `YTLowContrastMode` tweak, enabled by default.\r\n> - - -\r\n> #### Extra Tweaks:\r\n> - `YouPip` `YTABConfig` `YouQuality` `YouChooseQuality`  `YouGetCaption` `YTHoldForSpeed` `YTNativeShare` `YTweaks` `YTLowContrastMode`\r\n> -  `Return-YouTube-Dislikes` `DontEatMyContent` `Open in YouTube (Safari Extension)` `VolumeBoostYT` \r\n\r\n> [!WARNING]\r\n> - 21.34.3+ builds require iOS 17+ now.",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T09:43:55Z",
+      "body": "### Latest Release, ENJOY!!\r\n\r\n> [!NOTE]\r\n> - 📝[v2.0.0 release notes](https://github.com/Tonwalter888/YouMod/releases/tag/v2.0.0)\r\n> - 🫧 Liquid Glass Support\r\n> - ❕ Restart app after first launch\r\n> - - -\r\n> #### Extra Tweaks:\r\n> - `YouPip` `YTABConfig` `YouQuality` `YouChooseQuality`  `YouGetCaption` `YTHoldForSpeed` `YTNativeShare` `YTweaks` `YTLowContrastMode`\r\n> -  `Return-YouTube-Dislikes` `DontEatMyContent` `Open in YouTube (Safari Extension)` `VolumeBoostYT` \r\n\r\n> [!WARNING]\r\n> - 21.34.3+ builds require iOS 17+ now.",
       "ipas": [
         {
-          "name": "YouMod_21.47.6_2.0.0.ipa",
-          "size": 136027998,
-          "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/youmod-ipa2/YouMod_21.47.6_2.0.0.ipa",
-          "id": 780884041,
-          "updated_at": "2026-11-22T23:58:33Z",
-          "digest": "sha256:45fd54dca3e4e2dcdcde771f2d11bca28e0f13f8500f8db758c2c974dd37ea06",
+          "name": "YouMod_21.49.5_2.0.0.ipa",
+          "size": 137510635,
+          "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/youmod-ipa3/YouMod_21.49.5_2.0.0.ipa",
+          "id": 844818906,
+          "updated_at": "2026-12-07T09:28:13Z",
+          "digest": "sha256:6110b68b517b6356bd6768515cd07687a9d8f8e18775df03c5ddc3748ef37efa",
           "state": "uploaded"
         }
       ]
@@ -34101,21 +34091,21 @@
       ]
     },
     {
-      "tag": "asjtube-ipa2",
-      "name": "ASJTube_21.46.3_1.5",
+      "tag": "asjtube-ipa1",
+      "name": "ASJTube_21.49.5_1.5",
       "pre": false,
       "draft": false,
-      "date": "2026-11-19",
-      "published_at": "2026-11-19T14:53:29Z",
-      "body": "### Latest Release, ENJOY!!\r\n#### new free basic YouTube enhancer for iOS made by [asjrx](https://github.com/asjrx/ASJTube). with better download manager and built-in player.  \r\n> [!NOTE]\r\n> - 📝[v1.5 release notes](https://github.com/asjrx/ASJTube/releases/tag/v1.5)\r\n> - 🫧 Liquid Glass and iPhone Duo support.\r\n> - 🆕`YTLowContrastMode` tweak, enabled by default.\r\n> - - -\r\n> #### Extra Tweaks:\r\n> - `YouPip` `YTABConfig` `YouQuality` `YouChooseQuality` `YouGetCaptions`  `YTHoldForSpeed` `YTNativeShare` `YTweaks` `YTLowContrastMode` `YouMute` `YouSpeed` `YouLoop`\r\n> -  `Return-YouTube-Dislikes` `DontEatMyContent` `Open in YouTube (Safari Extension)` `VolumeBoostYT` \r\n\r\n> [!WARNING]\r\n> - 21.34.3+ builds require iOS 17+ now.",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T09:50:05Z",
+      "body": "### Latest Release, ENJOY!!\r\n#### new free basic YouTube enhancer for iOS made by [asjrx](https://github.com/asjrx/ASJTube). with better download manager and built-in player.  \r\n> [!NOTE]\r\n> - 📝[v1.5 release notes](https://github.com/asjrx/ASJTube/releases/tag/v1.5)\r\n> - 🫧 Liquid Glass and iPhone Duo support.\r\n> - - -\r\n> #### Extra Tweaks:\r\n> - `YouPip` `YTABConfig` `YouQuality` `YouChooseQuality` `YouGetCaptions`  `YTHoldForSpeed` `YTNativeShare` `YTweaks` `YTLowContrastMode` `YouMute` `YouSpeed` `YouLoop`\r\n> -  `Return-YouTube-Dislikes` `DontEatMyContent` `Open in YouTube (Safari Extension)` `VolumeBoostYT` \r\n\r\n> [!WARNING]\r\n> - 21.34.3+ builds require iOS 17+ now.",
       "ipas": [
         {
-          "name": "ASJTube_21.46.3_1.5.ipa",
-          "size": 136939742,
-          "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/asjtube-ipa2/ASJTube_21.46.3_1.5.ipa",
-          "id": 768066133,
-          "updated_at": "2026-11-19T14:47:54Z",
-          "digest": "sha256:bf21b31b58138f24c025bd2e15f60f3b3a84a781bb7a4d9aafd950bee4b29ad8",
+          "name": "ASJTube_21.49.5_1.5.ipa",
+          "size": 139850979,
+          "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/asjtube-ipa1/ASJTube_21.49.5_1.5.ipa",
+          "id": 844871573,
+          "updated_at": "2026-12-07T09:43:27Z",
+          "digest": "sha256:e2cff1519d0d6694110f8185cb5e6bd626f1c7446b5ce9197c1a5c34615e542c",
           "state": "uploaded"
         }
       ]
