@@ -3104,26 +3104,6 @@
       ]
     },
     {
-      "tag": "v0.5.0-beta.1",
-      "name": "v0.5.0-beta.1 — 已撤回（有已知 bug，请用 0.5.0-beta.2）",
-      "pre": true,
-      "draft": false,
-      "date": "2026-12-07",
-      "published_at": "2026-12-07T12:50:45Z",
-      "body": "> ⚠️ 这个构建已撤回，请勿安装：真机实测有两个 bug（设置 → 外观的选择器把默认的暗色显示成「暗」而不是「跟随系统」；project.yml 的 UI 测试 target 缺 PRODUCT_NAME，Xcode 27 的测试动作会报 Multiple commands produce）。修复已进 main，改用 0.5.0-beta.2。\r\n\r\n**这是新界面（0.5.0）的测试版，装在真机上试；稳定版仍是 v0.4.11。**\r\n\r\n界面按新设计整体重写：自适应阅读页、媒体库与设置页重排，加载 / 空 / 失败 / 离线四种状态共用一套写法，没有主题记录时默认暗色。\r\n\r\n## 已经过了的\r\n- Kit 单测、文档与 Swift 语法检查在 CI 上通过\r\n- 设备构建、界面测试编译通过（模拟器 + Xcode 27）\r\n\r\n## 还没有验证，真机上请重点看\r\n- 签名安装、首次启动与从 0.4.11 覆盖升级\r\n- 后台与锁屏播放、画中画（模拟器里 `isPictureInPictureSupported` 恒为 false，PiP 只能在真机验）\r\n- 字幕在 AirPlay / 外接显示器上的呈现\r\n- 实际扬声器出声（CI 夹具没有音轨）\r\n- 下载 Live Activity 在锁屏与灵动岛上的呈现、通知授权后的送达\r\n- 标准 AI 与 Magpie 真实供应商、Jellyfin / Emby / Plex 等真实服务器\r\n- 大书架与本地导入的长期负载、VoiceOver 与动态字体\r\n\r\n完整清单见仓库里的 `docs/UNVERIFIED.md`。\r\n\r\n## 安装\r\n未签名 IPA，需用 SideStore / AltStore / LiveContainer 之类的工具签名后安装。已装 0.4.11 的设备可直接覆盖升级；要回滚就装回 [v0.4.11](https://github.com/laincat/Nekularity/releases/tag/v0.4.11)。\r\n\r\n本版 Info.plist：`0.5.0-beta.1`（build 34），最低 iOS 26.0。\r\n\r\n**Full Changelog**: https://github.com/laincat/Nekularity/compare/v0.4.11...v0.5.0-beta.1\r\n\r\n",
-      "ipas": [
-        {
-          "name": "Nekularity.ipa",
-          "size": 36737284,
-          "url": "https://github.com/laincat/Nekularity/releases/download/v0.5.0-beta.1/Nekularity.ipa",
-          "id": 845546038,
-          "updated_at": "2026-12-07T12:50:43Z",
-          "digest": "sha256:fd2da2b8d114df13d51da15f06cfc543b56bdea6c01b26d2f9488408d694af44",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
       "tag": "v0.4.11",
       "name": "v0.4.11",
       "pre": false,
@@ -3482,9 +3462,49 @@
           "state": "uploaded"
         }
       ]
+    },
+    {
+      "tag": "v0.3.3",
+      "name": "Nekularity 0.3.3 (build 15)",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-03",
+      "published_at": "2026-11-03T22:17:56Z",
+      "body": "Nekularity 0.3.3 · build 15\n\n修复同名漫画下载分组冲突、辅助字号发现页布局，以及播放器手势退出时未保存进度的问题。App 与 Widget 均为 0.3.3/15，最低 iOS 26.0。\n\n- 下载条目以源和漫画 ID 区分，删除同名条目不会混淆另一组。\n- 辅助字号使用单列；普通字号保留已有列数、尺寸和顺序。\n- 手势收起与关闭按钮统一保存播放进度；30 秒本地 HLS 的两条退出/重开路径均从保存的 7 秒恢复。\n- Magpie 登录成功后立即绑定 Core；标准 AI 包含取消与 HTTP 错误处理修复，页面回答仍为整包显示。\n- Core 更新至 `3be57b5ceb848bb9623c090abc463764add14de4`，包含 Magpie 首段流式、UTF-8 跨块及取消修复。\n\n验证：精确 tag 提交 `736e3645b8786f75c23845ca928cfde7dbc5072c` 的 [CI 41720810029](https://github.com/laincat/Nekularity/actions/runs/41720810029) 第二次尝试成功，实际执行 Kit 单测并构建 App、编译 UITests 和打包。CI 没有执行 UI；相关界面、字幕、续播与 AI 另有专用模拟器的定向实测，不把编译视为 UI 或真机验收。\n\n公开 IPA 已实际下载：HTTP 200，29,457,850 字节；ZIP CRC、App/Widget 版本、最低系统和 Core marker 已核对。SHA-256：\n`cb1ab0ca717b7e0a7181bda12e02f7b09a970974f818d16c84edbf2fe51b3a0d`\n\n这是未签名 IPA，需要侧载工具签名安装。真机安装、后台/锁屏、Live Activity、PiP、扬声器和真实账号仍需相应设备/账号验证。AltStore 仓库条目及 GitHub Raw、CNB 镜像、固定 Release 三个公开入口均已核对为 0.3.3/15，下载地址、大小和最低系统一致。\n\nEnglish\n\nThis release repairs same-title download identity, accessibility-size discovery layout and progress persistence on player-sheet dismissal. App and Widget are both 0.3.3/15; minimum iOS is 26.0.\n\nDownloads retain distinct source/comic identities. Accessibility sizes use one column while ordinary layout, saved sizes and order are preserved. Both swipe and button exits persist playback; targeted thirty-second HLS tests restore the saved seven-second position. Magpie authentication binds to Core immediately, and standard AI includes cancellation and HTTP-error handling repairs; its UI still delivers whole responses. Core is pinned to `3be57b5ceb848bb9623c090abc463764add14de4`.\n\nCI 41720810029 attempt2 passed on exact tag commit `736e364`: Kit tests executed, App built, UITests compiled and IPA packaged. UI tests were not executed by CI; targeted simulator acceptance is separate. The public IPA returned HTTP200 and 29,457,850 bytes, with verified CRC, App/Widget metadata and Core marker. SHA-256 is shown above.\n\nThe IPA is unsigned and needs signing through a si",
+      "ipas": [
+        {
+          "name": "Nekularity.ipa",
+          "size": 29457850,
+          "url": "https://github.com/laincat/Nekularity/releases/download/v0.3.3/Nekularity.ipa",
+          "id": 707292409,
+          "updated_at": "2026-11-03T22:17:56Z",
+          "digest": "sha256:cb1ab0ca717b7e0a7181bda12e02f7b09a970974f818d16c84edbf2fe51b3a0d",
+          "state": "uploaded"
+        }
+      ]
     }
   ],
   "Predidit/Kazumi": [
+    {
+      "tag": "2.4.9",
+      "name": "2.4.9",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T13:44:44Z",
+      "body": "- 新增 android 平台计算着色器支持以加速超分辨率计算\r\n- 优化视频解析器",
+      "ipas": [
+        {
+          "name": "Kazumi_ios_2.4.9_no_sign.ipa",
+          "size": 30514267,
+          "url": "https://github.com/Predidit/Kazumi/releases/download/2.4.9/Kazumi_ios_2.4.9_no_sign.ipa",
+          "id": 845753447,
+          "updated_at": "2026-12-07T13:44:42Z",
+          "digest": "sha256:bd45d0354b263db649fb6845db7c3bbc18f2dc513a5f966c6ee5c7a0bb99053a",
+          "state": "uploaded"
+        }
+      ]
+    },
     {
       "tag": "2.4.8",
       "name": "2.4.8",
@@ -3861,26 +3881,6 @@
           "id": 533251220,
           "updated_at": "2026-08-28T04:25:25Z",
           "digest": "sha256:f46016bfc1d481cb94a588a8c734d8b18efa68f7ac959f370d189eb1a8776611",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "2.2.9",
-      "name": "2.2.9",
-      "pre": false,
-      "draft": false,
-      "date": "2026-08-21",
-      "published_at": "2026-08-21T06:53:25Z",
-      "body": "- 优化弹幕检索匹配 (#2453) (@walker1211)\r\n- 重做 android 平台画中画实现，修复进出画中画时的布局异常 (@Predidit)\r\n- 修复 android 平台切换到后台后返回时缓冲卡住的问题 (@Predidit)\r\n- 修复 linux 平台重复启动导致本地数据被清空的问题 (#2462 #2027) (@walker1211)\r\n- 修复 macOS 平台窗口失焦后无法再次点击激活的问题 (#2457) (@walker1211)\r\n- 修复规则批量更新结果提示一闪而过的问题 (#2431) (@walker1211)\r\n- 从历史记录进入播放页时选集列表定位到当前集数 (@NanoShiki)\r\n- 其他 UI 调整 (@Predidit)",
-      "ipas": [
-        {
-          "name": "Kazumi_ios_2.2.9_no_sign.ipa",
-          "size": 29638292,
-          "url": "https://github.com/Predidit/Kazumi/releases/download/2.2.9/Kazumi_ios_2.2.9_no_sign.ipa",
-          "id": 523361500,
-          "updated_at": "2026-08-21T06:53:23Z",
-          "digest": "sha256:72e294d8dca7dc320c11aed7847a942ac36bb2daa19e94e7218636ff9af979cf",
           "state": "uploaded"
         }
       ]
