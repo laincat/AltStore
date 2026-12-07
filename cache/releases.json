@@ -1,6 +1,26 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "v3.6.2",
+      "name": "v3.6.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T12:56:14Z",
+      "body": "# HGhubX v3.6.2\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增视频源隔离 WebView 浏览器模式取页能力，大幅消除多源切源卡顿，并集中修复 Android 局域网互联误显回环/VPN 地址、Material 3 按钮配色与级联层覆盖、完整发布说明展示以及嵌入式视频源管理入口问题（Android TV 同步发布 `tv-v3.6.1`）。\n\n## 新增与优化\n1. **视频源浏览器模式取页能力（#568）**：支持插件声明 `manifest.network.mode: \"browser\"` 与调用 `host.browserFetch`，在桌面、Android、iOS 与 HarmonyOS 端通过零 IPC 隔离 WebView 静默取页并复用同源 `window.fetch()` 快路径，遇到人机验证页时自动弹出交互窗口由用户亲自完成验证，完成后立即隐藏并安全隔离会话。\n2. **多源切源、页签保活与按需分包提速（#563、#564、#565、#569）**：切源时即时中止旧活动源排队与在途调用、按源单飞去重冷编译字节码并直接复用状态快照，消除安装数十个视频源时切源卡顿数秒至二十余秒的问题；近期页签保持热态、抽离媒体加载预取编排并恢复局域网互联与跨屏接力的懒加载分包，进一步减轻切换重排与冷启动开销。\n3. **精简桌面更新发布资产（#567）**：桌面端正式发布不再单独上传冗余的 `*.sig` 文件，统一由 `latest.json` 承载更新签名，发布页更清晰。\n\n## 修复\n1. **Android 局域网互联显示 `127.0.0.1` 或 VPN 虚拟 IP（#571）**：此前在 Android 11+ 或手机开启 VPN 时，旧网卡枚举因标志位缺失误删 `wlan0`/`eth0`，退回路由探测后可能显示 `127.0.0.1:17656` 失效二维码或 `172.17.1.1:17656` 等 VPN TUN 地址 -> 补齐 `SIOCGIFFLAGS`/`SIOCGIFCONF`/`RTM_GETADDR` 多层物理网卡枚举并拦截 `/30`–`/32` 点对点 TUN 与虚拟/蜂窝接口，彻底移除非测试态 `127.0.0.1` 回退；未检测到局域网 IP 时隐藏失效二维码、保留连接码与端口、提示检查 Wi-Fi 或暂时关闭 VPN，并在点击「刷新」、网络恢复或回到前台时自动重探。\n2. **Android Material 3 按钮配色、浅色融底与级联层倒挂（#572）**：此前浅色默认模式下危险按钮底色过艳、弹窗与更新提示条内次要按钮与背景融底、禁用态与高对比度底栏存在样式被覆盖问题 -> 危险按钮改用语义 `error / on-error`，浅色次要按钮补齐描边与 Outlined 风格，禁用态对齐官方 `12% / 38%` 令牌，修复 `md3-*.css` `!important` 级联层深度与 `ios.css` 悬停 `color-mix()` 回退，并统一「我的」确认弹窗与多处按钮变体。\n3. **应用内更新弹窗无法阅读完整发布说明（#570）**：此前后端硬截断 800 字符且弹窗叠加嵌套滚动盒导致说明中途腰斩 -> 放宽说明上限并修复限流回退解析，桌面与移动端统一以单滚动区配合固定底部操作栏完整展示发布说明。\n4. **嵌入式视频源管理移动端操作与扫码入口缺失（#566）**：此前平板与折叠屏展开态内嵌视频源管理面板缺少移动端快捷操作与扫码入口 -> 恢复完整移动端操作与扫码导入入口。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的精装 NSIS 安装包与便携包（`x64`），保留既有应用内自动更新与本机数据；macOS 提供定制背景的 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3006002`），可从 `v3.6.x`/`v3.5.x` 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 独立版同步见 `tv-v3.6.1`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- [PR #572 标准版 CI #47822238643](https://github.com/zxsos/HGhubX/actions/runs/47822238643)（`Frontend build`、`Rust",
+      "ipas": [
+        {
+          "name": "HGhubX_3.6.2_ios.ipa",
+          "size": 6852507,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.6.2/HGhubX_3.6.2_ios.ipa",
+          "id": 845566206,
+          "updated_at": "2026-12-07T12:56:13Z",
+          "digest": "sha256:8f0f356db1a5186f91fe53efcca2216409bc4082d2ae086de4661fc726e88b19",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v3.6.1",
       "name": "v3.6.1",
       "pre": false,
@@ -286,26 +306,6 @@
           "id": 814631874,
           "updated_at": "2026-11-30T22:01:10Z",
           "digest": "sha256:599df37a0badb31ae0398d97dafe543e3270047deeed0b430146320b3cef343a",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v3.2.1",
-      "name": "v3.2.1",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-29",
-      "published_at": "2026-11-29T15:39:47Z",
-      "body": "# HGhubX v3.2.1\n\nHGhubX 3.2.1 维护更新：新增 OLED 防烧屏保护、全屏长按默认加速（可选保留左半屏慢放）与系统默认字体切换，并修复竖屏播放自动或手动切横屏时跳成别的视频（#337）；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS。\n\n## 新增与优化\n1. **OLED 防烧屏保护（#343）**：在「设置 → 播放」新增「OLED 防烧屏」开关（默认关闭）；开启后播放视频 15 秒无操作自动淡化非全屏静态 HUD/底栏，每 60 秒对静态导航与操作栏做 `±2px` 微像素位移（不移动 `<video>` 本体），仅在无活跃在播视频且静止 3 分钟后渐入纯黑暗屏遮罩，正常播放期间绝不黑屏，轻触或按键即刻唤醒。\n2. **全屏长按默认加速，可选保留左半屏慢放（#342）**：在移动端「设置 → 播放」新增「长按左半屏减速」开关（默认关闭）；默认下屏幕任意位置长按均起手 `2×` 加速并沿 `1.5×–6×` 无感调速，开启后恢复左半屏 `0.5×` 慢放与 `0.5×–6×` 跨中线滑轨，顶部倍速胶囊与首次引导层同步联动。\n3. **使用系统字体开关（#345）**：在「设置 → 外观」新增「使用系统字体」开关（默认关闭），开启后首帧即切为系统默认字体栈（`system-ui`）并停用应用内置具名字体回退链。\n\n## 修复\n1. **竖屏播放自动或手动切横屏跳成别的视频（#337、#341）**：竖屏刷到第 2 条及以上视频后，自动旋转或手动点「全屏」进入横屏时旋转回调曾按已缩小或已归零的 `scrollTop / clientHeight` 反算索引导致跳片 -> 移除旋转回调里的索引反算并加入全屏态同步与 `ResizeObserver` 高度变化重锚，横竖屏切换稳定保持当前视频。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包与便携压缩包；macOS 提供 Universal DMG；Linux 提供 amd64 `.deb` 与 `.rpm`；Android 提供按 ABI 分包签名 APK（`versionCode=3002001`）；iOS 提供已 ad-hoc 签名的 `.ipa`（需自行重签侧载安装）；HarmonyOS 提供未签名的 `HGhubX_3.2.1_ohos_arm64_unsigned.hap`（需自行签名后安装）。\n- 支持从 `v3.0.0`–`v3.2.0` 直接覆盖安装，所有已导入的视频源、收藏、观看记录与偏好设置均予保留。\n\n## 致谢\n- 感谢 @zxsos 与问题反馈者 `fanwenwow-wow`。\n\n## 验证\n- 本地通过 `make check`（Rust 编译与单测、前端构建、i18n、文档链接、尺寸预算、版本同步 `3.2.1` / `versionCode=3002001` 与纯壳检查）、`make test-tv`、`pnpm test:smoke`（`24/24`）及 `pnpm test:playback` 核心场景；GitHub Actions `Release` 工作流执行全平台构建与发布。\n",
-      "ipas": [
-        {
-          "name": "HGhubX_3.2.1_ios.ipa",
-          "size": 5324985,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.2.1/HGhubX_3.2.1_ios.ipa",
-          "id": 808888916,
-          "updated_at": "2026-11-29T15:39:46Z",
-          "digest": "sha256:d42dd0ad4ae0c1d8858adf299e58a75ad00124bf5afded84d471af730fe4b43e",
           "state": "uploaded"
         }
       ]

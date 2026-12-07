@@ -1536,7 +1536,7 @@
       "developerName": "zxsos",
       "subtitle": "沉浸式竖屏播放",
       "localizedDescription": "第三方客户端（Rust + Tauri 2），沉浸式竖屏播放，界面采用 Fluent 设计。上游仅提供未签名的 iOS 安装包，需自行用 Apple ID 签名安装（TrollStore 可直接导入）。\n\n上游协议为 PolyForm Noncommercial 1.0.0，仅限个人学习与非商业用途，禁止商业使用。项目主页：https://github.com/zxsos/HGhubX",
-      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.6.1/src-tauri/icons/ios/AppIcon-512@2x.png",
+      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.6.2/src-tauri/icons/ios/AppIcon-512@2x.png",
       "tintColor": "#38BDF8",
       "category": "entertainment",
       "appPermissions": {
@@ -1548,41 +1548,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "3.6.1",
+              "version": "3.6.2",
               "date": "2026-12-07",
-              "publishedAt": "2026-12-07T07:06:38Z",
-              "buildVersion": "3.6.1",
-              "buildNumber": "3.6.1",
-              "localizedDescription": "HGhubX v3.6.1\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），为 Android 标准版新增「界面风格」（Material 3 / 经典）实时切换，允许在原生 Material Design 3 与原版 iOS 视觉风格之间免重启自由切换（Android TV 维持 tv-v3.6.0，本次未发版）。\n新增与优化\n1. Android 端新增「界面风格」（Material 3 / 经典）实时切换（#561）：在「设置 → 通用 → 界面风格」中提供「Material 3」（默认）与「经典」两档即时切换，无需重启应用；切至「经典」后立即退回纯原版 iOS 视觉、配色、玻璃底栏、返回箭头、开关与加载动画，并自动收起 Material You 动态取色相关选项（原有动态取色、色彩风格与色彩标准偏好保留不删，切回「Material 3」时自动恢复）；选择「经典」后冷启动跳过 MD3 样式表、水波纹与壁纸取色加载，其他平台与 Android TV 不受影响。\n安装与兼容提示\n- Windows 提供支持原地免卸载升级的精装 NSIS 安装包与便携包（x64），保留既有应用内自动更新与本机数据；macOS 提供定制背景的 Universal DMG；Linux 提供 amd64.deb 与 x86_64.rpm。\n- Android 提供按 ABI 分包的签名 APK（versionCode=3006001），可从 v3.6.0/v3.5.x 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录；默认延续 Ma…",
-              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.1/HGhubX_3.6.1_ios.ipa",
-              "size": 6761737,
+              "publishedAt": "2026-12-07T12:56:14Z",
+              "buildVersion": "3.6.2",
+              "buildNumber": "3.6.2",
+              "localizedDescription": "HGhubX v3.6.2\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增视频源隔离 WebView 浏览器模式取页能力，大幅消除多源切源卡顿，并集中修复 Android 局域网互联误显回环/VPN 地址、Material 3 按钮配色与级联层覆盖、完整发布说明展示以及嵌入式视频源管理入口问题（Android TV 同步发布 tv-v3.6.1）。\n新增与优化\n1. 视频源浏览器模式取页能力（#568）：支持插件声明 manifest.network.mode: \"browser\" 与调用 host.browserFetch，在桌面、Android、iOS 与 HarmonyOS 端通过零 IPC 隔离 WebView 静默取页并复用同源 window.fetch() 快路径，遇到人机验证页时自动弹出交互窗口由用户亲自完成验证，完成后立即隐藏并安全隔离会话。\n2. 多源切源、页签保活与按需分包提速（#563、#564、#565、#569）：切源时即时中止旧活动源排队与在途调用、按源单飞去重冷编译字节码并直接复用状态快照，消除安装数十个视频源时切源卡顿数秒至二十余秒的问题；近期页签保持热态、抽离媒体加载预取编排并恢复局域网互联与跨屏接力的懒加载分包，进一步减轻切换重排与冷启动开销。\n3. 精简桌面更新发布资产（#567）：桌面端正式发布不再单独上传冗余的 *.sig 文件，统一由 latest.json 承载更新签名，发布页更清晰。\n修复\n1. Android 局域网互联显示 127.0.0.1 或 VPN 虚拟…",
+              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.2/HGhubX_3.6.2_ios.ipa",
+              "size": 6852507,
               "minOSVersion": "15.0",
-              "releaseTag": "v3.6.1",
-              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.6.1"
+              "releaseTag": "v3.6.2",
+              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.6.2"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "3.6.1",
+          "version": "3.6.2",
           "date": "2026-12-07",
-          "publishedAt": "2026-12-07T07:06:38Z",
-          "buildVersion": "3.6.1",
-          "buildNumber": "3.6.1",
-          "localizedDescription": "HGhubX v3.6.1\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），为 Android 标准版新增「界面风格」（Material 3 / 经典）实时切换，允许在原生 Material Design 3 与原版 iOS 视觉风格之间免重启自由切换（Android TV 维持 tv-v3.6.0，本次未发版）。\n新增与优化\n1. Android 端新增「界面风格」（Material 3 / 经典）实时切换（#561）：在「设置 → 通用 → 界面风格」中提供「Material 3」（默认）与「经典」两档即时切换，无需重启应用；切至「经典」后立即退回纯原版 iOS 视觉、配色、玻璃底栏、返回箭头、开关与加载动画，并自动收起 Material You 动态取色相关选项（原有动态取色、色彩风格与色彩标准偏好保留不删，切回「Material 3」时自动恢复）；选择「经典」后冷启动跳过 MD3 样式表、水波纹与壁纸取色加载，其他平台与 Android TV 不受影响。\n安装与兼容提示\n- Windows 提供支持原地免卸载升级的精装 NSIS 安装包与便携包（x64），保留既有应用内自动更新与本机数据；macOS 提供定制背景的 Universal DMG；Linux 提供 amd64.deb 与 x86_64.rpm。\n- Android 提供按 ABI 分包的签名 APK（versionCode=3006001），可从 v3.6.0/v3.5.x 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录；默认延续 Ma…",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.1/HGhubX_3.6.1_ios.ipa",
-          "size": 6761737,
+          "publishedAt": "2026-12-07T12:56:14Z",
+          "buildVersion": "3.6.2",
+          "buildNumber": "3.6.2",
+          "localizedDescription": "HGhubX v3.6.2\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增视频源隔离 WebView 浏览器模式取页能力，大幅消除多源切源卡顿，并集中修复 Android 局域网互联误显回环/VPN 地址、Material 3 按钮配色与级联层覆盖、完整发布说明展示以及嵌入式视频源管理入口问题（Android TV 同步发布 tv-v3.6.1）。\n新增与优化\n1. 视频源浏览器模式取页能力（#568）：支持插件声明 manifest.network.mode: \"browser\" 与调用 host.browserFetch，在桌面、Android、iOS 与 HarmonyOS 端通过零 IPC 隔离 WebView 静默取页并复用同源 window.fetch() 快路径，遇到人机验证页时自动弹出交互窗口由用户亲自完成验证，完成后立即隐藏并安全隔离会话。\n2. 多源切源、页签保活与按需分包提速（#563、#564、#565、#569）：切源时即时中止旧活动源排队与在途调用、按源单飞去重冷编译字节码并直接复用状态快照，消除安装数十个视频源时切源卡顿数秒至二十余秒的问题；近期页签保持热态、抽离媒体加载预取编排并恢复局域网互联与跨屏接力的懒加载分包，进一步减轻切换重排与冷启动开销。\n3. 精简桌面更新发布资产（#567）：桌面端正式发布不再单独上传冗余的 *.sig 文件，统一由 latest.json 承载更新签名，发布页更清晰。\n修复\n1. Android 局域网互联显示 127.0.0.1 或 VPN 虚拟…",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.2/HGhubX_3.6.2_ios.ipa",
+          "size": 6852507,
           "minOSVersion": "15.0",
-          "releaseTag": "v3.6.1",
-          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.6.1"
+          "releaseTag": "v3.6.2",
+          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.6.2"
         }
       ],
-      "version": "3.6.1",
+      "version": "3.6.2",
       "versionDate": "2026-12-07",
-      "versionDescription": "HGhubX v3.6.1\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），为 Android 标准版新增「界面风格」（Material 3 / 经典）实时切换，允许在原生 Material Design 3 与原版 iOS 视觉风格之间免重启自由切换（Android TV 维持 tv-v3.6.0，本次未发版）。\n新增与优化\n1. Android 端新增「界面风格」（Material 3 / 经典）实时切换（#561）：在「设置 → 通用 → 界面风格」中提供「Material 3」（默认）与「经典」两档即时切换，无需重启应用；切至「经典」后立即退回纯原版 iOS 视觉、配色、玻璃底栏、返回箭头、开关与加载动画，并自动收起 Material You 动态取色相关选项（原有动态取色、色彩风格与色彩标准偏好保留不删，切回「Material 3」时自动恢复）；选择「经典」后冷启动跳过 MD3 样式表、水波纹与壁纸取色加载，其他平台与 Android TV 不受影响。\n安装与兼容提示\n- Windows 提供支持原地免卸载升级的精装 NSIS 安装包与便携包（x64），保留既有应用内自动更新与本机数据；macOS 提供定制背景的 Universal DMG；Linux 提供 amd64.deb 与 x86_64.rpm。\n- Android 提供按 ABI 分包的签名 APK（versionCode=3006001），可从 v3.6.0/v3.5.x 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录；默认延续 Ma…",
-      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.1/HGhubX_3.6.1_ios.ipa",
-      "size": 6761737,
+      "versionDescription": "HGhubX v3.6.2\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增视频源隔离 WebView 浏览器模式取页能力，大幅消除多源切源卡顿，并集中修复 Android 局域网互联误显回环/VPN 地址、Material 3 按钮配色与级联层覆盖、完整发布说明展示以及嵌入式视频源管理入口问题（Android TV 同步发布 tv-v3.6.1）。\n新增与优化\n1. 视频源浏览器模式取页能力（#568）：支持插件声明 manifest.network.mode: \"browser\" 与调用 host.browserFetch，在桌面、Android、iOS 与 HarmonyOS 端通过零 IPC 隔离 WebView 静默取页并复用同源 window.fetch() 快路径，遇到人机验证页时自动弹出交互窗口由用户亲自完成验证，完成后立即隐藏并安全隔离会话。\n2. 多源切源、页签保活与按需分包提速（#563、#564、#565、#569）：切源时即时中止旧活动源排队与在途调用、按源单飞去重冷编译字节码并直接复用状态快照，消除安装数十个视频源时切源卡顿数秒至二十余秒的问题；近期页签保持热态、抽离媒体加载预取编排并恢复局域网互联与跨屏接力的懒加载分包，进一步减轻切换重排与冷启动开销。\n3. 精简桌面更新发布资产（#567）：桌面端正式发布不再单独上传冗余的 *.sig 文件，统一由 latest.json 承载更新签名，发布页更清晰。\n修复\n1. Android 局域网互联显示 127.0.0.1 或 VPN 虚拟…",
+      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.2/HGhubX_3.6.2_ios.ipa",
+      "size": 6852507,
       "minOSVersion": "15.0"
     },
     {
