@@ -1,6 +1,26 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "test-pre",
+      "name": "HGhubX Test Preview (8422143)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T09:10:12Z",
+      "body": "# HGhubX Test Preview\n\n基于 `main`（`5ddd5e7`）自动合成的全平台预览构建（更新时间：`2026-12-07T01:32:55Z`，测试提交：`8422143`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（1）\n1. #534 feat(source): use shz.al only and auto-shard large share bundles（@zxsos，`cf4e18f`）\n",
+      "ipas": [
+        {
+          "name": "HGhubX_3.5.7_ios.ipa",
+          "size": 6283639,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.5.7_ios.ipa",
+          "id": 843386985,
+          "updated_at": "2026-12-07T01:41:15Z",
+          "digest": "sha256:64d3ac2ede174677ae882f1b173705944f205d53290100a20a4d3ff4178757c2",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v3.5.7",
       "name": "v3.5.7",
       "pre": false,
@@ -99,26 +119,6 @@
       "published_at": "2026-12-06T03:11:48Z",
       "body": "# HGhubX TV tv-v3.5.0\n\n本版为 Android TV 带来统一局域网互联与「播放接力」、官方语言包按需下载、Chromium 60 老旧设备兼容支持、10-foot 大屏界面打磨及多项遥控器与低内存性能优化。\n\n## 新增与优化\n1. **统一局域网互联与「播放接力」（#461、#466、#467）**：电视端接入新版「设置 → 局域网互联」，可与桌面端、手机端及其他 TV 互相配对、双向同步视频源/收藏/观看记录/屏蔽标签与线路偏好，并支持跨设备接收与发起「播放接力」；已配对设备支持后台静默在线发现与固定端口直连，保留旧版 `tv-v3.4.0`/`3.4.1` 互通及浏览器推源。\n2. **兼容下探至 Chromium 60 与低内存优化（#446、#457、#458）**：将 Android TV WebView 兼容下限降至 Chromium 60，覆盖更多老旧电视与机顶盒；同步瘦身冷启动脚本、优化 5 秒播放进度同步、方向键焦点计算、低内存媒体加载与老旧浏览器绘制性能。\n3. **大屏界面、官方语言包与全量本地化（#434、#436–#441、#443、#449、#450、#453、#465、#469）**：打磨 TV 大屏视觉层次、遥控焦点反馈与竖屏容器宽封面模糊适配；接入官方语言包下载（首批上线泰语 `ไทย`）与底部快捷语言切换，消除非中文环境下的运行期硬编码中文报错，非中文语言包缺词默认回退内置英语。\n4. **「微光效果」默认关闭与防烧屏唤醒（#442、#463）**：播放期「微光效果」改为默认关闭以降低大屏 GPU 负载；遥控器按键与系统返回键现可即时唤醒「OLED 防烧屏」。\n\n## 修复\n1. **局域网互联雷达正圆与节点比例（#467）**：修复 TV 端宽屏舞台下轨道被非等比拉伸、上下裁切及节点变形的问题，确保遥控器方向键顺畅切换。\n2. **继续观看同步与播放资源释放（#452、#459、#460）**：修复播放后「继续观看」封面与详情不同步问题，消除播放音频/GPU 资源泄漏并提升本地媒体回环与 Rust 桥接稳定性。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.5.0_arm64.apk`、`HGhubX-TV_3.5.0_arm.apk`、`HGhubX-TV_3.5.0_x86_64.apk`（`com.hghubx.tv`，`versionCode=3005000`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.4.0`/`tv-v3.3.x` 直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos，以及泰语语言包翻译贡献者 `TheerasakPing`。\n\n## 验证\n- [TV CI #47597115569](https://github.com/zxsos/HGhubX/actions/runs/47597115569)：TV 构建、`test-tv-remote` 与 `test-tv-fixes` 全部通过。\n- [标准版 CI #47597115507](https://github.com/zxsos/HGhubX/actions/runs/47597115507)：共享 Rust 核心、网络媒体与字典校验全部通过。\n- 预检全架构构建 [TV Release #47597130748](https://github.com/zxsos/HGhubX/actions/runs/47597130748) 三 ABI 产物全部通过；已在 Android 实机（`SM_S9110` `arm64.apk`）完成从 `3.4.0` 覆盖升级验证。\n",
       "ipas": []
-    },
-    {
-      "tag": "test-pre",
-      "name": "HGhubX Test Preview (7b77ed8)",
-      "pre": true,
-      "draft": false,
-      "date": "2026-12-05",
-      "published_at": "2026-12-05T09:10:12Z",
-      "body": "# HGhubX Test Preview\n\n基于 `main`（`2e6bef6`）自动合成的全平台预览构建（更新时间：`2026-12-06T18:51:01Z`，测试提交：`7b77ed8`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（1）\n1. #532 fix(settings,source): avoid webkitgtk aria-activedescendant crash and import into selected group（@zxsos，`6f5f3a3`）\n",
-      "ipas": [
-        {
-          "name": "HGhubX_3.5.7_ios.ipa",
-          "size": 6244535,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.5.7_ios.ipa",
-          "id": 842167482,
-          "updated_at": "2026-12-06T19:00:19Z",
-          "digest": "sha256:c18679b84d096e0664e6bc71f0cf72e48623f72a37211fc2475f610a8ae7a87a",
-          "state": "uploaded"
-        }
-      ]
     },
     {
       "tag": "i18n-packs",
