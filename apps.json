@@ -1423,7 +1423,7 @@
       "developerName": "drdon1234",
       "subtitle": "成人内容聚合客户端（18+）",
       "localizedDescription": "本子、里番、JAV、写真、视频、小说与游戏的聚合客户端，跨站检索，阅读、观看与收藏统一管理。仅限成年人在当地法律允许的范围内使用；内容来自第三方站点，本应用不托管原站内容。IPA 为未签名包，需自行签名安装；覆盖安装应保持 Bundle ID 与签名身份。\n\n开源协议：AGPL-3.0　·　项目主页：https://github.com/twobirdsfly/Hentai-Park",
-      "iconURL": "https://raw.githubusercontent.com/twobirdsfly/Hentai-Park/v0.15.6/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "iconURL": "https://github.com/twobirdsfly.png?size=460",
       "tintColor": "#C96442",
       "category": "entertainment",
       "appPermissions": {
@@ -1435,41 +1435,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "0.15.6",
-              "date": "2026-12-05",
-              "publishedAt": "2026-12-05T19:42:57Z",
-              "buildVersion": "87",
-              "buildNumber": "87",
-              "localizedDescription": "中文\n新功能\n- Android 可以从 Pornhub 作者页按原站顺序播放全部视频，也可以从书架继续上次的队列和进度。无痕播放时，队列位置仅保留在当前会话中。\n修复\n- 修复查看开源许可证后界面意外变成英文的问题。跟随系统语言时，世界书术语也会随语言切换。\n- 修复应用检查更新时提示“软件版本信息无效”的问题。\n- 修复 Windows 上部分 AI 短剧无法获取播放地址，以及站点请求失败时看不到原始错误提示的问题。\n- 修复 Windows 打开站点后关闭窗口可能卡在“应用正在关闭”的问题。\n- Windows 快捷方式、任务栏、标题栏和安装程序现在显示应用图标。\n插件更新\n- Pornhub 0.0.14 支持逐页浏览作者的完整视频列表。\n注意事项\n- 如果旧版应用提示“软件版本信息无效”，请从本次 GitHub 发布页下载适合设备的安装包并覆盖安装。\nEnglish\nNew\n- On Android, play all videos from a Pornhub creator in their original order, or resume the queue and playback position from your library. In incognito mode, your queue position is kept only for the current session.\nFixes\n- Opening the license page no longer switches the interface to English. Worldboo…",
-              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.6/HentaiPark-0.15.6-87-ios-arm64-unsigned.ipa",
-              "size": 18053575,
+              "version": "0.16.0",
+              "date": "2026-12-07",
+              "publishedAt": "2026-12-07T13:01:58Z",
+              "buildVersion": "89",
+              "buildNumber": "89",
+              "localizedDescription": "中文\n新功能\n- iPhone、iPad 与 macOS 提供原生客户端。可使用书库、收藏、阅读、播放与站点插件。\n改进\n- Android 手机和平板更新为原生界面，继续使用原应用的书库、进度及下载。\n- Windows 和 Web 更新书库、下载及备份界面。\n修复\n- 修复 Android 黑料网文章内的视频起播失败。\n- 修复 JMComic 在首页加载时未正确发送线路所需信息的问题。\n插件更新\n- JMComic 更新到 0.0.14，色文网更新到 0.0.12。\n注意事项\n- iPhone 和 iPad 的 unsigned IPA 需要侧载签名，覆盖安装时使用与原包一致的 Bundle ID 和签名身份。\n- macOS ZIP 是原型体验包，采用临时签名，尚未通过 Apple 公证。\nEnglish\nNew\n- Native clients are available for iPhone, iPad, and macOS, with access to the library, favorites, reading, playback, and site plugins.\nImprovements\n- Android phones and tablets have a native interface that works with the existing library, progress, and downloads.\n- Windows and Web have updated library, download, and backup screens.…",
+              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.16.0/HentaiPark-0.16.0-89-ios-arm64-unsigned.ipa",
+              "size": 15463896,
               "minOSVersion": "15.0",
-              "releaseTag": "v0.15.6",
-              "source": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.6"
+              "releaseTag": "v0.16.0",
+              "source": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.16.0"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "0.15.6",
-          "date": "2026-12-05",
-          "publishedAt": "2026-12-05T19:42:57Z",
-          "buildVersion": "87",
-          "buildNumber": "87",
-          "localizedDescription": "中文\n新功能\n- Android 可以从 Pornhub 作者页按原站顺序播放全部视频，也可以从书架继续上次的队列和进度。无痕播放时，队列位置仅保留在当前会话中。\n修复\n- 修复查看开源许可证后界面意外变成英文的问题。跟随系统语言时，世界书术语也会随语言切换。\n- 修复应用检查更新时提示“软件版本信息无效”的问题。\n- 修复 Windows 上部分 AI 短剧无法获取播放地址，以及站点请求失败时看不到原始错误提示的问题。\n- 修复 Windows 打开站点后关闭窗口可能卡在“应用正在关闭”的问题。\n- Windows 快捷方式、任务栏、标题栏和安装程序现在显示应用图标。\n插件更新\n- Pornhub 0.0.14 支持逐页浏览作者的完整视频列表。\n注意事项\n- 如果旧版应用提示“软件版本信息无效”，请从本次 GitHub 发布页下载适合设备的安装包并覆盖安装。\nEnglish\nNew\n- On Android, play all videos from a Pornhub creator in their original order, or resume the queue and playback position from your library. In incognito mode, your queue position is kept only for the current session.\nFixes\n- Opening the license page no longer switches the interface to English. Worldboo…",
-          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.6/HentaiPark-0.15.6-87-ios-arm64-unsigned.ipa",
-          "size": 18053575,
+          "version": "0.16.0",
+          "date": "2026-12-07",
+          "publishedAt": "2026-12-07T13:01:58Z",
+          "buildVersion": "89",
+          "buildNumber": "89",
+          "localizedDescription": "中文\n新功能\n- iPhone、iPad 与 macOS 提供原生客户端。可使用书库、收藏、阅读、播放与站点插件。\n改进\n- Android 手机和平板更新为原生界面，继续使用原应用的书库、进度及下载。\n- Windows 和 Web 更新书库、下载及备份界面。\n修复\n- 修复 Android 黑料网文章内的视频起播失败。\n- 修复 JMComic 在首页加载时未正确发送线路所需信息的问题。\n插件更新\n- JMComic 更新到 0.0.14，色文网更新到 0.0.12。\n注意事项\n- iPhone 和 iPad 的 unsigned IPA 需要侧载签名，覆盖安装时使用与原包一致的 Bundle ID 和签名身份。\n- macOS ZIP 是原型体验包，采用临时签名，尚未通过 Apple 公证。\nEnglish\nNew\n- Native clients are available for iPhone, iPad, and macOS, with access to the library, favorites, reading, playback, and site plugins.\nImprovements\n- Android phones and tablets have a native interface that works with the existing library, progress, and downloads.\n- Windows and Web have updated library, download, and backup screens.…",
+          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.16.0/HentaiPark-0.16.0-89-ios-arm64-unsigned.ipa",
+          "size": 15463896,
           "minOSVersion": "15.0",
-          "releaseTag": "v0.15.6",
-          "source": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.6"
+          "releaseTag": "v0.16.0",
+          "source": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.16.0"
         }
       ],
-      "version": "0.15.6",
-      "versionDate": "2026-12-05",
-      "versionDescription": "中文\n新功能\n- Android 可以从 Pornhub 作者页按原站顺序播放全部视频，也可以从书架继续上次的队列和进度。无痕播放时，队列位置仅保留在当前会话中。\n修复\n- 修复查看开源许可证后界面意外变成英文的问题。跟随系统语言时，世界书术语也会随语言切换。\n- 修复应用检查更新时提示“软件版本信息无效”的问题。\n- 修复 Windows 上部分 AI 短剧无法获取播放地址，以及站点请求失败时看不到原始错误提示的问题。\n- 修复 Windows 打开站点后关闭窗口可能卡在“应用正在关闭”的问题。\n- Windows 快捷方式、任务栏、标题栏和安装程序现在显示应用图标。\n插件更新\n- Pornhub 0.0.14 支持逐页浏览作者的完整视频列表。\n注意事项\n- 如果旧版应用提示“软件版本信息无效”，请从本次 GitHub 发布页下载适合设备的安装包并覆盖安装。\nEnglish\nNew\n- On Android, play all videos from a Pornhub creator in their original order, or resume the queue and playback position from your library. In incognito mode, your queue position is kept only for the current session.\nFixes\n- Opening the license page no longer switches the interface to English. Worldboo…",
-      "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.6/HentaiPark-0.15.6-87-ios-arm64-unsigned.ipa",
-      "size": 18053575,
+      "version": "0.16.0",
+      "versionDate": "2026-12-07",
+      "versionDescription": "中文\n新功能\n- iPhone、iPad 与 macOS 提供原生客户端。可使用书库、收藏、阅读、播放与站点插件。\n改进\n- Android 手机和平板更新为原生界面，继续使用原应用的书库、进度及下载。\n- Windows 和 Web 更新书库、下载及备份界面。\n修复\n- 修复 Android 黑料网文章内的视频起播失败。\n- 修复 JMComic 在首页加载时未正确发送线路所需信息的问题。\n插件更新\n- JMComic 更新到 0.0.14，色文网更新到 0.0.12。\n注意事项\n- iPhone 和 iPad 的 unsigned IPA 需要侧载签名，覆盖安装时使用与原包一致的 Bundle ID 和签名身份。\n- macOS ZIP 是原型体验包，采用临时签名，尚未通过 Apple 公证。\nEnglish\nNew\n- Native clients are available for iPhone, iPad, and macOS, with access to the library, favorites, reading, playback, and site plugins.\nImprovements\n- Android phones and tablets have a native interface that works with the existing library, progress, and downloads.\n- Windows and Web have updated library, download, and backup screens.…",
+      "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.16.0/HentaiPark-0.16.0-89-ios-arm64-unsigned.ipa",
+      "size": 15463896,
       "minOSVersion": "15.0"
     },
     {
