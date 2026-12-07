@@ -3085,12 +3085,12 @@
   "laincat/Nekularity": [
     {
       "tag": "v0.5.0-beta.1",
-      "name": "v0.5.0-beta.1 — 新界面测试版",
+      "name": "v0.5.0-beta.1 — 已撤回（有已知 bug，请用 0.5.0-beta.2）",
       "pre": true,
       "draft": false,
       "date": "2026-12-07",
       "published_at": "2026-12-07T12:50:45Z",
-      "body": "**这是新界面（0.5.0）的测试版，装在真机上试；稳定版仍是 v0.4.11。**\n\n界面按新设计整体重写：自适应阅读页、媒体库与设置页重排，加载 / 空 / 失败 / 离线四种状态共用一套写法，没有主题记录时默认暗色。\n\n## 已经过了的\n- Kit 单测、文档与 Swift 语法检查在 CI 上通过\n- 设备构建、界面测试编译通过（模拟器 + Xcode 27）\n\n## 还没有验证，真机上请重点看\n- 签名安装、首次启动与从 0.4.11 覆盖升级\n- 后台与锁屏播放、画中画（模拟器里 `isPictureInPictureSupported` 恒为 false，PiP 只能在真机验）\n- 字幕在 AirPlay / 外接显示器上的呈现\n- 实际扬声器出声（CI 夹具没有音轨）\n- 下载 Live Activity 在锁屏与灵动岛上的呈现、通知授权后的送达\n- 标准 AI 与 Magpie 真实供应商、Jellyfin / Emby / Plex 等真实服务器\n- 大书架与本地导入的长期负载、VoiceOver 与动态字体\n\n完整清单见仓库里的 `docs/UNVERIFIED.md`。\n\n## 安装\n未签名 IPA，需用 SideStore / AltStore / LiveContainer 之类的工具签名后安装。已装 0.4.11 的设备可直接覆盖升级；要回滚就装回 [v0.4.11](https://github.com/laincat/Nekularity/releases/tag/v0.4.11)。\n\n本版 Info.plist：`0.5.0-beta.1`（build 34），最低 iOS 26.0。\n\n**Full Changelog**: https://github.com/laincat/Nekularity/compare/v0.4.11...v0.5.0-beta.1\n",
+      "body": "> ⚠️ 这个构建已撤回，请勿安装：真机实测有两个 bug（设置 → 外观的选择器把默认的暗色显示成「暗」而不是「跟随系统」；project.yml 的 UI 测试 target 缺 PRODUCT_NAME，Xcode 27 的测试动作会报 Multiple commands produce）。修复已进 main，改用 0.5.0-beta.2。\r\n\r\n**这是新界面（0.5.0）的测试版，装在真机上试；稳定版仍是 v0.4.11。**\r\n\r\n界面按新设计整体重写：自适应阅读页、媒体库与设置页重排，加载 / 空 / 失败 / 离线四种状态共用一套写法，没有主题记录时默认暗色。\r\n\r\n## 已经过了的\r\n- Kit 单测、文档与 Swift 语法检查在 CI 上通过\r\n- 设备构建、界面测试编译通过（模拟器 + Xcode 27）\r\n\r\n## 还没有验证，真机上请重点看\r\n- 签名安装、首次启动与从 0.4.11 覆盖升级\r\n- 后台与锁屏播放、画中画（模拟器里 `isPictureInPictureSupported` 恒为 false，PiP 只能在真机验）\r\n- 字幕在 AirPlay / 外接显示器上的呈现\r\n- 实际扬声器出声（CI 夹具没有音轨）\r\n- 下载 Live Activity 在锁屏与灵动岛上的呈现、通知授权后的送达\r\n- 标准 AI 与 Magpie 真实供应商、Jellyfin / Emby / Plex 等真实服务器\r\n- 大书架与本地导入的长期负载、VoiceOver 与动态字体\r\n\r\n完整清单见仓库里的 `docs/UNVERIFIED.md`。\r\n\r\n## 安装\r\n未签名 IPA，需用 SideStore / AltStore / LiveContainer 之类的工具签名后安装。已装 0.4.11 的设备可直接覆盖升级；要回滚就装回 [v0.4.11](https://github.com/laincat/Nekularity/releases/tag/v0.4.11)。\r\n\r\n本版 Info.plist：`0.5.0-beta.1`（build 34），最低 iOS 26.0。\r\n\r\n**Full Changelog**: https://github.com/laincat/Nekularity/compare/v0.4.11...v0.5.0-beta.1\r\n\r\n",
       "ipas": [
         {
           "name": "Nekularity.ipa",
