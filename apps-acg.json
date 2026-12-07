@@ -1504,40 +1504,9 @@
               "source": "https://github.com/laincat/Nekularity/releases/tag/v0.4.11"
             }
           ]
-        },
-        {
-          "track": "nightly",
-          "releases": [
-            {
-              "version": "0.5.0-beta.1",
-              "date": "2026-12-07",
-              "publishedAt": "2026-12-07T12:50:45Z",
-              "buildVersion": "34",
-              "buildNumber": "34",
-              "localizedDescription": "🧪 预发布 0.5.0-beta.1（2026-12-07）\n\n这是新界面（0.5.0）的测试版，装在真机上试；稳定版仍是 v0.4.11。\n\n界面按新设计整体重写：自适应阅读页、媒体库与设置页重排，加载 / 空 / 失败 / 离线四种状态共用一套写法，没有主题记录时默认暗色。\n已经过了的\n- Kit 单测、文档与 Swift 语法检查在 CI 上通过\n- 设备构建、界面测试编译通过（模拟器 + Xcode 27）\n还没有验证，真机上请重点看\n- 签名安装、首次启动与从 0.4.11 覆盖升级\n- 后台与锁屏播放、画中画（模拟器里 isPictureInPictureSupported 恒为 false，PiP 只能在真机验）\n- 字幕在 AirPlay / 外接显示器上的呈现\n- 实际扬声器出声（CI 夹具没有音轨）\n- 下载 Live Activity 在锁屏与灵动岛上的呈现、通知授权后的送达\n- 标准 AI 与 Magpie 真实供应商、Jellyfin / Emby / Plex 等真实服务器\n- 大书架与本地导入的长期负载、VoiceOver 与动态字体\n\n完整清单见仓库里的 docs/UNVERIFIED.md。\n安装\n未签名 IPA，需用 SideStore / AltStore / LiveContainer 之类的工具签名后安装。已装 0.4.11 的设备可直接覆盖升级；要回滚就装回 v0.4.11。\n\n本版 Info.plist：0.5.0-beta.1（build 34），最低 iOS 26.0。\n\nFull Changelog: https://github.com/laincat/Nekularity/compar…",
-              "downloadURL": "https://github.com/laincat/Nekularity/releases/download/v0.5.0-beta.1/Nekularity.ipa",
-              "size": 36737284,
-              "minOSVersion": "26.0",
-              "releaseTag": "v0.5.0-beta.1",
-              "source": "https://github.com/laincat/Nekularity/releases/tag/v0.5.0-beta.1"
-            }
-          ]
         }
       ],
       "versions": [
-        {
-          "version": "0.5.0-beta.1",
-          "date": "2026-12-07",
-          "publishedAt": "2026-12-07T12:50:45Z",
-          "buildVersion": "34",
-          "buildNumber": "34",
-          "localizedDescription": "🧪 预发布 0.5.0-beta.1（2026-12-07）\n\n这是新界面（0.5.0）的测试版，装在真机上试；稳定版仍是 v0.4.11。\n\n界面按新设计整体重写：自适应阅读页、媒体库与设置页重排，加载 / 空 / 失败 / 离线四种状态共用一套写法，没有主题记录时默认暗色。\n已经过了的\n- Kit 单测、文档与 Swift 语法检查在 CI 上通过\n- 设备构建、界面测试编译通过（模拟器 + Xcode 27）\n还没有验证，真机上请重点看\n- 签名安装、首次启动与从 0.4.11 覆盖升级\n- 后台与锁屏播放、画中画（模拟器里 isPictureInPictureSupported 恒为 false，PiP 只能在真机验）\n- 字幕在 AirPlay / 外接显示器上的呈现\n- 实际扬声器出声（CI 夹具没有音轨）\n- 下载 Live Activity 在锁屏与灵动岛上的呈现、通知授权后的送达\n- 标准 AI 与 Magpie 真实供应商、Jellyfin / Emby / Plex 等真实服务器\n- 大书架与本地导入的长期负载、VoiceOver 与动态字体\n\n完整清单见仓库里的 docs/UNVERIFIED.md。\n安装\n未签名 IPA，需用 SideStore / AltStore / LiveContainer 之类的工具签名后安装。已装 0.4.11 的设备可直接覆盖升级；要回滚就装回 v0.4.11。\n\n本版 Info.plist：0.5.0-beta.1（build 34），最低 iOS 26.0。\n\nFull Changelog: https://github.com/laincat/Nekularity/compar…",
-          "downloadURL": "https://github.com/laincat/Nekularity/releases/download/v0.5.0-beta.1/Nekularity.ipa",
-          "size": 36737284,
-          "minOSVersion": "26.0",
-          "releaseTag": "v0.5.0-beta.1",
-          "source": "https://github.com/laincat/Nekularity/releases/tag/v0.5.0-beta.1"
-        },
         {
           "version": "0.4.11",
           "date": "2026-12-01",
@@ -1557,8 +1526,7 @@
       "versionDescription": "Full Changelog: https://github.com/laincat/Nekularity/compare/v0.4.10...v0.4.11",
       "downloadURL": "https://github.com/laincat/Nekularity/releases/download/v0.4.11/Nekularity.ipa",
       "size": 35901400,
-      "minOSVersion": "26.0",
-      "beta": true
+      "minOSVersion": "26.0"
     },
     {
       "name": "One",
