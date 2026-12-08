@@ -1,6 +1,36 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "v3.6.4",
+      "name": "v3.6.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T04:00:33Z",
+      "body": "# HGhubX v3.6.4\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），集中修复「局域网互联」在 Windows、Android 11+ 及虚拟网卡/桥接/VPN 环境下的 IP 识别问题、HarmonyOS 导出诊断日志插件未安装报错与 ShareKit 系统分享、Linux 开启播放诊断日志导致直链 MP4 时长锁死与首帧连跳问题，并支持桌面端预览包直接验签升级至正式版（Android TV 同步发布 `tv-v3.6.3`）。\n\n## 新增与优化\n1. **HarmonyOS NEXT 原生系统分享面板（#582）**：鸿蒙端「导出诊断日志」优先接入原生 `@kit.ShareKit` 弹出系统分享面板，并保留 `sendData` 与 `DocumentViewPicker.save` 另存为回退。\n2. **脱敏局域网检测诊断摘要（#584）**：开启诊断日志后，打开「局域网互联」或刷新设备会向导出日志写入不含 IP、MAC 或 Wi-Fi 名称的 `lan.detect` 过滤计数摘要，便于快速定位复杂网络环境问题。\n3. **桌面端 `test-pre` 预览包支持应用内验签升级正式版（#581）**：预览通道构建的 Windows、macOS、Linux 桌面安装包已内置同一公开更新公钥，后续可直接通过应用内「下载并安装」验签升级到正式版。\n\n## 修复\n1. **Windows 局域网互联误报「未检测到局域网 IP」（#584）**：此前网卡名称前缀过滤误伤英文 `Local Area Connection` 及硬件描述，且未启用网卡与 Hyper-V 外部虚拟交换机（`vEthernet`）/网络桥接会被写入排除表并连带阻断路由兜底 -> 改为物理主候选、软虚拟次级候选与硬排除三级分类，启用 `GAA_FLAG_INCLUDE_GATEWAYS` 识别带 IPv4 网关的网卡，物理网卡优先且在无独立物理 IPv4 时允许带网关的桥接/外部虚拟交换机兜底，同时排除 Wintun 与蜂窝网卡。\n2. **Android 11–17 局域网互联无法枚举本机私网 IP（#584）**：此前受新版本 SELinux 限制，底层 `getifaddrs`/`ioctl`/netlink 无法可靠读取局域网地址 -> 接入 Android 官方 `ConnectivityManager` 桥接，通过 `NetworkCapabilities` 与 `LinkProperties` 提取 `Wi-Fi`/`以太网` 私网 IPv4 并跳过 `VPN`/`蜂窝`，同步至 Rust 侧严格复验 RFC1918 边界。\n3. **非典型路由器网段（如 `192.168.8.0/24`）兜底探测漏网（#584）**：此前路由兜底仅尝试少量固定网关地址 -> 补齐 `192.168.8.1`、`192.168.3.1` 等常见网关并在 Linux/Android/HarmonyOS 结合 `/proc/net/route` 解析，未命中同网段时执行零发包全私网段路由表扫描。\n4. **HarmonyOS 导出诊断日志报 `Bridge plugin 'hghubx.share' is not installed` 且全部自定义桥接未激活（#582）**：此前自定义桥接插件在 `.setup()` 中登记，晚于 OpenHarmony 启动快照窗口导致全部未安装 -> 统一切至 `Builder::build()` 之后、`app.run()` 之前同步注册 `hghubx.share`、`hghubx.window`、`hghubx.haptic`、`hghubx.media` 并修复另存为回退的文件句柄泄漏。\n5. **Linux 开启「播放诊断日志」后直链 MP4 时长锁死与首帧连续跳集（#583）**：此前在 `readyState === 0` 提前读取 `video.seekable` 会触发 WebKitGTK 锁死 `duration = 0` 或亚秒伪时长，且近片尾兜底切集未设最小时长门槛导致首帧连跳多集 -> 改为仅在 `readyState >= 1` 后读取 `seekable`，并将近片尾兜底连播门槛收紧至 `duration > 1s`。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的精装 NSIS 安装包与便携包（`x64`），保留既有应用内自动更新与本机数据；macOS 提供定制背景的 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ",
+      "ipas": [
+        {
+          "name": "HGhubX_3.6.4_ios.ipa",
+          "size": 6889641,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.6.4/HGhubX_3.6.4_ios.ipa",
+          "id": 848646421,
+          "updated_at": "2026-12-08T04:00:32Z",
+          "digest": "sha256:ed9a342b147ef87a3438cba1b986097b071edb91598072b5a0f8cb43129c9b14",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "tv-v3.6.3",
+      "name": "HGhubX TV tv-v3.6.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T03:57:18Z",
+      "body": "# HGhubX TV tv-v3.6.3\n\n本版面向 Android TV 独立版，重点修复「局域网互联 / 扫码互传」在 Android 11+ 电视盒子与非典型路由器网段下无法识别本机局域网 IP 的问题，同步收紧播放诊断读取与亚秒级近片尾防误连播保护，并补充脱敏诊断摘要。\n\n## 新增与优化\n1. **脱敏局域网检测诊断摘要（#584）**：开启诊断日志后记录不含 IP、MAC 或 Wi-Fi 名称的 `lan.detect` 过滤计数摘要，便于定位复杂家庭网络下的设备发现异常。\n\n## 修复\n1. **Android TV 无法枚举本机 Wi-Fi / 以太网局域网 IP（#584）**：此前在 Android 11+ 电视与盒子上受 SELinux 限制导致底层网卡枚举为空 -> 接入 Android 官方 `ConnectivityManager` 桥接，从 `LinkProperties` 提取 `Wi-Fi`/`以太网` 私网 IPv4 并跳过 `VPN`/`蜂窝`，经 Rust 侧严格复验 RFC1918 边界后供局域网发现与互传使用。\n2. **非典型路由器网段（如 `192.168.8.0/24`）与虚拟网卡共存兜底失败（#584）**：此前路由兜底仅探测少量固定网关且易受已排除网卡干扰 -> 结合 `/proc/net/route` 与常用网关列表，未命中同网段时执行零发包全私网段路由表扫描，并按物理/软虚拟/硬排除分级筛选。\n3. **播放器元数据就绪前读取 `seekable` 与亚秒级伪时长误连播（#583）**：共享播放器与诊断快照改为仅在 `readyState >= 1` 后读取 `seekable`，并将近片尾兜底自动切集门槛收紧至 `duration > 1s`，避免首帧误触发连续跳集。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.6.3_arm64.apk`、`HGhubX-TV_3.6.3_arm.apk`、`HGhubX-TV_3.6.3_x86_64.apk`（`com.hghubx.tv`，`versionCode=3006003`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.6.2`/`tv-v3.6.1`/`tv-v3.6.0`/`tv-v3.5.x` 直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- [PR #584 TV CI #47978233148](https://github.com/zxsos/HGhubX/actions/runs/47978233148)、[标准版 CI #47978233277](https://github.com/zxsos/HGhubX/actions/runs/47978233277) 与 [七平台原生编译预览 #47978248391](https://github.com/zxsos/HGhubX/actions/runs/47978248391)（含 Android TV `aarch64`/`armv7`/`x86_64` 三 ABI 实编与签名）全部通过。\n- [PR #583 TV CI #47975910248](https://github.com/zxsos/HGhubX/actions/runs/47975910248) 与 [PR #582 TV CI #47981051145](https://github.com/zxsos/HGhubX/actions/runs/47981051145) 全部通过。\n",
+      "ipas": []
+    },
+    {
       "tag": "test-pre",
       "name": "HGhubX Test Preview (a970edf)",
       "pre": true,
@@ -286,36 +316,6 @@
           "id": 834370194,
           "updated_at": "2026-12-04T23:11:14Z",
           "digest": "sha256:114db4d7159383781a3f68d653dd498fe6a1f066a5d24807537616db2c5f01cb",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "tv-v3.4.0",
-      "name": "HGhubX TV tv-v3.4.0",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-04",
-      "published_at": "2026-12-04T18:06:15Z",
-      "body": "# HGhubX TV tv-v3.4.0\n\n本版为 Android TV 带来首页长按快捷切源、全界面繁中／英文多语言支持、运行期错误边界、日志上限与清理设置，并同步内置 MP4 直链分段播放与跨源媒体 403 自动恢复能力。\n\n## 新增与优化\n1. **首页遥控器快捷切源**：在侧栏聚焦「首页」长按确认键（或按菜单键／鼠标右键）即可呼出快捷切源弹窗一键切换已安装视频源，并可直达「设置 → 视频源」。\n2. **TV 端全量多语言与日志设置（#410）**：完成 `src/tv/` 全部界面文案多语言适配（简体中文、繁体中文、英文）并纳入自动字典校验；在「设置」新增「语言」与「日志」（上限设置与清理）分组。\n3. **TV 错误边界、默认系统字体与发布校验（#406、#410）**：接入 `TvErrorBoundary` 与启动期全局异常捕获，渲染异常时提供遥控器可聚焦的原地恢复入口；默认使用系统字体栈；正式发布附带 `SHA256SUMS.txt` 与 SLSA 构建溯源证明。\n\n## 修复\n1. **MP4 直链分段播放与跨源媒体 403 自动恢复（#394、#411）**：直链 MP4 源改经 `/seg` 有界 `Range` 透传播放，第三方外链 CDN 拒收站点 `Referer` 返 `403` 时自动去 `Referer` 重试并短时记忆。\n2. **画面增强层级与冷启动源线路同步（#373、#400、#408）**：修复 TV 端画面增强与播放器叠层及跨域显示问题；冷启动按 `source_id` 过滤其他源残留线路。\n3. **TV 错误态、遥控焦点与片架冲突修复（#410）**：修复移除离线示例源报错静默吞错、快捷切源报错误显空态、清空观看记录弹窗初焦与忙碌期防重入、全部标签被屏蔽后残留空分组、详情／播放页与弹窗关闭焦点丢失，以及源频道命名与内置片架区域键冲突。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.4.0_arm64.apk`、`HGhubX-TV_3.4.0_arm.apk`、`HGhubX-TV_3.4.0_x86_64.apk`（`com.hghubx.tv`，`versionCode=3004000`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.3.1`／`tv-v3.3.0` 直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos，以及问题反馈者 `530734346`。\n\n## 验证\n- [TV CI #47390565224](https://github.com/zxsos/HGhubX/actions/runs/47390565224)：TV 构建、`test-tv-remote` 与 `test-tv-fixes` 全部通过（`1m36s`）。\n- [标准版 CI #47390565818](https://github.com/zxsos/HGhubX/actions/runs/47390565818)：共享 Rust 核心、网络媒体与字典校验全部通过。\n- 本地 `make test-tv` 与 `make docs i18n release-check purity` 全部通过（exit `0`）。\n",
-      "ipas": []
-    },
-    {
-      "tag": "v3.3.1",
-      "name": "v3.3.1",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-02",
-      "published_at": "2026-12-02T02:53:45Z",
-      "body": "# HGhubX v3.3.1\n\n本版本新增并完善桌面／Android 应用内更新下载与安装能力，接入源声明的通用备选封面回退，改进 MacCMS 订阅接口报错与包装地址兼容，并统一 v1 视频源开发工具包与清理反馈入口。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版。\n\n## 新增与优化\n1. **自动检查与桌面／Android 应用内更新（#363、#367）**：发现正式版更新时在「设置 → 更新与关于」提示，不打断播放；桌面安装版（Windows NSIS、macOS、Linux DEB／RPM）与 Android 按平台架构校验安装包后交由系统安装，Windows 便携版及 iOS／HarmonyOS 自签包维持原有安装方式。\n2. **通用多图床备选封面回退（#369、#370）**：视频源可在列表、详情、排行、帖子与专题返回可选 `cover_fallbacks`；主封面加载失败时自动依次尝试备选地址，全部失败再回退「HG」占位，客户端不硬编码任何站点域名。\n3. **统一 v1 视频源插件开发工具包（#368）**：在 `sdk/source-plugin/v1`、`docs/source-plugins/` 与 `scripts/pack-source.mjs` 统一 v1 接口类型、文档及预检／验签流程。\n4. **调整反馈入口（#366）**：移除应用内 TG 反馈群链接，「导入视频源」保留 GitHub Issues 入口，「关于 HGhubX」保留项目仓库入口。\n\n## 修复\n1. **媒体空响应未在解密前拒绝（#369、#370）**：媒体代理在判定／解密前拒绝上游 2xx 空 body，避免空白响应落入解密路径而阻断备选封面回退。\n2. **MacCMS 搜索吞错及 `url=` 包装地址拼参失效（#371）**：修复上游返回 `code != 1`（如禁止关键词搜索）或风控网页时误显示「没有找到相关内容」的问题；修复单 `url=` 包装地址外层直拼 `&ac=` 导致的 404 错误。\n3. **修复 HarmonyOS 预览打包依赖冲突（#367）**：在鸿蒙临时构建配置中剥离桌面更新插件及依赖。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包和便携压缩包；macOS 提供 Universal DMG；Linux 提供 amd64 `.deb` 与 x86_64 `.rpm`。\n- Android 提供按 `arm64`、`arm`、`x86_64` 分包的签名 APK，`versionCode=3003001`。从标准版 `v3.2.1`／`v3.3.0` 同签名覆盖安装即可保留原有视频源、收藏、观看记录与偏好设置。\n- iOS 的 IPA 与 HarmonyOS 的 HAP 仍需自行重签／签名后安装；Android TV 版随 `tv-v3.3.1` 独立发布。\n\n## 致谢\n- 感谢 @zxsos，以及建议与问题反馈者 `WENSHAO521`、`makisekurisu-jp`。\n\n## 验证\n- 本地 `make check`（`cargo test --lib`、`pnpm build`、i18n、文档链接、体积预算、版本同步与纯壳检查）、`pnpm test:smoke` 通过；正式各平台安装包由 tag `v3.3.1` 触发 Release workflow 构建并发布。\n",
-      "ipas": [
-        {
-          "name": "HGhubX_3.3.1_ios.ipa",
-          "size": 5353722,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.3.1/HGhubX_3.3.1_ios.ipa",
-          "id": 820334323,
-          "updated_at": "2026-12-02T02:53:44Z",
-          "digest": "sha256:47bee6d11fdb6d1c3c15ede2f6edf9c0d45d10bd890f00395785fe7c90044b3a",
           "state": "uploaded"
         }
       ]
