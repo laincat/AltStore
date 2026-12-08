@@ -32,6 +32,10 @@
 #  每小时**三个**错开的槽位（:07 / :27 / :47）：一份排队被吞掉，下一份 20 分钟后
 #  还有机会。三个槽位共用同一个 concurrency 组，不会互相打断已在写产物的那轮。
 #
+#  ⚠️ 2026-12-08 复核：三个槽位也大半被丢 —— 24 小时里只启动 4 次，最长空档 14.4
+#  小时。真正每 5 分钟拉一轮的是 watch/ 里的 Worker，cron 只能算抽奖；Worker 停摆时
+#  靠本文件末尾的「源新鲜度自检」把源陈旧这件事写进 job summary。详见 docs/automation.md。
+#
 #  本任务单次实测仅 **12 秒**（生成 5s + 提交 2s + 固定开销 5s），且公开仓库
 #  的 Actions 分钟数免费不限量 → 每小时三槽约 72 轮/天、总计约 15 分钟/天，
 #  成本可忽略。轮询还有个好处：**偶尔被丢弃一轮完全无所谓**，下一轮会补上。
@@ -329,6 +333,24 @@ jobs:
           set -euo pipefail
           if [ -z "$CNB_TOKEN" ]; then echo "CNB release mirror not configured"; exit 0; fi
           python tools/publish_cnb_release.py --files apps.json apps-acg.json apps-other.json --tag latest --ttl 0
+
+      # 只看「上游有没有新版」是看不出停摆的：cron 是抽奖（2026-12-08 实测 24 小时
+      # 只跑出 4 次 schedule，最长空档 14.4 小时），真正每 5 分钟推一轮的是 Worker，
+      # 而 Worker 是单一依赖 —— 它停摆时没有任何步骤会报错，只会留下一片绿色的旧源。
+      # 所以任何触发走到这里都量一次 apps.json 的实际年龄：源旧了就说出来，
+      # 不用等到有人怀疑某个应用为什么还没更新。只告警，不失败（上游确实可能没新版）。
+      - name: 源新鲜度自检
+        if: always()
+        run: |
+          set -e
+          age=$(( ( $(date -u +%s) - $(git log -1 --format=%ct -- apps.json) ) / 60 ))
+          echo "apps.json 距最后一次更新 ${age} 分钟（阈值 90）"
+          if [ "$age" -ge 90 ]; then
+            echo "::warning::apps.json 已陈旧 ${age} 分钟（≥90）—— Worker 可能停摆，或这一轮派发没真正跑起来；先看本轮日志里的『上游无新版本』是不是真的"
+            echo "- ⚠️ **源已陈旧 ${age} 分钟**（阈值 90）：Worker 停摆或派发丢失，不是『上游没新版』" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- ✅ 源新鲜：apps.json 更新于 ${age} 分钟前" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: 小结
         if: always()
