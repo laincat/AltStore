@@ -1,10 +1,29 @@
 // Watches upstream releases and data feeds, then asks the owning repository's workflow to
 // run only when something actually moved. One Worker, one cron; each target keeps its own
 // signature in KV so a repeated run costs nothing.
+//
+// A dispatch is not a guarantee. On 2026-12-07 the 19:22 dispatch for AltStore stayed
+// "queued" with no jobs for 5.5 hours (GitHub never started it, and the API refused to
+// cancel: "has not been queued yet"). The old `busy()` read that as healthy work in
+// progress and blocked every retry, so three upstream versions sat unpublished until
+// someone dispatched by hand. Two redundancies now cover that:
+//   · a queued run that never starts is treated as stuck, not as work in progress;
+//   · when nothing moved upstream but the published source itself has not been refreshed
+//     for STALE_MINUTES, a "stale nudge" dispatch is sent, with backoff so a broken
+//     pipeline is not hammered.
 
 const GITHUB = "https://api.github.com";
 let SUBREQUESTS = 0;
 const CONCURRENCY = 8;
+
+// Minutes. STALE_MINUTES is how old the published source may get before we prod the
+// pipeline; BACKOFF_MINUTES is the spacing of repeated nudges (index = consecutive
+// nudges), so a permanently broken pipeline is retried at 1.5h / 2h / 3h / 4h.
+const STALE_MINUTES = 90;
+const BACKOFF_MINUTES = [90, 120, 180, 240];
+// A run may legitimately wait in the concurrency queue, but not for hours.
+const STUCK_MINUTES = 20;
+const ACTIVE_STATUSES = ["in_progress", "queued", "requested", "waiting", "pending"];
 
 const TARGETS = [
   {
@@ -14,6 +33,8 @@ const TARGETS = [
     workflow: "update-source.yml",
     kind: "catalog",
     catalog: "https://github.com/laincat/AltStore/releases/latest/download/apps.json",
+    // The sources this workflow publishes; their age is the "is the subscription fresh" clock.
+    freshness: { path: "apps.json", release: "latest" },
   },
   {
     // Public IP feeds the MMDB build consumes; the token-gated IPInfo file stays on cron.
@@ -52,6 +73,14 @@ async function json(url, env, init = {}) {
   return (await get(url, env, init)).json();
 }
 
+async function optional(url, env, init) {
+  try {
+    return await json(url, env, init);
+  } catch {
+    return null;
+  }
+}
+
 async function mapLimit(items, limit, worker) {
   const queue = [...items];
   const results = {};
@@ -66,6 +95,18 @@ async function mapLimit(items, limit, worker) {
 
 const versionLike = (tag) => /\d/.test(tag || "");
 const hasIpa = (release) => (release.assets || []).some((asset) => asset.name.toLowerCase().endsWith(".ipa"));
+
+function parseTime(value) {
+  const parsed = Date.parse(value || "");
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+// null/unknown age counts as "infinitely old" so a missing signal never blocks a retry.
+function minutesSince(timestamp) {
+  return timestamp == null ? Infinity : (Date.now() - timestamp) / 60000;
+}
+
+const round = (value) => (Number.isFinite(value) ? Math.round(value) : null);
 
 export function repoOf(version) {
   const source = version?.source || version?.downloadURL || "";
@@ -165,10 +206,52 @@ function diffProbe(target, previous, current, urls) {
   return urls.filter((url) => current[url] && previous[url] && current[url] !== previous[url]);
 }
 
-async function busy(target, env) {
-  const runs = await json(`${GITHUB}/repos/${target.repo}/actions/workflows/${target.workflow}/runs?per_page=3`, env);
-  return (runs.workflow_runs || []).some((run) =>
-    ["in_progress", "queued", "requested", "waiting"].includes(run.status));
+async function workflowRuns(target, env) {
+  const data = await json(
+    `${GITHUB}/repos/${target.repo}/actions/workflows/${target.workflow}/runs?per_page=10`, env);
+  return data.workflow_runs || [];
+}
+
+// Splits "there is a run in flight" from "GitHub accepted a run and never started it".
+// Only an actually started run counts as busy; a queued run older than STUCK_MINUTES is
+// an outage, and its whole point is that it must not block the next dispatch.
+export function runState(runs) {
+  const active = runs.filter((run) => ACTIVE_STATUSES.includes(run.status));
+  const running = active.filter((run) => run.status === "in_progress");
+  const waiting = active.filter((run) => run.status !== "in_progress");
+  const newestWaiting = waiting.reduce(
+    (best, run) => Math.max(best, parseTime(run.created_at) || 0), 0);
+  const stuck = !running.length && waiting.length > 0 && minutesSince(newestWaiting) >= STUCK_MINUTES;
+  const finished = runs
+    .filter((run) => run.conclusion === "success")
+    .map((run) => parseTime(run.updated_at) || parseTime(run.created_at))
+    .filter(Boolean);
+  return {
+    busy: active.length > 0 && !stuck,
+    stuck,
+    lastSuccess: finished.length ? Math.max(...finished) : null,
+  };
+}
+
+// How long the published source has gone without moving. Two signals, newest wins:
+// the workflow's last successful run (it re-reads upstream every time) and the published
+// apps.json itself (last commit on that path, plus the Release attachment upload time).
+export async function staleness(target, env, lastSuccess) {
+  const stamps = [lastSuccess].filter(Boolean);
+  if (target.freshness) {
+    const commits = await optional(
+      `${GITHUB}/repos/${target.repo}/commits?path=${encodeURIComponent(target.freshness.path)}&per_page=1`, env);
+    const modified = parseTime(commits?.[0]?.commit?.committer?.date);
+    if (modified) stamps.push(modified);
+    const release = await optional(
+      `${GITHUB}/repos/${target.repo}/releases/tags/${target.freshness.release}`, env);
+    for (const asset of release?.assets || []) {
+      const uploaded = parseTime(asset.updated_at);
+      if (uploaded) stamps.push(uploaded);
+    }
+  }
+  if (!stamps.length) return null;
+  return minutesSince(Math.max(...stamps));
 }
 
 async function dispatch(target, env) {
@@ -180,9 +263,16 @@ async function dispatch(target, env) {
   });
 }
 
+async function noteNudge(target, env, streak, log) {
+  await env.STATE.put(`nudge:${target.id}`, JSON.stringify({ at: new Date().toISOString(), streak }));
+  log.log?.(`${target.id}: stale nudge dispatched (streak ${streak})`);
+}
+
 export async function checkTarget(target, env, log = console) {
   const key = `seen:${target.id}`;
+  const nudgeKey = `nudge:${target.id}`;
   const previous = JSON.parse((await env.STATE.get(key)) || "null");
+  const nudge = JSON.parse((await env.STATE.get(nudgeKey)) || "null");
 
   let current;
   let pending;
@@ -196,17 +286,47 @@ export async function checkTarget(target, env, log = console) {
     pending = diffProbe(target, previous, current, result.urls);
   }
 
-  if (!pending.length) {
-    if (!previous) await env.STATE.put(key, JSON.stringify(current));
+  const health = runState(await workflowRuns(target, env));
+
+  if (pending.length) {
+    if (health.busy) {
+      return { target: target.id, dispatched: false, pending, busy: true };
+    }
+    await dispatch(target, env);
+    await env.STATE.put(key, JSON.stringify(current));
+    // A real change restarts the nudge ladder.
+    if (nudge?.streak) {
+      await env.STATE.put(nudgeKey, JSON.stringify({ at: nudge.at, streak: 0 }));
+    }
+    log.log?.(`${target.id}: dispatched for ${pending.slice(0, 5).join(", ")}` +
+      (health.stuck ? " (previous run never started)" : ""));
+    return { target: target.id, dispatched: true, pending, reason: health.stuck ? "stuck-run" : "changed" };
+  }
+
+  if (!previous) {
+    await env.STATE.put(key, JSON.stringify(current));
     return { target: target.id, dispatched: false, pending: [] };
   }
-  if (await busy(target, env)) {
-    return { target: target.id, dispatched: false, pending, busy: true };
+
+  const age = await staleness(target, env, health.lastSuccess);
+  const streak = nudge?.streak || 0;
+  const interval = BACKOFF_MINUTES[Math.min(streak, BACKOFF_MINUTES.length - 1)];
+  const sinceNudge = minutesSince(parseTime(nudge?.at));
+  const result = { target: target.id, pending: [], stale: round(age) };
+  if (age == null || age < interval) {
+    // Nothing moved upstream and the source is still recent: leave everything alone.
+    // A finished outage resets the ladder so the next one starts at the base interval.
+    if (streak > 0 && age != null && age < BACKOFF_MINUTES[0]) {
+      await env.STATE.put(nudgeKey, JSON.stringify({ at: nudge.at, streak: 0 }));
+    }
+    return { ...result, dispatched: false };
+  }
+  if (sinceNudge < interval || health.busy) {
+    return { ...result, dispatched: false, busy: health.busy || undefined, backoff: interval };
   }
   await dispatch(target, env);
-  await env.STATE.put(key, JSON.stringify(current));
-  log.log?.(`${target.id}: dispatched for ${pending.slice(0, 5).join(", ")}`);
-  return { target: target.id, dispatched: true, pending };
+  await noteNudge(target, env, streak + 1, log);
+  return { ...result, dispatched: true, reason: "stale", backoff: interval };
 }
 
 export async function check(env, log = console) {

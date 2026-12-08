@@ -1,9 +1,10 @@
 # 自动更新
 
-`.github/workflows/update-source.yml` **每小时**检查一次上游（在每小时的第 7 分钟运行）。也可以随时手动触发：Actions → 更新 SideStore 源 → Run workflow。
+`.github/workflows/update-source.yml` **每小时查三次**上游（:07 / :27 / :47）。也可以随时手动触发：Actions → 更新 SideStore 源 → Run workflow。
 
 > ⚠️ GitHub 的定时任务是 **best-effort**，不是保证：实测会迟到几分钟，负载高时还会直接丢掉这一轮，而且**频率越高丢得越多**（对照实测：每天一次 100% 准点、每小时基本不漏、10 分钟粒度只跑到约一半）。
 > 丢一轮不影响结果——下一轮会补上，所以实际延迟通常 15~40 分钟，偶发更长。
+> 2026-12-07 实测到更糟的情况：**11:26 之后整整 6 小时没有任何 schedule 运行启动，`repository_dispatch` 打进去的那次也卡在 `queued`、连取消都被拒**（API 回 “has not been queued yet”）。所以现在每小时是三个错开的槽位而不是一个：一个槽位被吞掉，20 分钟后还有下一次。
 > 另：**新建的工作流，cron 要先被 GitHub「认领」**。本仓库实测：cron 变更后 **4 小时 48 分**才跑出第一次定时；推一个默认分支上的提交能有效催熟。这期间配置是对的，**别反复改表达式 —— 每改一次，认领倒计时就重置一次**。
 
 每轮做的事：
@@ -14,7 +15,7 @@
 ```
 
 - 单次实测约 **12 秒**，公开仓库的 Actions 分钟数免费不限量
-- 只在检测到真实变更时才产生提交，没有新版本就不动
+- 只在检测到真实变更时才产生提交，没有新版本就不动；没变更时日志会显式打出 `apps.json 本次未变；源最后更新于 N 分钟前`，超过 90 分钟会额外给一条 warning —— 用来区分「上游真没新版」和「派发丢了」
 - Releases 页那个 `latest` 是**固定 tag 滚动覆盖**的：只在内容变化时重传，永远只留**一个** release。之所以不做成「一次更新一个 tag」，是因为这条流水线每小时跑一轮 —— 那样一天就是 24 个 tag
 - **校验不通过就不提交**：宁可这轮不动，也不把一个结构坏掉的源推上去（某个 app 的 `releases` 变成空数组时，SideStore 会整体解码失败、整个源都加载不了）
 - 某个仓库抓取失败时会**沿用上一次生成的数据**，不会把那个应用从源里抹掉
@@ -27,7 +28,7 @@
 
 所以现实可行的就是短间隔轮询。按官方文档，定时任务最短只能 5 分钟一次，且负载高时会被延迟、甚至丢弃排队中的任务（整点前后最严重，所以这里错开了整点）。对轮询来说偶尔丢一轮无所谓，下一轮会补上。
 
-想更快的话，`watch/` 下有一个 Cloudflare Worker（`altstore-upstream-watch`），每 5 分钟检查一次上游，**只有版本真的变了才**通过 `repository_dispatch`（事件类型 `upstream-release`）触发对应仓库的流水线。它同时盯三个仓库：
+想更快的话，`watch/` 下有一个 Cloudflare Worker（`altstore-upstream-watch`），每 5 分钟检查一次上游，**上游版本真的变了就**通过 `repository_dispatch`（事件类型 `upstream-release`）触发对应仓库的流水线；上游没动但源本身陈旧超过 90 分钟时也会补一次（自愈，见下）。它同时盯三个仓库：
 
 | 目标 | 判断依据 |
 |---|---|
@@ -35,11 +36,31 @@
 | GeoIP | `config.json` 里列出的公开 IP 数据源，比对 `ETag` / `Last-Modified` |
 | Rules | `source-status.json` 里列出的规则源，比对 `ETag` / `Last-Modified` |
 
-- **额度**：Workers 免费版每次调用最多 50 个子请求。AltStore 用 GraphQL 批量查发布（约 4 次请求覆盖 79 个上游），实测一轮共 **31 个子请求**；探针每个目标最多 12 个地址。
+- **额度**：Workers 免费版每次调用最多 50 个子请求。AltStore 用 GraphQL 批量查发布（约 4 次请求覆盖 79 个上游），加上查运行状态与陈旧度，实测一轮约 **36 个子请求**；探针每个目标最多 12 个地址。
 - **状态**：KV 里按目标记一份上次的签名，首轮只写基线；同一变化不会重复触发，流水线正在跑时自动跳过。
 - **凭据**：GitHub token 只存在 Worker 的 secret（`GITHUB_TOKEN`）；`repository_dispatch` 只要 Contents 写权限，不需要 Actions 权限。
-- **维护**：`cd watch && npx wrangler deploy`；看日志 `npx wrangler tail`；直接访问部署地址会立即跑一轮并返回每个目标的结果。
-- **cron 保留作兜底**：Worker 挂了或漏了，整点那轮照样补，不会丢版本。
+- **自愈（2026-12-08 加）**：一次派发丢了不该代价 5 小时。现在 Worker 有两条冗余：
+  1. **卡死的运行不算“正在跑”**：`queued` 超过 20 分钟还没启动的 run 视为 GitHub 侧故障，不再阻塞重发（只有真正 `in_progress` 的才等）。
+  2. **陈旧重发**：上游没有新版本，但发布出去的源（`apps.json` 最后提交、Release 附件上传时间、上一次成功运行的完成时间，取最新）已经超过 **90 分钟**没动，就再派发一次，让流水线重跑确认。连续重发按 **90 → 120 → 180 → 240 分钟**退避，避免刷爆；真实版本变化会把退避重置。
+- **维护**：`cd watch && npx wrangler deploy`；看日志 `npx wrangler tail`；直接访问部署地址会立即跑一轮并返回每个目标的结果（含 `stale` 分钟数与 `reason`）。改完 Worker 源码必须重新 `deploy` 才生效 —— 推送仓库不会自动部署。
+- **cron 保留作兜底**：Worker 挂了或漏了，每小时的三个槽位照样补，不会丢版本。
+
+### Worker 的部署（改完源码必须重新部署）
+
+**推送仓库不会部署 Worker。** 2026-12-08 这次的自愈逻辑只改了源码，开关仍然是线上旧版本 —— 需要人工跑一次部署才真正生效（部署需要 Cloudflare 账号，别在 CI 里代跑）。
+
+```bash
+cd watch
+npm test                                     # 离线单测（node:test，不需要网络与凭据）
+npx wrangler deploy --dry-run --outdir .wrangler/dry-run   # 只打包，确认能构建
+npx wrangler login                           # 首次：浏览器授权 Cloudflare 账号
+npx wrangler deploy                          # 真正上线
+npx wrangler tail                            # 看几分钟日志，应出现每 5 分钟一轮
+```
+
+- 部署后确认：`curl -s https://altstore-upstream-watch.<你的子域>.workers.dev` 会立即跑一轮并返回 JSON；关注 `results[].stale`（源已陈旧多少分钟）、`reason`（`changed` / `stuck-run` / `stale`）。
+- 控制台方式：Cloudflare Dashboard → Workers & Pages → `altstore-upstream-watch` → 右上 `Edit code`，把 `watch/src/index.js` 全量粘进去 → `Deploy`；KV 绑定 `STATE` 与 `GITHUB_TOKEN` secret 已在配置里，不用再建。
+- KV 里多了一个 `nudge:<目标>` 键（退避阶梯），旧版本 Worker 读不到也不受影响；回滚只需重新部署旧源码。
 
 > 为什么不用 cnb.cool 自带的定时构建：CNB 免费额度只有 160 核时/月，且构建前要预冻结 5 分钟（0.08 核时），额度见底时**所有构建**都会在 Prepare 阶段失败（2026-09 就被 `laincat/Rules` 一个仓库烧光了）。GitHub 公开仓库的 Actions 分钟数免费不限量，且 runner 原生直连 GitHub Release，不需要任何镜像代理。
 

@@ -27,13 +27,18 @@
 #      官方建议「避开整点」→ 本文件用 7,22,37,52 就是刻意错开整点
 #    · 定时任务只在**默认分支**上生效
 #
+#  ⚠️ 2026-12-07 实测：整点避开也不够 —— 11:26 之后连续 6 小时没有任何 schedule
+#  运行被启动（job 卡在 queued、jobs 为空，API 连取消都拒绝）。所以本文件改成
+#  每小时**三个**错开的槽位（:07 / :27 / :47）：一份排队被吞掉，下一份 20 分钟后
+#  还有机会。三个槽位共用同一个 concurrency 组，不会互相打断已在写产物的那轮。
+#
 #  本任务单次实测仅 **12 秒**（生成 5s + 提交 2s + 固定开销 5s），且公开仓库
-#  的 Actions 分钟数免费不限量 → 15 分钟一轮约 96 次/天、总计约 20 分钟/天，
+#  的 Actions 分钟数免费不限量 → 每小时三槽约 72 轮/天、总计约 15 分钟/天，
 #  成本可忽略。轮询还有个好处：**偶尔被丢弃一轮完全无所谓**，下一轮会补上。
 #
 #  ── 配额/成本 ────────────────────────────────────────────────────────────
 #  公开仓库的 Actions 分钟数免费且不限量。
-#  15 分钟一轮 + 手动触发，对 GitHub 侧无任何成本。
+#  每小时三槽 + Worker 的 dispatch + 手动触发，对 GitHub 侧无任何成本。
 #
 #  ⚠️ 实测补充（2026-09-16）：cron 是 best-effort，而且「越密越丢」
 #  拿三个仍在活跃使用 cron 的公开仓库做的对照：
@@ -60,10 +65,12 @@
 name: 更新 SideStore 源
 
 on:
-  # 每小时一次，在每小时第 7 分钟运行。
+  # 每小时三次，错开成 :07 / :27 / :47。
   # Actions 的 cron 按 UTC 解释；轮询场景下时区无意义。
   schedule:
     - cron: "7 * * * *"
+    - cron: "27 * * * *"
+    - cron: "47 * * * *"
 
   # 手动触发（改了脚本或想立刻刷新时用）
   workflow_dispatch:
@@ -71,7 +78,7 @@ on:
   # 给外部事件源留的入口：任何拿到本仓库 token 的服务都可以 POST
   #   https://api.github.com/repos/laincat/AltStore/dispatches
   #   {"event_type":"upstream-release"}
-  # 打过来立刻跑一轮，不受 15 分钟间隔限制（想做真正的「发版即同步」时，
+  # 打过来立刻跑一轮，不受定时槽位间隔限制（想做真正的「发版即同步」时，
   # 可以用 Cloudflare Workers 的 1 分钟定时之类，去轮询上游 release 再打这个接口）。
   repository_dispatch:
     types: [upstream-release]
@@ -169,7 +176,15 @@ jobs:
 
           git add apps.json apps-acg.json apps-other.json cache/*.json README.md docs/Changelog.md docs/nightly.md
           if git diff --cached --quiet; then
-            echo "上游无新版本，无变更"
+            # 显式记一行「源有多陈旧」：本轮生成结果与上次发布一致时，唯一还能
+            # 说明健康度的就是时间。2026-12-07 那次事故里，源一直停在 19:10 的
+            # 状态，日志里却只有一句「上游无新版本」，看不出是三份更新没进源。
+            age=$(( ( $(date -u +%s) - $(git log -1 --format=%ct -- apps.json) ) / 60 ))
+            echo "apps.json 本次未变；源最后更新于 ${age} 分钟前"
+            if [ "$age" -ge 90 ]; then
+              echo "::warning::apps.json 未变且已陈旧 ${age} 分钟 —— 上游确实没有新版，或上一次 repository_dispatch 没有真正跑起来"
+            fi
+            echo "stale_minutes=$age" >> "$GITHUB_OUTPUT"
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -198,7 +213,7 @@ jobs:
           TAG="latest"
 
           # ── 为什么是「固定 tag + 滚动覆盖」，而不是「一次内容一个 tag」──────
-          # 本流水线每小时跑一轮。若每轮都建 tag/release，就是一天 96 个、
+          # 本流水线每小时最多跑三轮。若每轮都建 tag/release，就是一天 72 个、
           # 一周 672 个 —— 另一个仓库踩过同款坑：tag 用构建时间戳，一次清掉
           # 1409 个。这里 tag 名永远叫 latest，只覆盖它下面的 asset，于是：
           #   · URL 永久稳定：/releases/download/latest/apps.json
@@ -324,7 +339,7 @@ jobs:
             if [ "${{ steps.commit.outputs.changed }}" = "true" ]; then
               echo "- ✅ 有更新，已提交"
             else
-              echo "- ⏸ 上游无新版本，未产生提交"
+              echo "- ⏸ 本轮未产生提交；apps.json 最后更新于 ${{ steps.commit.outputs.stale_minutes }} 分钟前"
             fi
             echo "- cnb.cool 同步：见对应步骤日志"
             if [ -n "${{ steps.release.outputs.url }}" ]; then
