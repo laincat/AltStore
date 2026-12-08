@@ -47,7 +47,7 @@
 | AnimeFlow | `com.ligg.animeflow` | 2.7.1 | iOS 15.0+ | 无 | [openAnimeFlow/AnimeFlow](https://github.com/openAnimeFlow/AnimeFlow) |
 | Animeko | `org.animeko.animeko` | 6.4.1 | iOS 16.0+ | 6.4.0 | [open-ani/animeko](https://github.com/open-ani/animeko) |
 | Apollo for Reddit - GLASS | `com.christianselig.Apollo` | 4.2.0 | iOS 15.0+ | 无 | [Apollo-Reborn/Apollo-Reborn](https://github.com/Apollo-Reborn/Apollo-Reborn) |
-| ARMSX2 Nightly | `com.armsx2.ios.nightly` | 2.6.1-nightly.20261205.1714 | iOS 17.4+ | 无 | [ARMSX2/ARMSX2](https://github.com/ARMSX2/ARMSX2) |
+| ARMSX2 Nightly | `com.armsx2.ios.nightly` | 2.6.1-nightly.20261208.0830 | iOS 17.4+ | 无 | [ARMSX2/ARMSX2](https://github.com/ARMSX2/ARMSX2) |
 | ARMSX3 | `com.armsx3.ARMSX3` | 0.0.5 | iOS 17.4+ | 无 | [ARMSX2/ARMSX3](https://github.com/ARMSX2/ARMSX3) |
 | Asspp | `wiki.qaq.Asspp` | 4.2.0 | iOS 17.0+ | 无 | [Lakr233/Asspp](https://github.com/Lakr233/Asspp) |
 | AvPlay | `com.javdb.avplay2` | 2.3.2 | iOS 15.3+ | 无 | [javrocket.top](https://javrocket.top) |
