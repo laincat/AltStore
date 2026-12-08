@@ -69,20 +69,20 @@ body:
     id: category
     attributes:
       label: 分类
-      description: 决定它出现在 ACG 源还是其他源（正文里提到 apps-acg.json 时一定进 ACG 源）
+      description: 必填。决定它进哪份订阅（ACG 与视频 / 其他应用）以及源里的分组；正文提到 apps-acg.json 时一定进 ACG 源
       options:
         - 漫画
         - 影音
         - 游戏
         - 工具
     validations:
-      required: false
+      required: true
 
   - type: textarea
     id: summary
     attributes:
       label: 简介
-      description: 一两句话说明这个应用是做什么的，会写进源里的描述
+      description: 必填。一两句话说明这个应用是做什么的，会原样写进源里的应用描述
       placeholder: 纯 Swift 编写的原生 Pixiv 客户端……
     validations:
-      required: false
+      required: true

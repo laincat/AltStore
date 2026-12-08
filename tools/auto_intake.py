@@ -196,7 +196,7 @@ class Request:
     asset_pattern: str = ""
     minos: str = ""
     icon: str = ""
-    category: str = "utilities"
+    category: str = ""
     subtitle: str = ""
     summary: str = ""
     acg: bool = False
@@ -282,18 +282,23 @@ def build_request(fields: dict, body: str, acg_names=None) -> Request:
     else:
         req.notes.append("未给图标地址，按 build_source 默认回退到 owner 头像")
 
-    raw_category = norm_key(fields.get("category") or "")
-    if raw_category:
-        mapped = CATEGORY_ALIASES.get(raw_category)
+    raw_category = (fields.get("category") or "").strip()
+    if not raw_category:
+        req.missing.append("分类（漫画 / 影音 / 游戏 / 工具）")
+    else:
+        mapped = CATEGORY_ALIASES.get(norm_key(raw_category))
         if mapped:
             req.category = mapped
         else:
-            req.notes.append("分类 %s 无法识别，按 utilities 处理" % fields.get("category"))
+            # 分类决定进哪份订阅，猜错比报错更贵，所以按「待补充信息」处理
+            req.missing.append("分类（%r 无法识别，请写 漫画 / 影音 / 游戏 / 工具）" % raw_category)
 
     if fields.get("subtitle"):
         req.subtitle = clean_value(fields["subtitle"])[:40]
     if fields.get("summary"):
         req.summary = clean_value(fields["summary"])[:280]
+    else:
+        req.missing.append("简介（会写进源里的应用描述）")
 
     text = (body or "").casefold()
     req.acg = ("apps-acg" in text) or req.category == "games" or (req.name in acg_names)
@@ -401,7 +406,8 @@ def subscription_for(root: Path, name: str) -> tuple:
 
 # ---------------------------------------------------------------- 生成条目
 def render_entry(req: Request, issue: int = 0, root: Path = ROOT) -> str:
-    subtitle = req.subtitle or "%s · 上游 %s" % (CATEGORY_SUBTITLE[req.category], req.owner)
+    subtitle = req.subtitle or "%s · 上游 %s" % (CATEGORY_SUBTITLE.get(req.category, "应用"),
+                                                 req.owner)
     notes = ("由收录请求 #%d 自动添加。" % issue) if issue else "由自动收录添加。"
     notes += "Bundle ID %s 与上游一致，设备上已装同 ID 应用会互相覆盖。" % req.bundle
     if req.minos:
@@ -733,6 +739,8 @@ def missing_comment(req: Request) -> str:
         parts += ["- %s" % item for item in req.errors]
         parts.append("")
     parts += [
+        "必填：应用名称、上游仓库、Bundle ID、分类、简介；其余字段留空会走默认值。",
+        "",
         "请把 issue 正文补成下面这个格式（字段名照抄即可；用 issue 表单重填也行）：",
         "",
         FENCE,
