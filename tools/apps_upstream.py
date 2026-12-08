@@ -876,4 +876,21 @@ UPSTREAM_APPS = [
             "\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。"
         ),
     },
+    {
+        "bundleIdentifier": 'org.provenance-emu.provenance',
+        "repo": 'Provenance-Emu/Provenance',
+        "asset": lambda n: re.match('^Provenance-[0-9.]+-iOS\\.ipa$', n) is not None,
+        "name": 'Provenance',
+        "developerName": 'Provenance-Emu',
+        "subtitle": '游戏 · 上游 Provenance-Emu',
+        "category": 'games',
+        "tintColor": '#CFA94A',
+        "installNotes": '由收录请求 #8 自动添加。Bundle ID org.provenance-emu.provenance 与上游一致，设备上已装同 ID 应用会互相覆盖。',
+        "installNotesSource": 'https://github.com/Provenance-Emu/Provenance',
+        "description": (
+            '开源多平台模拟器前端，覆盖 FC、SFC、N64、PS1、PSP、NDS、街机等大量核心，统一界面并支持手柄'
+            "\n\n上游项目：https://github.com/Provenance-Emu/Provenance"
+            "\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。"
+        ),
+    },
 ]

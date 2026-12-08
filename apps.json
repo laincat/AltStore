@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "多类 iOS 自签应用源",
-  "description": "收录 81 款 iOS 应用。IPA 来自各项目发布地址，按条目标明版本与最低系统。",
+  "description": "收录 82 款 iOS 应用。IPA 来自各项目发布地址，按条目标明版本与最低系统。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -3516,6 +3516,63 @@
       "installNotesSource": "https://github.com/playportdev/playport"
     },
     {
+      "name": "Provenance",
+      "bundleIdentifier": "org.provenance-emu.provenance",
+      "developerName": "Provenance-Emu",
+      "subtitle": "游戏 · 上游 Provenance-Emu",
+      "localizedDescription": "开源多平台模拟器前端，覆盖 FC、SFC、N64、PS1、PSP、NDS、街机等大量核心，统一界面并支持手柄\n\n上游项目：https://github.com/Provenance-Emu/Provenance\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/Provenance-Emu.png?size=460",
+      "tintColor": "#CFA94A",
+      "category": "games",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "3.3.0",
+              "date": "2026-03-14",
+              "publishedAt": "2026-03-14T02:17:44Z",
+              "buildVersion": "2852",
+              "buildNumber": "2852",
+              "localizedDescription": "What's New in 3.3.0\n\nThis is a big one. Four months of work since 3.2.1 covering iCloud sync, a completely revamped tvOS interface, video filters, and a ton of core and stability fixes.\n☁️ iCloud / CloudKit Sync\n- ROMs, save states, BIOS files, and artwork now sync across devices via iCloud\n- Real-time download progress indicators when loading cloud save states\n- Auto BIOS sync on game load when available in iCloud\n- ROM metadata syncs alongside files\n- Artwork syncs after library updates\n- CloudKit records management tab in Settings\n- iCloud upsell UI for new users with empty libraries\n- Sync queue pauses during emulation and resumes after\n📺 New tvOS UI (Default)\n- Completely redesigned tvO…",
+              "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/3.3.0/Provenance-3.3.0-iOS.ipa",
+              "size": 1076407494,
+              "minOSVersion": "16.0",
+              "releaseTag": "3.3.0",
+              "source": "https://github.com/Provenance-Emu/Provenance/releases/tag/3.3.0"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "3.3.0",
+          "date": "2026-03-14",
+          "publishedAt": "2026-03-14T02:17:44Z",
+          "buildVersion": "2852",
+          "buildNumber": "2852",
+          "localizedDescription": "What's New in 3.3.0\n\nThis is a big one. Four months of work since 3.2.1 covering iCloud sync, a completely revamped tvOS interface, video filters, and a ton of core and stability fixes.\n☁️ iCloud / CloudKit Sync\n- ROMs, save states, BIOS files, and artwork now sync across devices via iCloud\n- Real-time download progress indicators when loading cloud save states\n- Auto BIOS sync on game load when available in iCloud\n- ROM metadata syncs alongside files\n- Artwork syncs after library updates\n- CloudKit records management tab in Settings\n- iCloud upsell UI for new users with empty libraries\n- Sync queue pauses during emulation and resumes after\n📺 New tvOS UI (Default)\n- Completely redesigned tvO…",
+          "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/3.3.0/Provenance-3.3.0-iOS.ipa",
+          "size": 1076407494,
+          "minOSVersion": "16.0",
+          "releaseTag": "3.3.0",
+          "source": "https://github.com/Provenance-Emu/Provenance/releases/tag/3.3.0"
+        }
+      ],
+      "version": "3.3.0",
+      "versionDate": "2026-03-14",
+      "versionDescription": "What's New in 3.3.0\n\nThis is a big one. Four months of work since 3.2.1 covering iCloud sync, a completely revamped tvOS interface, video filters, and a ton of core and stability fixes.\n☁️ iCloud / CloudKit Sync\n- ROMs, save states, BIOS files, and artwork now sync across devices via iCloud\n- Real-time download progress indicators when loading cloud save states\n- Auto BIOS sync on game load when available in iCloud\n- ROM metadata syncs alongside files\n- Artwork syncs after library updates\n- CloudKit records management tab in Settings\n- iCloud upsell UI for new users with empty libraries\n- Sync queue pauses during emulation and resumes after\n📺 New tvOS UI (Default)\n- Completely redesigned tvO…",
+      "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/3.3.0/Provenance-3.3.0-iOS.ipa",
+      "size": 1076407494,
+      "minOSVersion": "16.0",
+      "installNotes": "由收录请求 #8 自动添加。Bundle ID org.provenance-emu.provenance 与上游一致，设备上已装同 ID 应用会互相覆盖。",
+      "installNotesSource": "https://github.com/Provenance-Emu/Provenance"
+    },
+    {
       "name": "PSX3IOS",
       "bundleIdentifier": "com.miguel.psx3ios",
       "developerName": "xmiguel911x",
@@ -4760,7 +4817,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created",
-      "caption": "收录 81 款应用，IPA 直连各项目发布地址。",
+      "caption": "收录 82 款应用，IPA 直连各项目发布地址。",
       "date": "2026-12-08",
       "tintColor": "#7C5CFF",
       "notify": false

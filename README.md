@@ -1,6 +1,6 @@
 # Laincat 工具箱 — SideStore / AltStore / LiveContainer 源文件
 
-自用的 iOS 侧载源（源名称 **Laincat 工具箱**，图标是 [@laincat](https://github.com/laincat) 的 GitHub 头像）：收录 81 个 iOS 应用，**自动跟随上游 GitHub Release 更新**。
+自用的 iOS 侧载源（源名称 **Laincat 工具箱**，图标是 [@laincat](https://github.com/laincat) 的 GitHub 头像）：收录 82 个 iOS 应用，**自动跟随上游 GitHub Release 更新**。
 
 三个客户端都能用：**SideStore / AltStore / LiveContainer**。
 
@@ -99,6 +99,7 @@
 | Pixiv-SwiftUI | `org.eu.eslzzyl.Pixiv-SwiftUI` | 0.16.3 | iOS 17.0+ | 无 | [Eslzzyl/Pixiv-SwiftUI](https://github.com/Eslzzyl/Pixiv-SwiftUI) |
 | Placard | `me.ssus.placard` | 2.0.3 | iOS 26.0+ | 无 | [frs0n/placard](https://github.com/frs0n/placard) |
 | Playport | `dev.playport.app` | 0.5.0 | iOS 26.0+ | 无 | [playportdev/playport](https://github.com/playportdev/playport) |
+| Provenance | `org.provenance-emu.provenance` | 3.3.0 | iOS 16.0+ | 无 | [Provenance-Emu/Provenance](https://github.com/Provenance-Emu/Provenance) |
 | PSX3IOS | `com.miguel.psx3ios` | beta.0.2.7 | iOS 15.0+ | 无 | [xmiguel911x/PSX3IOS](https://github.com/xmiguel911x/PSX3IOS) |
 | RewindBox | `com.neogamelab.neostation` | 0.0.8 | iOS 18.0+ | 无 | [TarbleFR/RewindBox](https://github.com/TarbleFR/RewindBox) |
 | Roam Control | `com.roamcontrol` | 0.9.9 | iOS 27.0+ | 无 | [seanhowarthdev/Roam-Control](https://github.com/seanhowarthdev/Roam-Control) |
