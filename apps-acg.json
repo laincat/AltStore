@@ -854,7 +854,7 @@
       "developerName": "zxsos",
       "subtitle": "沉浸式竖屏播放",
       "localizedDescription": "第三方客户端（Rust + Tauri 2），沉浸式竖屏播放，界面采用 Fluent 设计。上游仅提供未签名的 iOS 安装包，需自行用 Apple ID 签名安装（TrollStore 可直接导入）。\n\n上游协议为 PolyForm Noncommercial 1.0.0，仅限个人学习与非商业用途，禁止商业使用。项目主页：https://github.com/zxsos/HGhubX",
-      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.6.4/src-tauri/icons/ios/AppIcon-512@2x.png",
+      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.6.5/src-tauri/icons/ios/AppIcon-512@2x.png",
       "tintColor": "#38BDF8",
       "category": "entertainment",
       "appPermissions": {
@@ -866,41 +866,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "3.6.4",
+              "version": "3.6.5",
               "date": "2026-12-08",
-              "publishedAt": "2026-12-08T04:00:33Z",
-              "buildVersion": "3.6.4",
-              "buildNumber": "3.6.4",
-              "localizedDescription": "HGhubX v3.6.4\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），集中修复「局域网互联」在 Windows、Android 11+ 及虚拟网卡/桥接/VPN 环境下的 IP 识别问题、HarmonyOS 导出诊断日志插件未安装报错与 ShareKit 系统分享、Linux 开启播放诊断日志导致直链 MP4 时长锁死与首帧连跳问题，并支持桌面端预览包直接验签升级至正式版（Android TV 同步发布 tv-v3.6.3）。\n新增与优化\n1. HarmonyOS NEXT 原生系统分享面板（#582）：鸿蒙端「导出诊断日志」优先接入原生 @kit.ShareKit 弹出系统分享面板，并保留 sendData 与 DocumentViewPicker.save 另存为回退。\n2. 脱敏局域网检测诊断摘要（#584）：开启诊断日志后，打开「局域网互联」或刷新设备会向导出日志写入不含 IP、MAC 或 Wi-Fi 名称的 lan.detect 过滤计数摘要，便于快速定位复杂网络环境问题。\n3. 桌面端 test-pre 预览包支持应用内验签升级正式版（#581）：预览通道构建的 Windows、macOS、Linux 桌面安装包已内置同一公开更新公钥，后续可直接通过应用内「下载并安装」验签升级到正式版。\n修复\n1. Windows 局域网互联误报「未检测到局域网 IP」（#584）：此前网卡名称前缀过滤误伤英文 Local Area Connection 及硬件描述，且未启用网卡与 Hyper-V 外部虚拟交换机（v…",
-              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.4/HGhubX_3.6.4_ios.ipa",
-              "size": 6889641,
+              "publishedAt": "2026-12-08T10:25:59Z",
+              "buildVersion": "3.6.5",
+              "buildNumber": "3.6.5",
+              "localizedDescription": "HGhubX v3.6.5\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），重点修复起播二次转圈与预热脱靶、iOS v3.6.0–v3.6.4 非静音起播自中断暂停及切后台/换源卡死、非 RFC1918 局域网段识别问题，大幅优化长列表渲染与首屏样式加载，并全面扩充视频源插件加密、并发请求与媒体解包通用能力（Android TV 同步发布 tv-v3.6.4）。\n新增与优化\n1. 视频源插件 host.crypto 扩充与并发 host.fetchAsync（#592）：零新增依赖扩充 AES-128/192/256（CBC/ECB/CTR/GCM 及二进制 aadB64）、MD5/SHA-1/SHA-384/SHA-512 与对应 HMAC、PBKDF2/HKDF、带 8 MiB 防压缩炸弹上限的 gzip/zlib/raw deflate 及二进制安全编解码；新增单调用最多 8 路并发的 host.fetchAsync，完整复用 host.fetch 安全边界与取消机制。\n2. 媒体层封面解密、伪装分片解包与内联 HLS 通用性（#593）：封面 imageDecrypt 扩展支持 AES-128/256 CBC/ECB、xor、固定去头与魔数扫描，并支持受控 /img 防盗链 Referer/User-Agent；hlsUnwrap 新增固定去头与 MPEG-TS 0x47 同步扫描（兼容伪装图片分片）；PlayInfo 支持安全 Origin 头及纯内存作用域内联 playlist/hlsKey（跨全平台一致）…",
+              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.5/HGhubX_3.6.5_ios.ipa",
+              "size": 7031722,
               "minOSVersion": "15.0",
-              "releaseTag": "v3.6.4",
-              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.6.4"
+              "releaseTag": "v3.6.5",
+              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.6.5"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "3.6.4",
+          "version": "3.6.5",
           "date": "2026-12-08",
-          "publishedAt": "2026-12-08T04:00:33Z",
-          "buildVersion": "3.6.4",
-          "buildNumber": "3.6.4",
-          "localizedDescription": "HGhubX v3.6.4\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），集中修复「局域网互联」在 Windows、Android 11+ 及虚拟网卡/桥接/VPN 环境下的 IP 识别问题、HarmonyOS 导出诊断日志插件未安装报错与 ShareKit 系统分享、Linux 开启播放诊断日志导致直链 MP4 时长锁死与首帧连跳问题，并支持桌面端预览包直接验签升级至正式版（Android TV 同步发布 tv-v3.6.3）。\n新增与优化\n1. HarmonyOS NEXT 原生系统分享面板（#582）：鸿蒙端「导出诊断日志」优先接入原生 @kit.ShareKit 弹出系统分享面板，并保留 sendData 与 DocumentViewPicker.save 另存为回退。\n2. 脱敏局域网检测诊断摘要（#584）：开启诊断日志后，打开「局域网互联」或刷新设备会向导出日志写入不含 IP、MAC 或 Wi-Fi 名称的 lan.detect 过滤计数摘要，便于快速定位复杂网络环境问题。\n3. 桌面端 test-pre 预览包支持应用内验签升级正式版（#581）：预览通道构建的 Windows、macOS、Linux 桌面安装包已内置同一公开更新公钥，后续可直接通过应用内「下载并安装」验签升级到正式版。\n修复\n1. Windows 局域网互联误报「未检测到局域网 IP」（#584）：此前网卡名称前缀过滤误伤英文 Local Area Connection 及硬件描述，且未启用网卡与 Hyper-V 外部虚拟交换机（v…",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.4/HGhubX_3.6.4_ios.ipa",
-          "size": 6889641,
+          "publishedAt": "2026-12-08T10:25:59Z",
+          "buildVersion": "3.6.5",
+          "buildNumber": "3.6.5",
+          "localizedDescription": "HGhubX v3.6.5\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），重点修复起播二次转圈与预热脱靶、iOS v3.6.0–v3.6.4 非静音起播自中断暂停及切后台/换源卡死、非 RFC1918 局域网段识别问题，大幅优化长列表渲染与首屏样式加载，并全面扩充视频源插件加密、并发请求与媒体解包通用能力（Android TV 同步发布 tv-v3.6.4）。\n新增与优化\n1. 视频源插件 host.crypto 扩充与并发 host.fetchAsync（#592）：零新增依赖扩充 AES-128/192/256（CBC/ECB/CTR/GCM 及二进制 aadB64）、MD5/SHA-1/SHA-384/SHA-512 与对应 HMAC、PBKDF2/HKDF、带 8 MiB 防压缩炸弹上限的 gzip/zlib/raw deflate 及二进制安全编解码；新增单调用最多 8 路并发的 host.fetchAsync，完整复用 host.fetch 安全边界与取消机制。\n2. 媒体层封面解密、伪装分片解包与内联 HLS 通用性（#593）：封面 imageDecrypt 扩展支持 AES-128/256 CBC/ECB、xor、固定去头与魔数扫描，并支持受控 /img 防盗链 Referer/User-Agent；hlsUnwrap 新增固定去头与 MPEG-TS 0x47 同步扫描（兼容伪装图片分片）；PlayInfo 支持安全 Origin 头及纯内存作用域内联 playlist/hlsKey（跨全平台一致）…",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.5/HGhubX_3.6.5_ios.ipa",
+          "size": 7031722,
           "minOSVersion": "15.0",
-          "releaseTag": "v3.6.4",
-          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.6.4"
+          "releaseTag": "v3.6.5",
+          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.6.5"
         }
       ],
-      "version": "3.6.4",
+      "version": "3.6.5",
       "versionDate": "2026-12-08",
-      "versionDescription": "HGhubX v3.6.4\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），集中修复「局域网互联」在 Windows、Android 11+ 及虚拟网卡/桥接/VPN 环境下的 IP 识别问题、HarmonyOS 导出诊断日志插件未安装报错与 ShareKit 系统分享、Linux 开启播放诊断日志导致直链 MP4 时长锁死与首帧连跳问题，并支持桌面端预览包直接验签升级至正式版（Android TV 同步发布 tv-v3.6.3）。\n新增与优化\n1. HarmonyOS NEXT 原生系统分享面板（#582）：鸿蒙端「导出诊断日志」优先接入原生 @kit.ShareKit 弹出系统分享面板，并保留 sendData 与 DocumentViewPicker.save 另存为回退。\n2. 脱敏局域网检测诊断摘要（#584）：开启诊断日志后，打开「局域网互联」或刷新设备会向导出日志写入不含 IP、MAC 或 Wi-Fi 名称的 lan.detect 过滤计数摘要，便于快速定位复杂网络环境问题。\n3. 桌面端 test-pre 预览包支持应用内验签升级正式版（#581）：预览通道构建的 Windows、macOS、Linux 桌面安装包已内置同一公开更新公钥，后续可直接通过应用内「下载并安装」验签升级到正式版。\n修复\n1. Windows 局域网互联误报「未检测到局域网 IP」（#584）：此前网卡名称前缀过滤误伤英文 Local Area Connection 及硬件描述，且未启用网卡与 Hyper-V 外部虚拟交换机（v…",
-      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.4/HGhubX_3.6.4_ios.ipa",
-      "size": 6889641,
+      "versionDescription": "HGhubX v3.6.5\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），重点修复起播二次转圈与预热脱靶、iOS v3.6.0–v3.6.4 非静音起播自中断暂停及切后台/换源卡死、非 RFC1918 局域网段识别问题，大幅优化长列表渲染与首屏样式加载，并全面扩充视频源插件加密、并发请求与媒体解包通用能力（Android TV 同步发布 tv-v3.6.4）。\n新增与优化\n1. 视频源插件 host.crypto 扩充与并发 host.fetchAsync（#592）：零新增依赖扩充 AES-128/192/256（CBC/ECB/CTR/GCM 及二进制 aadB64）、MD5/SHA-1/SHA-384/SHA-512 与对应 HMAC、PBKDF2/HKDF、带 8 MiB 防压缩炸弹上限的 gzip/zlib/raw deflate 及二进制安全编解码；新增单调用最多 8 路并发的 host.fetchAsync，完整复用 host.fetch 安全边界与取消机制。\n2. 媒体层封面解密、伪装分片解包与内联 HLS 通用性（#593）：封面 imageDecrypt 扩展支持 AES-128/256 CBC/ECB、xor、固定去头与魔数扫描，并支持受控 /img 防盗链 Referer/User-Agent；hlsUnwrap 新增固定去头与 MPEG-TS 0x47 同步扫描（兼容伪装图片分片）；PlayInfo 支持安全 Origin 头及纯内存作用域内联 playlist/hlsKey（跨全平台一致）…",
+      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.5/HGhubX_3.6.5_ios.ipa",
+      "size": 7031722,
       "minOSVersion": "15.0"
     },
     {
