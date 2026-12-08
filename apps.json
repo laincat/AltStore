@@ -1536,7 +1536,7 @@
       "developerName": "zxsos",
       "subtitle": "沉浸式竖屏播放",
       "localizedDescription": "第三方客户端（Rust + Tauri 2），沉浸式竖屏播放，界面采用 Fluent 设计。上游仅提供未签名的 iOS 安装包，需自行用 Apple ID 签名安装（TrollStore 可直接导入）。\n\n上游协议为 PolyForm Noncommercial 1.0.0，仅限个人学习与非商业用途，禁止商业使用。项目主页：https://github.com/zxsos/HGhubX",
-      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.6.2/src-tauri/icons/ios/AppIcon-512@2x.png",
+      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.6.3/src-tauri/icons/ios/AppIcon-512@2x.png",
       "tintColor": "#38BDF8",
       "category": "entertainment",
       "appPermissions": {
@@ -1548,41 +1548,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "3.6.2",
+              "version": "3.6.3",
               "date": "2026-12-07",
-              "publishedAt": "2026-12-07T12:56:14Z",
-              "buildVersion": "3.6.2",
-              "buildNumber": "3.6.2",
-              "localizedDescription": "HGhubX v3.6.2\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增视频源隔离 WebView 浏览器模式取页能力，大幅消除多源切源卡顿，并集中修复 Android 局域网互联误显回环/VPN 地址、Material 3 按钮配色与级联层覆盖、完整发布说明展示以及嵌入式视频源管理入口问题（Android TV 同步发布 tv-v3.6.1）。\n新增与优化\n1. 视频源浏览器模式取页能力（#568）：支持插件声明 manifest.network.mode: \"browser\" 与调用 host.browserFetch，在桌面、Android、iOS 与 HarmonyOS 端通过零 IPC 隔离 WebView 静默取页并复用同源 window.fetch() 快路径，遇到人机验证页时自动弹出交互窗口由用户亲自完成验证，完成后立即隐藏并安全隔离会话。\n2. 多源切源、页签保活与按需分包提速（#563、#564、#565、#569）：切源时即时中止旧活动源排队与在途调用、按源单飞去重冷编译字节码并直接复用状态快照，消除安装数十个视频源时切源卡顿数秒至二十余秒的问题；近期页签保持热态、抽离媒体加载预取编排并恢复局域网互联与跨屏接力的懒加载分包，进一步减轻切换重排与冷启动开销。\n3. 精简桌面更新发布资产（#567）：桌面端正式发布不再单独上传冗余的 *.sig 文件，统一由 latest.json 承载更新签名，发布页更清晰。\n修复\n1. Android 局域网互联显示 127.0.0.1 或 VPN 虚拟…",
-              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.2/HGhubX_3.6.2_ios.ipa",
-              "size": 6852507,
+              "publishedAt": "2026-12-07T19:47:17Z",
+              "buildVersion": "3.6.3",
+              "buildNumber": "3.6.3",
+              "localizedDescription": "HGhubX v3.6.3\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），全面细化接口与播放报错编号及排查指引，新增按视频源自适应封面比例、桌面三端「窗口置顶」与全端更新加速镜像回退，并集中修复小米 HyperOS 应用内更新安装冲突、Android 从第三方应用导入 JSON 卡深蓝屏、浏览器模式 Cloudflare 验证窗与视频源空列表误报正常问题（Android TV 同步发布 tv-v3.6.2）。\n新增与优化\n1. 报错类型细化、专业编号与排查建议（#580）：本地媒体代理新增脱敏结构化错误码响应头透传（不含 URL 或凭据），将接口与播放器原先笼统的 SEC_POLICY 与 MEDIA_NET 细分为 SEC_POLICY_HTTPS_DOWNGRADE/SEC_POLICY_HTTPS_ONLY/SEC_POLICY_PRIVATE_ADDR/SEC_POLICY_ALLOWLIST、HTTP_401–HTTP_504、MEDIA_PLAYLIST_HTML/MEDIA_PLAYLIST_INVALID/MEDIA_UNWRAP_FAILED/MEDIA_KEY_ERROR/MEDIA_SEG_NET/MEDIA_CODEC/MEDIA_DECRYPT/MEDIA_TIMEOUT 与 NET_* 等专业编号，并在界面直接展示对应的解决方式（同步三语词典）。\n2. 按视频源自适应封面卡片比例（#577）：列表卡片、骨架屏、横滑货架、排行榜与详情封面不再固定为竖版 3:4，按视频源自动识别并持久化横版…",
+              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.3/HGhubX_3.6.3_ios.ipa",
+              "size": 6879812,
               "minOSVersion": "15.0",
-              "releaseTag": "v3.6.2",
-              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.6.2"
+              "releaseTag": "v3.6.3",
+              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.6.3"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "3.6.2",
+          "version": "3.6.3",
           "date": "2026-12-07",
-          "publishedAt": "2026-12-07T12:56:14Z",
-          "buildVersion": "3.6.2",
-          "buildNumber": "3.6.2",
-          "localizedDescription": "HGhubX v3.6.2\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增视频源隔离 WebView 浏览器模式取页能力，大幅消除多源切源卡顿，并集中修复 Android 局域网互联误显回环/VPN 地址、Material 3 按钮配色与级联层覆盖、完整发布说明展示以及嵌入式视频源管理入口问题（Android TV 同步发布 tv-v3.6.1）。\n新增与优化\n1. 视频源浏览器模式取页能力（#568）：支持插件声明 manifest.network.mode: \"browser\" 与调用 host.browserFetch，在桌面、Android、iOS 与 HarmonyOS 端通过零 IPC 隔离 WebView 静默取页并复用同源 window.fetch() 快路径，遇到人机验证页时自动弹出交互窗口由用户亲自完成验证，完成后立即隐藏并安全隔离会话。\n2. 多源切源、页签保活与按需分包提速（#563、#564、#565、#569）：切源时即时中止旧活动源排队与在途调用、按源单飞去重冷编译字节码并直接复用状态快照，消除安装数十个视频源时切源卡顿数秒至二十余秒的问题；近期页签保持热态、抽离媒体加载预取编排并恢复局域网互联与跨屏接力的懒加载分包，进一步减轻切换重排与冷启动开销。\n3. 精简桌面更新发布资产（#567）：桌面端正式发布不再单独上传冗余的 *.sig 文件，统一由 latest.json 承载更新签名，发布页更清晰。\n修复\n1. Android 局域网互联显示 127.0.0.1 或 VPN 虚拟…",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.2/HGhubX_3.6.2_ios.ipa",
-          "size": 6852507,
+          "publishedAt": "2026-12-07T19:47:17Z",
+          "buildVersion": "3.6.3",
+          "buildNumber": "3.6.3",
+          "localizedDescription": "HGhubX v3.6.3\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），全面细化接口与播放报错编号及排查指引，新增按视频源自适应封面比例、桌面三端「窗口置顶」与全端更新加速镜像回退，并集中修复小米 HyperOS 应用内更新安装冲突、Android 从第三方应用导入 JSON 卡深蓝屏、浏览器模式 Cloudflare 验证窗与视频源空列表误报正常问题（Android TV 同步发布 tv-v3.6.2）。\n新增与优化\n1. 报错类型细化、专业编号与排查建议（#580）：本地媒体代理新增脱敏结构化错误码响应头透传（不含 URL 或凭据），将接口与播放器原先笼统的 SEC_POLICY 与 MEDIA_NET 细分为 SEC_POLICY_HTTPS_DOWNGRADE/SEC_POLICY_HTTPS_ONLY/SEC_POLICY_PRIVATE_ADDR/SEC_POLICY_ALLOWLIST、HTTP_401–HTTP_504、MEDIA_PLAYLIST_HTML/MEDIA_PLAYLIST_INVALID/MEDIA_UNWRAP_FAILED/MEDIA_KEY_ERROR/MEDIA_SEG_NET/MEDIA_CODEC/MEDIA_DECRYPT/MEDIA_TIMEOUT 与 NET_* 等专业编号，并在界面直接展示对应的解决方式（同步三语词典）。\n2. 按视频源自适应封面卡片比例（#577）：列表卡片、骨架屏、横滑货架、排行榜与详情封面不再固定为竖版 3:4，按视频源自动识别并持久化横版…",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.3/HGhubX_3.6.3_ios.ipa",
+          "size": 6879812,
           "minOSVersion": "15.0",
-          "releaseTag": "v3.6.2",
-          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.6.2"
+          "releaseTag": "v3.6.3",
+          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.6.3"
         }
       ],
-      "version": "3.6.2",
+      "version": "3.6.3",
       "versionDate": "2026-12-07",
-      "versionDescription": "HGhubX v3.6.2\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增视频源隔离 WebView 浏览器模式取页能力，大幅消除多源切源卡顿，并集中修复 Android 局域网互联误显回环/VPN 地址、Material 3 按钮配色与级联层覆盖、完整发布说明展示以及嵌入式视频源管理入口问题（Android TV 同步发布 tv-v3.6.1）。\n新增与优化\n1. 视频源浏览器模式取页能力（#568）：支持插件声明 manifest.network.mode: \"browser\" 与调用 host.browserFetch，在桌面、Android、iOS 与 HarmonyOS 端通过零 IPC 隔离 WebView 静默取页并复用同源 window.fetch() 快路径，遇到人机验证页时自动弹出交互窗口由用户亲自完成验证，完成后立即隐藏并安全隔离会话。\n2. 多源切源、页签保活与按需分包提速（#563、#564、#565、#569）：切源时即时中止旧活动源排队与在途调用、按源单飞去重冷编译字节码并直接复用状态快照，消除安装数十个视频源时切源卡顿数秒至二十余秒的问题；近期页签保持热态、抽离媒体加载预取编排并恢复局域网互联与跨屏接力的懒加载分包，进一步减轻切换重排与冷启动开销。\n3. 精简桌面更新发布资产（#567）：桌面端正式发布不再单独上传冗余的 *.sig 文件，统一由 latest.json 承载更新签名，发布页更清晰。\n修复\n1. Android 局域网互联显示 127.0.0.1 或 VPN 虚拟…",
-      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.2/HGhubX_3.6.2_ios.ipa",
-      "size": 6852507,
+      "versionDescription": "HGhubX v3.6.3\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），全面细化接口与播放报错编号及排查指引，新增按视频源自适应封面比例、桌面三端「窗口置顶」与全端更新加速镜像回退，并集中修复小米 HyperOS 应用内更新安装冲突、Android 从第三方应用导入 JSON 卡深蓝屏、浏览器模式 Cloudflare 验证窗与视频源空列表误报正常问题（Android TV 同步发布 tv-v3.6.2）。\n新增与优化\n1. 报错类型细化、专业编号与排查建议（#580）：本地媒体代理新增脱敏结构化错误码响应头透传（不含 URL 或凭据），将接口与播放器原先笼统的 SEC_POLICY 与 MEDIA_NET 细分为 SEC_POLICY_HTTPS_DOWNGRADE/SEC_POLICY_HTTPS_ONLY/SEC_POLICY_PRIVATE_ADDR/SEC_POLICY_ALLOWLIST、HTTP_401–HTTP_504、MEDIA_PLAYLIST_HTML/MEDIA_PLAYLIST_INVALID/MEDIA_UNWRAP_FAILED/MEDIA_KEY_ERROR/MEDIA_SEG_NET/MEDIA_CODEC/MEDIA_DECRYPT/MEDIA_TIMEOUT 与 NET_* 等专业编号，并在界面直接展示对应的解决方式（同步三语词典）。\n2. 按视频源自适应封面卡片比例（#577）：列表卡片、骨架屏、横滑货架、排行榜与详情封面不再固定为竖版 3:4，按视频源自动识别并持久化横版…",
+      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.3/HGhubX_3.6.3_ios.ipa",
+      "size": 6879812,
       "minOSVersion": "15.0"
     },
     {
@@ -2654,41 +2654,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.1.2",
-              "date": "2026-12-06",
-              "publishedAt": "2026-12-06T09:23:56Z",
-              "buildVersion": "48",
-              "buildNumber": "48",
-              "localizedDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.2），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 三端播前多版本选择与起播透传：iOS、Android 与 HarmonyOS 均支持在媒体服务器电影与剧集详情页播前切换版本、音轨与字幕；点击多版本分集未预先确认版本时自动弹出版本选择，并将所选 media_source_id 完整透传至起播接口。\n- 修复 iPad 登录成功或重启应用后闪退：修复自适应侧栏构建时的主线程栈溢出，补充 iPadOS 27 登录、横竖屏与会话恢复回归验证；同时包含发现页布局、悬浮助手窗口挂载和社区 3D 勋章纹理兼容性修复。\n- Android 插件自动刷新与登录体验优化：插件配置保存及自定义动作执行成功后自动刷新原生详情与数据页；规范登录验证码输入并明确多因素认证错误提示。\n- 三端设置与服务器更新页重构：将「服务器更新」统一归入「服务与账号」分组，服务器更新页收敛为单张聚合卡片与统一检测按钮，主程序与站点资源均有更新时支持同时下载并在一次重启中合并安装。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.2 | MoviePilot-2.1.2-ios-unsigned.ipa | 需要 iOS 16+（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件…",
-              "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.2/MoviePilot-2.1.2-ios-unsigned.ipa",
-              "size": 53453287,
+              "version": "2.1.3",
+              "date": "2026-12-07",
+              "publishedAt": "2026-12-07T22:46:34Z",
+              "buildVersion": "49",
+              "buildNumber": "49",
+              "localizedDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.3），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 三端多分卷播放：媒体服务器详情支持选择版本、音轨与字幕，按分卷顺序自动连播并累计显示进度；所选 media_source_id 完整透传至起播接口。\n- iPad 与 iOS 播放体验修复：修复 iPad 主导航构建时的栈溢出，补充系统菜单辅助功能标签及原生播放章节验收覆盖。\n- Android 仪表盘与更新体验优化：修复插件仪表盘图片显示，实时刷新可见 CPU/内存资源，并将手动检查更新置于自动检查和代理配置之前。\n- HarmonyOS 与三端设置界面同步：规范 Android/Harmony 设置与内联表单，补齐鸿蒙核心界面及媒体播放能力。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.3 | MoviePilot-2.1.3-ios-unsigned.ipa | 需要 iOS 16+（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| Android（推荐） | 2.1.3 | MoviePilot-2.1.3-android-arm64-v8a.apk | 适用于绝大多数现代 64 位 ARM 手机与平板（Android 10 /…",
+              "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.3/MoviePilot-2.1.3-ios-unsigned.ipa",
+              "size": 53865640,
               "minOSVersion": "16.0",
-              "releaseTag": "v2.1.2",
-              "source": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.2"
+              "releaseTag": "v2.1.3",
+              "source": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.3"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "2.1.2",
-          "date": "2026-12-06",
-          "publishedAt": "2026-12-06T09:23:56Z",
-          "buildVersion": "48",
-          "buildNumber": "48",
-          "localizedDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.2），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 三端播前多版本选择与起播透传：iOS、Android 与 HarmonyOS 均支持在媒体服务器电影与剧集详情页播前切换版本、音轨与字幕；点击多版本分集未预先确认版本时自动弹出版本选择，并将所选 media_source_id 完整透传至起播接口。\n- 修复 iPad 登录成功或重启应用后闪退：修复自适应侧栏构建时的主线程栈溢出，补充 iPadOS 27 登录、横竖屏与会话恢复回归验证；同时包含发现页布局、悬浮助手窗口挂载和社区 3D 勋章纹理兼容性修复。\n- Android 插件自动刷新与登录体验优化：插件配置保存及自定义动作执行成功后自动刷新原生详情与数据页；规范登录验证码输入并明确多因素认证错误提示。\n- 三端设置与服务器更新页重构：将「服务器更新」统一归入「服务与账号」分组，服务器更新页收敛为单张聚合卡片与统一检测按钮，主程序与站点资源均有更新时支持同时下载并在一次重启中合并安装。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.2 | MoviePilot-2.1.2-ios-unsigned.ipa | 需要 iOS 16+（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件…",
-          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.2/MoviePilot-2.1.2-ios-unsigned.ipa",
-          "size": 53453287,
+          "version": "2.1.3",
+          "date": "2026-12-07",
+          "publishedAt": "2026-12-07T22:46:34Z",
+          "buildVersion": "49",
+          "buildNumber": "49",
+          "localizedDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.3），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 三端多分卷播放：媒体服务器详情支持选择版本、音轨与字幕，按分卷顺序自动连播并累计显示进度；所选 media_source_id 完整透传至起播接口。\n- iPad 与 iOS 播放体验修复：修复 iPad 主导航构建时的栈溢出，补充系统菜单辅助功能标签及原生播放章节验收覆盖。\n- Android 仪表盘与更新体验优化：修复插件仪表盘图片显示，实时刷新可见 CPU/内存资源，并将手动检查更新置于自动检查和代理配置之前。\n- HarmonyOS 与三端设置界面同步：规范 Android/Harmony 设置与内联表单，补齐鸿蒙核心界面及媒体播放能力。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.3 | MoviePilot-2.1.3-ios-unsigned.ipa | 需要 iOS 16+（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| Android（推荐） | 2.1.3 | MoviePilot-2.1.3-android-arm64-v8a.apk | 适用于绝大多数现代 64 位 ARM 手机与平板（Android 10 /…",
+          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.3/MoviePilot-2.1.3-ios-unsigned.ipa",
+          "size": 53865640,
           "minOSVersion": "16.0",
-          "releaseTag": "v2.1.2",
-          "source": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.2"
+          "releaseTag": "v2.1.3",
+          "source": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.3"
         }
       ],
-      "version": "2.1.2",
-      "versionDate": "2026-12-06",
-      "versionDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.2），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 三端播前多版本选择与起播透传：iOS、Android 与 HarmonyOS 均支持在媒体服务器电影与剧集详情页播前切换版本、音轨与字幕；点击多版本分集未预先确认版本时自动弹出版本选择，并将所选 media_source_id 完整透传至起播接口。\n- 修复 iPad 登录成功或重启应用后闪退：修复自适应侧栏构建时的主线程栈溢出，补充 iPadOS 27 登录、横竖屏与会话恢复回归验证；同时包含发现页布局、悬浮助手窗口挂载和社区 3D 勋章纹理兼容性修复。\n- Android 插件自动刷新与登录体验优化：插件配置保存及自定义动作执行成功后自动刷新原生详情与数据页；规范登录验证码输入并明确多因素认证错误提示。\n- 三端设置与服务器更新页重构：将「服务器更新」统一归入「服务与账号」分组，服务器更新页收敛为单张聚合卡片与统一检测按钮，主程序与站点资源均有更新时支持同时下载并在一次重启中合并安装。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.2 | MoviePilot-2.1.2-ios-unsigned.ipa | 需要 iOS 16+（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件…",
-      "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.2/MoviePilot-2.1.2-ios-unsigned.ipa",
-      "size": 53453287,
+      "version": "2.1.3",
+      "versionDate": "2026-12-07",
+      "versionDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.3），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 三端多分卷播放：媒体服务器详情支持选择版本、音轨与字幕，按分卷顺序自动连播并累计显示进度；所选 media_source_id 完整透传至起播接口。\n- iPad 与 iOS 播放体验修复：修复 iPad 主导航构建时的栈溢出，补充系统菜单辅助功能标签及原生播放章节验收覆盖。\n- Android 仪表盘与更新体验优化：修复插件仪表盘图片显示，实时刷新可见 CPU/内存资源，并将手动检查更新置于自动检查和代理配置之前。\n- HarmonyOS 与三端设置界面同步：规范 Android/Harmony 设置与内联表单，补齐鸿蒙核心界面及媒体播放能力。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.3 | MoviePilot-2.1.3-ios-unsigned.ipa | 需要 iOS 16+（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| Android（推荐） | 2.1.3 | MoviePilot-2.1.3-android-arm64-v8a.apk | 适用于绝大多数现代 64 位 ARM 手机与平板（Android 10 /…",
+      "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.3/MoviePilot-2.1.3-ios-unsigned.ipa",
+      "size": 53865640,
       "minOSVersion": "16.0"
     },
     {
@@ -2895,7 +2895,7 @@
       "developerName": "ios151",
       "subtitle": "ONE·一个 原生 iOS 客户端",
       "localizedDescription": "ONE·一个 的第三方原生 iOS 客户端（SwiftUI，iOS 16+）。图文、影视点播、阅读、电台、写真、漫画，支持系统原生播放器与外部播放器、下载到「文件」App、收藏与搜索。未签名安装包来自上游 GitHub Release，需自行签名安装。\n\n上游仓库只发布安装包，不含源码。　·　项目主页：https://github.com/ios151/One-releases",
-      "iconURL": "https://raw.githubusercontent.com/ios151/One-releases/v1.7.2-23/icon.png",
+      "iconURL": "https://raw.githubusercontent.com/ios151/One-releases/v2.0.0-24/icon.png",
       "tintColor": "#007AFF",
       "category": "entertainment",
       "appPermissions": {
@@ -2907,41 +2907,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "1.7.2",
-              "date": "2026-12-04",
-              "publishedAt": "2026-12-04T17:49:08Z",
-              "buildVersion": "23",
-              "buildNumber": "23",
-              "localizedDescription": "1.7.2 (build 23)\n\n- 修复：同一条公告不再每次打开都弹；「有新版本」的提示也只在真有新版时才出现\n- 修复：个别 ASS 外挂字幕加载时会让 App 闪退\n- 修复：个别域名的证书出问题时，不再误报「检测到抓包」，会自动换别的域名重试\n- 改进：服务器临时抽风时更稳，重连失败不再让原本能用的页面跟着失效，也不会反复重试一直卡着\n- 改进：登录账号的令牌、手机号等敏感信息不再以明文留在本机缓存里\n- 新增：游客账号过期（提示「Expired token」）时，自动换一个新账号并重试，换好后弹一句「当前账号已自动更新」\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
-              "downloadURL": "https://github.com/ios151/One-releases/releases/download/v1.7.2-23/One-unsigned.ipa",
-              "size": 1705590,
+              "version": "2.0.0",
+              "date": "2026-12-07",
+              "publishedAt": "2026-12-07T21:33:52Z",
+              "buildVersion": "24",
+              "buildNumber": "24",
+              "localizedDescription": "2.0.0 (build 24)\n\n- 新增：「我的 → 账号」的会员信息里显示会员到期日，过期了会标红\n- 改进：「立即刷新」线上配置时直接读最新内容，改了配置不用再等几分钟\n- 改进：图片域名不通时更快换到备用域名，缓存过的封面滑回来立刻显示，同一张图不再重复下载和解码\n- 改进：下载更稳，服务器限流时更有耐心；续传时服务器上的文件换了会自动重来；在「文件」App 里删掉下载的视频后，回到 One 会自动清掉记录；删除下载任务前先确认\n- 修复：电台和视频不再同时出声；视频起播时没取到地址，现在会出现「重试」，不用退出页面重进；mp4 或本地文件播到一半失败也会给出提示和「重试」\n- 修复：下拉刷新失败后不再清空已有的列表；搜索按时间筛选时翻页中途出错不再丢结果；演员主页和评论刷新失败后能继续往下翻\n- 修复：本机收藏、关注、播放进度里有一条数据损坏时，不再连累整份数据\n- 修复：隐私模式下，口令答对后立刻退到后台不再绕过上锁；口令页还盖着时不再弹截图反馈\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
+              "downloadURL": "https://github.com/ios151/One-releases/releases/download/v2.0.0-24/One-unsigned.ipa",
+              "size": 1743406,
               "minOSVersion": "16.0",
-              "releaseTag": "v1.7.2-23",
-              "source": "https://github.com/ios151/One-releases/releases/tag/v1.7.2-23"
+              "releaseTag": "v2.0.0-24",
+              "source": "https://github.com/ios151/One-releases/releases/tag/v2.0.0-24"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "1.7.2",
-          "date": "2026-12-04",
-          "publishedAt": "2026-12-04T17:49:08Z",
-          "buildVersion": "23",
-          "buildNumber": "23",
-          "localizedDescription": "1.7.2 (build 23)\n\n- 修复：同一条公告不再每次打开都弹；「有新版本」的提示也只在真有新版时才出现\n- 修复：个别 ASS 外挂字幕加载时会让 App 闪退\n- 修复：个别域名的证书出问题时，不再误报「检测到抓包」，会自动换别的域名重试\n- 改进：服务器临时抽风时更稳，重连失败不再让原本能用的页面跟着失效，也不会反复重试一直卡着\n- 改进：登录账号的令牌、手机号等敏感信息不再以明文留在本机缓存里\n- 新增：游客账号过期（提示「Expired token」）时，自动换一个新账号并重试，换好后弹一句「当前账号已自动更新」\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
-          "downloadURL": "https://github.com/ios151/One-releases/releases/download/v1.7.2-23/One-unsigned.ipa",
-          "size": 1705590,
+          "version": "2.0.0",
+          "date": "2026-12-07",
+          "publishedAt": "2026-12-07T21:33:52Z",
+          "buildVersion": "24",
+          "buildNumber": "24",
+          "localizedDescription": "2.0.0 (build 24)\n\n- 新增：「我的 → 账号」的会员信息里显示会员到期日，过期了会标红\n- 改进：「立即刷新」线上配置时直接读最新内容，改了配置不用再等几分钟\n- 改进：图片域名不通时更快换到备用域名，缓存过的封面滑回来立刻显示，同一张图不再重复下载和解码\n- 改进：下载更稳，服务器限流时更有耐心；续传时服务器上的文件换了会自动重来；在「文件」App 里删掉下载的视频后，回到 One 会自动清掉记录；删除下载任务前先确认\n- 修复：电台和视频不再同时出声；视频起播时没取到地址，现在会出现「重试」，不用退出页面重进；mp4 或本地文件播到一半失败也会给出提示和「重试」\n- 修复：下拉刷新失败后不再清空已有的列表；搜索按时间筛选时翻页中途出错不再丢结果；演员主页和评论刷新失败后能继续往下翻\n- 修复：本机收藏、关注、播放进度里有一条数据损坏时，不再连累整份数据\n- 修复：隐私模式下，口令答对后立刻退到后台不再绕过上锁；口令页还盖着时不再弹截图反馈\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
+          "downloadURL": "https://github.com/ios151/One-releases/releases/download/v2.0.0-24/One-unsigned.ipa",
+          "size": 1743406,
           "minOSVersion": "16.0",
-          "releaseTag": "v1.7.2-23",
-          "source": "https://github.com/ios151/One-releases/releases/tag/v1.7.2-23"
+          "releaseTag": "v2.0.0-24",
+          "source": "https://github.com/ios151/One-releases/releases/tag/v2.0.0-24"
         }
       ],
-      "version": "1.7.2",
-      "versionDate": "2026-12-04",
-      "versionDescription": "1.7.2 (build 23)\n\n- 修复：同一条公告不再每次打开都弹；「有新版本」的提示也只在真有新版时才出现\n- 修复：个别 ASS 外挂字幕加载时会让 App 闪退\n- 修复：个别域名的证书出问题时，不再误报「检测到抓包」，会自动换别的域名重试\n- 改进：服务器临时抽风时更稳，重连失败不再让原本能用的页面跟着失效，也不会反复重试一直卡着\n- 改进：登录账号的令牌、手机号等敏感信息不再以明文留在本机缓存里\n- 新增：游客账号过期（提示「Expired token」）时，自动换一个新账号并重试，换好后弹一句「当前账号已自动更新」\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
-      "downloadURL": "https://github.com/ios151/One-releases/releases/download/v1.7.2-23/One-unsigned.ipa",
-      "size": 1705590,
+      "version": "2.0.0",
+      "versionDate": "2026-12-07",
+      "versionDescription": "2.0.0 (build 24)\n\n- 新增：「我的 → 账号」的会员信息里显示会员到期日，过期了会标红\n- 改进：「立即刷新」线上配置时直接读最新内容，改了配置不用再等几分钟\n- 改进：图片域名不通时更快换到备用域名，缓存过的封面滑回来立刻显示，同一张图不再重复下载和解码\n- 改进：下载更稳，服务器限流时更有耐心；续传时服务器上的文件换了会自动重来；在「文件」App 里删掉下载的视频后，回到 One 会自动清掉记录；删除下载任务前先确认\n- 修复：电台和视频不再同时出声；视频起播时没取到地址，现在会出现「重试」，不用退出页面重进；mp4 或本地文件播到一半失败也会给出提示和「重试」\n- 修复：下拉刷新失败后不再清空已有的列表；搜索按时间筛选时翻页中途出错不再丢结果；演员主页和评论刷新失败后能继续往下翻\n- 修复：本机收藏、关注、播放进度里有一条数据损坏时，不再连累整份数据\n- 修复：隐私模式下，口令答对后立刻退到后台不再绕过上锁；口令页还盖着时不再弹截图反馈\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
+      "downloadURL": "https://github.com/ios151/One-releases/releases/download/v2.0.0-24/One-unsigned.ipa",
+      "size": 1743406,
       "minOSVersion": "16.0"
     },
     {

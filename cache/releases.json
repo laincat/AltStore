@@ -1,6 +1,26 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "v3.6.3",
+      "name": "v3.6.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T19:47:17Z",
+      "body": "# HGhubX v3.6.3\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），全面细化接口与播放报错编号及排查指引，新增按视频源自适应封面比例、桌面三端「窗口置顶」与全端更新加速镜像回退，并集中修复小米 HyperOS 应用内更新安装冲突、Android 从第三方应用导入 JSON 卡深蓝屏、浏览器模式 Cloudflare 验证窗与视频源空列表误报正常问题（Android TV 同步发布 `tv-v3.6.2`）。\n\n## 新增与优化\n1. **报错类型细化、专业编号与排查建议（#580）**：本地媒体代理新增脱敏结构化错误码响应头透传（不含 URL 或凭据），将接口与播放器原先笼统的 `SEC_POLICY` 与 `MEDIA_NET` 细分为 `SEC_POLICY_HTTPS_DOWNGRADE`/`SEC_POLICY_HTTPS_ONLY`/`SEC_POLICY_PRIVATE_ADDR`/`SEC_POLICY_ALLOWLIST`、`HTTP_401`–`HTTP_504`、`MEDIA_PLAYLIST_HTML`/`MEDIA_PLAYLIST_INVALID`/`MEDIA_UNWRAP_FAILED`/`MEDIA_KEY_ERROR`/`MEDIA_SEG_NET`/`MEDIA_CODEC`/`MEDIA_DECRYPT`/`MEDIA_TIMEOUT` 与 `NET_*` 等专业编号，并在界面直接展示对应的解决方式（同步三语词典）。\n2. **按视频源自适应封面卡片比例（#577）**：列表卡片、骨架屏、横滑货架、排行榜与详情封面不再固定为竖版 `3:4`，按视频源自动识别并持久化横版 `16:9`、竖版 `3:4` 或方图 `1:1` 档位（支持插件可选声明 `manifest.media.coverAspect`），消除横版封面源上下黑边。\n3. **桌面与 Android 应用内更新启用加速镜像回退（#576）**：Windows、macOS、Linux 与 Android 标准版下载更新包时统一接入官方直连与加速镜像候选回退（代理态优先官方直连、直连态优先加速镜像并回退官方直连），版本元数据、SHA-256 校验与桌面端内置公钥验签边界保持不变。\n4. **桌面三端「窗口置顶」按钮与全局快捷键（#573、#539）**：Windows、macOS 与 Linux 桌面端标题栏新增「窗口置顶」按钮与全局快捷键 `Ctrl/⌘+Shift+P`（支持快捷键面板查阅，仅当前会话生效；遇 Linux 原生 Wayland 合成器限制时明确提示而不假高亮）。\n\n## 修复\n1. **小米 HyperOS 等设备应用内更新误报「已安装更高版本」（#575）**：此前应用内更新缓存包固定写入 `hghubx-android-update.apk`，连续跨版本升级易命中系统安装器同 URI 缓存导致误报 -> 改为带版本号与短摘要的唯一文件名并在落盘前清理旧包，拉起系统安装器时补齐 `FLAG_ACTIVITY_NEW_TASK`、文件名 `ClipData` 与显式 URI 读授权。\n2. **Android 从 Telegram 等应用点开 JSON 唤起卡在深蓝屏且无法返回（#579）**：此前外部应用通过 `startActivityForResult` 唤起时会在调用方任务栈顶新建无 WebView 的第二个 `MainActivity` -> 新增轻量透明中转页承接外部 JSON 与 `hghubx://import` 深链，暂存后拉起唯一主任务派发导入并立即退出，同时为 `MainActivity` 补齐重复实例转发与兜底退出。\n3. **浏览器模式 Cloudflare 验证窗转圈、通过后复弹与闪现裸 HTML 乱码（#574）**：此前子帧白名单拦截验证沙箱、无感探测脚本被误判为验证页且关闭前曝光目标 HTML -> 放通验证子帧、收紧判定与快路径并发冷却，展示前预注入主题与仅挑战隔离并在离开验证页时 0ms 静默关闭，桌面/Android/iOS/HarmonyOS 统一收敛为紧凑主题验证卡片。\n4. **视频源上游 404 返回空数组时「测试源 / 一键检测」误报正常（#578）**：此前源插件吞错返回 `{ items: [] }` 时健康检查仍报「正常 · 0 条」 -> 非搜索类默认列表探测要求结果非空，空列表标作检测未通过并归入「检测未通过」与「清理未通过」。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的精装 NSIS 安装包与便携包（`x64`），保留既有应用内自动更新与本机数据；mac",
+      "ipas": [
+        {
+          "name": "HGhubX_3.6.3_ios.ipa",
+          "size": 6879812,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.6.3/HGhubX_3.6.3_ios.ipa",
+          "id": 847102520,
+          "updated_at": "2026-12-07T19:47:16Z",
+          "digest": "sha256:12d1e237b0ef70872dc8440029274fd9b1bee5c1be3af7426fe119a587796b1d",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v3.6.2",
       "name": "v3.6.2",
       "pre": false,
@@ -79,6 +99,16 @@
           "state": "uploaded"
         }
       ]
+    },
+    {
+      "tag": "tv-v3.6.2",
+      "name": "HGhubX TV tv-v3.6.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T19:44:42Z",
+      "body": "# HGhubX TV tv-v3.6.2\n\n本版面向 Android TV 独立版，同步引入细分接口/播放报错编号与排查建议、按视频源自适应封面卡片比例与网格列数，并修复 TV 应用内更新缓存包文件名冲突、空列表健康检查误报以及浏览器模式后台静默取页稳定性问题。\n\n## 新增与优化\n1. **报错类型细化、专业编号与排查建议（#580）**：共享本地媒体代理与播放器同步透传脱敏结构化错误码，TV 端接口与播放失败时明确展示 `SEC_POLICY_*`、`HTTP_401`–`HTTP_504`、`MEDIA_PLAYLIST_HTML`/`MEDIA_PLAYLIST_INVALID`/`MEDIA_UNWRAP_FAILED`/`MEDIA_KEY_ERROR`/`MEDIA_SEG_NET`/`MEDIA_CODEC`/`MEDIA_DECRYPT`/`MEDIA_TIMEOUT` 与 `NET_*` 等专业编号及对应解决方式。\n2. **按视频源自适应封面比例与网格列数（#577）**：浏览页、片库页与详情封面按视频源自动识别并持久化横版 `16:9`、竖版 `3:4` 或方图 `1:1` 比例（支持源清单声明 `manifest.media.coverAspect`），并动态联动横滑卡宽与网格列数（横版 3 列、方图 4 列、竖版 5 列）。\n3. **复用统一 Release 加速镜像与直连回退管线（#576）**：TV 一键更新与标准版统一复用共享镜像前缀与官方 CDN 白名单直连回退逻辑，继续保持 SHA-256 完整性强校验。\n\n## 修复\n1. **TV 应用内一键更新缓存 APK 固定文件名冲突（#575）**：此前更新包固定写入 `hghubx-tv-update.apk`，跨版本连续升级在部分系统安装器上易命中旧 URI 缓存 -> 改用带版本号与短摘要的唯一文件名并在落盘前清理旧包，TV 原生壳动态定位最新缓存包并补齐文件名 `ClipData` 与显式 URI 授权。\n2. **视频源上游 404 返回空数组时「测试」误报正常（#578）**：此前失效源返回 `{ items: [] }` 时测试仍报正常 -> 默认列表探测拒绝空数组并返回本地化失败原因。\n3. **浏览器模式后台静默取页稳定性修复（#574）**：同步合入 Cloudflare 无感探测脚本误判修正、单源快路径并发限流与退避冷却，减少后台静默取页误触发挑战。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.6.2_arm64.apk`、`HGhubX-TV_3.6.2_arm.apk`、`HGhubX-TV_3.6.2_x86_64.apk`（`com.hghubx.tv`，`versionCode=3006002`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.6.1`/`tv-v3.6.0`/`tv-v3.5.x` 直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- [PR #580 TV CI #47895193623](https://github.com/zxsos/HGhubX/actions/runs/47895193623) 与 [标准版 CI #47895193639](https://github.com/zxsos/HGhubX/actions/runs/47895193639)：TV 构建、`test-tv-remote`、`test-tv-fixes` 及共享 Rust 核心全部通过。\n- [PR #579 TV CI #47892869210](https://github.com/zxsos/HGhubX/actions/runs/47892869210)、[PR #578 TV CI #47890682490](https://github.com/zxsos/HGhubX/actions/runs/47890682490) 与 [PR #575 TV 构建预演 #47861691506](https://github.com/zxsos/HGhubX/actions/runs/47861691506) 全部通过。\n",
+      "ipas": []
     },
     {
       "tag": "tv-v3.6.1",
@@ -289,26 +319,6 @@
           "state": "uploaded"
         }
       ]
-    },
-    {
-      "tag": "tv-v3.3.1",
-      "name": "HGhubX TV tv-v3.3.1",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-01",
-      "published_at": "2026-12-01T17:23:10Z",
-      "body": "# HGhubX TV tv-v3.3.1\n\n本次 Android TV 更新接入独立渠道的新版本检查与应用内下载安装，支持源声明的通用备选封面回退，并同步改进 MacCMS 订阅接口兼容性。\n\n## 新增与优化\n1. **自动检查与应用内下载安装（#363、#367）**：TV 端按独立发布渠道检测更新并在「设置 → 关于」提供按设备架构校验下载与安装。\n2. **通用多图床备选封面回退（#369、#370）**：TV 卡片、详情页与搜索页主封面加载失败时依次尝试源返回的备选地址，全部失败后显示「暂无封面」占位。\n\n## 修复\n1. **媒体空响应与 MacCMS 订阅接口兼容（#370、#371）**：媒体代理拒绝上游 2xx 空 body；MacCMS 适配器显式透传 `code != 1` 错误与网页拦截，并兼容单 `url=` 包装地址的参数编码合并。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.3.1_arm64.apk`、`HGhubX-TV_3.3.1_arm.apk`、`HGhubX-TV_3.3.1_x86_64.apk`（`com.hghubx.tv`，`versionCode=3003001`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书，从 `tv-v3.3.0`／`tv-v3.2.1` 直接覆盖安装可保留已导入视频源、本机片库、收藏、观看记录与启动 PIN。\n\n## 致谢\n- 感谢 @zxsos，以及建议与问题反馈者 `WENSHAO521`、`makisekurisu-jp`。\n\n## 验证\n- 本地 `make test-tv` 与 `node scripts/test-tv-remote.mjs` 通过；正式 TV APK 由 tag `tv-v3.3.1` 触发 TV Release workflow 构建并发布。\n",
-      "ipas": []
-    },
-    {
-      "tag": "tv-v3.3.0",
-      "name": "HGhubX TV tv-v3.3.0",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-01",
-      "published_at": "2026-12-01T03:47:31Z",
-      "body": "# HGhubX TV tv-v3.3.0\n\n这次 Android TV 更新精简了导入、设置和应用内更新提示，并修正已安装视频源的测试结果。\n\n## 新增与优化\n1. **导入与设置文案精简（#352）**：「导入视频源」去掉重复标题，保留「试用离线示例源」按钮。「设置 → 播放偏好」的「OLED 防烧屏」去掉副标题，待机保护行为不变；「画面边距」中的「使用系统字体」仅说明开启后的效果。\n2. **应用内更新提示更简洁（#352）**：「设置 → 关于」不再展示无操作时的说明卡片，仍显示检查状态、下载进度、安装提示和错误。更新包完整性验证及覆盖安装流程不变。\n\n## 修复\n1. **单个视频源的测试结果更准确（#348）**：「设置 → 视频源 → 测试」按被测试视频源自身的配置检测，不借用当前线路或登录会话。返回格式缺少条目列表时显示测试失败，不再误报通过。\n\n## 安装与兼容提示\n- Android TV 按 ABI 提供 `HGhubX-TV_3.3.0_arm64.apk`、`HGhubX-TV_3.3.0_arm.apk`、`HGhubX-TV_3.3.0_x86_64.apk`，应用包名为 `com.hghubx.tv`，`versionCode=3003000`。\n- 沿用与现有 TV 版相同的签名证书。从 `tv-v3.2.1` 选择匹配设备架构的 APK 覆盖安装即可，保留已导入的视频源、本机片库、收藏、观看记录、启动 PIN 与偏好设置。\n\n## 致谢\n- 感谢 @zxsos，以及视频源管理建议反馈者 `enjue`。\n\n## 验证\n- [主线 TV CI #46520431871](https://github.com/zxsos/HGhubX/actions/runs/46520431871)：TV 前端构建与浏览器遥控器验收通过。\n- [TV 预览打包 #46512010307](https://github.com/zxsos/HGhubX/actions/runs/46512010307)：`arm`、`arm64`、`x86_64` 三种架构签名打包通过。以上为预览及自动化验证，未记录本轮电视实机回归。\n",
-      "ipas": []
     }
   ],
   "openAnimeFlow/AnimeFlow": [
@@ -1520,20 +1530,20 @@
   "Xanerix/guoapp": [
     {
       "tag": "app-pre-release",
-      "name": "小果影视 2.0.7+119 每夜测试版（20261207）",
+      "name": "小果影视 2.0.7+119 每夜测试版（20261208）",
       "pre": true,
       "draft": false,
       "date": "2026-12-02",
       "published_at": "2026-12-02T17:48:08Z",
-      "body": "相对正式版 `app-v2.0.6-118` 的近期提交：\n\n- ed104a3 feat(module): 新增模块 API v2 双档动态域名与全版本重定向校验\n- 692288c docs(changelog): 红果剧集下架提示已通过实机验证\n- 261c817 fix(source): 红果剧集下架时提示已下架或不存在\n- b3216f3 fix(player): 隐藏 Windows 端无效的后台播放开关\n- 46d525f feat(player): 新增退出播放页后继续播放开关与主界面迷你控制条（#329）\n- 40d1b89 fix(network): 完善 DoH 兜底触发条件与 IP 备选端点，修复 Windows DNS 返回 NODATA 时设备注册失败（#331）\n- a64d2d3 fix(player,network): 修复 Windows 切集卡帧闪退、移动端网络卡死转圈及 iOS 画中画误弹（#336）\n- 853e67c perf(player): 优化移动端播放与待机功耗，启用 Android 原生 SurfaceView 直通输出（#328）\n- 2dec26a feat(player): 本地已下载剧集切集复用预加载与无缝续播队列（#323）\n- 6e7ee56 feat(users): 取消多用户前置管理员密码限制并允许按需设密\n- 9cde6e2 feat(privacy): 新增用户级无痕浏览模式并阻止数据与缓存落盘（#311）\n- 6a56e0e build(linux): 默认下载校验 mpv 0.42.0 预编译依赖包并精简工作流依赖\n- 2149ed3 fix(linux): 升级自包含 libmpv 0.42.0 并修复 AppImage 依赖冲突、X11 EGL、音频与退出崩溃（#271）\n- 1a8ec66 fix(release): 增强 iOS 侧载更新源跨工具兼容性并补充 SHA-256 校验（#330）\n- b83ecd4 build(apple): 默认下载校验 mpv 0.42.0 三端预编译依赖包\n- c74dd9e fix(player): 修复 iOS PiP 更新节流、mpv 队列切集竞态、macOS 退出兜底与 Windows 下载父目录校验（#332）\n- e55ae6e fix(covers): 清理夹带工作流、还原版本号并优化单字节 XOR 封面解密（#325）\n- 13df39d fix(follow): 修复系列目录基线传播、目录归一化校验与代表季元数据合并优先级（#319）\n- 5f5e9ec test(storage): 验证 WebDAV 快照在存储格式迁移后可恢复\n- 43a0bb9 fix(danmaku): 整合本地视频在线弹幕与离线缓存\n- bf83e63 build(apple): 升级 mpv 至 0.42.0 并统一原生依赖构建\n- 512358a fix(ios): 修复画中画连播控件闪现和 mpv 提前入队\n- 86ec3c7 fix(ios): 修复画中画进度同步与换集\n- 5ba95c5 fix(preload): 按站源返回的限流时间重试预加载\n- 21cbf25 fix(backup): 统一备份开关字段并恢复历史标签页设置\n- 54fb302 fix(storage): 迁移旧快照时保留自动导出设置\n- 0dd0e55 fix(storage): 将收藏列表与追剧状态作为一条记录原子保存\n- 9198087 fix(downloads): 在移动转换视频前持久化输出路径\n- c874623 fix(downloads): 修复下载目录检查失败时的无限重试\n- 23f251d fix(macos): 修复播放中退出应用时的播放器释放顺序\n\n由 `pre-release` 分支每日自动构建的滚动测试版（版本基线 2.0.7+119，日期 20261207，提交 `ed104a3`）。\n与正式版使用相同包名和签名证书，可直接覆盖正式版或旧测试版安装；若需回退到低构建号正式版请先卸载或等待下一个正式版发布。\n安装包内置红果站源，其余站源在 设置 › 站源 › 模块管理 的模块商店安装。\n\nAndroid：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：适用于较老的安卓设备，电视推荐使用此版本\n- *-x86_64.apk：适用于模拟器\n\niOS：\n- *-ios-unsigned.ipa：未签名 IPA，可用相关工具安装\n- AltStore / SideStore 更新源：https://github.com/Xanerix/guoapp/releas",
+      "body": "相对正式版 `app-v2.0.6-118` 的近期提交：\n\n- 00a8667 ci(release): 合并发布工作流至 main，定时自动构建 pre-release 且手动可选发布类型\n- ed104a3 feat(module): 新增模块 API v2 双档动态域名与全版本重定向校验\n- 692288c docs(changelog): 红果剧集下架提示已通过实机验证\n- 261c817 fix(source): 红果剧集下架时提示已下架或不存在\n- b3216f3 fix(player): 隐藏 Windows 端无效的后台播放开关\n- 46d525f feat(player): 新增退出播放页后继续播放开关与主界面迷你控制条（#329）\n- 40d1b89 fix(network): 完善 DoH 兜底触发条件与 IP 备选端点，修复 Windows DNS 返回 NODATA 时设备注册失败（#331）\n- a64d2d3 fix(player,network): 修复 Windows 切集卡帧闪退、移动端网络卡死转圈及 iOS 画中画误弹（#336）\n- 853e67c perf(player): 优化移动端播放与待机功耗，启用 Android 原生 SurfaceView 直通输出（#328）\n- 2dec26a feat(player): 本地已下载剧集切集复用预加载与无缝续播队列（#323）\n- 6e7ee56 feat(users): 取消多用户前置管理员密码限制并允许按需设密\n- 9cde6e2 feat(privacy): 新增用户级无痕浏览模式并阻止数据与缓存落盘（#311）\n- 6a56e0e build(linux): 默认下载校验 mpv 0.42.0 预编译依赖包并精简工作流依赖\n- 2149ed3 fix(linux): 升级自包含 libmpv 0.42.0 并修复 AppImage 依赖冲突、X11 EGL、音频与退出崩溃（#271）\n- 1a8ec66 fix(release): 增强 iOS 侧载更新源跨工具兼容性并补充 SHA-256 校验（#330）\n- b83ecd4 build(apple): 默认下载校验 mpv 0.42.0 三端预编译依赖包\n- c74dd9e fix(player): 修复 iOS PiP 更新节流、mpv 队列切集竞态、macOS 退出兜底与 Windows 下载父目录校验（#332）\n- e55ae6e fix(covers): 清理夹带工作流、还原版本号并优化单字节 XOR 封面解密（#325）\n- 13df39d fix(follow): 修复系列目录基线传播、目录归一化校验与代表季元数据合并优先级（#319）\n- 5f5e9ec test(storage): 验证 WebDAV 快照在存储格式迁移后可恢复\n- 43a0bb9 fix(danmaku): 整合本地视频在线弹幕与离线缓存\n- bf83e63 build(apple): 升级 mpv 至 0.42.0 并统一原生依赖构建\n- 512358a fix(ios): 修复画中画连播控件闪现和 mpv 提前入队\n- 86ec3c7 fix(ios): 修复画中画进度同步与换集\n- 5ba95c5 fix(preload): 按站源返回的限流时间重试预加载\n- 21cbf25 fix(backup): 统一备份开关字段并恢复历史标签页设置\n- 54fb302 fix(storage): 迁移旧快照时保留自动导出设置\n- 0dd0e55 fix(storage): 将收藏列表与追剧状态作为一条记录原子保存\n- 9198087 fix(downloads): 在移动转换视频前持久化输出路径\n- c874623 fix(downloads): 修复下载目录检查失败时的无限重试\n\n由 `main` 分支构建的滚动测试版（版本基线 2.0.7+119，日期 20261208，提交 `00a8667`）。\n与正式版使用相同包名和签名证书，可直接覆盖正式版或旧测试版安装；若需回退到低构建号正式版请先卸载或等待下一个正式版发布。\n安装包内置红果站源，其余站源在 设置 › 站源 › 模块管理 的模块商店安装。\n\nAndroid：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：适用于较老的安卓设备，电视推荐使用此版本\n- *-x86_64.apk：适用于模拟器\n\niOS：\n- *-ios-unsigned.ipa：未签名 IPA，可用相关工具安装\n- AltStore / SideStore 更新源：https://github.com/Xanerix",
       "ipas": [
         {
-          "name": "guoapp-2.0.7+119-pre.20261207.ed104a3-ios-unsigned.ipa",
-          "size": 54973777,
-          "url": "https://github.com/Xanerix/guoapp/releases/download/app-pre-release/guoapp-2.0.7%2B119-pre.20261207.ed104a3-ios-unsigned.ipa",
-          "id": 845629218,
-          "updated_at": "2026-12-07T13:13:24Z",
-          "digest": "sha256:6f3ea3970f4ef01f681e88a693bbce69d735bdbdc302684400fc9d2ceae9eb84",
+          "name": "guoapp-2.0.7+119-pre.20261208.00a8667-ios-unsigned.ipa",
+          "size": 54973921,
+          "url": "https://github.com/Xanerix/guoapp/releases/download/app-pre-release/guoapp-2.0.7%2B119-pre.20261208.00a8667-ios-unsigned.ipa",
+          "id": 847187084,
+          "updated_at": "2026-12-07T20:11:47Z",
+          "digest": "sha256:00cecd413c1a84bc293618556daeb977071998c0756b150fbd2dfc99555ec615",
           "state": "uploaded"
         }
       ]
@@ -7401,6 +7411,26 @@
     }
   ],
   "ios151/One-releases": [
+    {
+      "tag": "v2.0.0-24",
+      "name": "One 2.0.0 (24)",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T21:33:52Z",
+      "body": "## 2.0.0 (build 24)\n\n- 新增：「我的 → 账号」的会员信息里显示会员到期日，过期了会标红\n- 改进：「立即刷新」线上配置时直接读最新内容，改了配置不用再等几分钟\n- 改进：图片域名不通时更快换到备用域名，缓存过的封面滑回来立刻显示，同一张图不再重复下载和解码\n- 改进：下载更稳，服务器限流时更有耐心；续传时服务器上的文件换了会自动重来；在「文件」App 里删掉下载的视频后，回到 One 会自动清掉记录；删除下载任务前先确认\n- 修复：电台和视频不再同时出声；视频起播时没取到地址，现在会出现「重试」，不用退出页面重进；mp4 或本地文件播到一半失败也会给出提示和「重试」\n- 修复：下拉刷新失败后不再清空已有的列表；搜索按时间筛选时翻页中途出错不再丢结果；演员主页和评论刷新失败后能继续往下翻\n- 修复：本机收藏、关注、播放进度里有一条数据损坏时，不再连累整份数据\n- 修复：隐私模式下，口令答对后立刻退到后台不再绕过上锁；口令页还盖着时不再弹截图反馈\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。\n",
+      "ipas": [
+        {
+          "name": "One-unsigned.ipa",
+          "size": 1743406,
+          "url": "https://github.com/ios151/One-releases/releases/download/v2.0.0-24/One-unsigned.ipa",
+          "id": 847478689,
+          "updated_at": "2026-12-07T21:37:19Z",
+          "digest": "sha256:ba3d7a14775cd2e209d33aeacb9fcba69c80b03725253ad790a557b9d08cd26f",
+          "state": "uploaded"
+        }
+      ]
+    },
     {
       "tag": "v1.7.2-23",
       "name": "One 1.7.2 (23)",
@@ -20796,6 +20826,26 @@
   ],
   "jxxghp/MoviePilot-App": [
     {
+      "tag": "v2.1.3",
+      "name": "MoviePilot 2.1.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T22:46:34Z",
+      "body": "MoviePilot 现已全面提供 **iOS / iPadOS**、**Android** 与 **HarmonyOS NEXT** 三端全原生客户端（统一版本 **`2.1.3`**），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n\n### 本版本核心亮点\n\n- **三端多分卷播放**：媒体服务器详情支持选择版本、音轨与字幕，按分卷顺序自动连播并累计显示进度；所选 `media_source_id` 完整透传至起播接口。\n- **iPad 与 iOS 播放体验修复**：修复 iPad 主导航构建时的栈溢出，补充系统菜单辅助功能标签及原生播放章节验收覆盖。\n- **Android 仪表盘与更新体验优化**：修复插件仪表盘图片显示，实时刷新可见 CPU/内存资源，并将手动检查更新置于自动检查和代理配置之前。\n- **HarmonyOS 与三端设置界面同步**：规范 Android/Harmony 设置与内联表单，补齐鸿蒙核心界面及媒体播放能力。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS** | `2.1.3` | `MoviePilot-2.1.3-ios-unsigned.ipa` | 需要 **iOS 16+**（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| **Android（推荐）** | `2.1.3` | `MoviePilot-2.1.3-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.1.3` | `MoviePilot-2.1.3-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.1.3` | `MoviePilot-2.1.3-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。本次发布的内部构建号为 `49`（Android 版本代码 `2010349`，HarmonyOS 版本代码 `2010349`）。\n\n原生通行密钥还要求最终签名与官方域名关联一致：iOS 公开 IPA 仍需正式重签，个人重签不自动继承官方 Associated Domains；Android 需支持通行密钥的凭据提供方；HarmonyOS 原生认证需 6.0 / API 20+。HarmonyOS 应用市场版审核状态独立于 GitHub 构建和发布。\n\n构建源码：[8d9072b0cf03dbfbba78e5534b77abda6eb8a3fc](https://github.com/jxxghp/MoviePilot-App/commit/8d9072b0cf03dbfbba78e5534b77abda6eb8a3fc)。\n",
+      "ipas": [
+        {
+          "name": "MoviePilot-2.1.3-ios-unsigned.ipa",
+          "size": 53865640,
+          "url": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.3/MoviePilot-2.1.3-ios-unsigned.ipa",
+          "id": 847703418,
+          "updated_at": "2026-12-07T22:46:31Z",
+          "digest": "sha256:25f05734be633b2b8dbb5cb6bec23c262f4ae5032ad26c16a9ab1042ae3ca10e",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v2.1.2",
       "name": "MoviePilot 2.1.2",
       "pre": false,
@@ -34011,41 +34061,41 @@
       ]
     },
     {
-      "tag": "ytkace-ipa3",
-      "name": "YTKACE_21.49.5_1.2.0",
+      "tag": "ytkace-ipa2",
+      "name": "YTKACE_21.49.5_1.2.1",
       "pre": false,
       "draft": false,
       "date": "2026-12-07",
-      "published_at": "2026-12-07T09:37:21Z",
-      "body": "### Latest Release, ENJOY!!\r\n#### A YouTube enhancer for iOS with downloads, iSponsorBlock, DeArrow, player controls, and interface customization.\r\n> [!NOTE]\r\n> - 📝[v1.2.0 release notes](https://github.com/itzzace/ytkace/releases/tag/v1.2.0)\r\n> - 📺 Functional YT Cast \r\n> - 🔽Set Download Button to Both in settings to enable Downloads. \r\n> - 📦 `YTHoldForSpeed` `YTNativeShare` and  `Return-YouTube-Dislikes` are inside YTKACE now.\r\n> - 🔨 Full reinstall is recommended if there's glitches/black screens. \r\n>\r\n> - - -\r\n>\r\n> #### Extra Tweaks:\r\n> - `YouPip` `YTABConfig` `YouQuality` `YouChooseQuality`  `YouGetCaption` `YTweaks` `YTLowContrastMode`\r\n> -  `DontEatMyContent` `Open in YouTube (Safari Extension)` `VolumeBoostYT`\r\n\r\n> [!WARNING]\r\n> -  21.34.3+ builds require iOS 17+ now.",
+      "published_at": "2026-12-07T20:21:57Z",
+      "body": "### Latest Release, ENJOY!!\r\n#### A YouTube enhancer for iOS with downloads, iSponsorBlock, DeArrow, player controls, and interface customization.\r\n> [!NOTE]\r\n> - 📝[v1.2.0 release notes](https://github.com/itzzace/ytkace/releases/tag/v1.2.0)\r\n> - 📺 Functional YT Cast \r\n> - 🔽Set Download Button to Both in settings to enable Downloads. \r\n> - 🔨 Full reinstall is recommended if there's glitches/black screens. \r\n>\r\n> - - -\r\n>\r\n> #### Extra Tweaks:\r\n> - `YouPip` `YTABConfig` `YouQuality` `YouChooseQuality`  `YouGetCaption` `YTweaks` `YTHoldForSpeed` `YTNativeShare` `YTLowContrastMode` \r\n> -  `DontEatMyContent` `Return-YouTube-Dislikes` `Open in YouTube (Safari Extension)` `VolumeBoostYT`\r\n\r\n> [!WARNING]\r\n> -  21.34.3+ builds require iOS 17+ now.",
       "ipas": [
         {
-          "name": "YTKACE_21.49.5_1.2.0.ipa",
-          "size": 140479106,
-          "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/ytkace-ipa3/YTKACE_21.49.5_1.2.0.ipa",
-          "id": 844819069,
-          "updated_at": "2026-12-07T09:28:17Z",
-          "digest": "sha256:5865fac9cc010d6faccb20fce18a687d26b05596e3052adbc1b15be71d541205",
+          "name": "YTKACE_21.49.5_1.2.1.ipa",
+          "size": 140557301,
+          "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/ytkace-ipa2/YTKACE_21.49.5_1.2.1.ipa",
+          "id": 847212316,
+          "updated_at": "2026-12-07T20:18:28Z",
+          "digest": "sha256:118900a16fb9fe731adabd9570394923954304251ea1bc916b0f5186c7be8cb2",
           "state": "uploaded"
         }
       ]
     },
     {
       "tag": "ytkace-ipa1",
-      "name": "YTKACE_21.33.6_1.2.0",
+      "name": "YTKACE_21.33.6_1.2.1",
       "pre": false,
       "draft": false,
-      "date": "2026-12-02",
-      "published_at": "2026-12-02T20:57:35Z",
-      "body": "### iOS16+ Release, ENJOY!!\r\n#### A YouTube enhancer for iOS with downloads, iSponsorBlock, DeArrow, player controls, and interface customization.\r\n> [!NOTE]\r\n> - 📝[v1.2.0 release notes](https://github.com/itzzace/ytkace/releases/tag/v1.2.0)\r\n> - 🔽Set Download Button to Both in settings to enable Downloads. \r\n> - 📺 Functional YT Cast \r\n> - 🆕 `YTLowContrastMode` tweak\r\n> - 📦 `YTHoldForSpeed` `YTNativeShare` and  `Return-YouTube-Dislikes` are inside YTKACE.\r\n> - 🔨 Full reinstall is recommended if there's glitches/black screens. \r\n> - - -\r\n>\r\n> #### Extra Tweaks:\r\n> - `YouPip` `YTABConfig` `YouQuality` `YouChooseQuality`  `YouGetCaption` `YTweaks` `YTLowContrastMode`\r\n> - `DontEatMyContent` `Open in YouTube (Safari Extension)` `VolumeBoostYT`",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T20:24:34Z",
+      "body": "### iOS16+ Release, ENJOY!!\r\n#### A YouTube enhancer for iOS with downloads, iSponsorBlock, DeArrow, player controls, and interface customization.\r\n> [!NOTE]\r\n> - 📝[v1.2.0 release notes](https://github.com/itzzace/ytkace/releases/tag/v1.2.0)\r\n> - 🔽Set Download Button to Both in settings to enable Downloads. \r\n> - 📺 Functional YT Cast \r\n> - 🆕 `YTLowContrastMode` tweak\r\n> - 🔨 Full reinstall is recommended if there's glitches/black screens. \r\n> - - -\r\n>\r\n> #### Extra Tweaks:\r\n> - `YouPip` `YTABConfig` `YouQuality` `YouChooseQuality`  `YouGetCaption` `YTweaks` `YTHoldForSpeed` `YTNativeShare` `YTLowContrastMode`\r\n> - `DontEatMyContent` `Return-YouTube-Dislikes` `Open in YouTube (Safari Extension)` `VolumeBoostYT`",
       "ipas": [
         {
-          "name": "YTKACE_21.33.6_1.2.0.ipa",
-          "size": 129382208,
-          "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/ytkace-ipa1/YTKACE_21.33.6_1.2.0.ipa",
-          "id": 823731220,
-          "updated_at": "2026-12-02T19:28:48Z",
-          "digest": "sha256:992599a2f86d806a5e39651875400df76c459aff9dbcd32d28645b0d75b57f0a",
+          "name": "YTKACE_21.33.6_1.2.1.ipa",
+          "size": 129597452,
+          "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/ytkace-ipa1/YTKACE_21.33.6_1.2.1.ipa",
+          "id": 847230116,
+          "updated_at": "2026-12-07T20:23:48Z",
+          "digest": "sha256:587a583a5c895b23d5307aa23285878043b46b2c6b1b011b50d2b6ff0ad32b43",
           "state": "uploaded"
         }
       ]
