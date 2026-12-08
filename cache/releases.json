@@ -32,20 +32,20 @@
     },
     {
       "tag": "test-pre",
-      "name": "HGhubX Test Preview (a970edf)",
+      "name": "HGhubX Test Preview (21a2658)",
       "pre": true,
       "draft": false,
       "date": "2026-12-07",
       "published_at": "2026-12-07T17:15:04Z",
-      "body": "# HGhubX Test Preview\n\n基于 `main`（`2912d77`）自动合成的全平台预览构建（更新时间：`2026-12-08T03:22:28Z`，测试提交：`a970edf`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（2）\n1. #582 fix(ohos,diagnostics): register OHOS bridge plugins before app.run and use ShareKit（@zxsos，`7db47ca`）\n2. #584 fix(lan): add tiered gateway-aware NIC discovery and Android ConnectivityManager bridge（@zxsos，`82687c9`）\n",
+      "body": "# HGhubX Test Preview\n\n基于 `main`（`b0d3412`）自动合成的全平台预览构建（更新时间：`2026-12-08T08:35:56Z`，测试提交：`21a2658`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（1）\n1. #588 fix(lan): detect LAN interfaces by NIC topology and active subnet instead of RFC1918-only（@zxsos，`1d71d32`）\n\n## 本次缺失的平台产物\n- HarmonyOS（`harmonyos`）：本次构建状态为 `failure`，暂未包含 `.hap` 产物，可手动运行 Test Preview（`platforms=harmonyos`）按同一提交补传。\n",
       "ipas": [
         {
-          "name": "HGhubX_3.6.3_ios.ipa",
-          "size": 6765053,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.6.3_ios.ipa",
-          "id": 848550667,
-          "updated_at": "2026-12-08T03:28:27Z",
-          "digest": "sha256:b1cd0496571810cd4219c871b5720f293e603c16aef9ffa31a30a65d7ae54f75",
+          "name": "HGhubX_3.6.4_ios.ipa",
+          "size": 6761561,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.6.4_ios.ipa",
+          "id": 849571711,
+          "updated_at": "2026-12-08T08:45:07Z",
+          "digest": "sha256:ae741a53224d8590f897d71e0be13b30ae1b724d92447a4827d0d051ca7503b7",
           "state": "uploaded"
         }
       ]
