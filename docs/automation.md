@@ -83,6 +83,62 @@ Action 已固定到完整 commit SHA（保留版本注释）；Dependabot 每日
 
 离线测试：`python -m unittest discover -s tests -v`，再运行 `.github/scripts` 的合并门禁测试。测试使用模拟网络和虚拟 token，不访问真实凭据。
 
+## 自动收录（收录请求 issue）
+
+`.github/workflows/auto-intake.yml` 把「手工收录一个应用」这件事自动化了。触发条件只有一条：**issue 上带着 `收录请求` label**。
+
+```
+issue（opened / labeled，且带 收录请求）
+  → 解析正文（应用名称 / 上游仓库 / Bundle ID / IPA 匹配规则 / 最低系统 / 图标 / 分类 / 简介）
+  → 严校验：owner/repo 正则、地址必须 https、Bundle ID 形态、正则必须能编译且只指向 .ipa
+  → 核对上游 Release 里真的有匹配的 .ipa 资产
+  → 写进 tools/apps_upstream.py（正文提到 apps-acg.json 时同时加进 split_sources.py 的 ACG_AND_VIDEO）
+  → 完整门禁：build_source --refresh → verify_source --min-apps auto → split_sources → render_docs
+                → 三份订阅各跑 simulate_client --client both → tests → .github/scripts → compileall → git diff --check
+  → 全绿：提交并 push main → 评论致谢（应用名 / Bundle ID / 版本 / 最低系统 / 归类 / 订阅链接）→ 加 已收录 → 关闭
+  → 任何一步失败：git checkout -- . 回滚 → 评论错误摘要（凭据已抹掉）→ 加 自动收录失败 → issue 保持 open
+```
+
+### 门禁为什么是 label
+
+* 没打 label 的 issue **不会**被读、被改、被评论；模板也故意不自动加这个 label，否则任何人都能让流水线往默认分支写提交。
+* 触发事件限定 `opened` / `labeled`，且 `labeled` 只认「加上的正好是 `收录请求`」。脚本自己加的 `待补充信息` / `已收录` / `自动收录失败`、以及它自己的评论，都不会再喊起流水线。
+* 同一个 issue 用 `concurrency` 串行，不同 issue 互不阻塞。
+
+### 人工介入
+
+| label | 脚本做了什么 | 人做什么 |
+|---|---|---|
+| `待补充信息` | 只评论缺什么/哪里不合法，issue 保持 open，工作树没动 | 补齐正文，重新加一次 `收录请求` |
+| `自动收录失败` | 已回滚，评论失败步骤与输出尾部 | 按摘要修 issue 正文（多数是 Bundle ID 或 IPA 规则写错），重新加 label |
+| `已收录` | 已推送到 `main` 并关闭 issue | 无需操作；想调分类/副标题/主题色就再提一个小 PR |
+
+脚本每次开始处理时会先摘掉旧的 `待补充信息` / `自动收录失败`，所以重试不需要人工清理。
+
+### 重名与去重
+
+* 同一个上游仓库已在目录里（`tools/apps_upstream.py` 或 `tools/build_source.py` 的 `repo` 字段）时**不重复写入**，只评论「已收录 + 版本 + 订阅链接」并关闭。
+* 同一仓库下的另一个独立应用（不同 Bundle ID）属于新条目，照常收录。
+
+### 推送冲突
+
+`main` 在门禁期间被别的提交推进时，推送会被拒。脚本会 `fetch` → 把工作树重置到新的 `origin/main` → **重新写条目、重跑整套门禁** → 再推一次；只重试一次，仍失败就回滚并评论 `自动收录失败`。
+
+### 本地试用
+
+```bash
+# 只看它会生成什么、会不会判成「已收录」，完全不写文件、不联网
+python tools/auto_intake.py --body-file /tmp/issue.md --dry-run --offline
+
+# 对已收录的 issue 也走一遍「如果现在重新生成」，并和现有条目对照
+python tools/auto_intake.py --body-file /tmp/issue.md --dry-run --force-new
+
+# 需要时再核对上游资产（要 GH_TOKEN）
+python tools/auto_intake.py --issue-number 7 --dry-run --check-assets
+```
+
+`--dry-run` 的对照输出里，`✗` 是关键字段差异（Bundle ID / repo / 名称 / 图标 / asset 行为），必须为空；`~` 是 `category`、`subtitle`、`tintColor`、`description` 这些脚本给的默认值，维护者可以按喜好微调。
+
 ## 手动更新
 
 ```bash

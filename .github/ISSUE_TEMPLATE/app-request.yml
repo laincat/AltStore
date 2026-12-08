@@ -1,0 +1,88 @@
+name: 收录请求
+description: 请求把一个开源 iOS 应用加进源里。请尽量填全字段；维护者加上「收录请求」label 后会自动处理。
+title: "请求收录 "
+# 故意不自动加 label：这个 label 是自动收录的触发开关，只能由维护者加。
+# 否则任何人都能让流水线往默认分支写提交。
+body:
+  - type: markdown
+    attributes:
+      value: |
+        填完保存即可。**维护者加上 `收录请求` label 之后**才会自动收录：
+        解析 → 校验 → 写进 `tools/apps_upstream.py` → 跑完整门禁 → 提交 → 评论致谢 → 关闭。
+        缺字段时会评论说明缺什么，并打上 `待补充信息`，issue 保持 open。
+
+  - type: input
+    id: app-name
+    attributes:
+      label: 应用名称
+      description: 客户端里显示的名字，建议与上游 README 一致
+      placeholder: PixAP
+    validations:
+      required: true
+
+  - type: input
+    id: repo
+    attributes:
+      label: 上游仓库
+      description: 必须是 https://github.com/owner/repo 形式
+      placeholder: https://github.com/Duke486/PixAP
+    validations:
+      required: true
+
+  - type: input
+    id: bundle-id
+    attributes:
+      label: Bundle ID
+      description: IPA 里真实的 CFBundleIdentifier，写错会被门禁挡住
+      placeholder: com.duke486.pixez.ipad
+    validations:
+      required: true
+
+  - type: input
+    id: ipa-rule
+    attributes:
+      label: IPA 匹配规则
+      description: 匹配 Release 资产名的正则；版本号部分用通配，便于跟随更新
+      placeholder: ^PixAP-iOS\.ipa$
+    validations:
+      required: false
+
+  - type: input
+    id: min-os
+    attributes:
+      label: 最低系统
+      description: 上游标注的最低系统；源里的真实值以 IPA 内 Info.plist 为准
+      placeholder: iOS / iPadOS 26.0
+    validations:
+      required: false
+
+  - type: input
+    id: icon
+    attributes:
+      label: 图标地址
+      description: https 直链；不填就回退到 owner 的 GitHub 头像
+      placeholder: https://raw.githubusercontent.com/Duke486/PixAP/main/docs/posters/pixap-logo.png
+    validations:
+      required: false
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: 分类
+      description: 决定它出现在 ACG 源还是其他源（正文里提到 apps-acg.json 时一定进 ACG 源）
+      options:
+        - 漫画
+        - 影音
+        - 游戏
+        - 工具
+    validations:
+      required: false
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: 简介
+      description: 一两句话说明这个应用是做什么的，会写进源里的描述
+      placeholder: 纯 Swift 编写的原生 Pixiv 客户端……
+    validations:
+      required: false
