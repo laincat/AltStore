@@ -19,6 +19,19 @@
 
 原「Laincat 工具箱」总源仍同步更新。已订阅总源的用户可以继续使用原地址，也可以换成两份分类源，避免重复显示应用。[CNB 总源](https://cnb.cool/laincat/AltStore/-/git/raw/main/apps.json) · [GitHub 总源](https://github.com/laincat/AltStore/releases/download/latest/apps.json)
 
+## 想收录应用？
+
+在 Issues 里按「收录请求」模板提一条，**维护者加上 `收录请求` label** 后就会自动收录：解析正文 → 校验字段与上游 Release 资产 → 写进 `tools/apps_upstream.py` → 跑完整门禁 → 提交 → 评论致谢 → 关闭 issue。
+
+| label | 含义 | 怎么办 |
+|---|---|---|
+| `收录请求` | 唯一的触发门禁，只有维护者加 | 加上即开始；没有它的 issue 一律不处理 |
+| `待补充信息` | 正文缺字段，或上游找不到可用 `.ipa` | 补齐正文后重新加一次 `收录请求` |
+| `自动收录失败` | 门禁没过，工作树已自动回滚，`main` 未被改动 | 看评论里的错误摘要改好后重新加 label |
+| `已收录` | 已合并进目录，issue 已关闭 | — |
+
+脚本自己加、自己评论都不会再触发流水线，不存在来回刷屏。仓库里已收录的同一个仓库不会重复写入。
+
 ## 应用清单
 
 <!-- apps:begin -->
@@ -117,7 +130,7 @@
 |---|---|
 | [docs/clients.md](docs/clients.md) | 两个客户端的解析差异、测试版开关、为什么不用「拆条目」 |
 | [docs/nightly.md](docs/nightly.md) | 哪些预发布会被收录，判断标准是什么 |
-| [docs/automation.md](docs/automation.md) | 自动更新流程、为什么轮询、依赖更新、网络与缓存安全 |
+| [docs/automation.md](docs/automation.md) | 自动更新流程、自动收录 issue、为什么轮询、依赖更新、网络与缓存安全 |
 | [docs/accuracy.md](docs/accuracy.md) | 数据准确性：Bundle ID、版本号、最低系统、图标 |
 | [docs/development.md](docs/development.md) | 本地运行、目录结构、参数 |
 | [docs/notes.md](docs/notes.md) | 使用注意事项 |

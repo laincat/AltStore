@@ -5,11 +5,14 @@
 ```
 apps.json                                    # 源文件本体，客户端消费的就是它
 .github/workflows/update-source.yml          # 定时更新流水线
+.github/workflows/auto-intake.yml            # 收录请求 issue 自动收录
+.github/ISSUE_TEMPLATE/app-request.yml       # 收录请求表单（不带 label，label 由维护者加）
 .github/dependabot.yml                       # 只盯 github-actions 的版本（本仓库没有别的依赖）
 tools/build_source.py                        # 生成脚本（抓 GitHub Release + 探测 IPA 元数据）
 tools/verify_source.py                       # 结构校验，提交前的守门人
 tools/simulate_client.py                     # 模拟两个客户端的解析，回答「改完到底看不看得见」
 tools/render_docs.py                         # 按 apps.json 刷新 README 清单、追加 Changelog
+tools/auto_intake.py                         # 解析收录请求 issue、写条目、跑门禁、评论与关闭
 docs/                                        # 拆分后的说明文档
 docs/Changelog.md                            # 更新记录（自动维护）
 cache/releases.json                          # 各仓库的 Release 列表缓存
@@ -24,6 +27,10 @@ python tools/build_source.py                 # 用缓存，联网最少
 python tools/build_source.py --refresh       # 重新抓 Release 列表
 python tools/build_source.py --reprobe       # 连 IPA 元数据也重探（一般不需要）
 python tools/build_source.py --versions 4    # 稳定版轨道最多保留 4 个排在前面的 Release，另保留兼容版
+
+python tools/auto_intake.py --body-file /tmp/issue.md --dry-run --offline   # 收录请求：只看会生成什么
+python tools/auto_intake.py --body-file /tmp/issue.md --dry-run --force-new # 已收录的仓库也生成一遍并对照
+python tools/auto_intake.py --ensure-labels                                 # 建好四个 label（要 GH_TOKEN）
 ```
 
 ## 选版
@@ -50,3 +57,6 @@ README 里的应用清单夹在 `<!-- apps:begin -->` 和 `<!-- apps:end -->` �
 python -m unittest discover -s tests -v
 python -m unittest discover -s .github/scripts
 ```
+
+`tests/fixtures/issue7.md` 是真实收录请求（PixAP）的正文，`tests/test_auto_intake.py` 用它做基准：
+解析结果、生成条目与手工条目的关键字段对照、缺字段只评论不写盘、已收录去重、写盘幂等。

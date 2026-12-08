@@ -1,0 +1,82 @@
+# ==============================================================================
+#  「收录请求」issue 自动收录
+#
+#  ── 门禁只有一条：label ────────────────────────────────────────────────────
+#  只有打了 `收录请求` label 的 issue 才会被处理。没这个 label 的 issue 一律
+#  不读、不改、不评论。触发事件限定为 opened / labeled，并且 labeled 只认
+#  「加上的正好是 `收录请求`」这一种；脚本自己加的 `待补充信息` / `已收录` /
+#  `自动收录失败` 都不会再把流水线喊起来，自己的评论也触发不了自己 —— 没有回环。
+#
+#  ── 一次运行做什么 ─────────────────────────────────────────────────────────
+#  tools/auto_intake.py 解析正文 → 严校验（owner/repo 正则、https、Bundle ID）
+#  → 核对上游 Release 里真的有匹配的 .ipa 资产 → 写进 tools/apps_upstream.py
+#  → 跑完整门禁 → 通过就提交并 push main、评论致谢、打 `已收录`、关闭 issue；
+#  任何一步失败就回滚工作树、评论错误摘要、打失败 label、issue 保持 open。
+#
+#  ── 凭据 ───────────────────────────────────────────────────────────────────
+#  只用 GitHub 自带的 GITHUB_TOKEN，权限限定 contents: write + issues: write。
+#  没有任何第三方 action，也没有额外 secret。
+# ==============================================================================
+
+name: 自动收录收录请求
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+# 同一个 issue 串行处理；不同 issue 互不影响
+concurrency:
+  group: auto-intake-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  intake:
+    # label 门禁 + 只处理还开着的、不是我们自己的机器人开的 issue
+    if: >-
+      github.event.issue.pull_request == null &&
+      github.event.issue.state == 'open' &&
+      github.event.issue.user.login != 'github-actions[bot]' &&
+      contains(github.event.issue.labels.*.name, '收录请求') &&
+      !contains(github.event.issue.labels.*.name, '已收录') &&
+      (github.event.action == 'opened' || github.event.label.name == '收录请求')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      # 始终跑默认分支上的可信代码，issue 正文只当数据处理
+      - name: 取出仓库
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: 准备 Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: 确保四个 label 存在
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/auto_intake.py --ensure-labels
+
+      - name: 解析、收录、跑门禁、推送
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/auto_intake.py --issue-number "${{ github.event.issue.number }}" --push
+
+      - name: 小结
+        if: always()
+        run: |
+          {
+            echo "### 自动收录 #${{ github.event.issue.number }}"
+            echo ""
+            echo "- 触发：${{ github.event.action }}"
+            echo "- 结果看上面步骤日志与 issue 评论；失败时工作树已回滚，main 未被改动"
+          } >> "$GITHUB_STEP_SUMMARY"
