@@ -1,6 +1,26 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "v3.7.0",
+      "name": "v3.7.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T18:58:15Z",
+      "body": "# HGhubX v3.7.0\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增 `hghubx://import` 深链导入预览卡片、统一流级媒体解密管线 `PlayInfo.decrypt`、HTTP 源按需人机验证与分源 Cookie 导入、跨平台深链导入与标签页/作者目录服务端排序，并完成覆盖前端合成、播放管线、本地媒体代理、QuickJS 运行时与多端原生壳的全栈降温降耗与性能优化，同时集中修复 Linux 桌面深链丢参数与 Wayland 窗口切前、Android 12 进设置闪退、Android 9/10 应用内更新签名校验、HarmonyOS 与桌面端浏览器模式验证窗及鸿蒙发布编译问题（Android TV 独立版同步发布 `tv-v3.7.0`）。\n\n## 新增与优化\n1. **`hghubx://import` 深链导入预览卡片与单次拉取暂存（#613）**：通过深链导入视频源时，桌面端居中弹窗、移动端底部抽屉先静默拉取并完成静态清单校验与 Ed25519 验签（不执行插件初始化脚本），清晰呈现源名、版本、已装/可升级状态、作者、签名指纹、能力标签、访问域名与原始链接；多源分享包支持勾选筛选与「仅选新增与更新」，确认导入直接复用内存暂存包，避免重复请求远端地址。\n2. **统一流级声明式媒体解密管线 `PlayInfo.decrypt`（#615）**：统一支持 `hls-key`（单条或多条目/通配 `#EXT-X-KEY` 内存作用域注入与覆写）、`mp4-cenc`（覆盖 `cenc`/`cens`/`cbc1`/`cbcs` 四种方案、多轨道多 KID、任意位置拖动对齐与 HLS-fMP4 跨段共享）以及 `bytes`（`strip-prefix`/`magic-scan`/`png-chunk`/解压/`xor`/`rc4`/`aes` 多步组合，全流 `xor`/`aes-ctr` 支持原生 HTTP `Range` 随机访问）；无解密流走零锁快路径，不影响既有直链与流式转发性能。\n3. **HTTP 源按需人机验证与分源「站点验证与 Cookie」管理（#617）**：普通 `network.mode: \"http\"` 源发起授权同源请求并命中 Cloudflare 等验证拦截时，自动调起六端隔离验证窗完成过检，并将同源 Cookie 与真实 `User-Agent` 回写复用于后续原生请求（严格 TLS 指纹下自动切用浏览器快路径租约）；「设置 → 视频源」单源菜单新增「站点验证与 Cookie」入口，支持主动验证与导入/清空本源 Cookie（仅本地隔离持久化，不随分享短链或局域网互传导出）。\n4. **标签页与作者目录支持视频源服务端排序（#598）**：当视频源声明顶层 `catalog.sorts` 或 `catalog.authorSorts` 时，标签页与作者目录右上角排序菜单直接展示源声明选项并按所选排序键请求服务端列表，保留服务端原始排序顺序；未声明时完全沿用既有行为。\n5. **全栈降温降耗与后台静默节能（#600、#601、#602、#608）**：\n   - 前端与播放：全平台移除视频上方与悬浮控件的 `backdrop-filter` 帧缓冲回读，恢复 Windows WebView2 硬件覆盖层直出，将 MD3 圆形加载与高频动效改为纯 GPU 合成器动画，在页面被遮盖、隐藏或休眠时暂停全部无限动画与无关订阅；标准版启用 `hls.js` 独立 Web Worker 离主线程解封装，代理分片与 `206` 范围响应统一 `no-store` 不再重复写盘，收紧播放期轮询频率、暂停即中止在途预读、续播跳过前两片盲拉，并降低「画面增强」着色器与「平衡音量」闲置开销。\n   - 原生壳与后台：iOS 与 macOS 主 `WKWebView` 首帧后恢复不透明合成，macOS 启用自动显卡切换，Linux 核显提权 VA-API 并在 Optimus 双显卡拓扑隔离空闲独显唤醒，Windows 最小化时降低 WebView2 渲染与内存开销且不中断后台音频；Android 与 HarmonyOS 退后台无后台播放时暂停 JS 定时器，移动端与桌面端隐藏浏览器取页 WebView 补齐 LRU 上限与空闲/退后台自动休眠。\n   - Rust 后台核心：修复局域网 UDP 发现套接字异常时的单核空转并缓存网卡枚举，恢复 QuickJS `host.storage.set()` 防抖落盘与按需 GC，收敛调试与播放日志写盘并优化 APK 流式落盘缓冲。\n6. **全链路渲染、媒体代理与 Rust 运行时性能升级",
+      "ipas": [
+        {
+          "name": "HGhubX_3.7.0_ios.ipa",
+          "size": 6956906,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.7.0/HGhubX_3.7.0_ios.ipa",
+          "id": 851843145,
+          "updated_at": "2026-12-08T18:58:14Z",
+          "digest": "sha256:dff036e8c759609fdb57ea72bf249aae618cfd1220db5f8dafe3d6b2da1289b3",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v3.6.5",
       "name": "v3.6.5",
       "pre": false,
@@ -309,16 +329,6 @@
           "state": "uploaded"
         }
       ]
-    },
-    {
-      "tag": "tv-v3.5.1",
-      "name": "HGhubX TV tv-v3.5.1",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-06",
-      "published_at": "2026-12-06T08:24:57Z",
-      "body": "# HGhubX TV tv-v3.5.1\n\n本版面向 Android TV 独立版，重点修复遥控器选中各类圆角/胶囊按键与海报卡时外框边角露出或不贴合的问题，并同步合入检查更新限流回退与视频源通用 Cookie 鉴权支持。\n\n## 新增与优化\n1. **视频源沙箱通用 Cookie、手动重定向与业务错误直通（#481）**：为视频源插件的 `host.fetch` 提供受同源业务域隔离约束的 Cookie 收发与 `redirect: \"manual\"`，并支持将上游业务提示原样展示，适配依赖 Cookie 会话的视频源插件。\n2. **检查更新 GitHub API 限流回退（#480）**：在「设置 → 关于」检查更新遇到 GitHub API 403/429 限流时，自动回退官方 `github.com` Release 资产页读取最新 TV 版本与校验信息。\n\n## 修复\n1. **遥控器选中态按键与海报卡圆角贴合（#487）**：将常规圆角按键、胶囊/圆形按键、设置项与弹窗列表、使用协议按钮、底部快捷语言浮岛以及播放器进度条/控制栏的选中外框统一改为严格跟随圆角的同心阴影方案（兼顾老旧 Android TV WebView Chrome 60～93 与高对比度模式），并将海报卡高亮框紧贴海报圆角，消除直角外框露出、双层割裂与滚动容器裁边。\n2. **旧版 WebView 样式回退与网络诊断提示（#477、#479）**：完善旧版 WebView 的 CSS 兼容回退，并将网络诊断汇总中的结构化错误码翻译为可读提示。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.5.1_arm64.apk`、`HGhubX-TV_3.5.1_arm.apk`、`HGhubX-TV_3.5.1_x86_64.apk`（`com.hghubx.tv`，`versionCode=3005001`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.5.0`/`tv-v3.4.x` 直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- [TV CI #47626572344](https://github.com/zxsos/HGhubX/actions/runs/47626572344)：TV 构建、`test-tv-remote` 与 `test-tv-fixes` 全部通过。\n- [标准版 CI #47626572369](https://github.com/zxsos/HGhubX/actions/runs/47626572369)：共享 Rust 核心、前端构建、浏览器 smoke 与播放回归全部通过。\n",
-      "ipas": []
     }
   ],
   "openAnimeFlow/AnimeFlow": [
