@@ -35336,5 +35336,267 @@
         }
       ]
     }
+  ],
+  "Duke486/PixAP": [
+    {
+      "tag": "v2.3.5",
+      "name": "PixAP 2.3.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T15:57:58Z",
+      "body": "> **SideStore / AltStore / Feather / appdb 订阅源**\n> `https://raw.githubusercontent.com/Duke486/PixAP/refs/heads/sidestore/sidestore.json`\n\n## 更新内容\n\n- 优化小说翻页稳定性与已译章节缓存，改善特辑正文翻译体验。\n- 修复大图手势关闭、评论区键盘适配、iPad 布局间距与统计页切后台锁定问题。\n- 补全登录、历史、下载与设置页多语言文案，统一液态玻璃外观切换与外链图标。\n- 用户可以选择参与完全匿名地将用户总数+1\n\n## 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad，需 iOS / iPadOS 26.0 及以上，签名后安装；可用 `PixAP-iOS.sha256` 校验文件。\n",
+      "ipas": [
+        {
+          "name": "PixAP-iOS.ipa",
+          "size": 14114656,
+          "url": "https://github.com/Duke486/PixAP/releases/download/v2.3.5/PixAP-iOS.ipa",
+          "id": 846281302,
+          "updated_at": "2026-12-07T15:57:37Z",
+          "digest": "sha256:a1bfcd327c4bce7a3edca72cf17fab29b72af1910f7f12ab43b13ab43f355c62",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v2.3.4",
+      "name": "PixAP 2.3.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T04:20:16Z",
+      "body": "> **SideStore / AltStore / Feather / appdb 订阅源**\n> `https://raw.githubusercontent.com/Duke486/PixAP/refs/heads/sidestore/sidestore.json`\n\n## 更新内容 / What's New\n\n- **支持 iOS / iPadOS / macOS 26+**：最低系统要求降至 26.0，iOS 26 设备可直接安装使用。\n- **软件源规范升级**：补全 AltStore 2.0 与 SideStore 源元信息、权限说明及 iPhone / iPad 独立截图。\n- **界面与多语言修复**：修复小说内嵌插画卡片圆角贴合问题，修正英文界面下搜索排序、排行榜分类、小说页码与插画卡文案。\n- **演示模式更新**：翻新演示模式的画师、作品、评论与小说双语数据。\n\n## 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad，需 iOS / iPadOS 26.0 及以上，签名后安装；可用 `PixAP-iOS.sha256` 校验文件。\n",
+      "ipas": [
+        {
+          "name": "PixAP-iOS.ipa",
+          "size": 13942050,
+          "url": "https://github.com/Duke486/PixAP/releases/download/v2.3.4/PixAP-iOS.ipa",
+          "id": 843841816,
+          "updated_at": "2026-12-07T04:20:11Z",
+          "digest": "sha256:3acf94c4851a057b29ab4fefc9343af8176809b13ad05f86d9e23e5bf82c15d9",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v2.3.3",
+      "name": "PixAP 2.3.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-06",
+      "published_at": "2026-12-06T12:46:37Z",
+      "body": "> **现已支持 SideStore 订阅更新！**\n> 在 SideStore / AltStore / Feather 中前往 **浏览 → 源 → +**，添加永久订阅源即可持续接收正式版更新并支持回退历史版本：\n> `https://raw.githubusercontent.com/Duke486/PixAP/refs/heads/sidestore/sidestore.json`\n\n## 更新内容\n\n- **网络连接更简单**：移除已失效的旧连接方式，仅保留「直接连接（推荐）」与「免代理连接（实验性功能）」，在「偏好设置」中可直接下拉切换。\n- **更新更省心**：检测到新版本时，如已安装 SideStore / AltStore / Feather 可一键跳转更新，也支持一键复制订阅源地址。\n- **连接体验优化**：提升免代理连接与账号登录的稳定性。\n\n## 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad（需 iOS / iPadOS 27 及以上），签名后即可安装；可用 `PixAP-iOS.sha256` 校验文件。\n",
+      "ipas": [
+        {
+          "name": "PixAP-iOS.ipa",
+          "size": 11315503,
+          "url": "https://github.com/Duke486/PixAP/releases/download/v2.3.3/PixAP-iOS.ipa",
+          "id": 840906618,
+          "updated_at": "2026-12-06T12:46:16Z",
+          "digest": "sha256:989e20f7ba9829034b68c4ddb6c90cf670e5b6168415a6ed8830853276770b7f",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v2.3.2",
+      "name": "PixAP 2.3.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T09:07:31Z",
+      "body": "## 新增纯本地「统计」与回忆海报\n\n- **纯本机记录、按账号隔离**：入口位于「更多 → 数据与关于 → 应用数据」上方，默认关闭，开启后所有数据仅存于本机数据库，绝不上传网络；不同 Pixiv 账号与游客各自独立统计。\n- **隐私锁与状态管理**：有统计数据时强制经面容 ID / 锁屏密码验证才可查看，离开页面或退回后台立即重锁；随时可暂停统计或一键清除当前/全部账号记录。\n- **全方位浏览仪表盘**：支持周 / 月 / 年 / 全部周期切换，呈现浏览总数、使用时长、连续天数、趋势图、24 小时活跃节律、插画/漫画/动图/小说分布与阅读字数、手绘/AI 占比、最爱标签、每月最爱标签演变与最常看画师；自动过滤 `users入り` 热度标签，默认隐藏 R-18 并支持长按屏蔽任意标签。\n- **PixAP Replay 与分享海报工坊**：提供 7 页全屏沉浸回顾，以及「完整长图 / 3:4 精简卡片」双版式 × 6 套配色（极简浅色 / OLED 极夜 / 主题流光 / 樱花粉 / 男娘蓝粉 / 森屿青岚）分享海报，支持一键隐藏 R-18 与昵称。\n\n## 轻小说翻页稳态与大屏手感优化\n\n- **双语翻页按行平滑续接**：修复页面剩余空间不足容纳整段双语内容时段落闪现或留下大块空白的问题，并避免未完成流式译文触发抖动重排。\n- **按话缓存与位置锁定**：翻页模式按话缓存已译内容，来回切话瞬时还原；后台译文陆续返回时锁死当前视口位置，不再反复跳动。\n- **iPad 大屏滑动手感**：按人手滑动跨度优化大屏左右滑翻页的松手速度，与点按翻页保持同样干脆利落。\n\n## 多端布局、引导与多模式备份\n\n- **iPhone 横屏与 iPad 详情布局**：iPhone 偏好设置新增「允许横屏浏览」开关（默认关闭，开启后横屏自动双栏）；iPad 竖屏详情支持单栏 / 双栏切换（默认双栏），横屏分栏的「更多」列表宽度也更舒展。\n- **按页升级的首次引导**：首次启动引导改为按页记录，老用户升级后仅补跑新增的统计开启引导页，支持全步骤液态玻璃导航。\n- **更灵活的数据备份**：「完整设置与数据备份」导出时可弹窗勾选一并打包插画历史、小说历史与统计数据；导入自动适配完整包、旧版包及各类单项备份文件；「应用数据」底部同步提供统计数据单独导出与导入。\n\n## 细节改进与修复\n\n- **统一视觉与锁屏体验**：历史记录与统计锁定页统一为极简无背景卡片样式；所有打开外部浏览器的行与按钮统一使用外链箭头图标。\n- **排行与首页修复**：排行榜「重选」允许全部取消勾选并点击「重置」恢复默认榜单；修复首页横屏启动或完成引导后列数先闪变再恢复的问题。\n\n## 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad。请使用自己的签名工具对未签名 IPA 签名后安装。本版本需要 iOS / iPadOS 27 及以上系统。可用 `PixAP-iOS.sha256` 验证下载。\n",
+      "ipas": [
+        {
+          "name": "PixAP-iOS.ipa",
+          "size": 13931802,
+          "url": "https://github.com/Duke486/PixAP/releases/download/v2.3.2/PixAP-iOS.ipa",
+          "id": 836005792,
+          "updated_at": "2026-12-05T09:07:30Z",
+          "digest": "sha256:898f38d231ff8ec090898774daf7111c9f7d4521c482087f53d2fe0d346c5494",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v2.3.0",
+      "name": "PixAP 2.3.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T18:23:44Z",
+      "body": "## 轻小说阅读器全面升级\n\n- **5 种全屏无边翻页动效**：支持 **仿真（3D 卷页）、覆盖、平移、淡入、无** 五种翻页方式，安全区与页眉页脚内置于每张独立书页，翻页动画完整覆满全屏与设置预览区。\n- **CoreText 同源零截断排版**：分页测算与正文绘制统一采用 CoreText 引擎，覆盖原文（含注音）、译文、双语及窄视口预览，彻底消除省略号截断与上下半行裁剪；新增段距三档调节、两端对齐与可开关的沉浸底部状态栏（章节名、进度、时间与电量）。\n- **文内全文搜索与返回原位置**：阅读器顶栏新增文内全文搜索（覆盖原文与译文），跳转后弹出「返回原位置」悬浮胶囊一键回跳。\n- **本地多书签与系列连载无缝切话**：新增 SQLite 本地多书签（摘录预览、直达跳转、左滑删除）；连载分页末页可无缝切入下一话/回上一话，滚动模式两话之间新增连载分隔卡片。\n- **偏好设置实时预览**：偏好设置新增「小说阅读设置」实时预览视口（《爱丽丝梦游仙境》样本），与阅读器内样式完全双向同步。\n\n## 搜索与 AI 三态筛选升级\n\n- **精简两行搜索头部**：搜索框右侧内嵌主题色「插画 / 漫画 / 小说 / 画师」领域下拉切换；顶部筛选胶囊支持顺滑横滑，筛选面板移除与顶部胶囊重复的选项，iPad 弹窗底色清晰可读；上滑浏览自然收起头部，下滑超半页右上角浮现圆形液态玻璃回顶部按钮。\n- **AI 三态精准筛选**：顶部筛选栏提供紧凑液态玻璃「含 AI / 只看手绘 / 只看 AI」三态切换，修正服务端 `search_ai_type` 映射并结合官方 AI 元数据、创作工具与低误杀标签多维判定。\n\n## 速览、画师主页与作品详情体验优化\n\n- **画师个人主页重构**：主分段升级为单层液态玻璃四栏「插画 / 漫画 / 小说 / 收藏」，新增作者详情原生弹窗（含简介 AI 翻译、统计与外链）与底部悬浮收藏筛选条，空栏目统一提示「这里什么也没有喵」。\n- **速览「公开 / 非公开」智能显隐**：iPhone 端收藏、动态与关注分页上滑浏览自动隐藏筛选条、轻微下滑或回顶重新浮现（iPad / Mac 保持常显）。\n- **多图详情下翻聚光引导与手势修复**：首次单列打开大于 3 张图的多图作品时展示右上角「下翻直达简介」聚光引导；修复 `.zoom` 转场下页面未在顶部时下滑误触发关闭的问题。\n\n## 更新检查、账号体验与关于页完善\n\n- **智能更新卡片与防限流降级**：偏好设置支持自定义更新检查频率（默认 6 小时），发现新版本时在「更多」页展示更新长卡片与 Markdown 详情弹窗；更新检测内置 `ETag` 缓存与 `releases.atom` / `releases/latest` 多级降级通道，彻底解决共享代理出口下频繁提示检查失败的问题。\n- **账号头像持久化缓存与开源许可页**：已登录账号头像独立持久化缓存并与个人主页同步；关于页新增离线原生「开放源代码许可」页与十连击隐藏调试菜单（1 秒防误关）；首次启动引导（OOBE）支持语言切换实时刷新。\n\n## 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad。请使用自己的签名工具对未签名 IPA 签名后安装。本版本需要 iOS / iPadOS 27 及以上系统。可用 `PixAP-iOS.sha256` 验证下载。\n",
+      "ipas": [
+        {
+          "name": "PixAP-iOS.ipa",
+          "size": 12938114,
+          "url": "https://github.com/Duke486/PixAP/releases/download/v2.3.0/PixAP-iOS.ipa",
+          "id": 833414212,
+          "updated_at": "2026-12-04T18:23:43Z",
+          "digest": "sha256:1c9dec58a67ad852bb0c8bbdb65c3963e3fccc10a783c413151b76297308e397",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v2.2.1",
+      "name": "PixAP 2.2.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T06:04:48Z",
+      "body": "## 稳定性与账号交互修复\n\n- **修复登录 / 退出登录闪退**：统一将账号、设置、屏蔽与翻译缓存通知改为安全的主线程派发，彻底解决后台线程触发 `@MainActor` 监听回调导致的闪退问题；登录、退出与切换账号均可就地生效，无需重启 App。\n- **修复手机版已登录态点击添加账号 / 登录瞬间收起**：将手机端账号切换弹窗的登录跳转延后至 `.sheet` 收起完成，并补齐转场就绪防护，避免登录页随账号弹窗一并关闭。\n\n## 未登录引导与布局优化\n\n- **排行榜未登录提示登录**：未登录状态下直接展示与速览页一致的居中登录引导（`登录后查看排行榜` + 液态玻璃 `登录 Pixiv` 按钮），不再出现加载错误提示。\n- **首页顶部建议登录小卡片**：未登录状态下在首页顶部展示紧凑原生建议登录卡片，登录后自动隐藏。\n- **「更多」页登录入口上移**：未登录时的登录入口移至「更多」页面顶部用户信息区域，已登录时的「退出登录」按钮保持在底部原位置。\n- **iPad 竖屏作品详情相关推荐三列**：iPad 竖屏（宽度 ≥ 600pt）查看作品详情时，相关推荐与加载骨架屏统一升级为 3 列瀑布流展示。\n\n## 全新精修液态玻璃品牌图标\n\n- 基于原版方正斜切骨架重构精密三次贝塞尔轮廓与零接缝青色玻璃折带，全面同步更新 iPhone / iPad / Mac 原生 `AppIcon.icon`（支持亮色、深色与透明色液态玻璃形态）、经典图标集、多语言 README Logo，以及应用内 OOBE 引导页、登录界面与关于页自适应亮暗色图标。\n\n## 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad。请使用自己的签名工具对未签名 IPA 签名后安装。本版本需要 iOS / iPadOS 27 及以上系统。可用 `PixAP-iOS.sha256` 验证下载。\n",
+      "ipas": [
+        {
+          "name": "PixAP-iOS.ipa",
+          "size": 11984687,
+          "url": "https://github.com/Duke486/PixAP/releases/download/v2.2.1/PixAP-iOS.ipa",
+          "id": 830743979,
+          "updated_at": "2026-12-04T06:04:47Z",
+          "digest": "sha256:346ff2149f8c97a51bf5645d3ac67143daa22af55003a1294defc6734a522eaa",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v2.2.0",
+      "name": "PixAP 2.2.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T15:27:46Z",
+      "body": "## 100% 纯 Swift 原生重构\n\n- 彻底移除 Flutter / Dart / Rust 运行时与跨平台桥接，全面切换为纯 Swift 原生架构（`PixAPCore` + UIKit / SwiftUI），安装包体积由 24.2 MB 缩减至约 11 MB，冷启动与滑动响应显著提速。\n- 全项目悬浮分页与切换控件统一升级为单层真液态玻璃 `LiquidGlassSegmentedControl`；全页面补齐系统边缘右滑返回手势。\n- 完整补齐简体中文、繁体中文、English、日本語、한국어 5 种语言的 491 项本地化文案。\n\n## 插画、漫画、动图与性能升级\n\n- 全屏大图查看器新增真实下载进度条、三段式双击缩放（充满屏幕 → 继续放大 → 恢复适配）、当前页优先的轻量邻页预取，以及可选「大图查看漫画时向右翻页」开关与提示。\n- Ugoira 动图支持全屏直接自动播放与卡片 `GIF` 角标；修复评论数量角标上限停留在 30 的问题并支持完整翻页。\n- 落地 ImageIO 下采样、百页长漫画滑动窗口内存回收与后台缓存自动裁剪，高刷屏滚动更稳定流畅。\n\n## 全新 CoreText 小说阅读器\n\n- 基于 CoreText 按当前屏幕尺寸与字号精确分页，支持单栏与 iPad 双栏切换，彻底告别按接口分页割裂体验。\n- 新增段落级双语对照阅读模式、多款纸张主题、持久化中文字体下载、段落快捷菜单与系列下一话预载。\n- 修复 iPad 小说搜索输入框点击响应与标签网格比例，并补齐实时标签补全能力。\n\n## 智能搜索、翻译与速览体验\n\n- 搜索结果页新增单层液态玻璃收藏门槛胶囊（`全部 / 1000+ / 5000+ / 10000+`），搜索栏粘贴任意 Pixiv / Pixivision 链接立即跳转至对应作品、画师、小说或特辑页；重构多引擎以图搜图。\n- 接入 Apple 原生离线翻译框架，与自定义 AI 翻译无缝联动并在不可用时自动回退，提供 Token 用量统计与本地缓存管理。\n- 速览各分栏恢复本地磁盘快照冷启秒开水合，收藏与关注保留「公开 / 非公开」液态玻璃直达胶囊。\n\n## 全新「更多」页与设置体系\n\n- 漫画与小说升级为「更多」页顶部并排大方块入口，去除「更多」与「偏好设置」重复项并全面精简设置文案。\n- 新增完整设置备份导出 / 导入，以及应用内检查更新对比（支持「跳过此版本」）。\n\n## 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad。请使用自己的签名工具对未签名 IPA 签名后安装。本版本需要 iOS / iPadOS 27 及以上系统。可用 `PixAP-iOS.sha256` 验证下载。\n",
+      "ipas": [
+        {
+          "name": "PixAP-iOS.ipa",
+          "size": 11232267,
+          "url": "https://github.com/Duke486/PixAP/releases/download/v2.2.0/PixAP-iOS.ipa",
+          "id": 827776821,
+          "updated_at": "2026-12-03T15:27:44Z",
+          "digest": "sha256:9c702fe443110916041fb70e98f97b44575a1fd4dcb848383cd2d2f1f9d24b35",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v2.0.0",
+      "name": "PixAP 2.0.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T17:03:29Z",
+      "body": "## 全新 Apple 原生 Liquid Glass 架构\n\n- 核心界面全面切换为原生 Swift / UIKit / SwiftUI 实现并消除主链路 Material 残留：落地 iPhone 原生底部液态玻璃标签栏、iPad 原生侧边栏与全局导航壳层。\n- 首页推荐、排行榜（含原生日期选择器）、搜索主页（含原生 SauceNAO 选图菜单）、速览液态玻璃工具栏、历史记录及「更多」偏好设置全面原生化。\n\n## 作品浏览、画师主页与专题体验\n\n- 全新原生作品详情、图集翻页、缩放查看器与一镜到底缩放转场；iPad 新增纵向居中环境光（Ambient Mode）、三阶段渐进加载管线，以及底边贴合的 520pt 液态玻璃评论面板（支持列表顶部下拉缩放关闭）。\n- 全新原生画师主页支持左边缘滑返与实时透出转场；完整支持 Pixivision 合集与访谈文章的原生解析与编辑部风格阅读体验。\n- 将 NSFW 粒子遮罩重写为预烘焙周期性 Voronoi GPU 平铺渲染与更快的高斯模糊，并与缩放转场容器无缝衔接。\n\n## 纯 Swift AI 翻译与体验优化\n\n- 内置纯 Swift AI 翻译引擎（OpenAI 兼容接口、Keychain 安全存储、SQLite 本地缓存与渐进显现动画），优化作品简介翻译的误拒重试逻辑并提升历史记录翻译速度。\n- 修复搜索结果页相关作品加载与分页问题，稳定瀑布流卡片排序并清理部分跨平台历史残留。\n\n## 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad。请使用自己的签名工具对未签名 IPA 签名后安装。本版本需要 iOS / iPadOS 27 及以上系统。可用 `PixAP-iOS.sha256` 验证下载。\n",
+      "ipas": [
+        {
+          "name": "PixAP-iOS.ipa",
+          "size": 24217146,
+          "url": "https://github.com/Duke486/PixAP/releases/download/v2.0.0/PixAP-iOS.ipa",
+          "id": 823228409,
+          "updated_at": "2026-12-02T17:03:27Z",
+          "digest": "sha256:15d13f1bf2c060a8cea22e7af25e4f08d7cda2475da1d0544484fc78265b427d",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.9.92",
+      "name": "PixAP 1.9.92",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-28",
+      "published_at": "2026-11-28T16:34:04Z",
+      "body": "## 作品浏览\n\n- 优化作品详情的边缘返回手势与缩放预览操作。推荐作品连续翻页时会接入后续加载的内容。\n- 新增作品操作菜单，集中提供多图保存、复制、分享、屏蔽与举报。重新布局评论面板和回复列表。\n- 改进动图播放，搜索结果新增「预估热度」排序。\n\n## 导航与设置\n\n- 调整更多页面、账号选择、画质设置与数据导出的布局，统一部分弹层与表单的玻璃控件。\n- 改善排行榜日期选择、漫画推荐与 iPad 作品操作。更新小组件与多语言文案。\n- 刷新登录令牌时的重试日志已脱敏。\n\n## 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad。请使用自己的签名工具对未签名 IPA 签名后安装。原生 Liquid Glass 需要 iOS 或 iPadOS 26 及以上。可用 `PixAP-iOS.sha256` 验证下载。\n",
+      "ipas": [
+        {
+          "name": "PixAP-iOS.ipa",
+          "size": 22816375,
+          "url": "https://github.com/Duke486/PixAP/releases/download/v1.9.92/PixAP-iOS.ipa",
+          "id": 805228621,
+          "updated_at": "2026-11-28T16:33:57Z",
+          "digest": "sha256:09dfff8f0c44915cf1f902cfcab3ce51d1033c80fab8514a8960bbc2bfe5db4f",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.9.91",
+      "name": "PixAP 1.9.91",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-25",
+      "published_at": "2026-11-25T14:05:30Z",
+      "body": "## 界面更新\n\n- iPhone 和 iPad 的一级页面共用缓慢流动的 Pixiv 蓝光。开启系统的「减弱动态效果」时，光晕保持静止。\n- iPad 首页的推荐作者区域改用透明背景。搜索框聚焦时，背景暗化覆盖左侧栏所在区域。\n- README 新增九张界面海报、光感卡片与悬浮玻璃的设计说明，以及英文、日文和韩文版。\n\n## 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad。此包未签名，请使用自己的签名工具后安装。原生 Liquid Glass 需要 iOS 或 iPadOS 26 及以上。可用 `PixAP-iOS.sha256` 验证下载。\n\n[查看项目说明与海报](https://github.com/Duke486/PixAP#readme)\n",
+      "ipas": [
+        {
+          "name": "PixAP-iOS.ipa",
+          "size": 22815572,
+          "url": "https://github.com/Duke486/PixAP/releases/download/v1.9.91/PixAP-iOS.ipa",
+          "id": 791799513,
+          "updated_at": "2026-11-25T14:05:27Z",
+          "digest": "sha256:a5e0778ccb7684f3318f1ab7a9129798c07c945ba8409d1af34e65d22d18ad56",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.9.90-build517",
+      "name": "PixAP 1.9.90 · 构建 517",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-25",
+      "published_at": "2026-11-25T13:18:14Z",
+      "body": "## 1.9.90 · 构建 517\n\n- iPhone 和 iPad 的一级页面共享缓慢流动的 Pixiv 蓝背景。\n- iPad 首页的推荐作者区域改用透明背景。搜索框聚焦时，背景暗化延伸到侧栏区域。\n- README 加入九张 iPhone Air 和 iPad Pro 界面海报，介绍光感卡片、悬浮玻璃和各项功能入口。\n\n`PixAP-iOS.ipa` 为 iPhone 与 iPad 通用未签名 Release 包，请用自己的签名工具安装。`PixAP-iOS.sha256` 可用于校验下载文件。\n\n[项目简介和界面海报](https://github.com/Duke486/PixAP/blob/main/README.md)\n",
+      "ipas": [
+        {
+          "name": "PixAP-iOS.ipa",
+          "size": 22815579,
+          "url": "https://github.com/Duke486/PixAP/releases/download/v1.9.90-build517/PixAP-iOS.ipa",
+          "id": 791631846,
+          "updated_at": "2026-11-25T13:17:16Z",
+          "digest": "sha256:5122b542a44f6ac7ba8d25857ab68d39795a0276d12caa9dd05275deb49906eb",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.9.90",
+      "name": "PixAP 1.9.90 · 导航、搜索与首页体验更新",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-25",
+      "published_at": "2026-11-25T04:19:06Z",
+      "body": "## 导航与首页\n\n- iPhone 底栏以原生 SwiftUI Liquid Glass 渲染选中胶囊，跟随一级页面横滑。排行和速览仍可用各自的选择器切换子页。\n- 启动时直接进入主界面。首页先显示上次的内容，自动刷新后提供 3 秒撤销。手动下拉刷新会清除旧缓存。\n\n## 搜索与作品浏览\n\n- 搜索框聚焦后平滑移至顶部，背景变暗，建议列表延伸至键盘上方。搜索方格保留旧图，等新图解码后再淡入。\n- 作品卡片默认大图，插画详情、漫画详情和全屏查看默认原图。R18 卡片默认遮罩，遮罩与图片一同淡入。\n- 作品详情和全屏查看新增右侧边缘滑动返回开关。「启动时打开」按首页、排行、速览、搜索排序。\n\n## 安装\n\n`PixAP-iOS.ipa` 是适用于 iPhone 和 iPad 的未签名安装包，请使用自己的签名工具签名后安装。原生液态玻璃需要 iOS 或 iPadOS 26 及以上。\n\n该标签对应安装包源码，按 GPL v3 发布。感谢 PixEz Flutter 上游作者及所有贡献者。\n",
+      "ipas": [
+        {
+          "name": "PixAP-iOS.ipa",
+          "size": 22818261,
+          "url": "https://github.com/Duke486/PixAP/releases/download/v1.9.90/PixAP-iOS.ipa",
+          "id": 790021164,
+          "updated_at": "2026-11-25T04:18:11Z",
+          "digest": "sha256:5ca869cdf4e808dcc2c0cf58fe33a17df0324baf0ca3876040affbeba8ffb5d6",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.9.89",
+      "name": "PixAP 1.9.89 · 液态玻璃重设计",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-20",
+      "published_at": "2026-11-20T15:18:37Z",
+      "body": "PixAP 首次公开发布。基于 Perol_Notsfsssf 发起的 PixEz Flutter，面向 Apple 设备全面重新设计。感谢上游原作者以及所有代码、文档和翻译贡献者。\n\n- iOS / iPadOS 26 及以上使用 SwiftUI、UIKit 的原生 Liquid Glass，覆盖悬浮导航和工具栏。\n- iPad 横屏采用多列画廊、悬浮侧栏与双栏设置，并重新设计作品浏览、作者、收藏和搜索界面。\n- 关于页可直接打开 PixAP 仓库与 PixEz Flutter 上游项目。\n\n下载 `PixAP-iOS.ipa`。这是 iPhone 与 iPad 通用的未签名安装包，请用自己的签名工具签名后安装。此标签对应安装包源码，按 GPL v3 发布。\n",
+      "ipas": [
+        {
+          "name": "PixAP-iOS.ipa",
+          "size": 23100557,
+          "url": "https://github.com/Duke486/PixAP/releases/download/v1.9.89/PixAP-iOS.ipa",
+          "id": 772287213,
+          "updated_at": "2026-11-20T15:18:36Z",
+          "digest": "sha256:a889d299e2fa6a7b67fa6675921961647c90a4c59217d08c9f66ee1263e8e4ac",
+          "state": "uploaded"
+        }
+      ]
+    }
   ]
 }

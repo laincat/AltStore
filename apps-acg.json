@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source.acg",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "ACG 与视频",
-  "description": "收录 45 款 iOS 应用，涵盖动画、漫画、轻小说、游戏、模拟器与视频应用。",
+  "description": "收录 46 款 iOS 应用，涵盖动画、漫画、轻小说、游戏、模拟器与视频应用。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -1845,6 +1845,63 @@
       ]
     },
     {
+      "name": "PixAP",
+      "bundleIdentifier": "com.duke486.pixez.ipad",
+      "developerName": "Duke486",
+      "subtitle": "插画 · 上游 Duke486",
+      "localizedDescription": "纯 Swift 编写的原生 Pixiv 客户端，支持插画、漫画、动图、轻小说双语阅读与 Pixivision 专栏。\n\n开源协议：GPL-3.0　·　上游项目：https://github.com/Duke486/PixAP\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://raw.githubusercontent.com/Duke486/PixAP/main/docs/posters/pixap-logo.png",
+      "tintColor": "#F26D9C",
+      "category": "books",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2.3.5",
+              "date": "2026-12-07",
+              "publishedAt": "2026-12-07T15:57:58Z",
+              "buildVersion": "567",
+              "buildNumber": "567",
+              "localizedDescription": "> SideStore / AltStore / Feather / appdb 订阅源\n> https://raw.githubusercontent.com/Duke486/PixAP/refs/heads/sidestore/sidestore.json\n更新内容\n\n- 优化小说翻页稳定性与已译章节缓存，改善特辑正文翻译体验。\n- 修复大图手势关闭、评论区键盘适配、iPad 布局间距与统计页切后台锁定问题。\n- 补全登录、历史、下载与设置页多语言文案，统一液态玻璃外观切换与外链图标。\n- 用户可以选择参与完全匿名地将用户总数+1\n安装\n\nPixAP-iOS.ipa 适用于 iPhone 和 iPad，需 iOS / iPadOS 26.0 及以上，签名后安装；可用 PixAP-iOS.sha256 校验文件。",
+              "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v2.3.5/PixAP-iOS.ipa",
+              "size": 14114656,
+              "minOSVersion": "26.0",
+              "releaseTag": "v2.3.5",
+              "source": "https://github.com/Duke486/PixAP/releases/tag/v2.3.5"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "2.3.5",
+          "date": "2026-12-07",
+          "publishedAt": "2026-12-07T15:57:58Z",
+          "buildVersion": "567",
+          "buildNumber": "567",
+          "localizedDescription": "> SideStore / AltStore / Feather / appdb 订阅源\n> https://raw.githubusercontent.com/Duke486/PixAP/refs/heads/sidestore/sidestore.json\n更新内容\n\n- 优化小说翻页稳定性与已译章节缓存，改善特辑正文翻译体验。\n- 修复大图手势关闭、评论区键盘适配、iPad 布局间距与统计页切后台锁定问题。\n- 补全登录、历史、下载与设置页多语言文案，统一液态玻璃外观切换与外链图标。\n- 用户可以选择参与完全匿名地将用户总数+1\n安装\n\nPixAP-iOS.ipa 适用于 iPhone 和 iPad，需 iOS / iPadOS 26.0 及以上，签名后安装；可用 PixAP-iOS.sha256 校验文件。",
+          "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v2.3.5/PixAP-iOS.ipa",
+          "size": 14114656,
+          "minOSVersion": "26.0",
+          "releaseTag": "v2.3.5",
+          "source": "https://github.com/Duke486/PixAP/releases/tag/v2.3.5"
+        }
+      ],
+      "version": "2.3.5",
+      "versionDate": "2026-12-07",
+      "versionDescription": "> SideStore / AltStore / Feather / appdb 订阅源\n> https://raw.githubusercontent.com/Duke486/PixAP/refs/heads/sidestore/sidestore.json\n更新内容\n\n- 优化小说翻页稳定性与已译章节缓存，改善特辑正文翻译体验。\n- 修复大图手势关闭、评论区键盘适配、iPad 布局间距与统计页切后台锁定问题。\n- 补全登录、历史、下载与设置页多语言文案，统一液态玻璃外观切换与外链图标。\n- 用户可以选择参与完全匿名地将用户总数+1\n安装\n\nPixAP-iOS.ipa 适用于 iPhone 和 iPad，需 iOS / iPadOS 26.0 及以上，签名后安装；可用 PixAP-iOS.sha256 校验文件。",
+      "downloadURL": "https://github.com/Duke486/PixAP/releases/download/v2.3.5/PixAP-iOS.ipa",
+      "size": 14114656,
+      "minOSVersion": "26.0",
+      "installNotes": "第三方 Pixiv 客户端：需 iOS / iPadOS 26.0 或更高版本。Bundle ID com.duke486.pixez.ipad 与上游一致，若设备上已装同 ID 应用会互相覆盖。",
+      "installNotesSource": "https://github.com/Duke486/PixAP"
+    },
+    {
       "name": "Pixiv-SwiftUI",
       "bundleIdentifier": "org.eu.eslzzyl.Pixiv-SwiftUI",
       "developerName": "Eslzzyl",
@@ -2675,7 +2732,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-acg",
-      "caption": "ACG 与视频源收录 45 款 iOS 应用。",
+      "caption": "ACG 与视频源收录 46 款 iOS 应用。",
       "date": "2026-12-08",
       "tintColor": "#7C5CFF",
       "notify": false

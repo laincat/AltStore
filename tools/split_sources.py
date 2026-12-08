@@ -14,7 +14,7 @@ ACG_AND_VIDEO = frozenset({
     "Aidoku", "AniBaka", "AniCh", "AnimeFlow", "Animeko", "AvPlay", "Breeze",
     "EhPanda", "HentaiPark", "HGhubX", "INSAV", "Kazumi", "Kazumi-Swift",
     "LightNovelShelf", "MoviePilot", "MoviePilotLite", "Nekularity", "One",
-    "Opaline", "PicaComic", "PicaX", "PiliPlus", "Pixiv-SwiftUI", "SceneBox",
+    "Opaline", "PicaComic", "PicaX", "PiliPlus", "PixAP", "Pixiv-SwiftUI", "SceneBox",
     "Tsumiru", "Venera Prime", "Venera-SSR", "VeneraNext", "VeneraX",
     "YouProEXTRA", "真果鉴",
     # Games, game emulators and game launchers.
