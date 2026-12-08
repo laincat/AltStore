@@ -357,6 +357,28 @@ BASE_APPS = [
         ),
     },
     {
+        "repo": "huami1314/WCLab",
+        "asset": lambda n: n.startswith("WCLab_") and n.endswith(".ipa"),
+        "name": "微信实验室",
+        "developerName": "huami",
+        "subtitle": "微信灰度实验开关",
+        "category": "utilities",
+        "tintColor": "#07C160",
+        "icon": "Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+        "installNotes": (
+            "重签用的证书和描述文件必须提供至少一个可用的 App Group；签名工具改写 Group 时，"
+            "在「关于 → App Group」里手动指定。写入前先彻底退出微信，写完再启动，"
+            "否则微信可能把内存里的实验表写回去。TrollStore 用户可直接导入 .tipa。"
+        ),
+        "installNotesSource": "https://github.com/huami1314/WCLab#兼容性",
+        "description": (
+            "在 iPhone 上开关微信的灰度实验：不注入、不重签微信，也不需要越狱，改的是微信本地的实验缓存。"
+            "支持精选实验分类开关、远程清单同步、灰度配置导入导出、键值查看与还原、备份（最多 15 份）、"
+            "热更新管理，以及多开与多账号批量写入。\n\n"
+            "开源协议：GPL-3.0　·　项目主页：https://github.com/huami1314/WCLab"
+        ),
+    },
+    {
         "repo": "ios151/One-releases",
         "asset": lambda n: n == "One-unsigned.ipa",
         "name": "One",
