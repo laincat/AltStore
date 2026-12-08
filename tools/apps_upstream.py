@@ -594,6 +594,24 @@ UPSTREAM_APPS = [
         ),
     },
     {
+        "bundleIdentifier": 'com.duke486.pixez.ipad',
+        "repo": 'Duke486/PixAP',
+        "asset": lambda n: re.match('^PixAP\\-iOS\\.ipa$', n) is not None,
+        "name": 'PixAP',
+        "developerName": 'Duke486',
+        "subtitle": '插画 · 上游 Duke486',
+        "category": 'books',
+        "tintColor": '#F26D9C',
+        "iconURL": 'https://raw.githubusercontent.com/Duke486/PixAP/main/docs/posters/pixap-logo.png',
+        "installNotes": '第三方 Pixiv 客户端：需 iOS / iPadOS 26.0 或更高版本。Bundle ID com.duke486.pixez.ipad 与上游一致，若设备上已装同 ID 应用会互相覆盖。',
+        "installNotesSource": 'https://github.com/Duke486/PixAP',
+        "description": (
+            '纯 Swift 编写的原生 Pixiv 客户端，支持插画、漫画、动图、轻小说双语阅读与 Pixivision 专栏。'
+            "\n\n开源协议：GPL-3.0　·　上游项目：https://github.com/Duke486/PixAP"
+            "\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。"
+        ),
+    },
+    {
         "bundleIdentifier": 'org.eu.eslzzyl.Pixiv-SwiftUI',
         "repo": 'Eslzzyl/Pixiv-SwiftUI',
         "asset": lambda n: re.match('^Pixiv\\-SwiftUI\\.ipa$', n) is not None,
