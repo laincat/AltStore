@@ -185,8 +185,10 @@ jobs:
             # 状态，日志里却只有一句「上游无新版本」，看不出是三份更新没进源。
             age=$(( ( $(date -u +%s) - $(git log -1 --format=%ct -- apps.json) ) / 60 ))
             echo "apps.json 本次未变；源最后更新于 ${age} 分钟前"
+            # 陈旧告警只留末尾那个「源新鲜度自检」一条（唯一权威点）：同一条件打两条
+            # warning 会互相稀释，warn 多了人就麻木了。这里只留普通日志。
             if [ "$age" -ge 90 ]; then
-              echo "::warning::apps.json 未变且已陈旧 ${age} 分钟 —— 上游确实没有新版，或上一次 repository_dispatch 没有真正跑起来"
+              echo "本轮未变，source 已陈旧 ${age} 分钟 —— 告警见末尾「源新鲜度自检」"
             fi
             echo "stale_minutes=$age" >> "$GITHUB_OUTPUT"
             echo "changed=false" >> "$GITHUB_OUTPUT"
