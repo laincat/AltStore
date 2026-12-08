@@ -5,6 +5,11 @@
 
 <!-- changelog:begin -->
 
+## 2026-12-08 17:07 (UTC+8)
+
+- **ARMSX2 Nightly** 2.6.1-nightly.20261205.1714 → 2.6.1-nightly.20261208.0830
+
+
 ## 2026-12-08 16:55 (UTC+8)
 
 - 新增 **Provenance** 3.3.0

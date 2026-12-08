@@ -23,7 +23,7 @@
 | AnimeFlow | 2.7.1 | 无 | 无预发布 |
 | Animeko | 6.4.1 | v6.4.0-beta02 (2026-10-22) | 收录（nightly 轨道） |
 | Apollo for Reddit - GLASS | 4.2.0 | login-fix-375-test (2026-06-05) | 不收：未启用 nightly 轨道 |
-| ARMSX2 Nightly | 2.6.1-nightly.20261205.1714 | nightly-20261205 (2026-12-05) | 以预览版作为稳定版 |
+| ARMSX2 Nightly | 2.6.1-nightly.20261208.0830 | nightly-20261208 (2026-12-08) | 以预览版作为稳定版 |
 | ARMSX3 | 0.0.5 | ios-0.0.3 (2026-11-17) | 以预览版作为稳定版 |
 | Asspp | 4.2.0 | 无 | 无预发布 |
 | AvPlay | 2.3.2 | 无 | 无预发布 |
