@@ -36,7 +36,7 @@
 | ARMSX3 | `com.armsx3.ARMSX3` | 0.0.5 | iOS 17.4+ | 无 | [ARMSX2/ARMSX3](https://github.com/ARMSX2/ARMSX3) |
 | Asspp | `wiki.qaq.Asspp` | 4.2.0 | iOS 17.0+ | 无 | [Lakr233/Asspp](https://github.com/Lakr233/Asspp) |
 | AvPlay | `com.javdb.avplay2` | 2.3.2 | iOS 15.3+ | 无 | [javrocket.top](https://javrocket.top) |
-| BCD | `com.thebcd69.bcd` | 0.1.1000 | iOS 18.0+ | 无 | [thebcd69/bcd-games](https://github.com/thebcd69/bcd-games) |
+| BCD | `com.thebcd69.bcd` | 0.1.1005 | iOS 18.0+ | 无 | [thebcd69/bcd-games](https://github.com/thebcd69/bcd-games) |
 | Breeze | `com.zephyr.breeze` | 3.1.3 | iOS 15.0+ | 无 | [breeze-project-org/Breeze](https://github.com/breeze-project-org/Breeze) |
 | Camlo | `com.kianuni.Camlo` | 1.3.4 | iOS 26.0+ | 无 | [Kianuni/Camlo](https://github.com/Kianuni/Camlo) |
 | DLiPA | `com.ahmedbafkir.dlipa` | 1.4 | iOS 13.0+ | 无 | [AhmedBafkir/DLiPA](https://github.com/AhmedBafkir/DLiPA) |

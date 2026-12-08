@@ -11842,6 +11842,26 @@
   ],
   "thebcd69/bcd-games": [
     {
+      "tag": "v0.1.1005",
+      "name": "BCD 0.1.1005 (Beta)",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T05:15:35Z",
+      "body": "# BCD 0.1.1005 (Beta)\n\nBCD 0.1.1005 brings opt-in single-pass **Native Metal Post-FX + `.cube` 3D LUT** color grading across Direct3D, OpenGL/Zink and Vulkan, real **Steam achievement icons**, **1 GiB / 4 GiB streaming local mod imports** for texture mods, a clearer **Performance HUD battery percentage (`Batt XX%`)**, fast permanent folder deletion inside `drive_c`, customizable Windows Desktop entries, smoother Steam downloads, iOS 27 external display support, and engine, Auto-Tune and recommended-settings fixes based on 0.1.1000 beta reports.\n\n## Visual effects, Achievements, Mods & HUD\n\n- **Native Metal Post-FX + `.cube` 3D LUT (opt-in, zero GPU cost when Off).**\n  - Single-pass Metal shader (**Settings › Graphics › Visual effects (Post-FX)**, game page **Display**, and live **in-game menu › Display**): **FXAA**, **CAS sharpening** (5-tap), soft **Bloom**, **Brightness / Contrast / Gamma**, **Vibrance**, hardware trilinear Adobe **`.cube` 3D LUT** (`2³`–`65³`), **CRT** scanlines/curvature, and **Vignette**, with built-in **Off / Crisp / Vivid / Cinema / CRT Retro / Noir / Custom** presets.\n  - Works across **Direct3D 9/10/11/12** (DXMT), **OpenGL (Zink / GLES)**, and all **Vulkan** backends (**MoltenVK**, **MoltenVK-patched**, and **KosmicKrisp** on Metal 4). Runs *after* upscalers (**MetalFX Spatial**, **Lossless Scaling**) and frame generators (**MetalFX FrameGen**, **VideoToolbox Frame Interpolation**, **Lossless Scaling FrameGen**) and stays completely off with zero extra Metal passes whenever presets/effects are disabled.\n- **Steam achievement icons.** Achievement lists now load each achievement's actual Steam icon (upgraded to HTTPS with CDN fallback and bounded disk thumbnail caching) instead of falling back to the generic medal placeholder.\n- **Streaming local mod imports (up to 1 GiB/file & 4 GiB/mod).** Removed the 32 MiB in-memory cap on local mod imports via streaming disk staging and ZIP64 support (`1 GiB` per file, `4 GiB` per mod / ZIP, `16,384` en",
+      "ipas": [
+        {
+          "name": "BCD.ipa",
+          "size": 239422382,
+          "url": "https://github.com/thebcd69/bcd-games/releases/download/v0.1.1005/BCD.ipa",
+          "id": 848844470,
+          "updated_at": "2026-12-08T05:14:25Z",
+          "digest": "sha256:cc0ce6fb9a6a4d4d858558600d9446e6affdf9b403c3d72adc2244503de68880",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.1.1000",
       "name": "BCD 0.1.1000 (Beta)",
       "pre": false,
