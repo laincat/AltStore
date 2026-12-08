@@ -799,7 +799,7 @@
       "developerName": "drdon1234",
       "subtitle": "成人内容聚合客户端（18+）",
       "localizedDescription": "本子、里番、JAV、写真、视频、小说与游戏的聚合客户端，跨站检索，阅读、观看与收藏统一管理。仅限成年人在当地法律允许的范围内使用；内容来自第三方站点，本应用不托管原站内容。IPA 为未签名包，需自行签名安装；覆盖安装应保持 Bundle ID 与签名身份。\n\n开源协议：AGPL-3.0　·　项目主页：https://github.com/twobirdsfly/Hentai-Park",
-      "iconURL": "https://github.com/twobirdsfly.png?size=460",
+      "iconURL": "https://raw.githubusercontent.com/twobirdsfly/Hentai-Park/v0.15.6/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "tintColor": "#C96442",
       "category": "entertainment",
       "appPermissions": {
@@ -811,41 +811,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "0.16.1",
-              "date": "2026-12-07",
-              "publishedAt": "2026-12-07T17:03:44Z",
-              "buildVersion": "90",
-              "buildNumber": "90",
-              "localizedDescription": "中文\n新功能\n\n- 每个站点都可以单独设置 User-Agent、添加 HTTPS 请求头和手动导入 Cookie。\n修复\n\n- 修复 iOS 打开 91 视频等站点时，完成原站验证后仍无法重新读取内容的问题。\n- 修复 SWAG 短视频在原生播放器中可能一直停在首帧或无法起播的问题。\nEnglish\nNew\n\n- Each site now has settings for a custom User-Agent, HTTPS request headers, and manual cookie import.\nFixes\n\n- Fixed an issue on iOS where content from sites such as 91porn could still fail to load after completing site verification.\n- Fixed SWAG short videos getting stuck on the first frame or failing to start in the native player.",
-              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.16.1/HentaiPark-0.16.1-90-ios-arm64-unsigned.ipa",
-              "size": 15545295,
+              "version": "0.15.6",
+              "date": "2026-12-05",
+              "publishedAt": "2026-12-05T19:42:57Z",
+              "buildVersion": "87",
+              "buildNumber": "87",
+              "localizedDescription": "中文\r\n新功能\r\n- Android 可以从 Pornhub 作者页按原站顺序播放全部视频，也可以从书架继续上次的队列和进度。无痕播放时，队列位置仅保留在当前会话中。\r\n修复\r\n- 修复查看开源许可证后界面意外变成英文的问题。跟随系统语言时，世界书术语也会随语言切换。\r\n- 修复应用检查更新时提示“软件版本信息无效”的问题。\r\n- 修复 Windows 上部分 AI 短剧无法获取播放地址，以及站点请求失败时看不到原始错误提示的问题。\r\n- 修复 Windows 打开站点后关闭窗口可能卡在“应用正在关闭”的问题。\r\n- Windows 快捷方式、任务栏、标题栏和安装程序现在显示应用图标。\r\n插件更新\r\n- Pornhub 0.0.14 支持逐页浏览作者的完整视频列表。\r\n注意事项\r\n- 如果旧版应用提示“软件版本信息无效”，请从本次 GitHub 发布页下载适合设备的安装包并覆盖安装。\r\nEnglish\r\nNew\r\n- On Android, play all videos from a Pornhub creator in their original order, or resume the queue and playback position from your library. In incognito mode, your queue position is kept only for the current session.\r\nFixes\r\n- Opening the license page no longer switches the interface to…",
+              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.6/HentaiPark-0.15.6-87-ios-arm64-unsigned.ipa",
+              "size": 18053575,
               "minOSVersion": "15.0",
-              "releaseTag": "v0.16.1",
-              "source": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.16.1"
+              "releaseTag": "v0.15.6",
+              "source": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.6"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "0.16.1",
-          "date": "2026-12-07",
-          "publishedAt": "2026-12-07T17:03:44Z",
-          "buildVersion": "90",
-          "buildNumber": "90",
-          "localizedDescription": "中文\n新功能\n\n- 每个站点都可以单独设置 User-Agent、添加 HTTPS 请求头和手动导入 Cookie。\n修复\n\n- 修复 iOS 打开 91 视频等站点时，完成原站验证后仍无法重新读取内容的问题。\n- 修复 SWAG 短视频在原生播放器中可能一直停在首帧或无法起播的问题。\nEnglish\nNew\n\n- Each site now has settings for a custom User-Agent, HTTPS request headers, and manual cookie import.\nFixes\n\n- Fixed an issue on iOS where content from sites such as 91porn could still fail to load after completing site verification.\n- Fixed SWAG short videos getting stuck on the first frame or failing to start in the native player.",
-          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.16.1/HentaiPark-0.16.1-90-ios-arm64-unsigned.ipa",
-          "size": 15545295,
+          "version": "0.15.6",
+          "date": "2026-12-05",
+          "publishedAt": "2026-12-05T19:42:57Z",
+          "buildVersion": "87",
+          "buildNumber": "87",
+          "localizedDescription": "中文\r\n新功能\r\n- Android 可以从 Pornhub 作者页按原站顺序播放全部视频，也可以从书架继续上次的队列和进度。无痕播放时，队列位置仅保留在当前会话中。\r\n修复\r\n- 修复查看开源许可证后界面意外变成英文的问题。跟随系统语言时，世界书术语也会随语言切换。\r\n- 修复应用检查更新时提示“软件版本信息无效”的问题。\r\n- 修复 Windows 上部分 AI 短剧无法获取播放地址，以及站点请求失败时看不到原始错误提示的问题。\r\n- 修复 Windows 打开站点后关闭窗口可能卡在“应用正在关闭”的问题。\r\n- Windows 快捷方式、任务栏、标题栏和安装程序现在显示应用图标。\r\n插件更新\r\n- Pornhub 0.0.14 支持逐页浏览作者的完整视频列表。\r\n注意事项\r\n- 如果旧版应用提示“软件版本信息无效”，请从本次 GitHub 发布页下载适合设备的安装包并覆盖安装。\r\nEnglish\r\nNew\r\n- On Android, play all videos from a Pornhub creator in their original order, or resume the queue and playback position from your library. In incognito mode, your queue position is kept only for the current session.\r\nFixes\r\n- Opening the license page no longer switches the interface to…",
+          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.6/HentaiPark-0.15.6-87-ios-arm64-unsigned.ipa",
+          "size": 18053575,
           "minOSVersion": "15.0",
-          "releaseTag": "v0.16.1",
-          "source": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.16.1"
+          "releaseTag": "v0.15.6",
+          "source": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.6"
         }
       ],
-      "version": "0.16.1",
-      "versionDate": "2026-12-07",
-      "versionDescription": "中文\n新功能\n\n- 每个站点都可以单独设置 User-Agent、添加 HTTPS 请求头和手动导入 Cookie。\n修复\n\n- 修复 iOS 打开 91 视频等站点时，完成原站验证后仍无法重新读取内容的问题。\n- 修复 SWAG 短视频在原生播放器中可能一直停在首帧或无法起播的问题。\nEnglish\nNew\n\n- Each site now has settings for a custom User-Agent, HTTPS request headers, and manual cookie import.\nFixes\n\n- Fixed an issue on iOS where content from sites such as 91porn could still fail to load after completing site verification.\n- Fixed SWAG short videos getting stuck on the first frame or failing to start in the native player.",
-      "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.16.1/HentaiPark-0.16.1-90-ios-arm64-unsigned.ipa",
-      "size": 15545295,
+      "version": "0.15.6",
+      "versionDate": "2026-12-05",
+      "versionDescription": "中文\r\n新功能\r\n- Android 可以从 Pornhub 作者页按原站顺序播放全部视频，也可以从书架继续上次的队列和进度。无痕播放时，队列位置仅保留在当前会话中。\r\n修复\r\n- 修复查看开源许可证后界面意外变成英文的问题。跟随系统语言时，世界书术语也会随语言切换。\r\n- 修复应用检查更新时提示“软件版本信息无效”的问题。\r\n- 修复 Windows 上部分 AI 短剧无法获取播放地址，以及站点请求失败时看不到原始错误提示的问题。\r\n- 修复 Windows 打开站点后关闭窗口可能卡在“应用正在关闭”的问题。\r\n- Windows 快捷方式、任务栏、标题栏和安装程序现在显示应用图标。\r\n插件更新\r\n- Pornhub 0.0.14 支持逐页浏览作者的完整视频列表。\r\n注意事项\r\n- 如果旧版应用提示“软件版本信息无效”，请从本次 GitHub 发布页下载适合设备的安装包并覆盖安装。\r\nEnglish\r\nNew\r\n- On Android, play all videos from a Pornhub creator in their original order, or resume the queue and playback position from your library. In incognito mode, your queue position is kept only for the current session.\r\nFixes\r\n- Opening the license page no longer switches the interface to…",
+      "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.6/HentaiPark-0.15.6-87-ios-arm64-unsigned.ipa",
+      "size": 18053575,
       "minOSVersion": "15.0"
     },
     {

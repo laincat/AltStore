@@ -63,7 +63,7 @@
 | Feather | `thewonderofyou.Feather` | 2.9.0 | iOS 16.0+ | 无 | [claration/feather](https://github.com/claration/feather) |
 | GestaltEdit | `me.ssus.gestaltedit` | 2.3.1 | iOS 26.0+ | 无 | [frs0n/GestaltEdit](https://github.com/frs0n/GestaltEdit) |
 | GestaltX | `com.huami.gestultx` | 1.1.1 | iOS 26.0+ | 无 | [huami1314/GestaltX](https://github.com/huami1314/GestaltX) |
-| HentaiPark | `com.hentaipark.hentaiPark` | 0.16.1 | iOS 15.0+ | 无 | [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) |
+| HentaiPark | `com.hentaipark.hentaiPark` | 0.15.6 | iOS 15.0+ | 无 | [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) |
 | HermesEnabler | `com.example.HermesEnabler` | 1.0 | iOS 17.0+ | 无 | [pookjw/HermesEnabler](https://github.com/pookjw/HermesEnabler) |
 | HGhubX | `com.hghubx.app` | 3.6.5 | iOS 15.0+ | 无 | [zxsos/HGhubX](https://github.com/zxsos/HGhubX) |
 | Husk | `com.husk.app` | 3.4 | iOS 15.5+ | 无 | [Leviidev/Husk](https://github.com/Leviidev/Husk) |
