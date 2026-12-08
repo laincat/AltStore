@@ -89,8 +89,9 @@ Action 已固定到完整 commit SHA（保留版本注释）；Dependabot 每日
 
 ```
 issue（opened / labeled，且带 收录请求）
-  → 解析正文（应用名称 / 上游仓库 / Bundle ID / IPA 匹配规则 / 最低系统 / 图标 / 分类 / 简介）
+  → 解析正文（必填：应用名称 / 上游仓库 / Bundle ID / 分类 / 简介；可选：IPA 匹配规则 / 最低系统 / 图标）
   → 严校验：owner/repo 正则、地址必须 https、Bundle ID 形态、正则必须能编译且只指向 .ipa
+  → 缺必填项、分类无法识别、或没有可用 .ipa 资产：只评论 + 待补充信息，issue 保持 open
   → 核对上游 Release 里真的有匹配的 .ipa 资产
   → 写进 tools/apps_upstream.py（正文提到 apps-acg.json 时同时加进 split_sources.py 的 ACG_AND_VIDEO）
   → 完整门禁：build_source --refresh → verify_source --min-apps auto → split_sources → render_docs
@@ -102,6 +103,7 @@ issue（opened / labeled，且带 收录请求）
 ### 门禁为什么是 label
 
 * 没打 label 的 issue **不会**被读、被改、被评论；模板也故意不自动加这个 label，否则任何人都能让流水线往默认分支写提交。
+* 分类与简介是必填项：缺了不会静默落到 `utilities`，也不会拿一句话凑描述 —— 分类决定进哪份订阅，猜错比让人补一次更贵。
 * 触发事件限定 `opened` / `labeled`，且 `labeled` 只认「加上的正好是 `收录请求`」。脚本自己加的 `待补充信息` / `已收录` / `自动收录失败`、以及它自己的评论，都不会再喊起流水线。
 * 同一个 issue 用 `concurrency` 串行，不同 issue 互不阻塞。
 
@@ -109,7 +111,7 @@ issue（opened / labeled，且带 收录请求）
 
 | label | 脚本做了什么 | 人做什么 |
 |---|---|---|
-| `待补充信息` | 只评论缺什么/哪里不合法，issue 保持 open，工作树没动 | 补齐正文，重新加一次 `收录请求` |
+| `待补充信息` | 只评论缺什么/哪里不合法（缺分类或简介、分类无法识别也走这里），issue 保持 open，工作树没动 | 补齐正文，重新加一次 `收录请求` |
 | `自动收录失败` | 已回滚，评论失败步骤与输出尾部 | 按摘要修 issue 正文（多数是 Bundle ID 或 IPA 规则写错），重新加 label |
 | `已收录` | 已推送到 `main` 并关闭 issue | 无需操作；想调分类/副标题/主题色就再提一个小 PR |
 
@@ -136,6 +138,8 @@ python tools/auto_intake.py --body-file /tmp/issue.md --dry-run --force-new
 # 需要时再核对上游资产（要 GH_TOKEN）
 python tools/auto_intake.py --issue-number 7 --dry-run --check-assets
 ```
+
+`tests/fixtures/issue7.md` 是 #7 的真实正文（当时没写分类/简介），`tests/test_auto_intake.py` 里同时覆盖「原样 → 需要补充」与「补齐后 → 正常生成」两条路径。
 
 `--dry-run` 的对照输出里，`✗` 是关键字段差异（Bundle ID / repo / 名称 / 图标 / asset 行为），必须为空；`~` 是 `category`、`subtitle`、`tintColor`、`description` 这些脚本给的默认值，维护者可以按喜好微调。
 

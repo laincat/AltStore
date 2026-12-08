@@ -28,7 +28,7 @@ python tools/build_source.py --refresh       # 重新抓 Release 列表
 python tools/build_source.py --reprobe       # 连 IPA 元数据也重探（一般不需要）
 python tools/build_source.py --versions 4    # 稳定版轨道最多保留 4 个排在前面的 Release，另保留兼容版
 
-python tools/auto_intake.py --body-file /tmp/issue.md --dry-run --offline   # 收录请求：只看会生成什么
+python tools/auto_intake.py --body-file /tmp/issue.md --dry-run --offline   # 收录请求：只看会生成什么（分类/简介必填，缺了只会提示补）
 python tools/auto_intake.py --body-file /tmp/issue.md --dry-run --force-new # 已收录的仓库也生成一遍并对照
 python tools/auto_intake.py --ensure-labels                                 # 建好四个 label（要 GH_TOKEN）
 ```
@@ -59,4 +59,5 @@ python -m unittest discover -s .github/scripts
 ```
 
 `tests/fixtures/issue7.md` 是真实收录请求（PixAP）的正文，`tests/test_auto_intake.py` 用它做基准：
-解析结果、生成条目与手工条目的关键字段对照、缺字段只评论不写盘、已收录去重、写盘幂等。
+解析结果、生成条目与手工条目的关键字段对照、缺字段（含缺分类、分类无法识别、缺简介）只评论不写盘、
+已收录去重、写盘幂等。

@@ -13,7 +13,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import auto_intake as intake  # noqa: E402
 
+# #7 的真实正文，一字不改。#7 当时没写分类/简介，现在这两项必填，所以需要
+# 「补齐后的版本」来跑通生成路径（差异由 test_issue7_needs_category_and_summary 覆盖）。
 ISSUE7 = (ROOT / "tests" / "fixtures" / "issue7.md").read_text(encoding="utf-8")
+ISSUE7_RICH = ISSUE7 + "\n- 分类：漫画\n- 简介：纯 Swift 编写的原生 Pixiv 客户端。\n"
 
 MINIMAL = "\n".join([
     "- 应用名称：Example",
@@ -22,6 +25,8 @@ MINIMAL = "\n".join([
     "- IPA 匹配规则：`^Example-[0-9.]+.ipa$`",
     "- 最低系统：iOS 17.0",
     "- 图标地址：`https://raw.githubusercontent.com/example-org/example/main/icon.png`",
+    "- 分类：工具",
+    "- 简介：一个示例应用",
 ])
 
 
@@ -44,8 +49,22 @@ class ParseTests(unittest.TestCase):
         # 「官方源参考」不是收录字段，不能被误读成上游仓库
         request = intake.build_request(fields, ISSUE7)
         self.assertEqual(request.repo, "Duke486/PixAP")
-        self.assertTrue(request.ok)
         self.assertTrue(request.acg)  # 正文提到 apps-acg.json
+
+    def test_issue7_needs_category_and_summary(self):
+        # #7 这类旧正文没写分类/简介：只要求补，不猜默认值
+        request = intake.build_request(intake.parse_fields(ISSUE7), ISSUE7)
+        self.assertFalse(request.ok)
+        self.assertTrue(any(item.startswith("分类") for item in request.missing))
+        self.assertTrue(any(item.startswith("简介") for item in request.missing))
+        self.assertEqual(request.category, "")
+        self.assertEqual(request.summary, "")
+
+    def test_issue7_with_category_and_summary_is_accepted(self):
+        request = intake.build_request(intake.parse_fields(ISSUE7_RICH), ISSUE7_RICH)
+        self.assertTrue(request.ok)
+        self.assertEqual(request.category, "books")
+        self.assertEqual(request.summary, "纯 Swift 编写的原生 Pixiv 客户端")
 
     def test_issue_form_rendering_is_parsed(self):
         # GitHub issue 表单渲染成 `### 字段名` 加值，和手写的 `字段：值` 都要认
@@ -99,7 +118,7 @@ class ParseTests(unittest.TestCase):
 
 class AssetTests(unittest.TestCase):
     def test_declared_rule_must_match_a_real_asset(self):
-        request = intake.build_request(intake.parse_fields(ISSUE7), ISSUE7)
+        request = intake.build_request(intake.parse_fields(ISSUE7_RICH), ISSUE7_RICH)
         self.assertEqual(intake.resolve_asset(request, ["PixAP-iOS.ipa"]), r"^PixAP-iOS\.ipa$")
         with self.assertRaises(ValueError):
             intake.resolve_asset(request, ["Other-1.0.ipa"])
@@ -127,7 +146,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(intake.subscription_for(ROOT, "PixAP")[1], intake.SUB_ACG)
 
     def test_generated_entry_is_equivalent_to_the_hand_made_one(self):
-        request = intake.build_request(intake.parse_fields(ISSUE7), ISSUE7)
+        request = intake.build_request(intake.parse_fields(ISSUE7_RICH), ISSUE7_RICH)
         block = intake.render_entry(request, issue=7)
         hard, soft = intake.compare_with_catalog(ROOT, block, request.repo)
         self.assertEqual(hard, [], "关键字段必须与手工收录的 PixAP 条目一致")
@@ -135,7 +154,7 @@ class CatalogTests(unittest.TestCase):
         self.assertTrue(all("↔" in line for line in soft))
 
     def test_generated_entry_tracks_the_ipa_asset(self):
-        request = intake.build_request(intake.parse_fields(ISSUE7), ISSUE7)
+        request = intake.build_request(intake.parse_fields(ISSUE7_RICH), ISSUE7_RICH)
         entry = intake.eval_entry(intake.render_entry(request, issue=7))
         self.assertTrue(entry["asset"]("PixAP-iOS.ipa"))
         for other in ("PixAP-iOS.ipa.sig", "PixAP-iOS.dmg", "PixAP-iOS", ""):
@@ -175,7 +194,7 @@ class WriteTests(unittest.TestCase):
 
     def test_duplicate_repo_is_detected_before_writing(self):
         preseeded = (self.tmp / "tools" / "apps_upstream.py").read_text(encoding="utf-8")
-        request = intake.build_request(intake.parse_fields(ISSUE7), ISSUE7)
+        request = intake.build_request(intake.parse_fields(ISSUE7_RICH), ISSUE7_RICH)
         self.assertIn("duke486/pixap", intake.catalog_entries(self.tmp))
         _exit, output = quiet(intake.run, 7, ISSUE7, root=self.tmp, dry_run=True)
         self.assertIn("已在目录里", output)
@@ -200,6 +219,26 @@ class WriteTests(unittest.TestCase):
         self.assertNotIn("已收录，谢谢", output)
         self.assertEqual((self.tmp / "tools" / "apps_upstream.py").read_text(encoding="utf-8"),
                          before)
+
+    def assert_needs_info_only(self, body):
+        before = (self.tmp / "tools" / "apps_upstream.py").read_text(encoding="utf-8")
+        _exit, output = quiet(intake.run, 11, body, root=self.tmp, dry_run=True)
+        self.assertIn(intake.LABEL_NEEDS, output)
+        self.assertNotIn("生成的条目", output)
+        self.assertEqual((self.tmp / "tools" / "apps_upstream.py").read_text(encoding="utf-8"),
+                         before)
+
+    def test_missing_category_is_blocking(self):
+        body = MINIMAL.replace("\n- 分类：工具", "")
+        self.assert_needs_info_only(body)
+
+    def test_unrecognised_category_is_blocking(self):
+        body = MINIMAL.replace("- 分类：工具", "- 分类：汽车")
+        self.assert_needs_info_only(body)
+
+    def test_missing_summary_is_blocking(self):
+        body = MINIMAL.replace("\n- 简介：一个示例应用", "")
+        self.assert_needs_info_only(body)
 
     def test_missing_info_plan_keeps_issue_open(self):
         _exit, output = quiet(intake.run, 9, "应用名称：Foo", root=self.tmp, dry_run=True)
