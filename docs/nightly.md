@@ -41,7 +41,7 @@
 | GestaltX | 1.1.1 | 无 | 无预发布 |
 | HentaiPark | 0.16.1 | 无 | 无预发布 |
 | HermesEnabler | 1.0 | 1.6.1 (2026-11-15) | 不收：未启用 nightly 轨道 |
-| HGhubX | 3.6.3 | test-pre (2026-12-07) | 不收：未启用 nightly 轨道 |
+| HGhubX | 3.6.4 | test-pre (2026-12-07) | 不收：未启用 nightly 轨道 |
 | Husk | 3.4 | 无 | 无预发布 |
 | iDeck | 0.1.3 | v0.1.3-alpha.6 (2026-11-06) | 以预览版作为稳定版 |
 | INSAV | 1.3.1 | 无 | 无预发布 |

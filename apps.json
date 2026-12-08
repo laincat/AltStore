@@ -1536,7 +1536,7 @@
       "developerName": "zxsos",
       "subtitle": "沉浸式竖屏播放",
       "localizedDescription": "第三方客户端（Rust + Tauri 2），沉浸式竖屏播放，界面采用 Fluent 设计。上游仅提供未签名的 iOS 安装包，需自行用 Apple ID 签名安装（TrollStore 可直接导入）。\n\n上游协议为 PolyForm Noncommercial 1.0.0，仅限个人学习与非商业用途，禁止商业使用。项目主页：https://github.com/zxsos/HGhubX",
-      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.6.3/src-tauri/icons/ios/AppIcon-512@2x.png",
+      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.6.4/src-tauri/icons/ios/AppIcon-512@2x.png",
       "tintColor": "#38BDF8",
       "category": "entertainment",
       "appPermissions": {
@@ -1548,41 +1548,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "3.6.3",
-              "date": "2026-12-07",
-              "publishedAt": "2026-12-07T19:47:17Z",
-              "buildVersion": "3.6.3",
-              "buildNumber": "3.6.3",
-              "localizedDescription": "HGhubX v3.6.3\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），全面细化接口与播放报错编号及排查指引，新增按视频源自适应封面比例、桌面三端「窗口置顶」与全端更新加速镜像回退，并集中修复小米 HyperOS 应用内更新安装冲突、Android 从第三方应用导入 JSON 卡深蓝屏、浏览器模式 Cloudflare 验证窗与视频源空列表误报正常问题（Android TV 同步发布 tv-v3.6.2）。\n新增与优化\n1. 报错类型细化、专业编号与排查建议（#580）：本地媒体代理新增脱敏结构化错误码响应头透传（不含 URL 或凭据），将接口与播放器原先笼统的 SEC_POLICY 与 MEDIA_NET 细分为 SEC_POLICY_HTTPS_DOWNGRADE/SEC_POLICY_HTTPS_ONLY/SEC_POLICY_PRIVATE_ADDR/SEC_POLICY_ALLOWLIST、HTTP_401–HTTP_504、MEDIA_PLAYLIST_HTML/MEDIA_PLAYLIST_INVALID/MEDIA_UNWRAP_FAILED/MEDIA_KEY_ERROR/MEDIA_SEG_NET/MEDIA_CODEC/MEDIA_DECRYPT/MEDIA_TIMEOUT 与 NET_* 等专业编号，并在界面直接展示对应的解决方式（同步三语词典）。\n2. 按视频源自适应封面卡片比例（#577）：列表卡片、骨架屏、横滑货架、排行榜与详情封面不再固定为竖版 3:4，按视频源自动识别并持久化横版…",
-              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.3/HGhubX_3.6.3_ios.ipa",
-              "size": 6879812,
+              "version": "3.6.4",
+              "date": "2026-12-08",
+              "publishedAt": "2026-12-08T04:00:33Z",
+              "buildVersion": "3.6.4",
+              "buildNumber": "3.6.4",
+              "localizedDescription": "HGhubX v3.6.4\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），集中修复「局域网互联」在 Windows、Android 11+ 及虚拟网卡/桥接/VPN 环境下的 IP 识别问题、HarmonyOS 导出诊断日志插件未安装报错与 ShareKit 系统分享、Linux 开启播放诊断日志导致直链 MP4 时长锁死与首帧连跳问题，并支持桌面端预览包直接验签升级至正式版（Android TV 同步发布 tv-v3.6.3）。\n新增与优化\n1. HarmonyOS NEXT 原生系统分享面板（#582）：鸿蒙端「导出诊断日志」优先接入原生 @kit.ShareKit 弹出系统分享面板，并保留 sendData 与 DocumentViewPicker.save 另存为回退。\n2. 脱敏局域网检测诊断摘要（#584）：开启诊断日志后，打开「局域网互联」或刷新设备会向导出日志写入不含 IP、MAC 或 Wi-Fi 名称的 lan.detect 过滤计数摘要，便于快速定位复杂网络环境问题。\n3. 桌面端 test-pre 预览包支持应用内验签升级正式版（#581）：预览通道构建的 Windows、macOS、Linux 桌面安装包已内置同一公开更新公钥，后续可直接通过应用内「下载并安装」验签升级到正式版。\n修复\n1. Windows 局域网互联误报「未检测到局域网 IP」（#584）：此前网卡名称前缀过滤误伤英文 Local Area Connection 及硬件描述，且未启用网卡与 Hyper-V 外部虚拟交换机（v…",
+              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.4/HGhubX_3.6.4_ios.ipa",
+              "size": 6889641,
               "minOSVersion": "15.0",
-              "releaseTag": "v3.6.3",
-              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.6.3"
+              "releaseTag": "v3.6.4",
+              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.6.4"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "3.6.3",
-          "date": "2026-12-07",
-          "publishedAt": "2026-12-07T19:47:17Z",
-          "buildVersion": "3.6.3",
-          "buildNumber": "3.6.3",
-          "localizedDescription": "HGhubX v3.6.3\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），全面细化接口与播放报错编号及排查指引，新增按视频源自适应封面比例、桌面三端「窗口置顶」与全端更新加速镜像回退，并集中修复小米 HyperOS 应用内更新安装冲突、Android 从第三方应用导入 JSON 卡深蓝屏、浏览器模式 Cloudflare 验证窗与视频源空列表误报正常问题（Android TV 同步发布 tv-v3.6.2）。\n新增与优化\n1. 报错类型细化、专业编号与排查建议（#580）：本地媒体代理新增脱敏结构化错误码响应头透传（不含 URL 或凭据），将接口与播放器原先笼统的 SEC_POLICY 与 MEDIA_NET 细分为 SEC_POLICY_HTTPS_DOWNGRADE/SEC_POLICY_HTTPS_ONLY/SEC_POLICY_PRIVATE_ADDR/SEC_POLICY_ALLOWLIST、HTTP_401–HTTP_504、MEDIA_PLAYLIST_HTML/MEDIA_PLAYLIST_INVALID/MEDIA_UNWRAP_FAILED/MEDIA_KEY_ERROR/MEDIA_SEG_NET/MEDIA_CODEC/MEDIA_DECRYPT/MEDIA_TIMEOUT 与 NET_* 等专业编号，并在界面直接展示对应的解决方式（同步三语词典）。\n2. 按视频源自适应封面卡片比例（#577）：列表卡片、骨架屏、横滑货架、排行榜与详情封面不再固定为竖版 3:4，按视频源自动识别并持久化横版…",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.3/HGhubX_3.6.3_ios.ipa",
-          "size": 6879812,
+          "version": "3.6.4",
+          "date": "2026-12-08",
+          "publishedAt": "2026-12-08T04:00:33Z",
+          "buildVersion": "3.6.4",
+          "buildNumber": "3.6.4",
+          "localizedDescription": "HGhubX v3.6.4\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），集中修复「局域网互联」在 Windows、Android 11+ 及虚拟网卡/桥接/VPN 环境下的 IP 识别问题、HarmonyOS 导出诊断日志插件未安装报错与 ShareKit 系统分享、Linux 开启播放诊断日志导致直链 MP4 时长锁死与首帧连跳问题，并支持桌面端预览包直接验签升级至正式版（Android TV 同步发布 tv-v3.6.3）。\n新增与优化\n1. HarmonyOS NEXT 原生系统分享面板（#582）：鸿蒙端「导出诊断日志」优先接入原生 @kit.ShareKit 弹出系统分享面板，并保留 sendData 与 DocumentViewPicker.save 另存为回退。\n2. 脱敏局域网检测诊断摘要（#584）：开启诊断日志后，打开「局域网互联」或刷新设备会向导出日志写入不含 IP、MAC 或 Wi-Fi 名称的 lan.detect 过滤计数摘要，便于快速定位复杂网络环境问题。\n3. 桌面端 test-pre 预览包支持应用内验签升级正式版（#581）：预览通道构建的 Windows、macOS、Linux 桌面安装包已内置同一公开更新公钥，后续可直接通过应用内「下载并安装」验签升级到正式版。\n修复\n1. Windows 局域网互联误报「未检测到局域网 IP」（#584）：此前网卡名称前缀过滤误伤英文 Local Area Connection 及硬件描述，且未启用网卡与 Hyper-V 外部虚拟交换机（v…",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.4/HGhubX_3.6.4_ios.ipa",
+          "size": 6889641,
           "minOSVersion": "15.0",
-          "releaseTag": "v3.6.3",
-          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.6.3"
+          "releaseTag": "v3.6.4",
+          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.6.4"
         }
       ],
-      "version": "3.6.3",
-      "versionDate": "2026-12-07",
-      "versionDescription": "HGhubX v3.6.3\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），全面细化接口与播放报错编号及排查指引，新增按视频源自适应封面比例、桌面三端「窗口置顶」与全端更新加速镜像回退，并集中修复小米 HyperOS 应用内更新安装冲突、Android 从第三方应用导入 JSON 卡深蓝屏、浏览器模式 Cloudflare 验证窗与视频源空列表误报正常问题（Android TV 同步发布 tv-v3.6.2）。\n新增与优化\n1. 报错类型细化、专业编号与排查建议（#580）：本地媒体代理新增脱敏结构化错误码响应头透传（不含 URL 或凭据），将接口与播放器原先笼统的 SEC_POLICY 与 MEDIA_NET 细分为 SEC_POLICY_HTTPS_DOWNGRADE/SEC_POLICY_HTTPS_ONLY/SEC_POLICY_PRIVATE_ADDR/SEC_POLICY_ALLOWLIST、HTTP_401–HTTP_504、MEDIA_PLAYLIST_HTML/MEDIA_PLAYLIST_INVALID/MEDIA_UNWRAP_FAILED/MEDIA_KEY_ERROR/MEDIA_SEG_NET/MEDIA_CODEC/MEDIA_DECRYPT/MEDIA_TIMEOUT 与 NET_* 等专业编号，并在界面直接展示对应的解决方式（同步三语词典）。\n2. 按视频源自适应封面卡片比例（#577）：列表卡片、骨架屏、横滑货架、排行榜与详情封面不再固定为竖版 3:4，按视频源自动识别并持久化横版…",
-      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.3/HGhubX_3.6.3_ios.ipa",
-      "size": 6879812,
+      "version": "3.6.4",
+      "versionDate": "2026-12-08",
+      "versionDescription": "HGhubX v3.6.4\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），集中修复「局域网互联」在 Windows、Android 11+ 及虚拟网卡/桥接/VPN 环境下的 IP 识别问题、HarmonyOS 导出诊断日志插件未安装报错与 ShareKit 系统分享、Linux 开启播放诊断日志导致直链 MP4 时长锁死与首帧连跳问题，并支持桌面端预览包直接验签升级至正式版（Android TV 同步发布 tv-v3.6.3）。\n新增与优化\n1. HarmonyOS NEXT 原生系统分享面板（#582）：鸿蒙端「导出诊断日志」优先接入原生 @kit.ShareKit 弹出系统分享面板，并保留 sendData 与 DocumentViewPicker.save 另存为回退。\n2. 脱敏局域网检测诊断摘要（#584）：开启诊断日志后，打开「局域网互联」或刷新设备会向导出日志写入不含 IP、MAC 或 Wi-Fi 名称的 lan.detect 过滤计数摘要，便于快速定位复杂网络环境问题。\n3. 桌面端 test-pre 预览包支持应用内验签升级正式版（#581）：预览通道构建的 Windows、macOS、Linux 桌面安装包已内置同一公开更新公钥，后续可直接通过应用内「下载并安装」验签升级到正式版。\n修复\n1. Windows 局域网互联误报「未检测到局域网 IP」（#584）：此前网卡名称前缀过滤误伤英文 Local Area Connection 及硬件描述，且未启用网卡与 Hyper-V 外部虚拟交换机（v…",
+      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.4/HGhubX_3.6.4_ios.ipa",
+      "size": 6889641,
       "minOSVersion": "15.0"
     },
     {
@@ -4704,7 +4704,7 @@
       "title": "源已建立",
       "identifier": "source-created",
       "caption": "收录 80 款应用，IPA 直连各项目发布地址。",
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "tintColor": "#7C5CFF",
       "notify": false
     }
