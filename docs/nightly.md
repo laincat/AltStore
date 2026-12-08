@@ -75,6 +75,7 @@
 | Pixiv-SwiftUI | 0.16.3 | v0.16.1 (2026-09-26) | 不收：未启用 nightly 轨道 |
 | Placard | 2.0.3 | 无 | 无预发布 |
 | Playport | 0.5.0 | 无 | 无预发布 |
+| Provenance | 3.3.0 | alpha (2026-12-08) | 不收：未启用 nightly 轨道 |
 | PSX3IOS | beta.0.2.7 | v0.2.7-beta (2026-09-01) | 以预览版作为稳定版 |
 | RewindBox | 0.0.8 | 无 | 无预发布 |
 | Roam Control | 0.9.9 | v0.9.2-preview-build.60 (2026-09-14) | 不收：该预发布没有 iOS 包 |

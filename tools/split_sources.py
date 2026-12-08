@@ -21,6 +21,8 @@ ACG_AND_VIDEO = frozenset({
     "ARMSX2 Nightly", "ARMSX3", "BCD", "DolphiniOS", "DukeX", "iDeck",
     "Iridium", "Madeira", "ManicEMU", "Playport", "PSX3IOS", "RewindBox",
     "Rush Hours", "大富翁4重制版",
+    # 自动收录（tools/auto_intake.py）加入；确认归属后可手工并入上面的分组。
+    'Provenance',
 })
 
 
