@@ -21,6 +21,16 @@
       ]
     },
     {
+      "tag": "tv-v3.6.4",
+      "name": "HGhubX TV tv-v3.6.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T10:15:48Z",
+      "body": "# HGhubX TV tv-v3.6.4\n\n本版面向 Android TV 独立版，重点优化视频起播流畅度并消除起播二次转圈与续播重拉首片，修复自定义路由器非 RFC1918 内网段的局域网互联识别，并同步扩充视频源插件加密、并发请求与媒体解包通用能力。\n\n## 新增与优化\n1. **视频源插件 `host.crypto` 扩充与并发 `host.fetchAsync`（#592）**：扩展 AES-128/192/256（CBC/ECB/CTR/GCM）、MD5/SHA-1/SHA-384/SHA-512 及 HMAC、PBKDF2/HKDF、有界 gzip/zlib/raw deflate 编解码与二进制安全工具，并新增单调用最多 8 路并发的 `host.fetchAsync`。\n2. **媒体层封面解密、伪装分片解包与内联 HLS 支持（#593）**：封面解密 `imageDecrypt` 扩展支持 AES-128/256 CBC/ECB、`xor`、去头与魔数扫描及受控 `/img` 防盗链头；`hlsUnwrap` 支持固定去头与 MPEG-TS `0x47` 同步扫描；支持安全 `Origin` 头与纯内存内联 HLS 清单及密钥，保持旧版插件签名完全兼容。\n3. **底层网络依赖统一至 `reqwest 0.13`（#590）**：移除双版本冗余依赖，保持预配置 `rustls(ring)` + `webpki-roots` 证书校验，规避 Android 平台校验器初始化风险。\n\n## 修复\n1. **播放起播二次转圈、续播/跳过片头中断首片与多码率预热脱靶（#594）**：此前起播与 TV 续播恢复提前清除加载态并二次触发 `hls.startLoad` 中断首片重拉，多码率切集错过预热档位 -> 保持 `onPlay`/`onPlaying` 语义分离、保护在途首片不被重复中断、修复视口分辨率首帧封顶与会话带宽延续，并补全 Rust `PL_CACHE` 命中与单子表主清单预热。\n2. **非 RFC1918 自定义路由器内网段被「局域网互联」丢弃（#588）**：此前仅放行 RFC1918 三段导致 `192.0.0.0/24` 等家庭路由器内网段无法识别 -> 改按网卡拓扑、网关与真实子网掩码动态识别并按活跃直连子网校验对端，继续拦截无关公网地址。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.6.4_arm64.apk`、`HGhubX-TV_3.6.4_arm.apk`、`HGhubX-TV_3.6.4_x86_64.apk`（`com.hghubx.tv`，`versionCode=3006004`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.6.3`/`tv-v3.6.2`/`tv-v3.6.1`/`tv-v3.6.0`/`tv-v3.5.x` 直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- `main` 合入后全量推送检查：[TV CI #48035365665](https://github.com/zxsos/HGhubX/actions/runs/48035365665) 与 [标准版 CI #48035365692](https://github.com/zxsos/HGhubX/actions/runs/48035365692) 全部通过。\n- 各单目标 PR TV CI 记录：[PR #594 TV CI #48034774248](https://github.com/zxsos/HGhubX/actions/runs/48034774248)、[PR #593 TV CI #48033835222](https://github.com/zxsos/HGhubX/actions/runs/48033835222)、[PR #592 TV CI #48033060821](https://github.com/zxsos/HGhubX/actions/runs/48033060821)、[PR #590 TV CI #48025607467](https://github.com/zxsos/HGhubX/actions/runs/48025607467)、[PR #588 TV CI #48021073015](https://github.com/zxsos/HGhubX/actions/runs/48021073015)。\n",
+      "ipas": []
+    },
+    {
       "tag": "tv-v3.6.3",
       "name": "HGhubX TV tv-v3.6.3",
       "pre": false,
@@ -299,26 +309,6 @@
       "published_at": "2026-12-05T08:54:23Z",
       "body": "HGhubX 官方可下载语言包滚动分发通道（仅包含经 PR 审查合入 main 的语言包）。",
       "ipas": []
-    },
-    {
-      "tag": "v3.4.1",
-      "name": "v3.4.1",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-04",
-      "published_at": "2026-12-04T23:11:15Z",
-      "body": "# HGhubX v3.4.1\r\n\r\n本版升级移动端播放交互、向桌面端开放「平衡音量」、补齐 iOS／HarmonyOS 原生体验与全平台外部源文件直接导入，并加入首页快捷切源、MP4 直链播放及多端稳定性修复。覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 `tv-v3.4.0`）。\r\n\r\n## 新增与优化\r\n1. **移动端播放交互与画面按钮自定义（#418、#423）**：支持长按画面加速并单手上滑锁速、顶栏点击 `HD/SD` 切换清晰度；竖屏、全屏与 iPhone Duo 统一接入「更多」快捷控制中心；全移动端可在「设置 → 播放 → 播放控件」自定义画面按钮显隐。\r\n2. **桌面端开放「平衡音量」（#419）**：Windows 与 macOS 桌面端现与移动端一致开放「平衡音量」。\r\n3. **iOS 与 HarmonyOS 原生体验补齐（#420、#421）**：接入原生触觉震动反馈，支持全屏沉浸隐藏系统栏及 HarmonyOS 原生横竖屏旋转。\r\n4. **全平台外部源文件直接打开与源管理增强（#377、#391、#392、#422）**：支持在桌面全平台与 iOS／Android 直接从系统文件管理器或分享面板打开 `.json`／`.hgsrc` 视频源（不抢占默认 JSON 编辑器）；应用内选文件免二次确认，导入后留在设置页，并新增分享口令复制与「清理未通过」。\r\n5. **快捷切源、回顶／置底与启动加速（#386、#389、#406）**：长按或右键「首页」呼出快捷切源；长列表新增回顶／置底按钮；「我的」收藏优先从本地快照秒开；默认采用系统字体。\r\n6. **容错保护、日志清理与反馈入口（#409、#410、#417）**：全端接入错误边界（异常可原地重试／返回）；支持日志体积上限与一键清理；「关于与反馈」提供 Telegram 反馈群与 GitHub 反馈表单；发布资产附带 `SHA256SUMS.txt` 与 SLSA 构建溯源证明。\r\n\r\n## 修复\r\n1. **播放与媒体加载（#394、#411）**：修复 MP4 直链视频源无法播放的问题；跨源媒体遇 `403` 自动去 `Referer` 重试并短时记忆。\r\n2. **启动线路同步与卡顿（#408）**：修复切源冷启动保留旧源线路及切回应用高频同步导致的设置页卡顿。\r\n3. **跨源诊断与多端交互（#373、#375、#377、#380、#390、#410）**：清晰区分跨源重定向与安全拦截；修复 iPhone Duo 布局与折痕、转屏安全区、画面增强、锁屏焦点、老 WebView 兼容及窄屏／浅色显示问题。\r\n4. **构建与告警清理（#424、#425、#426）**：清理跨平台构建、打包与 CI 告警。\r\n\r\n## 安装与兼容提示\r\n- Windows 提供 NSIS 安装包与便携包（`x64`）；macOS 提供 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\r\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3004001`），可从 `v3.3.x` 直接覆盖升级，保留全部本地数据。\r\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 见独立 `tv-v3.4.0`。\r\n\r\n## 致谢\r\n- 感谢代码贡献者 @zxsos，以及问题反馈者 `530734346`、`haodayitiaolong`、`enjue`。\r\n\r\n## 验证\r\n- [标准版 CI #47441465143](https://github.com/zxsos/HGhubX/actions/runs/47441465143) 与 [TV CI #47441465111](https://github.com/zxsos/HGhubX/actions/runs/47441465111) 全量通过。\r\n- [Release · v3.4.1 #47442579826](https://github.com/zxsos/HGhubX/actions/runs/47442579826) 六平台构建与发布全部通过。\r\n",
-      "ipas": [
-        {
-          "name": "HGhubX_3.4.1_ios.ipa",
-          "size": 5519883,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.4.1/HGhubX_3.4.1_ios.ipa",
-          "id": 834370194,
-          "updated_at": "2026-12-04T23:11:14Z",
-          "digest": "sha256:114db4d7159383781a3f68d653dd498fe6a1f066a5d24807537616db2c5f01cb",
-          "state": "uploaded"
-        }
-      ]
     }
   ],
   "openAnimeFlow/AnimeFlow": [
