@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source.acg",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "ACG 与视频",
-  "description": "收录 47 款 iOS 应用，涵盖动画、漫画、轻小说、游戏、模拟器与视频应用。",
+  "description": "收录 48 款 iOS 应用，涵盖动画、漫画、轻小说、游戏、模拟器与视频应用。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -115,6 +115,63 @@
       "downloadURL": "https://github.com/AniBakaBaka/AniBaka/releases/download/5.2.5%2B261113/baka-5.2.5%2B261113-ios-unsigned.ipa",
       "size": 23563780,
       "minOSVersion": "13.0"
+    },
+    {
+      "name": "AniBee",
+      "bundleIdentifier": "com.toji.anibee",
+      "developerName": "sezkc16",
+      "subtitle": "影音娱乐 · 上游 sezkc16",
+      "localizedDescription": "基于 AniList 的动漫客户端，支持搜索、追番进度、字幕与配音切换、种子串流播放和离线下载\n\n上游项目：https://github.com/sezkc16/anibee\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/sezkc16.png?size=460",
+      "tintColor": "#36D9AD",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2.4.0",
+              "date": "2026-12-05",
+              "publishedAt": "2026-12-05T16:33:03Z",
+              "buildVersion": "46",
+              "buildNumber": "46",
+              "localizedDescription": "What's new since v0.2.32\n\n- Search now suggests titles as you type, and results are split into Series and Movies rows you can swipe through — movies are clearly badged, so you always find the film.\n- Torrent streaming is here: watch while it downloads, including movies in 4K, with a download button for offline watching.\n- Torrent search finds results more reliably, downloads run faster, and you can see live progress right on the anime page, plus how many seeders and leechers each torrent has.\n- Seasons always show on anime pages now, and switching seasons loads the right episodes.\n- The navigation shrinks as you scroll, the whole app moves smoother, and your saved list status now sticks.\n- T…",
+              "downloadURL": "https://github.com/sezkc16/anibee/releases/download/v2.4.0/AniBee-2.4.0-unsigned.ipa",
+              "size": 29105471,
+              "minOSVersion": "15.6",
+              "releaseTag": "v2.4.0",
+              "source": "https://github.com/sezkc16/anibee/releases/tag/v2.4.0"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "2.4.0",
+          "date": "2026-12-05",
+          "publishedAt": "2026-12-05T16:33:03Z",
+          "buildVersion": "46",
+          "buildNumber": "46",
+          "localizedDescription": "What's new since v0.2.32\n\n- Search now suggests titles as you type, and results are split into Series and Movies rows you can swipe through — movies are clearly badged, so you always find the film.\n- Torrent streaming is here: watch while it downloads, including movies in 4K, with a download button for offline watching.\n- Torrent search finds results more reliably, downloads run faster, and you can see live progress right on the anime page, plus how many seeders and leechers each torrent has.\n- Seasons always show on anime pages now, and switching seasons loads the right episodes.\n- The navigation shrinks as you scroll, the whole app moves smoother, and your saved list status now sticks.\n- T…",
+          "downloadURL": "https://github.com/sezkc16/anibee/releases/download/v2.4.0/AniBee-2.4.0-unsigned.ipa",
+          "size": 29105471,
+          "minOSVersion": "15.6",
+          "releaseTag": "v2.4.0",
+          "source": "https://github.com/sezkc16/anibee/releases/tag/v2.4.0"
+        }
+      ],
+      "version": "2.4.0",
+      "versionDate": "2026-12-05",
+      "versionDescription": "What's new since v0.2.32\n\n- Search now suggests titles as you type, and results are split into Series and Movies rows you can swipe through — movies are clearly badged, so you always find the film.\n- Torrent streaming is here: watch while it downloads, including movies in 4K, with a download button for offline watching.\n- Torrent search finds results more reliably, downloads run faster, and you can see live progress right on the anime page, plus how many seeders and leechers each torrent has.\n- Seasons always show on anime pages now, and switching seasons loads the right episodes.\n- The navigation shrinks as you scroll, the whole app moves smoother, and your saved list status now sticks.\n- T…",
+      "downloadURL": "https://github.com/sezkc16/anibee/releases/download/v2.4.0/AniBee-2.4.0-unsigned.ipa",
+      "size": 29105471,
+      "minOSVersion": "15.6",
+      "installNotes": "由收录请求 #13 自动添加。Bundle ID com.toji.anibee 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS 15.6，源里的真实值以 IPA 内 Info.plist 为准。",
+      "installNotesSource": "https://github.com/sezkc16/anibee"
     },
     {
       "name": "AniCh",
@@ -2789,7 +2846,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-acg",
-      "caption": "ACG 与视频源收录 47 款 iOS 应用。",
+      "caption": "ACG 与视频源收录 48 款 iOS 应用。",
       "date": "2026-12-08",
       "tintColor": "#7C5CFF",
       "notify": false
