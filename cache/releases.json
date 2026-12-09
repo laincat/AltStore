@@ -1,6 +1,26 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "v3.7.1",
+      "name": "v3.7.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T14:15:27Z",
+      "body": "# HGhubX v3.7.1\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增可选的 VOD HLS 插播广告过滤，升级局域网同步以兼容 TV 端视频源置顶状态，并集中修复 Linux/iOS 加密直链大 MP4 播放超时与全端 CENC 边界窗口问题、同 ID 视频源覆盖更新后首页无法播放、Android 拒授相机权限打开扫码页卡死以及窄屏无源引导页排版错位（Android TV 独立版同步发布 `tv-v3.7.1`）。\n\n## 新增与优化\n1. **可选的 VOD HLS 插播广告过滤（#596）**：在「设置 → 播放」新增「过滤 HLS 插播广告」开关（默认关闭），开启后自动识别并剔除点播 HLS 清单中由不连续标记切入的短时插播广告段，保留正常分片与加密 IV 连续性，且跳过直播流与主清单以免误伤正片。\n2. **局域网互联同步视频源置顶状态（#622）**：标准版与 Android TV 局域网同步新增视频源置顶状态字段，跨端传源时自动保留置顶顺序。\n3. **视频源开发工具链升级（#624）**：新增站点头探 CLI `scripts/probe-site.mjs` 与零构建本地沙箱验证 CLI `scripts/verify-source.mjs`（含多语言人机验证页识别与离线 HTML 分析），完善源插件开发自检清单与文档。\n\n## 修复\n1. **Linux 桌面端 `mp4-cenc` 加密直链大 MP4 起播超时与全端 CENC 边界隐患（#627）**：此前 Linux 回环媒体代理对带解密计划的 `GET` 绕过流式通道，导致无 `Range` 请求掉入 11s/22s 整文件下载并触发 `HTTP 504`（iOS 闭合大 `Range` 亦被截短至 2 MiB）；全端 `cbc1`/`cbcs` 2 MiB 分块跨帧边界易回退整包、小范围首探可能误判为非 MP4 永久缓存透传 -> 改为在 Linux/iOS 回环通道直接边拉边解 `mp4-cenc`（覆盖 `cenc`/`cens`/`cbc1`/`cbcs`）与 `xor`/`aes` CTR 流，放宽全端 CBC 样本对齐窗口上限至 6 MiB，并为小范围首探补齐 512 KiB 头部重检。\n2. **同 ID 视频源更新或覆盖导入后首页无法播放（#621）**：此前同 ID 更新/覆盖视频源未刷新首页与播放缓存，导致首页旧卡片无法起播而分类与搜索正常，必须卸载重装才恢复 -> 将安装修订纳入活动源作用域，更新、覆盖或回滚后自动清理旧首页页数/去重缓存、详情与播放缓存并重置首页列表。\n3. **Android 拒授相机权限后打开扫码页震荡卡死（#625）**：此前相机权限被拒后切回页面触发 `visibilitychange` 循环重拉权限弹窗，并暴露 `wry` 并发权限回调覆写问题 -> 阻断终态拒权后的自动重拉并在弹窗提供手动「重试」，同步在 Android 构建期为 `wry` 补齐主线程权限请求串行队列与已授权短路。\n4. **窄屏手机无源引导页顶栏随正文滚入状态栏、按钮孤立折行与语言条遮挡（#626）**：固定引导页顶栏并拆分独立正文滚动区，窄屏移动端快捷导入 4 按钮调整为均衡 2×2 网格，并将引导页快捷语言条改为流内底部停靠避免遮挡下方卡片。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的 NSIS 安装包与便携包（`x64`），保留应用内自动更新与本机数据；macOS 提供 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3007001`），可从 `v3.7.0`/`v3.6.x` 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 独立版同步见 `tv-v3.7.1`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos、@zhujinrun。\n\n## 验证\n- PR #627（含新增常驻 Rust 单测 `cenc_stream_tests`、`stream_decrypt_bypass_tests`、`streaming_decrypt_tests`）11/11 CI 全绿：[标准版 CI #48311553489](https://github.com/zxsos/HGhubX/actions/runs/48311553489)、[TV CI #48311553495](",
+      "ipas": [
+        {
+          "name": "HGhubX_3.7.1_ios.ipa",
+          "size": 7002824,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.7.1/HGhubX_3.7.1_ios.ipa",
+          "id": 855687265,
+          "updated_at": "2026-12-09T14:15:26Z",
+          "digest": "sha256:c24f23e2869f12f27c879158811ccda938314e9096772b259e98a692552c9961",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "tv-v3.7.1",
       "name": "HGhubX TV tv-v3.7.1",
       "pre": false,
@@ -296,26 +316,6 @@
           "id": 841264654,
           "updated_at": "2026-12-06T14:33:25Z",
           "digest": "sha256:13e56f217bfa6b18ac17a50970b555576ffb0f279d2cd8fd137e0b76399d85ce",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v3.5.4",
-      "name": "v3.5.4",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-06",
-      "published_at": "2026-12-06T08:24:15Z",
-      "body": "# HGhubX v3.5.4\n\n本版带来视频源插件同源 Cookie 会话框架、移动端「我的」页整页顶部下拉刷新、分类页频道胶囊单行横滑、GitHub API 限流自动回退、iOS 播放流切滑防卡死加固，以及 Apple WebKit「画面增强」门控与网络诊断错误码翻译修复；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 `tv-v3.5.0`）。\n\n## 新增与优化\n1. **视频源插件同源 Cookie 会话、手动重定向与业务错误透传（#481）**：`host.fetch()` 现支持在授权同源业务域收发结构化 `cookies`、`res.cookies`、`res.cookieHeader` 与 `redirect: \"manual\"`（跨 origin 重定向自动剥离 Cookie 与 `Authorization`，严格隔离发布页与一键检测），并支持插件通过 `APP_ERROR` / `userFacing` 透传单行可读错误文案，完整适配 Cookie 会话型视频源注册与登录。\n2. **频道分类胶囊改为单行横滑（#484）**：分类页频道标签切换为单行横向滚动条，右侧排序菜单固定不跟随横滑，溢出时右缘渐隐并在切换分类后自动居中当前项；保留内容区左右滑切分类手势。\n3. **移动端「我的」页整页顶部下拉刷新（#486）**：移动端在「我的」页顶部任意位置均可整体下拉刷新（同步云端账号、「继续观看」与当前列表，同时覆盖「我的收藏」与「观看历史」双页签），下拉时整页平滑下移并在顶部展开刷新指示条，松手平滑回弹且不干扰左右切页手势。\n4. **iOS / macOS WebKit 关闭「画面增强」（#483）**：鉴于 WebKit 硬件解码视频表面向 WebGL 纹理采样存在底层限制，在 iOS / iPadOS 与 macOS WKWebView 自动隐藏「画面增强」开关与搜索入口并跳过画布渲染；保留已保存偏好、「微光效果」及 macOS「平衡音量」。\n\n## 修复\n1. **iOS 播放页切滑偶发卡死与慢源 `host.fetch` 占槽超时（#485）**：iPhone 播放流上下切滑偶发停在半屏僵死、慢速源超期占满并发槽报 `SRC_TIMEOUT` -> Apple 端 `hg://` 异步协议响应切回主线程串行回包避免 `WKURLSchemeTask` 竞态，为平滑切滑增加停顿与超时自动收敛守卫，移除移动端非微光全屏模糊底图、延后 iOS 下一条预热并关闭 iOS 长列表 `content-visibility: auto`，同时让全部 QuickJS `host.fetch()` 受脚本总时限约束。\n2. **GitHub API 限流（403 / 429）导致检查更新与下载失败（#480）**：共享代理/VPN 出口 IP 耗尽未认证 `api.github.com` 配额报 HTTP 403 -> 检查更新及桌面/Android 应用内更新遇 `403`/`429` 自动回退至官方 `github.com` 静态链路（`releases/latest` 302、`SHA256SUMS.txt`、`releases.atom` 与目标资产 `HEAD` 探测），严格沿用 DNS 固定、仅官方 CDN 重定向、Ed25519 验签与 SHA-256 校验边界。\n3. **网络诊断摘要提示露出原始错误码（#479）**：网络诊断提示条直接显示内嵌结构化错误码（如 `NET_DNS_FAILED`、`SEC_POLICY_HTTPS_ONLY`）-> 统一经 `diagSummary` 解码为可读多语言说明。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包与便携包（`x64`）；macOS 提供 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3005004`），可从 `v3.5.x`/`v3.4.x` 直接覆盖升级，保留全部本地数据。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 见独立 `tv-v3.5.0`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos、@makisekurisu-jp。\n\n## 验证\n- [标准版 CI #47626301454](https://github.com/zxsos/HGhubX/actions/runs/47626301454)（`Frontend bu",
-      "ipas": [
-        {
-          "name": "HGhubX_3.5.4_ios.ipa",
-          "size": 6137346,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.5.4/HGhubX_3.5.4_ios.ipa",
-          "id": 840105141,
-          "updated_at": "2026-12-06T08:24:15Z",
-          "digest": "sha256:de52157dfe7a74d8e7579b6952f47352d998cfc6d6031a767f6ac68b67eed9ad",
           "state": "uploaded"
         }
       ]
