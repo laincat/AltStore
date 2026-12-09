@@ -37,7 +37,7 @@
 | DukeX | 1.0.2 | 无 | 无预发布 |
 | EhPanda | 3.1.0 | 无 | 无预发布 |
 | Fathom | 1.0.0 | 无 | 无预发布 |
-| Feather | 2.9.0 | 无 | 无预发布 |
+| Feather | 2.10.0 | 无 | 无预发布 |
 | GestaltEdit | 2.3.1 | 无 | 无预发布 |
 | GestaltX | 1.1.1 | 无 | 无预发布 |
 | HentaiPark | 0.15.6 | v0.16.1 (2026-12-07) | 不收：未启用 nightly 轨道 |
