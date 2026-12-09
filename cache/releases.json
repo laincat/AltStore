@@ -1,6 +1,26 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "v3.7.2",
+      "name": "v3.7.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T17:21:06Z",
+      "body": "# HGhubX v3.7.2\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增分类总览的运行时插件分类支持，大幅回落正式版安装包体积，并修复鸿蒙端直链 MP4 播几秒自动跳集以及标准版首页播放地址放久失效、点「重试」无效与随机深页死链问题（Android TV 独立版同步发布 `tv-v3.7.2`）。\n\n## 新增与优化\n1. **分类总览支持运行时插件分类（#628）**：视频源插件现可实现可选方法 `categories()` 返回运行时分类列表；启用 `capabilities.catalog.categories` 时，标准版「分类」页会在频道区块前展示「全部分类」胶囊，点选后直接进入对应频道列表，未实现该方法的既有视频源行为完全不变。\n2. **正式版安装包体积显著回落（#631）**：恢复 `src-tauri/Cargo.toml` 发布配置 `[profile.release]` 为 `opt-level = \"z\"`，撤回 `tokio`、`reqwest`、`hyper`、`h2`、`rustls`、`serde` 等 15 个非纯计算依赖的 `opt-level = 3` 覆写，仅保留 8 个纯 CPU 计算热点 crate（`rquickjs-sys`、`dom_query`、`html5ever`、`serde_json`、`flate2`、`miniz_oxide`、`aes`、`ring`）维持 `opt-level = 3`，消除 `v3.7.0` 以来全端安装包 30%–39% 的体积膨胀。\n\n## 修复\n1. **HarmonyOS 播放直链 MP4 源几秒后无报错直接跳下一集（#630）**：此前鸿蒙 ArkWeb（Chromium）通过 `hg://localhost/seg` 自定义协议请求直链 MP4 时会忽略 `206` 与 `Content-Range`，将媒体总长锁死为首个 512 KiB 分块并在播完几秒后正常触发 `ended` 切集 -> 为鸿蒙原生 `<video>` 启用与 iOS 相同的进程内随机端口 + 256-bit capability 令牌回环 HTTP 通道（支持直链流式透传与 CENC 边拉边解），并在鸿蒙构建期对齐 `media-src` CSP（不放宽其他平台）。\n2. **标准版首页播放地址放久失效、点「重试」无效及频繁抽到深页失效条目（#629）**：此前常驻首页的播放直链缓存无有效期，且「重试」仅原地重载旧 URL，同时随机抽页池过大（120 页）高频落入深页下架区 -> 为标准版 Feed 播放链接增加 3 分钟有效期，切回首页/回前台或过期报错时暂存播放进度并自动刷新 `api.play()`，点「重试」强制清空旧缓存重取签名直链与解密绑定，并将首页默认随机页池收敛至 20 页（置顶标签 15 页）优先在前 8 页分层洗牌。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的 NSIS 安装包与便携包（`x64`），保留应用内自动更新与本机数据；macOS 提供 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3007002`），可从 `v3.7.x`/`v3.6.x` 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 独立版同步见 `tv-v3.7.2`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos、@makisekurisu-jp。\n\n## 验证\n- PR #631（11/11 CI 全绿）：[标准版 CI #48344957442](https://github.com/zxsos/HGhubX/actions/runs/48344957442)、[TV CI #48344957435](https://github.com/zxsos/HGhubX/actions/runs/48344957435)、[i18n Packs Check #48344957390](https://github.com/zxsos/HGhubX/actions/runs/48344957390)。\n- PR #628 / #629 / #630 合入主线后 CI 全绿：[标准版 CI #48342354479](https://github.com/zxsos/HGhubX/actions/runs/483",
+      "ipas": [
+        {
+          "name": "HGhubX_3.7.2_ios.ipa",
+          "size": 7395577,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.7.2/HGhubX_3.7.2_ios.ipa",
+          "id": 856423465,
+          "updated_at": "2026-12-09T17:21:05Z",
+          "digest": "sha256:eacc015ea596f5e91388d4e3323dce42185a96225eb9cb0f1c4018ee821b2b8e",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v3.7.1",
       "name": "v3.7.1",
       "pre": false,
@@ -289,26 +309,6 @@
       "published_at": "2026-12-07T02:29:04Z",
       "body": "# HGhubX TV tv-v3.5.2\n\n本版面向 Android TV 独立版，同步合入视频源插件异步执行与子域通配符、媒体层 PNG 自定义 chunk 封装 HLS 解包、千源自动分片短链与深链导入旋转进度、大包导入性能优化、按视频源隔离会话及官方语言包 Ed25519 验签。\n\n## 新增与优化\n1. **视频源插件异步执行、子域通配符、安全播放头与自定义排序（#506、#517）**：QuickJS 沙箱支持 `async`/`Promise` 方法与严格 `https://*.<domain>.<tld>` 通配符，支持白名单 `Referer`/`User-Agent` 播放请求头与源声明的片库排序方式。\n2. **媒体层支持 PNG 自定义 chunk 封装 HLS 解包与直通流式代理（#492、#530、#536）**：支持声明式 `manifest.media.hlsUnwrap`（`png-chunk`）在本地媒体层直接解包 m3u8 清单与分片播放并记录脱敏诊断魔数；优化动态视频时长同步与直链流式代理。\n3. **千源短链自动分片、深链导入进度与大包导入提速（#502、#510、#534）**：支持导入高达 2 MiB 单源、20 MiB 源包与最多 1000 源的 `shz.al` 自动分片嵌套短链；电视端深链导入时展示旋转加载与阶段进度条，底层并行校验与锁外写盘大幅缩短大包导入耗时。\n4. **按视频源隔离账号会话与官方语言包验签（#529、#533、#538）**：底层会话按视频源分槽隔离，多源切换或移除互不干扰；内置官方 `i18n-packs` 通道 Ed25519 公钥 `k1`，拉取与更新语言包时强制验签防回滚。\n\n## 修复\n1. **外部打开大体积 JSON 源包卡顿（#531）**：外部文件导入改为元数据与 ID 接力读取，避免大体积源包在跨桥轮询中拖慢或卡死界面。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.5.2_arm64.apk`、`HGhubX-TV_3.5.2_arm.apk`、`HGhubX-TV_3.5.2_x86_64.apk`（`com.hghubx.tv`，`versionCode=3005002`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.5.1`/`tv-v3.5.0`/`tv-v3.4.x` 直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos、@makisekurisu-jp；感谢问题反馈者 `fengxi555`。\n\n## 验证\n- [TV CI #47734038366](https://github.com/zxsos/HGhubX/actions/runs/47734038366)：TV 构建、`test-tv-remote` 与 `test-tv-fixes` 全部通过。\n- [标准版 CI #47734038429](https://github.com/zxsos/HGhubX/actions/runs/47734038429)：共享 Rust 核心、前端构建、浏览器 smoke 与播放回归全部通过。\n",
       "ipas": []
-    },
-    {
-      "tag": "v3.5.7",
-      "name": "v3.5.7",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-06",
-      "published_at": "2026-12-06T17:36:13Z",
-      "body": "# HGhubX v3.5.7\n\n本版继 `v3.5.5` 后正式发布（`v3.5.6` 因 iOS 与 HarmonyOS 打包报错未对外发版），新增视频源插件异步执行、严格 HTTPS 子域通配符与白名单播放请求头，提供全端零权限无痕「浏览源站」兜底窗口，升级完整 Android Material Design 3 动态主题与 Windows NSIS 原地免卸载覆盖安装向导，并修复 iOS 取消静音被动暂停、浅色模式全黑界面系统栏图标发黑、收藏筛选乱序及 iOS/HarmonyOS 构建问题；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 `tv-v3.5.1`）。\n\n## 新增与优化\n1. **视频源插件异步方法、HTTPS 子域通配符与安全播放请求头（#517）**：QuickJS 插件沙箱支持 `async`/`Promise` 方法在超时窗口内自动解析；`manifest.network.origins` 与 `mediaOrigins` 上限扩至 64 项并支持严格 `https://*.<domain>.<tld>` 通配符；`PlayInfo.headers` 支持白名单 `Referer` 与 `User-Agent`（剥离敏感凭据并在切线、切源时自动隔离）。\n2. **全端零权限无痕「浏览源站」独立窗口兜底（#523）**：针对启用浏览器校验的源站，报错恢复操作栏与「设置 → 视频源」单源更多菜单新增「浏览源站」，在桌面端（Windows / macOS / Linux）与移动端（Android / iOS / HarmonyOS）应用内打开零 IPC 权限、锁死当前源域名白名单且拦截广告弹窗的无痕浏览窗，关闭即清痕且不触碰主界面本地数据。\n3. **Android Material Design 3 完整动态主题与组件形态（#516）**：Android 14+（API 34+）读取系统原生表面容器与轮廓色阶令牌，开启「Material You 动态取色」后同步应用 MD3 圆角形态、交互状态层及各功能浮层配色。\n4. **Windows NSIS 原地免卸载覆盖升级与品牌化卸载向导（#522）**：双击新版 `x64-setup.exe` 升级时直接原地覆盖安装并保留原目录与本地数据（不再默认调起旧卸载器），卸载向导 1:1 补齐品牌图标、2× HiDPI 侧栏与顶栏图、四步向导及简中/繁中/英文语言自动继承。\n\n## 修复\n1. **iOS 播放中取消静音立即暂停（#524）**：iOS 实机静音后再次点开声音触发音频会话自中断导致暂停 -> 静音态停止宿主活跃抢占，取消静音时串行切换宿主 `Playback` 会话并抑制过渡窗被动中断。\n2. **浅色模式下全黑视频页与扫码页系统栏图标发黑（#518）**：Android 与 HarmonyOS 浅色模式停留在首页视频流、播放页或全屏扫码页时状态栏与导航栏图标发黑难辨认 -> 进入全黑媒体或取景界面自动保持浅色系统栏图标，离开或旋转后无损恢复。\n3. **「我的收藏」启用状态筛选后顺序被打乱（#519、#521）**：「我的 → 我的收藏」开启观看状态或连载状态筛选后不再按收藏先后排列 -> 筛选仅按条件过滤条目，严格保持原收藏顺序。\n4. **iOS 与 HarmonyOS 打包构建失败（#527）**：移除 `src-tauri/tauri.conf.json` 中与 Tauri 默认模板重复的 `WebKit` 框架声明，并修正 `SourceBrowserSheet.ets` 中 ArkUI 全局 `DismissDialogAction` 与 `DismissReason` 引用。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的精装 NSIS 安装包与便携包（`x64`），保留既有应用内自动更新与本机数据；macOS 提供定制背景的 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3005007`），可从 `v3.5.x`/`v3.4.x` 直接覆盖升级，保留全部本地数据。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 见独立 `tv-v3.5.1`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos；感谢问题反馈者 `enjue`。\n\n## 验证\n- [PR #525 合并树标准版 CI #47677238307](https://",
-      "ipas": [
-        {
-          "name": "HGhubX_3.5.7_ios.ipa",
-          "size": 6253778,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.5.7/HGhubX_3.5.7_ios.ipa",
-          "id": 841896897,
-          "updated_at": "2026-12-06T17:36:12Z",
-          "digest": "sha256:47004e54277fcc612d0d379681c1d2c7628506f6800ee33101377a0bc57a7f3c",
-          "state": "uploaded"
-        }
-      ]
     }
   ],
   "openAnimeFlow/AnimeFlow": [

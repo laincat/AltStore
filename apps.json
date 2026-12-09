@@ -1593,7 +1593,7 @@
       "developerName": "zxsos",
       "subtitle": "沉浸式竖屏播放",
       "localizedDescription": "第三方客户端（Rust + Tauri 2），沉浸式竖屏播放，界面采用 Fluent 设计。上游仅提供未签名的 iOS 安装包，需自行用 Apple ID 签名安装（TrollStore 可直接导入）。\n\n上游协议为 PolyForm Noncommercial 1.0.0，仅限个人学习与非商业用途，禁止商业使用。项目主页：https://github.com/zxsos/HGhubX",
-      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.7.1/src-tauri/icons/ios/AppIcon-512@2x.png",
+      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.7.2/src-tauri/icons/ios/AppIcon-512@2x.png",
       "tintColor": "#38BDF8",
       "category": "entertainment",
       "appPermissions": {
@@ -1605,41 +1605,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "3.7.1",
+              "version": "3.7.2",
               "date": "2026-12-09",
-              "publishedAt": "2026-12-09T14:15:27Z",
-              "buildVersion": "3.7.1",
-              "buildNumber": "3.7.1",
-              "localizedDescription": "HGhubX v3.7.1\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增可选的 VOD HLS 插播广告过滤，升级局域网同步以兼容 TV 端视频源置顶状态，并集中修复 Linux/iOS 加密直链大 MP4 播放超时与全端 CENC 边界窗口问题、同 ID 视频源覆盖更新后首页无法播放、Android 拒授相机权限打开扫码页卡死以及窄屏无源引导页排版错位（Android TV 独立版同步发布 tv-v3.7.1）。\n新增与优化\n1. 可选的 VOD HLS 插播广告过滤（#596）：在「设置 → 播放」新增「过滤 HLS 插播广告」开关（默认关闭），开启后自动识别并剔除点播 HLS 清单中由不连续标记切入的短时插播广告段，保留正常分片与加密 IV 连续性，且跳过直播流与主清单以免误伤正片。\n2. 局域网互联同步视频源置顶状态（#622）：标准版与 Android TV 局域网同步新增视频源置顶状态字段，跨端传源时自动保留置顶顺序。\n3. 视频源开发工具链升级（#624）：新增站点头探 CLI scripts/probe-site.mjs 与零构建本地沙箱验证 CLI scripts/verify-source.mjs（含多语言人机验证页识别与离线 HTML 分析），完善源插件开发自检清单与文档。\n修复\n1. Linux 桌面端 mp4-cenc 加密直链大 MP4 起播超时与全端 CENC 边界隐患（#627）：此前 Linux 回环媒体代理对带解密计划的 GET 绕过流式通道，导致无 Range 请求掉入 1…",
-              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.1/HGhubX_3.7.1_ios.ipa",
-              "size": 7002824,
+              "publishedAt": "2026-12-09T17:21:06Z",
+              "buildVersion": "3.7.2",
+              "buildNumber": "3.7.2",
+              "localizedDescription": "HGhubX v3.7.2\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增分类总览的运行时插件分类支持，大幅回落正式版安装包体积，并修复鸿蒙端直链 MP4 播几秒自动跳集以及标准版首页播放地址放久失效、点「重试」无效与随机深页死链问题（Android TV 独立版同步发布 tv-v3.7.2）。\n新增与优化\n1. 分类总览支持运行时插件分类（#628）：视频源插件现可实现可选方法 categories() 返回运行时分类列表；启用 capabilities.catalog.categories 时，标准版「分类」页会在频道区块前展示「全部分类」胶囊，点选后直接进入对应频道列表，未实现该方法的既有视频源行为完全不变。\n2. 正式版安装包体积显著回落（#631）：恢复 src-tauri/Cargo.toml 发布配置 [profile.release] 为 opt-level = \"z\"，撤回 tokio、reqwest、hyper、h2、rustls、serde 等 15 个非纯计算依赖的 opt-level = 3 覆写，仅保留 8 个纯 CPU 计算热点 crate（rquickjs-sys、dom_query、html5ever、serde_json、flate2、miniz_oxide、aes、ring）维持 opt-level = 3，消除 v3.7.0 以来全端安装包 30%–39% 的体积膨胀。\n修复\n1. HarmonyOS 播放直链 MP4 源几秒后无报错直接跳下一集（#630）：此前鸿蒙 Ar…",
+              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.2/HGhubX_3.7.2_ios.ipa",
+              "size": 7395577,
               "minOSVersion": "15.0",
-              "releaseTag": "v3.7.1",
-              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.7.1"
+              "releaseTag": "v3.7.2",
+              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.7.2"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "3.7.1",
+          "version": "3.7.2",
           "date": "2026-12-09",
-          "publishedAt": "2026-12-09T14:15:27Z",
-          "buildVersion": "3.7.1",
-          "buildNumber": "3.7.1",
-          "localizedDescription": "HGhubX v3.7.1\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增可选的 VOD HLS 插播广告过滤，升级局域网同步以兼容 TV 端视频源置顶状态，并集中修复 Linux/iOS 加密直链大 MP4 播放超时与全端 CENC 边界窗口问题、同 ID 视频源覆盖更新后首页无法播放、Android 拒授相机权限打开扫码页卡死以及窄屏无源引导页排版错位（Android TV 独立版同步发布 tv-v3.7.1）。\n新增与优化\n1. 可选的 VOD HLS 插播广告过滤（#596）：在「设置 → 播放」新增「过滤 HLS 插播广告」开关（默认关闭），开启后自动识别并剔除点播 HLS 清单中由不连续标记切入的短时插播广告段，保留正常分片与加密 IV 连续性，且跳过直播流与主清单以免误伤正片。\n2. 局域网互联同步视频源置顶状态（#622）：标准版与 Android TV 局域网同步新增视频源置顶状态字段，跨端传源时自动保留置顶顺序。\n3. 视频源开发工具链升级（#624）：新增站点头探 CLI scripts/probe-site.mjs 与零构建本地沙箱验证 CLI scripts/verify-source.mjs（含多语言人机验证页识别与离线 HTML 分析），完善源插件开发自检清单与文档。\n修复\n1. Linux 桌面端 mp4-cenc 加密直链大 MP4 起播超时与全端 CENC 边界隐患（#627）：此前 Linux 回环媒体代理对带解密计划的 GET 绕过流式通道，导致无 Range 请求掉入 1…",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.1/HGhubX_3.7.1_ios.ipa",
-          "size": 7002824,
+          "publishedAt": "2026-12-09T17:21:06Z",
+          "buildVersion": "3.7.2",
+          "buildNumber": "3.7.2",
+          "localizedDescription": "HGhubX v3.7.2\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增分类总览的运行时插件分类支持，大幅回落正式版安装包体积，并修复鸿蒙端直链 MP4 播几秒自动跳集以及标准版首页播放地址放久失效、点「重试」无效与随机深页死链问题（Android TV 独立版同步发布 tv-v3.7.2）。\n新增与优化\n1. 分类总览支持运行时插件分类（#628）：视频源插件现可实现可选方法 categories() 返回运行时分类列表；启用 capabilities.catalog.categories 时，标准版「分类」页会在频道区块前展示「全部分类」胶囊，点选后直接进入对应频道列表，未实现该方法的既有视频源行为完全不变。\n2. 正式版安装包体积显著回落（#631）：恢复 src-tauri/Cargo.toml 发布配置 [profile.release] 为 opt-level = \"z\"，撤回 tokio、reqwest、hyper、h2、rustls、serde 等 15 个非纯计算依赖的 opt-level = 3 覆写，仅保留 8 个纯 CPU 计算热点 crate（rquickjs-sys、dom_query、html5ever、serde_json、flate2、miniz_oxide、aes、ring）维持 opt-level = 3，消除 v3.7.0 以来全端安装包 30%–39% 的体积膨胀。\n修复\n1. HarmonyOS 播放直链 MP4 源几秒后无报错直接跳下一集（#630）：此前鸿蒙 Ar…",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.2/HGhubX_3.7.2_ios.ipa",
+          "size": 7395577,
           "minOSVersion": "15.0",
-          "releaseTag": "v3.7.1",
-          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.7.1"
+          "releaseTag": "v3.7.2",
+          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.7.2"
         }
       ],
-      "version": "3.7.1",
+      "version": "3.7.2",
       "versionDate": "2026-12-09",
-      "versionDescription": "HGhubX v3.7.1\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增可选的 VOD HLS 插播广告过滤，升级局域网同步以兼容 TV 端视频源置顶状态，并集中修复 Linux/iOS 加密直链大 MP4 播放超时与全端 CENC 边界窗口问题、同 ID 视频源覆盖更新后首页无法播放、Android 拒授相机权限打开扫码页卡死以及窄屏无源引导页排版错位（Android TV 独立版同步发布 tv-v3.7.1）。\n新增与优化\n1. 可选的 VOD HLS 插播广告过滤（#596）：在「设置 → 播放」新增「过滤 HLS 插播广告」开关（默认关闭），开启后自动识别并剔除点播 HLS 清单中由不连续标记切入的短时插播广告段，保留正常分片与加密 IV 连续性，且跳过直播流与主清单以免误伤正片。\n2. 局域网互联同步视频源置顶状态（#622）：标准版与 Android TV 局域网同步新增视频源置顶状态字段，跨端传源时自动保留置顶顺序。\n3. 视频源开发工具链升级（#624）：新增站点头探 CLI scripts/probe-site.mjs 与零构建本地沙箱验证 CLI scripts/verify-source.mjs（含多语言人机验证页识别与离线 HTML 分析），完善源插件开发自检清单与文档。\n修复\n1. Linux 桌面端 mp4-cenc 加密直链大 MP4 起播超时与全端 CENC 边界隐患（#627）：此前 Linux 回环媒体代理对带解密计划的 GET 绕过流式通道，导致无 Range 请求掉入 1…",
-      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.1/HGhubX_3.7.1_ios.ipa",
-      "size": 7002824,
+      "versionDescription": "HGhubX v3.7.2\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增分类总览的运行时插件分类支持，大幅回落正式版安装包体积，并修复鸿蒙端直链 MP4 播几秒自动跳集以及标准版首页播放地址放久失效、点「重试」无效与随机深页死链问题（Android TV 独立版同步发布 tv-v3.7.2）。\n新增与优化\n1. 分类总览支持运行时插件分类（#628）：视频源插件现可实现可选方法 categories() 返回运行时分类列表；启用 capabilities.catalog.categories 时，标准版「分类」页会在频道区块前展示「全部分类」胶囊，点选后直接进入对应频道列表，未实现该方法的既有视频源行为完全不变。\n2. 正式版安装包体积显著回落（#631）：恢复 src-tauri/Cargo.toml 发布配置 [profile.release] 为 opt-level = \"z\"，撤回 tokio、reqwest、hyper、h2、rustls、serde 等 15 个非纯计算依赖的 opt-level = 3 覆写，仅保留 8 个纯 CPU 计算热点 crate（rquickjs-sys、dom_query、html5ever、serde_json、flate2、miniz_oxide、aes、ring）维持 opt-level = 3，消除 v3.7.0 以来全端安装包 30%–39% 的体积膨胀。\n修复\n1. HarmonyOS 播放直链 MP4 源几秒后无报错直接跳下一集（#630）：此前鸿蒙 Ar…",
+      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.2/HGhubX_3.7.2_ios.ipa",
+      "size": 7395577,
       "minOSVersion": "15.0"
     },
     {
