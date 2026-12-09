@@ -21,6 +21,16 @@
       ]
     },
     {
+      "tag": "tv-v3.7.2",
+      "name": "HGhubX TV tv-v3.7.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T16:22:54Z",
+      "body": "# HGhubX TV tv-v3.7.2\n\n本版面向 Android TV 独立版，大幅回落正式版 APK 安装包体积，并同步底层播放器换址恢复时的暂停意图与状态保持改进（标准版同步发布 `v3.7.2`）。\n\n## 新增与优化\n1. **正式版 APK 体积显著回落（#631）**：恢复 `src-tauri/Cargo.toml` 发布配置 `[profile.release]` 为 `opt-level = \"z\"`，撤回非纯计算网络/异步依赖的 `opt-level = 3` 覆写，仅保留 8 个纯 CPU 计算热点 crate 走 `opt-level = 3`，消除 `tv-v3.7.0` 以来约 1 MB 的包体膨胀。\n\n## 修复\n1. **播放器换址恢复时同步还原播放/暂停意图（#629）**：底层共享 `VideoSurface` 与 `useProxyPlaybackRecovery` 改为按 `streamKey` 隔离代理恢复计数，并在换 URL 恢复时同步还原用户暂停意图，避免异常续播或误耗恢复次数。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.7.2_arm64.apk`、`HGhubX-TV_3.7.2_arm.apk`、`HGhubX-TV_3.7.2_x86_64.apk`（`com.hghubx.tv`，`versionCode=3007002`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.7.x`/`tv-v3.6.x` 直接覆盖升级，保留已导入视频源、置顶排序、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- PR #631（11/11 CI 全绿）：[TV CI #48344957435](https://github.com/zxsos/HGhubX/actions/runs/48344957435)、[标准版 CI #48344957442](https://github.com/zxsos/HGhubX/actions/runs/48344957442)。\n- 阶段主线校验记录：[TV CI #48342354457](https://github.com/zxsos/HGhubX/actions/runs/48342354457)、[标准版 CI #48342354479](https://github.com/zxsos/HGhubX/actions/runs/48342354479)。\n- 发布前本地版本与门禁核验：`node scripts/check-version-sync.mjs --target all`、`node scripts/check-doc-links.mjs`、`node scripts/check-shell-purity.mjs`、`node scripts/check-i18n.mjs`、`node scripts/check-size-budgets.mjs` 全部退出 `0`。\n",
+      "ipas": []
+    },
+    {
       "tag": "tv-v3.7.1",
       "name": "HGhubX TV tv-v3.7.1",
       "pre": false,
@@ -296,26 +306,6 @@
           "id": 841896897,
           "updated_at": "2026-12-06T17:36:12Z",
           "digest": "sha256:47004e54277fcc612d0d379681c1d2c7628506f6800ee33101377a0bc57a7f3c",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v3.5.5",
-      "name": "v3.5.5",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-06",
-      "published_at": "2026-12-06T14:33:25Z",
-      "body": "# HGhubX v3.5.5\n\n本版带来三端原生媒体控制中心与后台播放（Android / iOS 锁屏与灵动岛 / HarmonyOS AVSession）、Android 自动画中画与 Material You 动态取色、视频源短链分享与多选打包、源声明频道列表服务端排序、移动端丝滑手势切剧重构，以及精装 Windows NSIS 安装向导与 Retina macOS DMG 安装界面；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 `tv-v3.5.1`）。\n\n## 新增与优化\n1. **三端原生媒体控制中心与后台音频播放（#491、#493、#494、#499、#504、#505、#507）**：Android 接入原生 `MediaSession` 播放通知卡片、后台播放服务与锁屏播控并修复重复申请 `AudioFocus`；iOS 接入 `AVAudioSession` 后台播放及锁屏/灵动岛媒体同步且静音不打断其他应用音频；HarmonyOS 接入原生 `AVSession` 播控卡片与后台播放。\n2. **Android 原生自动画中画（#495、#509）**：播放中返回桌面自动进入原生画中画小窗（默认开启），保持手势过渡与切回主界面时的播放状态连贯。\n3. **Android 原生 Material You 动态取色与系统栏主题同步（#490、#503）**：Android 12+ 自动跟随壁纸莫奈取色并同步状态栏/导航栏明暗主题，在深色模式下保持首页导航与播放器强调色清晰可读。\n4. **视频源短链分享、多选打包与体积上限提升（#496、#502、#510）**：以有时效的短链（`shz.al` 主传 + 多宿主回退）取代冗长口令，支持在「视频源」中多选批量打包分享与扫码/粘贴一键导入；单源体积上限提至 2 MiB，分享/导入上限提至 20 MiB。\n5. **视频源声明频道列表服务端排序（#506）**：源可在 `manifest.catalog.sorts` 声明列表排序选项，标准版频道页右上角漏斗菜单直接展示声明选项并通过独立可选 `order` 参数透传，与频道内二级 Tab（`sort`）互不冲突；未声明的源保持原有本地指标排序。\n6. **精装 Windows NSIS 安装向导与 macOS Retina DMG 界面（#513、#514）**：Windows 安装包升级为 2× HiDPI 品牌侧栏与纯白无缝顶栏、简中/繁中/英文自动匹配现代字体（`Microsoft YaHei UI` / `Microsoft JhengHei UI` / `Segoe UI`）及跟随系统深/浅色标题栏；macOS DMG 配备定制 Retina 背景图与图标布局。\n\n## 修复\n1. **移动端播放流手势切剧卡顿与停滞（#498）**：移动端播放流原生 `scroll-snap` 偶发吞滑或停滞 -> 改为确定性跟手拖动与 `rAF` 切页动画，提升上下划切剧流畅度。\n2. **直链视频时长未同步与本地回环代理整段缓冲（#492）**：部分 MP4/直链播放进度时长不同步且大文件缓冲慢 -> 实时同步动态视频时长，本地回环代理改为流式直传。\n3. **作者主页与标签结果页头部计数与失败态（#501）**：大目录源标签页头部显示总计与实际已加载数口径不一致且失败态误显计数 -> 统一改为已加载数口径、保留帖子源帖子计数，并显式区分「加载中」与「加载失败」。\n4. **频道标签胶囊横滑渐隐与旧版 WebView 兼容（#489）**：频道标签条滚至端头残留遮罩或桌面端缺少横滚交互 -> 按实时滚动位置切换左右渐隐、为桌面端补充滚轮横滚与步进按钮，并补齐旧版 WebView 兼容守卫。\n5. **移动端弹层安全区与视频源列表顶部裁切（#512）**：部分底部/侧边弹层贴边及视频源列表顶部环被裁切 -> 收紧弹层安全区内边距并补足视频源列表顶部留白。\n\n## 安装与兼容提示\n- Windows 提供全新精装 NSIS 安装包与便携包（`x64`），保留既有应用内自动更新与本机数据；macOS 提供定制背景的 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3005005`），可从 `v3.5.x`/`v3.4.x` 直接覆盖升级，保留全部本地数据。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 见独立 `tv-v3.5.1`",
-      "ipas": [
-        {
-          "name": "HGhubX_3.5.5_ios.ipa",
-          "size": 6202419,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.5.5/HGhubX_3.5.5_ios.ipa",
-          "id": 841264654,
-          "updated_at": "2026-12-06T14:33:25Z",
-          "digest": "sha256:13e56f217bfa6b18ac17a50970b555576ffb0f279d2cd8fd137e0b76399d85ce",
           "state": "uploaded"
         }
       ]
