@@ -111,7 +111,7 @@
 | StikDebug | `com.stik.stikdebug` | 3.2.2 | iOS 17.4+ | 无 | [StikDebug/StikDebug](https://github.com/StikDebug/StikDebug) |
 | Swipt | `io.nekohasekai.swipt` | 0.1.0 | iOS 16.4+ | 无 | [swipt-automation/swipt](https://github.com/swipt-automation/swipt) |
 | TiebaPure | `dev.infinityf4p.tiebapure` | 1.4.15 | iOS 16.4+ | 无 | [infinityf4p/TiebaPure-iOS](https://github.com/infinityf4p/TiebaPure-iOS) |
-| Tsumiru | `com.suwayomi.tachideskSorayomi` | 1.6.6 | iOS 15.0+ | 无 | [Suwayomi/Suwayomi-Tsumiru](https://github.com/Suwayomi/Suwayomi-Tsumiru) |
+| Tsumiru | `com.suwayomi.tachideskSorayomi` | 1.7.0 | iOS 15.0+ | 无 | [Suwayomi/Suwayomi-Tsumiru](https://github.com/Suwayomi/Suwayomi-Tsumiru) |
 | UTM | `com.utmapp.UTM` | 5.0.9 | iOS 15.0+ | 无 | [utmapp/UTM](https://github.com/utmapp/UTM) |
 | Venera Prime | `com.github.wgh136.venera.prime` | 2.8.4 | iOS 14.0+ | 无 | [venera-app/venera-prime](https://github.com/venera-app/venera-prime) |
 | Venera-SSR | `com.github.kiastr.venera-ssr` | 2.1.5 | iOS 14.0+ | 无 | [Kiastr/Venera-SSR](https://github.com/Kiastr/Venera-SSR) |
