@@ -1,7 +1,32 @@
 # Daily dependency checks; patch/minor merge only after validation.
 # Major updates remain separate for compatibility review.
+#
+# npm covers watch/ — the Cloudflare Worker that watches upstream releases. Its
+# only dependency is wrangler (with workerd and miniflare under it), and until
+# now nothing bumped it. "Dependency validation" runs its offline test suite, so
+# a wrangler PR is merged only after those tests pass, same as any other.
 version: 2
 updates:
+- package-ecosystem: npm
+  directory: /watch
+  schedule:
+    interval: daily
+    time: 09:00
+    timezone: Asia/Shanghai
+  open-pull-requests-limit: 5
+  groups:
+    npm-minor-patch:
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
+  commit-message:
+    prefix: deps
+  labels:
+  - dependencies
+  assignees:
+  - laincat
 - package-ecosystem: github-actions
   directory: /
   schedule:
