@@ -67,7 +67,7 @@
 | Nekularity | 0.5.0 | v0.5.0-beta.2 (2026-12-07) | 收录（nightly 轨道） |
 | One | 2.0.0 | 无 | 无预发布 |
 | Opaline | 1.12.0 | 无 | 无预发布 |
-| OpenParsec | 2.0.0 | nightly (2026-12-05) | 不收：未启用 nightly 轨道 |
+| OpenParsec | 2.0.0 | nightly (2026-12-09) | 不收：未启用 nightly 轨道 |
 | Orchard | 0.2 | ios-deps-1 (2026-09-23) | 不收：该预发布没有 iOS 包 |
 | PicaComic | 5.1.3 | 无 | 无预发布 |
 | PicaX | 1.3.0 | 无 | 无预发布 |
