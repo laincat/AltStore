@@ -1593,7 +1593,7 @@
       "developerName": "zxsos",
       "subtitle": "沉浸式竖屏播放",
       "localizedDescription": "第三方客户端（Rust + Tauri 2），沉浸式竖屏播放，界面采用 Fluent 设计。上游仅提供未签名的 iOS 安装包，需自行用 Apple ID 签名安装（TrollStore 可直接导入）。\n\n上游协议为 PolyForm Noncommercial 1.0.0，仅限个人学习与非商业用途，禁止商业使用。项目主页：https://github.com/zxsos/HGhubX",
-      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.7.0/src-tauri/icons/ios/AppIcon-512@2x.png",
+      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.7.1/src-tauri/icons/ios/AppIcon-512@2x.png",
       "tintColor": "#38BDF8",
       "category": "entertainment",
       "appPermissions": {
@@ -1605,41 +1605,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "3.7.0",
-              "date": "2026-12-08",
-              "publishedAt": "2026-12-08T18:58:15Z",
-              "buildVersion": "3.7.0",
-              "buildNumber": "3.7.0",
-              "localizedDescription": "HGhubX v3.7.0\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增 hghubx://import 深链导入预览卡片、统一流级媒体解密管线 PlayInfo.decrypt、HTTP 源按需人机验证与分源 Cookie 导入、跨平台深链导入与标签页/作者目录服务端排序，并完成覆盖前端合成、播放管线、本地媒体代理、QuickJS 运行时与多端原生壳的全栈降温降耗与性能优化，同时集中修复 Linux 桌面深链丢参数与 Wayland 窗口切前、Android 12 进设置闪退、Android 9/10 应用内更新签名校验、HarmonyOS 与桌面端浏览器模式验证窗及鸿蒙发布编译问题（Android TV 独立版同步发布 tv-v3.7.0）。\n新增与优化\n1. hghubx://import 深链导入预览卡片与单次拉取暂存（#613）：通过深链导入视频源时，桌面端居中弹窗、移动端底部抽屉先静默拉取并完成静态清单校验与 Ed25519 验签（不执行插件初始化脚本），清晰呈现源名、版本、已装/可升级状态、作者、签名指纹、能力标签、访问域名与原始链接；多源分享包支持勾选筛选与「仅选新增与更新」，确认导入直接复用内存暂存包，避免重复请求远端地址。\n2. 统一流级声明式媒体解密管线 PlayInfo.decrypt（#615）：统一支持 hls-key（单条或多条目/通配 #EXT-X-KEY 内存作用域注入与覆写）、mp4-cenc（覆盖 cenc/cens/cbc1/cbcs 四种方案、多轨道多 KID、任意位置…",
-              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.0/HGhubX_3.7.0_ios.ipa",
-              "size": 6956906,
+              "version": "3.7.1",
+              "date": "2026-12-09",
+              "publishedAt": "2026-12-09T14:15:27Z",
+              "buildVersion": "3.7.1",
+              "buildNumber": "3.7.1",
+              "localizedDescription": "HGhubX v3.7.1\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增可选的 VOD HLS 插播广告过滤，升级局域网同步以兼容 TV 端视频源置顶状态，并集中修复 Linux/iOS 加密直链大 MP4 播放超时与全端 CENC 边界窗口问题、同 ID 视频源覆盖更新后首页无法播放、Android 拒授相机权限打开扫码页卡死以及窄屏无源引导页排版错位（Android TV 独立版同步发布 tv-v3.7.1）。\n新增与优化\n1. 可选的 VOD HLS 插播广告过滤（#596）：在「设置 → 播放」新增「过滤 HLS 插播广告」开关（默认关闭），开启后自动识别并剔除点播 HLS 清单中由不连续标记切入的短时插播广告段，保留正常分片与加密 IV 连续性，且跳过直播流与主清单以免误伤正片。\n2. 局域网互联同步视频源置顶状态（#622）：标准版与 Android TV 局域网同步新增视频源置顶状态字段，跨端传源时自动保留置顶顺序。\n3. 视频源开发工具链升级（#624）：新增站点头探 CLI scripts/probe-site.mjs 与零构建本地沙箱验证 CLI scripts/verify-source.mjs（含多语言人机验证页识别与离线 HTML 分析），完善源插件开发自检清单与文档。\n修复\n1. Linux 桌面端 mp4-cenc 加密直链大 MP4 起播超时与全端 CENC 边界隐患（#627）：此前 Linux 回环媒体代理对带解密计划的 GET 绕过流式通道，导致无 Range 请求掉入 1…",
+              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.1/HGhubX_3.7.1_ios.ipa",
+              "size": 7002824,
               "minOSVersion": "15.0",
-              "releaseTag": "v3.7.0",
-              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.7.0"
+              "releaseTag": "v3.7.1",
+              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.7.1"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "3.7.0",
-          "date": "2026-12-08",
-          "publishedAt": "2026-12-08T18:58:15Z",
-          "buildVersion": "3.7.0",
-          "buildNumber": "3.7.0",
-          "localizedDescription": "HGhubX v3.7.0\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增 hghubx://import 深链导入预览卡片、统一流级媒体解密管线 PlayInfo.decrypt、HTTP 源按需人机验证与分源 Cookie 导入、跨平台深链导入与标签页/作者目录服务端排序，并完成覆盖前端合成、播放管线、本地媒体代理、QuickJS 运行时与多端原生壳的全栈降温降耗与性能优化，同时集中修复 Linux 桌面深链丢参数与 Wayland 窗口切前、Android 12 进设置闪退、Android 9/10 应用内更新签名校验、HarmonyOS 与桌面端浏览器模式验证窗及鸿蒙发布编译问题（Android TV 独立版同步发布 tv-v3.7.0）。\n新增与优化\n1. hghubx://import 深链导入预览卡片与单次拉取暂存（#613）：通过深链导入视频源时，桌面端居中弹窗、移动端底部抽屉先静默拉取并完成静态清单校验与 Ed25519 验签（不执行插件初始化脚本），清晰呈现源名、版本、已装/可升级状态、作者、签名指纹、能力标签、访问域名与原始链接；多源分享包支持勾选筛选与「仅选新增与更新」，确认导入直接复用内存暂存包，避免重复请求远端地址。\n2. 统一流级声明式媒体解密管线 PlayInfo.decrypt（#615）：统一支持 hls-key（单条或多条目/通配 #EXT-X-KEY 内存作用域注入与覆写）、mp4-cenc（覆盖 cenc/cens/cbc1/cbcs 四种方案、多轨道多 KID、任意位置…",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.0/HGhubX_3.7.0_ios.ipa",
-          "size": 6956906,
+          "version": "3.7.1",
+          "date": "2026-12-09",
+          "publishedAt": "2026-12-09T14:15:27Z",
+          "buildVersion": "3.7.1",
+          "buildNumber": "3.7.1",
+          "localizedDescription": "HGhubX v3.7.1\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增可选的 VOD HLS 插播广告过滤，升级局域网同步以兼容 TV 端视频源置顶状态，并集中修复 Linux/iOS 加密直链大 MP4 播放超时与全端 CENC 边界窗口问题、同 ID 视频源覆盖更新后首页无法播放、Android 拒授相机权限打开扫码页卡死以及窄屏无源引导页排版错位（Android TV 独立版同步发布 tv-v3.7.1）。\n新增与优化\n1. 可选的 VOD HLS 插播广告过滤（#596）：在「设置 → 播放」新增「过滤 HLS 插播广告」开关（默认关闭），开启后自动识别并剔除点播 HLS 清单中由不连续标记切入的短时插播广告段，保留正常分片与加密 IV 连续性，且跳过直播流与主清单以免误伤正片。\n2. 局域网互联同步视频源置顶状态（#622）：标准版与 Android TV 局域网同步新增视频源置顶状态字段，跨端传源时自动保留置顶顺序。\n3. 视频源开发工具链升级（#624）：新增站点头探 CLI scripts/probe-site.mjs 与零构建本地沙箱验证 CLI scripts/verify-source.mjs（含多语言人机验证页识别与离线 HTML 分析），完善源插件开发自检清单与文档。\n修复\n1. Linux 桌面端 mp4-cenc 加密直链大 MP4 起播超时与全端 CENC 边界隐患（#627）：此前 Linux 回环媒体代理对带解密计划的 GET 绕过流式通道，导致无 Range 请求掉入 1…",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.1/HGhubX_3.7.1_ios.ipa",
+          "size": 7002824,
           "minOSVersion": "15.0",
-          "releaseTag": "v3.7.0",
-          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.7.0"
+          "releaseTag": "v3.7.1",
+          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.7.1"
         }
       ],
-      "version": "3.7.0",
-      "versionDate": "2026-12-08",
-      "versionDescription": "HGhubX v3.7.0\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增 hghubx://import 深链导入预览卡片、统一流级媒体解密管线 PlayInfo.decrypt、HTTP 源按需人机验证与分源 Cookie 导入、跨平台深链导入与标签页/作者目录服务端排序，并完成覆盖前端合成、播放管线、本地媒体代理、QuickJS 运行时与多端原生壳的全栈降温降耗与性能优化，同时集中修复 Linux 桌面深链丢参数与 Wayland 窗口切前、Android 12 进设置闪退、Android 9/10 应用内更新签名校验、HarmonyOS 与桌面端浏览器模式验证窗及鸿蒙发布编译问题（Android TV 独立版同步发布 tv-v3.7.0）。\n新增与优化\n1. hghubx://import 深链导入预览卡片与单次拉取暂存（#613）：通过深链导入视频源时，桌面端居中弹窗、移动端底部抽屉先静默拉取并完成静态清单校验与 Ed25519 验签（不执行插件初始化脚本），清晰呈现源名、版本、已装/可升级状态、作者、签名指纹、能力标签、访问域名与原始链接；多源分享包支持勾选筛选与「仅选新增与更新」，确认导入直接复用内存暂存包，避免重复请求远端地址。\n2. 统一流级声明式媒体解密管线 PlayInfo.decrypt（#615）：统一支持 hls-key（单条或多条目/通配 #EXT-X-KEY 内存作用域注入与覆写）、mp4-cenc（覆盖 cenc/cens/cbc1/cbcs 四种方案、多轨道多 KID、任意位置…",
-      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.0/HGhubX_3.7.0_ios.ipa",
-      "size": 6956906,
+      "version": "3.7.1",
+      "versionDate": "2026-12-09",
+      "versionDescription": "HGhubX v3.7.1\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增可选的 VOD HLS 插播广告过滤，升级局域网同步以兼容 TV 端视频源置顶状态，并集中修复 Linux/iOS 加密直链大 MP4 播放超时与全端 CENC 边界窗口问题、同 ID 视频源覆盖更新后首页无法播放、Android 拒授相机权限打开扫码页卡死以及窄屏无源引导页排版错位（Android TV 独立版同步发布 tv-v3.7.1）。\n新增与优化\n1. 可选的 VOD HLS 插播广告过滤（#596）：在「设置 → 播放」新增「过滤 HLS 插播广告」开关（默认关闭），开启后自动识别并剔除点播 HLS 清单中由不连续标记切入的短时插播广告段，保留正常分片与加密 IV 连续性，且跳过直播流与主清单以免误伤正片。\n2. 局域网互联同步视频源置顶状态（#622）：标准版与 Android TV 局域网同步新增视频源置顶状态字段，跨端传源时自动保留置顶顺序。\n3. 视频源开发工具链升级（#624）：新增站点头探 CLI scripts/probe-site.mjs 与零构建本地沙箱验证 CLI scripts/verify-source.mjs（含多语言人机验证页识别与离线 HTML 分析），完善源插件开发自检清单与文档。\n修复\n1. Linux 桌面端 mp4-cenc 加密直链大 MP4 起播超时与全端 CENC 边界隐患（#627）：此前 Linux 回环媒体代理对带解密计划的 GET 绕过流式通道，导致无 Range 请求掉入 1…",
+      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.1/HGhubX_3.7.1_ios.ipa",
+      "size": 7002824,
       "minOSVersion": "15.0"
     },
     {
