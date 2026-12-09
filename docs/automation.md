@@ -71,11 +71,13 @@ npx wrangler tail                            # 看几分钟日志，应出现每
 
 ## 仓库自身的依赖更新（Dependabot）
 
-这个仓库**没有任何传统依赖** —— `tools/` 下的脚本 import 全部来自 Python 标准库，仓库里也没有 `requirements.txt` / `pyproject.toml` / `package.json`。所以依赖图里**唯一**的依赖，就是流水线用的那两个 Action。
+这个仓库的根目录**没有任何传统依赖** —— `tools/` 下的脚本 import 全部来自 Python 标准库，也没有 `requirements.txt` / `pyproject.toml`。仓库里唯一有依赖图的地方是 `watch/`：Cloudflare Worker 的 `wrangler`（连同它下面的 workerd 与 miniflare），靠 `watch/package-lock.json` 钉住。其余的依赖就是流水线用的那几个 Action。
 
-`.github/dependabot.yml` 因此只配了 `github-actions` 一个生态：每天 09:00（北京时间）检查一次，minor + patch 合并成一个 PR，**major 单独开**（这条流水线负责发布源文件，major 升级可能改行为，要单独看清再合）。
+`.github/dependabot.yml` 因此配了两个生态：`github-actions`，以及从 2026-12-09 起覆盖 `/watch` 的 `npm`。两者都是每天 09:00（北京时间）检查一次，minor + patch 合并成一个 PR，**major 单独开**（这条流水线负责发布源文件，major 升级可能改行为，要单独看清再合）。
 
-Action 已固定到完整 commit SHA（保留版本注释）；Dependabot 每日提出更新，patch/minor 仅在对应提交验证通过后自动合并，major 单独审核。生成与发布前会在同一 checkout 上执行离线回归测试、结构校验和客户端模拟。
+Action 已固定到完整 commit SHA（保留版本注释）；Dependabot 每日提出更新，patch/minor 仅在对应提交验证通过后自动合并，major 单独审核。生成与发布前会在同一 checkout 上执行离线回归测试、结构校验和客户端模拟；`watch/` 的离线单测（`npm ci --ignore-scripts` + `npm test`）也在 `Dependency validation` 里跑，所以新纳入的 npm PR 一样要过测试才会被合。
+
+**本仓的 Dependabot PR 由 validated-merge 在 validation 绿后自动合**（`.github/workflows/dependabot-auto-merge.yml` + `.github/scripts/dependabot_merge.py`）。说清楚这条路径是什么：自动合并只在验证通过之后发生，不是无门槛自动合并。VeneraCat 家族（Core / Sources / Nekophage / Nekularity / nsgo-pilot）一律人工合并。
 
 ## 网络与缓存安全
 
