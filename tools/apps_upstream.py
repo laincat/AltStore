@@ -893,4 +893,21 @@ UPSTREAM_APPS = [
             "\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。"
         ),
     },
+    {
+        "bundleIdentifier": 'com.toji.anibee',
+        "repo": 'sezkc16/anibee',
+        "asset": lambda n: re.match('^AniBee-[0-9.]+-unsigned\\.ipa$', n) is not None,
+        "name": 'AniBee',
+        "developerName": 'sezkc16',
+        "subtitle": '影音娱乐 · 上游 sezkc16',
+        "category": 'entertainment',
+        "tintColor": '#36D9AD',
+        "installNotes": '由收录请求 #13 自动添加。Bundle ID com.toji.anibee 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS 15.6，源里的真实值以 IPA 内 Info.plist 为准。',
+        "installNotesSource": 'https://github.com/sezkc16/anibee',
+        "description": (
+            '基于 AniList 的动漫客户端，支持搜索、追番进度、字幕与配音切换、种子串流播放和离线下载'
+            "\n\n上游项目：https://github.com/sezkc16/anibee"
+            "\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。"
+        ),
+    },
 ]
