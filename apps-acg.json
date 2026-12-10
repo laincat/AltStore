@@ -1536,7 +1536,7 @@
       "developerName": "laincat",
       "subtitle": "漫画阅读与源管理",
       "localizedDescription": "基于 VeneraCat Core 的 iOS 漫画阅读客户端，支持漫画源、书架与阅读进度。未签名构建，需要使用侧载工具签名安装。\n\n项目主页：https://github.com/laincat/Nekularity",
-      "iconURL": "https://raw.githubusercontent.com/laincat/Nekularity/v0.5.0/App/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+      "iconURL": "https://raw.githubusercontent.com/laincat/Nekularity/v0.5.1/App/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
       "tintColor": "#6D5DF6",
       "category": "entertainment",
       "appPermissions": {
@@ -1548,17 +1548,17 @@
           "track": "stable",
           "releases": [
             {
-              "version": "0.5.0",
-              "date": "2026-12-07",
-              "publishedAt": "2026-12-07T14:43:29Z",
-              "buildVersion": "35",
-              "buildNumber": "35",
-              "localizedDescription": "0.5.0 是新的稳定版，取代 v0.4.11。 这一版就是此前在 nightly 通道试过的 0.5.0-beta.2，去掉预发布后缀、从同一棵树重新构建，构建号仍是 35。\n这一版改了什么\n\n- 界面整体重写：阅读页按可用宽度自适应（手机单栏、平板与分屏双栏），媒体库与设置页重做，没有主题记录时默认暗色。\n- 加载 / 空 / 失败 / 离线四种状态共用一套组件，四个页面不再各写一套提示。\n- 备份变成独立页面：先给计划，再显示正在执行的步骤，失败时列出具体是哪些源失败。\n- 设置 → 外观绑定读者真正选过的值；没选过显示「跟随系统」，不替用户写入默认值，界面仍默认暗色。\n- 阅读位置：已下载的章节直接从归档出页，不再走网络；段落与首页位置在阅读导航之间保留。\n- 源 API 级别对齐桌面端 1.16.0。\n- 发现页与媒体库展示源封面和归档预览，不改动阅读进度；新增源时预填项目自带的漫画索引。\n- 关闭字幕后不再残留原生字幕辅助文本；导入结果与它取代的状态分开命名。\n- 播放引擎跟 AetherEngine 上游 main（FFmpegBuild 4.0.0）。\n已经过了的\n\n发布 CI 在标签 v0.5.0（提交 b7a15d2）上跑的完整作业：\n\n- Kit 单测：Swift Testing 589 tests / 102 suites 通过，XCTest 部分 34 tests，0 失败\n- Magpie 回环 HTTP 验收（7 项，真实 HTTP，无账号）\n- 文档配对与 Swift 语法检查\n- 设备构建（Release、iphoneos、无签名）与 ATS…",
-              "downloadURL": "https://github.com/laincat/Nekularity/releases/download/v0.5.0/Nekularity.ipa",
-              "size": 36738312,
+              "version": "0.5.1",
+              "date": "2026-12-10",
+              "publishedAt": "2026-12-10T00:16:12Z",
+              "buildVersion": "36",
+              "buildNumber": "36",
+              "localizedDescription": "0.5.1 是稳定版更新，取代 v0.5.0。 这一版只加了视频源相关的能力，界面与阅读路径没有改动。\n这一版改了什么\n\n- 视频订阅：设置 →「漫画源与视频源」→ 添加，多了一行「视频（vcvideo）」。它读的是 vcvideo/1 文档，装进来的源只出现在视频源列表，不会混进漫画源。MOD 与自托管条目的默认规则与漫画订阅一致。\n- 视频播放的界面验收：新增一个手动触发的作业，用一个回环视频源走完整条路——安装 → 搜索 → 详情（两条线路）→ 切线路（第二集随线路消失）→ 播放，最后断言播放器时钟真的在走（video.duration 的无障碍值是已播放时长，不是总时长）。最近一次运行：187.4 秒，时钟 0:09 → 0:10。\n没有改的\n\n- 漫画源、订阅、阅读、书架、备份路径未改动；0.5.0 的界面与状态组件保持原样。\n- 源 API 级别仍是 1.17.0。\n仍未验（与上一版相同）\n\n真机安装与运行、iOS 26 运行时（CI 镜像只有 27.x）、画中画 / 切后台 / 锁屏、需登录的源。\n另外：agedm 这类只给 sniff 播放答案的视频源，两端播放器都还不支持——本版能播的是返回直链（hls / mp4）的源。完整清单见 docs/UNVERIFIED.md。\n安装、升级与回退\n\n未签名 IPA，需用 SideStore / AltStore / LiveContainer 之类的工具签名后安装。已装 0.5.0 的设备可直接覆盖升级。\n\n- 回退：装回 v0.5.0（构建 35）。两个版本的存储格式没有差异。\n- 如果你在跟踪夜间轨道，这一版与它…",
+              "downloadURL": "https://github.com/laincat/Nekularity/releases/download/v0.5.1/Nekularity.ipa",
+              "size": 36965230,
               "minOSVersion": "26.0",
-              "releaseTag": "v0.5.0",
-              "source": "https://github.com/laincat/Nekularity/releases/tag/v0.5.0"
+              "releaseTag": "v0.5.1",
+              "source": "https://github.com/laincat/Nekularity/releases/tag/v0.5.1"
             }
           ]
         },
@@ -1583,17 +1583,17 @@
       ],
       "versions": [
         {
-          "version": "0.5.0",
-          "date": "2026-12-07",
-          "publishedAt": "2026-12-07T14:43:29Z",
-          "buildVersion": "35",
-          "buildNumber": "35",
-          "localizedDescription": "0.5.0 是新的稳定版，取代 v0.4.11。 这一版就是此前在 nightly 通道试过的 0.5.0-beta.2，去掉预发布后缀、从同一棵树重新构建，构建号仍是 35。\n这一版改了什么\n\n- 界面整体重写：阅读页按可用宽度自适应（手机单栏、平板与分屏双栏），媒体库与设置页重做，没有主题记录时默认暗色。\n- 加载 / 空 / 失败 / 离线四种状态共用一套组件，四个页面不再各写一套提示。\n- 备份变成独立页面：先给计划，再显示正在执行的步骤，失败时列出具体是哪些源失败。\n- 设置 → 外观绑定读者真正选过的值；没选过显示「跟随系统」，不替用户写入默认值，界面仍默认暗色。\n- 阅读位置：已下载的章节直接从归档出页，不再走网络；段落与首页位置在阅读导航之间保留。\n- 源 API 级别对齐桌面端 1.16.0。\n- 发现页与媒体库展示源封面和归档预览，不改动阅读进度；新增源时预填项目自带的漫画索引。\n- 关闭字幕后不再残留原生字幕辅助文本；导入结果与它取代的状态分开命名。\n- 播放引擎跟 AetherEngine 上游 main（FFmpegBuild 4.0.0）。\n已经过了的\n\n发布 CI 在标签 v0.5.0（提交 b7a15d2）上跑的完整作业：\n\n- Kit 单测：Swift Testing 589 tests / 102 suites 通过，XCTest 部分 34 tests，0 失败\n- Magpie 回环 HTTP 验收（7 项，真实 HTTP，无账号）\n- 文档配对与 Swift 语法检查\n- 设备构建（Release、iphoneos、无签名）与 ATS…",
-          "downloadURL": "https://github.com/laincat/Nekularity/releases/download/v0.5.0/Nekularity.ipa",
-          "size": 36738312,
+          "version": "0.5.1",
+          "date": "2026-12-10",
+          "publishedAt": "2026-12-10T00:16:12Z",
+          "buildVersion": "36",
+          "buildNumber": "36",
+          "localizedDescription": "0.5.1 是稳定版更新，取代 v0.5.0。 这一版只加了视频源相关的能力，界面与阅读路径没有改动。\n这一版改了什么\n\n- 视频订阅：设置 →「漫画源与视频源」→ 添加，多了一行「视频（vcvideo）」。它读的是 vcvideo/1 文档，装进来的源只出现在视频源列表，不会混进漫画源。MOD 与自托管条目的默认规则与漫画订阅一致。\n- 视频播放的界面验收：新增一个手动触发的作业，用一个回环视频源走完整条路——安装 → 搜索 → 详情（两条线路）→ 切线路（第二集随线路消失）→ 播放，最后断言播放器时钟真的在走（video.duration 的无障碍值是已播放时长，不是总时长）。最近一次运行：187.4 秒，时钟 0:09 → 0:10。\n没有改的\n\n- 漫画源、订阅、阅读、书架、备份路径未改动；0.5.0 的界面与状态组件保持原样。\n- 源 API 级别仍是 1.17.0。\n仍未验（与上一版相同）\n\n真机安装与运行、iOS 26 运行时（CI 镜像只有 27.x）、画中画 / 切后台 / 锁屏、需登录的源。\n另外：agedm 这类只给 sniff 播放答案的视频源，两端播放器都还不支持——本版能播的是返回直链（hls / mp4）的源。完整清单见 docs/UNVERIFIED.md。\n安装、升级与回退\n\n未签名 IPA，需用 SideStore / AltStore / LiveContainer 之类的工具签名后安装。已装 0.5.0 的设备可直接覆盖升级。\n\n- 回退：装回 v0.5.0（构建 35）。两个版本的存储格式没有差异。\n- 如果你在跟踪夜间轨道，这一版与它…",
+          "downloadURL": "https://github.com/laincat/Nekularity/releases/download/v0.5.1/Nekularity.ipa",
+          "size": 36965230,
           "minOSVersion": "26.0",
-          "releaseTag": "v0.5.0",
-          "source": "https://github.com/laincat/Nekularity/releases/tag/v0.5.0"
+          "releaseTag": "v0.5.1",
+          "source": "https://github.com/laincat/Nekularity/releases/tag/v0.5.1"
         },
         {
           "version": "0.5.0-beta.2",
@@ -1609,11 +1609,11 @@
           "source": "https://github.com/laincat/Nekularity/releases/tag/v0.5.0-beta.2"
         }
       ],
-      "version": "0.5.0",
-      "versionDate": "2026-12-07",
-      "versionDescription": "0.5.0 是新的稳定版，取代 v0.4.11。 这一版就是此前在 nightly 通道试过的 0.5.0-beta.2，去掉预发布后缀、从同一棵树重新构建，构建号仍是 35。\n这一版改了什么\n\n- 界面整体重写：阅读页按可用宽度自适应（手机单栏、平板与分屏双栏），媒体库与设置页重做，没有主题记录时默认暗色。\n- 加载 / 空 / 失败 / 离线四种状态共用一套组件，四个页面不再各写一套提示。\n- 备份变成独立页面：先给计划，再显示正在执行的步骤，失败时列出具体是哪些源失败。\n- 设置 → 外观绑定读者真正选过的值；没选过显示「跟随系统」，不替用户写入默认值，界面仍默认暗色。\n- 阅读位置：已下载的章节直接从归档出页，不再走网络；段落与首页位置在阅读导航之间保留。\n- 源 API 级别对齐桌面端 1.16.0。\n- 发现页与媒体库展示源封面和归档预览，不改动阅读进度；新增源时预填项目自带的漫画索引。\n- 关闭字幕后不再残留原生字幕辅助文本；导入结果与它取代的状态分开命名。\n- 播放引擎跟 AetherEngine 上游 main（FFmpegBuild 4.0.0）。\n已经过了的\n\n发布 CI 在标签 v0.5.0（提交 b7a15d2）上跑的完整作业：\n\n- Kit 单测：Swift Testing 589 tests / 102 suites 通过，XCTest 部分 34 tests，0 失败\n- Magpie 回环 HTTP 验收（7 项，真实 HTTP，无账号）\n- 文档配对与 Swift 语法检查\n- 设备构建（Release、iphoneos、无签名）与 ATS…",
-      "downloadURL": "https://github.com/laincat/Nekularity/releases/download/v0.5.0/Nekularity.ipa",
-      "size": 36738312,
+      "version": "0.5.1",
+      "versionDate": "2026-12-10",
+      "versionDescription": "0.5.1 是稳定版更新，取代 v0.5.0。 这一版只加了视频源相关的能力，界面与阅读路径没有改动。\n这一版改了什么\n\n- 视频订阅：设置 →「漫画源与视频源」→ 添加，多了一行「视频（vcvideo）」。它读的是 vcvideo/1 文档，装进来的源只出现在视频源列表，不会混进漫画源。MOD 与自托管条目的默认规则与漫画订阅一致。\n- 视频播放的界面验收：新增一个手动触发的作业，用一个回环视频源走完整条路——安装 → 搜索 → 详情（两条线路）→ 切线路（第二集随线路消失）→ 播放，最后断言播放器时钟真的在走（video.duration 的无障碍值是已播放时长，不是总时长）。最近一次运行：187.4 秒，时钟 0:09 → 0:10。\n没有改的\n\n- 漫画源、订阅、阅读、书架、备份路径未改动；0.5.0 的界面与状态组件保持原样。\n- 源 API 级别仍是 1.17.0。\n仍未验（与上一版相同）\n\n真机安装与运行、iOS 26 运行时（CI 镜像只有 27.x）、画中画 / 切后台 / 锁屏、需登录的源。\n另外：agedm 这类只给 sniff 播放答案的视频源，两端播放器都还不支持——本版能播的是返回直链（hls / mp4）的源。完整清单见 docs/UNVERIFIED.md。\n安装、升级与回退\n\n未签名 IPA，需用 SideStore / AltStore / LiveContainer 之类的工具签名后安装。已装 0.5.0 的设备可直接覆盖升级。\n\n- 回退：装回 v0.5.0（构建 35）。两个版本的存储格式没有差异。\n- 如果你在跟踪夜间轨道，这一版与它…",
+      "downloadURL": "https://github.com/laincat/Nekularity/releases/download/v0.5.1/Nekularity.ipa",
+      "size": 36965230,
       "minOSVersion": "26.0"
     },
     {
@@ -2847,7 +2847,7 @@
       "title": "源已建立",
       "identifier": "source-created-acg",
       "caption": "ACG 与视频源收录 48 款 iOS 应用。",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "tintColor": "#7C5CFF",
       "notify": false
     }
