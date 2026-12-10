@@ -2456,6 +2456,26 @@
   ],
   "ARMSX2/ARMSX2": [
     {
+      "tag": "nightly-20261210",
+      "name": "ARMSX2 nightly 20261210 (0a9a34bac5)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T04:46:01Z",
+      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- Android: overlays from the quick menu, set per game\n- Android: a held L2/R2 stays held while a stick moves\n- GS: the burst memo's filter is keyed by a quick key, not the signature\n- GS: one packet compare per burst memo lookup, block hashes read once\n- GS: the copy road's box holds the last row and column of a line\n- GS: the burst memo files a burst under a hash of its whole first draw\n- GS/Vulkan: draws that read the target as input attachments join the driver's run\n- Android: regenerate the PGO profile on master after the placement merge\n- Placement: a kept IOP thread off goes back on only where the IOP's work puts the EE over the frame\n- Android: regenerate the PGO profile on the thread placement tip\n- Placement: a kept IOP thread off goes back on when the EE's serial path is over the frame\n- Placement: the window record carries the EE's waits on the other threa",
+      "ipas": [
+        {
+          "name": "ARMSX2-nightly-20261210-0a9a34bac5-iOS-arm64.ipa",
+          "size": 41576863,
+          "url": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261210/ARMSX2-nightly-20261210-0a9a34bac5-iOS-arm64.ipa",
+          "id": 858710919,
+          "updated_at": "2026-12-10T04:46:05Z",
+          "digest": "sha256:b51ae6525e70b42ad05f1d42602b005548421bb9d4ec37d64897b45490d7b120",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "nightly-20261208",
       "name": "ARMSX2 nightly 20261208 (fbecbf74de)",
       "pre": true,
@@ -2713,16 +2733,6 @@
       "date": "2026-10-26",
       "published_at": "2026-10-26T14:16:39Z",
       "body": "# ARMSX2 2.9\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/9146d2ba-7653-4993-a258-1b28481b59a3\" />\r\n\r\nHappy one year anniversary to ARMSX2!\r\n\r\nARMSX2 is now one year old! On October 26th, 2025, the first version of ARMSX2 was released to the world. We are so grateful for all of the support and love we've received since then, and how far the project has come! This update brings a new VU1 compiler that makes 3D-heavy games faster, an option to run the PS2's I/O processor on its own thread, our own GPU drivers offered right in setup, a lot of work for the Retroid Pocket Duo and other Adreno handhelds, Automatic Performance Tuning, and a big batch of community fixes. \r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/558c0c6f-09ae-461b-8769-057af33f186b\" />\r\n\r\n## Our GPU drivers in setup, and the Retroid Pocket Duo\r\n\r\nFirst-run setup now offers the GPU driver ARMSX2 builds for your device: ARMSX2 Turnip on Adreno 6xx and 7xx, and MaliSX2 on the Mali GPUs it supports. One tap downloads it and makes it your driver. The GPU driver page recommends ARMSX2 Turnip on every Adreno 6xx and 7xx, including the Adreno 613 in the Anbernic RG 55G1, which calls itself \"Adreno A12\".\r\n\r\nMuch of this release was tuned on the Retroid Pocket Duo (Snapdragon 7 Gen 4, Adreno 722):\r\n\r\n- The Adreno 722 gets the rendering rules it needs under Turnip.\r\n- The app's optimized build is now trained on the Duo, across 16 games.\r\n- Shadow of the Colossus counts its shadows at native resolution, which takes about 15 ms off a 37 ms frame at 2x on the Duo, and it now holds a steady 30 fps, as on NetherSX2.\r\n- Screens mounted sideways, like the Duo's top screen and the RG 55G1's portrait panel, get the picture already rotated, so Android no longer spends GPU time turning every frame (16 to 17% of the RG 55G1's GPU).\r\n\r\nOn the Duo, Shadow of the Colossus now runs at 150% speed at 2.5x, God of War II in widescreen",
-      "ipas": []
-    },
-    {
-      "tag": "2.8.4",
-      "name": "ARMSX2 2.8.4 ",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-17",
-      "published_at": "2026-10-17T14:16:45Z",
-      "body": "# ARMSX2 2.8.4\r\n\r\nWhat's new:\r\n\r\n## Remote play\r\n\r\nStart a game, open the in-game menu, tap on the blue Friends icon, then pick Host on this Wi-Fi or Invite online. Your friend opens Remote play from their library menu and joins. On the same Wi-Fi your game shows up there by itself. Online, they enter the six-character code you send them (a code lasts 10 minutes), or paste the invite. Your game streams to their device and they play as player 2 with their own controller, or with their ARMSX2 touch controls. They don't need the game.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/89687f27-2924-4a80-a02b-d0ec9f065be2\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/59b0c8b7-35a0-4fa2-a93f-0d97b285cb73\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/1f59a1e7-995b-4f32-9db5-6574813d2f81\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/5f80b8d6-dc28-42a3-b725-73ca79c4b58e\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/cf8428d0-fb9d-40be-a25e-1bbc91e3150c\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/d64ad8c2-e30e-430c-b1d8-b5b5df91e008\" />\r\n\r\n<img width=\"1280\" height=\"960\" alt=\"image\" src=\"https://github.com/user-attachments/assets/440e6b61-70ef-4d99-9a88-9a17114903f6\" />\r\n\r\n<img width=\"1280\" height=\"960\" alt=\"image\" src=\"https://github.com/user-attachments/assets/7d9eea79-958b-4566-87ea-b9c4c20ac7a7\" />\r\n\r\n- You choose who gets in. When a friend asks to join, the in-game menu opens with Accept and Decline, and nothing streams until you accept. An OSD popup tells you when they join and when they leave.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/bf9584fe-d9d8-421b-a4a5-f9a1770ad48a\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt",
       "ipas": []
     }
   ],
