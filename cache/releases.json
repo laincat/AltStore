@@ -11892,6 +11892,26 @@
   ],
   "thebcd69/bcd-games": [
     {
+      "tag": "v0.1.1009",
+      "name": "BCD 0.1.1009 (Beta)",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T19:28:06Z",
+      "body": "# BCD 0.1.1009 (Beta)\n\nBCD 0.1.1009 restores full **Rockstar Games Launcher (`2.4.0.319`)** support and smooth JIT code-buffer performance across Rockstar titles (Red Dead Redemption 2, GTA V Enhanced/Legacy, Max Payne 3, GTA IV, and Red Dead Redemption), ships a **bundled, auto-refreshing Community Compatibility Catalog (rev 3)**, adds **Dynamic Thumbstick**, **Mouse-Look Cursor** modes, **Movable Desktop Icons**, lower-latency touch controls with haptics, and delivers broad D3D12, D3D9, Wine, runtime, Auto-Tune, and recommended-settings (`v101`) improvements based on beta reports and Discord `#ideas`.\n\n## Rockstar Games Launcher & Performance\n\n- **Rockstar Social Club `2.4.0.319` support.** Added the renderer bridge for Rockstar's December 2026 `SocialClubHelper.exe` update (`2.4.0.319`) so GTA V (Enhanced & Legacy), Red Dead Redemption 2, GTA IV, Max Payne 3, and Red Dead Redemption sign in and launch cleanly again.\n- **Smoother Rockstar gameplay & loading (Recommended List `v101`).** Enabled `env.MADEIRA_POOL_CODE_FOREGROUND = 1` and `env.MADEIRA_FEX_ARENA_REAP = 1` across all 10 Rockstar Launcher game profiles so background launcher helpers (`Launcher.exe`, `SocialClubHelper.exe`, `RockstarService.exe`) stay capped at 16 MB code buffers instead of starving the game's JIT cache, and exited updater/helper processes return their emulator memory cleanly.\n\n## Community Compatibility Catalog\n\n- **30 newly reviewed community reports (Catalog rev 3).** The signed catalog now includes **44 reviewed device reports** alongside **90 documented games** across Steam, Epic Games, and GOG.\n- **Bundled offline fallback & automatic 24-hour refresh.** `compatibility.json` and its Ed25519 signature are now bundled directly inside BCD so fresh installs display verified compatibility data offline immediately. Store and Compatibility views now silently check for updates once every 24 hours in the background (with non-downgrade protection and instant manual **Refresh community list**)",
+      "ipas": [
+        {
+          "name": "BCD.ipa",
+          "size": 239668237,
+          "url": "https://github.com/thebcd69/bcd-games/releases/download/v0.1.1009/BCD.ipa",
+          "id": 861938022,
+          "updated_at": "2026-12-10T19:26:33Z",
+          "digest": "sha256:15e19fe2bcb64c94526044d477da19e7a68574754cf6ffaebe6e4ec0d0a11f76",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.1.1005",
       "name": "BCD 0.1.1005 (Beta)",
       "pre": false,
