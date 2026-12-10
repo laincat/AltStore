@@ -1593,7 +1593,7 @@
       "developerName": "zxsos",
       "subtitle": "沉浸式竖屏播放",
       "localizedDescription": "第三方客户端（Rust + Tauri 2），沉浸式竖屏播放，界面采用 Fluent 设计。上游仅提供未签名的 iOS 安装包，需自行用 Apple ID 签名安装（TrollStore 可直接导入）。\n\n上游协议为 PolyForm Noncommercial 1.0.0，仅限个人学习与非商业用途，禁止商业使用。项目主页：https://github.com/zxsos/HGhubX",
-      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.7.3/src-tauri/icons/ios/AppIcon-512@2x.png",
+      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.8.0/src-tauri/icons/ios/AppIcon-512@2x.png",
       "tintColor": "#38BDF8",
       "category": "entertainment",
       "appPermissions": {
@@ -1605,41 +1605,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "3.7.3",
+              "version": "3.8.0",
               "date": "2026-12-10",
-              "publishedAt": "2026-12-10T10:48:56Z",
-              "buildVersion": "3.7.3",
-              "buildNumber": "3.7.3",
-              "localizedDescription": "HGhubX v3.7.3\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增通用动态多档画质与多轨内联 HLS 子清单、横屏快捷切线路与亮度/音量手势调节、本地视频源备注名、8 分组精简设置页与按视频源独立记忆线路，并支持 host.fetch 二进制请求体 bodyB64；同时修复 Android 旧版 System WebView 点击切页闪退与渲染进程自愈、iOS/回环直链切倍速卡顿回跳以及受限 CDN 流式代理 403 问题（Android TV 独立版同步发布 tv-v3.7.3）。\n新增与优化\n1. 通用动态多档画质与多轨内联 HLS 子清单（#644）：视频源现可声明任意档位 PlayInfo.qualities[]，并与多码率 HLS Master 统一平滑切换（开启「优先高清」自动取消视口限高并锁定最高可解档，关闭时沿用自动自适应码率，不可播档位自动按代次安全回退）；同时支持流作用域多轨内联 HLS 子清单，100% 向后兼容旧源。\n2. 横屏快捷切线路、左右上下滑调节亮度/音量与分级触觉震动（#644）：横屏全屏与桌面端在多线路源下提供快捷切线路浮层，无需退出全屏即可切线；横屏视觉左侧上下滑动调亮度、右侧上下滑动调音量（完整兼容移动端旋转全屏），配备防误触边界保护、悬浮指示条与分级触觉反馈。\n3. 本地视频源备注名且升级与局域网同步自动保留（#646）：在「设置 → 视频源 → 编辑备注名与分组」中支持为视频源自定义最多 40 字的本地备注名与一键恢复原名，全端展示与搜索统一生效，且不修改源清单…",
-              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.3/HGhubX_3.7.3_ios.ipa",
-              "size": 7434351,
+              "publishedAt": "2026-12-10T15:26:41Z",
+              "buildVersion": "3.8.0",
+              "buildNumber": "3.8.0",
+              "localizedDescription": "HGhubX v3.8.0\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），全面重构站点验证与 Cookie 管理（就地快捷浮层、软件内嵌式浏览器捕获、统一持久化、Netscape cookies.txt 导入与局域网加密同步），新增桌面端竖屏播放高度最大化贴边模式；同时修复 hls.js 播放独立音轨 HLS 流无声问题、补齐 8K 自适应清晰度识别并隔离不支持历史接口的账号同步失败（Android TV 独立版同步发布 tv-v3.8.0）。\n新增与优化\n1. 全新站点验证与 Cookie 全链路管理（#650）：\n   - 播放或列表遇到需要 Cookie/人机验证的报错时，错误条高亮「站点验证与 Cookie」主按钮（支持源插件标准信号 SRC_COOKIE_REQUIRED / SRC_SITE_VERIFY 并兼容旧源 403 与关键词），点开在当前页面就地弹出浮层，完成验证或导入后自动关闭并重试当前播放。\n   - 移除冗余的「打开原站浏览器」，「浏览器登录 / 验证」升级为软件内嵌式隔离弹窗（Windows/macOS 使用主窗内嵌子 WebView，Linux/iOS/Android/HarmonyOS 统一软件卡片风格）；打开后停留至用户主动点「保存 Cookie 并完成」，允许跳转公网 HTTPS 第三方登录/验证页，保存时严格仅提取该源授权域名下的 Cookie。\n   - 后台自动过盾、内置浏览器捕获、手动导入（新增兼容 Netscape cookies.txt 格式）与局域网接收的 Cook…",
+              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.8.0/HGhubX_3.8.0_ios.ipa",
+              "size": 7563422,
               "minOSVersion": "15.0",
-              "releaseTag": "v3.7.3",
-              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.7.3"
+              "releaseTag": "v3.8.0",
+              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.8.0"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "3.7.3",
+          "version": "3.8.0",
           "date": "2026-12-10",
-          "publishedAt": "2026-12-10T10:48:56Z",
-          "buildVersion": "3.7.3",
-          "buildNumber": "3.7.3",
-          "localizedDescription": "HGhubX v3.7.3\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增通用动态多档画质与多轨内联 HLS 子清单、横屏快捷切线路与亮度/音量手势调节、本地视频源备注名、8 分组精简设置页与按视频源独立记忆线路，并支持 host.fetch 二进制请求体 bodyB64；同时修复 Android 旧版 System WebView 点击切页闪退与渲染进程自愈、iOS/回环直链切倍速卡顿回跳以及受限 CDN 流式代理 403 问题（Android TV 独立版同步发布 tv-v3.7.3）。\n新增与优化\n1. 通用动态多档画质与多轨内联 HLS 子清单（#644）：视频源现可声明任意档位 PlayInfo.qualities[]，并与多码率 HLS Master 统一平滑切换（开启「优先高清」自动取消视口限高并锁定最高可解档，关闭时沿用自动自适应码率，不可播档位自动按代次安全回退）；同时支持流作用域多轨内联 HLS 子清单，100% 向后兼容旧源。\n2. 横屏快捷切线路、左右上下滑调节亮度/音量与分级触觉震动（#644）：横屏全屏与桌面端在多线路源下提供快捷切线路浮层，无需退出全屏即可切线；横屏视觉左侧上下滑动调亮度、右侧上下滑动调音量（完整兼容移动端旋转全屏），配备防误触边界保护、悬浮指示条与分级触觉反馈。\n3. 本地视频源备注名且升级与局域网同步自动保留（#646）：在「设置 → 视频源 → 编辑备注名与分组」中支持为视频源自定义最多 40 字的本地备注名与一键恢复原名，全端展示与搜索统一生效，且不修改源清单…",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.3/HGhubX_3.7.3_ios.ipa",
-          "size": 7434351,
+          "publishedAt": "2026-12-10T15:26:41Z",
+          "buildVersion": "3.8.0",
+          "buildNumber": "3.8.0",
+          "localizedDescription": "HGhubX v3.8.0\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），全面重构站点验证与 Cookie 管理（就地快捷浮层、软件内嵌式浏览器捕获、统一持久化、Netscape cookies.txt 导入与局域网加密同步），新增桌面端竖屏播放高度最大化贴边模式；同时修复 hls.js 播放独立音轨 HLS 流无声问题、补齐 8K 自适应清晰度识别并隔离不支持历史接口的账号同步失败（Android TV 独立版同步发布 tv-v3.8.0）。\n新增与优化\n1. 全新站点验证与 Cookie 全链路管理（#650）：\n   - 播放或列表遇到需要 Cookie/人机验证的报错时，错误条高亮「站点验证与 Cookie」主按钮（支持源插件标准信号 SRC_COOKIE_REQUIRED / SRC_SITE_VERIFY 并兼容旧源 403 与关键词），点开在当前页面就地弹出浮层，完成验证或导入后自动关闭并重试当前播放。\n   - 移除冗余的「打开原站浏览器」，「浏览器登录 / 验证」升级为软件内嵌式隔离弹窗（Windows/macOS 使用主窗内嵌子 WebView，Linux/iOS/Android/HarmonyOS 统一软件卡片风格）；打开后停留至用户主动点「保存 Cookie 并完成」，允许跳转公网 HTTPS 第三方登录/验证页，保存时严格仅提取该源授权域名下的 Cookie。\n   - 后台自动过盾、内置浏览器捕获、手动导入（新增兼容 Netscape cookies.txt 格式）与局域网接收的 Cook…",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.8.0/HGhubX_3.8.0_ios.ipa",
+          "size": 7563422,
           "minOSVersion": "15.0",
-          "releaseTag": "v3.7.3",
-          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.7.3"
+          "releaseTag": "v3.8.0",
+          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.8.0"
         }
       ],
-      "version": "3.7.3",
+      "version": "3.8.0",
       "versionDate": "2026-12-10",
-      "versionDescription": "HGhubX v3.7.3\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增通用动态多档画质与多轨内联 HLS 子清单、横屏快捷切线路与亮度/音量手势调节、本地视频源备注名、8 分组精简设置页与按视频源独立记忆线路，并支持 host.fetch 二进制请求体 bodyB64；同时修复 Android 旧版 System WebView 点击切页闪退与渲染进程自愈、iOS/回环直链切倍速卡顿回跳以及受限 CDN 流式代理 403 问题（Android TV 独立版同步发布 tv-v3.7.3）。\n新增与优化\n1. 通用动态多档画质与多轨内联 HLS 子清单（#644）：视频源现可声明任意档位 PlayInfo.qualities[]，并与多码率 HLS Master 统一平滑切换（开启「优先高清」自动取消视口限高并锁定最高可解档，关闭时沿用自动自适应码率，不可播档位自动按代次安全回退）；同时支持流作用域多轨内联 HLS 子清单，100% 向后兼容旧源。\n2. 横屏快捷切线路、左右上下滑调节亮度/音量与分级触觉震动（#644）：横屏全屏与桌面端在多线路源下提供快捷切线路浮层，无需退出全屏即可切线；横屏视觉左侧上下滑动调亮度、右侧上下滑动调音量（完整兼容移动端旋转全屏），配备防误触边界保护、悬浮指示条与分级触觉反馈。\n3. 本地视频源备注名且升级与局域网同步自动保留（#646）：在「设置 → 视频源 → 编辑备注名与分组」中支持为视频源自定义最多 40 字的本地备注名与一键恢复原名，全端展示与搜索统一生效，且不修改源清单…",
-      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.3/HGhubX_3.7.3_ios.ipa",
-      "size": 7434351,
+      "versionDescription": "HGhubX v3.8.0\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），全面重构站点验证与 Cookie 管理（就地快捷浮层、软件内嵌式浏览器捕获、统一持久化、Netscape cookies.txt 导入与局域网加密同步），新增桌面端竖屏播放高度最大化贴边模式；同时修复 hls.js 播放独立音轨 HLS 流无声问题、补齐 8K 自适应清晰度识别并隔离不支持历史接口的账号同步失败（Android TV 独立版同步发布 tv-v3.8.0）。\n新增与优化\n1. 全新站点验证与 Cookie 全链路管理（#650）：\n   - 播放或列表遇到需要 Cookie/人机验证的报错时，错误条高亮「站点验证与 Cookie」主按钮（支持源插件标准信号 SRC_COOKIE_REQUIRED / SRC_SITE_VERIFY 并兼容旧源 403 与关键词），点开在当前页面就地弹出浮层，完成验证或导入后自动关闭并重试当前播放。\n   - 移除冗余的「打开原站浏览器」，「浏览器登录 / 验证」升级为软件内嵌式隔离弹窗（Windows/macOS 使用主窗内嵌子 WebView，Linux/iOS/Android/HarmonyOS 统一软件卡片风格）；打开后停留至用户主动点「保存 Cookie 并完成」，允许跳转公网 HTTPS 第三方登录/验证页，保存时严格仅提取该源授权域名下的 Cookie。\n   - 后台自动过盾、内置浏览器捕获、手动导入（新增兼容 Netscape cookies.txt 格式）与局域网接收的 Cook…",
+      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.8.0/HGhubX_3.8.0_ios.ipa",
+      "size": 7563422,
       "minOSVersion": "15.0"
     },
     {
