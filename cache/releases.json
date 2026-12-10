@@ -7402,6 +7402,26 @@
   ],
   "ios151/One-releases": [
     {
+      "tag": "v2.0.1-25",
+      "name": "One 2.0.1 (25)",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T03:11:36Z",
+      "body": "## 2.0.1 (build 25)\n\n- 改进：去掉直播入口\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。\n",
+      "ipas": [
+        {
+          "name": "One-unsigned.ipa",
+          "size": 1736669,
+          "url": "https://github.com/ios151/One-releases/releases/download/v2.0.1-25/One-unsigned.ipa",
+          "id": 858428405,
+          "updated_at": "2026-12-10T03:11:35Z",
+          "digest": "sha256:f04f896f7ed0b92b5250dfb36cc1dcd0856321ea67d9d5647390facf223f8b66",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v2.0.0-24",
       "name": "One 2.0.0 (24)",
       "pre": false,
@@ -7777,26 +7797,6 @@
           "id": 667854731,
           "updated_at": "2026-10-23T03:34:36Z",
           "digest": "sha256:dba9758a1db2f44acd5c298ce2be4d295e4fb39250cb3592c195412971a7aa09",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v1.3.0-4",
-      "name": "One 1.3.0 (4)",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-23",
-      "published_at": "2026-10-23T00:18:33Z",
-      "body": "## 1.3.0 (build 4)\n\n- 已下载的内容，在「我的 → 下载」里点一下就能直接播放，不用联网，也不用去「文件」App 里翻；视频的字幕会跟着下载一起存下来，离线也有字幕\n- 自动检查更新：每天检查一次，有新版本会提示你去下载；也可以在「我的 → 检查更新」里手动检查\n- 公告：有公告时，输完口令后弹一次（每天最多一次）\n\n安装包是未签名的，请用自己的证书 / SideStore 等自签后安装。\n",
-      "ipas": [
-        {
-          "name": "One-unsigned.ipa",
-          "size": 1152058,
-          "url": "https://github.com/ios151/One-releases/releases/download/v1.3.0-4/One-unsigned.ipa",
-          "id": 667484085,
-          "updated_at": "2026-10-23T00:18:32Z",
-          "digest": "sha256:6a7058a1da8ebbb7883f2363192f11ef9f5bb2b8fe6661cee25c590fa4e80e22",
           "state": "uploaded"
         }
       ]
