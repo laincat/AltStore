@@ -17346,6 +17346,26 @@
   ],
   "missuo/kumone": [
     {
+      "tag": "v0.4.0",
+      "name": "Kumone 0.4.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T16:18:47Z",
+      "body": "### Added\n\n- **App**: the whole interface is rebuilt in native AppKit on macOS and UIKit on iOS/iPadOS, with Liquid Glass on macOS 26 / iOS 26 and the previous look on earlier systems; scrolling, page transitions and Now Playing are smoother (#248).\n- **Podcasts**: a Podcasts page with your subscribed shows plus featured and popular ones, podcast pages with subscribe, play all, oldest/newest order and paged episodes, and a Podcasts tab in search (#133).\n- **Custom sources**: import LX Music–style custom source scripts from a file, link or pasted text; they join the built-in sources in one ordered list and are only asked when NetEase refuses a song or offers a trial (#82).\n- **Siri and Shortcuts**: play daily recommendations, liked songs, Personal FM, a playlist by name or a song, and pause, resume, skip or like, by voice or from the Shortcuts app (#194).\n- **iOS**: AutoMix smart transitions, with gapless and beat-matched crossfades and loudness matching, using the same engine as macOS (#222).\n- **macOS**: an opt-in Spatial Audio switch plays through the system player so AirPods Spatial Audio works while AutoMix is off (#179, thanks @Ouyang-Yu).\n- **macOS**: the Song Cache switch is back; with it off, played songs are not kept and temporary files are cleaned up (#158).\n- **Search**: suggestions while you type, and pasting a NetEase share link or share text opens the playlist, album, artist or song directly (#238, #160).\n- **Sharing**: share or copy links for playlists, albums and songs, and kumone:// links open Kumone (#160).\n- **Artist**: an All Songs page next to Popular Songs, sorted by popular or latest (#208).\n- **Settings**: Show Hot Searches (#101), a lyrics font size slider (#187), and on iOS which tabs to show and whether Search is its own tab (#110).\n- **Cloud drive**: songs you uploaded show the lyrics embedded in the file when NetEase has none (#209).\n- **Comments**: open sorted by Hot; in Now Playing a single sort button replaces the segment bar.\n\n### Fi",
+      "ipas": [
+        {
+          "name": "Kumone-iOS-0.4.0.ipa",
+          "size": 4738627,
+          "url": "https://github.com/missuo/kumone/releases/download/v0.4.0/Kumone-iOS-0.4.0.ipa",
+          "id": 861203335,
+          "updated_at": "2026-12-10T16:18:46Z",
+          "digest": "sha256:79d991142917c0138ebc6067caa902ac58f2bcf8b8a8b6f06b1633aba10b1317",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.3.38",
       "name": "Kumone 0.3.38",
       "pre": false,
