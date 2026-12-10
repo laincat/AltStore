@@ -7804,6 +7804,26 @@
   ],
   "ios151/Insav-releases": [
     {
+      "tag": "v1.3.2-7",
+      "name": "Insav 1.3.2 (7)",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T00:49:29Z",
+      "body": "## 1.3.2 (build 7)\n\n- 连不上时的提示更清楚了：「安全连接失败（证书）」现在会说明是哪种原因、该怎么办，比如手机系统里的证书名单太旧、需要更新 iOS，或者是代理 / 抓包工具在解密。提示末尾带一个诊断码（形如 -1202），截图发给作者就能看出是哪种\n- 修复：手机系统的证书名单太旧时，原来会误弹「检测到抓包」，让人去关脚本，其实关了也没用；现在不再弹，改成告诉你更新 iOS\n- 其余功能同 1.3.1 (6)\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。\n",
+      "ipas": [
+        {
+          "name": "Insav-unsigned.ipa",
+          "size": 1641977,
+          "url": "https://github.com/ios151/Insav-releases/releases/download/v1.3.2-7/Insav-unsigned.ipa",
+          "id": 857991994,
+          "updated_at": "2026-12-10T00:49:28Z",
+          "digest": "sha256:756295fa215b7a2086c5e1ae032d42ff1f68caff3607d95a9166631b428c9953",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.3.1-6",
       "name": "Insav 1.3.1 (6)",
       "pre": false,
