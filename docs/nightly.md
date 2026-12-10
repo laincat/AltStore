@@ -52,7 +52,7 @@
 | Kazumi | 2.4.9 | 无 | 无预发布 |
 | Kazumi-Swift | 3.1.9 | 无 | 无预发布 |
 | KMusic | 2.3.0 | 无 | 无预发布 |
-| Kumone | 0.3.38 | 无 | 无预发布 |
+| Kumone | 0.4.0 | 无 | 无预发布 |
 | LightNovelShelf | 1.13.3 | 无 | 无预发布 |
 | LinuxRunner | 1.1.3 | 无 | 无预发布 |
 | LiveContainer+SideStore | 3.8.0 | nightly (2026-12-05) | 不收：未启用 nightly 轨道 |
