@@ -1,6 +1,26 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "v3.8.0",
+      "name": "v3.8.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T15:26:41Z",
+      "body": "# HGhubX v3.8.0\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），全面重构站点验证与 Cookie 管理（就地快捷浮层、软件内嵌式浏览器捕获、统一持久化、Netscape `cookies.txt` 导入与局域网加密同步），新增桌面端竖屏播放高度最大化贴边模式；同时修复 `hls.js` 播放独立音轨 HLS 流无声问题、补齐 `8K` 自适应清晰度识别并隔离不支持历史接口的账号同步失败（Android TV 独立版同步发布 `tv-v3.8.0`）。\n\n## 新增与优化\n1. **全新站点验证与 Cookie 全链路管理（#650）**：\n   - 播放或列表遇到需要 Cookie/人机验证的报错时，错误条高亮「站点验证与 Cookie」主按钮（支持源插件标准信号 `SRC_COOKIE_REQUIRED` / `SRC_SITE_VERIFY` 并兼容旧源 403 与关键词），点开在当前页面就地弹出浮层，完成验证或导入后自动关闭并重试当前播放。\n   - 移除冗余的「打开原站浏览器」，「浏览器登录 / 验证」升级为软件内嵌式隔离弹窗（Windows/macOS 使用主窗内嵌子 WebView，Linux/iOS/Android/HarmonyOS 统一软件卡片风格）；打开后停留至用户主动点「保存 Cookie 并完成」，允许跳转公网 HTTPS 第三方登录/验证页，保存时严格仅提取该源授权域名下的 Cookie。\n   - 后台自动过盾、内置浏览器捕获、手动导入（新增兼容 Netscape `cookies.txt` 格式）与局域网接收的 Cookie 全部统一落盘持久化，同源按域名全量替换；重启、切源与清缓存均保留，切换代理节点仅自动剔除 `cf_clearance`，退出账号仅清当前源会话态。\n   - 新增「站点 Cookie 管理」统一汇总页（位于「视频源管理」顶部与「设置 → 存储」）、源卡片脱敏角标、切源弹窗快捷入口以及按域名展示的脱敏键名视图（绝不回显明文值）。\n   - 支持通过已配对局域网加密通道手动推送单源 Cookie，或在推送视频源时按需勾选「附带站点 Cookie（默认关闭）」，方便电脑/手机向手机或 Android TV 同步站点 Cookie（绝不进入分享链接或后台静默片库同步）。\n2. **桌面端竖屏播放高度最大化贴边模式（#620、#651）**：Windows、macOS 与 Linux 自动识别竖屏视频（`videoHeight > videoWidth`），在播放器控制条与桌面顶栏提供独立「竖屏高度最大化」切换入口与快捷键 `Shift+F`（不劫持原有 `F` 全屏、标题栏最大化及窗口置顶）；进入后高度撑满显示器工作区、宽度按视频比例自动收窄并默认贴右侧停靠（支持拖动与微调并记忆停靠位置，自动收起左侧导航栏与窄窗底部抽屉面板）；刷到横屏视频保持窄窗不跳变，切离播放页或触发全屏/最大化时自动还原原窗口尺寸。\n3. **自适应画质新增 `8K` 档位识别（#648）**：未显式声明 `qualities[]` 的多码率 HLS 主清单现可正确识别 `4320p` / `8K` 变体标签，配合源声明动态画质放开 4K 以上档位展示。\n\n## 修复\n1. **独立音轨 HLS 视频播放无声（#648）**：此前打包将 `hls.js` 别名指向精简版 `hls.light`，裁掉了 `AudioTrackController` / `AudioStreamController`，导致含 `#EXT-X-MEDIA:TYPE=AUDIO` 分离音轨的 HLS 播放完全无声 -> 切换为完整版 `hls.js` 按需懒加载构建，分离音轨流恢复正常出声。\n2. **账号同步遇不支持观看历史接口时中断失败与同源升级残留熔断（#649、#652）**：此前部分支持登录但未实现观看历史写入接口的视频源在播放后因 `accountHistoryRecord` 抛出 `SRC_UNSUPPORTED` 连带熔断整个账号的点赞与收藏同步，且用户原地覆盖升级同 ID 新版源后旧熔断标记不会自动清除 -> 隔离历史读写与整套账号同步的熔断边界，并在同 ID 视频源原地升级版本时自动重置熔断状态、触发补同步与脏历史重传（源验收脚本同步补齐 `manifest.account.features` 与导出方法的 1:1 静态校验）。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的 NSIS 安装包与便携包（`x64`），保留应用内自动更新与本机数据；macOS 提供 Universal DMG；Linux 提供 `amd6",
+      "ipas": [
+        {
+          "name": "HGhubX_3.8.0_ios.ipa",
+          "size": 7563422,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.8.0/HGhubX_3.8.0_ios.ipa",
+          "id": 860996908,
+          "updated_at": "2026-12-10T15:26:40Z",
+          "digest": "sha256:394cb22e8ae600deab21d2ecd3f13e2e7341d04036b8aea47518d51d71be72c2",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v3.7.3",
       "name": "v3.7.3",
       "pre": false,
@@ -309,16 +329,6 @@
           "state": "uploaded"
         }
       ]
-    },
-    {
-      "tag": "tv-v3.6.2",
-      "name": "HGhubX TV tv-v3.6.2",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-07",
-      "published_at": "2026-12-07T19:44:42Z",
-      "body": "# HGhubX TV tv-v3.6.2\n\n本版面向 Android TV 独立版，同步引入细分接口/播放报错编号与排查建议、按视频源自适应封面卡片比例与网格列数，并修复 TV 应用内更新缓存包文件名冲突、空列表健康检查误报以及浏览器模式后台静默取页稳定性问题。\n\n## 新增与优化\n1. **报错类型细化、专业编号与排查建议（#580）**：共享本地媒体代理与播放器同步透传脱敏结构化错误码，TV 端接口与播放失败时明确展示 `SEC_POLICY_*`、`HTTP_401`–`HTTP_504`、`MEDIA_PLAYLIST_HTML`/`MEDIA_PLAYLIST_INVALID`/`MEDIA_UNWRAP_FAILED`/`MEDIA_KEY_ERROR`/`MEDIA_SEG_NET`/`MEDIA_CODEC`/`MEDIA_DECRYPT`/`MEDIA_TIMEOUT` 与 `NET_*` 等专业编号及对应解决方式。\n2. **按视频源自适应封面比例与网格列数（#577）**：浏览页、片库页与详情封面按视频源自动识别并持久化横版 `16:9`、竖版 `3:4` 或方图 `1:1` 比例（支持源清单声明 `manifest.media.coverAspect`），并动态联动横滑卡宽与网格列数（横版 3 列、方图 4 列、竖版 5 列）。\n3. **复用统一 Release 加速镜像与直连回退管线（#576）**：TV 一键更新与标准版统一复用共享镜像前缀与官方 CDN 白名单直连回退逻辑，继续保持 SHA-256 完整性强校验。\n\n## 修复\n1. **TV 应用内一键更新缓存 APK 固定文件名冲突（#575）**：此前更新包固定写入 `hghubx-tv-update.apk`，跨版本连续升级在部分系统安装器上易命中旧 URI 缓存 -> 改用带版本号与短摘要的唯一文件名并在落盘前清理旧包，TV 原生壳动态定位最新缓存包并补齐文件名 `ClipData` 与显式 URI 授权。\n2. **视频源上游 404 返回空数组时「测试」误报正常（#578）**：此前失效源返回 `{ items: [] }` 时测试仍报正常 -> 默认列表探测拒绝空数组并返回本地化失败原因。\n3. **浏览器模式后台静默取页稳定性修复（#574）**：同步合入 Cloudflare 无感探测脚本误判修正、单源快路径并发限流与退避冷却，减少后台静默取页误触发挑战。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.6.2_arm64.apk`、`HGhubX-TV_3.6.2_arm.apk`、`HGhubX-TV_3.6.2_x86_64.apk`（`com.hghubx.tv`，`versionCode=3006002`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.6.1`/`tv-v3.6.0`/`tv-v3.5.x` 直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- [PR #580 TV CI #47895193623](https://github.com/zxsos/HGhubX/actions/runs/47895193623) 与 [标准版 CI #47895193639](https://github.com/zxsos/HGhubX/actions/runs/47895193639)：TV 构建、`test-tv-remote`、`test-tv-fixes` 及共享 Rust 核心全部通过。\n- [PR #579 TV CI #47892869210](https://github.com/zxsos/HGhubX/actions/runs/47892869210)、[PR #578 TV CI #47890682490](https://github.com/zxsos/HGhubX/actions/runs/47890682490) 与 [PR #575 TV 构建预演 #47861691506](https://github.com/zxsos/HGhubX/actions/runs/47861691506) 全部通过。\n",
-      "ipas": []
     }
   ],
   "openAnimeFlow/AnimeFlow": [
