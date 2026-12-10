@@ -108,7 +108,7 @@
 | SceneBox | `app.scenebox.SceneBox` | 1.0.4 | iOS 18.0+ | 无 | [donbytyqi/scenebox](https://github.com/donbytyqi/scenebox) |
 | SideStore | `com.SideStore.SideStore` | 0.7.0-20260911.328+6032424a | iOS 15.0+ | 无 | [SideStore/SideStore](https://github.com/SideStore/SideStore) |
 | Silverphase | `com.silverphase.editor` | 1.1.1 | iOS 18.0+ | 无 | [akinal5765-byte/Silverphase](https://github.com/akinal5765-byte/Silverphase) |
-| StikDebug | `com.stik.stikdebug` | 3.2.2 | iOS 17.4+ | 无 | [StikDebug/StikDebug](https://github.com/StikDebug/StikDebug) |
+| StikDebug | `com.stik.stikdebug` | 3.3.0 | iOS 17.4+ | 无 | [StikDebug/StikDebug](https://github.com/StikDebug/StikDebug) |
 | Swipt | `io.nekohasekai.swipt` | 0.1.0 | iOS 16.4+ | 无 | [swipt-automation/swipt](https://github.com/swipt-automation/swipt) |
 | TiebaPure | `dev.infinityf4p.tiebapure` | 1.4.15 | iOS 16.4+ | 无 | [infinityf4p/TiebaPure-iOS](https://github.com/infinityf4p/TiebaPure-iOS) |
 | Tsumiru | `com.suwayomi.tachideskSorayomi` | 1.7.0 | iOS 15.0+ | 无 | [Suwayomi/Suwayomi-Tsumiru](https://github.com/Suwayomi/Suwayomi-Tsumiru) |
