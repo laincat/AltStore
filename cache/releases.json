@@ -1,6 +1,36 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "v3.7.3",
+      "name": "v3.7.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T10:48:56Z",
+      "body": "# HGhubX v3.7.3\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增通用动态多档画质与多轨内联 HLS 子清单、横屏快捷切线路与亮度/音量手势调节、本地视频源备注名、8 分组精简设置页与按视频源独立记忆线路，并支持 `host.fetch` 二进制请求体 `bodyB64`；同时修复 Android 旧版 System WebView 点击切页闪退与渲染进程自愈、iOS/回环直链切倍速卡顿回跳以及受限 CDN 流式代理 `403` 问题（Android TV 独立版同步发布 `tv-v3.7.3`）。\n\n## 新增与优化\n1. **通用动态多档画质与多轨内联 HLS 子清单（#644）**：视频源现可声明任意档位 `PlayInfo.qualities[]`，并与多码率 HLS Master 统一平滑切换（开启「优先高清」自动取消视口限高并锁定最高可解档，关闭时沿用自动自适应码率，不可播档位自动按代次安全回退）；同时支持流作用域多轨内联 HLS 子清单，100% 向后兼容旧源。\n2. **横屏快捷切线路、左右上下滑调节亮度/音量与分级触觉震动（#644）**：横屏全屏与桌面端在多线路源下提供快捷切线路浮层，无需退出全屏即可切线；横屏视觉左侧上下滑动调亮度、右侧上下滑动调音量（完整兼容移动端旋转全屏），配备防误触边界保护、悬浮指示条与分级触觉反馈。\n3. **本地视频源备注名且升级与局域网同步自动保留（#646）**：在「设置 → 视频源 → 编辑备注名与分组」中支持为视频源自定义最多 40 字的本地备注名与一键恢复原名，全端展示与搜索统一生效，且不修改源清单与 Ed25519 签名，同 ID 更新/覆盖升级与回滚均自动保留，并兼容局域网互联同步与旧版客户端互通。\n4. **设置页重组为 8 组并按视频源独立记忆线路（#642）**：标准版桌面与手机设置页统一精简为 8 个分组，将「播放线路」与「自动选线」迁入「视频源」并在已启用多线路源卡片内嵌切线入口，「网络与安全」收口为代理与严格安全模式；底层 `line.json` 升级至 v3 按视频源分别保存所选线路与自定义镜像，切源再切回互不覆盖。\n5. **`host.fetch` 支持二进制请求体 `bodyB64`（#634）**：视频源插件 `host.fetch` / `host.fetchAsync` 新增可选标准 Base64 请求体字段 `bodyB64`，支持加密二进制 POST 协议站点（与 `body` 同受 256 KiB 上限约束，非法 Base64 明确抛错不静默丢弃）。\n\n## 修复\n1. **Android 旧版 System WebView 点击切页原生闪退与渲染进程崩溃/OOM 恢复（#614、#647）**：此前 Android 11–13 搭载旧版 System WebView（Chromium 85–110，如 92/96）的荣耀、小米等设备点击「设置」等切页按钮时，Blink 在点击收尾阶段因隐藏页面层含 `content-visibility: hidden` 触发 `DisplayLock` `SIGTRAP` 崩溃且宿主未处理渲染进程退出 -> 仅在旧引擎 CSS 轨（`< Chrome 111 / Safari 16.2`）移除 `content-visibility: hidden/auto` 与 `contain-intrinsic-*`（现代 WebView 原样保留性能优化），并在 Android 端覆写 `onRenderProcessGone()` 配合 `WryActivity` 保留 Rust 窗口状态自动安全重建 `RustWebView`（附防死循环熔断）。\n2. **iOS 与回环直链切倍速明显卡顿回退，以及桌面倍速菜单焦点异常（#645）**：此前回环直链 `/seg` 切倍速重锚关键帧时每次重连上游并重跑解密，叠加 `<video>.playbackRate` 重复写入与 `MediaSession` 当帧冲击导致 `1× ↔ 2×` 切换后约 200–300ms 停顿并回退关键帧 -> 在 `media_range` 新增有界滑动窗口缓存（默认 4 MiB）复用近期明文块并优化 CBC 未对齐快退，前端按容差去重 `playbackRate` 写入并防抖 `MediaSession` 同步，同时修复桌面倍速菜单重渲染抢焦点问题。\n3. **Linux / iOS 流式媒体代理在禁 `HEAD` 或限制单次 `Range` 的 CDN 下报 `403`（#644）**：`HEAD` 遇 `400/403/405/501` 自动改为",
+      "ipas": [
+        {
+          "name": "HGhubX_3.7.3_ios.ipa",
+          "size": 7434351,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.7.3/HGhubX_3.7.3_ios.ipa",
+          "id": 859923039,
+          "updated_at": "2026-12-10T10:48:55Z",
+          "digest": "sha256:15fa5ecb56ff119ad2b47d86fe0434230fb273379868f2a277e8d0641ba91460",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "tv-v3.7.3",
+      "name": "HGhubX TV tv-v3.7.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T10:46:55Z",
+      "body": "# HGhubX TV tv-v3.7.3\n\n本版面向 Android TV 独立版，新增本地视频源备注名、动态多档画质与多轨内联 HLS 子清单、按视频源独立记忆线路及 `host.fetch` 二进制请求体支持，同时补齐旧版系统 WebView 点击切页闪退修复、渲染进程崩溃/OOM 自动恢复与流式媒体代理缓冲优化（标准版同步发布 `v3.7.3`）。\n\n## 新增与优化\n1. **本地视频源备注名且升级与局域网同步自动保留（#646）**：在「设置 → 视频源」中新增「备注名」遥控器键盘编辑弹窗（上限 40 字，可恢复原名），TV 顶栏、源列表与切源弹层统一按备注名展示并保留原名辅助显示，同 ID 更新升级自动保留且兼容局域网互联同步。\n2. **支持源声明动态多档画质与多轨内联 HLS 子清单（#644）**：TV 播放器同步接入 `PlayInfo.qualities[]` 动态画质与多码率 HLS 平滑切换，不可播档位自动按代次安全回退，完整向后兼容旧源。\n3. **按视频源独立记忆线路与 `host.fetch` 二进制请求体（#642、#634）**：底层 `line.json` 升级至 v3 按视频源分别持久化所选线路与自定义镜像；源插件运行时新增 `bodyB64` 支持二进制加密 POST 源。\n\n## 修复\n1. **Android 旧版 WebView 点击切页闪退与渲染进程恢复防线（#614、#647）**：TV 旧版 CSS 轨剔除可能触发 Chromium 85–110 Blink `DisplayLock` `SIGTRAP` 崩溃的 `content-visibility: hidden/auto` 与 `contain-intrinsic-*`，并在 Android 构建期为 `RustWebViewClient.kt` 覆写 `onRenderProcessGone()` 配合 `WryActivity` 自动安全重建 `RustWebView`（附防死循环熔断）。\n2. **流式媒体代理防 `403` 与近期范围窗口缓存（#644、#645）**：同步底层 `media_range` 在禁 `HEAD` / 受限 `Range` CDN 下的 2 MiB 有界分块流式回退与有界滑动窗口缓存优化，并按容差去重 `<video>.playbackRate` 写入。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.7.3_arm64.apk`、`HGhubX-TV_3.7.3_arm.apk`、`HGhubX-TV_3.7.3_x86_64.apk`（`com.hghubx.tv`，`versionCode=3007003`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.7.x`/`tv-v3.6.x` 直接覆盖升级，保留已导入视频源、备注名与置顶排序、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos、@makisekurisu-jp。\n- 感谢问题反馈者 `blmulang`（#614）。\n\n## 验证\n- 主线合入全部 PR（#634、#642、#644、#645、#646、#647）后 CI 全绿：[TV CI #48526037420](https://github.com/zxsos/HGhubX/actions/runs/48526037420)、[标准版 CI #48526037437](https://github.com/zxsos/HGhubX/actions/runs/48526037437)、[Publish i18n Packs #48525875518](https://github.com/zxsos/HGhubX/actions/runs/48525875518)。\n- 发布前本地版本与门禁核验：`node scripts/check-version-sync.mjs --target all`、`node scripts/check-doc-links.mjs`、`node scripts/check-shell-purity.mjs`、`node scripts/check-i18n.mjs`、`node scripts/check-size-budgets.mjs` 全部退出 `0`。\n",
+      "ipas": []
+    },
+    {
       "tag": "v3.7.2",
       "name": "v3.7.2",
       "pre": false,
@@ -288,26 +318,6 @@
       "date": "2026-12-07",
       "published_at": "2026-12-07T12:53:36Z",
       "body": "# HGhubX TV tv-v3.6.1\n\n本版面向 Android TV 独立版，重点修复 Android 11+ 电视盒子局域网互联误显 `127.0.0.1:17656` 与失效二维码的问题，补齐「设置 → 关于」完整发布说明滚动阅读，并同步合入多源切源防卡顿与视频源后台静默浏览器模式取页能力。\n\n## 新增与优化\n1. **视频源后台静默浏览器模式取页（#568）**：Android TV 端同步支持插件的 `manifest.network.mode: \"browser\"` 与 `host.browserFetch` 后台独立进程静默取页及同源 `window.fetch()` 快路径（因遥控器方向键无法可靠操作第三方网页人机验证框，按硬件限制不弹出交互窗口并给出明确提示）。\n2. **多源切源防卡顿提速（#569）**：切源时即时取消旧活动源排队与在途请求、按源去重冷编译字节码并复用事件快照，减少安装多个视频源时的切源等待。\n\n## 修复\n1. **Android TV 局域网互联显示 `127.0.0.1:17656` 与失效回环二维码（#571）**：此前在 Android 11+ 电视盒子上，旧逻辑因系统隐藏网卡标志位而误删物理 `wlan0`/`eth0` 并回退显示 `127.0.0.1:17656` 及失效二维码，且点击「刷新」不会重测本机 IP -> 新增 `SIOCGIFFLAGS`/`SIOCGIFCONF`/`RTM_GETADDR` 多层物理网卡枚举并屏蔽 `/30`–`/32` VPN TUN 与虚拟接口，彻底取消非测试态 `127.0.0.1` 回退；未检测到局域网 IP 时隐藏失效二维码、保留 4 位连接码与端口、提示检查 Wi-Fi / 有线网络或暂时关闭 VPN 并提供遥控器可聚焦「刷新」按钮，网络恢复或切回前台时自动重探。\n2. **TV 关于页更新日志截断且残留 Markdown 语法（#570）**：此前后端硬截断 800 字符且 TV 端仅保留前 5 条并残留链接语法 -> 放宽说明上限并在 TV 端完整清洗保留全部章节，提供遥控器上下滚动阅读区。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.6.1_arm64.apk`、`HGhubX-TV_3.6.1_arm.apk`、`HGhubX-TV_3.6.1_x86_64.apk`（`com.hghubx.tv`，`versionCode=3006001`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.6.0`/`tv-v3.5.x` 直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- [PR #572 TV CI #47822238488](https://github.com/zxsos/HGhubX/actions/runs/47822238488) 与 [标准版 CI #47822238643](https://github.com/zxsos/HGhubX/actions/runs/47822238643)：TV 构建、`test-tv-remote`、`test-tv-fixes` 及共享 Rust 核心全部通过。\n- [PR #571 TV CI #47814380032](https://github.com/zxsos/HGhubX/actions/runs/47814380032) 与 [标准版 CI #47814380035](https://github.com/zxsos/HGhubX/actions/runs/47814380035) 全量通过。\n",
-      "ipas": []
-    },
-    {
-      "tag": "tv-v3.6.0",
-      "name": "HGhubX TV tv-v3.6.0",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-07",
-      "published_at": "2026-12-07T06:21:16Z",
-      "body": "# HGhubX TV tv-v3.6.0\n\n本版面向 Android TV 独立版，大幅优化电视端冷启动、切集、OSD 浮层、搜索片库与老版本 WebView 渲染性能，同步合入共享 Rust 核心、QuickJS 插件池与本地媒体层提速成果，并集中修复电视端进度保存、片库索引与局域网互联的后台耗电和播放发热问题。\n\n## 新增与优化\n1. **电视端冷启动、切集、OSD 与搜索网格全面提速（#543、#550）**：精简启动期重复 IPC 与本地存储写入，优化电视端片库搜索网格、选集切换、播控 OSD 更新以及适配老版本 Android WebView 的样式渲染路径，遥控器浏览与切集响应更迅速。\n2. **播放器切集复用与本地媒体流转发提速（#544、#552、#553）**：切集与切线时复用 HLS 播放实例并延迟接入音频分析节点；本地媒体层支持 MP4 快启 Range 缓存、零拷贝流转发、向量化回环 I/O 与超大预取防护，减少起播卡顿与内存峰值。\n3. **QuickJS 视频源运行时池与 Rust 底层热路径加速（#542、#546、#554）**：复用隔离 QuickJS 插件运行时并优化网络客户端读锁池与异步缓存回收，将阻塞主线程的同步 I/O 移出关键路径，同时加快 MacCMS/TVBox 订阅导入、AES-CBC 解密与 `htmlQuery` 解析。\n\n## 修复\n1. **电视端播放与后台待机耗电、发热及空闲唤醒（#547、#549、#556、#557）**：此前电视端存在暂停播放后仍拉取 HLS 分片、全片库搜索索引与进度保存高频写入、局域网互联页面无谓轮询及静止界面持续 GPU 合成的问题 -> 暂停时停止分片下载并在退入后台时挂起解码器，收口电视端搜索片库抓取、观看进度同步与局域网互联后台唤醒，移除视频上方的重型模糊与空闲定时器，降低盒子长期运行的负载与发热。\n2. **后端运行时并发上限与跨模块稳定性（#541、#555）**：收口 Tokio 工作线程数，为局域网发现增加退避、中止过期预取并修复 Rust 会话、媒体与局域网子系统的稳定性回归问题。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.6.0_arm64.apk`、`HGhubX-TV_3.6.0_arm.apk`、`HGhubX-TV_3.6.0_x86_64.apk`（`com.hghubx.tv`，`versionCode=3006000`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.5.x`/`tv-v3.4.x` 直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- [TV CI #47758788553](https://github.com/zxsos/HGhubX/actions/runs/47758788553)：TV 构建、`test-tv-remote` 与 `test-tv-fixes` 全部通过。\n- [标准版 CI #47758788558](https://github.com/zxsos/HGhubX/actions/runs/47758788558)：共享 Rust 核心、前端构建、浏览器 smoke 与播放回归全部通过。\n",
-      "ipas": []
-    },
-    {
-      "tag": "tv-v3.5.2",
-      "name": "HGhubX TV tv-v3.5.2",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-07",
-      "published_at": "2026-12-07T02:29:04Z",
-      "body": "# HGhubX TV tv-v3.5.2\n\n本版面向 Android TV 独立版，同步合入视频源插件异步执行与子域通配符、媒体层 PNG 自定义 chunk 封装 HLS 解包、千源自动分片短链与深链导入旋转进度、大包导入性能优化、按视频源隔离会话及官方语言包 Ed25519 验签。\n\n## 新增与优化\n1. **视频源插件异步执行、子域通配符、安全播放头与自定义排序（#506、#517）**：QuickJS 沙箱支持 `async`/`Promise` 方法与严格 `https://*.<domain>.<tld>` 通配符，支持白名单 `Referer`/`User-Agent` 播放请求头与源声明的片库排序方式。\n2. **媒体层支持 PNG 自定义 chunk 封装 HLS 解包与直通流式代理（#492、#530、#536）**：支持声明式 `manifest.media.hlsUnwrap`（`png-chunk`）在本地媒体层直接解包 m3u8 清单与分片播放并记录脱敏诊断魔数；优化动态视频时长同步与直链流式代理。\n3. **千源短链自动分片、深链导入进度与大包导入提速（#502、#510、#534）**：支持导入高达 2 MiB 单源、20 MiB 源包与最多 1000 源的 `shz.al` 自动分片嵌套短链；电视端深链导入时展示旋转加载与阶段进度条，底层并行校验与锁外写盘大幅缩短大包导入耗时。\n4. **按视频源隔离账号会话与官方语言包验签（#529、#533、#538）**：底层会话按视频源分槽隔离，多源切换或移除互不干扰；内置官方 `i18n-packs` 通道 Ed25519 公钥 `k1`，拉取与更新语言包时强制验签防回滚。\n\n## 修复\n1. **外部打开大体积 JSON 源包卡顿（#531）**：外部文件导入改为元数据与 ID 接力读取，避免大体积源包在跨桥轮询中拖慢或卡死界面。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.5.2_arm64.apk`、`HGhubX-TV_3.5.2_arm.apk`、`HGhubX-TV_3.5.2_x86_64.apk`（`com.hghubx.tv`，`versionCode=3005002`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.5.1`/`tv-v3.5.0`/`tv-v3.4.x` 直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos、@makisekurisu-jp；感谢问题反馈者 `fengxi555`。\n\n## 验证\n- [TV CI #47734038366](https://github.com/zxsos/HGhubX/actions/runs/47734038366)：TV 构建、`test-tv-remote` 与 `test-tv-fixes` 全部通过。\n- [标准版 CI #47734038429](https://github.com/zxsos/HGhubX/actions/runs/47734038429)：共享 Rust 核心、前端构建、浏览器 smoke 与播放回归全部通过。\n",
       "ipas": []
     }
   ],
