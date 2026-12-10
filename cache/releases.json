@@ -21,6 +21,16 @@
       ]
     },
     {
+      "tag": "tv-v3.8.0",
+      "name": "HGhubX TV tv-v3.8.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T15:07:12Z",
+      "body": "# HGhubX TV tv-v3.8.0\n\n本版面向 Android TV 独立版，新增局域网加密接收/推送站点 Cookie 与接收后自动重试播放、统一持久化 Cookie 仓库以及 `8K` 自适应清晰度识别，并修复独立音轨 HLS 流播放无声问题（标准版同步发布 `v3.8.0`）。\n\n## 新增与优化\n1. **局域网跨端同步站点 Cookie 与 TV 端自动重试（#650）**：\n   - 「设置 → 视频源」展示各源已保存 Cookie 数量角标，提供「通过局域网接收 Cookie」与「清除站点 Cookie」遥控器快捷入口。\n   - 播放或浏览遇到需要 Cookie/站点验证的报错（含 `SRC_COOKIE_REQUIRED` / `SRC_SITE_VERIFY` 或 TV 不可交互验证提示）时，高亮遥控器友好的「通过局域网从手机/电脑同步 Cookie」主按钮；经已配对局域网加密通道收到手机/电脑推送的站点 Cookie 后自动持久化落盘、弹出提示并立即重试当前播放或加载。\n   - 局域网推源同步支持可选开关「附带站点 Cookie（默认关闭）」及单源 Cookie 推送；后台过盾与局域网接收的 Cookie 统一持久落盘，切代理仅自动剔除 `cf_clearance`，重启、切源与清缓存均保留。\n2. **自适应画质新增 `8K` 档位识别（#648）**：多码率 HLS 主清单现可正确识别 `4320p` / `8K` 档位标签。\n\n## 修复\n1. **独立音轨 HLS 视频播放无声（#648）**：此前 TV 端打包使用的 `hls.light.min.js` 裁掉了独立音轨控制器，导致含 `#EXT-X-MEDIA:TYPE=AUDIO` 分离音轨的 HLS 视频静音播放 -> 切换为完整版 `hls.min.js`（仍经 `chrome52` 降级兼容 Android 7.1+ WebView），分离音轨流恢复正常出声。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.8.0_arm64.apk`、`HGhubX-TV_3.8.0_arm.apk`、`HGhubX-TV_3.8.0_x86_64.apk`（`com.hghubx.tv`，`versionCode=3008000`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.7.x`/`tv-v3.6.x` 直接覆盖升级，保留已导入视频源、站点 Cookie、备注名与置顶排序、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- 主线合入全部 PR（#648、#649、#650、#651、#652）后 CI 全绿：[TV CI #48572826302](https://github.com/zxsos/HGhubX/actions/runs/48572826302)、[标准版 CI #48572826148](https://github.com/zxsos/HGhubX/actions/runs/48572826148)、[Publish i18n Packs #48572826194](https://github.com/zxsos/HGhubX/actions/runs/48572826194)。\n- 发布前本地版本与门禁核验：`node scripts/check-version-sync.mjs --target all`、`node scripts/check-doc-links.mjs`、`node scripts/check-shell-purity.mjs`、`node scripts/check-i18n.mjs`、`node scripts/check-size-budgets.mjs`、`node scripts/check-apple-workflows.mjs` 全部退出 `0`。\n",
+      "ipas": []
+    },
+    {
       "tag": "tv-v3.7.3",
       "name": "HGhubX TV tv-v3.7.3",
       "pre": false,
@@ -308,16 +318,6 @@
       "date": "2026-12-07",
       "published_at": "2026-12-07T19:44:42Z",
       "body": "# HGhubX TV tv-v3.6.2\n\n本版面向 Android TV 独立版，同步引入细分接口/播放报错编号与排查建议、按视频源自适应封面卡片比例与网格列数，并修复 TV 应用内更新缓存包文件名冲突、空列表健康检查误报以及浏览器模式后台静默取页稳定性问题。\n\n## 新增与优化\n1. **报错类型细化、专业编号与排查建议（#580）**：共享本地媒体代理与播放器同步透传脱敏结构化错误码，TV 端接口与播放失败时明确展示 `SEC_POLICY_*`、`HTTP_401`–`HTTP_504`、`MEDIA_PLAYLIST_HTML`/`MEDIA_PLAYLIST_INVALID`/`MEDIA_UNWRAP_FAILED`/`MEDIA_KEY_ERROR`/`MEDIA_SEG_NET`/`MEDIA_CODEC`/`MEDIA_DECRYPT`/`MEDIA_TIMEOUT` 与 `NET_*` 等专业编号及对应解决方式。\n2. **按视频源自适应封面比例与网格列数（#577）**：浏览页、片库页与详情封面按视频源自动识别并持久化横版 `16:9`、竖版 `3:4` 或方图 `1:1` 比例（支持源清单声明 `manifest.media.coverAspect`），并动态联动横滑卡宽与网格列数（横版 3 列、方图 4 列、竖版 5 列）。\n3. **复用统一 Release 加速镜像与直连回退管线（#576）**：TV 一键更新与标准版统一复用共享镜像前缀与官方 CDN 白名单直连回退逻辑，继续保持 SHA-256 完整性强校验。\n\n## 修复\n1. **TV 应用内一键更新缓存 APK 固定文件名冲突（#575）**：此前更新包固定写入 `hghubx-tv-update.apk`，跨版本连续升级在部分系统安装器上易命中旧 URI 缓存 -> 改用带版本号与短摘要的唯一文件名并在落盘前清理旧包，TV 原生壳动态定位最新缓存包并补齐文件名 `ClipData` 与显式 URI 授权。\n2. **视频源上游 404 返回空数组时「测试」误报正常（#578）**：此前失效源返回 `{ items: [] }` 时测试仍报正常 -> 默认列表探测拒绝空数组并返回本地化失败原因。\n3. **浏览器模式后台静默取页稳定性修复（#574）**：同步合入 Cloudflare 无感探测脚本误判修正、单源快路径并发限流与退避冷却，减少后台静默取页误触发挑战。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.6.2_arm64.apk`、`HGhubX-TV_3.6.2_arm.apk`、`HGhubX-TV_3.6.2_x86_64.apk`（`com.hghubx.tv`，`versionCode=3006002`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.6.1`/`tv-v3.6.0`/`tv-v3.5.x` 直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- [PR #580 TV CI #47895193623](https://github.com/zxsos/HGhubX/actions/runs/47895193623) 与 [标准版 CI #47895193639](https://github.com/zxsos/HGhubX/actions/runs/47895193639)：TV 构建、`test-tv-remote`、`test-tv-fixes` 及共享 Rust 核心全部通过。\n- [PR #579 TV CI #47892869210](https://github.com/zxsos/HGhubX/actions/runs/47892869210)、[PR #578 TV CI #47890682490](https://github.com/zxsos/HGhubX/actions/runs/47890682490) 与 [PR #575 TV 构建预演 #47861691506](https://github.com/zxsos/HGhubX/actions/runs/47861691506) 全部通过。\n",
-      "ipas": []
-    },
-    {
-      "tag": "tv-v3.6.1",
-      "name": "HGhubX TV tv-v3.6.1",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-07",
-      "published_at": "2026-12-07T12:53:36Z",
-      "body": "# HGhubX TV tv-v3.6.1\n\n本版面向 Android TV 独立版，重点修复 Android 11+ 电视盒子局域网互联误显 `127.0.0.1:17656` 与失效二维码的问题，补齐「设置 → 关于」完整发布说明滚动阅读，并同步合入多源切源防卡顿与视频源后台静默浏览器模式取页能力。\n\n## 新增与优化\n1. **视频源后台静默浏览器模式取页（#568）**：Android TV 端同步支持插件的 `manifest.network.mode: \"browser\"` 与 `host.browserFetch` 后台独立进程静默取页及同源 `window.fetch()` 快路径（因遥控器方向键无法可靠操作第三方网页人机验证框，按硬件限制不弹出交互窗口并给出明确提示）。\n2. **多源切源防卡顿提速（#569）**：切源时即时取消旧活动源排队与在途请求、按源去重冷编译字节码并复用事件快照，减少安装多个视频源时的切源等待。\n\n## 修复\n1. **Android TV 局域网互联显示 `127.0.0.1:17656` 与失效回环二维码（#571）**：此前在 Android 11+ 电视盒子上，旧逻辑因系统隐藏网卡标志位而误删物理 `wlan0`/`eth0` 并回退显示 `127.0.0.1:17656` 及失效二维码，且点击「刷新」不会重测本机 IP -> 新增 `SIOCGIFFLAGS`/`SIOCGIFCONF`/`RTM_GETADDR` 多层物理网卡枚举并屏蔽 `/30`–`/32` VPN TUN 与虚拟接口，彻底取消非测试态 `127.0.0.1` 回退；未检测到局域网 IP 时隐藏失效二维码、保留 4 位连接码与端口、提示检查 Wi-Fi / 有线网络或暂时关闭 VPN 并提供遥控器可聚焦「刷新」按钮，网络恢复或切回前台时自动重探。\n2. **TV 关于页更新日志截断且残留 Markdown 语法（#570）**：此前后端硬截断 800 字符且 TV 端仅保留前 5 条并残留链接语法 -> 放宽说明上限并在 TV 端完整清洗保留全部章节，提供遥控器上下滚动阅读区。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.6.1_arm64.apk`、`HGhubX-TV_3.6.1_arm.apk`、`HGhubX-TV_3.6.1_x86_64.apk`（`com.hghubx.tv`，`versionCode=3006001`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.6.0`/`tv-v3.5.x` 直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- [PR #572 TV CI #47822238488](https://github.com/zxsos/HGhubX/actions/runs/47822238488) 与 [标准版 CI #47822238643](https://github.com/zxsos/HGhubX/actions/runs/47822238643)：TV 构建、`test-tv-remote`、`test-tv-fixes` 及共享 Rust 核心全部通过。\n- [PR #571 TV CI #47814380032](https://github.com/zxsos/HGhubX/actions/runs/47814380032) 与 [标准版 CI #47814380035](https://github.com/zxsos/HGhubX/actions/runs/47814380035) 全量通过。\n",
       "ipas": []
     }
   ],
