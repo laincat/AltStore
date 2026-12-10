@@ -911,7 +911,7 @@
       "developerName": "zxsos",
       "subtitle": "沉浸式竖屏播放",
       "localizedDescription": "第三方客户端（Rust + Tauri 2），沉浸式竖屏播放，界面采用 Fluent 设计。上游仅提供未签名的 iOS 安装包，需自行用 Apple ID 签名安装（TrollStore 可直接导入）。\n\n上游协议为 PolyForm Noncommercial 1.0.0，仅限个人学习与非商业用途，禁止商业使用。项目主页：https://github.com/zxsos/HGhubX",
-      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.7.2/src-tauri/icons/ios/AppIcon-512@2x.png",
+      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.7.3/src-tauri/icons/ios/AppIcon-512@2x.png",
       "tintColor": "#38BDF8",
       "category": "entertainment",
       "appPermissions": {
@@ -923,41 +923,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "3.7.2",
-              "date": "2026-12-09",
-              "publishedAt": "2026-12-09T17:21:06Z",
-              "buildVersion": "3.7.2",
-              "buildNumber": "3.7.2",
-              "localizedDescription": "HGhubX v3.7.2\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增分类总览的运行时插件分类支持，大幅回落正式版安装包体积，并修复鸿蒙端直链 MP4 播几秒自动跳集以及标准版首页播放地址放久失效、点「重试」无效与随机深页死链问题（Android TV 独立版同步发布 tv-v3.7.2）。\n新增与优化\n1. 分类总览支持运行时插件分类（#628）：视频源插件现可实现可选方法 categories() 返回运行时分类列表；启用 capabilities.catalog.categories 时，标准版「分类」页会在频道区块前展示「全部分类」胶囊，点选后直接进入对应频道列表，未实现该方法的既有视频源行为完全不变。\n2. 正式版安装包体积显著回落（#631）：恢复 src-tauri/Cargo.toml 发布配置 [profile.release] 为 opt-level = \"z\"，撤回 tokio、reqwest、hyper、h2、rustls、serde 等 15 个非纯计算依赖的 opt-level = 3 覆写，仅保留 8 个纯 CPU 计算热点 crate（rquickjs-sys、dom_query、html5ever、serde_json、flate2、miniz_oxide、aes、ring）维持 opt-level = 3，消除 v3.7.0 以来全端安装包 30%–39% 的体积膨胀。\n修复\n1. HarmonyOS 播放直链 MP4 源几秒后无报错直接跳下一集（#630）：此前鸿蒙 Ar…",
-              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.2/HGhubX_3.7.2_ios.ipa",
-              "size": 7395577,
+              "version": "3.7.3",
+              "date": "2026-12-10",
+              "publishedAt": "2026-12-10T10:48:56Z",
+              "buildVersion": "3.7.3",
+              "buildNumber": "3.7.3",
+              "localizedDescription": "HGhubX v3.7.3\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增通用动态多档画质与多轨内联 HLS 子清单、横屏快捷切线路与亮度/音量手势调节、本地视频源备注名、8 分组精简设置页与按视频源独立记忆线路，并支持 host.fetch 二进制请求体 bodyB64；同时修复 Android 旧版 System WebView 点击切页闪退与渲染进程自愈、iOS/回环直链切倍速卡顿回跳以及受限 CDN 流式代理 403 问题（Android TV 独立版同步发布 tv-v3.7.3）。\n新增与优化\n1. 通用动态多档画质与多轨内联 HLS 子清单（#644）：视频源现可声明任意档位 PlayInfo.qualities[]，并与多码率 HLS Master 统一平滑切换（开启「优先高清」自动取消视口限高并锁定最高可解档，关闭时沿用自动自适应码率，不可播档位自动按代次安全回退）；同时支持流作用域多轨内联 HLS 子清单，100% 向后兼容旧源。\n2. 横屏快捷切线路、左右上下滑调节亮度/音量与分级触觉震动（#644）：横屏全屏与桌面端在多线路源下提供快捷切线路浮层，无需退出全屏即可切线；横屏视觉左侧上下滑动调亮度、右侧上下滑动调音量（完整兼容移动端旋转全屏），配备防误触边界保护、悬浮指示条与分级触觉反馈。\n3. 本地视频源备注名且升级与局域网同步自动保留（#646）：在「设置 → 视频源 → 编辑备注名与分组」中支持为视频源自定义最多 40 字的本地备注名与一键恢复原名，全端展示与搜索统一生效，且不修改源清单…",
+              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.3/HGhubX_3.7.3_ios.ipa",
+              "size": 7434351,
               "minOSVersion": "15.0",
-              "releaseTag": "v3.7.2",
-              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.7.2"
+              "releaseTag": "v3.7.3",
+              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.7.3"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "3.7.2",
-          "date": "2026-12-09",
-          "publishedAt": "2026-12-09T17:21:06Z",
-          "buildVersion": "3.7.2",
-          "buildNumber": "3.7.2",
-          "localizedDescription": "HGhubX v3.7.2\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增分类总览的运行时插件分类支持，大幅回落正式版安装包体积，并修复鸿蒙端直链 MP4 播几秒自动跳集以及标准版首页播放地址放久失效、点「重试」无效与随机深页死链问题（Android TV 独立版同步发布 tv-v3.7.2）。\n新增与优化\n1. 分类总览支持运行时插件分类（#628）：视频源插件现可实现可选方法 categories() 返回运行时分类列表；启用 capabilities.catalog.categories 时，标准版「分类」页会在频道区块前展示「全部分类」胶囊，点选后直接进入对应频道列表，未实现该方法的既有视频源行为完全不变。\n2. 正式版安装包体积显著回落（#631）：恢复 src-tauri/Cargo.toml 发布配置 [profile.release] 为 opt-level = \"z\"，撤回 tokio、reqwest、hyper、h2、rustls、serde 等 15 个非纯计算依赖的 opt-level = 3 覆写，仅保留 8 个纯 CPU 计算热点 crate（rquickjs-sys、dom_query、html5ever、serde_json、flate2、miniz_oxide、aes、ring）维持 opt-level = 3，消除 v3.7.0 以来全端安装包 30%–39% 的体积膨胀。\n修复\n1. HarmonyOS 播放直链 MP4 源几秒后无报错直接跳下一集（#630）：此前鸿蒙 Ar…",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.2/HGhubX_3.7.2_ios.ipa",
-          "size": 7395577,
+          "version": "3.7.3",
+          "date": "2026-12-10",
+          "publishedAt": "2026-12-10T10:48:56Z",
+          "buildVersion": "3.7.3",
+          "buildNumber": "3.7.3",
+          "localizedDescription": "HGhubX v3.7.3\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增通用动态多档画质与多轨内联 HLS 子清单、横屏快捷切线路与亮度/音量手势调节、本地视频源备注名、8 分组精简设置页与按视频源独立记忆线路，并支持 host.fetch 二进制请求体 bodyB64；同时修复 Android 旧版 System WebView 点击切页闪退与渲染进程自愈、iOS/回环直链切倍速卡顿回跳以及受限 CDN 流式代理 403 问题（Android TV 独立版同步发布 tv-v3.7.3）。\n新增与优化\n1. 通用动态多档画质与多轨内联 HLS 子清单（#644）：视频源现可声明任意档位 PlayInfo.qualities[]，并与多码率 HLS Master 统一平滑切换（开启「优先高清」自动取消视口限高并锁定最高可解档，关闭时沿用自动自适应码率，不可播档位自动按代次安全回退）；同时支持流作用域多轨内联 HLS 子清单，100% 向后兼容旧源。\n2. 横屏快捷切线路、左右上下滑调节亮度/音量与分级触觉震动（#644）：横屏全屏与桌面端在多线路源下提供快捷切线路浮层，无需退出全屏即可切线；横屏视觉左侧上下滑动调亮度、右侧上下滑动调音量（完整兼容移动端旋转全屏），配备防误触边界保护、悬浮指示条与分级触觉反馈。\n3. 本地视频源备注名且升级与局域网同步自动保留（#646）：在「设置 → 视频源 → 编辑备注名与分组」中支持为视频源自定义最多 40 字的本地备注名与一键恢复原名，全端展示与搜索统一生效，且不修改源清单…",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.3/HGhubX_3.7.3_ios.ipa",
+          "size": 7434351,
           "minOSVersion": "15.0",
-          "releaseTag": "v3.7.2",
-          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.7.2"
+          "releaseTag": "v3.7.3",
+          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.7.3"
         }
       ],
-      "version": "3.7.2",
-      "versionDate": "2026-12-09",
-      "versionDescription": "HGhubX v3.7.2\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增分类总览的运行时插件分类支持，大幅回落正式版安装包体积，并修复鸿蒙端直链 MP4 播几秒自动跳集以及标准版首页播放地址放久失效、点「重试」无效与随机深页死链问题（Android TV 独立版同步发布 tv-v3.7.2）。\n新增与优化\n1. 分类总览支持运行时插件分类（#628）：视频源插件现可实现可选方法 categories() 返回运行时分类列表；启用 capabilities.catalog.categories 时，标准版「分类」页会在频道区块前展示「全部分类」胶囊，点选后直接进入对应频道列表，未实现该方法的既有视频源行为完全不变。\n2. 正式版安装包体积显著回落（#631）：恢复 src-tauri/Cargo.toml 发布配置 [profile.release] 为 opt-level = \"z\"，撤回 tokio、reqwest、hyper、h2、rustls、serde 等 15 个非纯计算依赖的 opt-level = 3 覆写，仅保留 8 个纯 CPU 计算热点 crate（rquickjs-sys、dom_query、html5ever、serde_json、flate2、miniz_oxide、aes、ring）维持 opt-level = 3，消除 v3.7.0 以来全端安装包 30%–39% 的体积膨胀。\n修复\n1. HarmonyOS 播放直链 MP4 源几秒后无报错直接跳下一集（#630）：此前鸿蒙 Ar…",
-      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.2/HGhubX_3.7.2_ios.ipa",
-      "size": 7395577,
+      "version": "3.7.3",
+      "versionDate": "2026-12-10",
+      "versionDescription": "HGhubX v3.7.3\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增通用动态多档画质与多轨内联 HLS 子清单、横屏快捷切线路与亮度/音量手势调节、本地视频源备注名、8 分组精简设置页与按视频源独立记忆线路，并支持 host.fetch 二进制请求体 bodyB64；同时修复 Android 旧版 System WebView 点击切页闪退与渲染进程自愈、iOS/回环直链切倍速卡顿回跳以及受限 CDN 流式代理 403 问题（Android TV 独立版同步发布 tv-v3.7.3）。\n新增与优化\n1. 通用动态多档画质与多轨内联 HLS 子清单（#644）：视频源现可声明任意档位 PlayInfo.qualities[]，并与多码率 HLS Master 统一平滑切换（开启「优先高清」自动取消视口限高并锁定最高可解档，关闭时沿用自动自适应码率，不可播档位自动按代次安全回退）；同时支持流作用域多轨内联 HLS 子清单，100% 向后兼容旧源。\n2. 横屏快捷切线路、左右上下滑调节亮度/音量与分级触觉震动（#644）：横屏全屏与桌面端在多线路源下提供快捷切线路浮层，无需退出全屏即可切线；横屏视觉左侧上下滑动调亮度、右侧上下滑动调音量（完整兼容移动端旋转全屏），配备防误触边界保护、悬浮指示条与分级触觉反馈。\n3. 本地视频源备注名且升级与局域网同步自动保留（#646）：在「设置 → 视频源 → 编辑备注名与分组」中支持为视频源自定义最多 40 字的本地备注名与一键恢复原名，全端展示与搜索统一生效，且不修改源清单…",
+      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.3/HGhubX_3.7.3_ios.ipa",
+      "size": 7434351,
       "minOSVersion": "15.0"
     },
     {
