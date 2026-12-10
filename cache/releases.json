@@ -35479,6 +35479,26 @@
   ],
   "Duke486/PixAP": [
     {
+      "tag": "v2.3.6",
+      "name": "PixAP 2.3.6",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T10:54:14Z",
+      "body": "> **SideStore / AltStore / Feather / appdb 订阅源**\n> `https://raw.githubusercontent.com/Duke486/PixAP/refs/heads/sidestore/sidestore.json`\n\n## 更新内容\n\n- **图片翻译（实验性）**：配置支持识图的自定义 AI 后，可在大图右上角菜单翻译漫画与图片文字，点击译文可查看原图。\n- **启动页与搜索体验**：「启动时打开」支持直接指定首页或速览的具体分栏（#2）；在搜索页再点底部「搜索」可直接呼出键盘（#4）。\n- **下载进度修复**：修复小说字体与离线翻译语言包一直加载的问题，显示下载进度并支持后台继续下载（#3）。\n- **显示与交互修复**：修复桌面小组件文字颜色异常、作品卡片文字区过宽，以及小说字体选项大小不一和长按菜单动画问题。\n- **更多控制**：新增桌面小组件敏感内容过滤、小说关键词屏蔽与自定义图片缓存上限。\n\n## 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad，需 iOS / iPadOS 26.0 及以上，签名后安装；可用 `PixAP-iOS.sha256` 校验文件。\n",
+      "ipas": [
+        {
+          "name": "PixAP-iOS.ipa",
+          "size": 15585762,
+          "url": "https://github.com/Duke486/PixAP/releases/download/v2.3.6/PixAP-iOS.ipa",
+          "id": 859939852,
+          "updated_at": "2026-12-10T10:53:37Z",
+          "digest": "sha256:92a8a06b322869297518e5b6723950f1e39731e455ec6957df42308a03271689",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v2.3.5",
       "name": "PixAP 2.3.5",
       "pre": false,
