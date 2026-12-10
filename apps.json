@@ -1767,7 +1767,7 @@
       "developerName": "ios151",
       "subtitle": "insav 原生 iOS 客户端（成人向）",
       "localizedDescription": "面向成年人的 insav 第三方原生 iOS 客户端（SwiftUI，iOS 16+）。四个站点完整适配，支持浏览、搜索、原生与外部播放器、整部下载离线观看、登录收藏订阅，并可挂载外部字幕库。未签名安装包来自上游 GitHub Release，需自行签名安装。\n\n上游仓库只发布安装包，不含源码。　·　项目主页：https://github.com/ios151/Insav-releases",
-      "iconURL": "https://raw.githubusercontent.com/ios151/Insav-releases/v1.3.1-6/icon.png",
+      "iconURL": "https://raw.githubusercontent.com/ios151/Insav-releases/v1.3.2-7/icon.png",
       "tintColor": "#E11D48",
       "category": "entertainment",
       "appPermissions": {
@@ -1779,41 +1779,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "1.3.1",
-              "date": "2026-11-13",
-              "publishedAt": "2026-11-13T05:33:07Z",
-              "buildVersion": "6",
-              "buildNumber": "6",
-              "localizedDescription": "1.3.1 (build 6)\n\n- 修复无码站打不开：无码站的域名会不定期更换，原来的自动发现方式已经失效，导致一直连不上；现在改成每次从官方的跳转页现取最新域名，换域名也能自动跟上，发现不了时提示里会说清楚卡在哪一步\n- 其余功能同 1.3.0 (5)\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
-              "downloadURL": "https://github.com/ios151/Insav-releases/releases/download/v1.3.1-6/Insav-unsigned.ipa",
-              "size": 1634598,
+              "version": "1.3.2",
+              "date": "2026-12-10",
+              "publishedAt": "2026-12-10T00:49:29Z",
+              "buildVersion": "7",
+              "buildNumber": "7",
+              "localizedDescription": "1.3.2 (build 7)\n\n- 连不上时的提示更清楚了：「安全连接失败（证书）」现在会说明是哪种原因、该怎么办，比如手机系统里的证书名单太旧、需要更新 iOS，或者是代理 / 抓包工具在解密。提示末尾带一个诊断码（形如 -1202），截图发给作者就能看出是哪种\n- 修复：手机系统的证书名单太旧时，原来会误弹「检测到抓包」，让人去关脚本，其实关了也没用；现在不再弹，改成告诉你更新 iOS\n- 其余功能同 1.3.1 (6)\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
+              "downloadURL": "https://github.com/ios151/Insav-releases/releases/download/v1.3.2-7/Insav-unsigned.ipa",
+              "size": 1641977,
               "minOSVersion": "16.0",
-              "releaseTag": "v1.3.1-6",
-              "source": "https://github.com/ios151/Insav-releases/releases/tag/v1.3.1-6"
+              "releaseTag": "v1.3.2-7",
+              "source": "https://github.com/ios151/Insav-releases/releases/tag/v1.3.2-7"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "1.3.1",
-          "date": "2026-11-13",
-          "publishedAt": "2026-11-13T05:33:07Z",
-          "buildVersion": "6",
-          "buildNumber": "6",
-          "localizedDescription": "1.3.1 (build 6)\n\n- 修复无码站打不开：无码站的域名会不定期更换，原来的自动发现方式已经失效，导致一直连不上；现在改成每次从官方的跳转页现取最新域名，换域名也能自动跟上，发现不了时提示里会说清楚卡在哪一步\n- 其余功能同 1.3.0 (5)\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
-          "downloadURL": "https://github.com/ios151/Insav-releases/releases/download/v1.3.1-6/Insav-unsigned.ipa",
-          "size": 1634598,
+          "version": "1.3.2",
+          "date": "2026-12-10",
+          "publishedAt": "2026-12-10T00:49:29Z",
+          "buildVersion": "7",
+          "buildNumber": "7",
+          "localizedDescription": "1.3.2 (build 7)\n\n- 连不上时的提示更清楚了：「安全连接失败（证书）」现在会说明是哪种原因、该怎么办，比如手机系统里的证书名单太旧、需要更新 iOS，或者是代理 / 抓包工具在解密。提示末尾带一个诊断码（形如 -1202），截图发给作者就能看出是哪种\n- 修复：手机系统的证书名单太旧时，原来会误弹「检测到抓包」，让人去关脚本，其实关了也没用；现在不再弹，改成告诉你更新 iOS\n- 其余功能同 1.3.1 (6)\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
+          "downloadURL": "https://github.com/ios151/Insav-releases/releases/download/v1.3.2-7/Insav-unsigned.ipa",
+          "size": 1641977,
           "minOSVersion": "16.0",
-          "releaseTag": "v1.3.1-6",
-          "source": "https://github.com/ios151/Insav-releases/releases/tag/v1.3.1-6"
+          "releaseTag": "v1.3.2-7",
+          "source": "https://github.com/ios151/Insav-releases/releases/tag/v1.3.2-7"
         }
       ],
-      "version": "1.3.1",
-      "versionDate": "2026-11-13",
-      "versionDescription": "1.3.1 (build 6)\n\n- 修复无码站打不开：无码站的域名会不定期更换，原来的自动发现方式已经失效，导致一直连不上；现在改成每次从官方的跳转页现取最新域名，换域名也能自动跟上，发现不了时提示里会说清楚卡在哪一步\n- 其余功能同 1.3.0 (5)\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
-      "downloadURL": "https://github.com/ios151/Insav-releases/releases/download/v1.3.1-6/Insav-unsigned.ipa",
-      "size": 1634598,
+      "version": "1.3.2",
+      "versionDate": "2026-12-10",
+      "versionDescription": "1.3.2 (build 7)\n\n- 连不上时的提示更清楚了：「安全连接失败（证书）」现在会说明是哪种原因、该怎么办，比如手机系统里的证书名单太旧、需要更新 iOS，或者是代理 / 抓包工具在解密。提示末尾带一个诊断码（形如 -1202），截图发给作者就能看出是哪种\n- 修复：手机系统的证书名单太旧时，原来会误弹「检测到抓包」，让人去关脚本，其实关了也没用；现在不再弹，改成告诉你更新 iOS\n- 其余功能同 1.3.1 (6)\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
+      "downloadURL": "https://github.com/ios151/Insav-releases/releases/download/v1.3.2-7/Insav-unsigned.ipa",
+      "size": 1641977,
       "minOSVersion": "16.0"
     },
     {

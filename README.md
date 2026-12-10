@@ -69,7 +69,7 @@
 | HGhubX | `com.hghubx.app` | 3.7.2 | iOS 15.0+ | 无 | [zxsos/HGhubX](https://github.com/zxsos/HGhubX) |
 | Husk | `com.husk.app` | 3.4 | iOS 15.5+ | 无 | [Leviidev/Husk](https://github.com/Leviidev/Husk) |
 | iDeck | `com.kuschqin.madeira.steamui` | 0.1.3 | iOS 26.0+ | 无 | [kuscholar/iDeck](https://github.com/kuscholar/iDeck) |
-| INSAV | `com.ios151.insav` | 1.3.1 | iOS 16.0+ | 无 | [ios151/Insav-releases](https://github.com/ios151/Insav-releases) |
+| INSAV | `com.ios151.insav` | 1.3.2 | iOS 16.0+ | 无 | [ios151/Insav-releases](https://github.com/ios151/Insav-releases) |
 | iPadn | `app.local.iPadn` | 2.3.5 | iOS 16.0+ | 无 | [mengangs/ipadn](https://github.com/mengangs/ipadn) |
 | Iridium | `software.iridium` | 0.2.0 | iOS 18.0+ | 无 | [intraducine/iridium](https://github.com/intraducine/iridium) |
 | iTorrent | `com.xitrix.iTorrent2` | 2.3.0 | iOS 16.0+ | 无 | [XITRIX/iTorrent](https://github.com/XITRIX/iTorrent) |
