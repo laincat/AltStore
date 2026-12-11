@@ -911,7 +911,7 @@
       "developerName": "zxsos",
       "subtitle": "沉浸式竖屏播放",
       "localizedDescription": "第三方客户端（Rust + Tauri 2），沉浸式竖屏播放，界面采用 Fluent 设计。上游仅提供未签名的 iOS 安装包，需自行用 Apple ID 签名安装（TrollStore 可直接导入）。\n\n上游协议为 PolyForm Noncommercial 1.0.0，仅限个人学习与非商业用途，禁止商业使用。项目主页：https://github.com/zxsos/HGhubX",
-      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.8.0/src-tauri/icons/ios/AppIcon-512@2x.png",
+      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/v3.8.1/src-tauri/icons/ios/AppIcon-512@2x.png",
       "tintColor": "#38BDF8",
       "category": "entertainment",
       "appPermissions": {
@@ -923,41 +923,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "3.8.0",
-              "date": "2026-12-10",
-              "publishedAt": "2026-12-10T15:26:41Z",
-              "buildVersion": "3.8.0",
-              "buildNumber": "3.8.0",
-              "localizedDescription": "HGhubX v3.8.0\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），全面重构站点验证与 Cookie 管理（就地快捷浮层、软件内嵌式浏览器捕获、统一持久化、Netscape cookies.txt 导入与局域网加密同步），新增桌面端竖屏播放高度最大化贴边模式；同时修复 hls.js 播放独立音轨 HLS 流无声问题、补齐 8K 自适应清晰度识别并隔离不支持历史接口的账号同步失败（Android TV 独立版同步发布 tv-v3.8.0）。\n新增与优化\n1. 全新站点验证与 Cookie 全链路管理（#650）：\n   - 播放或列表遇到需要 Cookie/人机验证的报错时，错误条高亮「站点验证与 Cookie」主按钮（支持源插件标准信号 SRC_COOKIE_REQUIRED / SRC_SITE_VERIFY 并兼容旧源 403 与关键词），点开在当前页面就地弹出浮层，完成验证或导入后自动关闭并重试当前播放。\n   - 移除冗余的「打开原站浏览器」，「浏览器登录 / 验证」升级为软件内嵌式隔离弹窗（Windows/macOS 使用主窗内嵌子 WebView，Linux/iOS/Android/HarmonyOS 统一软件卡片风格）；打开后停留至用户主动点「保存 Cookie 并完成」，允许跳转公网 HTTPS 第三方登录/验证页，保存时严格仅提取该源授权域名下的 Cookie。\n   - 后台自动过盾、内置浏览器捕获、手动导入（新增兼容 Netscape cookies.txt 格式）与局域网接收的 Cook…",
-              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.8.0/HGhubX_3.8.0_ios.ipa",
-              "size": 7563422,
+              "version": "3.8.1",
+              "date": "2026-12-11",
+              "publishedAt": "2026-12-11T09:05:19Z",
+              "buildVersion": "3.8.1",
+              "buildNumber": "3.8.1",
+              "localizedDescription": "HGhubX v3.8.1\n\n本次更新适用于标准版（Windows、macOS、Linux、Android、iOS 和 HarmonyOS），改善站点验证后的恢复、连续播放与列表加载。\n新增与优化\n1. 详情和播放少等一次（#657、#674）：同一视频同时读取详情和播放信息时，可合用一个页面请求。支持就绪提示的视频源，普通详情页在必要数据齐全后可提前返回。\n2. 列表按需加载，返回更快（#658、#659、#660、#668、#671）：近期访问的排行、频道、专题、作者、图文和详情可复用已有结果。分类只加载临近可见的预览，搜索推荐不阻塞主动搜索，启用标签过滤时先检查当前视频。\n3. 下一集预热匹配播放设置（#661）：配合跳过片头片尾、锁定清晰度、独立音轨和直链 MP4。\n4. 切源与更新减少打断（#664、#665、#673）：快捷切源减少重复读取和连点；当前源更新后立即刷新，其他源更新不打断播放；局域网推送站点 Cookie 改用统一来源选择器。\n5. 统一播放诊断（#675）：取页、起播、缓冲、传输和恢复统一写入有大小上限的脱敏日志，替换临时诊断探针。\n修复\n1. 站点验证减少重复提示（#654、#656、#662、#670、#679、#681）：修复空白验证窗口。后台读取不主动弹窗，符合条件的同一次读取最多自动显示一次。验证后只重试原先失败的首页或分类请求；分类遇到明确的验证要求会暂停后续预览，只留一个入口。保存验证信息不再等同于页面恢复。\n2. 减少误显示的加载圆环（#663、#672、#682）：短暂等待不显示圆环，部分原生首播失败会自动重试一次。拖到片尾后，若当…",
+              "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.8.1/HGhubX_3.8.1_ios.ipa",
+              "size": 8056993,
               "minOSVersion": "15.0",
-              "releaseTag": "v3.8.0",
-              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.8.0"
+              "releaseTag": "v3.8.1",
+              "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.8.1"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "3.8.0",
-          "date": "2026-12-10",
-          "publishedAt": "2026-12-10T15:26:41Z",
-          "buildVersion": "3.8.0",
-          "buildNumber": "3.8.0",
-          "localizedDescription": "HGhubX v3.8.0\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），全面重构站点验证与 Cookie 管理（就地快捷浮层、软件内嵌式浏览器捕获、统一持久化、Netscape cookies.txt 导入与局域网加密同步），新增桌面端竖屏播放高度最大化贴边模式；同时修复 hls.js 播放独立音轨 HLS 流无声问题、补齐 8K 自适应清晰度识别并隔离不支持历史接口的账号同步失败（Android TV 独立版同步发布 tv-v3.8.0）。\n新增与优化\n1. 全新站点验证与 Cookie 全链路管理（#650）：\n   - 播放或列表遇到需要 Cookie/人机验证的报错时，错误条高亮「站点验证与 Cookie」主按钮（支持源插件标准信号 SRC_COOKIE_REQUIRED / SRC_SITE_VERIFY 并兼容旧源 403 与关键词），点开在当前页面就地弹出浮层，完成验证或导入后自动关闭并重试当前播放。\n   - 移除冗余的「打开原站浏览器」，「浏览器登录 / 验证」升级为软件内嵌式隔离弹窗（Windows/macOS 使用主窗内嵌子 WebView，Linux/iOS/Android/HarmonyOS 统一软件卡片风格）；打开后停留至用户主动点「保存 Cookie 并完成」，允许跳转公网 HTTPS 第三方登录/验证页，保存时严格仅提取该源授权域名下的 Cookie。\n   - 后台自动过盾、内置浏览器捕获、手动导入（新增兼容 Netscape cookies.txt 格式）与局域网接收的 Cook…",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.8.0/HGhubX_3.8.0_ios.ipa",
-          "size": 7563422,
+          "version": "3.8.1",
+          "date": "2026-12-11",
+          "publishedAt": "2026-12-11T09:05:19Z",
+          "buildVersion": "3.8.1",
+          "buildNumber": "3.8.1",
+          "localizedDescription": "HGhubX v3.8.1\n\n本次更新适用于标准版（Windows、macOS、Linux、Android、iOS 和 HarmonyOS），改善站点验证后的恢复、连续播放与列表加载。\n新增与优化\n1. 详情和播放少等一次（#657、#674）：同一视频同时读取详情和播放信息时，可合用一个页面请求。支持就绪提示的视频源，普通详情页在必要数据齐全后可提前返回。\n2. 列表按需加载，返回更快（#658、#659、#660、#668、#671）：近期访问的排行、频道、专题、作者、图文和详情可复用已有结果。分类只加载临近可见的预览，搜索推荐不阻塞主动搜索，启用标签过滤时先检查当前视频。\n3. 下一集预热匹配播放设置（#661）：配合跳过片头片尾、锁定清晰度、独立音轨和直链 MP4。\n4. 切源与更新减少打断（#664、#665、#673）：快捷切源减少重复读取和连点；当前源更新后立即刷新，其他源更新不打断播放；局域网推送站点 Cookie 改用统一来源选择器。\n5. 统一播放诊断（#675）：取页、起播、缓冲、传输和恢复统一写入有大小上限的脱敏日志，替换临时诊断探针。\n修复\n1. 站点验证减少重复提示（#654、#656、#662、#670、#679、#681）：修复空白验证窗口。后台读取不主动弹窗，符合条件的同一次读取最多自动显示一次。验证后只重试原先失败的首页或分类请求；分类遇到明确的验证要求会暂停后续预览，只留一个入口。保存验证信息不再等同于页面恢复。\n2. 减少误显示的加载圆环（#663、#672、#682）：短暂等待不显示圆环，部分原生首播失败会自动重试一次。拖到片尾后，若当…",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.8.1/HGhubX_3.8.1_ios.ipa",
+          "size": 8056993,
           "minOSVersion": "15.0",
-          "releaseTag": "v3.8.0",
-          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.8.0"
+          "releaseTag": "v3.8.1",
+          "source": "https://github.com/zxsos/HGhubX/releases/tag/v3.8.1"
         }
       ],
-      "version": "3.8.0",
-      "versionDate": "2026-12-10",
-      "versionDescription": "HGhubX v3.8.0\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），全面重构站点验证与 Cookie 管理（就地快捷浮层、软件内嵌式浏览器捕获、统一持久化、Netscape cookies.txt 导入与局域网加密同步），新增桌面端竖屏播放高度最大化贴边模式；同时修复 hls.js 播放独立音轨 HLS 流无声问题、补齐 8K 自适应清晰度识别并隔离不支持历史接口的账号同步失败（Android TV 独立版同步发布 tv-v3.8.0）。\n新增与优化\n1. 全新站点验证与 Cookie 全链路管理（#650）：\n   - 播放或列表遇到需要 Cookie/人机验证的报错时，错误条高亮「站点验证与 Cookie」主按钮（支持源插件标准信号 SRC_COOKIE_REQUIRED / SRC_SITE_VERIFY 并兼容旧源 403 与关键词），点开在当前页面就地弹出浮层，完成验证或导入后自动关闭并重试当前播放。\n   - 移除冗余的「打开原站浏览器」，「浏览器登录 / 验证」升级为软件内嵌式隔离弹窗（Windows/macOS 使用主窗内嵌子 WebView，Linux/iOS/Android/HarmonyOS 统一软件卡片风格）；打开后停留至用户主动点「保存 Cookie 并完成」，允许跳转公网 HTTPS 第三方登录/验证页，保存时严格仅提取该源授权域名下的 Cookie。\n   - 后台自动过盾、内置浏览器捕获、手动导入（新增兼容 Netscape cookies.txt 格式）与局域网接收的 Cook…",
-      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.8.0/HGhubX_3.8.0_ios.ipa",
-      "size": 7563422,
+      "version": "3.8.1",
+      "versionDate": "2026-12-11",
+      "versionDescription": "HGhubX v3.8.1\n\n本次更新适用于标准版（Windows、macOS、Linux、Android、iOS 和 HarmonyOS），改善站点验证后的恢复、连续播放与列表加载。\n新增与优化\n1. 详情和播放少等一次（#657、#674）：同一视频同时读取详情和播放信息时，可合用一个页面请求。支持就绪提示的视频源，普通详情页在必要数据齐全后可提前返回。\n2. 列表按需加载，返回更快（#658、#659、#660、#668、#671）：近期访问的排行、频道、专题、作者、图文和详情可复用已有结果。分类只加载临近可见的预览，搜索推荐不阻塞主动搜索，启用标签过滤时先检查当前视频。\n3. 下一集预热匹配播放设置（#661）：配合跳过片头片尾、锁定清晰度、独立音轨和直链 MP4。\n4. 切源与更新减少打断（#664、#665、#673）：快捷切源减少重复读取和连点；当前源更新后立即刷新，其他源更新不打断播放；局域网推送站点 Cookie 改用统一来源选择器。\n5. 统一播放诊断（#675）：取页、起播、缓冲、传输和恢复统一写入有大小上限的脱敏日志，替换临时诊断探针。\n修复\n1. 站点验证减少重复提示（#654、#656、#662、#670、#679、#681）：修复空白验证窗口。后台读取不主动弹窗，符合条件的同一次读取最多自动显示一次。验证后只重试原先失败的首页或分类请求；分类遇到明确的验证要求会暂停后续预览，只留一个入口。保存验证信息不再等同于页面恢复。\n2. 减少误显示的加载圆环（#663、#672、#682）：短暂等待不显示圆环，部分原生首播失败会自动重试一次。拖到片尾后，若当…",
+      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.8.1/HGhubX_3.8.1_ios.ipa",
+      "size": 8056993,
       "minOSVersion": "15.0"
     },
     {
