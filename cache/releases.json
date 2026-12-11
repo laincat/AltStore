@@ -333,6 +333,26 @@
   ],
   "openAnimeFlow/AnimeFlow": [
     {
+      "tag": "v2.8.0",
+      "name": "AnimeFlow 2.8.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T15:18:56Z",
+      "body": "## 更新内容\n\n# 2.8.0 更新\n\n## 新增\n\n- 新增弹幕人物避让，通过ai识别人物位置实现避让(不支持mdk播放器内核)\n- android需要连续返回两次才会退出应用\n- 番剧详情页标题、简介、详情信息可以选择复制 #140\n\n## 优化\n\n- 重构播放器的实时网速展示通过让dart直接调用原生平台api方式获取数据优化性能\n- 统一应用缓存文件存放位置，更新后自动迁移 #141\n- 移除android设备使用经典导航的背景色\n- 缩小壁纸页面局部刷新范围避免滑动加载更多时返回顶部按钮闪烁\n\n## 修复\n\n- 修复番剧详情页未登录时的收藏按钮样式问题\n- 修复多个页面安全边距问题，避免页面内容被刘海或导航遮挡\n\n---\n\n## 下载\n- 每个设备的安装包后缀: ``苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip或.exe)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)``\n- android分多个包: ``v7a(32位架构旧手机或TV)、arm64(新手机,推荐用这个)、x86(模拟器) ``\n- windows分多个包: ``.zip(解压直接使用)、.exe(安装后使用，推荐用这个) ``\n",
+      "ipas": [
+        {
+          "name": "AnimeFlow-ios-2.8.0.ipa",
+          "size": 40010764,
+          "url": "https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.8.0/AnimeFlow-ios-2.8.0.ipa",
+          "id": 865944322,
+          "updated_at": "2026-12-11T15:18:52Z",
+          "digest": "sha256:a59ebea6cee17af839d7501738d39bb0027914ace4c7ed8544fa76b9a3941844",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v2.7.1",
       "name": "AnimeFlow 2.7.1",
       "pre": false,
@@ -708,26 +728,6 @@
           "id": 474104530,
           "updated_at": "2026-07-12T04:56:56Z",
           "digest": "sha256:0f34912abd1f6ec5c1ca5773c96aed52b101e5830eee474ae32c2d76c1a7a0de",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v2.1.2",
-      "name": "AnimeFlow 2.1.2",
-      "pre": false,
-      "draft": false,
-      "date": "2026-07-06",
-      "published_at": "2026-07-06T14:20:23Z",
-      "body": "### 🔄 更新内容\r\n\r\n## 2.1.2 更新\r\n\r\n- 优化视频资源自动选择体验效果，不在等到所有站点资源加载完毕在选择加快自动选择时间，切换上/下一集时优先选择在上次播放的站点中选择资源播放\r\n- 优化资源抽屉体验效果，在自动选择数据源期间打开数据源抽屉弹窗不在自动跳转到选中的tab view页，避免影响用户选择资源、输入认证码\r\n- 优化剧集加载逻辑，现在可以在番剧详情也选择剧集直接播放，播放页有更好的剧集加载效果和错误提示\r\n- 新增一键跳过OP/ED功能，时间支持自定义，默认跳过85s\r\n- 新增视频画面填充方式切换，支持自动填充、剪切填充、拉伸填充\r\n- 优化用户收藏页面头部信息支持隐藏\r\n- 修复ios设备设置头像时选择相机拍照导致闪退问题\r\n- 修复本地播放记录更新时播放记录页面没有实时更新问题\r\n- 重构底层架构\r\n\r\n---\r\n\r\n### 📦 下载\r\n- 每个设备的安装包后缀: ``苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)``\r\n- android分多个包: ``v7a(旧手机)、arm64(新手机,推荐用这个)、x86(模拟器) ``\r\n- windows分多个包: ``.zip(解压直接使用)、.exe(安装后使用) ``\r\n",
-      "ipas": [
-        {
-          "name": "AnimeFlow-ios-2.1.2.ipa",
-          "size": 21822587,
-          "url": "https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.1.2/AnimeFlow-ios-2.1.2.ipa",
-          "id": 468153815,
-          "updated_at": "2026-07-06T14:29:24Z",
-          "digest": "sha256:37cf8a7a889545782689425a95248707e03da19cac0804e3a6566f1b580ffbb7",
           "state": "uploaded"
         }
       ]
