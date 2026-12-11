@@ -96,7 +96,7 @@
 | PicaComic | `com.github.pacalini.picaComic` | 5.1.3 | iOS 15.1+ | 无 | [ccbkv/PicaComic](https://github.com/ccbkv/PicaComic) |
 | PicaX | `moye.PicaX` | 1.3.0 | iOS 15.2+ | 无 | [youshen2/PicaX](https://github.com/youshen2/PicaX) |
 | PiliPlus | `com.example.piliplus` | 2.2.1 | iOS 15.0+ | 无 | [bggRGjQaUbCoE/PiliPlus](https://github.com/bggRGjQaUbCoE/PiliPlus) |
-| PixAP | `com.duke486.pixez.ipad` | 2.3.6 | iOS 26.0+ | 无 | [Duke486/PixAP](https://github.com/Duke486/PixAP) |
+| PixAP | `com.duke486.pixez.ipad` | 2.3.7 | iOS 26.0+ | 无 | [Duke486/PixAP](https://github.com/Duke486/PixAP) |
 | Pixiv-SwiftUI | `org.eu.eslzzyl.Pixiv-SwiftUI` | 0.16.3 | iOS 17.0+ | 无 | [Eslzzyl/Pixiv-SwiftUI](https://github.com/Eslzzyl/Pixiv-SwiftUI) |
 | Placard | `me.ssus.placard` | 2.0.3 | iOS 26.0+ | 无 | [frs0n/placard](https://github.com/frs0n/placard) |
 | Playport | `dev.playport.app` | 0.5.0 | iOS 26.0+ | 无 | [playportdev/playport](https://github.com/playportdev/playport) |
