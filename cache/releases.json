@@ -1,6 +1,26 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "v3.8.2",
+      "name": "v3.8.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T17:11:25Z",
+      "body": "# HGhubX v3.8.2\n\n本次更新适用于标准版（Windows、macOS、Linux、Android、iOS 和 HarmonyOS），提升长剧集视频源单次抓取节点上限，并修复诊断日志已用空间统计偏高问题。\n\n## 新增与优化\n1. **长剧集视频源单次查询上限提升至 5000（#685）**：提升视频源运行时单次页面节点匹配数量上限，数百至上千集的短剧或长剧视频源可直接完整加载全集目录，不再被截断在 200 集。\n\n## 修复\n1. **诊断日志已用空间统计超限（#686）**：日志容量统计不再重复计入临时私有导出副本，设置页已用空间与设定上限保持一致；启动、调整上限与清空日志时自动清理历史滞留导出，仅保留最新一份。\n\n## 安装与兼容提示\n- Windows 安装包支持覆盖升级，也可使用便携包；macOS 使用 Universal DMG；Linux 按发行版选择 amd64 DEB 或 x86_64 RPM。\n- Android 请按处理器架构选择签名 APK（`versionCode=3008002`），以相同签名覆盖安装可保留应用数据；iOS IPA 与 HarmonyOS HAP 如有提供，均需自行签名安装。\n- Android TV 同步独立发布为 `tv-v3.8.1`，不与标准版混装。\n\n## 验证\n- 主干最新代码已通过[标准版 CI #48824229958](https://github.com/zxsos/HGhubX/actions/runs/48824229958)与[TV CI #48824230145](https://github.com/zxsos/HGhubX/actions/runs/48824230145)。\n- 发布前已完成本地版本字段同步、文档链接、壳净度、i18n、体积预算与 Apple 工作流核验。\n",
+      "ipas": [
+        {
+          "name": "HGhubX_3.8.2_ios.ipa",
+          "size": 8061957,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.8.2/HGhubX_3.8.2_ios.ipa",
+          "id": 866374885,
+          "updated_at": "2026-12-11T17:11:24Z",
+          "digest": "sha256:07ed18e13960488e50c148e7da4502e4356d6d76b55eb98e64fee00455a73adb",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v3.8.1",
       "name": "v3.8.1",
       "pre": false,
@@ -296,26 +316,6 @@
           "id": 845566206,
           "updated_at": "2026-12-07T12:56:13Z",
           "digest": "sha256:8f0f356db1a5186f91fe53efcca2216409bc4082d2ae086de4661fc726e88b19",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v3.6.1",
-      "name": "v3.6.1",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-07",
-      "published_at": "2026-12-07T07:06:38Z",
-      "body": "# HGhubX v3.6.1\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），为 Android 标准版新增「界面风格」（Material 3 / 经典）实时切换，允许在原生 Material Design 3 与原版 iOS 视觉风格之间免重启自由切换（Android TV 维持 `tv-v3.6.0`，本次未发版）。\n\n## 新增与优化\n1. **Android 端新增「界面风格」（Material 3 / 经典）实时切换（#561）**：在「设置 → 通用 → 界面风格」中提供「Material 3」（默认）与「经典」两档即时切换，无需重启应用；切至「经典」后立即退回纯原版 iOS 视觉、配色、玻璃底栏、返回箭头、开关与加载动画，并自动收起 Material You 动态取色相关选项（原有动态取色、色彩风格与色彩标准偏好保留不删，切回「Material 3」时自动恢复）；选择「经典」后冷启动跳过 MD3 样式表、水波纹与壁纸取色加载，其他平台与 Android TV 不受影响。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的精装 NSIS 安装包与便携包（`x64`），保留既有应用内自动更新与本机数据；macOS 提供定制背景的 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3006001`），可从 `v3.6.0`/`v3.5.x` 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录；默认延续 Material 3 风格，可在「设置 → 通用 → 界面风格」随时切回「经典」。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 维持 `tv-v3.6.0`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- [PR #561 标准版 CI #47766242272](https://github.com/zxsos/HGhubX/actions/runs/47766242272)（`Frontend build`、`Rust check and test`、`Browser smoke (1/4)`–`(4/4)`、`Playback (core)`、`Playback (extended)`）、[TV CI #47766242392](https://github.com/zxsos/HGhubX/actions/runs/47766242392) 与 [i18n Packs Check #47766242340](https://github.com/zxsos/HGhubX/actions/runs/47766242340) 全量通过；本地构建产物 Chromium 5 场景模拟验证（默认 Material 3、热切经典、经典冷启零 MD3 样式与 JNI 拉取、热切回 Material 3 按需恢复、iOS 隔离）通过。\n",
-      "ipas": [
-        {
-          "name": "HGhubX_3.6.1_ios.ipa",
-          "size": 6761737,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.6.1/HGhubX_3.6.1_ios.ipa",
-          "id": 844334279,
-          "updated_at": "2026-12-07T07:06:37Z",
-          "digest": "sha256:64d9c8aeb59c29dfc913a0e847dbf3922e1069632ff703fe0e1b8d08d7fba999",
           "state": "uploaded"
         }
       ]
