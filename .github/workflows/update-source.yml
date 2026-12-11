@@ -239,6 +239,20 @@ jobs:
           # 拿不到 digest 时 have 为空 → 判定为「需要上传」，失败方向是安全的。
           #
           # 首次（release 还不存在）即使内容一致也要建一次，否则用户会以为没生效。
+          cat > /tmp/release-notes.md <<'EOF'
+          固定 tag `latest` 提供三份订阅：
+
+          - [ACG 与视频](https://github.com/laincat/AltStore/releases/download/latest/apps-acg.json)
+          - [其他应用](https://github.com/laincat/AltStore/releases/download/latest/apps-other.json)
+          - [全部应用](https://github.com/laincat/AltStore/releases/download/latest/apps.json)
+          EOF
+
+          sync_release_notes() {
+            current=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" --jq '.body // ""' | tr -d '\r')
+            if [ "$current" != "$(cat /tmp/release-notes.md)" ]; then
+              gh release edit "$TAG" --notes-file /tmp/release-notes.md
+            fi
+          }
           files=(apps.json apps-acg.json apps-other.json)
           changed=()
           if [ "$exists" = "true" ]; then
@@ -249,6 +263,7 @@ jobs:
               if [ "$have" != "sha256:$want" ]; then changed+=("$file"); fi
             done
             if [ "${#changed[@]}" -eq 0 ]; then
+              sync_release_notes
               echo "三份附件与当前源文件一致，跳过上传"
               echo "url=https://github.com/${GITHUB_REPOSITORY}/releases/tag/$TAG" >> "$GITHUB_OUTPUT"
               exit 0
@@ -265,15 +280,9 @@ jobs:
 
           if [ "$exists" = "true" ]; then
             gh release upload "$TAG" "${changed[@]}" --clobber
+            sync_release_notes
             echo "已滚动更新：${changed[*]}（tag ${TAG} -> ${SHA:0:7}）"
           else
-            cat > /tmp/release-notes.md <<'EOF'
-          固定 tag `latest` 提供三份订阅：
-
-          - [ACG 与视频](https://github.com/laincat/AltStore/releases/download/latest/apps-acg.json)
-          - [其他应用](https://github.com/laincat/AltStore/releases/download/latest/apps-other.json)
-          - [全部应用](https://github.com/laincat/AltStore/releases/download/latest/apps.json)
-          EOF
             gh release create "$TAG" "${files[@]}" \
               --title "最新源文件（滚动更新）" \
               --notes-file /tmp/release-notes.md \
