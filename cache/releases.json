@@ -21,6 +21,16 @@
       ]
     },
     {
+      "tag": "tv-v3.8.1",
+      "name": "HGhubX TV tv-v3.8.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T16:46:28Z",
+      "body": "# HGhubX TV tv-v3.8.1\n\n本次更新面向 Android TV 独立版，修复 Android 7.1 / WebView 52 设备冷启动崩溃问题，同步提升长剧集节点查询上限并合并 `tv-v3.8.0` 以来的播放预热、焦点保持与诊断日志修复（标准版同步发布 `v3.8.2`）。\n\n## 新增与优化\n1. **长剧集视频源单次查询上限提升至 5000（#685）**：提升视频源运行时单次页面节点匹配数量上限，数百至上千集的长剧目录可直接完整呈现。\n2. **下一集预热与视频源读取优化（#657、#661、#673、#674、#675）**：下一集预热匹配跳过片头片尾、锁定清晰度与独立音轨策略；合并重复详情读取并缩短就绪详情返回等待，诊断记录统一走有上限的脱敏日志。\n\n## 修复\n1. **Android 7.1 / WebView 52 启动报 `TypeError` 崩溃（#688）**：在 TV 经典入口 `<script defer>` 前注入纯 ES5 规范的 `Object.getOwnPropertyDescriptors` 前置垫片，修复斐讯 N1 等老版本系统 WebView 52 设备冷启动时因构建产物前置捕获 `undefined` 导致的闪退。\n2. **诊断日志已用空间超限（#686）**：排除临时私有导出副本的重复计数，并在启动、调整上限与清空日志时清理滞留导出文件，仅保留最新一份。\n3. **设置操作后焦点保持与后台验证收束（#655、#662、#679）**：保持设置项操作后的遥控器焦点不跑偏，并将站点验证提示限制在符合条件的前台主读取链路内。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.8.1_arm64.apk`、`HGhubX-TV_3.8.1_arm.apk`、`HGhubX-TV_3.8.1_x86_64.apk`（`com.hghubx.tv`，`versionCode=3008001`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.8.0` 及更早版本直接覆盖升级，保留已导入视频源、站点 Cookie、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @mclhm8182 与 @zxsos。\n\n## 验证\n- 主干最新代码已通过[TV CI #48824230145](https://github.com/zxsos/HGhubX/actions/runs/48824230145)与[标准版 CI #48824229958](https://github.com/zxsos/HGhubX/actions/runs/48824229958)；TV 打包产物已完成 Chromium 52 模拟环境前置垫片红→绿核验（老款 Android 7.1 真机覆盖装机待进一步复测）。\n- 发布前已完成本地版本字段同步、文档链接、壳净度、i18n、体积预算与 Apple 工作流核验。\n",
+      "ipas": []
+    },
+    {
       "tag": "v3.8.0",
       "name": "v3.8.0",
       "pre": false,
@@ -306,26 +316,6 @@
           "id": 844334279,
           "updated_at": "2026-12-07T07:06:37Z",
           "digest": "sha256:64d9c8aeb59c29dfc913a0e847dbf3922e1069632ff703fe0e1b8d08d7fba999",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v3.6.0",
-      "name": "v3.6.0",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-07",
-      "published_at": "2026-12-07T06:23:40Z",
-      "body": "# HGhubX v3.6.0\n\n本版带来 Android 端原生 Material Design 3 Expressive 视觉与交互体系升级，同步完成覆盖前端冷启动、播放切集、本地媒体流转发、QuickJS 插件沙箱与 Rust 核心的全栈性能优化，并集中修复多平台后台耗电发热、空闲唤醒、原生媒体会话泄漏与 Linux 显卡驱动打包问题；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见同步发布的独立 `tv-v3.6.0`）。\n\n## 新增与优化\n1. **Android 原生 Material Design 3 Expressive 界面体系与按需样式拆分（#551、#558、#559）**：Android 标准版全面适配 Material Design 3 Expressive 设计语言，重构动态色阶表面、胶囊底部导航栏、顶栏、筛选标签、弹窗、底抽屉、菜单、设置分组卡片、滑块、开关与轻提示；Android 专属 MD3 样式拆分为独立按需样式表，iOS、桌面端、HarmonyOS 与 TV 端零额外加载开销，并将按钮水波纹改为全局单监听器事件委托，消除空闲波纹节点与强制回流。\n2. **全链路冷启动、列表渲染与交互流畅度优化（#545、#546、#550、#552）**：按需懒加载动态取色模块与桌面窗口控件，去重启动期 IPC 并精简本地存储写入；恢复视频卡片记忆化渲染、削减无关 GPU 合成层与列表热路径开销，并将阻塞主线程的 Android JNI 调用与同步 Rust 文件 I/O 移出界面关键路径，滚动与切页更跟手。\n3. **播放切换、本地媒体流与 QuickJS 视频源执行提速（#542、#544、#552、#553、#554）**：切集与切线时复用 HLS 播放实例并按需延迟接入音频分析节点，显著缩短起播与切集等待；本地媒体层新增 MP4 快启 Range 缓存、零拷贝流转发与向量化回环 I/O，并对超大与按字节范围预取增加防护；Rust 核心新增隔离 QuickJS 运行时池、读多写少网络池与异步缓存释放，同时加速 MacCMS/TVBox 订阅导入、AES-CBC 解密与 `htmlQuery` 解析。\n\n## 修复\n1. **多平台发热、后台耗电与空闲 GPU/定时器唤醒（#547、#548、#549、#556、#557）**：此前播放暂停、退入后台或页面静止时仍存在 HLS 继续预载、进度条过渡动画持续合成、后台解码器未挂起、移动端原生媒体会话与观察者泄漏及无用轮询定时器唤醒 -> 暂停时立即停止 HLS 分片拉取，后台挂起解码器并清理原生媒体会话与监听泄漏，移除视频上方的重型毛玻璃模糊、静止状态合成层与空转定时器，显著降低待机与播放发热耗电。\n2. **桌面端双显卡误唤醒、Linux VA-API 打包与后端运行时稳定性（#541、#555、#557）**：Linux Optimus 双显卡笔记本播放时易误唤醒独显、VA-API 打包缺失部分运行时依赖，且局域网发现重试过频、Tokio 工作线程未收口 -> 对双显卡场景限制 VA-API 硬件解码优先级并补齐 Linux 打包配置，局域网发现采用退避策略、延长代理缓存有效期、中止过期预取，并收口 Tokio 运行时线程上限与修复 Rust 会话、媒体及局域网回归问题。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的精装 NSIS 安装包与便携包（`x64`），保留既有应用内自动更新与本机数据；macOS 提供定制背景的 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3006000`），可从 `v3.5.x`/`v3.4.x` 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 见同步发布的独立 `tv-v3.6.0`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- [main 合并树标准版 CI #47758788558](https://github.com/zxsos/HGhubX/actions/runs/47758788558)（`Frontend build`、`Rust check and test`、`Browser smoke (1/4)`–`(4/4)`、`Playback (core)`、`Playback (extended)`）、[TV CI ",
-      "ipas": [
-        {
-          "name": "HGhubX_3.6.0_ios.ipa",
-          "size": 6759280,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.6.0/HGhubX_3.6.0_ios.ipa",
-          "id": 844199094,
-          "updated_at": "2026-12-07T06:23:39Z",
-          "digest": "sha256:29546dd18e9c9f850ce1ddc4ee90ac2ee67fbab2fab9b2dd2087bfa9c3a05a26",
           "state": "uploaded"
         }
       ]
