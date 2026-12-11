@@ -797,8 +797,8 @@ def success_comment(req: Request, app: dict, source_file: str, sub: str, sha: st
     parts += ["| %s | %s |" % (left, right) for left, right in rows]
     parts += [
         "",
-        "源里已包含该应用，版本从上游 GitHub Release 的 `.ipa` 读取，"
-        "打开订阅就能在 SideStore / AltStore / LiveContainer 里看到。",
+        "目录已提交到 GitHub，版本来自上游 GitHub Release 的 `.ipa`。GitHub Release 附件与 CNB 镜像由随后运行的发布流程更新；"
+        "发布完成后，在 SideStore / AltStore / LiveContainer 中刷新订阅即可查看。",
         "",
         "总源：<%s>" % SUB_ALL,
         "",
