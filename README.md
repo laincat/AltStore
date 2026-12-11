@@ -115,7 +115,7 @@
 | UTM | `com.utmapp.UTM` | 5.0.9 | iOS 15.0+ | 无 | [utmapp/UTM](https://github.com/utmapp/UTM) |
 | Venera Prime | `com.github.wgh136.venera.prime` | 2.8.4 | iOS 14.0+ | 无 | [venera-app/venera-prime](https://github.com/venera-app/venera-prime) |
 | Venera-SSR | `com.github.kiastr.venera-ssr` | 2.1.5 | iOS 14.0+ | 无 | [Kiastr/Venera-SSR](https://github.com/Kiastr/Venera-SSR) |
-| VeneraNext | `com.github.cyrilpeng.veneranext` | 1.19.0 | iOS 14.0+ | 无 | [CyrilPeng/Venera-Next](https://github.com/CyrilPeng/Venera-Next) |
+| VeneraNext | `com.github.cyrilpeng.veneranext` | 1.20.0 | iOS 14.0+ | 无 | [CyrilPeng/Venera-Next](https://github.com/CyrilPeng/Venera-Next) |
 | VeneraX | `io.github.kyosee.venera` | 3.0.4 | iOS 15.1+ | 无 | [Kyosee/VeneraX](https://github.com/Kyosee/VeneraX) |
 | YouProEXTRA | `com.google.ios.youtube` | 21.49.5 | iOS 17.0+ | 无 | [mrdrvt99/YouProEXTRA](https://github.com/mrdrvt99/YouProEXTRA) |
 | ZhihuMinusMinus | `com.huamurui.ZhihuMinusMinus` | 0.10.1 | iOS 16.4+ | 无 | [huamurui/zhihu-minus-minus](https://github.com/huamurui/zhihu-minus-minus) |
