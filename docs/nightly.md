@@ -21,7 +21,7 @@
 | AniBaka | 5.2.5 | 无 | 无预发布 |
 | AniBee | 2.5.0 | 无 | 无预发布 |
 | AniCh | 1.5.29 | 无 | 无预发布 |
-| AnimeFlow | 2.7.1 | 无 | 无预发布 |
+| AnimeFlow | 2.8.0 | 无 | 无预发布 |
 | Animeko | 6.4.1 | v6.4.0-beta02 (2026-10-22) | 收录（nightly 轨道） |
 | Apollo for Reddit - GLASS | 4.2.0 | login-fix-375-test (2026-06-05) | 不收：未启用 nightly 轨道 |
 | ARMSX2 Nightly | 2.6.1-nightly.20261210.0410 | nightly-20261210 (2026-12-10) | 以预览版作为稳定版 |

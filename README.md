@@ -45,7 +45,7 @@
 | AniBaka | `ani.baka` | 5.2.5 | iOS 13.0+ | 无 | [AniBakaBaka/AniBaka](https://github.com/AniBakaBaka/AniBaka) |
 | AniBee | `com.toji.anibee` | 2.5.0 | iOS 15.6+ | 无 | [sezkc16/anibee](https://github.com/sezkc16/anibee) |
 | AniCh | `app.anich` | 1.5.29 | iOS 12.0+ | 无 | [Sle2p/AniCh](https://github.com/Sle2p/AniCh) |
-| AnimeFlow | `com.ligg.animeflow` | 2.7.1 | iOS 15.0+ | 无 | [openAnimeFlow/AnimeFlow](https://github.com/openAnimeFlow/AnimeFlow) |
+| AnimeFlow | `com.ligg.animeflow` | 2.8.0 | iOS 15.0+ | 无 | [openAnimeFlow/AnimeFlow](https://github.com/openAnimeFlow/AnimeFlow) |
 | Animeko | `org.animeko.animeko` | 6.4.1 | iOS 16.0+ | 6.4.0 | [open-ani/animeko](https://github.com/open-ani/animeko) |
 | Apollo for Reddit - GLASS | `com.christianselig.Apollo` | 4.2.0 | iOS 15.0+ | 无 | [Apollo-Reborn/Apollo-Reborn](https://github.com/Apollo-Reborn/Apollo-Reborn) |
 | ARMSX2 Nightly | `com.armsx2.ios.nightly` | 2.6.1-nightly.20261210.0410 | iOS 17.4+ | 无 | [ARMSX2/ARMSX2](https://github.com/ARMSX2/ARMSX2) |
