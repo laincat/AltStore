@@ -17405,6 +17405,26 @@
   ],
   "missuo/kumone": [
     {
+      "tag": "v0.4.2",
+      "name": "Kumone 0.4.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T09:20:32Z",
+      "body": "### Fixed\n\n- **AutoMix**: with smart transitions on, back-to-back tracks from the same album played in order hand over gapless instead of being crossfaded, so albums made to flow from one track into the next play as intended (#263).\n\n---\n\n### 修复\n\n- **AutoMix**：开着智能过渡时，同一张专辑里按顺序相邻的两首歌改为无缝衔接，不再交叉淡入，前后连成一体的专辑能按原样听完（#263）。\n",
+      "ipas": [
+        {
+          "name": "Kumone-iOS-0.4.2.ipa",
+          "size": 4772249,
+          "url": "https://github.com/missuo/kumone/releases/download/v0.4.2/Kumone-iOS-0.4.2.ipa",
+          "id": 869411157,
+          "updated_at": "2026-12-12T09:20:31Z",
+          "digest": "sha256:f2517aace3d917cc79db1446ccad63a3abef4515bedffb009e29c268a1e9b8f0",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.4.1",
       "name": "Kumone 0.4.1",
       "pre": false,
