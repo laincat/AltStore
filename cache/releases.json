@@ -4792,6 +4792,26 @@
   ],
   "Kyosee/VeneraX": [
     {
+      "tag": "v3.0.5",
+      "name": "v3.0.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T13:01:43Z",
+      "body": "## 下载安装 / Downloads\n\n**手动安装或更新请从下表选择完整安装包。** 不确定 Android 架构时请选择通用 APK。\n**For manual installs or updates, choose a full package below.** Use the universal APK if unsure of your Android architecture.\n\n> `.patch` 和 `update-manifest.json` 仅供应用自动更新使用，无法直接安装，无需手动下载。\n> `.patch` files and `update-manifest.json` are for in-app updates only. They cannot be installed manually.\n\n| 平台 / Platform | 安装包 / Package | 其他版本 / Alternatives |\n| --- | --- | --- |\n| Android | [通用 APK / Universal](https://github.com/Kyosee/VeneraX/releases/download/v3.0.5/VeneraX-3.0.5.apk) | [ARM64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.5/VeneraX-3.0.5-arm64-v8a.apk) · [ARMv7](https://github.com/Kyosee/VeneraX/releases/download/v3.0.5/VeneraX-3.0.5-armeabi-v7a.apk) · [x86_64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.5/VeneraX-3.0.5-x86_64.apk) |\n| Windows | [安装版 / Installer](https://github.com/Kyosee/VeneraX/releases/download/v3.0.5/VeneraX-3.0.5-windows-installer.exe) | [便携版 / Portable ZIP](https://github.com/Kyosee/VeneraX/releases/download/v3.0.5/VeneraX-3.0.5-windows.zip) |\n| macOS | [DMG](https://github.com/Kyosee/VeneraX/releases/download/v3.0.5/VeneraX-3.0.5%2B271.dmg) | — |\n| iOS | [未签名 IPA / Unsigned](https://github.com/Kyosee/VeneraX/releases/download/v3.0.5/VeneraX-ios-3.0.5%2B271.ipa) | — |\n| Linux | [AppImage x86_64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.5/VeneraX-3.0.5-x86_64.AppImage) · [AppImage ARM64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.5/VeneraX-3.0.5-aarch64.AppImage) | [Debian x86_64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.5/VeneraX-3.0.5-amd64.deb) · [Debian ARM64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.5/VeneraX-3.0.5-arm64.deb) · [Arch x86_64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.5/VeneraX-3.0.5-271-x86_64.pkg.tar.zst) |\n| HarmonyOS | [ARM64 真机 / Unsigned HAP](https://github.com/Kyosee/VeneraX/releases/download/v3.0.5/VeneraX-3.0.5%2B271-harmonyos-unsign",
+      "ipas": [
+        {
+          "name": "VeneraX-ios-3.0.5+271.ipa",
+          "size": 41342090,
+          "url": "https://github.com/Kyosee/VeneraX/releases/download/v3.0.5/VeneraX-ios-3.0.5%2B271.ipa",
+          "id": 870133022,
+          "updated_at": "2026-12-12T13:01:37Z",
+          "digest": "sha256:39f7df2db01472af0b1bb8ef376f54f5f6f1bd7490a5843e92b9ffc0b4c09cca",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v3.0.4",
       "name": "v3.0.4",
       "pre": false,
@@ -5107,26 +5127,6 @@
           "id": 620948017,
           "updated_at": "2026-10-08T06:24:14Z",
           "digest": "sha256:0a63130e9aafe1bb584214831b13c4c0a54dc0785b2800c46b1c97ab6cff1641",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v2.3.4",
-      "name": "v2.3.4",
-      "pre": false,
-      "draft": false,
-      "date": "2026-09-25",
-      "published_at": "2026-09-25T00:45:05Z",
-      "body": "> **Language / 语言**: [English](https://github.com/Kyosee/VeneraX/blob/v2.3.4/release-notes/v2.3.4.en.md) · [简体中文](https://github.com/Kyosee/VeneraX/blob/v2.3.4/release-notes/v2.3.4.zh-CN.md)\n\n## What's Changed\n\n### Added\n- Customize the chapter order of each comic\n- Create a new folder directly from the favorites panel\n- Choose exactly which settings stay on this device in WebDAV sync, now covering all settings including AI translation, network, downloads, home layout and search history\n\n### Changed\n- Easier-to-use collection picker\n- Skip-sync options moved to their own page under WebDAV sync, with Select All\n\n### Fixed\n- Fix language tags disappearing or being hard to see on comic cards\n- Fix saved translations showing on the wrong page in some cases\n- Fix WebDAV upload failing when the local library is in a folder you picked yourself\n- Fix downloads of collection comics failing in some cases\n- Fix some images failing to display without a proper error\n\n**Full Changelog**: https://github.com/Kyosee/VeneraX/compare/v2.3.3...v2.3.4\n",
-      "ipas": [
-        {
-          "name": "VeneraX-ios-2.3.4+247.ipa",
-          "size": 35525538,
-          "url": "https://github.com/Kyosee/VeneraX/releases/download/v2.3.4/VeneraX-ios-2.3.4%2B247.ipa",
-          "id": 587181051,
-          "updated_at": "2026-09-25T00:45:00Z",
-          "digest": "sha256:2f297389b279b4346383364491f385356ed652d9278b41aee3ec627e380b0d3a",
           "state": "uploaded"
         }
       ]
