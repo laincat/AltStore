@@ -35483,7 +35483,7 @@
       "draft": false,
       "date": "2026-12-12",
       "published_at": "2026-12-12T07:46:04Z",
-      "body": "- 新增：hotd0g 利用链，**无需 App Group**，自签名 / 没有 Group 的证书也能读写微信容器\n- 调整：侧载支持范围按上游 hotd0g 的说明为 **iOS 15.0 – 27.3 RC**\n- 新增：关于页「利用链」切换（hotd0g / worse_query），默认 hotd0g，另一条自动兜底\n- 新增：英 / 繁 / 简 / 越 四种语言的 README\n- 优化：首次启动引导页改成和 GestaltX 一致的版式\n- 新增：GitHub star 提示（启动 5 秒后、每次安装只弹一次）\n- 修复：不再内置任何 App Group 名字，候选只取自签名里真实存在的 Group\n- 修复：hotd0g 伪造的 File Provider 标识必须带空 domain 段，否则会解析成自己的容器、假装成功\n\n",
+      "body": "- 新增：hotd0g 利用链，**无需 App Group**，自签名 / 没有 Group 的证书也能读写微信容器\r\n- 调整：侧载支持范围按上游 hotd0g 的说明为 **iOS 15.0 – 27.3 RC**\r\n- 新增：关于页「利用链」切换（hotd0g / worse_query），默认 hotd0g。\r\n- 新增：英 / 繁 / 简 / 越 四种语言的 README",
       "ipas": [
         {
           "name": "WCLab_2.0.ipa",
