@@ -2466,6 +2466,26 @@
   ],
   "ARMSX2/ARMSX2": [
     {
+      "tag": "nightly-20261212",
+      "name": "ARMSX2 nightly 20261212 (3587306ea1)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T14:46:17Z",
+      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- iOS: step the phone rumble envelope from main\n- iOS: uninstall texture packs from the browser\n- iOS: free each texture's paths as soon as it is unpacked\n- iOS: hash a downloaded pack without holding it in memory\n- iOS: give the texture pack page the same footer as the per-game panel\n- iOS: say whether a new texture pack is already on in the running game\n- iOS: sort texture packs once per key and keep the newest marker\n- iOS: keep the texture browser grid on screen after a rotation\n- iOS: translate the texture pack browser\n- iOS: browse texture packs as a cover grid with a page per pack\n- iOS: read the texture catalog's creators and revisions, cache it\n- iOS: VU1 Thread and GS Multi-threading pickers on the new settings pages\n- iOS: translate theme gallery pickers, one name for Hardcore Mode\n- iOS: translate the settings texts the first check missed\n- iOS: info text",
+      "ipas": [
+        {
+          "name": "ARMSX2-nightly-20261212-3587306ea1-iOS-arm64.ipa",
+          "size": 42357603,
+          "url": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261212/ARMSX2-nightly-20261212-3587306ea1-iOS-arm64.ipa",
+          "id": 870490686,
+          "updated_at": "2026-12-12T14:46:22Z",
+          "digest": "sha256:869d1e6b20b24d0f636bf1e225fd0a8a1ba172a6fc78c47522fc34e1c2d2700b",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "3.0.3",
       "name": "ARMSX2 3.0.3 ",
       "pre": false,
@@ -2624,16 +2644,6 @@
           "state": "uploaded"
         }
       ]
-    },
-    {
-      "tag": "nightly-20261126",
-      "name": "ARMSX2 nightly 20261126 (46f1575205)",
-      "pre": true,
-      "draft": false,
-      "date": "2026-11-26",
-      "published_at": "2026-11-26T18:57:46Z",
-      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- Discord: the status comes back after leaving ARMSX2\n\nFull changelog: https://github.com/ARMSX2/ARMSX2/compare/nightly-20261125...46f157520540a2538b8cb48f4695398ef2908025",
-      "ipas": []
     },
     {
       "tag": "2.9.7",
