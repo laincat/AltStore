@@ -35516,6 +35516,26 @@
   ],
   "huami1314/WCLab": [
     {
+      "tag": "v2.0.3",
+      "name": "WCLab v2.0.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T08:55:43Z",
+      "body": "- 修复：微信容器检测顺序回到 2.0——先 LaunchServices / SpringBoardServices / LS 数据库，三条都找不到才去申请容器树逃逸兜底；27.0.1 上 0.23 秒完成，不再卡「检测中」\n- 修复：逃逸探测加了硬预算（2.5 秒）与失败后退避，任何情况下都不会把环境检测挂住\n\n",
+      "ipas": [
+        {
+          "name": "WCLab_2.0.3.ipa",
+          "size": 1138249,
+          "url": "https://github.com/huami1314/WCLab/releases/download/v2.0.3/WCLab_2.0.3.ipa",
+          "id": 869339207,
+          "updated_at": "2026-12-12T08:55:44Z",
+          "digest": "sha256:46a726a023b31ea41ab761ba13cc3b08fc6b6e9166f50505464fd16e60dbc2d5",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v2.0.2",
       "name": "WCLab v2.0.2",
       "pre": false,
