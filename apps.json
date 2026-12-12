@@ -4759,7 +4759,7 @@
       "developerName": "huami",
       "subtitle": "微信灰度实验开关",
       "localizedDescription": "在 iPhone 上开关微信的灰度实验：不注入、不重签微信，也不需要越狱，改的是微信本地的实验缓存。支持精选实验分类开关、远程清单同步、灰度配置导入导出、键值查看与还原、备份（最多 15 份）、热更新管理，以及多开与多账号批量写入。\n\n开源协议：GPL-3.0　·　项目主页：https://github.com/huami1314/WCLab",
-      "iconURL": "https://raw.githubusercontent.com/huami1314/WCLab/v2.0.1/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "iconURL": "https://raw.githubusercontent.com/huami1314/WCLab/v2.0.2/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
       "tintColor": "#07C160",
       "category": "utilities",
       "appPermissions": {
@@ -4771,41 +4771,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.0.1",
+              "version": "2.0.2",
               "date": "2026-12-12",
-              "publishedAt": "2026-12-12T08:17:18Z",
-              "buildVersion": "12121616",
-              "buildNumber": "12121616",
-              "localizedDescription": "- 修复：iOS 27.3 RC 上找不到微信容器",
-              "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.1/WCLab_2.0.1.ipa",
-              "size": 1136433,
+              "publishedAt": "2026-12-12T08:43:15Z",
+              "buildVersion": "12121642",
+              "buildNumber": "12121642",
+              "localizedDescription": "- 修复：巨魔版（iOS 17）装好后界面点不动——检测环境时不再去连 siriactionsd，巨魔本来就有直接权限\n- 修复：2.0.1 在 iOS 27.0.1 上一直停在「检测中」——逃逸探测的总耗时收敛（连接失败不再每次死等 5 秒，失败即退避），不会再把检测挂住\n- 优化：/private/var/mobile/Library 改走 File Provider 的 fid=<inode>（fsgetpath 扫 inode 16），不再用 Photos 穿越（那会在第 5 层掐断连接）",
+              "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.2/WCLab_2.0.2.ipa",
+              "size": 1136932,
               "minOSVersion": "16.0",
-              "releaseTag": "v2.0.1",
-              "source": "https://github.com/huami1314/WCLab/releases/tag/v2.0.1"
+              "releaseTag": "v2.0.2",
+              "source": "https://github.com/huami1314/WCLab/releases/tag/v2.0.2"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "2.0.1",
+          "version": "2.0.2",
           "date": "2026-12-12",
-          "publishedAt": "2026-12-12T08:17:18Z",
-          "buildVersion": "12121616",
-          "buildNumber": "12121616",
-          "localizedDescription": "- 修复：iOS 27.3 RC 上找不到微信容器",
-          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.1/WCLab_2.0.1.ipa",
-          "size": 1136433,
+          "publishedAt": "2026-12-12T08:43:15Z",
+          "buildVersion": "12121642",
+          "buildNumber": "12121642",
+          "localizedDescription": "- 修复：巨魔版（iOS 17）装好后界面点不动——检测环境时不再去连 siriactionsd，巨魔本来就有直接权限\n- 修复：2.0.1 在 iOS 27.0.1 上一直停在「检测中」——逃逸探测的总耗时收敛（连接失败不再每次死等 5 秒，失败即退避），不会再把检测挂住\n- 优化：/private/var/mobile/Library 改走 File Provider 的 fid=<inode>（fsgetpath 扫 inode 16），不再用 Photos 穿越（那会在第 5 层掐断连接）",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.2/WCLab_2.0.2.ipa",
+          "size": 1136932,
           "minOSVersion": "16.0",
-          "releaseTag": "v2.0.1",
-          "source": "https://github.com/huami1314/WCLab/releases/tag/v2.0.1"
+          "releaseTag": "v2.0.2",
+          "source": "https://github.com/huami1314/WCLab/releases/tag/v2.0.2"
         }
       ],
-      "version": "2.0.1",
+      "version": "2.0.2",
       "versionDate": "2026-12-12",
-      "versionDescription": "- 修复：iOS 27.3 RC 上找不到微信容器",
-      "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.1/WCLab_2.0.1.ipa",
-      "size": 1136433,
+      "versionDescription": "- 修复：巨魔版（iOS 17）装好后界面点不动——检测环境时不再去连 siriactionsd，巨魔本来就有直接权限\n- 修复：2.0.1 在 iOS 27.0.1 上一直停在「检测中」——逃逸探测的总耗时收敛（连接失败不再每次死等 5 秒，失败即退避），不会再把检测挂住\n- 优化：/private/var/mobile/Library 改走 File Provider 的 fid=<inode>（fsgetpath 扫 inode 16），不再用 Photos 穿越（那会在第 5 层掐断连接）",
+      "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.2/WCLab_2.0.2.ipa",
+      "size": 1136932,
       "minOSVersion": "16.0",
       "installNotes": "重签用的证书和描述文件必须提供至少一个可用的 App Group；签名工具改写 Group 时，在「关于 → App Group」里手动指定。写入前先彻底退出微信，写完再启动，否则微信可能把内存里的实验表写回去。TrollStore 用户可直接导入 .tipa。",
       "installNotesSource": "https://github.com/huami1314/WCLab#兼容性"
