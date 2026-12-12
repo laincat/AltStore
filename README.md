@@ -42,7 +42,7 @@
 | Aidoku | `app.aidoku.Aidoku` | 0.9.1 | iOS 15.0+ | 无 | [Aidoku/Aidoku](https://github.com/Aidoku/Aidoku) |
 | AirCard | `com.mak5er.aircard` | 1.3.2 | iOS 18.0+ | 无 | [Mak5er/AirCard-iOS](https://github.com/Mak5er/AirCard-iOS) |
 | AltStore | `com.rileytestut.AltStore` | 2.3.1 | iOS 17.4+ | 无 | [altstoreio/AltStore](https://github.com/altstoreio/AltStore) |
-| AniBaka | `ani.baka` | 5.2.5 | iOS 13.0+ | 无 | [AniBakaBaka/AniBaka](https://github.com/AniBakaBaka/AniBaka) |
+| AniBaka | `ani.baka` | 5.3.0 | iOS 13.0+ | 无 | [AniBakaBaka/AniBaka](https://github.com/AniBakaBaka/AniBaka) |
 | AniBee | `com.toji.anibee` | 2.5.0 | iOS 15.6+ | 无 | [sezkc16/anibee](https://github.com/sezkc16/anibee) |
 | AniCh | `app.anich` | 1.5.29 | iOS 12.0+ | 无 | [Sle2p/AniCh](https://github.com/Sle2p/AniCh) |
 | AnimeFlow | `com.ligg.animeflow` | 2.8.0 | iOS 15.0+ | 无 | [openAnimeFlow/AnimeFlow](https://github.com/openAnimeFlow/AnimeFlow) |

@@ -179,7 +179,7 @@
       "developerName": "AniBakaBaka",
       "subtitle": "开源弹幕追番应用",
       "localizedDescription": "开源跨平台动画播放应用。此处提供未签名 iOS 安装包，需自行签名安装。\n\n项目主页：https://github.com/AniBakaBaka/AniBaka",
-      "iconURL": "https://raw.githubusercontent.com/AniBakaBaka/AniBaka/5.2.5+261113/ios/Runner/Assets.xcassets/AppIcon.appiconset/1024.png",
+      "iconURL": "https://raw.githubusercontent.com/AniBakaBaka/AniBaka/5.3.0+261211/ios/Runner/Assets.xcassets/AppIcon.appiconset/1024.png",
       "tintColor": "#F06C8B",
       "category": "entertainment",
       "appPermissions": {
@@ -191,41 +191,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "5.2.5",
-              "date": "2026-11-18",
-              "publishedAt": "2026-11-18T12:04:44Z",
-              "buildVersion": "261113",
-              "buildNumber": "261113",
-              "localizedDescription": "本次更新重点优化手机端打开番剧详情和返回的体验，新增本地字体导入，并更新四个内置播放源。\r\n界面与交互\r\n\r\n- 优化番剧详情转场。 点击卡片后，圆角小窗口从封面位置逐渐铺满全屏，返回时收回卡片。适配 Android 预测性返回和 iOS 侧滑返回手势。\r\n- 支持导入自定义字体。 在「设置 → 外观 → 导入字体」选择本地 .ttf 或 .otf 文件，重启应用后会恢复已导入的字体。\r\n- 调整移动端底部导航。 优化拖动切换和随滚动收起、显示的交互。社区发帖按钮随底栏一同收起。\r\n性能优化/修复\r\n\r\n- 优化 Android 首页触摸采样和海报网格绘制，减轻慢速滚动时的细节抖动。\r\n- 减少封面加载、详情刷新和播放选源时的重复处理。内存紧张时释放部分后台标签页。\r\n- 修复ios和macos异常播放器黑屏的问题。\r\n播放\r\n\r\n- 修复部分 HLS 视频因上游返回重复响应头而无法正常读取分片的问题。\r\n平台兼容\r\n\r\n- 统一 Android 各架构安装包的版本号，避免同一版本因架构不同而被识别为不同构建。\r\n- 同步 iOS 和 macOS 的媒体库与播放器渲染插件版本，并更新 Windows 打包流程以兼容六位构建号。\r\nFull Changelog: https://github.com/AniBakaBaka/AniBaka/compare/5.2.4+1101...5.2.5+261113",
-              "downloadURL": "https://github.com/AniBakaBaka/AniBaka/releases/download/5.2.5%2B261113/baka-5.2.5%2B261113-ios-unsigned.ipa",
-              "size": 23563780,
+              "version": "5.3.0",
+              "date": "2026-12-12",
+              "publishedAt": "2026-12-12T12:32:00Z",
+              "buildVersion": "261211",
+              "buildNumber": "261211",
+              "localizedDescription": "播放与选集\r\n\r\n- 修复片源倒序、缺集或穿插特别篇时，续播、上一集、下一集和 DLNA 投屏可能跳错集的问题。\r\n- 新增「切到后台时暂停播放」开关，默认开启。切到后台、切换剧集或关闭播放页时，都会保存当前进度。\r\n- 优化进度条拖动体验，拖动时预览目标位置，松手后跳转。短距离快进、快退或调整弹幕偏移后，弹幕会立即重新对时。\r\n- 修复快速连续选集时，较早的播放请求覆盖最后一次选择，或上一集的弹幕、片头片尾标注出现在当前集的问题。\r\n- 优化「一起看」的播放进度与房间状态同步。断线重连后恢复控制权限，聊天消息重复到达或中途漏收时会重新校准记录。\r\n追番与观看历史\r\n\r\n- 新增选集列表长按标记，可直接切换单集的「看过」状态。标记先保存在本机，已连接 Bangumi 时会同步到对应分集。（#44，@Yullieuli）\r\n- 单集看完的判定从 95% 调整为 90%。开启「播放完成自动点格子」后，达到该进度即可标记看过。（#44，@Yullieuli）\r\n- 优化播放页「追番」按钮，可直接选择想看、在看、看过、搁置或抛弃。修改后立即显示新状态，并保留原有评分、标签、短评和观看进度。（#44，@Yullieuli）\r\n- 优化追番列表，大量收藏可分页加载，剩余集数会结合本机标记和 Bangumi 进度计算。AniBaka 服务器暂时无法连接时，可查看上次缓存的收藏。（#44，@Yullieuli）\r\n- 修复 Bangumi 同步中断或返回不完整列表时可能误删收藏的问题。切换账号后，各账号的待同步修改分别保存。\r\n- 观看历史按番剧归并，可展开查看每一集的记录，也可按作品多选删除…",
+              "downloadURL": "https://github.com/AniBakaBaka/AniBaka/releases/download/5.3.0%2B261211/baka-5.3.0%2B261211-ios-unsigned.ipa",
+              "size": 23663604,
               "minOSVersion": "13.0",
-              "releaseTag": "5.2.5+261113",
-              "source": "https://github.com/AniBakaBaka/AniBaka/releases/tag/5.2.5+261113"
+              "releaseTag": "5.3.0+261211",
+              "source": "https://github.com/AniBakaBaka/AniBaka/releases/tag/5.3.0+261211"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "5.2.5",
-          "date": "2026-11-18",
-          "publishedAt": "2026-11-18T12:04:44Z",
-          "buildVersion": "261113",
-          "buildNumber": "261113",
-          "localizedDescription": "本次更新重点优化手机端打开番剧详情和返回的体验，新增本地字体导入，并更新四个内置播放源。\r\n界面与交互\r\n\r\n- 优化番剧详情转场。 点击卡片后，圆角小窗口从封面位置逐渐铺满全屏，返回时收回卡片。适配 Android 预测性返回和 iOS 侧滑返回手势。\r\n- 支持导入自定义字体。 在「设置 → 外观 → 导入字体」选择本地 .ttf 或 .otf 文件，重启应用后会恢复已导入的字体。\r\n- 调整移动端底部导航。 优化拖动切换和随滚动收起、显示的交互。社区发帖按钮随底栏一同收起。\r\n性能优化/修复\r\n\r\n- 优化 Android 首页触摸采样和海报网格绘制，减轻慢速滚动时的细节抖动。\r\n- 减少封面加载、详情刷新和播放选源时的重复处理。内存紧张时释放部分后台标签页。\r\n- 修复ios和macos异常播放器黑屏的问题。\r\n播放\r\n\r\n- 修复部分 HLS 视频因上游返回重复响应头而无法正常读取分片的问题。\r\n平台兼容\r\n\r\n- 统一 Android 各架构安装包的版本号，避免同一版本因架构不同而被识别为不同构建。\r\n- 同步 iOS 和 macOS 的媒体库与播放器渲染插件版本，并更新 Windows 打包流程以兼容六位构建号。\r\nFull Changelog: https://github.com/AniBakaBaka/AniBaka/compare/5.2.4+1101...5.2.5+261113",
-          "downloadURL": "https://github.com/AniBakaBaka/AniBaka/releases/download/5.2.5%2B261113/baka-5.2.5%2B261113-ios-unsigned.ipa",
-          "size": 23563780,
+          "version": "5.3.0",
+          "date": "2026-12-12",
+          "publishedAt": "2026-12-12T12:32:00Z",
+          "buildVersion": "261211",
+          "buildNumber": "261211",
+          "localizedDescription": "播放与选集\r\n\r\n- 修复片源倒序、缺集或穿插特别篇时，续播、上一集、下一集和 DLNA 投屏可能跳错集的问题。\r\n- 新增「切到后台时暂停播放」开关，默认开启。切到后台、切换剧集或关闭播放页时，都会保存当前进度。\r\n- 优化进度条拖动体验，拖动时预览目标位置，松手后跳转。短距离快进、快退或调整弹幕偏移后，弹幕会立即重新对时。\r\n- 修复快速连续选集时，较早的播放请求覆盖最后一次选择，或上一集的弹幕、片头片尾标注出现在当前集的问题。\r\n- 优化「一起看」的播放进度与房间状态同步。断线重连后恢复控制权限，聊天消息重复到达或中途漏收时会重新校准记录。\r\n追番与观看历史\r\n\r\n- 新增选集列表长按标记，可直接切换单集的「看过」状态。标记先保存在本机，已连接 Bangumi 时会同步到对应分集。（#44，@Yullieuli）\r\n- 单集看完的判定从 95% 调整为 90%。开启「播放完成自动点格子」后，达到该进度即可标记看过。（#44，@Yullieuli）\r\n- 优化播放页「追番」按钮，可直接选择想看、在看、看过、搁置或抛弃。修改后立即显示新状态，并保留原有评分、标签、短评和观看进度。（#44，@Yullieuli）\r\n- 优化追番列表，大量收藏可分页加载，剩余集数会结合本机标记和 Bangumi 进度计算。AniBaka 服务器暂时无法连接时，可查看上次缓存的收藏。（#44，@Yullieuli）\r\n- 修复 Bangumi 同步中断或返回不完整列表时可能误删收藏的问题。切换账号后，各账号的待同步修改分别保存。\r\n- 观看历史按番剧归并，可展开查看每一集的记录，也可按作品多选删除…",
+          "downloadURL": "https://github.com/AniBakaBaka/AniBaka/releases/download/5.3.0%2B261211/baka-5.3.0%2B261211-ios-unsigned.ipa",
+          "size": 23663604,
           "minOSVersion": "13.0",
-          "releaseTag": "5.2.5+261113",
-          "source": "https://github.com/AniBakaBaka/AniBaka/releases/tag/5.2.5+261113"
+          "releaseTag": "5.3.0+261211",
+          "source": "https://github.com/AniBakaBaka/AniBaka/releases/tag/5.3.0+261211"
         }
       ],
-      "version": "5.2.5",
-      "versionDate": "2026-11-18",
-      "versionDescription": "本次更新重点优化手机端打开番剧详情和返回的体验，新增本地字体导入，并更新四个内置播放源。\r\n界面与交互\r\n\r\n- 优化番剧详情转场。 点击卡片后，圆角小窗口从封面位置逐渐铺满全屏，返回时收回卡片。适配 Android 预测性返回和 iOS 侧滑返回手势。\r\n- 支持导入自定义字体。 在「设置 → 外观 → 导入字体」选择本地 .ttf 或 .otf 文件，重启应用后会恢复已导入的字体。\r\n- 调整移动端底部导航。 优化拖动切换和随滚动收起、显示的交互。社区发帖按钮随底栏一同收起。\r\n性能优化/修复\r\n\r\n- 优化 Android 首页触摸采样和海报网格绘制，减轻慢速滚动时的细节抖动。\r\n- 减少封面加载、详情刷新和播放选源时的重复处理。内存紧张时释放部分后台标签页。\r\n- 修复ios和macos异常播放器黑屏的问题。\r\n播放\r\n\r\n- 修复部分 HLS 视频因上游返回重复响应头而无法正常读取分片的问题。\r\n平台兼容\r\n\r\n- 统一 Android 各架构安装包的版本号，避免同一版本因架构不同而被识别为不同构建。\r\n- 同步 iOS 和 macOS 的媒体库与播放器渲染插件版本，并更新 Windows 打包流程以兼容六位构建号。\r\nFull Changelog: https://github.com/AniBakaBaka/AniBaka/compare/5.2.4+1101...5.2.5+261113",
-      "downloadURL": "https://github.com/AniBakaBaka/AniBaka/releases/download/5.2.5%2B261113/baka-5.2.5%2B261113-ios-unsigned.ipa",
-      "size": 23563780,
+      "version": "5.3.0",
+      "versionDate": "2026-12-12",
+      "versionDescription": "播放与选集\r\n\r\n- 修复片源倒序、缺集或穿插特别篇时，续播、上一集、下一集和 DLNA 投屏可能跳错集的问题。\r\n- 新增「切到后台时暂停播放」开关，默认开启。切到后台、切换剧集或关闭播放页时，都会保存当前进度。\r\n- 优化进度条拖动体验，拖动时预览目标位置，松手后跳转。短距离快进、快退或调整弹幕偏移后，弹幕会立即重新对时。\r\n- 修复快速连续选集时，较早的播放请求覆盖最后一次选择，或上一集的弹幕、片头片尾标注出现在当前集的问题。\r\n- 优化「一起看」的播放进度与房间状态同步。断线重连后恢复控制权限，聊天消息重复到达或中途漏收时会重新校准记录。\r\n追番与观看历史\r\n\r\n- 新增选集列表长按标记，可直接切换单集的「看过」状态。标记先保存在本机，已连接 Bangumi 时会同步到对应分集。（#44，@Yullieuli）\r\n- 单集看完的判定从 95% 调整为 90%。开启「播放完成自动点格子」后，达到该进度即可标记看过。（#44，@Yullieuli）\r\n- 优化播放页「追番」按钮，可直接选择想看、在看、看过、搁置或抛弃。修改后立即显示新状态，并保留原有评分、标签、短评和观看进度。（#44，@Yullieuli）\r\n- 优化追番列表，大量收藏可分页加载，剩余集数会结合本机标记和 Bangumi 进度计算。AniBaka 服务器暂时无法连接时，可查看上次缓存的收藏。（#44，@Yullieuli）\r\n- 修复 Bangumi 同步中断或返回不完整列表时可能误删收藏的问题。切换账号后，各账号的待同步修改分别保存。\r\n- 观看历史按番剧归并，可展开查看每一集的记录，也可按作品多选删除…",
+      "downloadURL": "https://github.com/AniBakaBaka/AniBaka/releases/download/5.3.0%2B261211/baka-5.3.0%2B261211-ios-unsigned.ipa",
+      "size": 23663604,
       "minOSVersion": "13.0"
     },
     {
