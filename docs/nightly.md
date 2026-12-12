@@ -70,7 +70,7 @@
 | OpenParsec | 2.0.0 | nightly (2026-12-09) | 不收：未启用 nightly 轨道 |
 | Orchard | 0.2 | ios-deps-1 (2026-09-23) | 不收：该预发布没有 iOS 包 |
 | PicaComic | 5.1.3 | 无 | 无预发布 |
-| PicaX | 1.3.0 | 无 | 无预发布 |
+| PicaX | 1.4.0 | 无 | 无预发布 |
 | PiliPlus | 2.2.1 | 1.1.4-pre6 (2025-08-21) | 不收：未启用 nightly 轨道 |
 | PixAP | 2.3.7 | 无 | 无预发布 |
 | Pixiv-SwiftUI | 0.16.3 | v0.16.1 (2026-09-26) | 不收：未启用 nightly 轨道 |
