@@ -94,7 +94,7 @@
 | OpenParsec | `com.aigch.OpenParsec` | 2.0.0 | iOS 14.0+ | 无 | [NearFrame/OpenParsec](https://github.com/NearFrame/OpenParsec) |
 | Orchard | `com.makr.orchard` | 0.2 | iOS 16.0+ | 无 | [MakrSas/orchard-ios](https://github.com/MakrSas/orchard-ios) |
 | PicaComic | `com.github.pacalini.picaComic` | 5.1.3 | iOS 15.1+ | 无 | [ccbkv/PicaComic](https://github.com/ccbkv/PicaComic) |
-| PicaX | `moye.PicaX` | 1.3.0 | iOS 15.2+ | 无 | [youshen2/PicaX](https://github.com/youshen2/PicaX) |
+| PicaX | `moye.PicaX` | 1.4.0 | iOS 15.2+ | 无 | [youshen2/PicaX](https://github.com/youshen2/PicaX) |
 | PiliPlus | `com.example.piliplus` | 2.2.1 | iOS 15.0+ | 无 | [bggRGjQaUbCoE/PiliPlus](https://github.com/bggRGjQaUbCoE/PiliPlus) |
 | PixAP | `com.duke486.pixez.ipad` | 2.3.7 | iOS 26.0+ | 无 | [Duke486/PixAP](https://github.com/Duke486/PixAP) |
 | Pixiv-SwiftUI | `org.eu.eslzzyl.Pixiv-SwiftUI` | 0.16.3 | iOS 17.0+ | 无 | [Eslzzyl/Pixiv-SwiftUI](https://github.com/Eslzzyl/Pixiv-SwiftUI) |
