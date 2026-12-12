@@ -20021,6 +20021,45 @@
   ],
   "youshen2/MeloX": [
     {
+      "tag": "v1.6.1",
+      "name": "MeloX iOS + Apple Watch v1.6.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T07:52:42Z",
+      "body": "## English\n\nThis MeloX iOS + Apple Watch release was built automatically by GitHub Actions.\n\n### MeloX Website\n\nVisit the [MeloX website](https://melox.luoxe.cn/) for project information and the latest news.\n\n### Downloads\n\n- `MeloX-iOS-unsigned.ipa`: unsigned iOS package containing the Apple Watch app\n- `MeloX-iOS-no-watch-unsigned.ipa`: unsigned package for iPhone and iPad only\n\n### Installation\n\nSign the IPA you choose before installing it.\n\n### Build Information\n\n- Version: `v1.6.1`\n- Commit: `0b5ee73a9d0adfc4e35620059c90db033efa0460`\n- Build: `199`\n\n## 简体中文\n\n这是由 GitHub Actions 自动构建的 MeloX iOS + Apple Watch 发行版本。\n\n### MeloX 官网\n\n访问 [MeloX 官网](https://melox.luoxe.cn/) 了解项目与最新动态。\n\n### 下载说明\n\n- `MeloX-iOS-unsigned.ipa`：包含 Apple Watch App 的 iOS 未签名安装包\n- `MeloX-iOS-no-watch-unsigned.ipa`：仅供 iPhone 和 iPad 使用的未签名安装包\n\n### 安装说明\n\n请选择所需的 IPA，签名后安装。\n\n### 版本信息\n\n- 版本：`v1.6.1`\n- Commit：`0b5ee73a9d0adfc4e35620059c90db033efa0460`\n- 构建编号：`199`\n\n## What's New / 更新内容\n\n## 简体中文\n\n- 增加了播放页悬浮窗歌词按钮的显示开关，隐藏后可将投送按钮从音量条右侧移到该位置\n- 增加了悬浮窗歌词背景不透明度设置，可将歌词背景调至透明，画中画窗口的实际底色取决于系统\n- 增加了歌曲和专辑的 🅴 标志，方便在搜索、曲目列表和播放页区分露骨内容版本\n- 修复了网易云音乐登录二维码失效的问题\n- 修复了歌曲播放结束或切歌后，听歌时长未正确上报到网易云音乐的问题\n- 修复了自上传且未匹配网易云曲库的网盘歌曲无法显示内嵌歌词的问题\n- 修复了大歌单随机播放容易重复开场的问题。网易云歌曲按云端顺序播放，起点会避开最近听过的歌曲，收藏歌曲页也可直接随机播放\n- 优化了 MelismaKit 歌词的排版和滚动效果，长按歌词可直接分享选中的句子（感谢 @kmgcc）\n- iOS 默认开启 MelismaKit 歌词渲染，保留已保存的开关设置\n\n## English\n\n- Added an option to hide the Floating Lyrics button in the player and move AirPlay from the volume slider to its place\n- Added a background opacity slider for floating lyrics. The lyrics background can be fully transparent, while the system controls the Picture in Picture window backdrop\n- Added an 🅴 badge to distinguish explicit songs and albums in search results, track lists and the player\n- Fixed invalid QR codes when signing in to NetEase Cloud Music\n- Fixed listening time reporting to NetEase Cloud Music when a track finishes or is skipped\n- Fixed missing embedded lyrics for Cloud Drive uploads without a matching NetEase catalo",
+      "ipas": [
+        {
+          "name": "MeloX-iOS-no-watch-unsigned.ipa",
+          "size": 29975508,
+          "url": "https://github.com/youshen2/MeloX/releases/download/v1.6.1/MeloX-iOS-no-watch-unsigned.ipa",
+          "id": 869155596,
+          "updated_at": "2026-12-12T07:52:41Z",
+          "digest": "sha256:eb9dcc70948ccb0f457887b854d28cc397617991e26d65570e629303d26c4ef0",
+          "state": "uploaded"
+        },
+        {
+          "name": "MeloX-iOS-unsigned.ipa",
+          "size": 34588870,
+          "url": "https://github.com/youshen2/MeloX/releases/download/v1.6.1/MeloX-iOS-unsigned.ipa",
+          "id": 869155589,
+          "updated_at": "2026-12-12T07:52:41Z",
+          "digest": "sha256:a74cd12efb028b306fe5728a2953e13d7171e822916c6af6ef7472a220a086d3",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v0.6.1_mac",
+      "name": "MeloX macOS v0.6.1_mac",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T07:56:17Z",
+      "body": "## English\n\nThis MeloX macOS release was built automatically by GitHub Actions.\n\n### MeloX Website\n\nVisit the [MeloX website](https://melox.luoxe.cn/) for project information, notarized downloads, and the latest news.\n\n### Downloads\n\n- `MeloX-macOS-Apple-Silicon.dmg`: unsigned image for Apple silicon (M-series, `arm64`)\n- `MeloX-macOS-Intel.dmg`: unsigned image for Intel Macs (`x86_64`)\n\n### Installation\n\nDrag MeloX Desktop into Applications. These GitHub Actions builds are neither Developer ID signed nor notarized by Apple.\n\nIf macOS reports that the app is damaged or cannot verify its developer, open Terminal and run:\n\n```bash\nxattr -dr com.apple.quarantine \"/Applications/MeloX Desktop.app\"\n```\n\nReopen MeloX Desktop afterward. Only run this command for files downloaded from this project's official Releases or website links.\n\n### Build Information\n\n- Version: `v0.6.1_mac`\n- Commit: `0b5ee73a9d0adfc4e35620059c90db033efa0460`\n- Build: `201`\n\n## 简体中文\n\n这是由 GitHub Actions 自动构建的 MeloX macOS 发行版本。\n\n### MeloX 官网\n\n访问 [MeloX 官网](https://melox.luoxe.cn/) 了解项目、获取已公证版本与查看最新动态。\n\n### 下载说明\n\n- `MeloX-macOS-Apple-Silicon.dmg`：Apple 芯片（M 系列，`arm64`）未签名安装镜像\n- `MeloX-macOS-Intel.dmg`：Intel（`x86_64`）未签名安装镜像\n\n### 安装说明\n\n将 MeloX Desktop 拖入“应用程序”。该 GitHub Actions 构建未使用 Developer ID 签名，也未经 Apple 公证。\n\n如果 macOS 提示应用“已损坏”或无法验证开发者，请打开“终端”并运行：\n\n```bash\nxattr -dr com.apple.quarantine \"/Applications/MeloX Desktop.app\"\n```\n\n运行后重新打开 MeloX Desktop。只有从本项目官方 Release 或官网链接下载时才应执行该命令。\n\n### 版本信息\n\n- 版本：`v0.6.1_mac`\n- Commit：`0b5ee73a9d0adfc4e35620059c90db033efa0460`\n- 构建编号：`201`\n\n## What's New / 更新内容\n\n## 简体中文\n\n- 增加了 AirPods 系统空间音频支持，可在 macOS 中选择固定或头部跟踪模式（感谢 @zeyugao）\n- 增加了本地音乐库，可按歌手、专辑或歌曲浏览封面墙和列表，扫描 FLAC 等音乐文件，管理收藏、评分、普通歌单和智能歌单，并读取内嵌歌词与同名歌词文件（感谢 @Ultraw）\n- 增加了歌曲和专辑的 🅴 标志，方便在搜索、曲目列表和播放页区分露骨内容版本\n- 修复了切换栏目时标题栏的侧边栏按钮短暂闪烁的问题（感谢 @zeyugao）\n- 修复了网易云音乐登录二维码失效的问题\n- 修复了歌曲播放结束或切歌后，听歌时长未正确上报到网易云音乐的问题\n- 修复了自上传且未匹配网易云曲库的网盘歌曲无法显示内嵌歌词的问题\n- 修复了大歌单随机播放容易重复开场的问题。网易云歌曲按云端顺序播放，起点会避开最近听过的歌曲，收藏歌曲页也可直接随机播放\n- 更新了 MelismaKit 歌词渲染库，与 ",
+      "ipas": []
+    },
+    {
       "tag": "v1.6.0",
       "name": "MeloX iOS + Apple Watch v1.6.0",
       "pre": false,
