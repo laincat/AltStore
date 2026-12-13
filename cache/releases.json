@@ -7471,6 +7471,26 @@
   ],
   "ios151/One-releases": [
     {
+      "tag": "v2.0.2-26",
+      "name": "One 2.0.2 (26)",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-13",
+      "published_at": "2026-12-13T17:15:25Z",
+      "body": "## 2.0.2 (build 26)\n\n- 改进：视频地址改由新的服务提供，详情页的下载按钮会显示文件大小\n- 改进：不再检测抓包，用代理或抓包工具时不会再弹出提示\n- 改进：「我的 → 账号」去掉了会员信息栏，登录账号自己的会员到期仍会显示\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。\n",
+      "ipas": [
+        {
+          "name": "One-unsigned.ipa",
+          "size": 1585141,
+          "url": "https://github.com/ios151/One-releases/releases/download/v2.0.2-26/One-unsigned.ipa",
+          "id": 875564561,
+          "updated_at": "2026-12-13T17:15:24Z",
+          "digest": "sha256:602c6b61f1892d70c3c926ff239f1ce497ca8a36f10013e21ce2b340d58587c7",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v2.0.1-25",
       "name": "One 2.0.1 (25)",
       "pre": false,
@@ -7846,26 +7866,6 @@
           "id": 667926934,
           "updated_at": "2026-10-23T04:13:41Z",
           "digest": "sha256:96e25c7195aca6a2d678e5fcccf44a91e336c72976cf98a872cd7b67d5ad91ab",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v1.4.0-5",
-      "name": "One 1.4.0 (5)",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-23",
-      "published_at": "2026-10-23T03:34:36Z",
-      "body": "## 1.4.0 (build 5)\n\n- 首页：左右滑动切换不同日期的内容（往左滑是更早的一天）；日历图标里可以选日期、回到最新，也能关掉左右滑动改成单页\n- 演员：「发现 → 演员」可以按名字搜索；演员主页显示作品总数，可以「关注」，作品支持单列 / 双列切换\n- 影视详情页：多了演员和标签芯片，点演员进演员主页，点标签按名字搜索；标题下面显示观看 / 收藏 / 评论数\n- 直播：「发现」页最上面多了「ONE 直播」入口（在浏览器里打开直播站）；点播分类里的「ONE直播」录播合集也放回来了\n- 播放：详情页提前把播放地址准备好，恢复上次进度更快起播；「我的 → 播放器」里新增「显示起播耗时」和「快速起播（实验）」\n- 细节：图标按钮补了 VoiceOver 标签；系统开了「降低透明度」「减弱动态效果」时更友好；下载进度和速度的数字会滚动；点播分类多的时候改成下拉菜单\n\n安装包是未签名的，请用自己的证书 / SideStore 等自签后安装。\n",
-      "ipas": [
-        {
-          "name": "One-unsigned.ipa",
-          "size": 1225895,
-          "url": "https://github.com/ios151/One-releases/releases/download/v1.4.0-5/One-unsigned.ipa",
-          "id": 667854731,
-          "updated_at": "2026-10-23T03:34:36Z",
-          "digest": "sha256:dba9758a1db2f44acd5c298ce2be4d295e4fb39250cb3592c195412971a7aa09",
           "state": "uploaded"
         }
       ]
@@ -35776,6 +35776,26 @@
     }
   ],
   "Duke486/PixAP": [
+    {
+      "tag": "v2.4.0",
+      "name": "PixAP 2.4.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-13",
+      "published_at": "2026-12-13T17:14:43Z",
+      "body": "## 简体中文\n\n> 如需订阅 SideStore / AltStore 等软件源，可在[项目首页](https://github.com/Duke486/PixAP)一键订阅。\n\n**重要更新**：全面升级小说阅读、统一历史记录与底层流畅度。\n\n- **小说全新体验**：小说详情、连载目录与搜索界面焕新，自动记住每部连载读到哪一话，翻页和双语翻译更顺手。\n- **历史记录统一与上锁**：插画和小说历史合二为一，可按类型单独清空；新增「历史与统计锁」和「过滤历史记录」，隐私更安心。\n- **看图与搜索更顺手**：大图底栏直接点击翻译图片，详情页一键保存全部、长按单图单独保存；搜索栏常驻顶部，下翻出现一键回顶按钮。\n- **大幅提速与更稳**：长漫画滑动、动图播放、列表加载与缓存管理全面提速，长时间浏览更流畅稳定。\n\n### 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad，需 iOS / iPadOS 26.0 及以上，签名后安装；可用 `PixAP-iOS.sha256` 校验文件。\n\n---\n\n## English\n\n> Want to subscribe via SideStore, AltStore, or other sources? One-click subscribe from the [project homepage](https://github.com/Duke486/PixAP).\n\n**Major Update**: A major refresh for novels, unified history, and smoother everyday performance.\n\n- **Refreshed Novel Experience**: Redesigned novel details, series chapters, and novel search, with automatic last-read tracking per series and smoother page turns and bilingual translation.\n- **Unified History & Privacy Lock**: Illustration and novel history now live in one place with separate clear options, plus new History & Stats Lock and Filter History toggles.\n- **Easier Viewing & Search**: Tap to translate images right from the photo viewer bar, one-tap save all in artwork detail (or long-press a single image), and enjoy a pinned search bar with a quick scroll-to-top button.\n- **Faster & More Reliable**: Noticeably smoother long-manga scrolling, animated artwork playback, feed loading, and cache handling.\n\n### Installation\n\n`PixAP-iOS.ipa` works on iPhone and iPad (requires iOS / iPadOS 26.0+). Sign and sideload with your preferred tool, and verify with `PixAP-iOS.sha256`.\n",
+      "ipas": [
+        {
+          "name": "PixAP-iOS.ipa",
+          "size": 16526416,
+          "url": "https://github.com/Duke486/PixAP/releases/download/v2.4.0/PixAP-iOS.ipa",
+          "id": 875555022,
+          "updated_at": "2026-12-13T17:12:46Z",
+          "digest": "sha256:efe8c158d85161bad3a7487a72dc0cb5127c958705606c0cd54b20eff0d0023d",
+          "state": "uploaded"
+        }
+      ]
+    },
     {
       "tag": "v2.3.9",
       "name": "PixAP 2.3.9",

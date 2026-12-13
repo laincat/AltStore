@@ -89,14 +89,14 @@
 | MoviePilotLite | `com.altman.moviepilot` | 1.3.3 | iOS 15.0+ | 无 | [singleton-altman/MoviePilotLite](https://github.com/singleton-altman/MoviePilotLite) |
 | Musly | `com.dddevid.musly` | 2.1.0 | iOS 15.0+ | 无 | [dddevid/Musly](https://github.com/dddevid/Musly) |
 | Nekularity | `com.laincat.nekularity` | 0.5.1 | iOS 26.0+ | 0.5.0-beta.2 | [laincat/Nekularity](https://github.com/laincat/Nekularity) |
-| One | `com.ios151.one` | 2.0.1 | iOS 16.0+ | 无 | [ios151/One-releases](https://github.com/ios151/One-releases) |
+| One | `com.ios151.one` | 2.0.2 | iOS 16.0+ | 无 | [ios151/One-releases](https://github.com/ios151/One-releases) |
 | Opaline | `com.verback.YTLite` | 1.12.0 | iOS 12.0+ | 无 | [verback2308/Opaline](https://github.com/verback2308/Opaline) |
 | OpenParsec | `com.aigch.OpenParsec` | 2.0.0 | iOS 14.0+ | 无 | [NearFrame/OpenParsec](https://github.com/NearFrame/OpenParsec) |
 | Orchard | `com.makr.orchard` | 0.2 | iOS 16.0+ | 无 | [MakrSas/orchard-ios](https://github.com/MakrSas/orchard-ios) |
 | PicaComic | `com.github.pacalini.picaComic` | 5.1.3 | iOS 15.1+ | 无 | [ccbkv/PicaComic](https://github.com/ccbkv/PicaComic) |
 | PicaX | `moye.PicaX` | 1.4.0 | iOS 15.2+ | 无 | [youshen2/PicaX](https://github.com/youshen2/PicaX) |
 | PiliPlus | `com.example.piliplus` | 2.2.1 | iOS 15.0+ | 无 | [bggRGjQaUbCoE/PiliPlus](https://github.com/bggRGjQaUbCoE/PiliPlus) |
-| PixAP | `com.duke486.pixez.ipad` | 2.3.9 | iOS 26.0+ | 无 | [Duke486/PixAP](https://github.com/Duke486/PixAP) |
+| PixAP | `com.duke486.pixez.ipad` | 2.4.0 | iOS 26.0+ | 无 | [Duke486/PixAP](https://github.com/Duke486/PixAP) |
 | Pixiv-SwiftUI | `org.eu.eslzzyl.Pixiv-SwiftUI` | 0.16.3 | iOS 17.0+ | 无 | [Eslzzyl/Pixiv-SwiftUI](https://github.com/Eslzzyl/Pixiv-SwiftUI) |
 | Placard | `me.ssus.placard` | 2.0.3 | iOS 26.0+ | 无 | [frs0n/placard](https://github.com/frs0n/placard) |
 | Playport | `dev.playport.app` | 0.5.0 | iOS 26.0+ | 无 | [playportdev/playport](https://github.com/playportdev/playport) |

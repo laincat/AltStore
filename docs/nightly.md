@@ -65,14 +65,14 @@
 | MoviePilotLite | 1.3.3 | 无 | 无预发布 |
 | Musly | 2.1.0 | v1.0.0 (2026-01-01) | 不收：该预发布没有 iOS 包 |
 | Nekularity | 0.5.1 | v0.5.0-beta.2 (2026-12-07) | 收录（nightly 轨道） |
-| One | 2.0.1 | 无 | 无预发布 |
+| One | 2.0.2 | 无 | 无预发布 |
 | Opaline | 1.12.0 | 无 | 无预发布 |
 | OpenParsec | 2.0.0 | nightly (2026-12-09) | 不收：未启用 nightly 轨道 |
 | Orchard | 0.2 | ios-deps-1 (2026-09-23) | 不收：该预发布没有 iOS 包 |
 | PicaComic | 5.1.3 | 无 | 无预发布 |
 | PicaX | 1.4.0 | 无 | 无预发布 |
 | PiliPlus | 2.2.1 | 1.1.4-pre6 (2025-08-21) | 不收：未启用 nightly 轨道 |
-| PixAP | 2.3.9 | 无 | 无预发布 |
+| PixAP | 2.4.0 | 无 | 无预发布 |
 | Pixiv-SwiftUI | 0.16.3 | v0.16.1 (2026-09-26) | 不收：未启用 nightly 轨道 |
 | Placard | 2.0.3 | 无 | 无预发布 |
 | Playport | 0.5.0 | 无 | 无预发布 |
