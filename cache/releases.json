@@ -3506,6 +3506,26 @@
   ],
   "Predidit/Kazumi": [
     {
+      "tag": "2.5.0",
+      "name": "2.5.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-13",
+      "published_at": "2026-12-13T11:51:25Z",
+      "body": "- 现在追番页优先显示个人评分 (#2928) (@mority398)\r\n- 现在 windows 便携版支持自动更新 (#2437 #2744 #2881) (@liaman-li)\r\n- 新增 brotli 与 zstd 压缩流支持 (@Predidit)\r\n- 修复 Linux 平台的托盘功能 (@Predidit)\r\n- 修复倍速播放时弹幕缺失或重复的问题 (@Predidit)\r\n- 修复 Linux 平台部分视频源解析超时的问题 (@Predidit)\r\n- 修复部分使用站内代理地址的视频源无法播放的问题 (@koolcandy)",
+      "ipas": [
+        {
+          "name": "Kazumi_ios_2.5.0_no_sign.ipa",
+          "size": 30666036,
+          "url": "https://github.com/Predidit/Kazumi/releases/download/2.5.0/Kazumi_ios_2.5.0_no_sign.ipa",
+          "id": 874396862,
+          "updated_at": "2026-12-13T11:51:23Z",
+          "digest": "sha256:4bd9e1d9fb8c02c8c79d823469b0be10d77764cb3da47a9e1e668c61d3324255",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "2.4.9",
       "name": "2.4.9",
       "pre": false,
@@ -3881,26 +3901,6 @@
           "id": 548921524,
           "updated_at": "2026-09-07T14:33:56Z",
           "digest": "sha256:761c69703cddd3307383723747b3ca0b409fb9ba843e2bb3a27770841c791cad",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "2.3.0",
-      "name": "2.3.0",
-      "pre": false,
-      "draft": false,
-      "date": "2026-08-28",
-      "published_at": "2026-08-28T04:25:26Z",
-      "body": "- 优化弹幕性能 (@LiggMax)\r\n- 支持规则批量导入功能 (#2486) (@chendianshuiyin)\r\n- 修复弹幕透明度调整失效的问题 (@Predidit)\r\n- 修复手动检索弹幕时部分番剧缺失的问题 (#2505) (@Predidit)\r\n- 优化无效视频来源与加载失败时的错误提示 (#435) (@Akw0od)\r\n- 修复弹幕持续时间设置在倍速下无法正确生效的问题 (#2511) (@Predidit)\r\n- 修复 Android 平台特定情况下系统媒体控制失效的问题 (@Predidit)\r\n- 修复番剧关联页混乱的过渡动画 (#2501) (@Predidit)\r\n- 现在打开下载选集将自动定位到当前播放集数 (@moonrailgun)\r\n- 其他 UI 调整 (@Predidit)\r\n- 文档更新 (@wisnotuu)",
-      "ipas": [
-        {
-          "name": "Kazumi_ios_2.3.0_no_sign.ipa",
-          "size": 29656485,
-          "url": "https://github.com/Predidit/Kazumi/releases/download/2.3.0/Kazumi_ios_2.3.0_no_sign.ipa",
-          "id": 533251220,
-          "updated_at": "2026-08-28T04:25:25Z",
-          "digest": "sha256:f46016bfc1d481cb94a588a8c734d8b18efa68f7ac959f370d189eb1a8776611",
           "state": "uploaded"
         }
       ]
