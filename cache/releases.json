@@ -2466,6 +2466,26 @@
   ],
   "ARMSX2/ARMSX2": [
     {
+      "tag": "nightly-20261213",
+      "name": "ARMSX2 nightly 20261213 (6dda8839a1)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-13",
+      "published_at": "2026-12-13T01:03:13Z",
+      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- Tests: the worker's hold in the WaitForEmpty tests starts after the wait\n- iOS: stop the menu music players instead of pausing them\n- iOS: the live preview return pill sits below the Dynamic Island\n- iOS: one Settings Preset checked at a time, shown in the Settings list\n- iOS: Sorani Kurdish as an app language\n- Android: put scrambled DualSense / DualShock 4 layouts back\n- Placement: judge a plan only with the processors it was made for\n\nFull changelog: https://github.com/ARMSX2/ARMSX2/compare/nightly-20261212...6dda8839a15d9f827809a21382163b9209b35ddb",
+      "ipas": [
+        {
+          "name": "ARMSX2-nightly-20261213-6dda8839a1-iOS-arm64.ipa",
+          "size": 42473967,
+          "url": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261213/ARMSX2-nightly-20261213-6dda8839a1-iOS-arm64.ipa",
+          "id": 872459793,
+          "updated_at": "2026-12-13T01:03:18Z",
+          "digest": "sha256:6750d866c3efbcb624d68d10ac5a593fcff9dfff6bd592a4178f582aba3c781d",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "nightly-20261212",
       "name": "ARMSX2 nightly 20261212 (3587306ea1)",
       "pre": true,
@@ -2604,26 +2624,6 @@
       "published_at": "2026-12-01T05:14:06Z",
       "body": "# ARMSX2 3.0\r\n\r\nWe've reached 3.0, I'd like to just take a moment to thank everyone who has supported us since we began ARMSX2 last year, we could not be more grateful for the amount of love that we have received, and it makes us proud to know you all have been enjoying ARMSX2. We started this project to revive the PS2 emulation scene on Android, then later extending to iOS and other ARM platforms. Throughout 2.0, we added new features, improved performance and accuracy, improved compatibility, and among many other accomplishments, lead developer @bmdhacks launched Malisx2, a custom driver for Mali that has completely changed what Mediatek devices are capable of, in and outside ARMSX2. There is always more to do, and we will continue to keep improving, but I just wanted to say thanks, from everyone at the ARMSX2 team, thank you. -ARMSX2 Founder, jpolo1224. \r\n\r\nNow, without further ado, let's dive into ARMSX2 3.0, shall we? \r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/6afd9acf-5fc1-471a-9550-f7c9b1827f38\" />\r\n\r\nIn celebration of 3.0, PS2 Mode is here: a second way to use ARMSX2 that starts up like a PlayStation 2 and runs the console's own menus, drawn from your PS2 BIOS. Its Browser lists every game with its memory card icon, System Configuration holds every ARMSX2 setting, and a CD Player and a DVD player play your own music and videos. Across the app: Cover Source, memory card imports that reach your games, a tap on a touch stick for L3/R3, a pause menu you can arrange and peek behind, Vertical Stretch, Shader Resolution and RetroPoints. Remote Play's first invite connects right away, Discord shows your game again when you come back to ARMSX2, and the second screen comes up reliably on dual-screen devices.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/51092921-1062-4808-8471-1b4155b1b892\" />\r\n\r\n## PS2 Mode\r\n\r\nTap **PS2 Mode** in the side drawer and ARMSX2 starts up ",
       "ipas": []
-    },
-    {
-      "tag": "nightly-20261129",
-      "name": "ARMSX2 nightly 20261129 (c727c2d13c)",
-      "pre": true,
-      "draft": false,
-      "date": "2026-11-29",
-      "published_at": "2026-11-29T17:28:06Z",
-      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- No notable changes since the last nightly.\n\nFull changelog: https://github.com/ARMSX2/ARMSX2/compare/nightly-20261128...c727c2d13c973a8144cf5abfb553b060d0c90d01",
-      "ipas": [
-        {
-          "name": "ARMSX2-nightly-20261129-c727c2d13c-iOS-arm64.ipa",
-          "size": 41401946,
-          "url": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261129/ARMSX2-nightly-20261129-c727c2d13c-iOS-arm64.ipa",
-          "id": 809230657,
-          "updated_at": "2026-11-29T17:28:11Z",
-          "digest": "sha256:9dd2ab8a951293c921681ab1789459b341363a5182e9445fb69109bad5a2b3f8",
-          "state": "uploaded"
-        }
-      ]
     },
     {
       "tag": "nightly-20261128",
