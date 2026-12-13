@@ -7471,6 +7471,26 @@
   ],
   "ios151/One-releases": [
     {
+      "tag": "v2.1.0-27",
+      "name": "One 2.1.0 (27)",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-13",
+      "published_at": "2026-12-13T22:25:32Z",
+      "body": "## 2.1.0 (build 27)\n\n- 新增：首页新样式，背景跟着当天主图换色并虚化，主卡片改成毛玻璃；首页右上角「按日期查看」菜单里的「背景跟随主图」可以关掉\n- 改进：最低系统从 iOS 16 降到 iOS 15（iOS 15 上个别动画和排版会简化）\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。\n",
+      "ipas": [
+        {
+          "name": "One-unsigned.ipa",
+          "size": 1667902,
+          "url": "https://github.com/ios151/One-releases/releases/download/v2.1.0-27/One-unsigned.ipa",
+          "id": 876682839,
+          "updated_at": "2026-12-13T22:25:31Z",
+          "digest": "sha256:f4f728a7cae886dafd2e41a6f10d8a51d7b660d6d3a8c09a36a5095fc0711ce5",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v2.0.2-26",
       "name": "One 2.0.2 (26)",
       "pre": false,
@@ -7846,26 +7866,6 @@
           "id": 667982359,
           "updated_at": "2026-10-23T04:41:38Z",
           "digest": "sha256:ffaf33d516a95126bd2ea25ad263920927ea0630b4c50b378ea8746461692153",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v1.4.1-6",
-      "name": "One 1.4.1 (6)",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-23",
-      "published_at": "2026-10-23T04:13:42Z",
-      "body": "## 1.4.1 (build 6)\n\n- 「我的关注」挪到了「收藏」页最上面：点进去能按名字搜索关注的演员，左滑可以取消关注\n- 首页、点播、发现的右上角都有排版按钮，点一下在「大图卡片」和「紧凑列表」之间切换（各页各记各的）；首页「左右滑动换日期」的开关挪进了日历菜单\n\n安装包是未签名的，请用自己的证书 / SideStore 等自签后安装。\n",
-      "ipas": [
-        {
-          "name": "One-unsigned.ipa",
-          "size": 1237080,
-          "url": "https://github.com/ios151/One-releases/releases/download/v1.4.1-6/One-unsigned.ipa",
-          "id": 667926934,
-          "updated_at": "2026-10-23T04:13:41Z",
-          "digest": "sha256:96e25c7195aca6a2d678e5fcccf44a91e336c72976cf98a872cd7b67d5ad91ab",
           "state": "uploaded"
         }
       ]
@@ -34419,6 +34419,26 @@
       ]
     },
     {
+      "tag": "youmod-ipa2",
+      "name": "YouMod_21.50.4_2.0.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-13",
+      "published_at": "2026-12-13T22:24:56Z",
+      "body": "### Latest Release, ENJOY!!\r\n\r\n> [!NOTE]\r\n> - 📝[v2.0.0 release notes](https://github.com/Tonwalter888/YouMod/releases/tag/v2.0.0)\r\n> - 🫧 Liquid Glass Support\r\n> - ❕ Restart app after first launch\r\n> - - -\r\n> #### Extra Tweaks:\r\n> - `YouPip` `YTABConfig` `YouQuality` `YouChooseQuality`  `YouGetCaption` `YTHoldForSpeed` `YTNativeShare` `YTweaks` `YTLowContrastMode`\r\n> -  `Return-YouTube-Dislikes` `DontEatMyContent` `Open in YouTube (Safari Extension)` `VolumeBoostYT` \r\n\r\n> [!WARNING]\r\n> - 21.34.3+ builds require iOS 17+ now.\r\n",
+      "ipas": [
+        {
+          "name": "YouMod_21.50.4_2.0.0.ipa",
+          "size": 138358228,
+          "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/youmod-ipa2/YouMod_21.50.4_2.0.0.ipa",
+          "id": 876674501,
+          "updated_at": "2026-12-13T22:23:01Z",
+          "digest": "sha256:6309fd8ac28a7d07c4d158c9d00a84c87e6997ad19831ad77442f82905fda7c8",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "asjtube-ipa2",
       "name": "ASJTube_21.50.4_1.5",
       "pre": false,
@@ -34514,26 +34534,6 @@
           "id": 780948750,
           "updated_at": "2026-11-23T00:28:10Z",
           "digest": "sha256:fcef29dcb1c9d497ab2a373cbc2fa53bcd329a6a5a5a09280e49ccbc52c489e8",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "youmod-ipa3",
-      "name": "YouMod_21.49.5_2.0.0",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-07",
-      "published_at": "2026-12-07T09:43:55Z",
-      "body": "### Latest Release, ENJOY!!\r\n\r\n> [!NOTE]\r\n> - 📝[v2.0.0 release notes](https://github.com/Tonwalter888/YouMod/releases/tag/v2.0.0)\r\n> - 🫧 Liquid Glass Support\r\n> - ❕ Restart app after first launch\r\n> - - -\r\n> #### Extra Tweaks:\r\n> - `YouPip` `YTABConfig` `YouQuality` `YouChooseQuality`  `YouGetCaption` `YTHoldForSpeed` `YTNativeShare` `YTweaks` `YTLowContrastMode`\r\n> -  `Return-YouTube-Dislikes` `DontEatMyContent` `Open in YouTube (Safari Extension)` `VolumeBoostYT` \r\n\r\n> [!WARNING]\r\n> - 21.34.3+ builds require iOS 17+ now.",
-      "ipas": [
-        {
-          "name": "YouMod_21.49.5_2.0.0.ipa",
-          "size": 137510635,
-          "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/youmod-ipa3/YouMod_21.49.5_2.0.0.ipa",
-          "id": 844818906,
-          "updated_at": "2026-12-07T09:28:13Z",
-          "digest": "sha256:6110b68b517b6356bd6768515cd07687a9d8f8e18775df03c5ddc3748ef37efa",
           "state": "uploaded"
         }
       ]
