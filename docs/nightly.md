@@ -89,7 +89,7 @@
 | TiebaPure | 1.4.15 | 无 | 无预发布 |
 | Tsumiru | 1.7.0 | v1.3.1 (2026-09-21) | 不收：未启用 nightly 轨道 |
 | UTM | 5.0.9 | v5.0.7 (2026-10-16) | 不收：未启用 nightly 轨道 |
-| Venera Prime | 2.8.4 | 无 | 无预发布 |
+| Venera Prime | 2.8.5 | 无 | 无预发布 |
 | Venera-SSR | 2.1.5 | 无 | 无预发布 |
 | VeneraNext | 1.20.0 | v1.18.4-rc.3 (2026-11-16) | 不收：未启用 nightly 轨道 |
 | VeneraX | 3.0.5 | v3.0.4-beta.2 (2026-11-30) | 不收：该预发布没有 iOS 包 |

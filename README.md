@@ -113,7 +113,7 @@
 | TiebaPure | `dev.infinityf4p.tiebapure` | 1.4.15 | iOS 16.4+ | 无 | [infinityf4p/TiebaPure-iOS](https://github.com/infinityf4p/TiebaPure-iOS) |
 | Tsumiru | `com.suwayomi.tachideskSorayomi` | 1.7.0 | iOS 15.0+ | 无 | [Suwayomi/Suwayomi-Tsumiru](https://github.com/Suwayomi/Suwayomi-Tsumiru) |
 | UTM | `com.utmapp.UTM` | 5.0.9 | iOS 15.0+ | 无 | [utmapp/UTM](https://github.com/utmapp/UTM) |
-| Venera Prime | `com.github.wgh136.venera.prime` | 2.8.4 | iOS 14.0+ | 无 | [venera-app/venera-prime](https://github.com/venera-app/venera-prime) |
+| Venera Prime | `com.github.wgh136.venera.prime` | 2.8.5 | iOS 14.0+ | 无 | [venera-app/venera-prime](https://github.com/venera-app/venera-prime) |
 | Venera-SSR | `com.github.kiastr.venera-ssr` | 2.1.5 | iOS 14.0+ | 无 | [Kiastr/Venera-SSR](https://github.com/Kiastr/Venera-SSR) |
 | VeneraNext | `com.github.cyrilpeng.veneranext` | 1.20.0 | iOS 14.0+ | 无 | [CyrilPeng/Venera-Next](https://github.com/CyrilPeng/Venera-Next) |
 | VeneraX | `io.github.kyosee.venera` | 3.0.5 | iOS 15.1+ | 无 | [Kyosee/VeneraX](https://github.com/Kyosee/VeneraX) |

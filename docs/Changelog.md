@@ -5,6 +5,11 @@
 
 <!-- changelog:begin -->
 
+## 2026-12-13 13:16 (UTC+8)
+
+- **Venera Prime** 2.8.4 → 2.8.5
+
+
 ## 2026-12-13 09:07 (UTC+8)
 
 - **ARMSX2 Nightly** 2.6.1-nightly.20261212.1412 → 2.6.1-nightly.20261213.0028
