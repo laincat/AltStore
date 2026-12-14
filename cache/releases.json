@@ -36733,5 +36733,427 @@
         }
       ]
     }
+  ],
+  "kbykb/CupO-X": [
+    {
+      "tag": "v1.0.20",
+      "name": "CupO-X v1.0.20",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T08:46:44Z",
+      "body": "## CupO-X v1.0.20\n\n### 核心功能与体验升级\n\n1. **TV 直播 OSD 遥控器全可达 & 高对比焦框**\n   - 重构电视端直播播放页 OSD 焦点链路，遥控器方向键 / 确认键可完整触达全部控制项并配以高对比度焦点框，大屏盲操清晰顺手。\n\n2. **直播多线路 12s 看门狗自动切备用源**\n   - 直播起播与播放中断接入 12 秒看门狗自动检测，主线路超时或异常时自动平滑切换备用线路，并做好换台与故障切换防串扰保护。\n\n3. **原生全量 GBK / GB18030 直播源与 8MB 大源后台解析**\n   - 原生支持国产 TXT / M3U 直播源全量 GBK / GB18030 编码自动解码，支持每条线路独立自定义 HTTP Header（如 User-Agent / Referer），8MB 超大直播源走后台 Isolate 异步解析不卡 UI。\n\n4. **国内高速镜像更新体验优化**\n   - 应用内更新镜像优先启用高速节点 `hk.gh-proxy.org`，下载安装时自动防息屏并在完成后清理历史旧安装包缓存。\n   - 设置页检测到新版本时置顶提示更新卡片且保持遥控器/键盘焦点不丢失。\n   - > **升级提示**：首次从旧版切换至正式签名版需先卸载旧版安装一次，后续全版本均可应用内直接覆盖更新。\n\n5. **0 源空态一键扫码导源引导**\n   - 首页与搜片页在尚未配置影视源时新增直观的一键扫码导源引导入口，新手开箱即上手。\n\n### 安装包说明\n\n> CupO-X 公开版为纯本地空壳播放器，不包含任何内置影视/直播源或个人账号凭据，安装后可在「设置」导入自定义订阅或扫码配置。\n\n- **macOS (Apple Silicon)**：`CupO-X-v1.0.20-macos-arm64.dmg`\n- **Windows (x64 便携版)**：`CupO-X-v1.0.20-windows-x64.zip`\n- **iOS (无签名 IPA)**：`CupO-X-v1.0.20-ios-unsigned.ipa`\n- **Android 64 位 / TV**：`CupO-X-v1.0.20-android-arm64_v8a.apk`\n- **Android 32 位兼容**：`CupO-X-v1.0.20-android-armeabi_v7a.apk`\n- **更新清单与校验**：`latest.json`、`SHA256SUMS.txt`\n",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.20-ios-unsigned.ipa",
+          "size": 16440812,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.20/CupO-X-v1.0.20-ios-unsigned.ipa",
+          "id": 869313306,
+          "updated_at": "2026-12-12T08:46:42Z",
+          "digest": "sha256:f909e052f232da45634e616f4149bf3f289c33a092ba0d2e0eb9bee16bb6c9d2",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.19",
+      "name": "CupO-X v1.0.19",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T07:27:18Z",
+      "body": "## CupO-X v1.0.19\n\n### 核心修复与体验升级\n\n1. **修复播放页画面比例循环切换异常**\n   - 根治播放页画面比例切换一圈后无法恢复原始 16:9 的底层参数 Bug，同步校正 Apple EDR 原生层填充比例行为，确保各比例模式精准还原。\n\n2. **Android 永久正式签名 & 应用内一键检查更新**\n   - Android / TV 端全面切用永久固定正式签名，支持未来版本无缝直接覆盖安装。\n   - 新增「设置 → 检查更新」功能，支持国内多镜像加速拉取版本清单与安装包、内置 SHA-256 完整性校验及应用内一键下载安装。\n   - > **升级提示**：首次从旧版切换至正式签名版需先卸载旧版安装一次，后续全版本均可应用内直接覆盖更新。\n\n3. **直播自动续播 & TV 侧栏零误触**\n   - 点击进入「直播」页自动续播上次观看频道，并对 TV 侧栏导航路过场景做好防护，杜绝焦点经过时误触起播。\n\n4. **TV 直播遥控器 180ms 防抖秒换台**\n   - 直播播放页支持遥控器上下键与频道加减键快速换台，接入 180ms 防抖机制，连按顺滑选台、松手即切不卡顿。\n\n### 安装包说明\n\n> CupO-X 公开版为纯本地空壳播放器，不包含任何内置影视/直播源或个人账号凭据，安装后可在「设置」导入自定义订阅或扫码配置。\n\n- **macOS (Apple Silicon)**：`CupO-X-v1.0.19-macos-arm64.dmg`\n- **Windows (x64 便携版)**：`CupO-X-v1.0.19-windows-x64.zip`\n- **iOS (无签名 IPA)**：`CupO-X-v1.0.19-ios-unsigned.ipa`\n- **Android 64 位 / TV**：`CupO-X-v1.0.19-android-arm64_v8a.apk`\n- **Android 32 位兼容**：`CupO-X-v1.0.19-android-armeabi_v7a.apk`\n- **更新清单与校验**：`latest.json`、`SHA256SUMS.txt`\n",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.19-ios-unsigned.ipa",
+          "size": 16402380,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.19/CupO-X-v1.0.19-ios-unsigned.ipa",
+          "id": 869084492,
+          "updated_at": "2026-12-12T07:27:14Z",
+          "digest": "sha256:6ab7a5935a920880ebd61ef7af6831edd75743774bcca2f773b02645d7e9ae0d",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.18",
+      "name": "CupO-X v1.0.18",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T05:42:30Z",
+      "body": "## CupO-X v1.0.18\n\n### 核心功能与体验升级\n\n1. **TV 端网飞风遥控器搜片键盘 & 实时联想**\n   - 新增网飞风 6×6 A–Z / 0–9 内置遥控器首字母虚拟键盘，适配大屏 D-Pad 全向焦点导航，告别繁琐的系统输入法切换。\n   - 接入 350ms 防抖实时联想与自动搜片，遥控器逐键输入即实时呈现片名联想与多源聚合结果。\n\n2. **手机 / 平板原生亮度与音量滑动手势**\n   - 点播与直播播放器统一支持左侧上下滑动调节屏幕亮度、右侧上下滑动调节系统音量，带实时 HUD 反馈。\n   - 完善 Android / iOS 亮度生命周期闭环：退后台、切应用或退出播放页自动恢复系统原始亮度，修复 iOS 首次滑动基线采样与异步恢复竞态。\n\n3. **局域网扫码推送支持直播源导入与持久化**\n   - 手机扫码局域网推送页新增「直播源」导入入口，支持远程直播源 URL 及直接粘贴 M3U / TXT 文本内容。\n   - 推送导入的自定义直播源独立持久化存储，抗版本升级覆盖失效，自动清理孤立缓存文件并过滤无效频道条目。\n\n### 安装包说明\n\n> CupO-X 公开版为纯本地空壳播放器，不包含任何内置影视/直播源或个人账号凭据，安装后可在「设置」导入自定义订阅或扫码配置。\n\n- **macOS (Apple Silicon)**：`CupO-X-v1.0.18-macos-arm64.dmg`\n- **Windows (x64 便携版)**：`CupO-X-v1.0.18-windows-x64.zip`\n- **iOS (无签名 IPA)**：`CupO-X-v1.0.18-ios-unsigned.ipa`\n- **Android 64 位 / TV**：`CupO-X-v1.0.18-android-arm64_v8a.apk`\n- **Android 32 位兼容**：`CupO-X-v1.0.18-android-armeabi_v7a.apk`\n- **校验清单**：`SHA256SUMS.txt`",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.18-ios-unsigned.ipa",
+          "size": 16379480,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.18/CupO-X-v1.0.18-ios-unsigned.ipa",
+          "id": 868784135,
+          "updated_at": "2026-12-12T05:42:28Z",
+          "digest": "sha256:9e08e78434c4bce6490b0c91c45eb3a6482e052b4108e9e933782fa425a9f21d",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.17",
+      "name": "CupO-X v1.0.17",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T12:19:26Z",
+      "body": "## CupO-X v1.0.17\n\n### 核心修复与网络升级\n\n1. **搜索结果空白封面根治 & 海报自愈体系** (`362a22d`)\n   - **懒加载占位图与脏 URL 清洗**：新增 `PosterUrlSanitizer`，优先提取 `data-original` / `data-src` / `data-lazy-src` / `data-echo` 等真实封面属性，彻底拦截 `data:image/`、`blank.gif`、`lazy.svg`、`loading.png`、`nopic`、`default.*`、`1x1` 及裸 `/` 等占位图，同步剥离 TVBox 内联 `@Referer`/`@User-Agent` 后缀并解包 `/db.php?url=`。\n   - **微图 / 透明 GIF 运行时防护**：`PosterCard` 解码阶段检测 `<= 16px` 微图（拦截返回 `HTTP 200` 的 `1×1` / `4×8` 透明占位 GIF），绝不再覆盖占位图标显示纯黑空框，并回调上层触发自愈。\n   - **同名封面自动借用 + 豆瓣静默兜底**：搜索流按清洗后片名自动跨站/同站借用高清封面（优先 `doubanio.com` 等高可靠直链），无图条目限流去重异步拉取豆瓣封面回填。\n   - **失活站单次快速熔断**：`PanSiteEngine` 遇到主机级 TLS/DNS/连接错误立即中止余下路由探测，`DohResolver` 在 DoH `NODATA` 时跳过重复轮询，搜索转圈不再被死站拖满 10s 超时。\n\n2. **5G 蜂窝直连 & 全真 HTTPS TLS SNI / `IP_BOUND_IF` TLS 1.3 架构** (`24dcccd`)\n   - **保留 5G/4G 蜂窝 `pdp_ip0` (`100.64.0.0/10`) CGNAT 真 IP**：修复 `discoverPhysicalIpv4Interfaces` 误杀三大运营商蜂窝 CGNAT 地址的问题，物理网卡直连与 Layer 3 兜底（`en0` / `pdp_ip0`）在纯 5G 移动流量下全面生效。\n   - **Layer 2 全真 `https://` TLS SNI 直连**：通过 `HttpClient.connectionFactory` 直拨 DoH IP 并以 `SecureSocket.secure(..., host: uri.host)` 完整保留原域名 SNI 与系统证书校验，彻底告别将 `https://` 降级为 `http://$ip:80`。\n   - **Layer 3 Darwin `IP_BOUND_IF = 25` 原生支持 HTTPS（TLS 1.3 + SNI）**：通过 `DarwinBoundHttp.fetchTls` 在 iOS / macOS 上内核级锁卡穿出 `utun` 隧道并经原生 BoringSSL 完成 TLS 1.3 握手。\n   - **梯子快试 + 物理网卡直连双向容灾**：Fake-IP / VPN 模式下对 HTTPS 站点先快试系统/梯子通道（兼容需代理访问的站点），失败或超时即刻切换 DoH + `pdp_ip0`/`en0` TLS SNI / `IP_BOUND_IF`；7 路 CMS 直连引擎同步接入双向容灾。\n\n### 安装包说明\n\n> CupO-X 公开版为纯本地空壳播放器，不包含任何内置影视/直播源或个人账号凭据，安装后可在「设置」导入自定义订阅或扫码绑定个人网盘。\n\n- **macOS (Apple Silicon)**：`CupO-X-v1.0.17-macos-arm64.dmg`\n- **Windows (x64 便携版)**：`CupO-X-v1.0.17-windows-x64.zip`\n- **iOS (无签名 IPA)**：`CupO-X-v1.0.17-ios-unsigned.ipa`\n- **Android 64 位 / TV**：`CupO-X-v1.0.17-android-arm64_v8a.apk`\n- **Android 32 位兼容**：`CupO-X-v1.0.17-android-armeabi_v7a.apk`\n- 校验清单：`SHA256SUMS.txt`\n",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.17-ios-unsigned.ipa",
+          "size": 16333540,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.17/CupO-X-v1.0.17-ios-unsigned.ipa",
+          "id": 836577424,
+          "updated_at": "2026-12-05T12:19:24Z",
+          "digest": "sha256:a0993090280416e0440125a85f04b722e105a48d01d5faa267b0f4531d2256e9",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.16",
+      "name": "CupO-X v1.0.16",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T03:47:43Z",
+      "body": "**Full Changelog**: https://github.com/kbykb/CupO-X/compare/v1.0.15...v1.0.16\n\n**Full Changelog**: https://github.com/kbykb/CupO-X/compare/v1.0.15...v1.0.16",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.16-ios-unsigned.ipa",
+          "size": 16300613,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.16/CupO-X-v1.0.16-ios-unsigned.ipa",
+          "id": 835225750,
+          "updated_at": "2026-12-05T04:20:50Z",
+          "digest": "sha256:b0d415da8731c40f95f960b88c1c118fd8713508cf76351d908867f661903f5a",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.15",
+      "name": "CupO-X v1.0.15",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T14:07:09Z",
+      "body": "**Full Changelog**: https://github.com/kbykb/CupO-X/compare/v1.0.14...v1.0.15\n\n**Full Changelog**: https://github.com/kbykb/CupO-X/compare/v1.0.14...v1.0.15",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.15-ios-unsigned.ipa",
+          "size": 16215310,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.15/CupO-X-v1.0.15-ios-unsigned.ipa",
+          "id": 832652777,
+          "updated_at": "2026-12-04T15:04:03Z",
+          "digest": "sha256:2a666a00be03b2146e73d45702d93950316545098938fa98c028e000d2c524e4",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.14",
+      "name": "CupO-X v1.0.14",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T12:33:54Z",
+      "body": "**Full Changelog**: https://github.com/kbykb/CupO-X/compare/v1.0.13...v1.0.14\n\n**Full Changelog**: https://github.com/kbykb/CupO-X/compare/v1.0.13...v1.0.14",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.14-ios-unsigned.ipa",
+          "size": 16209288,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.14/CupO-X-v1.0.14-ios-unsigned.ipa",
+          "id": 832210286,
+          "updated_at": "2026-12-04T13:07:35Z",
+          "digest": "sha256:c39732f825dd17a3713e889b761cc8ecd8fb5ec2cb0e9b7ea2eefbac66831fdd",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.13",
+      "name": "CupO-X v1.0.13",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T11:39:25Z",
+      "body": "**Full Changelog**: https://github.com/kbykb/CupO-X/compare/v1.0.12...v1.0.13",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.13-ios-unsigned.ipa",
+          "size": 16194767,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.13/CupO-X-v1.0.13-ios-unsigned.ipa",
+          "id": 831904787,
+          "updated_at": "2026-12-04T11:39:23Z",
+          "digest": "sha256:7518bbc10d02a596dfeb4bbf987ced320cb19562ddba551c173b7b9cd11a732a",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.12",
+      "name": "CupO-X v1.0.12",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T09:42:15Z",
+      "body": "**Full Changelog**: https://github.com/kbykb/CupO-X/compare/v1.0.11...v1.0.12",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.12-ios-unsigned.ipa",
+          "size": 16181384,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.12/CupO-X-v1.0.12-ios-unsigned.ipa",
+          "id": 831470047,
+          "updated_at": "2026-12-04T09:42:13Z",
+          "digest": "sha256:911bb4d20bf42a776b29f41110557d3531eab115ca264622063aa0e9a71667de",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.11",
+      "name": "CupO-X v1.0.11",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T08:09:09Z",
+      "body": "**Full Changelog**: https://github.com/kbykb/CupO-X/compare/v1.0.10...v1.0.11",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.11-ios-unsigned.ipa",
+          "size": 16172236,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.11/CupO-X-v1.0.11-ios-unsigned.ipa",
+          "id": 831142936,
+          "updated_at": "2026-12-04T08:09:07Z",
+          "digest": "sha256:9a57f217393a2f9b50afe3ae0dc31301347db569ba1c48ac79296b1c0026d491",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.10",
+      "name": "CupO-X v1.0.10",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T02:56:55Z",
+      "body": "**Full Changelog**: https://github.com/kbykb/CupO-X/compare/v1.0.9...v1.0.10",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.10-ios-unsigned.ipa",
+          "size": 16172812,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.10/CupO-X-v1.0.10-ios-unsigned.ipa",
+          "id": 830181053,
+          "updated_at": "2026-12-04T02:56:53Z",
+          "digest": "sha256:fd2b8136b3d6054994148e0a8d39cab5457a8cf4a8e6f17b29c75ea3cc1caa97",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.9",
+      "name": "CupO-X v1.0.9",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T17:55:15Z",
+      "body": "**Full Changelog**: https://github.com/kbykb/CupO-X/compare/v1.0.8...v1.0.9",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.9-ios-unsigned.ipa",
+          "size": 16129790,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.9/CupO-X-v1.0.9-ios-unsigned.ipa",
+          "id": 828356222,
+          "updated_at": "2026-12-03T17:55:13Z",
+          "digest": "sha256:7ceb688ed8deb36e0d46aaf2ba6689ca6e447c5db9d6170d61d83398d9e8ff14",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.8",
+      "name": "CupO-X v1.0.8",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T17:24:14Z",
+      "body": "**Full Changelog**: https://github.com/kbykb/CupO-X/compare/v1.0.7...v1.0.8",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.8-ios-unsigned.ipa",
+          "size": 16110104,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.8/CupO-X-v1.0.8-ios-unsigned.ipa",
+          "id": 828234911,
+          "updated_at": "2026-12-03T17:24:13Z",
+          "digest": "sha256:a9fe3a163024fef3d3c6281a48a2dafab4ddad02825ad47f2125e30b83d1618c",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.7",
+      "name": "CupO-X v1.0.7",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T16:15:53Z",
+      "body": "**Full Changelog**: https://github.com/kbykb/CupO-X/compare/v1.0.6...v1.0.7",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.7-ios-unsigned.ipa",
+          "size": 16103421,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.7/CupO-X-v1.0.7-ios-unsigned.ipa",
+          "id": 827969448,
+          "updated_at": "2026-12-03T16:15:51Z",
+          "digest": "sha256:b979ee304a7b8252dfac3c1b8a5404c33290208a8541f6d12cf3cc41e2c011ce",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.6",
+      "name": "CupO-X v1.0.6",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T15:09:08Z",
+      "body": "**Full Changelog**: https://github.com/kbykb/CupO-X/compare/v1.0.5...v1.0.6",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.6-ios-unsigned.ipa",
+          "size": 16098786,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.6/CupO-X-v1.0.6-ios-unsigned.ipa",
+          "id": 827709643,
+          "updated_at": "2026-12-03T15:09:06Z",
+          "digest": "sha256:3b6113b3d20b1777da58f65653e076071853ca855bfb689069b33896e3f67e5d",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.5",
+      "name": "CupO-X v1.0.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T12:37:49Z",
+      "body": "**Full Changelog**: https://github.com/kbykb/CupO-X/compare/v1.0.4...v1.0.5",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.5-ios-unsigned.ipa",
+          "size": 16078638,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.5/CupO-X-v1.0.5-ios-unsigned.ipa",
+          "id": 827129042,
+          "updated_at": "2026-12-03T12:37:48Z",
+          "digest": "sha256:4e9754416e9c506cf7067440bac39612d9f98a8bd535e6c10d037c0ba5a50599",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.4",
+      "name": "CupO-X v1.0.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T11:01:09Z",
+      "body": "**Full Changelog**: https://github.com/kbykb/CupO-X/compare/v1.0.3...v1.0.4",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.4-ios-unsigned.ipa",
+          "size": 16051627,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.4/CupO-X-v1.0.4-ios-unsigned.ipa",
+          "id": 826795266,
+          "updated_at": "2026-12-03T11:01:08Z",
+          "digest": "sha256:9950f71d6bee76f9f4fd3704d1b022b8743b94807aab1e05588e383e988a9d8e",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.3",
+      "name": "CupO-X v1.0.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T09:03:38Z",
+      "body": "**Full Changelog**: https://github.com/kbykb/CupO-X/compare/v1.0.2...v1.0.3",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.3-ios-unsigned.ipa",
+          "size": 16047284,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.3/CupO-X-v1.0.3-ios-unsigned.ipa",
+          "id": 826391170,
+          "updated_at": "2026-12-03T09:03:36Z",
+          "digest": "sha256:1be93a1c0ae044091f052da7ea327bf37a813a022ddf8ac8133f80653631e31f",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.2",
+      "name": "CupO-X v1.0.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T08:36:54Z",
+      "body": "**Full Changelog**: https://github.com/kbykb/CupO-X/compare/v1.0.1...v1.0.2",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.2-ios-unsigned.ipa",
+          "size": 16014455,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.2/CupO-X-v1.0.2-ios-unsigned.ipa",
+          "id": 826301158,
+          "updated_at": "2026-12-03T08:36:53Z",
+          "digest": "sha256:060b8d64ed80f4f0a52f269f1b70445d250b03f90ea5a36f245d56c0a235d9f6",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.1",
+      "name": "CupO-X v1.0.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T08:04:49Z",
+      "body": "**Full Changelog**: https://github.com/kbykb/CupO-X/compare/v1.0.0...v1.0.1",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.1-ios-unsigned.ipa",
+          "size": 15965265,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.1/CupO-X-v1.0.1-ios-unsigned.ipa",
+          "id": 826192716,
+          "updated_at": "2026-12-03T08:04:48Z",
+          "digest": "sha256:7105f76b9f1ff6f399baec402e3df41660145e11b8ef3165a184ae44f102422e",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.0",
+      "name": "CupO-X v1.0.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T07:03:38Z",
+      "body": "**Full Changelog**: https://github.com/kbykb/CupO-X/commits/v1.0.0",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.0-ios-unsigned.ipa",
+          "size": 15950371,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.0/CupO-X-v1.0.0-ios-unsigned.ipa",
+          "id": 825984187,
+          "updated_at": "2026-12-03T07:03:33Z",
+          "digest": "sha256:394e03a034f4a08aa78a8d3e8e1c96d834566b03b7a9ed1b92ceb883d4865639",
+          "state": "uploaded"
+        }
+      ]
+    }
   ]
 }

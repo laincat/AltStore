@@ -910,4 +910,22 @@ UPSTREAM_APPS = [
             "\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。"
         ),
     },
+    {
+        "bundleIdentifier": 'com.cupo.x',
+        "repo": 'kbykb/CupO-X',
+        "asset": lambda n: re.match('^CupO-X-v[^/]+-ios-unsigned\\.ipa$', n) is not None,
+        "name": 'CupO-X',
+        "developerName": 'kbykb',
+        "subtitle": '影音娱乐 · 上游 kbykb',
+        "category": 'entertainment',
+        "tintColor": '#4E8DF5',
+        "iconURL": 'https://raw.githubusercontent.com/kbykb/CupO-X/v1.0.20/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024%401x.png',
+        "installNotes": '由收录请求 #18 自动添加。Bundle ID com.cupo.x 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS 15.0，源里的真实值以 IPA 内 Info.plist 为准。',
+        "installNotesSource": 'https://github.com/kbykb/CupO-X',
+        "description": (
+            '跨平台影视与直播播放器，支持导入自定义影视订阅及 M3U、TXT 直播列表，并提供多音轨、字幕和断点续播。公开版不内置影视或直播源'
+            "\n\n上游项目：https://github.com/kbykb/CupO-X"
+            "\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。"
+        ),
+    },
 ]
