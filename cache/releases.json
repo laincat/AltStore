@@ -11990,6 +11990,26 @@
   ],
   "thebcd69/bcd-games": [
     {
+      "tag": "v0.1.1012",
+      "name": "BCD 0.1.1012 (Beta)",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-14",
+      "published_at": "2026-12-14T12:09:20Z",
+      "body": "# BCD 0.1.1012 (Beta)\n\nBCD 0.1.1012 adds an opt-in built-in **WireGuard loopback** JIT option for both **Built-in StikJIT** and **StikDebug** (iOS 26+ and LiveContainer with Helper Process Support) as a free App Store alternative following LocalDevVPN's removal from the App Store, and updates JIT setup and connection diagnostics so existing LocalDevVPN installations continue working unchanged.\n\n## WireGuard Loopback for JIT (Experimental, Opt-in)\n\n- **Built-in WireGuard loopback responder (`env.MADEIRA_WG_LOOPBACK = 1`, off by default).** Turn on **Settings › JIT › Local connection › WireGuard loopback (Experimental)** to use the official free App Store **WireGuard** app instead of LocalDevVPN. Existing LocalDevVPN and StikDebug users are unaffected unless they opt in.\n- **One-tap setup & minimal loopback config.** **Settings › JIT › Local connection** includes **Get WireGuard** (App Store) and **Share Loopback config** (`BCD-Loopback.conf`), which routes only `10.7.0.1/32` to `127.0.0.1:51820` without altering internet routing or system DNS.\n- **Works with both Built-in StikJIT and StikDebug (iOS 26+).**\n  - Strictly loopback-only (`127.0.0.1:51820`, powered by `boringtun 0.7.1`, BSD-3-Clause) with fast stale-session re-handshake recovery.\n  - Automatically hands off `127.0.0.1:51820` to BCD's bundled `MadeiraJITHelper` extension during Built-in JIT attach and relays the tunnel in the helper process for **StikDebug** over a loopback-only control socket, keeping the tunnel alive while debugger attachment and JIT pool allocation suspend BCD and reclaiming the port immediately after detach.\n  - Because `MadeiraJITHelper` requires iOS 26+ (or LiveContainer with Helper Process Support ready), iOS 18 StikDebug users continue using an independent local VPN app.\n- **First-tap settle polish.** Extended the WireGuard loopback probe settle window in **Test** and **Enable JIT** (up to 8 s on newly connected tunnels while iOS binds `lockdownd`, still returning in ~1 ms once rea",
+      "ipas": [
+        {
+          "name": "BCD.ipa",
+          "size": 240217760,
+          "url": "https://github.com/thebcd69/bcd-games/releases/download/v0.1.1012/BCD.ipa",
+          "id": 879457210,
+          "updated_at": "2026-12-14T12:06:29Z",
+          "digest": "sha256:9297586e31c755b109caa48ad15784c7a8b785e383f256c3a6da4a8de56a65c5",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.1.1009",
       "name": "BCD 0.1.1009 (Beta)",
       "pre": false,
