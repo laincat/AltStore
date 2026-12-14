@@ -9825,6 +9825,35 @@
   ],
   "Apollo-Reborn/Apollo-Reborn": [
     {
+      "tag": "v1.15.11_4.2.1",
+      "name": "v4.2.1 - Two builds instead of six, holiday extras and Christmas icons, What's New and release notes in Settings, voting in polls right away, iPad tab upgrades and fixes",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-14",
+      "published_at": "2026-12-14T01:12:11Z",
+      "body": "### Features\n\n- Ship **two IPAs**, **Apollo Reborn** and **Apollo Reborn No Extensions**, in place of six: they're the former GLASS builds under new names and install on the same iOS versions as before (#1878: @IllIIllIllIllII)\n  - Every source you already use, including Standard, No Extensions and GLASS Icons, now installs the matching build and updates it in place\n  - Updating from the Standard build on iOS 26 or 27 turns Liquid Glass on; switch back to the classic look under Settings → Apollo Reborn → Interface → Appearance. Below iOS 26 nothing changes, and the iPhone Duo always uses Liquid Glass\n- Add **Holiday extras** under Settings → Apollo Reborn → Interface → Special, all off by default: **Snowfall** across the app, **Snow on Tab Bar**, and **Holiday Tab Icons** (a gift for Posts, a stocking for Inbox, a snowman for the profile, a candy-cane magnifier for Search and a wreath for Settings) (#1896: @IllIIllIllIllII)\n  - Feed Shortcuts gets a **Holiday** Icon Style: a gingerbread house for Home, a shooting star for Popular, stacked presents for All and a checked list for Moderator\n  - Taps go straight through the snow, and it pauses for fullscreen media, Low Power Mode and Reduce Motion\n- Add eight **Christmas app icons**: 8-Bit Noel, Frostbite and Silent Night in Helios, and Fossil Noel, Sleigh Ride, Polar Lights, North Pole and Special Delivery in Apollo Classics, with new covers for both packs (#1893: @IllIIllIllIllII)\n  - All eight join the Christmas Daily Spotlight, which now has 15 icons\n- Add a **What's New** row to Settings, above Wallpapers, that reopens this version's highlights any time, and a **Release Notes** link on the sheet that shows the version's full changelog (#1875: @IllIIllIllIllII)\n- Mark **new settings** with a blue dot, along with every row on the way to them, until you tap the row once (#1888: @IllIIllIllIllII)\n  - This release marks What's New, the holiday settings, the eight Christmas icons and the iPhone Duo's Landscape Layout and",
+      "ipas": [
+        {
+          "name": "Apollo-Reborn-4.2.1-NOEXTENSIONS.ipa",
+          "size": 125751994,
+          "url": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.1/Apollo-Reborn-4.2.1-NOEXTENSIONS.ipa",
+          "id": 877190859,
+          "updated_at": "2026-12-14T01:10:48Z",
+          "digest": "sha256:1cb144bf776c25b3ae633779f184144e12dc63ec32ebfd030d91e29f75d11203",
+          "state": "uploaded"
+        },
+        {
+          "name": "Apollo-Reborn-4.2.1.ipa",
+          "size": 136008597,
+          "url": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.1/Apollo-Reborn-4.2.1.ipa",
+          "id": 877190892,
+          "updated_at": "2026-12-14T01:10:47Z",
+          "digest": "sha256:f445b773a2341e0b3c36de5498e83f73373bde0dc8c68135fb0893dd3ad88c8e",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.15.11_4.2.0",
       "name": "v4.2.0 - For You on Home, a new composer, GIF galleries, API-Key-Free GraphQL (Beta) feeds and threads, more privacy and the iPhone Duo Feed Sidebar",
       "pre": false,
