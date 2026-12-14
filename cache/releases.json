@@ -5800,6 +5800,26 @@
   ],
   "breeze-project-org/Breeze": [
     {
+      "tag": "v3.1.4",
+      "name": "Breeze v3.1.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-14",
+      "published_at": "2026-12-14T03:13:46Z",
+      "body": "## 📝 更新日志\n## [v3.1.4]\n\n### 功能更新\n\n- 新增「搜索订阅」功能：可在搜索结果页右下角菜单中点击「订阅此搜索」，并在追更页的「搜索订阅」标签页中统一管理与检测更新，支持更新通知与云同步；也可在外观设置中通过「显示搜索订阅」开关随时隐藏或开启\n- 追更、搜索订阅、下载任务与搜索书签页新增列表内搜索功能，方便快速查找条目 by [wCSnDb](https://github.com/wCSnDb)\n- 下载任务页新增已完成记录保留、按漫画分组查看、排序与清理功能，并可在内容与网络设置中通过「保留下载历史」开关控制是否在下载完成后自动清理记录 by [wCSnDb](https://github.com/wCSnDb)\n- 阅读设置新增「图片解码模式」，提供「智能高清」「屏幕像素」「原图分辨率」三种选择；默认的「智能高清」会在放大图片时自动切换为原图分辨率，兼顾清晰度与内存占用\n- 阅读设置新增「条漫滑动」限速选项，支持开启「限制条漫滑动速度」并调节滑动惯性强度（仅本机生效）\n- 外观设置新增「使用旧版底部导航栏」开关，开启后可恢复原有的贴底导航栏样式\n- 漫画编辑（本地与已下载漫画）支持从系统相册选取图片、删除章节以及弹窗编辑标题 by [wCSnDb](https://github.com/wCSnDb)\n- 鸿蒙端新增后台持续下载支持（支持在实况窗显示下载进度），并适配平板设备\n- 安卓端首次开始下载时新增电池优化设置引导，减少后台下载被系统中断的概率；同时新增适配系统主题图标的桌面图标 by [wCSnDb](https://github.com/wCSnDb)\n- iOS 端在应用行为设置中新增「iOS 后台保活（实验性）」开关，用于尽量维持后台下载不被系统挂起\n- 关于页面新增 Matrix 交流群组入口（与 Telegram 群组消息互通）\n\n### 修复\n\n- 修复进出漫画详情页时封面转场动画闪烁、遮挡、列表滚动后位置错位、多层连续跳转返回异常及 iOS 侧滑返回显示异常的问题 by [wCSnDb](https://github.com/wCSnDb)\n- 修复书架多选操作栏在移动端被悬浮底部导航栏遮挡的问题\n- 修复桌面端搜索框文字位置与字距显示异常的问题\n- 修复鼠标悬停与透明色过渡动画中界面短暂发灰的问题 by [wCSnDb](https://github.com/wCSnDb)\n\n### 优化\n\n- 切换条漫/翻页阅读模式及单双页时保持当前阅读进度，并优化条漫列模式定位与放大切换原图时的画面衔接\n- 优化漫画编辑流程，操作即时保存并改善选图体验\n- 为 Windows、macOS、Linux 桌面端列表与弹窗添加鼠标滚轮平滑滚动，并改善无极滚轮的滚动流畅度 by [wCSnDb](https://github.com/wCSnDb)\n- 优化追更页在大量记录下的加载流畅度，减少打开和刷新时的界面卡顿\n\n### ui调整\n\n- 移动端底部导航栏升级为悬浮胶囊样式，优化跨页切换动画与墨水屏适配，并为底栏与桌面端侧栏添加图标动效及按压反馈 by [wCSnDb](https://github.com/wCSnDb)\n\n---\n\n### 📦 推荐下载\n| 平台 | 下载链接 |\n| :--- | :--- |\n| **Windows** | [windows-installer-v3.1.4.exe](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.4/windows-installer-v3.1.4.exe) |\n| **macOS** | [Breeze-macOS-v3.1.4.dmg](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.4/Breeze-macOS-v3.1.4.dmg) |\n| **Android** | [app-arm64-v8a-release-v3.1.4.apk](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.4/app-arm64-v8a-release-v3.1.4.apk) |\n| **iOS** | [Breeze-iOS-v3.1.4.ipa](https://github.com/breeze-project-org/Breeze/releases/download/v3.1.4/Breeze-iOS-v3.1.4.ipa) |\n| **Linux** | [breeze-v3.1",
+      "ipas": [
+        {
+          "name": "Breeze-iOS-v3.1.4.ipa",
+          "size": 29177806,
+          "url": "https://github.com/breeze-project-org/Breeze/releases/download/v3.1.4/Breeze-iOS-v3.1.4.ipa",
+          "id": 877581550,
+          "updated_at": "2026-12-14T03:13:44Z",
+          "digest": "sha256:c39629475018685e1100ba2c4ae430728ce85b554d644e116426412306551dba",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v3.1.3",
       "name": "Breeze v3.1.3",
       "pre": false,
@@ -6165,26 +6185,6 @@
           "id": 490379107,
           "updated_at": "2026-07-26T13:33:39Z",
           "digest": "sha256:630b26735891856f37b4de3720ebbf424cb6d9c01905c96c3a0ba35963a9ec3a",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v3.0.23",
-      "name": "Breeze v3.0.23",
-      "pre": false,
-      "draft": false,
-      "date": "2026-07-19",
-      "published_at": "2026-07-19T15:16:28Z",
-      "body": "## 📝 更新日志\n## [v3.0.23]\n\n### 功能更新\n\n- 漫画阅读页添加双页模式下在章节首页插入空白占位组件的功能\n- 添加漫画详情页云端本地收藏按钮位置交换的功能\n- 添加收藏自动追更的开关\n- 添加安卓增强保活开关（会增加耗电，谨慎开启）\n- 添加插件手动检测更新，手动更新的功能\n- 添加不在插件列表内的插件自动更新的功能\n- 添加漫画自动阅读平滑滚动的功能\n- 添加删除超分模型的功能\n\n### 优化\n\n- 优化安卓导出数据的体验\n- 优化ui\n\n### 修复\n\n- 修复部分情况下，windows窗口操作无响应的问题\n- 修复章节倒序无响应的问题\n\n---\n\n### 📦 推荐下载\n| 平台 | 下载链接 |\n| :--- | :--- |\n| **Windows** | [windows-installer-v3.0.23.exe](https://github.com/deretame/Breeze/releases/download/v3.0.23/windows-installer-v3.0.23.exe) |\n| **macOS** | [Breeze-macOS-v3.0.23.dmg](https://github.com/deretame/Breeze/releases/download/v3.0.23/Breeze-macOS-v3.0.23.dmg) |\n| **Android** | [app-arm64-v8a-release-v3.0.23.apk](https://github.com/deretame/Breeze/releases/download/v3.0.23/app-arm64-v8a-release-v3.0.23.apk) |\n| **iOS** | [Breeze-iOS-v3.0.23.ipa](https://github.com/deretame/Breeze/releases/download/v3.0.23/Breeze-iOS-v3.0.23.ipa) |\n| **Linux** | [breeze-v3.0.23.flatpak](https://github.com/deretame/Breeze/releases/download/v3.0.23/breeze-v3.0.23.flatpak) |\n\n> 💡 **不知道该下载哪个文件？**\n> 请查看 [详细安装指南](https://github.com/deretame/Breeze#-%E5%A6%82%E4%BD%95%E5%AE%89%E8%A3%85)。\n",
-      "ipas": [
-        {
-          "name": "Breeze-iOS-v3.0.23.ipa",
-          "size": 24685281,
-          "url": "https://github.com/breeze-project-org/Breeze/releases/download/v3.0.23/Breeze-iOS-v3.0.23.ipa",
-          "id": 482495839,
-          "updated_at": "2026-07-19T15:16:27Z",
-          "digest": "sha256:c855f7f4a43146815c0f513a3410e4260519a2899597a61248682582268034cb",
           "state": "uploaded"
         }
       ]
