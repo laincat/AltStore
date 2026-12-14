@@ -55,7 +55,7 @@
 | Kumone | 0.4.2 | 无 | 无预发布 |
 | LightNovelShelf | 1.13.3 | 无 | 无预发布 |
 | LinuxRunner | 1.1.3 | 无 | 无预发布 |
-| LiveContainer+SideStore | 3.8.0 | nightly (2026-12-05) | 不收：未启用 nightly 轨道 |
+| LiveContainer+SideStore | 3.8.0 | nightly (2026-12-14) | 不收：未启用 nightly 轨道 |
 | Madeira | 0.2.0 | 无 | 无预发布 |
 | ManicEMU | 2.0.2 | 无 | 无预发布 |
 | MeloX | 2.0 | 无 | 无预发布 |
