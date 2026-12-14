@@ -37297,5 +37297,1551 @@
         }
       ]
     }
+  ],
+  "Pilipala9919/MarcoMovie": [
+    {
+      "tag": "android-mobile-v0.7.23",
+      "name": "Marco Movie Android 手机 / 平板 0.7.23",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-14",
+      "published_at": "2026-12-14T06:49:25Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.7.23\n\n适用于 Android 6 及以上，版本代码 123。可覆盖升级此前的手机版并保留本地配置与收藏；本次更新仅面向 Android 手机和平板，不更改电视端或其他平台。\n\n- **MPV 缓存长时间播放防卡屏**：普通 SDR 片源改为以更稳定的 `vo=gpu` 启动（仅在开启 Anime4K 或检测到真实 HDR / 杜比视界时自动切换 `vo=gpu-next`），避免 Android `TextureView` 下 `libplacebo` 播放约 20 分钟后画面卡死但仍有声音的问题；针对本地离线/缓存文件关闭网络流缓存并注入 HLS/TS 容错 `fflags` 与 `framedrop=vo`；新增画面停滞看门狗（`VideoFreezeWatchdog`），出现有声无画时自动尝试 VO 恢复并在必要时按当前进度无缝回退 Media3；保护 `MediaDiskCache` 当前正在播放的缓存目录与 `meta.json` 不被容量裁剪误删，仅按块号从旧到新清理历史分块。\n- **首页上下滑动闪屏抖动修复**：滚动经过顶部精选大图横幅时改用轻量级状态栏图标反色更新（`updateMobileStatusBarIconPolarity`），不再反复重置窗口背景或触发 `DecorView` / `WindowInsets` 级联重布局，配合 38%–46% 迟滞防抖与 `relayoutForCurrentPosture` 无变化跳过守卫，彻底消除首页滑动中途重建横幅导致的闪屏与跳动；回顶部悬浮按钮改用 `INVISIBLE` 切换，避免滑动时触发 `requestLayout`。\n- **剧集详情与每集剧集画面刮削修复**：扩展 TMDB 中文 CMS 分类（国产剧、美剧、韩剧、日剧、动漫、综艺、短剧等）与分集编号识别，新增面向第 2 季+跨年与带清晰度后缀片名的两阶段智能匹配与季数/英文缺省剧照补全；修复 TMDB 异步回调返回后未刷新已渲染分集卡片剧照与简介的问题，按实际集号（兼容倒序与偏移）准确加载 16:9 居中分集画面；支持手动绑定后继续补全 TMDB 分集剧照，并在「作品刮削」弹窗接入已配置的 TMDB 候选与分集剧照持久化。\n- **半屏小窗竖屏短剧换集比例修复**：切集过渡阶段在新集分辨率尚未回报前保留当前竖屏比例框而不拉伸成铺满效果，并在 `MoviePlayer` 绑定监听、`STATE_READY` 与首帧渲染时主动回放 `VideoSize`；统一先 `setSurfaceSize` 再 `setSurface`，同时在 `isInLayout`、槽位重绑与播放心跳中增加比例自愈校验。\n- **搜索页左侧片源筛选栏生效修复**：将 `MobileLargeScreenPolicy.searchSidebarDp` 最小可用阈值调整为 `280dp`，解决常规手机屏幕扣除页面边距后（`328dp–358dp`）即使在设置中打开「搜索页左侧片源筛选栏」也无法显示侧栏的问题。\n- **内置赞赏收款码与防伪核对展示**：在「捐赠支持」「联系与反馈作者」及版本更新提示弹窗内完整保留原有的感谢文案，并新增内置微信 / 支付宝双渠道官方收款码展示卡片（支持分段切换、深色模式纯白安全区防失真、点击放大与一键保存到相册），同时在二维码上方、下方与保存提示中醒目提醒核对收款人姓名「xx阳」，严防恶意篡改与假冒收款码。\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-mobile-v0.7.22",
+      "name": "Marco Movie Android 手机 / 平板 0.7.22",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-14",
+      "published_at": "2026-12-14T01:47:20Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.7.22\n\n适用于 Android 6 及以上，版本代码 122。可覆盖升级此前的手机版并保留本地配置与收藏；本次更新仅面向 Android 手机和平板，不更改电视端或其他平台。\n\n- **画面比例修复**：重写播放视图边界布局策略（`VideoAspectPolicy`），修复自适应、填充、铺满、16:9、4:3 切换不生效、裁剪溢出及折叠屏外溢问题；MPV 改为原生 `keepaspect` / `video-aspect-override` / `panscan` 控制，ExoPlayer 与系统播放器分别同步原生裁剪缩放与 `TextureView` 矩阵变换，详情页小窗与全屏切换时自动重算比例。\n- **订阅自带弹幕完整支持**：支持订阅配置与单源级 `danmaku` 入口、CatVodOpen `config_open.json` 配置解析及本地代理端口同步（`com.github.catvod.Proxy`），避免 `/proxy?do=danmu` 路由被误拦截；扩展弹幕解析器兼容 DPlayer / dmku 5 元数组、字符串模式、`#RRGGBB` / `rgb()` 色彩及多种 JSON 包装格式；外置解析链透传原有弹幕与字幕字段，并补齐详情页小窗插件弹幕加载。\n- **搜索提速与交互优化**：放宽现代大内存设备的并发搜索节流（同时保留低内存设备保护），限制单源超时不超过全局搜索预算、优化插件池快速失败与防饥饿调度，并持久化站点响应速度与失败状态实现优源优先；修复退出搜索页后继续后台搜索（#214）、多仓勾选并发超时卡顿（#293）与长片名无法滚动显示（#251）。\n- **猫源（CatVod / CatPaw / CatVodOpen）支持**：支持校验后的 CatPawJS / Open / 伴随 bundle 脚本包与直链索引导入，保留 `lives` / `parses` / `danmaku` 字段，按来源分类预览并隐藏凭证信息，接入 HTTP 并行搜索池与请求取消机制。\n- **多项体验与稳定性修复**：\n  - 修复历史续播或重新播放时误触发手动片头跳过，并补全片头/片尾跳过秒数可视化微调面板（#240）；\n  - 合并 WebDAV 跨设备同步产生的 TV 端重复观影记录，支持优先续播较新的跨设备进度并在删除时同步清理重复项（#266 / #274）；\n  - 订阅管理「重命名」升级为同时支持编辑名称与在线地址，修改当前生效订阅后立即热更新（#270）；\n  - 修复首页顶部海报区域裁剪溢出、顶栏隐显与反色极性同步，以及精选首行标题对比度问题（#250）；\n  - 将 `SystemPlayer` 的 `MediaPlayer.release()` 移至后台线程释放并在低内存回调时回收空闲搜索引擎，降低主线程卡顿与 ANR 风险（#291）。\n",
+      "ipas": []
+    },
+    {
+      "tag": "harmonyos-v0.2.2",
+      "name": "Marco Movie HarmonyOS NEXT 0.2.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-13",
+      "published_at": "2026-12-13T02:24:26Z",
+      "body": "# Marco Movie HarmonyOS NEXT 0.2.2\r\n\r\n构建号 `1000008`，适用于 HarmonyOS NEXT API 12 及以上的 ARM64 手机、折叠屏、平板、二合一设备和智慧屏。\r\n\r\n## 本次更新\r\n\r\n修复快速切换底部导航时，界面更新期间的有效点按可能被丢弃的问题。只保留最后一次有效的切换；弹窗覆盖、离开页面或原生导航超时后，不会补发旧点按。原生导航超时时仍保留应用内的备用导航。\r\n\r\n## 安装与更新\r\n\r\n下载 `MarcoMovie-0.2.2-harmonyos-universal.hap`。公开包和 0.2.1 一样为**未签名 HAP**，须用 DevEco Studio 或 `hap-sign-tool` 签名后安装。覆盖升级须沿用原安装包的签名身份。短文件名版本与通用包内容相同，只需下载一份。\r\n\r\n## 验证记录\r\n\r\n[构建与测试 #546](https://github.com/Pilipala9919/MarcoMovie/actions/runs/49055164806) 通过 189 项 Flutter 测试并完成鸿蒙 HAP 构建。快速点按、超时与页面退出另做了修复前后对照。已核对新旧包身份、启动入口、权限和设备范围；未做鸿蒙真机覆盖安装，也未验证单次点击导致整机持续卡住的情形。\r\n\r\n构建提交：`15536373b6aa67a26ac32337a36110bcac5e3c14`。\r\n\r\n- 通用 HAP：55,405,899 字节，SHA-256 `7036883d83276c47ec5937243a522e2ca7cb1e3cd3d6909e0dbaf0fcf627927e`。\r\n- 源码 ZIP：60,815,635 字节，SHA-256 `738f16e6e4f4a629b1374dfc6bcab721fdb27ebdcd40ff6441581da6c4ed88ae`。\r\n",
+      "ipas": []
+    },
+    {
+      "tag": "harmonyos-v0.2.1",
+      "name": "Marco Movie HarmonyOS NEXT 0.2.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-13",
+      "published_at": "2026-12-13T01:35:12Z",
+      "body": "# Marco Movie HarmonyOS NEXT 0.2.1\r\n\r\n构建号 `1000007`，适用于 HarmonyOS NEXT API 12 及以上的 ARM64 手机、折叠屏、平板、二合一设备和智慧屏。\r\n\r\n## 本次更新\r\n\r\n- 直播出现画面后，如果持续缓冲 12 秒且没有播放进展，会尝试同频道的备用线路。只有一条线路时自动重连一次，仍失败则提示手动重试。主动暂停、投屏或切到后台不会触发这次重连。\r\n- 快速切台、重新打开同一地址时，旧频道迟到的暂停、报错和缓冲信息不再干扰新频道。切换播放线路时保留片源指定的请求头。\r\n- 改善 Emby 登录兼容性。按 UTF-8 实际字节数发送登录请求，避免部分反向代理拒绝这类请求。不会因普通 HTTP 400 错误向其他端口重发登录凭据。\r\n\r\n## 安装与更新\r\n\r\n下载 `MarcoMovie-0.2.1-harmonyos-universal.hap`。和 0.2.0 一样，公开提供的是**未签名 HAP**，请用 DevEco Studio 或 `hap-sign-tool` 签名后安装。覆盖升级需沿用原安装包的签名身份。短文件名的 HAP 与通用版内容相同，只需下载一份。\r\n\r\n## 验证记录\r\n\r\n[构建与测试 #545](https://github.com/Pilipala9919/MarcoMovie/actions/runs/49050684050) 通过 189 项 Flutter 测试并完成界面录制。已核对新旧包的应用标识、启动入口、权限、设备范围和原生库。界面录制使用测试媒体事件，未在鸿蒙真机上验证覆盖安装或实际直播。\r\n\r\n构建提交：`7df2d6eb0dbda7f0f5a2b228b1357312cb6033b6`。\r\n\r\n- 通用 HAP：55,405,899 字节，SHA-256 `124c0ab3b3b1d5bd78b55ef4c09f15b01c8dadb249b28011a9b101e51c3f3c0f`。\r\n- 源码 ZIP：60,814,749 字节，SHA-256 `733c8d5511c7bbe1e82d18fa836b468176a5df3956c196c3b114f550ab0f8b1a`。\r\n",
+      "ipas": []
+    },
+    {
+      "tag": "appletv-v0.2.1",
+      "name": "Marco Movie Apple TV 0.2.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-13",
+      "published_at": "2026-12-13T01:35:22Z",
+      "body": "# Marco Movie Apple TV 0.2.1\r\n\r\n2026 年 12 月 13 日 · 构建号 7 · 适用于 tvOS 16.0 及以上版本\r\n\r\n## 本次更新\r\n\r\n- 直播断流或线路失效时，在同一频道内有限重试或切换备用线路，不会跳到其他频道。自动重连期间可按播放/暂停键取消。\r\n- 连续按上下键换台时，频道选择会立即更新，停止按键后只解析最后选中的频道。退出播放器时保留当前频道和分组；更换直播源后不再误播旧列表中的频道。\r\n- 改进 M3U、TXT 直播列表兼容性。直接导入 HLS 时按一路直播处理，不再把不同码率或视频分片列成多个频道。\r\n\r\n## 安装与更新\r\n\r\n下载 `MarcoMovie-0.2.1-tvos-appletv-unsigned.ipa` 和对应的 `.sha256` 校验文件。兼容文件名 `MarcoMovie-0.2.1-appletv-unsigned.ipa` 与前者内容相同，任选一个即可。安装包使用临时签名，需自行签名安装。覆盖更新请沿用原有的 Bundle ID 和签名身份。应用不提供片源。\r\n\r\n## 构建与验证\r\n\r\n- [构建源码](https://github.com/Pilipala9919/MarcoMovie/tree/c08aae72cc372160883297b6d16a5730d9ab81fe) · [Xcode Release 与 IPA 校验](https://github.com/Pilipala9919/MarcoMovie/actions/runs/49050055793/job/150876728458) · [Apple TV 模拟器验证](https://github.com/Pilipala9919/MarcoMovie/actions/runs/49050055793/job/150876728095)\r\n- 9 项工程检查、77 项 Swift 核心测试通过。模拟器报告 100 项通过、0 项失败，覆盖冷启动、直播换台后返回、换源、遥控器选集换线和续播。测试范围有重叠；未验证实体 Apple TV 的覆盖安装和实体遥控器操作。\r\n\r\n| 文件 | 字节数 | SHA-256 |\r\n|---|---:|---|\r\n| `MarcoMovie-0.2.1-tvos-appletv-unsigned.ipa` | 4901180 | `941250f67018166e9e2232da29073a0538a3ab551fa292f2d4637ab792c4abeb` |\r\n| `MarcoMovie-0.2.1-appletv-unsigned.ipa` | 4901180 | `941250f67018166e9e2232da29073a0538a3ab551fa292f2d4637ab792c4abeb` |\r\n| `MarcoMovie-appletv-v0.2.1-source.zip` | 60796331 | `5c77a6072dcdbf8f2a1b2b07826807b82ff1aff5bf658de5476758d4a69a5e88` |\r\n",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.2.1-appletv-unsigned.ipa",
+          "size": 4901180,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/appletv-v0.2.1/MarcoMovie-0.2.1-appletv-unsigned.ipa",
+          "id": 872547660,
+          "updated_at": "2026-12-13T01:34:50Z",
+          "digest": "sha256:941250f67018166e9e2232da29073a0538a3ab551fa292f2d4637ab792c4abeb",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.2.1-tvos-appletv-unsigned.ipa",
+          "size": 4901180,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/appletv-v0.2.1/MarcoMovie-0.2.1-tvos-appletv-unsigned.ipa",
+          "id": 872547605,
+          "updated_at": "2026-12-13T01:34:49Z",
+          "digest": "sha256:941250f67018166e9e2232da29073a0538a3ab551fa292f2d4637ab792c4abeb",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "android-tv-v0.7.20",
+      "name": "Marco Movie Android TV 0.7.20",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-13",
+      "published_at": "2026-12-13T16:35:21Z",
+      "body": "## 安卓电视 0.7.20 · build 132\n\n### 大屏体验\n- 新装首次进入先显示品牌欢迎页，任意键进入五页动态引导。约 9 秒一轮，展示订阅源、Emby、直播源、网盘与 WebDAV 配置，可一键跳过。\n- 优化直播源管理、频道分组与切换、节目单和台标展示。播放时缩小频道信息卡，默认不显示分辨率及隔行标签。\n- 沉浸推荐可按类别选择；绿色模式仅过滤首页推荐，不限制正常搜索。\n\n### 遥控与设置\n- 调整小弹窗尺寸、对齐和遥控焦点滚动，修复部分盒子打开搜索就弹出系统输入法的问题。\n- 修复引导页按钮聚焦时圆角裁切。「软件更新」右上角新增独立「赞助支持」页，应用内可查看微信、支付宝二维码。赞助完全自愿，不影响任何功能。\n\nAndroid 6.0 及以上，适用于安卓电视及盒子。沿用正式签名，可从现有正式版覆盖更新；安卓手机和平板不使用此安装包。应用不内置影视资源。",
+      "ipas": []
+    },
+    {
+      "tag": "android-mobile-v0.7.21",
+      "name": "Marco Movie Android 手机 / 平板 0.7.21",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-13",
+      "published_at": "2026-12-13T13:53:09Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.7.21\n\n适用于 Android 6 及以上，版本代码 121。本次更新仅面向 Android 手机和平板；不更改电视端或其他平台。\n\n- **平板、折叠屏和分屏布局**：按可用窗口宽高调整导航、首页海报、详情双栏和搜索结果。宽屏留出更多内容空间，窄屏或大字体自动收回单栏；底部弹窗和操作按钮随窗口收放。\n- **播放界面**：恢复全屏点按唤出控制栏，调整宽屏、低高度窗口的控制栏和进度条。改进播放标题、缓冲显示和弹幕配色。\n- **搜索和媒体资料**：搜索结果按可用区域重新排版，尽量保留浏览位置；改进片名和剧集识别，补充剧集资料刮削和手动纠错入口。\n- **离线缓存**：按剧集归拢缓存，可按集数顺序连播；优化 HLS 下载内存占用和断点校验，不迁移已缓存文件。\n- **夸克扫码**：适用场景优先打开夸克原生应用，未安装或启动失败时保留扫码入口。\n\n欢迎用你自己的设备和获授权内容反馈大屏/分屏切换、全屏控制栏、搜索位置和离线连播。不同系统的折叠姿态和实际播放仍需真机确认。\n",
+      "ipas": []
+    },
+    {
+      "tag": "macos-v0.7.4",
+      "name": "Marco Movie macOS 0.7.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T12:07:35Z",
+      "body": "# Marco Movie macOS 0.7.4\n\n发布日期：2026-12-12。应用版本 `0.7.4`（构建号 `80`）；Apple Silicon（`arm64`）与 Intel（`x86_64`）通用纯原生桌面应用（`.app` ZIP，最低系统要求 macOS 14.0 Sonoma）。\n\n## 本次更新\n\n- **修复 MDK 播放关闭 / 错误页退出空指针闪退（#201 / #223 / #265 / #285）**：\n  - 将 `MarcoMdkPlayerHandle.setRenderAPI` 改为非可选指针入参，彻底杜绝关闭播放器时向 `mdk.framework` 传递空指针触发 `EXC_BAD_ACCESS / SIGSEGV (0x0)`。\n  - 将 `MarcoMdkEngine.shutdown()` 改为 `controlQueue` 异步有序销毁（先注销回调、停止播放、清理 `activeDrawable` 与 Surface 尺寸再调用 `mdkPlayerAPI_delete`），销毁期间通过 `MarcoMdkCallbackBox` 保活 Metal 与 `CALayer` 对象并在主线程安全回收，同时在 `load(...)` 增加过期句柄防护。\n- **修复全屏切换 / 空间切换主线程 `CVDisplayLink` 死锁假死（#203 / #168）**：\n  - 在 `MarcoLibmpvBridge.swift` 与 `TextureHW` 补丁模板中引入独立串行 `displayLinkQueue` 与弱引用托管盒，将所有 `CVDisplayLinkStart` / `CVDisplayLinkStop` / `CVDisplayLinkSetOutputCallback(nil)` 及显示切换调用移出主线程与 `CVDisplayLink` 回调线程。\n  - 增加同屏切换去重、防停帧漏唤醒校验，以及异步显示器变化通知（`marcoNotifyDisplayChanged`），避免全屏与双屏过渡期间界面卡死。\n- **修复 Emby 4.10.1.0 登录返回 HTTP 400（#233）**：\n  - `EmbyLibrary` 显式写入 `Content-Length`（避免 JSON POST 走分块传输）、规范 `Client=\"MarcoMovie\"` 并附带 `X-Emby-*` 元数据请求头；遇 HTTP 400 时自动识别 HTTP→HTTPS 端口误配，并支持省略 `Authorization` 改走 `X-Emby-*` 查询参数重试与返回脱敏错误详情。\n  - 修复 macOS 原生 Emby 连接弹窗默认勾选 HTTPS 却预填 `8096` HTTP 端口的问题，端口默认留空并按协议显示 `443` / `8096` 占位提示。\n- **修复同订阅在安卓可导、macOS 报 HTTP 404（#225）**：\n  - `CmsClient.fetchRawConfig` 对齐安卓端 4 组 UA 回退、遇 403/404/406/HTML 时自动去掉 `Accept: application/json` 重试、放宽重定向次数至 8 并修剪 `Location` 空白，在非回环域名失败时兜底 DoH-only 直连（`CmsDohResolver.connectViaDohOnly`）。\n  - `CmsParser.extractAndNormalizeUrl` 与 `splitBatchSubscriptionUrls` 加固零宽字符、尾部中英文标点、百分号编码 IDN 域名及含 `|` / 逗号的单条 URL 解析。\n- **修复网盘扫码与网页登录误报「登录成功」（#213）**：\n  - `NetdiskService.resetDriveSession` 在重拉二维码与清除凭证时清理残留会话；`macos_headless_core` 严格校验非空凭证且落地已登录态才确认成功。\n  - `MarcoNetdiskCenterSheet` 增加 `qrGeneration` 防过期轮询回写并移除空凭证误判成功分支；UC 网盘网页登录 `evaluateUcCookies` 对齐夸克策略，要求同时具备 `__pus` 与 `__puus` 才判定登录完成。\n- **新增订阅编辑（名称与在线地址）与多选批量删除（#270 / #198）**：\n  - 新增 `StorageService.updateSubscriptionEntry` 与 `deleteSubscriptions`（同步处理 WebDAV 墓碑与缓存清理），",
+      "ipas": []
+    },
+    {
+      "tag": "android-tv-v0.7.19",
+      "name": "Marco Movie Android 电视 / 盒子 0.7.19",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T05:26:11Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.7.19\n\n版本代码 131，适用于 Android 6.0 及以上的 32 位 ARM 电视和盒子。可覆盖升级并保留本地配置与观影记录。\n\n- 改版直播频道页和播放内频道抽屉。按分组找台时可同时查看正在播出的节目、进度和可用线路。返回直播页会恢复上次的频道焦点。\n- 遥控器操作更稳定。连续换台会合并起播，数字输入遇到菜单或弹窗会取消。排台时左右键保持频道焦点，上下移动会即时刷新编号。\n- 节目单支持按日期查看，片源提供回看时可从节目单进入。节目单在后台加载，刷新失败时保留可用的缓存。无可用节目单时可用遥控器聚焦「重试节目单」。\n- 改进直播线路故障恢复、缓冲提示和暂停联动。当前线路无法识别时会继续尝试其他可用线路，两次缓冲在 60 秒内发生时才再次弹出横幅。\n",
+      "ipas": []
+    },
+    {
+      "tag": "ios-v0.8.11",
+      "name": "Marco Movie iOS / iPadOS 0.8.11",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T01:24:30Z",
+      "body": "# Marco Movie iOS / iPadOS 0.8.11（构建号 118）\n\n发布日期：2026-12-10。\n\n## iPhone Duo 兼容性\n\n- 主包使用 Xcode 27.2 和 iOS 27.2 SDK 构建，修复 0.8.10 安装后可能以直板 iPhone 兼容窗口显示的问题。\n- 构建和发布时校验主程序 Mach-O 实际链接的 SDK。主包最低支持 iOS 15.0，iOS 14 设备可使用单独的兼容包。\n\n## 下载\n\n- iOS 15.0 及以上选择 `MarcoMovie-0.8.11-ios-iphone-ipad-unsigned.ipa`。\n- iOS 14 选择 `MarcoMovie-0.8.11-ios14-unsigned.ipa`。\n\n## 验证范围\n\n构建提交为 [a062fc08](https://github.com/Pilipala9919/MarcoMovie/commit/a062fc087f0a570e96c5c70c62b7b7b8ebae1007)。主包通过 26 项 Duo 姿态与旋转测试，主包和兼容包均通过 Mach-O 验包。Duo 的外屏、展开内屏和横屏显示仍待物理设备复测。[CI 记录](https://github.com/Pilipala9919/MarcoMovie/actions/runs/48443419550)\n\n## 安装包 SHA-256\n\n| 文件 | SHA-256 |\n|---|---|\n| `MarcoMovie-0.8.11-ios-iphone-ipad-unsigned.ipa` | `523cb027950d89cf90178ee0287439f6635dc24377ed528fd8a3db46b9fb5c2e` |\n| `MarcoMovie-0.8.11-ios-unsigned.ipa` | `523cb027950d89cf90178ee0287439f6635dc24377ed528fd8a3db46b9fb5c2e` |\n| `MarcoMovie-0.8.11-ios14-unsigned.ipa` | `27ac035c8301a3ed63794528d390ec2bdcfc3d800fc69a177dd8a9b34ccbe4b6` |\n\n> 发布目标主线提交：[`d77970af`](https://github.com/Pilipala9919/MarcoMovie/commit/d77970afdf661b27cfba2f80bdc1be7769fe15ac)\n",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.8.11-ios-iphone-ipad-unsigned.ipa",
+          "size": 62473227,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.11/MarcoMovie-0.8.11-ios-iphone-ipad-unsigned.ipa",
+          "id": 858102135,
+          "updated_at": "2026-12-10T01:24:29Z",
+          "digest": "sha256:523cb027950d89cf90178ee0287439f6635dc24377ed528fd8a3db46b9fb5c2e",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.8.11-ios-unsigned.ipa",
+          "size": 62473227,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.11/MarcoMovie-0.8.11-ios-unsigned.ipa",
+          "id": 858102131,
+          "updated_at": "2026-12-10T01:24:29Z",
+          "digest": "sha256:523cb027950d89cf90178ee0287439f6635dc24377ed528fd8a3db46b9fb5c2e",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.8.11-ios14-unsigned.ipa",
+          "size": 65045251,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.11/MarcoMovie-0.8.11-ios14-unsigned.ipa",
+          "id": 858102128,
+          "updated_at": "2026-12-10T01:24:29Z",
+          "digest": "sha256:27ac035c8301a3ed63794528d390ec2bdcfc3d800fc69a177dd8a9b34ccbe4b6",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "ios-v0.8.9",
+      "name": "Marco Movie iOS / iPadOS 0.8.9",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T08:04:39Z",
+      "body": "# Marco Movie iOS / iPadOS 0.8.9 (build 116)\n\n> 仅包含 `iOS / iPadOS` 独立原生版本变更；Android 手机、Android 电视、Android Lite、Windows、macOS、Apple TV 与 HarmonyOS NEXT 保持各自独立发布节奏。\n\n发布日期：2026-12-08。应用版本 `0.8.9`（构建号 `116`），保持原包名 `com.pilipala.marcoMovie` 不变（支持老版本覆盖升级并完整保留本地配置与收藏），同时产出 **Xcode 26 主包（iOS 15.0+ / iOS 26 Liquid Glass SDK）** 与 **Xcode 16 兼容包（iOS 14.0+）**，并原生支持在 **Apple Silicon（M 系列）Mac** 上直接安装与窗口化运行。\n\n## 本版更新内容\n\n1. **零 VPN 场景透明艺术字（ClearLogo）拉取深度加速与 DoH 引擎升级**\n   - **RFC 8484 二进制 DoH 与防明文抢跑**：在 `DohResolver` 实现 RFC 8484 二进制 DNS Wire 编解码，接入 `223.5.5.5/dns-query`（AliDNS）与 `1.12.12.12/dns-query`（DNSPod）真实加密端点；将明文 HTTP-DNS（`119.29.29.29/d`）延后 `0.35s` 启动以杜绝抢跑取消加密 DoH。\n   - **多源共识合并、IPv4 优先与好/坏 IP 亲和记忆**：新增 `0.22s` 多源合并窗口（跨解析器共识 IP 优先 + 轮询交错）、`AAAA` 最多宽限 `120ms` 不阻塞快 `A` 记录、单域名好 IP 固定（10 分钟）与坏 IP 冷却（5 分钟），并扩充已知 DNS 污染黑洞 IPv4/网段过滤表。\n   - **0.75s 对冲并发与粘性快车道**：重构 `TmdbNetworkCoordinator` 的 API、图床与免 Key 网页请求调度，无 VPN 遭遇直连卡顿时不再傻等完整 `3.2s–4.5s` 超时，而是 `0.75s` 即并发拉起 DoH 与官方备用域（`api.tmdb.org` / `media.themoviedb.org`）；一旦走通则当前网络会话后续多跳请求直接 `0ms` 并发，切网或开关 VPN 时自动重置并清空 DoH 缓存。\n   - **免 Key 网页通道补全中文艺术字**：`www.themoviedb.org` 搜索补齐 `language=zh-CN`，并并发拉取 `/images/logos?language=zh-CN&image_language=zh` 与默认 `/images/logos` 去重合并，避免中文透明片名藏在默认英文标签页之外。\n2. **自定义 TMDB 反向代理纠错、单域反代图床兜底与一键连通性诊断**\n   - **反代地址自动规范化**：`normalizeApiMirrorBaseUrl` / `normalizeImageMirrorBaseUrl` 支持直接输入裸域名（自动补全 `https://`），并自动剥离多余 `/3`、`/t/p` 及 `/t/p/<size>` 后缀，彻底消除拼接出 `/3/3/...` 或 `/t/p/t/p/...` 导致的 HTTP 404。\n   - **单域统一反代与状态联动**：修复自定义镜像 `2xx` 未同步刷新 API 连通状态的问题；当用户仅填写单域 API 反代（留空图片镜像）且官方图床受阻时，自动回退探测 `<apiMirror>/t/p/...` 并校验真实图片魔数与 `Content-Type`（拒绝伪 200 HTML 报错页）；保存或清空 Key 与镜像时联动清理 `DohResolver` 缓存。\n   - **设置页一键连通性测试**：在「外观与片源显示 → 片方艺术字标与高清剧照」新增 **「测试 TMDB 连通性（API / 反代 / 图床）」**，并行实测 API 与图床路由及耗时，精准提示 401 缺/错 Key、404 路径转发错误或缺少图片反代。\n\n## 云端双包构建与自动化验证\n\n- GitHub Actions `iOS & iPadOS Native Verify, Simulator QA & Dual-Toolchain IPA`（[`48010794901`](https://github.com/Pilipala9919/MarcoMovie/actions/runs/48010794901) · 精确 `ios/` 构建提",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.8.9-ios-iphone-ipad-unsigned.ipa",
+          "size": 62565560,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.9/MarcoMovie-0.8.9-ios-iphone-ipad-unsigned.ipa",
+          "id": 849425530,
+          "updated_at": "2026-12-08T08:04:36Z",
+          "digest": "sha256:e3f1b1436f02afbe62a763a461214b46ae6337b31fc77db47c577eadefaae9e4",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.8.9-ios-unsigned.ipa",
+          "size": 62565560,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.9/MarcoMovie-0.8.9-ios-unsigned.ipa",
+          "id": 849425531,
+          "updated_at": "2026-12-08T08:04:38Z",
+          "digest": "sha256:e3f1b1436f02afbe62a763a461214b46ae6337b31fc77db47c577eadefaae9e4",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.8.9-ios14-unsigned.ipa",
+          "size": 64981344,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.9/MarcoMovie-0.8.9-ios14-unsigned.ipa",
+          "id": 849425532,
+          "updated_at": "2026-12-08T08:04:36Z",
+          "digest": "sha256:df4a2f983b2c8a3c07117915bf0874771d880c2ff72c7acb1cc58c8f267b59d6",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "ios-v0.8.8",
+      "name": "Marco Movie iOS / iPadOS 0.8.8",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T03:40:06Z",
+      "body": "# Marco Movie iOS / iPadOS 0.8.8 (build 115)\n\n> 仅包含 `iOS / iPadOS` 独立原生版本变更；Android 手机、Android 电视、Android Lite、Windows、macOS、Apple TV 与 HarmonyOS NEXT 保持各自独立发布节奏。\n\n发布日期：2026-12-08。应用版本 `0.8.8`（构建号 `115`），保持原包名 `com.pilipala.marcoMovie` 不变（支持老版本覆盖升级并完整保留本地配置与收藏），同时产出 **Xcode 26 主包（iOS 15.0+ / iOS 26 Liquid Glass SDK）** 与 **Xcode 16 兼容包（iOS 14.0+）**，并原生支持在 **Apple Silicon（M 系列）Mac** 上直接安装与窗口化运行。\n\n## 本版更新内容\n\n1. **杜比视界（Dolby Vision）起播色偏、暗部死黑与亮部过曝全链路修复**\n   - **消除起播瞬时色偏（绿/品红闪烁）**：对含杜比视界标识的点播流引入 ≤450ms 预载 Range 探测（带规范化 `User-Agent` / `Referer`），在 `MMMpvNativeBridge` 新增原子色域代际同步（`committedColorEpoch` / `commitColorEpochAndRender:`），结合 `MarcoMpvMetalView` 首帧等待与过期帧丢弃门禁，以及 VUI 非空校验（避免在流参数到达前误将 DV Profile 7/8 切入 DV5 管线），确保首帧即采用准确色域目标。\n   - **补齐 HEVC RPU 多项式重塑 LUT（恢复暗部层次与抑止高光过冲）**：在 `DolbyVisionStreamProbe` 完整解析 `rpu_data_mapping` 分段多项式重塑曲线（支持多 RPU 扫描、`use_prev_vdr_rpu_flag` 继承、片头黑场退化曲线过滤、OLED 纯黑锚点 `lumaLut[0] = 0.0` 及 `source_min_pq` / `source_max_pq` 峰值提取），对大附件 MKV 补充后台 1.5 MiB 偏移探测，并在 Metal Shader Step 1.5 接入 33 点亮度 / 17 点色度 LUT 逆重塑。\n   - **修复亮部过曝死白（BT.2390-9 实时 EDR 映射）**：将 DV Profile 5 EDR 输出切换为 `.extendedLinearDisplayP3`（`1.0 == 203 nits` BT.2408 漫反射白，避免 `itur_2100_PQ` 无元数据硬裁），引入 ITU-R BT.2390-9 感知 Hermite EETF 色调映射，并实时追踪 `UIScreen.currentEDRHeadroom` 与系统亮度变化通知，按实际可用 EDR 余量平滑滚降高光。\n2. **修复直板 iPhone 误识别为 iPhone Duo 折叠形态**\n   - 移除 `MarcoFormFactorPostureCoordinator` 在 iOS 27.1+ 所有直板机型上因挂接系统 `UIHingeInteraction` 而提前锁死 `hasConfirmedFoldableHardwareSession` 的逻辑，引入 `isDefinitiveStraightPhoneHardware` 硬件宽高比校验（直板手机短长比 `< 0.62` 绝不进入折叠态）；同步在 `DuoPostureLayoutMath` 加固短长比门禁，彻底杜绝直板 iPhone 出现侧栏竖直导航与折叠页边距错位。\n3. **修复卸载重装后网盘 Cookie 残留（干净重装自动清理孤立钥匙串）**\n   - 在 `IOSStorageManager` 引入沙盒安装哨兵（`UserDefaults` + 沙盒文件双校验）：检测到卸载后全新安装时自动清理残留于系统钥匙串的本机及旧版 Flutter 网盘凭据与敏感密钥；同时对 `0.8.0–0.8.7` 与旧版 Flutter 覆盖升级保持 100% 无损保留本地配置、收藏与网盘登录态。\n\n## 云端双包构建与自动化验证\n\n- GitHub Actions `iOS & iPadOS Native Verify, Simulator QA & Dual-Toolchain IPA`（[`47976308895`](https://github.com/Pilipala9919/MarcoMovie/actions/runs/4797",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.8.8-ios-iphone-ipad-unsigned.ipa",
+          "size": 62487725,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.8/MarcoMovie-0.8.8-ios-iphone-ipad-unsigned.ipa",
+          "id": 848584909,
+          "updated_at": "2026-12-08T03:40:04Z",
+          "digest": "sha256:b04a6f1e5cc8079a2b83fcee4dde47bb2e04bb86cba641964d8f2190e7840180",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.8.8-ios-unsigned.ipa",
+          "size": 62487725,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.8/MarcoMovie-0.8.8-ios-unsigned.ipa",
+          "id": 848584919,
+          "updated_at": "2026-12-08T03:40:04Z",
+          "digest": "sha256:b04a6f1e5cc8079a2b83fcee4dde47bb2e04bb86cba641964d8f2190e7840180",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.8.8-ios14-unsigned.ipa",
+          "size": 64902443,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.8/MarcoMovie-0.8.8-ios14-unsigned.ipa",
+          "id": 848584914,
+          "updated_at": "2026-12-08T03:40:05Z",
+          "digest": "sha256:1280ce019b4b23ab69ee6946f27f03552ec0b368a6ccc3aea506457abfe597bb",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "ios-v0.8.10",
+      "name": "Marco Movie iOS / iPadOS 0.8.10",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T12:20:29Z",
+      "body": "# Marco Movie iOS / iPadOS 0.8.10 (build 117)\n\n> 仅包含 `iOS / iPadOS` 独立原生版本变更；Android 手机、Android 电视、Android Lite、Windows、macOS、Apple TV 与 HarmonyOS NEXT 保持各自独立发布节奏。\n\n发布日期：2026-12-08。应用版本 `0.8.10`（构建号 `117`），保持原包名 `com.pilipala.marcoMovie` 不变（支持老版本覆盖升级并完整保留本地配置与收藏），同时产出 **Xcode 26 主包（iOS 15.0+ / iOS 26 Liquid Glass SDK）** 与 **Xcode 16 兼容包（iOS 14.0+）**，并原生支持在 **Apple Silicon（M 系列）Mac** 上直接安装与窗口化运行。\n\n## 本版更新内容\n\n1. **iPad 首页沉浸式海报、顶部导航齐平、专题满行自适应与片库标题放大**\n   - **消除 Hero 底部分割横线与主体裁切**：将左侧叙事压暗渐变迁入 `artworkContainer.layer` 内统一受 8 段底部渐隐遮罩控制，彻底消除横/竖屏下的硬切横线；升级 `PosterImageLoader.applyUpperThirdCinematicCrop` 按画幅比例精确计算偏上安全区构图，并优化 iPad 静止态视差缩放（静止态 `1.01x` 不裁剪主体、横滑按位移量动态提升防露边）。\n   - **iPad 竖屏顶部导航单行齐平**：新增 `MarcoPadTopTabBarView` 竖屏紧凑模式（保持 46pt 高度与同心圆角，搜索胶囊收拢为圆形图标），通过 `DuoPostureLayoutMath.padHeaderAlignedTopOffset` 将左侧品牌 Logo、中间浮动 Dock 与右侧功能胶囊在 700–979pt iPad 竖屏宽度严格对齐同一中轴线（仅窄分屏换行）。\n   - **专题满行自适应 & 片库标题放大**：重构 iPad 首页专题布局算法（制片厂画廊与精选海报墙 3 板块在横/竖屏均等分铺满整行 100% 宽度，4 板块与 6 板块自适应横屏单行、竖屏 2×2 / 3×2 排版，海报三联图等比拉伸）；放大 iPad 端片库/剧集卡片标题与副标题字号（`16.5pt semibold` / `13.5pt`）。\n2. **iPad 详情页横/竖屏专属重构与全端选源/线路零回弹修复**\n   - **iPad 详情页全新排版**：压缩横/竖屏 Hero 高度，将原本三条通栏拆分为双栏控制区（左 56% 换源换线卡、右 44% 资源标题与状态提示）；多集剧集切换为紧凑 4–5 列（横屏）/ 3–4 列（竖屏）网格并修复剧照卡底部 90pt 黑边留白（严格 16:9）；单集电影升级为横向影院卡片并隐藏冗余单集胶囊。\n   - **全端（iPhone / iPhone Duo / iPad）选源与线路防闪退回弹**：新增 `SelectedLineSnapshot` 与 `PlaybackLineSelectionResolver`，在 Stage 1 → Stage 2 网盘分享展开、ID 扩展、已登录优先重排及详情页 → 分屏小窗衔接期间锁定用户显式选择的线路，禁止对主动选线静默回退默认线路，并加入请求代次防并发覆盖与线路抽屉签名去重。\n3. **播放器防息屏、艺术字与 HUD 互斥隐藏、电视端风格悬浮时间显示**\n   - **播放过程防自动息屏**：新增引用计数 `MarcoScreenAwakeGuard` 统一托管 `UIApplication.shared.isIdleTimerDisabled`，覆盖全屏播放器、分屏小窗与直播播放/缓冲状态，暂停或离场自动恢复系统息屏。\n   - **HUD 与艺术字互斥自动隐藏**：全屏播放器拉起 HUD 时自动隐藏透明剧名艺术字，打开艺术字调节面板时同步隐藏主 HUD，彻底杜绝叠字遮挡影响可读性。\n   - **电视端风格右上角时间与时钟悬浮**：替换为无边框阴影排版的 `已播 / 总时长 | 当前时间`（直播显示红点 `LIVE | 当前时间`），每秒实时刷新、默认开启，支持在播放器「更多」菜单及播放设置中一键开关。\n4. **原生 iOS「软件更新」样式页面、巨魔/轻松签一键导入与一键导出备份**\n   - **原生软件更新体验**：重构「关于与更新」页面为 iOS 系统设置风格的「软件更新」卡片，支持版本更新说明展示、实时下载进度条与强制 SHA-256 校验，一键下载并拉起巨魔（`apple-magni",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.8.10-ios-iphone-ipad-unsigned.ipa",
+          "size": 62622650,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.10/MarcoMovie-0.8.10-ios-iphone-ipad-unsigned.ipa",
+          "id": 850335708,
+          "updated_at": "2026-12-08T12:20:27Z",
+          "digest": "sha256:4bb5b7974f2719adcba5cbe44a7b9d4e53b43092549333ec9821ca9ec6a39453",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.8.10-ios-unsigned.ipa",
+          "size": 62622650,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.10/MarcoMovie-0.8.10-ios-unsigned.ipa",
+          "id": 850335707,
+          "updated_at": "2026-12-08T12:20:27Z",
+          "digest": "sha256:4bb5b7974f2719adcba5cbe44a7b9d4e53b43092549333ec9821ca9ec6a39453",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.8.10-ios14-unsigned.ipa",
+          "size": 65045247,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.10/MarcoMovie-0.8.10-ios14-unsigned.ipa",
+          "id": 850335712,
+          "updated_at": "2026-12-08T12:20:28Z",
+          "digest": "sha256:2fbf0917c6514982c424ad17d0b784c59e8369e77da2f7b2dcfed9fe18016878",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "android-tv-v0.7.18",
+      "name": "Marco Movie Android 电视 / 盒子 0.7.18",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T16:00:42Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.7.18\n\n版本代码 130，Android 6.0 及以上，32 位 ARM，支持覆盖升级并保留本地配置与观影记录。\n\n- **首页海报与透明艺术字极速加载优化**：\n  - 新增 `TvArtworkHttp` 共享 HTTP/2 连接池复用于剧照、海报与 ClearLogo 拉取，并将首页与详情艺术字映射持久化到 `tv_artwork_bundle_v1.json`，冷启动与二次进入命中磁盘缓存后可首帧秒出；\n  - 拆分预热线程池与前台竞速线程池（避免后台预热阻塞当前聚焦条目），将豆瓣官方剧照抓取、Bing 宽屏剧照与透明艺术字探测升级为多路并发竞速，并在后台预热艺术字体与深色 Logo 亮度检测，大幅提升切卡流畅度。\n- **搜索页左侧键盘向右移动与自动收起修复**：\n  - 修复 `tvRightPanel` 在视觉平移布局下焦点查找失效导致遥控器在左侧键盘右边界按「右键」无法进入右侧选片区与收起左侧输入栏的问题；引入同行垂直重叠判断过滤斜向误判，向右边界移动时直达右侧内容区并自动收起键盘。\n- **首页板块胶囊开关与「未完待续」整行自适应**：\n  - 在设置 → 外观与遥控器顶部新增「首页板块显示」胶囊开关卡片，支持自由显示或隐藏「顶部海报推荐 / 未完待续 / 近期热剧 / 热门电影 / 热门动漫 / 热门综艺 / 片源片库」（保留至少 1 个可见板块的兜底保护）；\n  - 当关闭「近期热剧」而保留「未完待续」时，「未完待续」不再局限于 2 张卡片，自动铺满整行并支持横向流畅滚动展示最多 14 条最近观影记录。\n- **全球多品类近期热门推荐与专题板块自动更新**：\n  - 首页顶部沉浸式海报推荐与下方专题板块升级为豆瓣 / B站多平台近期热门榜单（覆盖 **电影、电视剧、动漫、综艺** 四大类别，不限国家与地区），顶部标签同步展示对应平台榜单来源；\n  - 首页新增「热门动漫」「热门综艺」动态专题货架并随 2 小时缓存周期在回到首页时自动刷新，搜索页空态热门推荐同步按四品类轮换展示。\n- 包含 0.7.17 的开屏动画跳过及推荐/续播片源匹配优化。\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-tv-v0.7.17",
+      "name": "Marco Movie Android 电视 / 盒子 0.7.17",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T13:45:37Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.7.17\r\n\r\n版本代码 129，Android 6.0 及以上，32 位 ARM，支持覆盖升级。\r\n\r\n- 关闭「开屏动画」后，应用启动时跳过整张品牌开屏页。重新开启后可恢复。\r\n- 系统启动窗口使用纯色背景，品牌开场由应用根据设置显示。\r\n- 推荐详情优先匹配常用片源，首批没有可播结果时继续查找。历史续播可从更多已启用的片源找回同一集和上次进度。\r\n- 包含 0.7.16 的 MPV 暂停及恢复修复，以及 0.7.15 的搜索和换源优化。\r\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-tv-v0.7.16",
+      "name": "Marco Movie Android 电视 / 盒子 0.7.16",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T13:14:46Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.7.16\r\n\r\n版本代码 128，Android 6.0 及以上，32 位 ARM，支持覆盖升级。\r\n\r\n- 修复 MPV 播放时按确认键暂停或恢复可能导致界面无响应的问题。原生暂停指令在后台执行，快速连续按键以最后一次选择为准。\r\n- 包含 0.7.15 的搜索与播放器换源优化。\r\n\r\n海信 E8N 的报告显示主线程卡在 MPV 设置暂停属性时。该机型仍待回测。\r\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-tv-v0.7.15",
+      "name": "Marco Movie Android 电视 / 盒子 0.7.15",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T09:15:08Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.7.15\r\n\r\n版本代码 127，Android 6.0 及以上，32 位 ARM，支持覆盖升级。\r\n\r\n- 搜索较早显示首批可用结果，后续来源仍按批追加。优先请求当前选定和近期响应较快的来源，确认同一条进行中的搜索时复用已发出的请求。\r\n- 播放器换源在后台分批查找匹配来源并预取候选详情。再次扫描时优先继续查尚未尝试的来源，结果追加时尽量保留遥控器焦点。\r\n- 切换前仍核对剧目和集数，并在同集保留播放进度。\r\n\n小米 MiTV-ASTP0 的同一组本地模拟快慢来源中，首批结果从 1065 毫秒提前到 625 毫秒。真机同时验证同词确认复用请求、预取时保留原播放、切源后同集续播及重复扫描不重复请求。\r\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-tv-v0.7.14",
+      "name": "Marco Movie Android 电视 / 盒子 0.7.14",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T07:58:39Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.7.14\r\n\r\n版本代码 126，Android 6.0 及以上，32 位 ARM，支持覆盖升级。\r\n\r\n- 专业模式下，关闭本剧集或全局弹幕后，播放主栏隐藏弹幕按钮。选集时沿用当前弹幕设置，可从「更多」重新开启。\r\n- Android 11 及以上的异常退出日志增加最近一次记录的播放阶段、所选引擎和解码偏好，方便区分相同信号的底层退出。\r\n\r\nAmlogic 盒子的现有 SIGABRT 报告只有退出信号，具体触发路径仍待确认。\r\n\n小米 MiTV-ASTP0 已在 0.7.13 复现按钮残留，并在 0.7.14 验证关闭、换集保持隐藏、从更多恢复及自定义工具栏隐藏。\r\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-tv-v0.7.13",
+      "name": "Marco Movie Android 电视 / 盒子 0.7.13",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T05:43:40Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.7.13\r\n\r\n版本代码 125，Android 6.0 及以上，32 位 ARM，支持覆盖升级。\r\n\r\n- 修复 MPV 播放时打开「字幕 / 音轨」菜单可能导致电视无响应的问题。轨道信息由后台读取，菜单使用最近一次取得的轨道列表。\r\n- 将音轨与字幕切换交给 MPV 后台处理，遥控器和界面无需等待引擎返回。\r\n- 保留 0.7.12 的直播连续切台与 ANR 日志改进。\r\n\r\n海信 E8N 提供的两份堆栈均指向打开菜单时同步查询 MPV 轨道列表。该机型仍待回测。\r\n\n小米 MiTV-ASTP0 已实测双音轨和内嵌字幕。在 MPV 后台操作挂起期间，菜单正常打开，解除挂起后音轨选择、字幕关闭及重新选择均成功。\r\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-tv-v0.7.12",
+      "name": "Marco Movie Android 电视 / 盒子 0.7.12",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T05:37:35Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.7.12\r\n\r\n版本代码 124，Android 6.0 及以上，32 位 ARM，支持覆盖升级。\r\n\r\n- 缓解快速连续切台造成的卡顿。连续按遥控器频道键时合并中间切换，直接打开最终选中的频道。\r\n- Android 提供主线程堆栈时，电视端按阻塞帧生成 ANR 指纹。系统未返回堆栈时，报告会明确标注。\r\n\r\n[海信 VIDAA 无响应报告 #260](https://github.com/Pilipala9919/MarcoMovie/issues/260) 只包含系统退出原因，仍需在原设备确认触发路径。\r\n\n小米 MiTV-ASTP0 已通过覆盖升级、四次系统播放器测试频道打开、连续三次频道键切换及相反方向按键回归。\r\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-tv-v0.7.11",
+      "name": "Marco Movie Android 电视 / 盒子 0.7.11",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T02:39:48Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.7.11\r\n\r\n版本代码 123，Android 6.0 及以上，32 位 ARM，支持原电视版覆盖升级。\r\n\r\n- Emby 点播放时使用服务器协商的媒体会话直连。服务器拒绝协商时保留访问错误，便于检查账号权限。\r\n- 弹幕默认关闭。在播放页开启或关闭时都可以选择「本剧集」或「全局」。选择全局会统一重置各剧的单独选择。\r\n- Media3 在准备下一集时设置本剧的播放倍速，避免出画后因切换倍速重新选轨。自动换集时保持控制栏、启动规格提示和加载提示收起。\r\n- 播放控制栏收起后片名艺术字渐显，可按角标设置常显或渐隐。再次打开控制栏会立即隐藏艺术字。\r\n- 跨设备同步订阅时保存启用和停用状态。较旧的同步记录会保留较新的本机操作。\r\n- 直播切台时在后台释放旧系统播放器，避免原生释放操作阻塞遥控器和界面。\r\n\r\n小米电视 MiTV-ASTP0 已覆盖 1.5 倍速两集连播、控制栏与片名切换、弹幕作用范围和系统播放器四次频道打开。原反馈中的 Rockchip DBBOX5C 仍待复测。\r\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-mobile-v0.7.20",
+      "name": "Marco Movie Android 手机 / 平板 0.7.20",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T16:00:07Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.7.20\n\n适用于 Android 6 及以上，版本代码 120。可覆盖升级此前的手机版并保留本地配置与收藏。\n\n- **顶部沉浸式海报推荐改为全品类近期热门榜单**：\n  - 首页顶部沉浸式大海报不再依赖当前默认片源线路的推荐列表，改为直连豆瓣与 B站稳定的近期热门榜单，按 **电影、电视剧、动漫、综艺** 四大类别轮换推荐，不局限国家与地区；\n  - 顶部眉标同步展示对应平台榜单来源（如「豆瓣近期热门 · 电影」「豆瓣近期热剧 · 电视剧」「B站近期热榜 · 动漫」「豆瓣近期热综 · 综艺」），点击后直接通过你已添加的订阅片源多源匹配播放，隐私模式下保持与公网推荐隔离。\n- **下方专题板块随近期热门自动换新**：\n  - 首页下方「光影风向标 / 月度策划 / 热播剧影榜 / 灵感片单 / 影业档案室 / 口碑典藏馆」全部接入全球电影、剧集、动漫、综艺近期榜单与动态策划池，按 2 小时缓存周期自动刷新内容（`curated_discovery_v2.json`），不再长期停留在固定静态片单；\n  - 精选画廊抓取全面切换为共享 HTTP/2 连接池并发拉取，首帧快速呈现本地/磁盘缓存并在后台静默更新最新榜单。\n- **包含 0.7.19 全部精修与修复**：\n  - 对齐 iOS 的透明横版品牌顶栏与 `多仓 / 换源 / 配置` 紧凑胶囊、底部输入弹窗软键盘逐帧避让、TV 跨设备观影历史无缝续播、精选多源异常插件隔离以及电视直播同名频道多线路合并。\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-mobile-v0.7.19",
+      "name": "Marco Movie Android 手机 / 平板 0.7.19",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T11:13:43Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.7.19\n\n适用于 Android 6 及以上，版本代码 119。可覆盖升级此前的手机版并保留本地配置与收藏。\n\n- **首页顶栏视觉与交互精修（对齐 iOS）**：\n  - 左侧恢复为纯透明官方横版 `MarcoMovie` 品牌展示图并按比例放大，彻底移除按钮底框、边框、按压缩放动效与点击震动/音效，连点 5 次作为完全静默的隐藏功能触发隐私空间；\n  - 右侧三按钮统一升级为对齐 iOS 的紧凑磨砂胶囊：**`多仓` / `换源` / `配置`**，中间按钮固定显示「换源」两字，不再显示当前线路名称，为左侧品牌展示腾出更协调的留白。\n- **底部输入弹窗软键盘避让修复**：\n  - 为 `MobileBottomSheet` 统一接入 `WindowInsets.Type.ime()` 与 `WindowInsetsAnimation` 逐帧联动，彻底修复多仓/订阅重命名、导入片源、隐私密码等底部弹窗在键盘弹起时被软键盘遮挡的问题，并支持输入法「完成」键直接保存名称。\n- **跨设备观影历史无缝续播、首页精选片源拒跑隔离与直播同名频道合并修复**：\n  - 修复 TV 版同步到手机端的观影历史点击频繁弹出「原片源不在当前订阅中」阻断弹窗的问题：支持跨多仓命名空间、`siteId`/`api` 与去装饰站名自动匹配当前订阅片源，若原站确不在当前订阅中则直接进入详情页在后台多源并发匹配并继承原剧集与续播进度；\n  - 修复点击首页「光影风向标 / 热播剧影榜 / 灵感片单」卡片时因订阅中个别失效插件主动触发 `finish()` 导致底部弹出「当前片源主动拒绝运行」并退回首页的问题：多源并行竞速、精选预热与全局搜索期间自动静默拦截并隔离异常站点，不再中断其余正常片源返回结果；\n  - 修复电视直播开启「同名频道多线路合并」后单直播源或单源页签内同名频道未合并的问题：单源加载也按开关执行同名/规范化频道多线路合并（涵盖 `CCTV1`/`CCTV-1 综合`、`凤凰中文HD`/`凤凰中文高清` 与大小写/空格变体），将合并开关纳入直播缓存键并在设置切换与页面刷新时即时清缓存生效。\n- **包含 0.7.18 全部性能优化与修复**：\n  - 精选画廊预热与详情缓存首帧直出、底部弹窗去糊与顶部状态栏响应修复、离线缓存历史续播与蓝屏/闪退修复、订阅自定义命名与多选批量管理、WebDAV 跨设备观看记录合并显示、长按倍速纯文字提示及交叠切页动效。\n\n---\n\n- 构建提交：`f59b581e8d9256afefb5727de1ea7dbfb9421448`\n- 主安装包：`MarcoMovie-0.7.19-android-mobile.apk`（`101708039` 字节，SHA-256：`e1eb2c754e9bc3b9fde948b4808b54fb91e51e7f6952bd2f441b1035adacc00c`）\n- 兼容别名：`MarcoMovie-0.7.19-mobile.apk`（与主包字节一致）\n- 签名校验：`MarcoMovie-0.7.19-android-mobile.apk.idsig`（SHA-256：`73861a546c7c7f3ec330bb79e5c7850acc0c9a32c1e533381ce2aea0450081d4`）\n- 源码归档：`MarcoMovie-android-mobile-v0.7.19-source.zip`（SHA-256：`6caeb796ee5f0189fa414de22fd3bb6aa37dbc3850a616ef438867652e62b428`）\n",
+      "ipas": []
+    },
+    {
+      "tag": "ios-v0.8.7",
+      "name": "Marco Movie iOS / iPadOS 0.8.7",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T15:39:46Z",
+      "body": "# Marco Movie iOS / iPadOS 0.8.7 (build 114)\n\n> 仅包含 `iOS / iPadOS` 独立原生版本变更；Android 手机、Android 电视、Android Lite、Windows、macOS、Apple TV 与 HarmonyOS NEXT 保持各自独立发布节奏。\n\n发布日期：2026-12-07。应用版本 `0.8.7`（构建号 `114`），保持原包名 `com.pilipala.marcoMovie` 不变（支持老版本覆盖升级并完整保留本地配置与收藏），同时产出 **Xcode 26 主包（iOS 15.0+ / iOS 26 Liquid Glass SDK）** 与 **Xcode 16 兼容包（iOS 14.0+）**，并原生支持在 **Apple Silicon（M 系列）Mac** 上直接安装与窗口化运行。\n\n## 本版更新内容\n\n1. **iPhone Duo 全姿态与空间视觉深度打磨（合盖外屏 / 展开内屏 / 折叠横竖屏全覆盖）**\n   - 彻底分离侧栏纵向遮挡与顶栏水平避让，消除设置 / 直播 / 片库 / 搜索等二级页顶部大块空洞，顶栏右侧紧贴摄像头动态环绕避让状态栏与灵动岛；直播页无频道时自动隐藏空分组栏。\n   - 优化折叠态竖屏与展开态横屏的首页与详情页 Hero 下移排版，首屏次级专题自然收口以突出大海报与透明艺术字可读性；修复精选专题全画幅居中与 3D 舞台防裁切，补齐详情页折叠横置左轨避让与左小窗+右选集双栏布局。\n   - 重塑搜索页折叠态横置（摄像头右上角时搜索框靠左对齐、剧集卡片双列展示）与折叠竖屏 / 展开横屏的对称边距（线路来源与剧集卡片左右边距对齐），并修复直板 iPhone 中等弹窗误触发折叠态会话锁死的问题。\n   - 统一折叠态竖屏与展开态横屏全屏播放器 HUD 排布，收齐折叠态横屏底部工具栏左右对称边距与角落按钮对齐（支持右下角/左上角摄像头姿态自适应避让与对称合并）。\n2. **全系 iPhone / iPad 播放页透明剧名艺术字叠层与杜比视界 / HDR10 升级**\n   - 播放页新增透明剧名艺术字（ClearLogo）叠层：支持左上角 / 左下角 / 右下角三档位置、常显 / 渐隐 / 不显三档模式、无极大小滑轨与手动位置微调，固定锚点不随 HUD 跳动且触控完全穿透，播放器菜单与「播放设置」双向实时联动。\n   - 升级杜比视界 RPU EDR 与 HDR10 动态色调映射渲染、完整字幕渲染与多轨切换，修复本地回环代理 `ECONNRESET`、后台切网自愈及 VPN 切换偶发崩溃。\n3. **官方高清海报纯净度、卡片出图回流与直板 iPhone / Duo 拉图一致化**\n   - 打通高清关键图缓存向首页 / 搜索 / 片库卡片的同步镜像与自动回流刷新，扩充多级官方竖版海报补全链并加入并发节流与官方封面优先机制；升级剧名净洗与百科影视义项校验，拦截非影视词条、路透图及企业商标干扰。\n   - 修复部分老版本覆盖升级后的旧版空结果缓存与刷新门禁：升级自动迁移旧版磁盘/内存缓存，首页与详情页下拉刷新可强制突破负缓存重新拉取，确保直板 iPhone 与折叠设备同网络下拉图速率与命中率一致。\n   - 首页关闭冗余滚动条与双重内缩，过滤非目录条目的脏备注标签，优化精选专题与片库浏览流畅度。\n4. **AI 观影实验室双子页架构与三大实战工具（本地自配密钥 / 隐私熔断保护）**\n   - 将 AI 观影实验室拆分为门户与「AI 模型与账号配置」「AI 智能功能中心」两大独立子页，并在播放器 AI 悬浮菜单提供快捷入口；保留口令门槛、用户自配 API / OAuth 凭证与隐私空间熔断机制。\n   - 新增 **AI 智能寻弹幕**（剧名与集数归一、多源检索挂载）、**AI 智能寻字幕与双语精译**（公开字幕拉取、自动解包转码与直挂）及 **AI 多格式片源工坊**（支持 `.zip`/`.py`/`.js`/`.json`/`.txt`/`.m3u`/`.md` 上传提炼、6 路并发测速优选并一键合成导入自有配置）。\n5. **网盘、片源与脚本运行时兼容性持续加固**\n   - 补齐 UC 双端扫码与夸克 / 百度网盘鉴权同步、CatPaw `.js.md5` / `index.config.js` 全链路解析、`catpaw://` 协议保留及已挂载媒体库快捷切换开关。\n\n## 云端双包构建与自动化验证\n\n- GitHub Actions `iOS & iPadOS Native Verify, Simulator QA & Dual-Toolchain IPA`（[`47824415315`](",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.8.7-ios-iphone-ipad-unsigned.ipa",
+          "size": 62440587,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.7/MarcoMovie-0.8.7-ios-iphone-ipad-unsigned.ipa",
+          "id": 846207682,
+          "updated_at": "2026-12-07T15:39:44Z",
+          "digest": "sha256:0c74dcf81f52cc56908c97ff2d3e62aef0f09f717c70e27f3a28787b5d05069c",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.8.7-ios-unsigned.ipa",
+          "size": 62440587,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.7/MarcoMovie-0.8.7-ios-unsigned.ipa",
+          "id": 846207685,
+          "updated_at": "2026-12-07T15:39:44Z",
+          "digest": "sha256:0c74dcf81f52cc56908c97ff2d3e62aef0f09f717c70e27f3a28787b5d05069c",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.8.7-ios14-unsigned.ipa",
+          "size": 64858880,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.7/MarcoMovie-0.8.7-ios14-unsigned.ipa",
+          "id": 846207686,
+          "updated_at": "2026-12-07T15:39:44Z",
+          "digest": "sha256:cd78f9ef90a9fb345e256033cfad2dc1df307e65d546c2a0dbb51ba4ca8cab37",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "android-tv-v0.7.10",
+      "name": "Marco Movie Android TV 0.7.10",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T02:02:57Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.7.10\r\n\r\n版本代码 122，支持原正式电视版覆盖升级。最低 Android 6.0，提供 32 位 ARM 安装包。\r\n\r\n- **桌面横图标**　普通启动入口与 Leanback 入口均提供 16:9 横图，以兼容从应用图标读取横幅的电视桌面。已在小米电视验证系统能读取两个入口的横图，TCL 灵控桌面的实际显示待实机确认。\r\n- **搜索键盘**　切换拼音、字母和数字时保持输入区焦点。遥控器在键盘内左右移动不会收起输入卡片，焦点离开卡片时收起。\r\n- **播放器**　更新至 Media3 1.10.0，缩短直连视频的启动等待。离开播放器时释放解码器，切换回来可恢复原播放进度和暂停状态。已在小米电视上用同片源验证 1080p、4K 和应用切换。部分 4K 片源在带宽波动时仍可能缓冲。\r\n- **选集与快进**　播放器工具栏的选集菜单遵循分集详情卡开关。快进预览支持更多可按字节读取的直连 MP4、M4V 和 MKV，包括部分带签名参数或播放请求头的片源。\r\n- **片源与同步**　修复部分 AList JAR 插件进入详情报错，以及 WebDAV 同步覆盖媒体库字段的问题。改善部分伪装扩展名的视频识别与夸克线路缓冲。\r\n- **片名艺术字**　优化简体中文艺术字匹配，并为沿用发行方英文片名的剧集保留可用的英文艺术字。\r\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-mobile-v0.7.18",
+      "name": "Marco Movie Android 手机 / 平板 0.7.18",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T02:40:26Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.7.18\n\n适用于 Android 6 及以上，版本代码 118。可覆盖升级此前的手机版并保留本地配置与收藏。\n\n- **剧集卡片与精选画廊加载极速提速**：\n  - 精选画廊（如「英雄宇宙」等）自动后台静默预解析首页可见卡片并写入内存缓存，详情页常规卡片命中 `detailCache` 同步直出首帧（0ms 等待）；\n  - 优化精选多源竞速策略（12 并发详情线程池、独立竞速协调池、多变体关键词与站点健康度/延迟记忆优先、高分匹配毫秒级早停）并将详情背景模糊重构为 O(n) 可分离盒式模糊，冷卡片加载耗时大幅缩短。\n- **首页顶栏 iOS 风格三按钮升级与弹窗卡顿修复**：\n  - 首页左上角 Logo 与 `Marco Movie` 品牌字标按比例放大，取消单击进入换源，改为**连点 5 次进入/退出隐私空间**；同步移除长按底部「设置」的隐私空间入口；\n  - 首页右上角扩展为对齐 iOS 的三按钮布局（多仓与订阅管理 / 换源胶囊 / 云盘与配置中心），并优化窄屏标题截断；\n  - 彻底移除底部弹窗触发全屏 `RenderEffect` 模糊的底层蒙版，换源弹窗改为即时轻量打开并恢复顶部系统状态栏正常下拉响应。\n- **离线缓存视频历史续播与蓝屏/闪退稳定性修复**：\n  - 本地离线下载视频播放自动记入「观影历史」并支持点击卡片直接断点续播，无需重新匹配在线源，同时过滤本地文件的误触发网络重连；\n  - 回收并安全替换 `VideoOutput` 背景帧位图，释放离屏状态并增加 OOM 防护与 MPV 本地文件解码策略优化，解决缓存视频长时间播放后偶发蓝屏或闪退问题。\n- **订阅源自定义命名、多选导入与批量管理**：\n  - 所有订阅导入方式（URL、本地文件、压缩包与多选文件）均支持自定义订阅名称，并保留既有订阅的重命名与删除入口；\n  - 多仓与订阅管理新增「多选文件」导入与「批量管理」模式（支持多选、全选、批量删除与合并分组）。\n- **WebDAV 跨设备观看记录完整合并显示**：\n  - 修复仅展示本机历史而丢失其他设备同步记录的问题：拉取远端与本地历史按统一 `mediaIdentity` 合并去重并完整展示跨设备条目（支持按设备或非本机来源安全跳转详情与续播），同步后自动刷新首页「继续观看」与「我的 → 观影历史」，并避免远端空列表覆盖本地记录。\n- **全屏长按倍速纯文字提示与流畅转场动效**：\n  - 长按倍速播放取消悬浮小窗卡片、边框与图标，顶部居中仅显示带阴影的高对比度当前倍速文字与快捷操作提示文字；\n  - 将根壳切页与二级设置切换升级为交叠平滑转场，清理多余死代码并降低切页卡顿与视觉割裂感。\n\n构建提交 `e68661687fa232315ae713f68e3df264c647ef34`。\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-mobile-v0.7.16",
+      "name": "Marco Movie Android 手机 / 平板 0.7.16",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T03:38:01Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.7.16\n\n适用于 Android 6 及以上，版本代码 116。可覆盖升级此前的手机版并保留本地配置与收藏。\n\n- **全局搜索速度重构与对齐影视仓 / OK影视逻辑**：\n  - 缓存 `spider.jar` 文件摘要并引入 `DexClassLoader` 无锁快路径与 O(1) 插件 Activity 同步，消除高并发搜索时的重复磁盘校验与反射开销；\n  - 完整解析并透传站点 `quickSearch`、`changeable` 与单站 `timeout` 配置，遵循快搜优先逻辑，避免单站空耗多次顺序回退请求；\n  - 为搜索请求启用快速失败超时预算，提升 HTTP 并发度至 16、插件搜索线程上限扩至 16（默认 10），并按偏好站 → 已预热/HTTP 快搜站 → 常规站 → 连续失败尾站分级调度，自动跳过配置/推送等工具站；\n  - 新增 3 分钟单站搜索结果缓存与每站返回批次的去重、相关性排序及无关联垃圾结果过滤。\n- **搜索双列表流畅滑动与暂停 / 继续 / 结束控制**：\n  - 模糊匹配与精准匹配均统一采用底部增量追加，搜索过程中可自由滑动左侧线路列表与右侧剧集列表，新结果默认追加在列表底部，往下滑动时不再强行弹回顶部；切换线路筛选时原地保留左侧线路列表滚动位置；\n  - 搜索状态栏新增「暂停 / 继续」与「结束」按钮，暂停时挂起新站点派发并暂停总超时计时，结束时立即停止检索并保留当前结果浏览。\n- **选集详情页加载提速**：\n  - 列表/搜索已携带可播放线路的剧集首帧直接渲染选集，避免阻塞等待额外详情请求；\n  - 次级高清海报、多平台评分与 TMDB 资料请求错峰延迟加载，主 `detailContent` 独占优先带宽与连接，并提升详情线程池并发度与精选片源多源竞速早停能力。\n- **TMDB 反代设置对齐 TV 版**：\n  - 「设置 → TMDB 个人 API 与反代」新增「TMDB API 反代域名（选填）」「TMDB 图片反代域名（选填）」与实时「测试连接」功能，自动补全 `/3` 与 `/t/p` 路径并同步应用于详情资料、海报、剧照与 ClearLogo/背景图拉取；反代留空时继续通过内置 DoH 直连官方域名。\n- **详情页简介弹窗排版与片名修复**：\n  - 修复剧集详情页展开简介与 TMDB 弹窗文字超出右边缘被裁剪的问题，统一替换为自适应宽度底部面板与完整多行折行（并清理 HTML 标签与不换行空格）；\n  - 修复部分首页推荐剧集在片源详情未返回 `vod_name` 时被占位名「未命名影片」覆盖的问题，自动回退 `name` / `title` 并始终保留卡片原有真实片名。\n\n构建提交 `0ab510348f3f221b0dc9deb592b7fa3edc48cbf8`。\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-tv-v0.7.6",
+      "name": "Marco Movie Android 电视 / 盒子 0.7.6",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-06",
+      "published_at": "2026-12-06T04:35:17Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.7.6\n\n版本代码 118，已有电视版用户可覆盖升级。\n\n- **片名艺术字**　优先查找简体中文艺术字。仅当大陆片名沿用发行方英文名时，才选用英文艺术字。有中文译名且找不到合适图片时，显示文字片名。\n- **暂停屏保**　在「设置 → 播放」新增「暂停时允许屏保」，默认开启。关闭后，暂停画面会保持亮屏。\n- **搜索键盘**　遥控器在拼音、字母和数字键盘上左右移动或长按到行末时，键盘保持展开。焦点离开整张输入卡片后才会收起。\n- **本地片源**　在「设置 → 片源与直播 → 导入订阅」可从电视存储、U 盘或手机扫码批量添加 ZIP、Python 脚本和 JSON 配置。不同包可以各自使用同名依赖，单个无效文件不影响同批其他文件。\n- **AList 文件夹**　挂载目录和子目录卡片显示实际名称，进入下一级后可按返回键回到上一级。\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-mobile-v0.7.15",
+      "name": "Marco Movie Android 手机 / 平板 0.7.15",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-06",
+      "published_at": "2026-12-06T17:15:48Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.7.15\n\n适用于 Android 6 及以上，版本代码 115。可覆盖升级此前的手机版并保留本地配置与收藏。\n\n- **杜比视界 Profile 5 零帧 GPU 色彩还原与无缝接续**：针对杜比视界 Profile 5 偏色问题，支持提前识别并直通 `libmpv` 内置 `DolbyVision_P5_IPT.glsl` GPU 着色器，首帧即可输出正常色彩；竖屏小窗与全屏之间切换支持实时接续，无需重新加载；新增夸克网盘 `.iso` 蓝光原盘本地代理挂载（支持 UDF 2.50 / ISO-9660）及已授权百度网盘 Pan 文件适配器，优化网盘解析超时与异常恢复。\n- **全屏透明艺术字水印**：播放页新增透明艺术字（ClearLogo）水印，支持「常显 / 渐隐 / 不显」模式、「左上角 / 左下角 / 右下角」位置及 `50%–180%` 滑轨线性缩放与 16:9 实时预览；可在全屏「更多工具 → 显示与浮窗 → 透明艺术字」或「设置 → 播放」中随时调节。\n- **多层级「更多工具」与悬浮窗体验升级**：全屏「更多工具」重新归纳为「画面与音频」「显示与浮窗」「播放与扩展」三组多层级页面，支持返回上级；小悬浮窗新增一键关闭全部状态信息（含电量）总开关，全屏更多工具补齐电量独立开关，并支持悬浮信息随控栏自动隐藏（#243）；设置与工具开关统一升级为 iOS 风格胶囊开关。\n- **艺术字英雄页与多形态连续性**：升级 TMDB 简体中文优先 ClearLogo 与多档背景图解析、液态玻璃沉浸视觉，完善手机、平板与折叠屏（展开态、书本态、悬停帐篷态）布局与播放连续性。\n- **近期问题修复与搜索/更新优化**：\n  - 全屏与小窗播放补齐全局跳过片头/片尾兜底配置（#240）；\n  - 修复部分 AList / JAR 插件返回不可变列表导致的异常（#237）；\n  - 修复高屏插件授权弹窗在小屏无法滚动（#246）及网盘扫码弹窗二维码静区与提示文字重叠（#224）；\n  - 优化聚合搜索翻页、流式加载防卡顿与退出保留结果，确认片源后自动搜索并使「勾选片源」与「一键全搜」互斥；应用更新页支持持久化切换「镜像站优先 ↔ GitHub 优先」下载线路（#214）。\n\n构建提交 `1167c5ac087c8d851a12c06dac15972d11dc1366`。\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-tv-v0.7.5",
+      "name": "Marco Movie Android 电视 / 盒子 0.7.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T18:56:29Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.7.5\n\n版本代码 117，已有电视版用户可覆盖升级。\n\n- 在更新页打开完整说明后，遥控器上下键可分段阅读长文，读到底再按下可选中「关闭」。\n- 修复已有左侧导航设置可能在首次迁移时被覆盖的问题。全新安装默认顶部导航，选择过左栏的用户保留原布局。\n- 开启「减少动态效果」时，首页正在播放的背景颜色渐变会立即静止。\n- 首页遥控回归覆盖首次进入精选推荐、上下进入片库、切换分类，以及顶部和左侧两种导航的位置与焦点。\n- 订阅管理按电视上的真实流程验证。两个订阅包含同名站点时，可以先启用其中一个，再明确选择「设为当前浏览」。\n- 延续 0.7.4 的 TMDB 简体艺术字优先、选集静帧卡和进度条预览。此次兼容性验证使用 Android 6 电视模拟器。\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-tv-v0.7.4",
+      "name": "Marco Movie Android 电视 / 盒子 0.7.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T17:49:24Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.7.4\n\n版本代码 116，支持 Android 6.0 及以上电视和盒子。已有电视版用户可以覆盖升级，保留设置、收藏和观看记录。\n\n- **TMDB 剧名艺术字**。同一部作品有多个版本时，依次选择简体中文、繁体中文、通用中文、英文、日文、无语言标记和其他语言。票数和图片质量只在同一档内比较。只有 `zh` 且没有地区或文字标记的图归入通用中文。升级后自动刮削可以重新选图，手动指定的图继续优先。\n- **首页**。遥控器左右切换推荐时，片名和选中位置随按键更新。大背景优先选适合电视比例的同片横图，海报卡为聚焦放大预留像素。开屏动效使用品牌标识，上下移动焦点按卡片的屏幕位置衔接。\n- **搜索与选集**。全局搜索和详情页的全源搜索可直接输入关键词，各片源依次显示返回结果。选集可显示每集的静态剧照和小结，设置里可以切回原来的集数按钮。剧照和小结的可用性取决于片源和分集资料。\n- **播放**。拖动进度时可以在指示点上方预览画面，设置里可关闭。修复全屏时钟、进度更新和自定义按钮问题，改进 Exo 播放高码率视频时的缓冲与硬解资源交接。大文件能否持续播放仍取决于电视解码能力和片源的实际传输速度。\n",
+      "ipas": []
+    },
+    {
+      "tag": "macos-v0.7.3",
+      "name": "Marco Movie macOS 0.7.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T09:36:40Z",
+      "body": "# Marco Movie macOS 0.7.3\n\n发布日期：2026-12-03。应用版本 `0.7.3`（构建号 `79`）；Apple Silicon（`arm64`）与 Intel（`x86_64`）通用纯原生桌面应用（`.app` ZIP）。\n\n## 本次更新\n\n- **彻底修复全屏播放时顶部/底部 HUD 与鼠标指针无法自动隐藏**：\n  - **移除 `NSTrackingArea` 虚假唤醒（`MarcoPlayerSurfaceContainerView`）**：去除 `.mouseEnteredAndExited` 选项及 `mouseEntered(with:)` 回调，仅保留 `[.mouseMoved, .activeInKeyWindow, .inVisibleRect]`；避免全屏窗口布局调整、HUD 隐藏或侧边抽屉开关重建跟踪区域时反复合成 `mouseEntered` 事件把 HUD 重新拉起。\n  - **零位移指针抖动过滤与全屏过渡期保护（`MarcoPlayerHudTracker`）**：为 `libmpv`、`MDK · Metal`、`AVPlayer` 三套视频视图封装独立传递 `(NSEvent.mouseLocation, deltaX, deltaY)`，过滤距离 `< 1.5pt` 且增量 `< 1.0` 的系统合成 `mouseMoved`（如全屏切换或隐藏光标瞬间）；监听 `NSWindow.willEnterFullScreenNotification` / `didEnterFullScreenNotification` / `willExitFullScreenNotification` / `didExitFullScreenNotification` / `didBecomeKeyNotification` / `didResignKeyNotification`，进入全屏期间暂停计时并重置悬停抑制标志（`suppressHoverHoldUntilPointerMoves`），切入全屏后立即按真实状态调度自动隐藏。\n  - **AppKit 实时坐标自愈校验，修复 SwiftUI `.onHover(false)` 丢失锁死**：引入 `MarcoPlayerViewportFrameReporter` 在 `.coordinateSpace(name: \"marcoPlayerViewport\")` 坐标系内实时记录顶栏左右交互按钮、底栏控制条与选集抽屉边界；自动隐藏定时器触发时通过 `NSWindow.mouseLocationOutsideOfEventStream` 实测指针是否仍位于可见 HUD 控件内，彻底消除点击全屏按钮/播放按钮/退出菜单后 `.onHover(false)` 丢失导致 HUD 永久不消失的问题。\n  - **收窄顶栏悬停热区与隐藏期点击穿透、完善原生菜单追踪**：顶栏 `.onHover` 从整行宽幅 `HStack` 收窄至左上返回按钮与右上操作按钮组（保持无框顶栏风格）；HUD 隐藏时通过 `.allowsHitTesting(controller.hudVisible)` 禁止隐形控件继续截获悬停与点击；进度条拆分被动悬停（`onHoverActivity`）与主动拖拽（`onInteraction`）；通过 `NSMenu.didBeginTrackingNotification` / `didEndTrackingNotification` 嵌套计数（`menuTrackingDepth`）安全托管 `...` 更多菜单及子菜单打开/关闭后的自动隐藏恢复；仅在全屏且窗口激活且指针位于播放视口内时调用 `NSCursor.setHiddenUntilMouseMoves(true)`，避免双屏场景误藏其他屏幕光标。\n  - **修复 `libmpv` / `MDK` 起播初始播放态不同步导致计时器不启动**：\n    - `MarcoLibmpvEngine` 在 `MPV_EVENT_FILE_LOADED` 与 `MPV_EVENT_PLAYBACK_RESTART` 主动读取 `pause` 属性并回调 `onPausedChanged`，避免首帧前遗漏 `pause=false` 属性变更导致 `controller.isPlaying` 误停在 `false`。\n    - `MarcoMdkEngine` 将 `load()` / `stop()` 初始 `lastPaused` 设为 `true`，确保首次 `MDK_STATE_STOPPED → MDK_STATE_PLAYING` 状态跃迁稳定",
+      "ipas": []
+    },
+    {
+      "tag": "ios-v0.8.0",
+      "name": "Marco Movie iOS / iPadOS 0.8.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T11:08:42Z",
+      "body": "# Marco Movie iOS / iPadOS 0.8.0 (build 107)\n\n> 仅包含 `iOS / iPadOS` 独立原生版本变更；Android 手机、Android 电视、Android Lite、Windows、macOS、Apple TV 与 HarmonyOS NEXT 保持各自独立发布节奏。\n\n发布日期：2026-12-03。应用版本 `0.8.0`（构建号 `107`），保持原包名 `com.pilipala.marcoMovie` 不变（支持老版本覆盖升级并完整保留本地配置与收藏），同时产出 **Xcode 26 主包（iOS 15.0+ / iOS 26 Liquid Glass SDK）** 与 **Xcode 16 兼容包（iOS 14.0+）**，并原生支持在 **Apple Silicon（M 系列）Mac** 上直接安装与窗口化运行。\n\n## 本版更新内容\n\n1. **100% 原生 Swift / UIKit + C/ObjC++ 重构（独立 `ios/` 客户端工程）**\n   - 彻底脱离 Flutter 界面宿主，以纯原生 Swift / UIKit 构建全套 iPhone / iPad / Apple Silicon Mac 客户端界面，内置 `CPython`、`QuickJS`、`NodeMobile` 与 `AVPlayer` + `libmpv` 双引擎播放内核。\n   - iOS 26+ 自动启用原生 Liquid Glass 液态玻璃交互体系，iOS 14–18 与自签/巨魔环境自动平滑降级。\n2. **全链路剧名净洗与 ClearLogo 透明艺术字修复**\n   - 新增 `CanonicalTitleCleaner` 统一剧名净洗与多级回退检索引擎：精准剥离画质/码率/编码/音轨/更新进度与尾随年份描述串，保留合法季号与副标题；统一接入搜索智能聚合、海报补全、剧集刮削与标题视图。\n   - 修复 TMDB ClearLogo 非法尺寸桶（优先请求 `/t/p/original` 并即时回退 `/t/p/w500`），避免 HTTP 400/404 误触发图片熔断器；兼容受限沙盒环境下备用域名与 DoH 兜底及国内零代理透明艺术字回退通道。\n   - 详情页 Stage 1 与分屏小窗 Stage 2 的「换源控制卡」与「选集区域」正中间新增 `SourceResourceTitleBarView`，展示当前片源与线路的原始未裁剪资源名称及规格并支持长按/点击复制。\n3. **网盘分享展开、提取码解析与脚本/采集源兼容性加固**\n   - 补齐多网盘分享列表 Cookie 透传、夸克标准请求头与过期 Cookie 匿名重试、主备域自动故障转移，以及联合扫描链接/集名/线路上下文提取常见格式提取码与死链静默过滤。\n   - 升级 Guard 静态提取器、扩展多 DEX/资源预算与解析容错，并补齐视频站防风控 `HTTP 412` 自愈重试。\n4. **iPadOS 空间视觉重塑 & iPhone Duo 全姿态适配（遵循 Apple HIG）**\n   - iPadOS 横屏采用 16:9 宽屏影院 Hero、多列画廊、60/40 分屏小窗详情与统一 34pt 胶囊选集。\n   - 新增 `DuoPostureLayoutMath`、`MarcoFormFactorPostureCoordinator` 与右侧竖直液态玻璃控制栏 `MarcoVerticalSideDockView`：完整适配合盖外屏（右侧竖直 Dock + 自动避让右上相机区）、横屏展开内屏（延续右侧竖直 Dock 维持垂直拇指热区）、竖屏展开内屏（回切底部水平悬浮 Dock）、半折书本态（中缝折痕避让 + 双舱布局）及半折帐篷态（上屏纯净视频舞台 + 下屏级联换源与选集操控台）。\n5. **精选宇宙归属引擎与播放器铺满/拉伸全屏解锁**\n   - 引入 `FranchiseAttributionEngine` 严格校正精选专题宇宙归属，消除跨片厂混排。\n   - 修复播放器铺满（`.fill`）/ 拉伸（`.stretch`）及横屏/iPad 画面比例解锁与 `libmpv` Metal 绘制尺寸等比约束。\n6. **Apple Silicon（M1/M2/M3/M4）Mac 原生 `.ipa` 安装与运行兼容**\n   - 开启 `SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES` 与 `LSApplicationCategoryType = public.app-category.entertainment`，将 `OpenGLES` 改为弱链",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.8.0-ios-iphone-ipad-unsigned.ipa",
+          "size": 60547094,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.0/MarcoMovie-0.8.0-ios-iphone-ipad-unsigned.ipa",
+          "id": 826820786,
+          "updated_at": "2026-12-03T11:08:40Z",
+          "digest": "sha256:a402bef9f0e2088090c308f588563d2b196780db3ce1eead7b1c1f3c7536e0dc",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.8.0-ios-unsigned.ipa",
+          "size": 60547094,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.0/MarcoMovie-0.8.0-ios-unsigned.ipa",
+          "id": 826820781,
+          "updated_at": "2026-12-03T11:08:42Z",
+          "digest": "sha256:a402bef9f0e2088090c308f588563d2b196780db3ce1eead7b1c1f3c7536e0dc",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.8.0-ios14-unsigned.ipa",
+          "size": 62983084,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.0/MarcoMovie-0.8.0-ios14-unsigned.ipa",
+          "id": 826820787,
+          "updated_at": "2026-12-03T11:08:41Z",
+          "digest": "sha256:2cb72e658d0ce5ed1711b0d90c33ec04fee0456150437e5c9ba8cbb0b156efc5",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "harmonyos-v0.2.0",
+      "name": "Marco Movie HarmonyOS NEXT 0.2.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T02:33:24Z",
+      "body": "# Marco Movie HarmonyOS NEXT 0.2.0\n\n构建号 `1000006`，兼容 HarmonyOS NEXT API 12 及以上。通用 HAP 适配手机、折叠屏、平板、二合一和智慧屏。\n\n## 首页与导航\n\n- 首页用全宽横版剧照搭配同一部作品的透明片名图。缺少片名图时显示影片名称。「播放」或「继续观看」随巨幕一起滚动，下一排保留「继续观看」入口。\n- 手机和平板采用底部悬浮 Dock。折叠屏避开铰链，宽窗片库支持一侧浏览、一侧看详情。兼容设备使用 ArkUI 悬浮标签栏和系统材质。旧设备、开启高对比度或「减少动态效果」时使用实色控件。\n- 智慧屏首页的剧照延伸至顶部导航背后。遥控焦点移动后再更新背景，从详情返回时回到原卡片。\n\n## 播放与片源\n\n- 手机从海报进入详情时沿用同一张图，侧滑返回可以中途取消。进入播放后保留封面，直到原生播放器报告首帧。\n- 播放面板标出当前集和线路。切换音轨、字幕时显示等待状态，收到成功回执再移动勾选。系统返回先收起面板。\n- 从历史记录续播保留站点、集数和断点。手机和智慧屏均可配置配对的 Android 蜘蛛网关。需要 JAR、DEX 或 Android JNI 的插件在配对的手机或盒子执行，鸿蒙端负责搜索、选集和播放。\n\n## 安装与验证\n\n下载 `MarcoMovie-0.2.0-harmonyos-universal.hap`。公开分发的是未签名 HAP，请用 DevEco Studio 或 `hap-sign-tool` 签名后安装。覆盖更新需沿用原安装包的签名身份。\n\n首页布局和播放交互已通过 Flutter 自动化验证。鸿蒙真机上的 ArkUI 材质、触感、遥控体验和原生播放首帧仍待实测。Android 双 ABI 的 JNI 样本在模拟 ARM 环境完成了解析，产出的媒体地址由主机解出首帧。逐类证据见 [HarmonyOS NEXT 片源验证表](https://github.com/Pilipala9919/MarcoMovie/blob/da3fe6c7de7cfccbe4d083aafa6b3e286e07f595/docs/harmonyos-next-source-verification.md)。\n\n## 发布记录\n\n2026 年 12 月 3 日发布。构建提交 `da3fe6c7de7cfccbe4d083aafa6b3e286e07f595`。189 项 Flutter 回归通过，云端完成交互录制和 HAP 验包。[构建与测试记录](https://github.com/Pilipala9919/MarcoMovie/actions/runs/47019022147)\n\n- `MarcoMovie-0.2.0-harmonyos-universal.hap`（55,285,312 字节），SHA-256 `50d233afed711f1adc7f39ee2c7714ecd0e3822f9e81e2ab887266865c6afd04`。\n- `MarcoMovie-harmonyos-v0.2.0-source.zip`（40,596,706 字节），SHA-256 `b5f231de4c5836d03128e1075de68590f7106b530c1f494474956d10a65e2000`。\n",
+      "ipas": []
+    },
+    {
+      "tag": "appletv-v0.2.0",
+      "name": "Marco Movie Apple TV 0.2.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T02:25:30Z",
+      "body": "# Marco Movie Apple TV 0.2.0\n\n2026 年 12 月 3 日，构建号 6。支持 tvOS 16.0 及以上版本。\n\n## 本次更新\n\n- 发现首页使用延伸到导航背后的全宽剧照和透明影片艺术字。用遥控器左右切换推荐，向下进入「继续观看」。没有可用艺术字时显示当前影片的片名。\n- 选集播放后切换线路，会接着同一集和原进度播放；退出先回到原集，再回到首页原卡片。连续按确认只打开一次。\n- 搜索覆盖全部已启用的可搜索站点。需要 Android 运行环境的片源可配对自己的 Android 蜘蛛网关，在电视上搜索、选集和播放。\n- 同源登录海报可携带认证。图片请求首次访问外站或跳转到外站时会移除片源凭据。海报墙、首页和相邻影片预加载在接收过程中执行 40 MiB 上限；快速换片时丢弃迟到的旧图。\n\n## 安装与验证\n\n从本版附件下载 `MarcoMovie-0.2.0-tvos-appletv-unsigned.ipa` 和对应的 `.sha256` 核对下载内容。`MarcoMovie-0.2.0-appletv-unsigned.ipa` 是内容相同的兼容文件名。此包使用临时签名，支持自签后安装；覆盖安装时沿用现有应用的 Bundle ID 和签名身份。\n\n冷启动、遥控器换片、选集、换线、播放定位和续播的验证范围为 Apple TV 模拟器。Android 原生样本在 x86_64 Android 模拟器执行 JNI，再由 tvOS 模拟器回放网关记录并解码第 5 集。实体 Siri Remote 拖动，以及同一局域网内由 ARM Android 宿主向实体 Apple TV 播放，仍待真机复验。\n\n## 构建与校验\n\n应用提交 `c6e3ba0387a68f7415be019d0f047766c283b2c6`。[源码树](https://github.com/Pilipala9919/MarcoMovie/tree/c6e3ba0387a68f7415be019d0f047766c283b2c6)\n\n- [官方多平台 Apple TV 构建](https://github.com/Pilipala9919/MarcoMovie/actions/runs/47017492286)\n- [Apple TV 专用构建与模拟器验证](https://github.com/Pilipala9919/MarcoMovie/actions/runs/47017469638)\n- [Android JNI 与 Apple TV 回放验证](https://github.com/Pilipala9919/MarcoMovie/actions/runs/47017469787)\n\n| 附件 | 字节数 | SHA-256 |\n| --- | ---: | --- |\n| `MarcoMovie-0.2.0-tvos-appletv-unsigned.ipa` | 4878421 | `82f8d74a90c95f803553644f432b026f50e606d1818a7d3d4868ceafe98433af` |\n| `MarcoMovie-0.2.0-tvos-appletv-unsigned.ipa.sha256` | 109 | `21e86919bd6572098d1d066e46294e3fab638ba2b67890f8bbf582f39f6c8fbc` |\n| `MarcoMovie-0.2.0-appletv-unsigned.ipa` | 4878421 | `82f8d74a90c95f803553644f432b026f50e606d1818a7d3d4868ceafe98433af` |\n| `MarcoMovie-0.2.0-appletv-unsigned.ipa.sha256` | 104 | `470529dd40b8f7d36117f842ad05f10021b31a909ba22e884e857ad6011f9c94` |\n| `MarcoMovie-appletv-v0.2.0-source.zip` | 41475613 | `a404327242481cbe5e72722a096497e02623b8cee86871ae2e36417ec4dca5f9` |\n| `MarcoMovie-appletv-v0.2.0-source.zip.sha256` | 103 | `544d2a70f3638dd401289f74ad9c9aeeb5947a075ac3c3ca6a6397d0b249fca4` |\n\n七个附件的字节数和 SHA-256 均列于 [GitHub Relea",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.2.0-appletv-unsigned.ipa",
+          "size": 4878421,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/appletv-v0.2.0/MarcoMovie-0.2.0-appletv-unsigned.ipa",
+          "id": 825118296,
+          "updated_at": "2026-12-03T02:23:02Z",
+          "digest": "sha256:82f8d74a90c95f803553644f432b026f50e606d1818a7d3d4868ceafe98433af",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.2.0-tvos-appletv-unsigned.ipa",
+          "size": 4878421,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/appletv-v0.2.0/MarcoMovie-0.2.0-tvos-appletv-unsigned.ipa",
+          "id": 825118129,
+          "updated_at": "2026-12-03T02:22:59Z",
+          "digest": "sha256:82f8d74a90c95f803553644f432b026f50e606d1818a7d3d4868ceafe98433af",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "android-tv-v0.7.3",
+      "name": "Marco Movie Android 电视 / 盒子 0.7.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T14:05:56Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.7.3\n\n版本代码 115，支持 Android 6.0 及以上电视和盒子。已安装电视版 0.7.2 的用户可以直接覆盖更新，保留本地配置、收藏和观看记录。\n\n- **播放和换线**　片源只返回网盘分享页，或未返回可播放地址时，电视版会尝试能匹配同一集的备用线路。自动尝试次数有限，用尽后可手动重试或换线。片源明确要求登录或报告登录过期时，会提示检查对应账号。\n- **已经扫过码的用户**　升级后可以先在账号页选择「同步到全部源」并确认，再回到原剧集重试。如果片源显示已登录，但电视版取不到可同步的凭据，页面会提示重新扫码或填写凭据。\n- **不同片源使用不同账号时**　「同步到全部源」会把每家网盘的一个已保存账号共享给当前配置中的片源，可能覆盖其他片源原先使用的账号。要保留分别登录的账号，请在确认框选择「取消」。同步期间更换的账号需要再次确认才能共享。\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-tv-v0.7.2",
+      "name": "Marco Movie Android 电视 / 盒子 0.7.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T10:20:48Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.7.2\n\n版本代码 114，支持 Android 6.0 及以上电视和盒子。已安装电视版 0.7.1 的用户可以直接覆盖更新，保留本地配置、收藏和观看记录。\n\n修复了打开「弹幕设置」时应用闪退的问题。从电视版设置页进入，或在播放影片时从播放器打开，都可以调整弹幕选项。\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-tv-v0.7.1",
+      "name": "Marco Movie Android 电视 / 盒子 0.7.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T09:11:03Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.7.1\n\n版本代码 113，支持 Android 6.0 及以上电视和盒子。已安装电视版 0.7.0 的用户可以直接覆盖更新，保留本地配置、收藏和观看记录。\n\n- **搜索键盘**　拼音和字母模式现在都显示完整的 A–Z。即使右侧海报区只显示四列，也可以用遥控器选到之前缺失的 E、F、K、L、Q、R、W、X。\n- **打开搜索时闪退**　兼容旧版本保存的搜索模式。曾通过手机网页设置精准或模糊搜索的用户可以直接打开搜索，无需清除数据。\n- **详情页意外返回**　部分片源在报告资源失效时会请求关闭页面。现在可以留在详情页查看提示、尝试其他来源，按返回键再回到上一页。\n- **Android 6 电视的 4K 输出**　默认硬件解码现在通过独立的 SurfaceView 输出，改善部分老电视播放 4K HEVC 时出现雪花的问题。手动选择的兼容输出仍然可用。在小米 Android 9 电视上已验证 3840×2160、10-bit HEVC 硬解播放；最初反馈雪花的 Android 6 机型仍待同片复测。\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-tv-v0.7.0",
+      "name": "Marco Movie Android 电视 / 盒子 0.7.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T05:01:19Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.7.0\n\n发布版本：0.7.0（版本代码 112）。此更新仅适用于 Android 电视 / 盒子版，支持从 0.6.x 无缝覆盖升级且保留本地配置与收藏。\n\n## 核心视觉与交互升级\n\n- **艺术字 ClearLogo 引擎加速与多别名精准匹配**：大幅提升 TMDB / 豆瓣 / Emby 艺术字与横版海报拉取速度，统一设置中的 TMDB 凭据存储，新增豆瓣原名 / 英文片名与片源文件名自动桥接匹配，修复详情页异步回填打断海报拉取的竞态，并在无横版海报时优雅呈现右侧渐隐竖版海报。\n- **详情页首屏剧场排版与选集引导**：放大详情页剧名艺术字（支持长片名自适应），动态下移 Hero 区使播放按钮及下方小字紧贴底边（14dp 精致边距），首屏稳态保留「继续播放 / 收藏 / 全源搜索 / 刮削与片头片尾」四大主按钮；右侧对齐新增磨砂胶囊「向下滚动选集 ⌄」双箭头引导，向下滚动进入选集区后平滑淡出、回到顶部自动复现。\n- **详情页壁纸滚动修复**：修复在详情页向下滚动后再回到顶部时，背景壁纸异常变亮及底部残留阴影遮罩的问题。\n- **详情页「全源搜索」近全屏弹窗**：每部影片详情页新增「全源搜索」按钮，以 93% × 91% 缩放版搜索页弹窗展示跨源聚合结果，同屏可清晰浏览 2 行 6 列海报卡片，支持筛选与直接切换播放。\n- **搜索页键盘自动收放**：遥控器焦点从左侧键盘区按右键移入结果区后自动收起键盘、展开大视口结果网格；按菜单键或在结果最左列按左键越界时自动平滑拉起键盘。\n- **主按钮高亮焦点态优化**：增强首页与详情页「继续播放」「收藏」「全源搜索」「片头片尾 / 刮削」以及线路与选集按钮的选中/聚焦对比度，焦点位置一眼可见。\n- **源管理默认聚焦与全局弹窗焦点连续性**：源管理打开默认聚焦「手机扫码管理」并带弹簧抬升与蓝光光晕动效；重构全应用弹窗焦点协调器（`TvDialogFocusCoordinator`），子弹窗弹出时保持父层上下文连贯，按返回逐层关闭后精准落回原触发按钮。\n- **TCL 等电视自适应图标与横幅适配**：完善 `<application>` 与主 `<activity>` 的 `@drawable/mm_tv_banner` 16:9 电视横幅及 API 26/33 满幅自适应图标（`mm_tv_launcher` + `mm_tv_icon_bg`），修复部分 TCL / 灵控桌面电视上图标无法填满、显示小方框的问题。\n- **无系统文件选择器时内置本地直播源浏览器**：自动识别缺失或被系统 Stub 拦截的文件选择器，导入本地 M3U / M3U8 / TXT / JSON 直播源文件时无缝回退至内置「本地文件浏览器」（支持下载目录、内部存储、U 盘与应用目录）。\n- **历史记录滚动裁剪、更新页按钮对齐与导航栏设置升级**：为观看历史网格增加独立裁剪视口，修复向下滚动时卡片与顶部标题/按钮重叠的问题；对齐更新页左侧「检查软件更新」与右侧「查看更新说明详情」按钮的底部基线与高度；重构「自定义导航栏顺序与名称」弹窗为紧凑一屏布局，模块显隐升级为 iOS 胶囊开关，改名按钮升级为矢量编辑图标并居中平衡手机扫码区。\n- **播放器 HUD 布局升级**：剧名第一种 HUD 将线路与剧集文件名称调整至艺术字下方并适度上移艺术字，遇到超长线路或网盘文件名时可完整展示；同步保留 0.6.10–0.6.13 全部网盘凭据路由、触控点击层、多直播源切换与历史记录续播修复。\n",
+      "ipas": []
+    },
+    {
+      "tag": "macos-v0.7.2",
+      "name": "Marco Movie macOS 0.7.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T16:57:05Z",
+      "body": "# Marco Movie macOS 0.7.2\n\n发布日期：2026-12-02。应用版本 `0.7.2`（构建号 `78`）；Apple Silicon（`arm64`）与 Intel（`x86_64`）通用纯原生桌面应用（`.app` ZIP）。\n\n## 本次更新\n\n- **修复杜比视界（Dolby Vision）播放色彩偏绿/偏紫 — 新增原生 `MDK · Metal (杜比视界)` 渲染内核**：\n  - 集成随包分发的 Universal（`arm64 + x86_64`）`mdk.framework`（`0.40.1`），新增原生 Swift 桥接 `MarcoMdkBridge.swift`（`CAMetalLayer` 直出渲染管线、`OSAllocatedUnfairLock` 尺寸安全缓存与生命周期防护）并在无头 Dart 入口注册 `fvp.registerWith(...)`。\n  - 自动探测杜比视界片源（支持片源/轨道标识首帧直通以及运行期监听 `libmpv` `video-params/colormatrix` 自动无缝接力至 `MDK · Metal`），彻底解决杜比视界 Profile 5 等片源在 OpenGL 管线下色彩发绿/发紫的问题。\n  - 支持 `MDK → libmpv` 异常自动回退保护，并在播放器顶部 `...` 更多菜单新增手动切换「播放内核（`libmpv` / `MDK · Metal (杜比视界)`）」入口，兼顾常规 HDR/超分与杜比视界观影体验。\n- **修复非网盘片源（直链 / HLS / 嗅探解析源）拉流失败提示“无法播放当前视频”**：\n  - **`libmpv` / `MDK` HLS 与网络解封装修复**：补齐 `demuxer-lavf-o` / `avformat` 关键参数 `allowed_extensions=ALL`、`strict=experimental`、`seg_max_retry=5`、`protocol_whitelist=[udp,rtp,tcp,tls,data,file,http,https,crypto]` 与 `tls_verify=0`，放行 AES-128 `.key` 密钥及无扩展名/伪装后缀 HLS 分片；移除破坏 HTTP/1.1 短连接与本地代理复用链路的 `multiple_requests=1` 及无效的 `demuxer-lavf-probesize=0`，提升点播/直播/RTSP 网络超时并修正多请求头 `http-header-fields` `OPT_STRINGLIST` 逗号分隔符（`,` 替代 `:`）。\n  - **本地媒体代理（`LocalMediaLease`）DoH 抗污染与 TLS 容错**：为非网盘点播代理接入 `CmsDohResolver.shared.connect`（避免运营商 DNS 污染直链 CDN）并新增 HTTPS 握手异常自愈容错客户端（自动兼容自签名/证书异常边缘节点），不再误报 `502 Bad Gateway`。\n  - **磁盘块缓存（`DiskBlockCache`）防超时流式直传**：将非 Range 全量缓冲上限由 `64 MiB` 降至 `2 MiB`、对块 0 Range 探测遭遇 `400`/`403`/`405`/`500`/`501` 拒绝时自动降级无 `Range` 重试，并对无 `Content-Length` 的分块 `200 OK` 流立即直传首字节，消除播放器起播等待超时。\n  - **无头网页嗅探器（`HeadlessMediaWebSniffer`）兼容升级**：放行静音自动播放以触发懒加载网页播放器请求媒体地址，补齐 `rules`/`ads`/`clickScript` 规则与点击脚本执行及自签名 HTTPS 解析页证书信任。\n  - **两阶段首帧前自动兜底恢复**：当非网盘本地代理流在首帧渲染前异常时，自动回退携带完整 `directPlayUrl` / `directHeaders` 的直连模式重试（网盘与离线缓存保持凭证隔离不直连泄露）；若 `libmpv` 仍首帧失败则自动切换至 `MDK · Metal` 引擎二次尝试（带双向防死循环护栏）。\n\n## 包信息与构建记录\n\n- **macOS 桌面应用包**：`MarcoMovie-0.7.2-macos-desktop.zip`（`146693241` B，兼容别名 `MarcoMovie-0.7.2-macos.zip`），SHA-256：`a9d0ff245c286e3a102a948d445da425fee5a8c195721723c21077",
+      "ipas": []
+    },
+    {
+      "tag": "macos-v0.7.1",
+      "name": "Marco Movie macOS 0.7.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T11:15:59Z",
+      "body": "# Marco Movie macOS 0.7.1\n\n发布日期：2026-12-02。应用版本 `0.7.1`（构建号 `77`）；Apple Silicon（`arm64`）与 Intel（`x86_64`）通用纯原生桌面应用（`.app` ZIP）。\n\n## 本次更新\n\n- **Retina 高清横版海报与无损原图解码升级**：\n  - 首页巨幕与剧集详情页横版底图优先拉取 TMDB 原画级 `/t/p/original/`（内置 12 MB 体积上限、6 秒超时与自动回退 `/t/p/w1280/`），竖版海报升级至 `/t/p/w780/`。\n  - 原生图片解码新增无损直通路径：当原图尺寸处于档位上限内时改用 `CGImageSourceCreateImageAtIndex` 原像素解码，同时提升 Retina 解码上限（`.hero = 3840`、`.landscape = 1920`、`.card = 800`）。\n  - 修复豆瓣剧照请求 `/view/photo/raw/` 触发 `HTTP 403` 导致回退低清图的问题（统一规范为无鉴权高画质 `/view/photo/l/`），并升级横版缓存命名空间至 `backdrop_hd3|` / `hd3:` / `hero_hd3_`，升级后自动刷新旧版模糊缓存。\n- **Anime4K 超分默认关闭与防卡顿优化**：\n  - 强制新装与老版本升级（`0.7.1` 一次性启动迁移）均默认关闭 Anime4K 实时超分（`desktop_anime4k_preset = \"off\"`），避免用户无感开启后触发 GPU 帧率卡顿。\n  - 修复播放器 HUD 关闭超分未持久化写回 `off` 的缺陷（重新进入播放不再自动反弹开启），同时将播放页临时开启超分改为仅本次会话生效（不永久写死）。\n  - 优化 `libmpv` 默认渲染配置（`glsl-shaders=\"\"`、`scale/cscale/dscale=bilinear`、`hdr-compute-peak=no`、`gpu-shader-cache=yes`），开启超分时自动关闭 `interpolation` 避免双倍 GPU 负载。\n- **修复进入播放画面卡住不动（有声无画 / 拖动进度条画面不刷新）**：\n  - 全面修复 `CAOpenGLLayer` / `CVDisplayLink` / `libmpv` 渲染循环中的 6 处死锁与丢帧缺陷：为 `frameRequestInFlight` 增加超时看门狗防止 Core Animation 合并重绘后永久卡死、在视图尺寸为零或未挂载时避免误吞 `MPV_RENDER_UPDATE_FRAME` 标志、在非 VSync/Resize/Seek 重绘路径补齐 `mpv_render_context_update` 拉取最新解码帧、增强 `CVDisplayLinkStart` 与 `releaseCGLContext` 恢复机制、将视频视图重绘策略改为 `.onSetNeedsDisplay`，并把视频画面层移出 SwiftUI `.animation(...)` 动画作用域。\n- **艺术字（ClearLogo）精准核对与防错配加固**：\n  - 针对短片名（纯拉丁/数字少于 4 字符如 `DB`/`AI`/`Up` 或单字中文）禁用 Bing 兜底，无官方透明艺术字时干净退回原生排印标题。\n  - Swift 与 Dart 双通道同步拉黑维基百科/图库/图标站等非影视域名及通用徽标关键词，强制仅在结果卡片标题/描述中做整词边界或精确中文核对并校验影视线索/年份，Bing 兜底收紧横向宽字标比例（`>= 1.45:1`）以拦截 1:1 圆形/方形网站徽标。\n  - TMDB 与 B 站/Bangumi 均补齐严格片名与年份（`±2` 年）核对，不再盲取 `results[0]`，竞速策略升级为**官方 TMDB > B 站/Bangumi > 严格 Bing** 分级覆盖，并升级磁盘缓存命名空间（`marco_macos_clearlogos_v3` / `clearlogo_v2`）自动淘汰历史错配图标。\n\n## 包信息与构建记录\n\n- **macOS 桌面应用包**：`MarcoMovie-0.7.1-macos-desktop.zip`（`146484423` B，兼容别名 `MarcoMovie-0.7.1-macos.zip`），SHA-256：`bb75036743d8d41715d7fff669d30f1248060c384517c1c6ede004b80e8659d5`。\n- **对应源码包**：`MarcoMovie-ma",
+      "ipas": []
+    },
+    {
+      "tag": "macos-v0.7.0",
+      "name": "Marco Movie macOS 0.7.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T07:27:37Z",
+      "body": "# Marco Movie macOS 0.7.0\n\n发布日期：2026-12-02。应用版本 `0.7.0`（构建号 `76`）；Apple Silicon（`arm64`）与 Intel（`x86_64`）通用纯原生桌面应用（`.app` ZIP）。\n\n## 本次更新\n\n- **100% 纯原生 macOS Spatial Cinema 桌面体验重构**：\n  - 界面层全面重构为纯原生 SwiftUI + AppKit + `libmpv` 播放内核（零 `FlutterView` / `FlutterViewController`），保留独立无头核心引擎负责片源、脚本与网盘调度。\n  - 顶部导航栏、左侧 Logo 与右侧「多仓 / 换源」按钮针对 MacBook 刘海 / 挖孔与左上角红黄绿窗口控制键精确下移避让，播放页顶部采用无框透明 HUD 展示片名、规格徽章与独立操作按钮。\n  - 卡片悬停恢复顺滑 Apple TV+ 3D 弹性微倾与空间景深动效，滚动与交互流畅度全面优化，彻底消除沙盒凭据库反复弹出钥匙串密码提示问题。\n  - 专题页扩展至 8 个精选专题入口，剧集详情页全面升级为沉浸式全幅大海报背景，优化本周趋势榜单数字排版与整体视觉层级。\n  - 新增虚拟化 / 半虚拟化 macOS GPU 环境兼容保护（`MarcoMetalCapabilities.supportsRenderBoxMetal` + `marcoSafeDrawingGroup()` + `MarcoSafeRadialGradient` + 弹幕非 `Canvas` 回退），规避 macOS 15 Intel 虚拟显卡 `MTLLoader` RenderBox 崩溃，同时在实体 Apple Silicon / Intel Mac 上保持完整原生硬件 Metal 渲染路径。\n- **首页巨幕、横版海报与详情页头图：纯原生透明艺术字 ClearLogo + 16:9 高清横版海报清晰度全链路修复**：\n  - 实现与 iPhone 端一致的纯原生 Swift 透明艺术字 ClearLogo 与 16:9 无字纯净横版底图双通道竞速引擎（支持 TMDB 个人 API 与国内直连通道快速回退），首页巨幕与详情页共享零闪烁缓存并支持 3D 空间视差。\n  - 彻底排查并修复横屏海报偏糊的 10 项全链路成因：\n    - 提升原生解码档位（`.card` `480 -> 640px`、`.landscape` `720 -> 1280px`、`.hero` `1920 -> 2560px`）并升级合集详情页巨幕为 `.hero` 档位；\n    - 修复 `MarcoPosterImageView` 命中低档预览缓存后锁死 `_loadedKey` 导致无法异步升级高清图的缺陷；\n    - 全链路升级豆瓣缩略剧照（`/sqxs/`、`/small/`、`/medium/`、`/s/`、`/m/`、`/spic/`、`/mpic/`、`qnmob3-sign`）及 TMDB（`w300`/`w780 -> w1280`）、主流视频站缩略图地址为原生高清图，清除旧低清横图缓存键（升级至 `backdrop_hd2|` / `hero_hd2_`）；\n    - 移除 Bing 伪放大 474px 缩略图拼装路径并过滤低宽图，提高横版高清验收门槛（`>= 720×400`，快返门槛 `>= 1280px`），禁止低分辨率本地化上传图覆盖官方 1080p/4K 无字剧照；\n    - 对直连低宽横图与旧磁盘缓存施加 `minLandscapeWidth` 校验，不足时继续走高清解析通道，仅在无高清备选时兜底。\n- **片源兼容性百倍升级（JS / JAR / Guard / AppGet / QiJi / App3Q / 网盘）**：\n  - `.guard` XOR 多 DEX 深度静态只读解析：支持解包嵌套多 DEX（容量上限提升至 48 MB）、`fill-array-data` 字节/短整型 XOR 字符串表、`merge/*` 伴生类遍历与加密上下文 AES Key/IV、域名池自动提取。\n  - 完整原生适配 `AppGet` / `QiJi`（`qijiappapi`）/ `App3Q` 协议：支持 `url|key|iv` 管道配置、远程 `.txt`/`.json` 域名池展开、AES-128/192/256-CBC 加解密与签名 POST 表单请求及 `vodParse` / `get_show` 播前解析。\n  - 新增 Guard 插件零死路静态回退（上游社区 JAR 更新触发不兼容时自动走同源 `ext` 或 `.gua",
+      "ipas": []
+    },
+    {
+      "tag": "android-mobile-v0.7.11",
+      "name": "Marco Movie Android 手机 / 平板 0.7.11",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T05:28:18Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.7.11\n\n适用于 Android 6 及以上，版本代码 111。可覆盖升级此前的手机版。\n\n- 横屏点播时，按系统返回或点播放器左上角箭头，会回到同一集的竖屏小窗，接着原线路和进度播放。\n- 小窗与全屏播放器已移除解析、缓冲、重连和自动续播提示。遇到播放失败时仍可查看原因并重试。\n- 云盘中心的扩展网盘改用与夸克、百度一致的卡片。根据网盘支持情况提供扫码或打开官方 App 的登录入口。改进订阅线路读取已登录网盘账号、识别带编号的线路名称以及读取中断后重取地址的流程。\n- 播放页的弹幕设置可向下滚动。发现页和收藏明信片使用项目品牌标识。\n- 修复部分插件返回首页时重复挂载视图造成的闪退（#174）。聚合搜索按每页最多 24 个结果展示，并在同一次搜索中复用片名排序结果，降低大量结果同时显示时的内存压力（#186）。\n\n已知限制：《可能的爱》的 UC「优汐无限1」在真机测试中仍返回占位文件，播放器提供官方分享入口。其余网盘的验证也只覆盖已实测的线路。\n\n构建提交 `b512f1d459a8dd8d7aa7c42d7acb0027a4ddc6d9`。\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-lite-v0.5.12",
+      "name": "Marco Movie Android Lite 0.5.12",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T17:22:38Z",
+      "body": "# Marco Movie Android Lite 0.5.12\n\n发布日期：2026-12-03。应用版本 `0.5.12`（版本代码 `62`）；专为 Android 4.0+（API 14+）老旧电视、机顶盒与老手机打造的超轻量单 DEX 独立版本（包名 `com.pilipala.marcomovie.lite`，可与正式版共存）。\n\n## 更新内容\n\n- **多协议全类型片源兼容引擎重构（解决旧版多数社区源无法解析与播放）**：\n  - 新增统一片源调度层 `LiteSourceEngine`，完整打通 **CSP（`type=3` / `csp_`）多形态蜘蛛源**（`LiteCspEngine` + 18 项 API 14 安全宿主兼容层与 `LiteLocalProxy` 本地回环代理）、**T4 远端 JSON 网关源**（`LiteT4Engine`）、**声明式规则源**（`LiteDeclarativeEngine`，原生支持 AppV2 / XBPQ / XYQ / AList / WebDAV 挂载目录）及 **网页嗅探兜底引擎**（`LiteWebSniffer`）；\n  - 加固 `LiteCatalog` 与 `LiteMediaProxy`：支持 PNG 伪装切片 `0x47` TS 同步字节剥离、短路由表、HEAD 探测修复、无扩展名/多 URI/BOM/Gzip M3U8 清单解析与跨域凭证剥离，显著提升各类社区源首帧起播成功率。\n- **正式版核心观影特性全面下放（保持 API 14 单 DEX 轻量体积）**：\n  - **双样式播放 HUD 与拟物矢量规格徽章**：新增 `LiteSpecBadgeView`（4K / HDR / 杜比视界 / 杜比全景声 / 声道 / 音轨规格）与双风格播放控制栏切换；\n  - **透明沉浸式直播快捷频道栏与 EPG 节目单**：新增 `LiteLiveDrawer`（无方框透明悬浮频道抽屉，遥控器菜单键一键呼出）、`LiteLiveEpg`（频道名称下方实时展示近期节目单与台标），以及退回频道列表时焦点自动驻留上次播放频道；\n  - **观影辅助与片源管理下放**：新增多订阅源与 AList / WebDAV 挂载管理界面、一键源连通性检测（`LiteSourceHealth`）、自动/定时/上限/手动缓存清理（`LiteCacheManager`）、剧集片头片尾跳过（`LiteSkipStore`）、倍速播放、外挂字幕解析（`LiteSubtitleEngine`）、弹幕叠加渲染（`LiteDanmakuView`）、播放失败智能切源恢复，以及升级版手机端扫码配置管理后台（`ConfigServer`）。\n\n## 包信息与构建记录\n\n- **安装包**：`MarcoMovie-0.5.12-android-lite.apk`（`1811616` B；兼容别名 `MarcoMovie-0.5.12-lite.apk`），包名 `com.pilipala.marcomovie.lite`，`compile_api: 14` / `min_api: 14`，`armeabi-v7a` 单 DEX（`14334/65536`，占比 `21.9%`）。\n- **APK SHA-256**：`b4ee02d6a6d4aaa9753672ed5d0b5cfa43f7814ae66de0d243a4030f791d4a56`。\n- **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`（`v1/v2/v3` 签名，支持保留数据直接覆盖升级既有 Lite 版本）。\n- **验证范围**：已通过 API 14 `bootclasspath` 与 `D8 --min-api 14` 单 DEX 编译、`298/298` 项 Lite JVM 回归、`8/8` 项 TLS 能力校验、`20/20` 项三端片源一致性测试、`2981` 文件公开合规守卫与 README 版本对齐校验，并完成小米电视 Android 9（`MiTV-ASTP0`）实机冷启动、片源加载、详情、双 HUD 播放、直播透明频道栏与返回聚焦零崩溃抽检；物理 Android 4.x 老旧电视/机顶盒硬解仍建议按设备实测反馈。\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-tv-v0.6.13",
+      "name": "Marco Movie Android 电视 / 盒子 0.6.13",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-01",
+      "published_at": "2026-12-01T12:24:46Z",
+      "body": "## Android 电视 / 盒子 0.6.13（110）\n\n- 修复部分玩偶哥哥线路在网盘中心确认同步后，播放仍要求重新登录的问题。\n- 修复退出网盘账号时，嵌套配置可能留下旧凭据的问题。网盘中心用“已配置”标记本地凭据状态。\r\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-tv-v0.6.12",
+      "name": "Marco Movie Android 电视 / 盒子 0.6.12",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-01",
+      "published_at": "2026-12-01T03:47:01Z",
+      "body": "## Android TV / 盒子 0.6.12（109）\n\n- 触摸电视可以点按画面呼出播放控制，点返回进入播放详情，首页大海报支持横滑切换。\n- 提高首页大海报区域，继续观看与热门内容下移。可见卡片会主动加载，缺图时按片名尝试补查竖版。\n- 播放返回详情时将退出与收藏固定在顶部安全区域，沿用详情页的边距。\n- 换线路弹窗按名称宽度在两到四列之间调整。\n- 修复共用网盘配置的嵌套登录字段与部分旧式 Cookie 文件映射，保留同步确认。",
+      "ipas": []
+    },
+    {
+      "tag": "android-tv-v0.6.11",
+      "name": "Marco Movie Android 电视 / 盒子 0.6.11",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-01",
+      "published_at": "2026-12-01T02:10:50Z",
+      "body": "## Android TV / 盒子 0.6.11（108）\n\n- 优化首页与详情的背景图加载。有横图缓存时先显示缓存，待 TMDB 高清横图就绪后更新。电视记住上次可用的 TMDB 地址，低内存设备优先请求尺寸合适的横图。\n- 修复已确认的网盘同步在片源配置重载后失效的问题。扩展引擎重新读取当前有效凭据，兼容不同线路的网盘别名、嵌套 Cookie 字段及脚本存储，保留同步前的确认和账号隔离。\n- 已在小米 Android 9 电视覆盖升级，验证真实 TMDB 请求和有缓存时的首图速度。特殊插件自有登录流程仍需具体线路核对。",
+      "ipas": []
+    },
+    {
+      "tag": "android-tv-v0.6.10",
+      "name": "Marco Movie Android 电视 / 盒子 0.6.10",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-30",
+      "published_at": "2026-11-30T17:02:36Z",
+      "body": "## Android TV / 盒子 0.6.10（107）\n\n- 直播按订阅组织自带频道，也可进入全部订阅。遥控器可直接切换订阅，播放时的右上角显示 LIVE。\n- 首页主视觉和详情背景优先选择 TMDB 高清横图，保留原有横版剧照兜底。内容卡片使用竖版海报。在「设置 → 外观与遥控 → TMDB 高清横版海报」可用手机扫码填写凭据。\n- 搜索联想词即时驱动结果，键盘获得更大的按键，焦点进入结果时面板收起。新增一键全量核验，根据响应与重复情况筛选参与全局搜索的来源，可复测或恢复。\n- 修复部分扩展初始化、配置导入和电视遥控交互问题。\n\n适用于 Android 6.0 及以上的 32 位 ARM 电视或盒子。\r\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-mobile-v0.7.9",
+      "name": "Marco Movie Android 手机 / 平板 0.7.9",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-30",
+      "published_at": "2026-11-30T08:17:09Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.7.9\n\n适用于 Android 6 及以上的手机和平板，版本代码为 109。\n\n- 「我的」支持设置头像和昵称，集中显示观影历史、收藏、追剧日历、下载、云盘和云同步。追剧日历可在线刷新本周排期，设置中可配置 TMDB 资料。\n- 详情页小窗播放时，上层保留播放器，下方显示海报。圆角详情面板由底部展开，可上下拖动，悬浮剧名随面板上移；选集、介绍和下载都在面板内。\n- 支持播放已登录个人网盘里的文件，改进网盘线路别名匹配。需要跨订阅共享账号时，可在云盘中心选择同步到已添加的订阅源。\n- 哔哩哔哩合集支持从当前片源进入登录流程，再重试原集。公开内容可先试看，带官方分集链接的条目也能去 B 站官网登录观看。\n- 全屏播放可分别设置左、中、右区域的双击和长按操作。显示播放控件时，字幕移至进度条上方。弹幕搜索可过滤文件名里的集号、清晰度等干扰词。\n- 改进多视轨选择和详情页资源匹配，减少等待慢源的时间。画质选项取决于片源提供的实际视频轨道。\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-mobile-v0.7.10",
+      "name": "Marco Movie Android 手机 / 平板 0.7.10",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-30",
+      "published_at": "2026-11-30T08:59:21Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.7.10\n\n适用于 Android 6 及以上的手机和平板，版本代码为 110。已安装 0.7.9 的用户可直接覆盖升级。\n\n- 在「设置 → TMDB 个人 API」可填写、更换或移除自己的 API Key 或 API Read Access Token，用于获取影片资料。密钥保存在本机。\n- 在「设置 → 外观与导航 → 隐藏 Dock 入口」可从「发现、直播、我的、设置」中隐藏一项。默认全部显示，搜索始终保留。\n- 隐藏一项后，横向 Dock 可选「3+1 分离搜索」或「四栏一体（含搜索）」。隐藏「设置」后，点「我的」右上角的设置图标即可恢复。\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-tv-v0.6.9",
+      "name": "Marco Movie Android 电视 / 盒子 0.6.9",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-29",
+      "published_at": "2026-11-29T08:50:12Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.6.9\r\n\r\n发布版本：0.6.9（版本代码 106）。此更新仅适用于 Android 电视 / 盒子版。\r\n\r\n- 修复不同订阅使用同一家网盘的不同账号时，自动同步可能覆盖原有登录的问题。启动、切换订阅和扫码登录不再自动把一个账号同步到所有片源。\r\n- 「同步到全部源」仍可手动使用，操作前会提示可能覆盖原有登录，默认焦点为「取消」。\r\n- 已被旧版覆盖的登录不会自动恢复，需要在受影响的订阅中重新登录。\r\n\n## 校验\n\n正式电视 APK：\n\n- 大小：56968842 bytes\n- SHA-256：51f922b5ee8b08f85e22a998e72a9cd4f4b3e1f2ffe1a2cbd720804ad1a728ea\n- 构建提交：51f25e765d203a93c8237c03d84786a2bbba7e11\n- 已通过两个模拟账号的隔离回归、101 项更新/显示和版本隔离检查、Android 6 回调字节码检查、正式原签名与 APK 对齐检查。未在用户电视上验证实际升级。\n\r\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-tv-v0.6.8",
+      "name": "Marco Movie Android 电视 / 盒子 0.6.8",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-29",
+      "published_at": "2026-11-29T03:51:11Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.6.8\n\n发布日期：2026-11-29。应用版本 `0.6.8`（版本代码 `105`）；最低 Android 6 / API 23（`armeabi-v7a`）。\n\n## 本次更新\n\n- **全界面统一弹簧平滑聚焦动效、聚焦音效与搜索引擎焦点/遮挡修复**：\n  - 将 `TvFocusFrame` 与 `FocusMotion` 物理弹簧浮起/滑动焦点动效统一应用于首页、导航栏、设置页、历史记录及搜索键盘，消除移动生硬感并支持聚焦音效开关与调节（`TvFocusSound`）；\n  - 取消搜索页输入按钮异常抖动，修复联想词展示区上方留白过大与收起再展开输入框后右侧线路名称卡片遮挡输入框的问题。\n- **10 大网盘一级卡片配置中心、全源凭据同步与 1:1 正方形扫码弹窗**：\n  - `AccountPanel` 统一并列展示夸克、UC、百度、阿里、115、光鸭（PikPak）、迅雷、天翼、移动、123 共 10 大网盘一级入口，下线并清理冗余「更多网盘」二级 picker 及旧版嵌套列表页；\n  - 新增 `NetdiskCookieSync`，扫码登录后自动将网盘 Cookie/Token 同步写入当前全部有效订阅蜘蛛源并修复「光鸭」误识别；\n  - 将 `NetdiskQrBubble` 与 `PluginDialogStyler` 扫码弹窗收紧为四边等距极简 1:1 正方形二维码卡片。\n- **彻底消除浅色海报背景菱形纹与封面沉浸式海报平滑切换**：\n  - `ImmersivePoster`（`decodeHeroPreviewBytes` / `decodeWideBytes` / `decodePortraitHdBytes`）全面改用 32 位 `Bitmap.Config.ARGB_8888` 并移除 `composeFeatheredHeroBitmap` 与 `HomeAmbient`（`320×180`）中的 `Paint.DITHER_FLAG`，在 `MainActivity.onCreate` 声明 `PixelFormat.RGBA_8888`；新增高调浅色海报亮度感知压暗（`estimateHeroHighKeyFactor`）与氛围光亮区收敛，消除高明度海报上的 Bayer/FRC 菱形网格伪影；\n  - `HomeScreen` 新增 `HeroCoverImageView` 与 `HeroCrossfadeDrawable`（基于 `PorterDuff.Mode.ADD` 线性恒等式实现 280ms 零闪暗交叉过渡），同步移除竖版缓存直接填充宽框的逻辑并对左右邻卡预热 `HERO_FEATHERED_CACHE`。\n- **首页「未完待续」双卡直达续播与全站专题/片库直达详情页**：\n  - 在「近期热剧」左侧并排新增 **「未完待续」** 专题，展示最近最多 2 条观看记录与进度条，点击经由 `CatalogScreen.resumeHistoryPlaybackDirect` 直达对应集数与断点全屏续播（并保护 `miniMode` 与播放器返回栈回到首页原卡位）；\n  - `MainActivity.openListing` 与 `TvDetailHost` 统一拦截 `msearch:` 及纯推荐源卡片，首页专题栏与片库剧集点击及第 3 阶段扩展跨源自动匹配均直接在 `TvV17DetailScreen` 内完成，不再跳入全局搜索页。\n\n## 安装与校验\n\n- **正式包名**：`com.pilipala.marcomovie`（TV edition，`minSdk 23` / `targetSdk 28`；同字节兼容别名 `MarcoMovie-0.6.8-preview.apk`）。\n- **TV APK SHA-256**：`MarcoMovie-0.6.8-android-tv.apk`（`56968842` B）— `4c9bd7ab86fe8944211afa939560a3c347a092363da2a3d82a8bef5304b126dd`。\n- **APK v4 签名文件**：`MarcoMovie-0.6.8-android-tv.apk.idsig`（`452006` B）— `600461d02cddd440f0f854ba91eff198f6941eb3b625cbcaa334acfc5cf9cf82`。\n- **对应源码包 SHA-256**：`MarcoMovie-android-tv-v0.6.8-source.zip`（`23529230` B）— `e95d8574661",
+      "ipas": []
+    },
+    {
+      "tag": "android-mobile-v0.7.8",
+      "name": "Marco Movie Android 手机 / 平板 0.7.8",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-29",
+      "published_at": "2026-11-29T00:43:42Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.7.8\n\n发布日期：2026-11-29。应用版本 `0.7.8`（版本代码 `108`）；最低 Android 6 / API 23（双架构 `armeabi-v7a` + 16 KB 页面对齐 `arm64-v8a`）。\n\n## 本次更新\n\n- **修复 Android 16（384 MB 堆上限机型）多源/多仓并发下的底层 `SIGABRT` 闪退与 Tombstone 诊断截断**：\n  - `NativePythonEngine` 与 `android_runner.py` 改为共享 4 线程有界工作池（2 MB 栈守护线程）与按操作分级的执行超时（12s / 15s / 30s），统一配置 `socket.setdefaulttimeout(12.0)`、`requests.Session.request` 默认超时 `(8.0, 12.0)` 与线程局部连接池复用（避免频繁重建 OpenSSL `X509_STORE`），并实现 `_SPIDERS` 24 实例 LRU 回收；\n  - `python_bridge.c` 与 `quickjs_deadline.c` 移除多线程初始化期 `setenv()` 竞争（改由 Python `configure_runtime` 注入路径），补齐全部 JNI `ExceptionCheck` / `ExceptionClear` 与 4 MB / 8 MB 传输上限守卫；\n  - `NativePythonEngine` 将解压后的 `lib-dynload/*.so` 硬化为只读（兼容 Android 16 W^X 动态加载与符号回溯），并在 `build_android_mobile.py` 剔除冗余 `lib*_chaquopy.so` 桩库以免干扰第三方 JAR 插件；\n  - `SourceController` 新增跨仓异构外置 `spider.jar` 原生库隔离与访问序 LRU 引擎缓存淘汰（结合 `MobileSearchPage` 低内存钩子与 384 MB 堆并发上限收敛），防止多仓全搜期间 Native 内存膨胀；\n  - `CrashReportStore` 新增零依赖 Android 12–16 AOSP `tombstone.proto` 解析器与规范化崩溃帧指纹，优先输出 `Signal`、完整脱敏 `AbortMessage`、`Cause` 与按 `crashingTid` 定位的崩溃线程栈，避免同类信号碰撞为同一指纹。\n- **播放页字幕调整与弹幕设置全面重构**：\n  - `PlaybackControls` 与 `MobileBottomSheet` 将字幕控制台重构为紧凑居中卡片，限制安全高度与卡片宽度防止超出屏幕边界；\n  - `MobilePlayerOverlay` 与 `Prefs` 放宽四角 HUD 信息浮窗偏移范围，支持实机全屏拖拽并贴合屏幕顶部/边缘至 `(0, 0)`；\n  - `DanmuSettingsPanel`、`DanmuSegmentCache` 与 `DanmakuView` 固定弹幕弹窗顶部标题栏防止滚动内容遮挡，并将行数（`1–14`）、字体大小（`10sp–30sp`）、移动速度（`0.50x–2.00x`）与不透明度（`0%–100%`）改为线性无极滑轨调节。\n- **搜索页多仓同步搜索与左右双栏网格**：\n  - `MobileSearchPage` 与 `Cms` 支持在搜索界面勾选多个子仓库同步搜索以及一键全搜，并默认开启左侧线路筛选栏 + 右侧 `2–4` 列自适应海报网格（`DEFAULT_SEARCH_SIDEBAR = true`）。\n- **首页、多仓小卡片、片源气泡菜单与二级设置收纳**：\n  - `MobileHomePage` 约束顶栏超长站源名称最大宽度并省略号截断，防止超出屏幕右侧边界；\n  - `MobileHomeSections` 将首页专题显示开关升级为胶囊风格并支持长按拖拽排序；\n  - `SourcePicker` 将多仓订阅管理改造为双列紧凑小卡片视图；点击片源线路 `...` 改为就地弹出轻量锚定气泡，保持母弹窗驻留且父子返回层级清晰一对一，全面清理手机端旧液态玻璃弹窗回退残留；\n  - `MobileSettingsScreen` 对二级设置页面重新分组归纳，将低频进阶明细收纳进可折叠分组同时保留全部设置检索入口。\n\n## 安装与校验\n\n- **正式包名**：`com.pilipala.marcomovie`（Mobile edition，`minSdk 23` / `targetS",
+      "ipas": []
+    },
+    {
+      "tag": "windows-v0.7.5",
+      "name": "Marco Movie Windows x64 0.7.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-28",
+      "published_at": "2026-11-28T02:35:53Z",
+      "body": "# Marco Movie Windows x64 0.7.5\n\n发布日期：2026-11-28。应用版本 `0.7.5`（构建号 `82`）；支持 Windows 10 / 11（x64 安装版与绿色便携版）。\n\n## 核心更新\n\n- **桌面端 WebDAV 局域网扫码直绑**：Windows 端「云同步」支持生成带 `marco-bind-box-v1`（HMAC-SHA256 CTR + Encrypt-then-MAC）加密通道的局域网绑定二维码；Android / 鸿蒙移动端扫码即可将 WebDAV 服务器与加密凭据一键推送至桌面端，免除手工在电脑输入或反复复制配置。\n- **Emby / Jellyfin HTTP 8096 与 4K DirectPlay 连接修复**：连接面板默认采用 `HTTP + 8096` 并支持 HTTPS 切换与选填端口/路径/名称，兼容裸域名与 `/web/` 完整网址粘贴；登录自动回退 `/emby` 与根路径 `/`、补齐标准 `X-Emby-Authorization` 头与 TLS 握手无凭据明确诊断；`PlaybackInfo` 放行 4K HEVC / AV1 与多音轨 DirectPlay。\n\n## 构建与验证说明\n\n- **精确构建提交**：`a9d5c8cb2bc5c083dc82639c3cbf7026c01882db`\n- **商业代码签名说明**：Windows 安装包与可执行文件暂未购买商业 EV 代码签名，若系统 SmartScreen 提示请核对 `.sha256` 校验和并与官方 GitHub Release 资产对照。\n\n## 包信息与校验\n\n- **安装版（Inno Setup）**：`MarcoMovie-0.7.5-windows-x64-setup.exe`（`72515651` B，兼容别名 `MarcoMovie-0.7.5-windows-setup.exe`），SHA-256：`afbafe63d229ff449a380feca4545fe56c8177526488c52a5cf471862f2fe189`\n- **便携版（Portable ZIP）**：`MarcoMovie-0.7.5-windows-x64-portable.zip`（`103938323` B，兼容别名 `MarcoMovie-0.7.5-windows-x64.zip`），SHA-256：`c757ce175441300cea7997986031c233254b136b02e90e2758f595813c7e5f24`\n- **对应源码包**：`MarcoMovie-windows-v0.7.5-source.zip`（`23432930` B），SHA-256：`0ba85fc57fb21012705b04d2b6e153b4e7f7d58090617b3ecbc51d96535440e0`\n",
+      "ipas": []
+    },
+    {
+      "tag": "macos-v0.6.2",
+      "name": "Marco Movie macOS 0.6.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-28",
+      "published_at": "2026-11-28T03:19:36Z",
+      "body": "# Marco Movie macOS 0.6.2\n\n发布日期：2026-11-28。应用版本 `0.6.2`（构建号 `74`）；Apple Silicon & Intel 通用包（`.app` ZIP）。\n\n## 核心更新\n\n- **macOS 专项流畅度、4K 臻彩与桌面体验升级**：\n  - 合入 `CVDisplayLink` 屏幕刷新率自适应视频同步机制，改善高刷 Mac 播控平滑度；\n  - 完善 4K / 臻彩分类识别与高画质网盘选集体验，新增起播阶段与网速遥测及有界下一集预缓冲；\n  - 完善 Finder 本地 `.json`/`.zip` 配置导入、后台无感订阅刷新与多显示器窗口尺寸记忆。\n- **桌面端 WebDAV 局域网扫码直绑**：macOS「云同步」新增局域网加密二维码生成，手机扫码即可快速推送或同步 WebDAV 配置与凭据。\n- **Emby / Jellyfin 连接表单与 HTTP 8096 兼容修复**：连接弹窗默认 `HTTP + 8096` 并支持 HTTPS 切换、选填端口/路径/名称、裸域名直填与 `/emby` → `/` 根路径自动回退，补齐 `X-Emby-Authorization` 头与 TLS 握手无凭据引导，默认启用 4K DirectPlay。\n\n## 构建与说明\n\n- **精确构建提交**：`4475ca1b22acefa3a282bbe0ce25186601f0d995`\n- **公证说明**：发布包采用 ad-hoc 签名未做 Apple 公证，首次运行如遇系统拦截请右键点击应用「打开」或核对官方 `.sha256` 校验和。\n\n## 包文件校验\n\n- `MarcoMovie-0.6.2-macos-desktop.zip`（`137098074` B），SHA-256：`bee810d5b7a02fdca92c84a75022e0a2235fcc11e30974c6ec99fe74f28c19ff`\n- `MarcoMovie-0.6.2-macos.zip`（`137098074` B），SHA-256：`bee810d5b7a02fdca92c84a75022e0a2235fcc11e30974c6ec99fe74f28c19ff`\n- 对应源码包：`MarcoMovie-macos-v0.6.2-source.zip`（`23463045` B），SHA-256：`fe035c386a0618c30026239fd9ee5f8c41842c043a46ee739cb3313071b51c5a`\n",
+      "ipas": []
+    },
+    {
+      "tag": "ios-v0.7.12",
+      "name": "Marco Movie iOS / iPadOS 0.7.12",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-28",
+      "published_at": "2026-11-28T02:33:11Z",
+      "body": "# Marco Movie iOS / iPadOS 0.7.12 (build 105)\n\n> 仅包含 `iOS / iPadOS` 独立版本变更；Android 手机、Android 电视、Android Lite、Windows、macOS、Apple TV 与 HarmonyOS NEXT 保持各自独立发布节奏。\n\n## 本版更新内容\n\n1. **结构化 Emby 媒体库连接、编辑与协议 / 4K STRM 兼容升级**\n   - 重构 iOS `连接 Emby 媒体库` 与 `订阅管理 → 编辑 Emby` 表单：支持填写自定义**名称**、**是否允许云端同步**开关（关闭后凭据与订阅严格保留在本机）、**HTTPS** 开关（默认 `HTTP / 8096`，开启 `HTTPS` 自动切换 `443` 并按需展开「忽略证书校验」）、**服务器地址**（支持裸域名/IP 及粘贴完整 URL 自动识别协议/端口/路径）、**路径（选填）**、**端口号**、**用户名**与支持明文/密文切换的**密码**输入框（保留未裁剪密码与空密码登录，并支持「仅修改名称与云端同步状态时免密续验」）。\n   - 强化 `EmbyLibrary` 协议兼容：支持 `/emby` 遇到 `HTTP 404 / 405` 时自动回退裸根路径 `/` 并跨重启持久化；处理同源及 HTTP→HTTPS 重定向；补充标准 `X-Emby-Authorization` 与客户端 `User-Agent`；对 HTTPS 连 HTTP 端口的 TLS 握手失败提供中文探测指引；`PlaybackInfo` 放行 `EnableDirectPlay`（HEVC / H.265 / AV1 / 多音轨）及跨源 `.strm` HTTP 直链安全隔离播放；接入多端 WebDAV / 局域网 `emby_accounts` 双向同步（本地备份仍零凭据泄漏）。\n2. **局域网扫码一键绑定 WebDAV（`marco-bind-box-v1`）**\n   - 合入跨端 LAN 扫码直绑 WebDAV 重构与原生 iOS `AVCaptureSession` 二维码扫描视图（含相册/剪贴板兜底及 `NSCameraUsageDescription`），支持扫码或粘贴配对链接端到端加密互换 WebDAV 配置并立即双向合并历史、收藏与订阅。\n3. **AI 观影实验室口令本机钥匙串持久保存**\n   - 解锁后的 `MMAILAB1` 口令持久保存至本机 Keychain，关闭并重启应用后自动恢复解锁状态，无需重复输入。\n4. **Codex 模型列表净化与 HTTP 400 容错**\n   - 从模型目录中过滤无法在 Codex 订阅通道使用的内置/后缀模型，仅展示已验证可用模型，并在遭遇模型下线导致 `HTTP 400` 时自动自愈回退可用主模型。\n5. **AI 联网搜索并匹配在线弹幕**\n   - 新增 `AiDanmuMatcher`，利用 AI 提取剧名、别名、季集与年份后在线检索匹配 B 站 / 弹弹play 弹幕源并注入 `DanmuSegmentCache` 分段缓存，支持随进度拖动与偏移即时渲染。\n\n## 云端双包构建与自动化验证\n\n- GitHub Actions `Build Multiplatform`（[`46095499184`](https://github.com/Pilipala9919/MarcoMovie/actions/runs/46095499184) · 提交 [`89098494`](https://github.com/Pilipala9919/MarcoMovie/commit/890984945a754fc0a5be5b0c7475cb2c8b149eb2)，发布仓库主线合入 Android 端非 Flutter 补丁至 [`66f17867`](https://github.com/Pilipala9919/MarcoMovie/commit/66f178674c52e7baf20ad4881a3d508ca8ab8ed5)）：\n  - 前置公开守卫与一致性检查（[`140825777452`](https://github.com/Pilipala9919/MarcoMovie/actions/runs/46095499184/job/140825777452)）：`check_public_content.py`（`2888` 个追踪文件零告警）、`sync_readme_versions.py --check`、跨端脚本/Python 打包测试及 `79` 项三端一致性测试全部通过。\n  - 主包 ",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.7.12-ios-iphone-ipad-unsigned.ipa",
+          "size": 69843367,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.12/MarcoMovie-0.7.12-ios-iphone-ipad-unsigned.ipa",
+          "id": 802907499,
+          "updated_at": "2026-11-28T02:33:10Z",
+          "digest": "sha256:0f6a79c3b7881aa5eb06ad27cfe6dff91031bffe5e1a9fbca852e13166c2bc13",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.7.12-ios-unsigned.ipa",
+          "size": 69843367,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.12/MarcoMovie-0.7.12-ios-unsigned.ipa",
+          "id": 802907486,
+          "updated_at": "2026-11-28T02:33:09Z",
+          "digest": "sha256:0f6a79c3b7881aa5eb06ad27cfe6dff91031bffe5e1a9fbca852e13166c2bc13",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.7.12-ios14-unsigned.ipa",
+          "size": 69842541,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.12/MarcoMovie-0.7.12-ios14-unsigned.ipa",
+          "id": 802907485,
+          "updated_at": "2026-11-28T02:33:10Z",
+          "digest": "sha256:c48d74299d3630c8ed88acd0613acc57bb11f44534895c8c234846f94dfd46c5",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "harmonyos-v0.1.3",
+      "name": "Marco Movie HarmonyOS NEXT 0.1.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-28",
+      "published_at": "2026-11-28T03:14:15Z",
+      "body": "# Marco Movie HarmonyOS NEXT 0.1.3\n\n发布日期：2026-11-28。应用版本 `0.1.3`（构建号 `1000004`）；最低 HarmonyOS NEXT API 12（通用未签名 `.hap`）。\n\n## 核心更新\n\n- **HarmonyOS NEXT 局域网扫码直绑 WebDAV**：同时覆盖触屏端扫码推/拉绑定与智慧屏大屏端展示 `marco-bind-box-v1` 加密二维码，实现鸿蒙设备与 Android / Windows / macOS / Apple TV 间快速安全绑定 WebDAV 与双向合并。\n- **Emby / Jellyfin HTTP 8096 与 4K DirectPlay 修复**：连接弹窗默认采用 `HTTP + 8096` 并支持 HTTPS 切换与裸域名直填，自动兼容 `/emby` 与根路径 `/` 回退、标准 `X-Emby-Authorization` 头、TLS 握手失败 HTTP 端口明确引导及 DirectPlay 放行。\n\n## 安装与校验说明\n\n- **精确构建提交**：`4475ca1b22acefa3a282bbe0ce25186601f0d995`\n- **安装方式**：未签名通用 `.hap`，安装前需使用 DevEco Studio 自动签名或 `hap-sign-tool` 签名后安装；因缺少物理鸿蒙真机，实机冷启动与播放表现仍待反馈。\n\n## 包文件校验\n\n- `MarcoMovie-0.1.3-harmonyos-universal.hap`（`54626398` B），SHA-256：`95efa6160b691557a4812f21ffbf27a5a49382525b698e0367709687f69d9477`\n- `MarcoMovie-0.1.3-harmonyos.hap`（`54626398` B），SHA-256：`95efa6160b691557a4812f21ffbf27a5a49382525b698e0367709687f69d9477`\n- 对应源码包：`MarcoMovie-harmonyos-v0.1.3-source.zip`（`23489437` B），SHA-256：`afc3ab1bfc8bd27c61959fbf37e52f2e1581356bf1ef59cb689298f43470de3e`\n",
+      "ipas": []
+    },
+    {
+      "tag": "appletv-v0.1.3",
+      "name": "Marco Movie Apple TV 0.1.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-28",
+      "published_at": "2026-11-28T03:13:41Z",
+      "body": "# Marco Movie Apple TV 0.1.3\n\n发布日期：2026-11-28。应用版本 `0.1.3`（构建号 `4`）；最低系统要求 `tvOS 16.0`（未签名 `.ipa`）。\n\n## 核心更新\n\n- **客厅 WebDAV 局域网扫码直绑**：在 Apple TV 端引入 `WebdavBindCrypto`（AES/HMAC `marco-bind-box-v1`）与 `/bind` 端点；客厅大屏展示局域网二维码后，使用移动设备扫码即可直接将 WebDAV 地址、账号与加密密码安全同步至 Apple TV 并触发合并。\n- **同步合入近期 tvOS 稳定性与体验改进**：包含大屏播放 HUD 操控优化、6 路流式网盘 Range 代理、焦点恢复与弹幕稳定性增强。\n\n## 安装与校验说明\n\n- **精确构建提交**：`4475ca1b22acefa3a282bbe0ce25186601f0d995`\n- **安装方式**：未签名 `.ipa`（`MarcoMovie-0.1.3-tvos-appletv-unsigned.ipa` 及兼容别名 `MarcoMovie-0.1.3-appletv-unsigned.ipa`），可通过 Xcode 或自签工具部署，未真机验证全部商业片源。\n\n## 包文件校验\n\n- `MarcoMovie-0.1.3-tvos-appletv-unsigned.ipa`（`3451700` B），SHA-256：`07cd22222f2701e6a8a3e4d42c5cc7c8a8c90544cc2e0b18ece83816a969d110`\n- `MarcoMovie-0.1.3-appletv-unsigned.ipa`（`3451700` B），SHA-256：`07cd22222f2701e6a8a3e4d42c5cc7c8a8c90544cc2e0b18ece83816a969d110`\n- 对应源码包：`MarcoMovie-appletv-v0.1.3-source.zip`（`23476241` B），SHA-256：`91eb56bdabbc4e1119304c78b7e60756e684cb47c580fc73769269aafb49055c`\n",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.1.3-appletv-unsigned.ipa",
+          "size": 3451700,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/appletv-v0.1.3/MarcoMovie-0.1.3-appletv-unsigned.ipa",
+          "id": 803016203,
+          "updated_at": "2026-11-28T03:13:34Z",
+          "digest": "sha256:07cd22222f2701e6a8a3e4d42c5cc7c8a8c90544cc2e0b18ece83816a969d110",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.1.3-tvos-appletv-unsigned.ipa",
+          "size": 3451700,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/appletv-v0.1.3/MarcoMovie-0.1.3-tvos-appletv-unsigned.ipa",
+          "id": 803016210,
+          "updated_at": "2026-11-28T03:13:34Z",
+          "digest": "sha256:07cd22222f2701e6a8a3e4d42c5cc7c8a8c90544cc2e0b18ece83816a969d110",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "android-tv-v0.6.7",
+      "name": "Marco Movie Android 电视 / 盒子 0.6.7",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-28",
+      "published_at": "2026-11-28T13:11:58Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.6.7\n\n发布日期：2026-11-28。应用版本 `0.6.7`（版本代码 `104`）；最低 Android 6 / API 23（`armeabi-v7a`）。\n\n## 本次更新\n\n- **修复 Android 6.0 (API 23) 等老电视进入详情页/首页偶发 `libRScpp.so` 崩溃**：\n  - 新增 `UiCompat.safeShadowRadius` 与 `UiCompat.setShadowLayer(TextView, ...)`，在 API 23 及以下自动禁用 `TextView` RenderScript 阴影模糊并在 API 24+ 将模糊半径安全钳制在 `25px` 以内，全面替换 `DetailScreen`、`HomeDock`、`HomeScreen`、`MiniDetails`、`MobileDetailScreen`、`PlayerChrome` 与 `TvV17DetailScreen` 中的裸调用。\n- **修复电视端倍速播放卡顿与本地代理拉流限速 ~1 MB/s**：\n  - `DecoderRenderersFactory` 新增 `resolveTvCodecOperatingRate` / `getCodecOperatingRateV23` 声明倍速硬件解码工况率；`MoviePlayer` 在倍速范围 `[0.25x, 4.0x]` 且非 `1.0x` 时自动退出 `tunnelingEnabled` 隧道模式；`MpvPlayer` 启用 `framedrop=vo`、`audio-pitch-correction=yes` 与 `af=scaletempo`；\n  - 重构 `MediaDiskCache` 与 `HlsStreamProxy` 为复用 `OkHttp` 连接池的单连接 64 KiB 连续流式直传与异步有界缓存落盘（`MAX_PENDING_BLOCKS = 24`、`RequestScope` 即时取消），`LocalProxy` 开启 `TCP_NODELAY` 与 256 KiB 发送缓冲区。\n- **修复海信 9655 等机型播放 4K/蓝光原盘 `SystemPlayer` `-38` 崩溃与无法回退**：\n  - `SystemPlayer` 为 `getTrackInfo`、`getSelectedTrack`、`selectTrack`、`deselectTrack`、`getAudioSessionId` 与 `setPlaybackParams` 全面增加原生 `RuntimeException` 防护；\n  - `MoviePlayer.isSystemPlayerUnsupportedContainer` 识别 `.iso` / `.bdmv` / `.m2ts` / `.mpls` 蓝光原盘容器，`PlaybackController` 对上述容器跳过系统播放器并在 `SystemPlayer.onError` 时通过 `_systemErrorFallback` 自动单次无缝切换内置解码内核。\n- **修复电视端坚果云 WebDAV 同步报 `HTTP 409 读取失败` 与非 ASCII 路径编码问题**：\n  - `CloudSync` 在首次 `GET` 返回 `409` 时先递归创建父目录并重试（不存在视为空库继续同步合并），并通过 `toAsciiRequestUrl` 对中文及空格路径做 ASCII 百分号归一化编码。\n- **修复蜘蛛「网页配置」手机扫码被拒绝、电视自开手机配置网页与横向 Cookie 输入框无法扫码**：\n  - 新增限时（15 分钟）且严格仅限局域网私有网段、仅放行 `/proxy` 非脚本/非媒体配置路由的 `TvLanConfigBridge`（保持 `LocalProxy` 严格绑定 `127.0.0.1` 不变）；\n  - 拦截电视端自身通过 `ACTION_VIEW` 或结构化 `webview` / `url` / 本地 `qrcode` 响应打开 `:9978..9999/proxy` 的动作，改由 `MainActivity.showLanProxyConfigQr` + `TvQrInputHelper.showLanConfigQrDialog` 在电视端直接展示局域网扫码配置弹窗；\n  - 放开 `PluginDialogStyler` 横向行内的 `EditText` 限制，并在 `TvQrInputHelper.attachToExistingPluginEditText` 中为横向 Co",
+      "ipas": []
+    },
+    {
+      "tag": "android-tv-v0.6.6",
+      "name": "Marco Movie Android 电视 / 盒子 0.6.6",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-28",
+      "published_at": "2026-11-28T09:20:44Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.6.6\n\n发布日期：2026-11-28。应用版本 `0.6.6`（版本代码 `103`）；最低 Android 6 / API 23（32 位 `armeabi-v7a`）。本版本合入 `0.6.5` 首页背景防菱形纹修复，并新增大屏弹窗对齐与聚合盘搜源历史记录直连续播修复。\n\n## 本次更新\n\n- **修复「选线路与选集」等电视端弹窗卡片未对齐与边缘留白不均问题**：\n  - `MainActivity.row()` 与 `DanmuSettingsPanel` 全部横向行布局显式关闭 `baselineAligned`，消除混合单行/多行文本卡片基准线导致的阶梯错位。\n  - `DetailScreen` 引入同步测量等高行容器 `EqualHeightEpisodeRow`，在首轮 `measure` 即把同排剧集卡对齐至一致高度，并对齐 `AppDialog` 标题/底部按钮、线路头部与选集网格左右外边距（`col == 0` / 末列归零）。\n  - 统一 `TvDetailHost.showEpisodesDialog`、`SourcePicker` 页脚网格及 `TvDanmuSearchDialog` 搜索框与按钮高度（`42dp`），消除右侧额外缩进。\n- **修复「聚剧|四盘」等聚合盘搜源历史记录重开失效需重搜的问题**：\n  - `Cms.Site.isNetdiskSite()` 识别 `聚剧` / `四盘` / `csp_S_zps`；`TvDetailHost` 在遇到 `\"0\"` / `\"1\"` 占位 `vod_id`、无可用线路或详情失效时，先自动以净化标题（`HistoryResumeMatcher.cleanSearchTitle`）执行同站静默重匹配（优先于跨源跳转），就地绑定并迁移历史条目键至新版可用片源，保留断点「继续播放」位置。\n- **合入 0.6.5 电视端背景菱形纹修复（`ARGB_8888`）**：\n  - 保留 `HomeAmbient.acquireTvScratchBitmap()` 32 位 `ARGB_8888` 柔光渐变双缓冲，消除低色深缩放至 1080p 电视大屏时产生的菱形棋盘抖动纹。\n- **统一全局搜索结果卡片样式与筛选标签展示**：\n  - 将「全部」与各来源下的网盘/聚合源（如「聚剧|四盘」、夸克/网盘源）搜索结果统一为一致的 `2:3` 竖版海报卡片与等宽列布局，消除宽窄混排与右侧留白缺口，并在副标题中精简日期与画质标签且不再截断「全部」计数胶囊。\n- **修复电视端播放页右上角进度与时间开关不生效问题**：\n  - `PlayerChrome.shouldShowTvTopRightHud` 与 `updatePlaybackHud()` 不再因电视 HDR/杜比视界 `SurfaceView` 的底栏隐藏节流逻辑而连带隐藏右上角 HUD；使用 `Gravity.TOP | Gravity.RIGHT`、`bringToFront()` 与动态字号/边距刷新；在「更多」菜单切换开关时即时刷新并自动收起控制栏以便立刻看到右上角进度与时间生效。\n- **剧集智能刮削保留清晰度、HDR/杜比与容量大小并清理嵌套网盘文件夹后缀**：\n  - `TvSeriesScraper` 新增 `extractEpisodeSpecSummary()` / `extractEpisodeSizeTag()`，自动从原文件名提炼 `8K`/`4K`/`2K`/`1080P`/`720P`、`杜比`/`HDR10+`/`HDR`/`原盘`/`高码`/`60帧` 及 `GB`/`MB` 容量大小并在选集网格与播控选集弹窗中保留显示（如 `第01集 · 4K · 杜比 · 3.2GB`），同时剥离嵌套 `【...【...】...】` 目录后缀与连续点号 clutter。\n- **修复扩展源配置中心网盘登录弹窗右侧越界裁切及遥控器无法点击问题**：\n  - `PluginDialogStyler` 接管蜘蛛自定义非扫码 `PopupWindow` / 子面板窗口，放宽 `FLAG_NOT_FOCUSABLE`、接管返回键关闭与首次默认聚焦；识别同音网盘名（夸夸/优汐/摆渡/迅蕾/光雅/115/天意）与状态胶囊（`未登录`/`已登录` 等），规范横向行与可点击 `TextView` 边界与焦点态，彻底消除右侧白胶囊被弹窗边界切半且遥控器无法选点的问题。\n- **彻底修复小米电视 3s 等 Android 6.0.1（API 23）设备选剧进入后闪退问题**：\n  - 将 `android-tv/dependenci",
+      "ipas": []
+    },
+    {
+      "tag": "android-tv-v0.6.5",
+      "name": "Marco Movie Android 电视 / 盒子 0.6.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-28",
+      "published_at": "2026-11-28T04:00:34Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.6.5\n\n发布日期：2026-11-28。应用版本 `0.6.5`（版本代码 `102`）；最低 Android 6 / API 23（32 位 `armeabi-v7a`）。本次为电视端背景视觉专项修复版本，彻底消除 `0.6.4` 大屏动态柔光背景出现的菱形噪点纹，并完整保留 `0.6.4` 全部功能与稳定性改进。\n\n## 本次修复\n\n- **修复电视端首页背景出现菱形网格纹问题**：将 `HomeAmbient.acquireTvScratchBitmap()` 缓存位图色彩格式由 16 位 `Bitmap.Config.RGB_565` 恢复为 32 位 `Bitmap.Config.ARGB_8888`（保留双缓冲复用与绘图前底色擦除，消除有序抖动矩阵在 `192×108` 放大至 `1920×1080` 大屏时的菱形棋盘纹），恢复细腻平滑的影院柔光渐变背景。\n\n## 包信息与实机验证\n\n- **正式安装包**：`MarcoMovie-0.6.5-android-tv.apk`（`56936646` B；兼容别名 `MarcoMovie-0.6.5-preview.apk`），包名 `com.pilipala.marcomovie`\n- **APK SHA-256**：`ca077300759218e262aa4fe46425ca83019d10c72b1b367c6f5834145fef011d`\n- **对应源码包**：`MarcoMovie-android-tv-v0.6.5-source.zip`（`23509378` B），SHA-256：`e1d85c51df2bb8e4f07ebb951549f3b904329baa59756bf6c8d57d895161bc90`\n- **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`（覆盖安装无损保留本地配置、收藏与观看记录）\n- **精确构建提交**：`79d63024ce6fedd872b6748b9de208ad08d81c2f`\n- **实机验证**：已在小米电视 Android 9（`MiTV-ASTP0`，`armeabi-v7a`）完成保留配置从 `0.6.4` 无损覆盖升级至 `0.6.5`（`versionCode: 102`）、冷启动拉起（零崩溃）及实机首页截屏对比确认首页柔光渐变背景已彻底消除菱形纹。\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-tv-v0.6.4",
+      "name": "Marco Movie Android 电视 / 盒子 0.6.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-28",
+      "published_at": "2026-11-28T02:30:32Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.6.4\n\n发布日期：2026-11-28。应用版本 `0.6.4`（版本代码 `101`）；最低 Android 6 / API 23（32 位 `armeabi-v7a`）。本次重点优化大屏流畅度、剧集海报加载、多仓与脚本源兼容性、盘搜与弹幕体验，并上线全端 WebDAV 局域网扫码直绑与 Emby HTTP/4K 直连修复。\n\n## 核心更新\n\n- **大屏流畅度与海报加载优化**：\n  - 优化首页与全局搜索并发调度、超时预算与大图海报切换防抖，消除快速切换片名时的海报滞后切换问题；\n  - 完善高画质 / 臻彩分类剧集海报的防盗链请求头、重定向与图片格式兼容，减少海报加载失败；\n  - 新增播放器 `45 分钟` 定时关闭预设、工具栏开关与右上角实时倒计时悬浮胶囊，到期自动安全停止并退出。\n- **多仓线路、脚本兼容与剧集刮削加固**：\n  - 修复多仓导入时部分子仓线路与自定义分组丢失问题（合并站点容量提升至 `2500`、批次上限提升至 `64`）；\n  - 增强常见 JS / Python / CatVod 模块及本地代理兼容性；\n  - 优化剧集刮削分词并保留年份标题线索，降低无关续作/衍生片误匹配概率。\n- **盘搜与弹幕四项专项修复**：\n  - **手动搜索匹配弹幕**：针对网盘加长文件名，播放菜单新增「手动搜索匹配弹幕」双栏选集弹窗并按剧集记忆绑定；\n  - **盘搜网盘宽卡片展示**：搜索网盘结果以宽卡片完整显示文件名与 `4K` / `HDR` / 高码率规格标签；\n  - **同词二次搜索修复**：修复搜索同一影片一次后二次触发盘搜返回空结果的问题；\n  - **历史记录重开修复**：修复盘搜影片从历史记录再次进入提示「原源已失效」问题，支持自动刷新详情接口地址重试。\n- **局域网扫码直绑 WebDAV & Emby 连接修复**：\n  - 「我的 → 云同步 → 局域网扫码绑定」支持 `marco-bind-box-v1` 端到端加密通道，手机扫码即可将 WebDAV 配置安全推送至电视并同步触发云合并；\n  - Emby 连接表单默认切换为 `HTTP（8096）` 并支持 HTTPS 切换与裸域名输入，登录支持 `/emby` 与根路径 `/` 自动回退、标准 `X-Emby-Authorization` 头与 `PlaybackInfo` 4K/多音轨 DirectPlay。\n\n## 包信息与构建记录\n\n- **正式安装包**：`MarcoMovie-0.6.4-android-tv.apk`（`56936646` B；兼容别名 `MarcoMovie-0.6.4-preview.apk`）\n- **APK SHA-256**：`d04df3eba20e728176bd79af3693d63b6e94ddc672a829d3e181f334e513dd3b`\n- **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`\n- **精确构建提交**：`a9d5c8cb2bc5c083dc82639c3cbf7026c01882db`\n- **自动化验证**：已通过 `check_public_content.py`（2885 文件）、`format_java --check`、`run_api23_callback_checks.py`（945 应用类）、`run_guard_checks.py`（170 项）及 Android TV 全套纯 JVM 回归。已在小米电视 Android 9（MiTV-ASTP0，`armeabi-v7a`）完成从 `0.6.3` 保留本地配置/收藏无损覆盖安装至 `0.6.4`（`versionCode: 101`）与冷启动拉起验收（零崩溃）；全功能长片及更多品牌电视实机验收仍待继续覆盖。\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-mobile-v0.7.7",
+      "name": "Marco Movie Android 手机 / 平板 0.7.7",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-28",
+      "published_at": "2026-11-28T12:30:41Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.7.7\n\n发布日期：2026-11-28。应用版本 `0.7.7`（版本代码 `107`）；最低 Android 6 / API 23（双架构 `armeabi-v7a` + 16 KB 页面对齐 `arm64-v8a`）。\n\n## 本次更新\n\n- **修复平板与手机关闭首页「沉浸式巨幅海报」后顶栏悬空遮挡与滚动跳位问题**：\n  - `MobileHomePage.computeFloatingHeaderTranslationY` 在关闭沉浸式海报时让顶部品牌/站源栏 `floatingTopBar` 随 `scrollY` `1:1` 平滑上移收起并设为透明无背景、离屏后隐藏，彻底避免悬浮顶栏遮挡滚动后的海报卡片；\n  - 同步修正无沉浸式海报时首组精选模块（`firstUnderHero`）顶距、拦截滚动容器子项抢焦点（`FOCUS_BLOCK_DESCENDANTS`）并在异步刷新后保持原滚动位置 `savedScrollY`。\n- **修复本地代理直链与 HLS 拉流网速卡在 ~1 MB/s 导致大体积视频卡顿问题**：\n  - 重构 `MediaDiskCache` 与 `HlsStreamProxy`：将直链逐块（256 KiB）串行新建短连接请求与同步阻塞写盘改造为复用 `MoviePlayer.mediaHttpClient()` 连接池的单连接连续流式直传（64 KiB 分片边读边下发）、有界异步写盘与异步容量裁剪，并在播放器切换/寻址关闭流时通过 `RequestScope` 即时取消上游请求；\n  - `LocalProxy` 本地回环套接字开启 `TCP_NODELAY` 并配置 256 KiB 发送缓冲区，消除小分片回传延迟与本地吞吐瓶颈。\n- **修复剧集详情页部分海报模糊、未拉取到高清封面问题**：\n  - `MobileDetailScreen` 在 `PosterHookImageView` 中新增分辨率单调门控 `shouldAcceptPosterBitmap` 与 `applyPosterBitmap(bm, isHd)`，防止异步晚到的低清缩略图覆盖已渲染的高清海报；\n  - `ImageLoader.upgradePosterUrl(..., detail=true)` 扩展腾讯（`puui.qpic.cn`）、爱奇艺（`pic*.iqiyipic.com`）、芒果 TV（`*.hitv.com`）等 CDN 原图尺寸升格规则，并在 `fetchPosterBytesWithFallback` 增加 `.webp` / `.jpg` 与豆瓣镜像（`img9` / `img1`）回退；\n  - 抽取 `SeasonParser.stripSeriesEditionSuffix` 剥离「第X季 / 沪语版 / 未删减版」等版本后缀进行基准剧名二次回退，放宽多季年份差容忍度（`diff <= 6`），移除 Rexxar 过早截断并补充百科竖图兜底，合理下调竖版高清分辨率门槛（`360×500`）。\n\n## 安装与校验\n\n- **正式包名**：`com.pilipala.marcomovie`（Mobile edition，`minSdk 23` / `targetSdk 28`；同字节兼容别名 `MarcoMovie-0.7.7-mobile.apk`）。\n- **Mobile APK SHA-256**：`MarcoMovie-0.7.7-android-mobile.apk`（`101052884` B）— `bce1f467e7b38050ac3773d2d358a32c99b686fad91dce7ba3c0aa9ec95755ef`。\n- **APK v4 签名文件**：`MarcoMovie-0.7.7-android-mobile.apk.idsig`（`804262` B）— `cf7fa6838fade4dbfecd1df8945946afdf1cc368cfab08d901ccef6c4d387067`。\n- **对应源码包 SHA-256**：`MarcoMovie-android-mobile-v0.7.7-source.zip`（`23549144` B）— `430cecd2dd606f2b654d13114344ae5919b745dc72529831646a204475c19356`。\n- **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`。\n- **精确构建提交与校验**",
+      "ipas": []
+    },
+    {
+      "tag": "android-mobile-v0.7.6",
+      "name": "Marco Movie Android 手机 / 平板 0.7.6",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-28",
+      "published_at": "2026-11-28T09:22:45Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.7.6\n\n发布日期：2026-11-28。应用版本 `0.7.6`（版本代码 `106`）；最低 Android 6 / API 23（双架构 `armeabi-v7a` + `arm64-v8a`）。\n\n## 本次更新\n\n- **新增折叠屏半折悬停 HUD 与画面上下分离模式（自动开启）**：\n  - 新增 `FoldableTabletopController`，兼容 Jetpack WindowManager FoldingFeature 与铰链传感器多层级识别，在横向折叠半折悬停姿态下自动进入悬停分屏模式（`[68°, 142°]` 切入 / `[55°, 155°]` 迟滞退出，防角度抖动误触），展开或合盖自动还原。\n  - 上半屏严格承载视频画面、弹幕、字幕与轻触闪现顶栏；下半屏转为 `#FF0A0C10` 哑光暗色常驻触控台，提供返回 `<`、锁屏、弹幕开关、倍速、音效、双行线路/分辨率胶囊、选集、字幕、更多、全宽进度条与时间戳、左下播放/暂停及右下下一集。\n  - 支持在设置与播放器「更多」面板随时开关 `折叠半折悬停分离模式`（`Prefs.FOLDABLE_TABLETOP_SPLIT_HUD`）。\n- **彻底修复多仓全局搜索大量线路显示「未完成」问题**：\n  - 将 `MobileSearchPage` 固定 6 线程搜索池升级为与电视端一致的优先级双通道 `SearchCoordinator`：HTTP / Emby / Alist 通道与插件爬虫通道隔离调度，原生插件通道上限提升至 16 线程、`400+` 多仓场景自动按来源数扩容全局会话超时预算（最高 `360s`），阻塞超时池不再饿死后续健康来源（411 源压测实现 `0 未完成`）。\n- **整合结构化 Emby、局域网投屏中继、右上角状态定位、HUD 按钮自定义与 WebDAV 修复**：\n  - 保留 `0.7.5` 结构化 Emby 连接与编辑、局域网投屏媒体中继 `LanCastMediaRelay`、横屏弹幕面板间距修复、播放页右上角状态定位（5 档停靠与微调）、底栏与快捷按钮自由排序及 WebDAV 云同步修复，同时修复「聚剧|四盘」等聚合盘搜源历史直连续播与搜索词匹配。\n\n## 安装与校验\n\n- **正式包名**：`com.pilipala.marcomovie`（Mobile edition，`minSdk 23` / `targetSdk 35`）。\n- **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`。\n- 说明：最终构建提交哈希、APK 与源码包 SHA-256 校验值见对应 GitHub Release 发布页及 [platform-releases.md](../platform-releases.md)。\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-mobile-v0.7.5",
+      "name": "Marco Movie Android 手机 / 平板 0.7.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-28",
+      "published_at": "2026-11-28T06:48:21Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.7.5\n\n发布日期：2026-11-28。应用版本 `0.7.5`（版本代码 `105`）；最低 Android 6 / API 23（`arm64-v8a` + 16 KB 页面对齐 `armeabi-v7a` / `arm64-v8a` 双架构原生库）。\n\n## 核心更新\n\n- **修复安卓手机端本地代理 / 受限流 / 本地文件无法投屏问题**：新增按单次投屏会话随机 32 位令牌隔离的局域网 HTTP 中继 `LanCastMediaRelay` 与 `DlnaCastClient.prepareCastTarget`，使回环代理流（`127.0.0.1`）、带 `Cookie` / `Referer` / `Authorization` / 自定义 `User-Agent` 的远程流以及本地 `file:/` 离线视频与 HLS 分片均可直接投屏到同一局域网电视 / 盒子，并在停止投屏、退出播放或进入隐私空间时即时吊销会话；公网直链继续保持免中继直推。\n- **播放页状态信息（右上角 HUD）位置支持手动调整**：支持在设置页与播放页「更多 -> 状态信息显示位置」选择 5 档停靠预设（右上/左上/顶部居中/右下/左下）、X/Y 坐标偏移滑条、16:9 实时预览及播放画面直接拖动定位（松手自动吸附最近边角并保留安全区边距）。\n- **播放页 HUD 按钮支持自定义添减与排序**：新增 `MobilePlayerHudButtons` 统一编辑器（支持播放页「更多 -> 自定义播放页 HUD 按钮」与设置页 `自定义播放器按钮顺序`），支持底栏 17 项功能按钮自由添减与排序，以及顶部/左侧 5 项快捷按钮独立显隐控制。\n- **修复云同步 `WebDAV 读取失败 (HTTP 409)` 与中文路径编码问题**：`CloudSync.syncWebdav()` 在 `GET` 收到 `HTTP 409` 时自动通过 `MKCOL` 补建缺失父目录并重试读取；`openConnection()` 对非 ASCII / 中文 WebDAV 路径执行标准 URI ASCII 编码。\n- **承接 0.7.5 聚合盘搜续播、Emby 结构化表单与横屏弹幕修复**：支持「聚剧|四盘」/ `csp_S_zps` 占位 `\"0\"`/`\"1\"` ID 防护与静默重搜原地迁移、Emby `HTTP / 8096` 与 `.strm` DirectPlay、以及横屏弹幕设置弹窗贴顶对齐与对比度修复。\n\n## 包信息与构建记录\n\n- **正式安装包**：`MarcoMovie-0.7.5-android-mobile.apk`（`101036500` B；兼容别名 `MarcoMovie-0.7.5-mobile.apk`，含 `.idsig` v4 签名块）\n- **APK SHA-256**：`b6c20804919791c7298448d7e48a85f220a7638a569028da8c2694b8ea86e39b`\n- **APK v4 签名文件**：`MarcoMovie-0.7.5-android-mobile.apk.idsig`（`804262` B）— `5a98640a6c3b54dd0cc065f1368a860c8827d4287030d8cfd98734f1e9906bba`\n- **对应源码包**：`MarcoMovie-android-mobile-v0.7.5-source.zip`（`23512621` B）— `c75b15ff5e5cc79a2f05a08637926aa599eb4b6396837a4ebab2c33bd868be51`\n- **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`\n- **精确构建提交**：`0c1077cf3c2d09af11364c69febe7b960b38e81f`（`git_dirty: false`）\n- **自动化验证**：已通过双架构官方正式签名打包与 16 KB 对齐校验、`check_public_content.py`（`2907` 文件）、`format_java --check`（`647` 文件）、`sync_readme_versions --check`、`run_api23_callback_checks.py`（`1020` 应用类）、`run_cast_search_picker_checks.py`（`51` 项）、`run_mobile_ui_r",
+      "ipas": []
+    },
+    {
+      "tag": "android-mobile-v0.7.4",
+      "name": "Marco Movie Android 手机 / 平板 0.7.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-28",
+      "published_at": "2026-11-28T02:31:58Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.7.4\n\n发布日期：2026-11-28。应用版本 `0.7.4`（版本代码 `104`）；最低 Android 6 / API 23（`arm64-v8a` + `armeabi-v7a` 双架构）。\n\n## 核心更新\n\n- **手机端一键扫码绑定电视 / 桌面 WebDAV**：应用内相机扫码（支持相册选图与剪贴板兜底）支持 `marco-bind-box-v1` 端到端加密绑定协议，可将手机已配置的 WebDAV 服务器、账号、加密密码与同步选项加密推送至电视端、桌面端或 Apple TV，并支持从对方反向拉取配置后立即双向同步。\n- **Emby / Jellyfin HTTP 8096 与直连兼容性修复**：连接弹窗协议默认设为 `HTTP（8096）` 并支持 HTTPS 切换、选填端口/路径/名称与裸域名直填（自动清洗 `/web/` 后缀）；登录增加 `/emby` 与根路径 `/` 自动回退、标准 `X-Emby-Authorization` 请求头与 TLS 握手失败无凭据探测明确引导；`PlaybackInfo` 默认放行 4K HEVC / AV1 与多音轨 DirectPlay。\n\n## 包信息与构建记录\n\n- **正式安装包**：`MarcoMovie-0.7.4-android-mobile.apk`（`100995540` B；兼容别名 `MarcoMovie-0.7.4-mobile.apk`，含 `.idsig` v4 签名块）\n- **APK SHA-256**：`47201cfc2243927b33d6a7656f24c4879122957dc49388b9bd661467e15d2100`\n- **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`\n- **精确构建提交**：`a9d5c8cb2bc5c083dc82639c3cbf7026c01882db`\n- **自动化验证**：已通过双架构官方正式签名打包与 16 KB 对齐校验、`run_api23_callback_checks.py`（1008 应用类）、`run_guard_checks.py`、`run_secure_storage_checks.py` 与手机端 Emby / 云同步 / 弹幕回归。物理设备升级实测仍待后续补齐。\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-lite-v0.5.11",
+      "name": "Marco Movie Android Lite 0.5.11",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-28",
+      "published_at": "2026-11-28T02:32:07Z",
+      "body": "# Marco Movie Android Lite 0.5.11\n\n发布日期：2026-11-28。应用版本 `0.5.11`（版本代码 `61`）；最低 Android 4.0 / API 14 单 DEX 超轻量版（包名 `com.pilipala.marcomovie.lite`）。\n\n## 核心更新\n\n- **Emby / Jellyfin 连接兼容性全面修复**：连接界面新增 `HTTP / HTTPS` 协议开关（默认 `HTTP`、端口默认 `8096`）与选填端口/路径输入，支持直接填写裸域名或粘贴 `/web/` 地址；登录自动兼容 `/emby` 与根路径 `/` 回退及 HTTP → HTTPS 安全重定向，TLS 握手失败时在无凭据前提下主动探测给出清晰 HTTP 端口切换指引，并放行 DirectPlay。\n\n## 包信息与构建记录\n\n- **正式安装包**：`MarcoMovie-0.5.11-android-lite.apk`（`1328288` B；兼容别名 `MarcoMovie-0.5.11-lite.apk`）\n- **APK SHA-256**：`3a4c3a3e1910ac3d498ca807cb42ca890d91a852c4bda255a5b205112bceee5f`\n- **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`\n- **精确构建提交**：`a9d5c8cb2bc5c083dc82639c3cbf7026c01882db`\n- **自动化验证**：已通过 API 14 单 DEX 构建与官方正式签名验证、`280` 项 JVM 回归、`8` 项 TLS 检查与 `20/20` 三端源一致性测试。实体 Android 4.x 电视盒实机播放仍待实测。\n",
+      "ipas": []
+    },
+    {
+      "tag": "ios-v0.7.11",
+      "name": "Marco Movie iOS / iPadOS 0.7.11",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-27",
+      "published_at": "2026-11-27T13:24:03Z",
+      "body": "# Marco Movie iOS / iPadOS 0.7.11\n\n发布日期：2026-11-27。应用版本 `0.7.11`（构建号 `104`），继续提供**双包并行构建与 App 内自动分流更新**：主包基于 Xcode `26.6`（`iphoneos26.5` SDK，支持原生 iOS 26 / 27 Liquid Glass，`MinimumOSVersion = 15.0`），同步产出面向 iOS / iPadOS `14.0+` 设备的独立兼容包（Xcode `16.4` / `iphoneos18.5` SDK，`MinimumOSVersion = 14.0`）。本次版本全面回应实机反馈并经五轮独立安全与稳定性复审打磨：新增可手动拖拽排序的默认网盘来源优先级、覆盖升级后必弹通知与首屏海报冷启动提速、4K 杜比视界偏绿慢放修复与三内核协同切换、播放 HUD 自定义按钮排序与右侧专属 AI 助手气泡入口、实时字幕翻译显示与三态字幕抑制保护、电影单片防误识别为多集、新版落地 AI 观影能力与用量/余额/订阅额度详情，以及隐私空间全链路隔离与离线来源身份加固。\n\n## 更新内容\n\n- **默认网盘来源优先级可手动编辑排序、更新必弹与首页首屏海报提速**：\n  - **默认网盘来源优先级编辑器**：将原有仅点击轮换的「切换盘序」升级为可自由调整顺位的默认网盘来源设置页，支持手动拖拽排序、上下移与启用/停用网盘，并将优选策略稳定同步至详情与选源链路。\n  - **更新后必弹通知修复**：修复覆盖升级后因版本判定条件导致未弹出「更新后欢迎提示」的问题，确保每次版本升级后首次进入正常弹窗（保留隐私空间静默与首次安装声明去重）。\n  - **首页首屏海报加载提速与预热**：优化冷启动首屏及可见区海报调度与磁盘/内存命中策略，显著缩短进入首页后的首屏出图等待与大片空白时间。\n- **4K 杜比视界（Dolby Vision）播放偏绿慢放修复与三内核协同治理**：\n  - **4K 杜比资源适配与色调映射**：针对 iOS 上 4K 杜比视界资源播放偏绿与卡顿慢放问题，优化播放内核路由与色彩色调映射参数，并完善 `AVPlayer`、`MPV` 与 `MDK` 三内核切换时的实例释放、画幅恢复及断点续播衔接。\n  - **推荐换线跨路精准续播**：当旧线路失效时，先跨全部可播线路检索唯一稳定媒体标识再按完整季集或唯一名称回退，避免在同名不同影片上错误续播进度。\n- **播放页 HUD 全面升级、自定义工具栏与专属 AI 助手入口**：\n  - **自定义工具栏按钮顺序与显隐**：播放页底栏默认收敛为高频操作（选集、线路、倍速、弹幕/字幕、画面、播放器、音轨、片头片尾、更多），支持自定义增删与排序；默认关闭弹幕避免首次进播遮挡画面。\n  - **加高「更多」原生气泡菜单与右侧对称 AI 助手按钮**：提升原生「更多」气泡面板纵向高度，默认直接展示 `4` 项常用设置；在播放页右侧新增与锁定按钮对称的专属「AI 助手」按钮，以原生气泡菜单形态展开实用 AI 功能（私密空间与私密离线回放自动隐藏）。\n  - **电影多资源防误识别为多集**：优化电影类条目的线路与选集分组逻辑，不同画质/来源版本不再错误拆分成多集剧集。\n- **AI 观影实验室重塑、实时字幕翻译修复与用量/余额/额度统计**：\n  - **AI 字幕翻译实机显示修复与三态字幕轨道保护**：修复实时 AI 字幕翻译与外挂字幕叠加在实机无显示的问题；升级 `AVPlayer` 原生字幕轨道三态识别（`text` / `bitmap` / `unknown`），未知或图像字幕轨道保持原生渲染不误隐，外挂 SRT 覆盖与画中画（PiP）互不冲突。\n  - **精简低效功能并升级实用观影 AI 能力**：移除实机易幻觉或实用性偏低的旧功能，聚焦精准字幕翻译、选集/片名净化、多源优选、片库心情策展与脱敏排障等高落地能力。\n  - **AI 用量统计详情、API 余额与订阅账号额度展示**：新增可点入查看明细的 AI 用量统计页；支持个人 API 服务余额查询（在服务商提供对应接口时展示）与订阅账号的 5 小时窗口及周额度展示；完善订阅账号完整模型目录拉取（含双目录兜底与分页聚合）并按服务与凭据隔离缓存模型目录，避免跨服务发送错误模型 ID。\n- **隐私空间隔离、授权实时复核与离线下载归属加固（五轮独立复审收口）**：\n  - **私密会话与口令门禁硬隔离**：私密模式下隐藏全部 Dock / 设置 / 播放页 AI 入口；模型拉取、余额查询、订阅额度、OAuth 令牌刷新、重定向跳数及推理出站前均实时复核隐私状态、签名口令及对应权限，切换服务/账号或锁定私密空间后在途迟到响应",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.7.11-ios-iphone-ipad-unsigned.ipa",
+          "size": 69755387,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.11/MarcoMovie-0.7.11-ios-iphone-ipad-unsigned.ipa",
+          "id": 800574683,
+          "updated_at": "2026-11-27T13:23:56Z",
+          "digest": "sha256:abc548633b25cc1e1457f729ca79ecbbb8ddcce974be4bd70d71b4875f92b1ce",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.7.11-ios-unsigned.ipa",
+          "size": 69755387,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.11/MarcoMovie-0.7.11-ios-unsigned.ipa",
+          "id": 800574663,
+          "updated_at": "2026-11-27T13:23:59Z",
+          "digest": "sha256:abc548633b25cc1e1457f729ca79ecbbb8ddcce974be4bd70d71b4875f92b1ce",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.7.11-ios14-unsigned.ipa",
+          "size": 69753186,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.11/MarcoMovie-0.7.11-ios14-unsigned.ipa",
+          "id": 800574664,
+          "updated_at": "2026-11-27T13:23:57Z",
+          "digest": "sha256:38a97338c1f4b81f28e5b9c3e3470f8aacf25fd90b83b7ba8d38912b15f198be",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "ios-v0.7.10",
+      "name": "Marco Movie iOS / iPadOS 0.7.10",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-27",
+      "published_at": "2026-11-27T01:10:07Z",
+      "body": "# Marco Movie iOS / iPadOS 0.7.10\n\n发布日期：2026-11-27。应用版本 `0.7.10`（构建号 `103`），继续提供**双包并行构建与 App 内自动分流更新**：主包基于 Xcode `26.6`（`iphoneos26.5` SDK，支持原生 iOS 26 / 27 Liquid Glass，`MinimumOSVersion = 15.0`），同步产出面向 iOS / iPadOS `14.0+` 设备的独立兼容包（Xcode `16.4` / `iphoneos18.5` SDK，`MinimumOSVersion = 14.0`）。本次版本落地与 Windows / Android 移动端完全统一的三端 `MMAILAB1` Ed25519 离线口令门禁与「AI 观影实验室」五大核心场景及双鉴权接入、更新后首次启动防骗与自愿赞助弹窗、设置页「支持开发者」卡片、Dock 长按气泡朝上避让与快捷菜单扩充、播放 HUD 底栏收纳与加高「更多」面板、全新透明流光丝带开屏融接动画、iPad 桌面图标冷启动黑屏修复，以及含中文路径的订阅源地址兼容解析。\n\n## 更新内容\n\n- **落地三端统一的 `MMAILAB1` Ed25519 离线口令门禁与「AI 观影实验室」五大核心场景**：\n  - **跨端通用 RFC 8032 Ed25519 纯离线口令门禁**：与 Windows、Android 移动端共用唯一正式验签公钥与 `marco-ai-lab-v1:` 域分隔协议，手机离线发码器签出的一枚三端通用口令可在三端直接解锁；完整支持 `plat` 多平台组合（如 `all`、`ios,android`、`ios,windows`）、`shared`、`exp_oauth`、`min_vc` 与过期自动重锁（`nowSec > exp`），本机仅持久化已签名口令原文且每次启动重新离线验签。未解锁默认态仅在「设置 → 通用」展示单行收口入口「AI 观影实验室（内测中 · 输入口令开启）」，隐藏所有未解锁 AI 入口并在 `AiService` 层硬性拦截绕过；口令弹窗支持剪贴板自动提取口令与跳转官方交流频道【Marco交流区】（`https://pd.qq.com/s/N45e3aaawv?b=9`），解锁后支持随时更换口令或退出内测重新锁定。\n  - **个人 API + 实验性订阅账号 PKCE 双鉴权与在线模型选择器**：支持标准 OpenAI 兼容（Chat Completions / Responses，自动适配 `o1` / `o3` / `o4` / `gpt-5` 推理模型参数）、Anthropic Messages 与 Google Gemini 协议，同时支持由 `exp_oauth` 口令权限管控的实验性 GPT 订阅账号 OAuth 2.0 PKCE 登录（本机回环回调与手动粘贴双通道，凭据仅存系统 Keychain），内置 `/models` 实时模型列表拉取与搜索选择，并修复设置子页滚动时顶栏文字重叠。\n  - **五大核心观影 AI 场景与自定义提示词技能**：上线「AI 字幕工坊」（外挂字幕双语精翻与双语时间轴校准）、「零剧透剧集伴侣」（严格按当前观看集数边界生成前情提要与人物关系卡）、「多源画质优选与网盘选集整理」（跨站点清晰度排序及网盘正片/花絮自动归类）、「今晚看什么 · 心情策展官」（仅在用户自有片库与收藏历史中按氛围推荐，严格拦截任何外部 URL 输出）与「智能排障医生」（脱敏网络/解码日志诊断建议），并支持自定义快捷提示词技能。\n- **新增每次更新后首次启动防骗与赞助弹窗及「关于与更新」支持卡片**：\n  - **更新后首次打开温和提示（`PostUpdateWelcomeDialog`）**：每次版本升级后首次进入应用展示一次，包含永久免费防售卖/「激活码」防骗提醒、认准唯一官网更新渠道（`marcotv.wlj9919.top`）及自愿赞助快捷入口（直达 `https://marcotv.wlj9919.top/movie/#donate`），隐私空间解锁态静默且与全新安装首次声明自动去重。\n  - **设置「关于与更新」支持开发者卡片**：新增克制真诚的支持说明卡片与直达官网捐赠区快捷按钮（无浏览器时自动复制链接提示）。\n- **优化底部 Dock 长按气泡朝上弹出并丰富四栏快捷操作菜单**：\n  - 修复 Flutter 液态玻璃 Dock 长按气泡向下遮挡 Dock 的问题，统一改为锚定在对应按钮正上方 `12pt` 向上弹出；\n  - 扩充四个标签页长按快捷菜单：`主页`（搜索影片、切换片源、刷新主页、回到顶部）、`直播`（导入",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.7.10-ios-iphone-ipad-unsigned.ipa",
+          "size": 69468545,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.10/MarcoMovie-0.7.10-ios-iphone-ipad-unsigned.ipa",
+          "id": 798396797,
+          "updated_at": "2026-11-27T01:10:05Z",
+          "digest": "sha256:ead1f601731a4d382d86846bfba49576469bc51d58af668ca0d18141e5eb2881",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.7.10-ios-unsigned.ipa",
+          "size": 69468545,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.10/MarcoMovie-0.7.10-ios-unsigned.ipa",
+          "id": 798396811,
+          "updated_at": "2026-11-27T01:10:05Z",
+          "digest": "sha256:ead1f601731a4d382d86846bfba49576469bc51d58af668ca0d18141e5eb2881",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.7.10-ios14-unsigned.ipa",
+          "size": 69467034,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.10/MarcoMovie-0.7.10-ios14-unsigned.ipa",
+          "id": 798396816,
+          "updated_at": "2026-11-27T01:10:05Z",
+          "digest": "sha256:03b015dca08e5953fd81c3ec9152c1f9dc195c63d13eecaa35825df66cf2481e",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "android-tv-v0.6.3",
+      "name": "Marco Movie Android 电视 / 盒子 0.6.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-27",
+      "published_at": "2026-11-27T12:02:14Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.6.3\n\n发布日期：2026-11-27。应用版本 `0.6.3`（版本代码 `100`）；最低 Android 6 / API 23（32 位 `armeabi-v7a`）。本次为 Android 电视 / 盒子端深度稳定性、搜索体验与遥控流畅度专项升级：重构 Apple TV 风格全局搜索与分页保焦预算引擎，优化历史页与 200 源切换弹窗帧率，修复受保护音轨解码回退、网盘过期链接续播与长压线程稳定性，并新增首次启动官方渠道提示与联系/反馈二维码入口。\n\n## 本次更新\n\n- **电视端 Apple TV 风格全局搜索升级、分页保焦与多源预算治理**：\n  - 全新发现/空态页展示「近期热搜剧目」与最近搜索记录；过滤纯空白、全角空格与不间断空格输入（零无效网络请求）；\n  - 精确/模糊分层匹配与无歧义「来源 + 影片」二元身份去重，修复含冒号源键（如 `film` 与 `film:hk`）跨源合并漏片与误回收；\n  - 区分首批展示上限与搜索总量上限，首页全无关时跨页取全不丢后续命中；在 24→36+ 分页展开、慢源结果迟到及 900 条满额预算回收时保持当前卡片焦点与滚动偏移稳定，详情页返回原卡片；\n  - 规范 1080p、720p 与 1.3× 字体缩放下的卡片元数据排版与单 View 海报渲染，搜索连续移焦帧耗显著收敛。\n- **遥控器历史页、200 源切换弹窗与海报墙流畅度优化**：\n  - 优化历史页冷/热打开与返回帧耗、预热网格渲染与多源海报加载调度；\n  - 优化 200 源切换弹窗列表快速定位、翻页及移焦响应，多源切换后稳定恢复首页焦点锚点与多源本地存储隔离。\n- **音频解码回退、网盘续播重解与长压稳定性修复**：\n  - 受保护/加密音轨按实际加密状态与渲染器能力保留可用平台解码器（避免 FFmpeg 软解拒收 DRM 导致无声），同时完整保留小米电视等设备明文 AC-3 / E-AC-3 软解与 AAC 原选路；\n  - 修复网盘代理播放链接过期（`HTTP 410`）后的自动重解续播，强化同线分季改名与季别移除守卫（不误跳扫码备用线路）；\n  - 治理高频切源/换集长压下的线程泄漏与慢请求堆积，消除 `pthread_create` OOM 风险。\n- **首次启动官方防伪声明与「联系与反馈作者 / 赞助支持」二维码入口**：\n  - 首次启动温和展示永久免费防伪声明与唯一官方地址（`marcotv.wlj9919.top`），设置页与更新页提供离线二维码直达官网交流群（`https://marcotv.wlj9919.top/movie/#group`）与自愿赞助页（`https://marcotv.wlj9919.top/movie/#donate`）。\n\n## 验证范围与实机证据\n\n- **精确构建提交与冻结补丁**：`9dda1053ce395082046baa78243aaf88ffce7bef`（纯 `android-tv/` 97 路径零漂移；公开内容守卫 2,788 文件与 README 版本校验全部通过）。\n- **小米电视 Android 9（MiTV-ASTP0，`armeabi-v7a`）同包隔离实机验收**：\n  - 搜索连续移焦 84 帧重算 `P95 = 23.238 ms`（`23,238,030 ns`）、最大 `25.173 ms`、`0` 帧 ≥50 ms，方向键 `14/14` 有效；\n  - 默认 `MoviePlayer` 真实音频输出链 `7/7` 条样片均确认非零 PCM 输出；\n  - 历史页冷/热打开与返回、200 源切换弹窗、网盘续播 6 场景、40 轮切源/换集长压（零 `pthread_create` OOM）及 4 组官方二维码解码均在同包实机验证通过。\n- **已知待测硬件与系统边界**：95 项路由清单中同包实测 9 项、沿用旧包实测证据 14 项、仍待实测 72 项；受现有物理设备条件限制，TCL 32 位 Android 11（192 MiB）、NVIDIA Shield、独立物理 720p 电视、实体手机扫码与系统 SAF 仍标记待测。\n\n## 安装与校验\n\n- **正式包名**：`com.pilipala.marcomovie`（TV edition，`minSdk 23` / `targetSdk 28`；保留同字节兼容别名 `MarcoMovie-0.6.3-preview.apk`）。\n- **TV APK SHA-256**：`MarcoMovie-0.6.3-android-tv.apk`（`56883398` B）— `68a08fcc4efd5d9",
+      "ipas": []
+    },
+    {
+      "tag": "android-mobile-v0.7.3",
+      "name": "Marco Movie Android 手机 / 平板 0.7.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-27",
+      "published_at": "2026-11-27T16:47:25Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.7.3\n\n发布日期：2026-11-28。应用版本 `0.7.3`（版本代码 `103`）；最低 Android 6 / API 23，完整提供 `armeabi-v7a` + 16 KB 页面对齐 `arm64-v8a` 双架构原生库。本次为 Android 手机 / 平板端综合功能升级与 17 轮独立复审稳定性加固版本。\n\n## 本次更新\n\n- **三端统一 `MMAILAB1` Ed25519 离线口令门禁「AI 观影实验室」**：\n  - 与 Windows / iOS 完全对齐同一套 RFC 8032 Ed25519 离线口令载荷规范（支持多平台组合、`shared`、`exp_oauth`、`min_vc` 与过期自动重锁）；未解锁时在设置页收敛隐藏明细能力并全链路拦截未授权推理请求，隐私空间硬性阻断。\n  - 支持自备 API Key（BYOK）与实验性 PKCE OAuth 双鉴权，同步配套离线 HTML 发码器（加密密钥库持久化与双库校验）。\n- **默认网盘优先级排序、个人媒体库、4K 拖动与四向可定制 Dock**：\n  - 新增可视化默认网盘优先级排序面板并自动作用于详情页默认播放线路；补齐个人网盘/媒体文件夹浏览、4K 拖动响应、Android 16 Media3 ABR 轨解析与自动弹幕同步开关一致性。\n  - 平板与折叠屏新增顶部 / 底部 / 左侧 / 右侧四向可定制悬浮 Dock，优化搜索、直播分栏与播放 HUD 交互。\n- **跨站精准续播、多端同步与 Windows 稳定标识互通**：\n  - 升级 `HistoryResumeMatcher` 优先核验集名/线路名/片名中的季集身份再应用同盘偏好；同站原盘消失（剧集与单集电影）或候选无法辨季时不再误换盘或串季，等待用户明确选择。\n  - 对齐 Dart / Java 路径与查询参数归一化规则（含空格、字面加号、编码路径与同名文件），实现正式 Windows `0.7.3+` ↔ Android 双向续播完整保留 `episodeMediaId` 并修复仅订阅同步无损合并。\n- **详情页手选同步、线路管理与离线缓存精准去重**：\n  - 竖屏直点剧集卡、后台分季迟到返回及置顶/移动/隐藏非当前线路后，按稳定 `lineId` 同步主按钮文案、目标与分页；隐藏当前手选线路后严格保持「等待重选」，打开离线缓存默认勾选 `0` 集。\n  - 详情页向离线缓存选择器传递确切剧集对象/媒体身份；`DownloadManager` 支持同名异源媒体指纹区分与旧 4 段任务键无损迁移，规范查询参数时对不同业务键排序、对同键多值保留原始次序，并识别剥离七牛私有链接配套 `e` + `token` 授权参数（同时保留无凭证 `e=1` / `e=2` 分集区分）。\n- **每次更新后官方防伪与自愿赞助提示**：\n  - 升级后首次正常启动温和展示一次永久免费防伪提醒、唯一官方更新渠道（`marcotv.wlj9919.top`）与自愿赞助入口，同步补齐作者腾讯视频号社媒标识。\n\n## 验证范围与硬件边界\n\n- **精确构建提交与复审闭环**：构建提交 `5abee50a7815b42c29291eb7fb3d1928b4556ff7`（`git_dirty: false`，`android-tv/`、`lite/`、`flutter/`、`macos/`、`shared/` 相对 `origin/main` 零改动），历经 17 轮独立复审（最终 P0 = 0、P1 = 0）。\n- **合并后构建与全量自动化复验**：\n  - `scripts/format_java.py --check --paths android-mobile`（`641` 个 Java 文件）、`scripts/sync_readme_versions.py --check`、`scripts/check_public_content.py`（`2837` 个追踪文件）全部通过；\n  - `run_mobile_codex_review_checks.py --verify-apk`（终版 APK DEX API 23 零禁用符号 + CPython `3.11.17-0` 双 ABI `stamp=3873e0f948966bc8` + `.idsig` v1/v2/v3/v4）、`run_mobile_detail_primary_button_checks.py`（`121` + `11` 真实队列回归）、`run_download_security_checks.py`、`run-query-audit.py",
+      "ipas": []
+    },
+    {
+      "tag": "windows-v0.7.4",
+      "name": "Marco Movie Windows x64 0.7.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-26",
+      "published_at": "2026-11-26T17:31:41Z",
+      "body": "# Marco Movie Windows 0.7.4\n\n发布日期：2026-11-27。应用版本 `0.7.4`（构建号 `81`）。本次 Windows x64 更新将 AI 实验室 Ed25519 离线签名口令验证体系与 Android 移动端、iOS 完全对齐为统一的跨端 `MMAILAB1` 协议，实现同一把 Ed25519 私钥签发的口令在 Windows / iOS / Android 移动端三端完全互通，同时完整承接 `0.7.3` 的更新后捐赠/防骗弹窗、竖屏「继续观看」海报墙与 AI 实验室一期全部能力。\n\n## 更新内容\n\n- **AI 实验室 Ed25519 离线口令升级为全端统一跨端协议（`AiLabPasscodeVerifier` / `AiLabPasscodeStore` / `WindowsAiLabPanel` / `scripts/sign_manifest.py`）**：\n  - 保持统一 RFC 8032 Ed25519 公钥（`1dbeaed851b873d7c327d30d718fca0ac1509ef5ac4061b9bd1aa90c841c6929`）与签名域（`marco-ai-lab-v1:`）不变，向后完全兼容旧版口令与已解锁 Windows 用户的本地解锁状态；\n  - 补齐统一跨端载荷字段解析：`shared`（频道通用 / 专属测试标识）、`exp_oauth`（实验性 OAuth 权限标识）、`min_vc`（可选最低构建号校验 `versionTooOld`）与可选随机 `n` nonce，并在 Windows AI 实验室已解锁状态栏同步展示「频道通用」与「实验 OAuth 权限」状态标签；\n  - 升级 `matchesPlatform(...)`：支持 `all`、`*`、空字符串，以及逗号/分号/斜杠/空白分隔的多平台组合列表（如 `windows,ios`、`android,windows`、`iphone;pc`）与跨端别名归一化（`android-mobile`/`mobile` → `android`、`win`/`pc` → `windows`、`iphone`/`ipad` → `ios`、`mac`/`osx` → `macos`）；\n  - `AiLabPasscodeStore` 与验签入口取消硬编码 `'windows'`，改为按实际运行平台自动识别（`Platform.isWindows` / `Platform.isIOS` / `Platform.isMacOS` / `Platform.isAndroid`）；\n  - 同步升级 `scripts/sign_manifest.py` 的 `issue-ai-lab-token` / `verify-ai-lab-token`（支持 `--plat`、`--shared`、`--exp-oauth`、`--min-vc` 与自动 6 位随机 nonce），与 Android 端发码工具及手机离线发码器产出的口令 100% 互通。\n\n## 包信息与构建记录\n\n- **Windows 64 位安装版（Inno Setup）**：`MarcoMovie-0.7.4-windows-x64-setup.exe`（`72279794` B，兼容别名 `MarcoMovie-0.7.4-windows-setup.exe`），SHA-256：`f47831bf3c7c2a980a8693b6b153845a234b8f53610b27dd724a4cc4c15b3a95`。\n- **Windows 64 位绿色便携版**：`MarcoMovie-0.7.4-windows-x64-portable.zip`（`103593109` B，兼容别名 `MarcoMovie-0.7.4-windows-x64.zip`），SHA-256：`2bc910b3522fa134eaed5ed100b45fa93f09c53626aa42069c0509207a2bd89b`。\n- **对应源码包**：`MarcoMovie-windows-v0.7.4-source.zip`（`22032602` B），SHA-256：`b484963ce8c1ee67c4f0d28289f7aafe248ba7ced2c8310d2fbbf62171f02150`。\n- **构建提交与 CI 记录**：主分支发布提交 `096ffab52200e580035b9b6e8fc184136240fbb0`（含跨端协议对齐提交 `d0335be6190c79e4a1dbeb72bcf10f8cdf4f6d4b`）。[Wi",
+      "ipas": []
+    },
+    {
+      "tag": "windows-v0.7.3",
+      "name": "Marco Movie Windows x64 0.7.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-26",
+      "published_at": "2026-11-26T16:19:05Z",
+      "body": "# Marco Movie Windows 0.7.3\n\n发布日期：2026-11-26。应用版本 `0.7.3`（构建号 `80`）。本次 Windows x64 桌面端更新上线每次更新后启动的官方渠道/防骗与捐赠支持弹窗、「继续观看」历史竖屏海报墙，以及采用全平台统一 Ed25519 离线签名口令解锁的 Windows 专属「AI 实验室」（一期四项能力与 OpenMinis 风格合规多服务商接入层）。\n\n## 更新内容\n\n- **每次更新后启动弹窗与官网捐赠支持入口（`WindowsPostUpdateNoticeDialog` / `WindowsPostUpdateNoticePrefs` / `OfficialChannelInfo`）**：\n  - 每次覆盖升级到新版本（按 `version+build` 本机记录）后首次启动温和展示一次感谢说明，强调项目永久免费开源无广告、提醒谨防第三方收费包/「激活码」诈骗并认准唯一官方更新渠道 `marcotv.wlj9919.top`；\n  - 提供直达官网捐赠区（`https://marcotv.wlj9919.top/movie/#donate`）的「前往官网捐赠支持」按钮与零压迫、无倒计时的「进入应用」按钮，具备打开失败自动复制及手动选取三重兜底，隐私空间与数据损坏恢复期静默，新安装自动与首次官方声明去重不连弹；\n  - 「设置 → 更多设置 → 联系反馈与官方交流」同步新增「捐赠支持作者」入口，点击「联系与反馈」或「官方渠道安全声明」亦可随时重看完整提示。\n- **「我的 → 继续观看」升级为 2:3 竖屏影院海报墙（`windows_shell.dart`）**：\n  - 改为响应式 3–6 列 `2:3` 竖屏海报墙，延续 `GridView.builder` 虚拟滚动与滚动位置记忆，底部叠加渐变蒙层、剧集胶囊、精细播放进度条与播放角标，卡片下方以 `mm:ss` / `h:mm:ss` 格式展示已观看进度；\n  - 支持右上角快捷删除与右键菜单（「继续播放」/「删除记录」），删除单条历史后弹出 3 秒可撤销横幅一键恢复。\n- **Windows 设置新增「AI 实验室」（Ed25519 离线口令解锁 + OpenMinis 风格多服务商合规接入 + 一期四项能力）**：\n  - **Ed25519 离线签名口令门禁（`AiLabPasscodeVerifier` / `AiLabPasscodeStore` / `scripts/sign_manifest.py`）**：默认锁定，输入全平台统一 `MMAILAB1.<payload>.<sig>` 离线签名口令后纯本机 RFC 8032 Ed25519 验签解锁（不联网校验账号、每次冷启动重新验签防篡改、支持随时重新锁定）；未解锁前所有搜索/挑片/详情净化入口均自动隐藏不打扰普通用户；\n  - **合规多服务商与订阅接入层（`AiProviderProfile` / `OpenRouterPkceManager` / `GitHubCopilotDeviceFlow` / `AiLocalDiscovery` / `AiModelCatalogFetcher`）**：支持 OpenRouter 官方 PKCE 浏览器回环一键授权（`127.0.0.1` 临时端口）、GitHub Copilot 官方 RFC 8628 设备码登录与短期会话令牌自动续期、本机 Ollama（`11434`）与 LM Studio（`1234`）离线零配置免 Key 自动发现、多服务商实例一键热切（DeepSeek / 通义千问 / Kimi / 硅基流动 / 智谱 / OpenAI / Anthropic / Gemini / 自定义兼容接口）、一键拉取可用模型列表与主/轻量双档模型路由；所有密钥仅存 Windows 本机加密凭据库且自动日志脱敏，隐私空间全程硬性阻断外部 AI 请求，严格拦截模型输出中的外部 URL 链接；\n  - **一期四项实验能力**：设置页 AI 实验室控制中心、搜索页「AI 找片」（自然语言推荐片名后在自有片源搜索）、「我的」页「AI 为你挑片」（仅用户主动触发且只发送去重后的公开片名），以及详情页「AI 净化选集」（非阻塞批量清洗杂乱网盘/压制组文件名，不改写原始播放地址）。\n\n## 包信息与构建记录\n\n- **Windows 64 位安装版（Inno Setup）**：`MarcoMovie-0.7.3-windows-x64-setup.exe`（`72280046` B，兼容别名 `MarcoMovie-0.7.3-windows-setup.exe`），SHA-256：`052e92ecb",
+      "ipas": []
+    },
+    {
+      "tag": "windows-v0.7.2",
+      "name": "Marco Movie Windows 0.7.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-26",
+      "published_at": "2026-11-26T14:38:09Z",
+      "body": "# Marco Movie Windows 0.7.2\n\n发布日期：2026-11-26。应用版本 `0.7.2`（构建号 `79`）。本次 Windows x64 专项稳定性与桌面体验升级重点根治正常关闭时的原生访问冲突崩溃（`0xc0000005`）、MPV 开启人声增强后无声、MDK 换集延迟释放纹理跨过窗口销毁边界等核心问题，并同步交付首次启动官方渠道声明、应用内双形态自动更新、窗口位置记忆、跨线路同集保进度与离线下载非阻塞冷启动等多项桌面端优化。\n\n## 更新内容\n\n- **根治 Windows 正常关闭时进程崩溃（`0xc0000005`）与统一退出生命周期**：统一直接退出与托盘退出的单次幂等入口，在 Win32 窗口销毁前阻断 Flutter 消息转发与销毁子窗口同步重入，确保 `flutter_controller_` 与窗口在 `CoUninitialize()` 前于 UI 线程按序释放，并限定 Windows 预退出钩子与销毁标记不污染 macOS / Linux 关闭路径；完整保留「直接退出」与「关闭到托盘 → 恢复 → 退出」语义。\n- **修复 MPV 开启人声增强后无声及快速换集恢复/选轨竞态**：将轻度 / 标准 / 影院人声三档切换为随包 `libmpv-2.dll` 原生支持的 `lavfi=[equalizer=...]` 参数均衡链（旧 `cinemaVocal` 配置冷启动即有声，立体声与 5.1 声道、热切与换集均正常输出）；滤镜故障自动原声恢复按播放器实例、媒体会话与任务身份严格隔离，并绑定音轨事件到当前媒体会话以防旧集迟到选轨污染新一集（同时保留本集手选音轨）。\n- **根治 MDK 换集延迟释放纹理跨过窗口销毁边界的竞态**：释放旧纹理 `ReleaseRT` 与创建新纹理 `CreateRT` 之间新增原生销毁边界与取消门禁（销毁后新增 `CreateRT = 0`，正常换集仍可创建新纹理），完善 MDK 异常事件流与自动回退 MPV 续播（保留断点与默认 MDK 偏好）。\n- **桌面端更新、窗口记忆与浏览体验升级**：新增首次启动官方渠道提示与联系反馈入口、`WindowsUpdateSheet` 应用内更新（自动识别 Inno Setup 安装版 / 便携版并校验 SHA-256、禁止旧版降级）、多屏安全窗口位置/尺寸记忆、跨线路同集保进度、直播小窗展开继承频道与路线、多源聚合与播中换源，以及离线下载非阻塞异步冷启动与「我的」页虚拟滚动优化。\n\n## 包信息与构建记录\n\n- **Windows 64 位安装版（Inno Setup）**：`MarcoMovie-0.7.2-windows-x64-setup.exe`（`72209363` B，兼容别名 `MarcoMovie-0.7.2-windows-setup.exe`），SHA-256：`d5e0fdd42556e7594542cc1b00351e486c17a66e76fc495e687ace4e00a76e98`\n- **Windows 64 位绿色便携版**：`MarcoMovie-0.7.2-windows-x64-portable.zip`（`103492098` B，兼容别名 `MarcoMovie-0.7.2-windows-x64.zip`），SHA-256：`0f8284f262cae12ee2e5d66ee22a809e33d61c65591d04b70c36e19e5a996d2e`\n- **对应源码包**：`MarcoMovie-windows-v0.7.2-source.zip`（`21901506` B），SHA-256：`5634501ea9af0ba5a2d867850dad51937d3edabf50603e92676af01294e6d88b`\n- **构建提交与 CI 记录**：主分支提交 `e196d53b08a4df0e59028a059a168943df976479` · [Windows x64 构建（Job 139966489463 · Run 45835704452）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45835704452/job/139966489463) / [公开守卫与离线校验（Job 139963875072）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45835704452/job/139963875072)\n\n## 验证范围与已知限制\n\n- GitHub Actions `windows-lates",
+      "ipas": []
+    },
+    {
+      "tag": "ios-v0.7.9",
+      "name": "Marco Movie iOS / iPadOS 0.7.9",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-26",
+      "published_at": "2026-11-26T13:16:03Z",
+      "body": "# Marco Movie iOS / iPadOS 0.7.9\n\n发布日期：2026-11-26。应用版本 `0.7.9`（构建号 `102`），继续提供**双包并行构建与 App 内自动分流更新**：主包基于 Xcode `26.6`（`iphoneos26.5` SDK，支持原生 iOS 26 / 27 Liquid Glass，`MinimumOSVersion = 15.0`），同步产出面向 iOS / iPadOS `14.0+` 设备的独立兼容包（Xcode `16.4` / `iphoneos18.5` SDK，`MinimumOSVersion = 14.0`）。本次为 iOS / iPadOS 专项体验升级与发热治理版本，涵盖无框四列资源库与 Apple 超椭圆图标重绘、Dock 长按原位弹泡与切页选中态同步、历史记录海报墙与长按删除、剧集下载自动收纳与多连接提速、设置页零重复重构、自备 API 的 AI 助手（第一阶段）、iPhone 17 Pro Max（iOS 27.0）发热根治，以及全新 Apple 风格 5 屏功能引导。\n\n## 更新内容\n\n- **重设计「添加资源库」无框四列图标流与 13 枚 Apple 风格图标**：移除图标下方外框卡片、描边与阴影，改为以图标为主体的对称四列排版（iPhone 一行 4 个，宽屏 5 列、iPad 6 列，单行紧凑标题居中）；采用 Apple 连续超椭圆（$n=5$）光感渐变与精细白色矢量图形重新绘制全部 13 枚资源库图标（Emby、Jellyfin、Plex、WebDAV、SMB、AList / OpenList、夸克、UC、百度、阿里、当前设备、手动输入、本地配置包）。\n- **优化底部 Dock 长按不抬起悬浮并同步菜单切页选中态**：iOS 17.4+ 改为 `0.4s` 长按触发瞬态原位菜单锚点（`MarcoEphemeralMenuAnchorButton`），直接在按钮正上方弹出液态气泡菜单而不再让按钮缩放悬浮抬起（iOS 15–17.3 与 Flutter 回退路径同步取消按压缩放抬起）；通过长按气泡菜单切换页面后，底部 Dock 的选中标签状态自动对应切换并同步原生胶囊高亮。\n- **观看历史升级为海报墙并支持长按删除与撤销**：iOS「片库 → 历史」改为 2:3 圆角海报墙网格（iPhone 3 列 / iPad 自适应多列），海报底部叠加播放进度条并展示上次观看集数或时间进度，支持点击平滑展开详情；长按任意历史海报弹出上下文菜单（`继续播放` / 红色破坏性 `删除记录`），删除后底部提供 3 秒一键撤销提示条。\n- **离线下载剧集自动收纳展开与多连接并发提速**：\n  - **按剧集自动收纳**：同一部剧的多集下载任务自动聚合收纳为单张剧集卡片（显示剧名、汇总进度条、`已完成 X/Y 集` 与合并实时下载速度），点击卡片可展开查看每一集的独立进度，并支持整剧一键全部暂停、继续或删除。\n  - **下载速度深度优化**：HLS 分片并发数提升至 6 路（单主机连接上限提升至 `12`），将 `stage_manifest.json` 进度落盘改为 `1200ms` 节流合并写入（消除长分片清单逐片全量重写造成的磁盘 I/O 瓶颈），`>= 192 KB` 的 AES-128 加密分片移交后台 `Isolate` 解密，并对支持 `Accept-Ranges: bytes` 且体积 `>= 16 MB` 的直链 MP4 / MKV 文件启用 4 连接 HTTP `206` 分段并发下载（不支持分段的服务端自动安全回退单流）。\n- **重构设置页信息架构并彻底消除重复入口**：将 iOS 设置页重新归纳为 `内容与来源`、`播放`、`外观与主页`、`数据与存储`、`通用` 5 大分组（共 16 个职责单一的根级入口），移除多余的二级中转包装页，清理此前跨分组重复出现的 `添加资源库`、`订阅与分组管理`、`配置中心`、`多端同步`、`CatPaw 运行时` 与 `重新查看新手引导` 等入口，同步更新设置搜索索引。\n- **新增自备个人 API 的「AI 助手」（第一阶段）**：\n  - **纯本地自备凭据架构**：唯一配置入口位于「设置 → 通用 → AI 助手」，默认关闭且默认接口地址为空 `\"\"`；兼容 OpenAI Chat Completions、Anthropic Messages 与 Gemini GenerateContent 三种标准协议格式，API Key 仅加密保存在本机系统 Keychain（不纳入备份或云同步），内置连通性测试、本地 SHA-256 结果缓存、月度 Token 预算上限，并在隐私空间解锁期间硬性",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.7.9-ios-iphone-ipad-unsigned.ipa",
+          "size": 69261118,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.9/MarcoMovie-0.7.9-ios-iphone-ipad-unsigned.ipa",
+          "id": 795932466,
+          "updated_at": "2026-11-26T13:15:57Z",
+          "digest": "sha256:78b9d71724b2a767a5758d33f42f3d4a6d57d051b62a3cbabdae88a57c0eafa0",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.7.9-ios-unsigned.ipa",
+          "size": 69261118,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.9/MarcoMovie-0.7.9-ios-unsigned.ipa",
+          "id": 795932512,
+          "updated_at": "2026-11-26T13:15:58Z",
+          "digest": "sha256:78b9d71724b2a767a5758d33f42f3d4a6d57d051b62a3cbabdae88a57c0eafa0",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.7.9-ios14-unsigned.ipa",
+          "size": 69260297,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.9/MarcoMovie-0.7.9-ios14-unsigned.ipa",
+          "id": 795932486,
+          "updated_at": "2026-11-26T13:15:58Z",
+          "digest": "sha256:04a3893acc952da3bc9e69a440a24b0524c25bb73992d1744492a8f9eeadcee1",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "ios-v0.7.8",
+      "name": "Marco Movie iOS / iPadOS 0.7.8",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-26",
+      "published_at": "2026-11-26T10:35:05Z",
+      "body": "# Marco Movie iOS / iPadOS 0.7.8\n\n发布日期：2026-11-26。应用版本 `0.7.8`（构建号 `101`），继续提供**双包并行构建与 App 内自动分流更新**：主包基于 Xcode `26.6`（`iphoneos26.5` SDK，支持原生 iOS 26 / 27 Liquid Glass，`MinimumOSVersion = 15.0`），同步产出面向 iOS / iPadOS `14.0+` 设备的独立兼容包（Xcode `16.4` / `iphoneos18.5` SDK，`MinimumOSVersion = 14.0`）。本次为纯 iOS / iPadOS 专项修复，重点解决底部 Dock 长按误选整条与气泡偏移、资源库排版与图标统一性、片库筛选空/裸序号按钮，以及 iPad Pro 2020（iPadOS 15.4）异常发热问题。\n\n## 更新内容\n\n- **修复 iOS 底部 Dock 长按整条被选中且气泡固定靠左**：在 `MarcoNativeLiquidTabCapsuleView` 中为每个 Tab 槽位建立独立 `previewPillView`，触发长按前清理并复位滑块透镜动画，补齐 iOS 16+（`highlightPreviewForItemWithIdentifier` / `dismissalPreviewForItemWithIdentifier`）与 iOS 13–15（`previewForHighlightingMenuWithConfiguration` / `previewForDismissingMenuWithConfiguration`）定向预览代理，并在 `touchesBegan` 重置上下文菜单状态。长按单个按钮（如右侧「设置」）时仅抬起该按钮，并在其正上方就近弹出快捷菜单。\n- **重做「添加资源库」对称网格排版与统一风格图标**：将 4 组资源库调整为左右 `16pt` 对称外边距的等高圆角卡片网格（图标与 2 行标题居中，2 / 3 / 4 列下左右卡片与图标边距严格对称，一屏内排布更紧凑）；重绘全部 13 个资源库图标为统一圆角方圆（squircle）风格，同时赋予 13 套互不重复的配色与专属几何符号（Emby、Jellyfin、Plex、WebDAV、SMB、AList / OpenList、夸克、UC、百度、阿里、当前设备、手动输入、本地配置包）。\n- **修复「片库筛选」异常空白与裸序号按钮**：在 [ios_filter_sheet.dart](../../flutter/lib/ui/ios_filter_sheet.dart)、[adaptive_shell.dart](../../flutter/lib/ui/adaptive_shell.dart) 与原生 `MarcoNativeFilterSheetController` 双端同步过滤空白、零宽/控制字符、纯符号、空 ID、孤立序号及重复「全部」项；将上游片源中紧随分组出现的裸续页序号（如 `热门电影①` 后的 `②`、`③`，或 `好莱坞` 后的 `①`–`⑤`）自动补全前缀为完整标签，确保一级分类聚合与顶部已选摘要显示清晰准确。\n- **优化 iPad Pro 2020（iPadOS 15.4）及旧版 iOS 异常发热（仅 iOS 端）**：\n  - 停止 `AppleAmbientBackground` 在 iOS 120Hz ProMotion 屏幕上的常驻后台呼吸空转（并补充浅色模式、退后台、非当前路由及减弱动态效果自动暂停），海报氛围改用无 `ShaderMask` 且模糊半径上限 `24` 的轻量层；`AuroraBackground` 在 iOS 端限帧至约 30fps 并在热降频时立即停止。\n  - `GlassworkBackdrop` 在 iOS `< 26` 回退路径禁用 54-tap `glasswork.frag` 片元着色器、收紧模糊 `sigma <= 10` 并改用 `TileMode.clamp`；通过 `ProcessInfo.thermalStateDidChangeNotification` 实时桥接系统热状态，设备进入 `.serious` / `.critical` 热压时平滑关闭 `BackdropFilter` 降级为半透明面罩（不重建子组件树）。\n  - 去除 iOS 竖屏播放器背景的双重全屏模糊叠加（改为 `RepaintBoundary` 缓存单层 `sigma = 22` 海报模糊），并在详情页 iOS `< 26` / 热降频 / 滚动模糊期间避免嵌套 `ShaderMask + ",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.7.8-ios-iphone-ipad-unsigned.ipa",
+          "size": 69100959,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.8/MarcoMovie-0.7.8-ios-iphone-ipad-unsigned.ipa",
+          "id": 795390632,
+          "updated_at": "2026-11-26T10:35:04Z",
+          "digest": "sha256:13417aa1320839aaa8544f5aea6d4e4997efb3efa473c1893388e1c683854a79",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.7.8-ios-unsigned.ipa",
+          "size": 69100959,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.8/MarcoMovie-0.7.8-ios-unsigned.ipa",
+          "id": 795390670,
+          "updated_at": "2026-11-26T10:35:03Z",
+          "digest": "sha256:13417aa1320839aaa8544f5aea6d4e4997efb3efa473c1893388e1c683854a79",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.7.8-ios14-unsigned.ipa",
+          "size": 69100517,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.8/MarcoMovie-0.7.8-ios14-unsigned.ipa",
+          "id": 795390634,
+          "updated_at": "2026-11-26T10:35:04Z",
+          "digest": "sha256:3c5790b3ef537b9288c8ca43ee1da53883480afe81d13aea7316c5847385abbb",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "ios-v0.7.7",
+      "name": "Marco Movie iOS / iPadOS 0.7.7",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-26",
+      "published_at": "2026-11-26T08:19:03Z",
+      "body": "# Marco Movie iOS / iPadOS 0.7.7\n\n发布日期：2026-11-26。应用版本 `0.7.7`（构建号 `100`），继续提供**双包并行构建与 App 内自动分流更新**：主包基于 Xcode `26.6`（`iphoneos26.5` SDK，支持原生 iOS 26 / 27 Liquid Glass，`MinimumOSVersion = 15.0`），同步产出面向 iOS / iPadOS `14.0+` 设备的独立兼容包（Xcode `16.4` / `iphoneos18.5` SDK，`MinimumOSVersion = 14.0`）。本次重点新增首次启动官方渠道与安全防伪声明及设置页联系反馈入口、个人媒体库与 SMB2 / 个人网盘直连浏览，并针对 iPad 冷启动、全屏系统栏、播放器控件排版、多窗口方向监听迁移、画中画及片尾回看续播完成全面加固。\n\n## 更新内容\n\n- **安装 / 升级后首次启动官方渠道与安全防伪弹窗（iOS / iPadOS）**：安装或覆盖升级后首次启动居中弹出官方渠道防伪声明，展示作者各社媒统一账号名 **`PILIPALA来信`**（小红书、B站、抖音、公众号、视频号，支持一键复制）、Marco 官网 **`marcotv.wlj9919.top`**（支持直接访问与复制）及防伪提醒「下载软件请认准官网地址，以防不明渠道软件添加病毒等不良内容」；确认状态仅保存于本机，写入异常时仍支持一次点击继续进入应用，弹窗退场或关闭时立即失效在途剪贴板写入。\n- **设置页「联系与反馈作者」与「官网交流群」入口（iOS / iPadOS）**：设置页「关于」分组新增作者全平台社媒账号与官网交流群直达入口，明确区分打开浏览器成功、自动复制成功与两者均失败（双失败提供可手动选取的完整地址），绑定发起页面生命周期并对在途操作去重，防止过期外链请求覆盖用户主动复制的作者账号。\n- **个人媒体库与局域网 SMB2 / 个人网盘直连浏览**：新增原生 SMB2 客户端、媒体文件夹浏览器与个人网盘选片页，扩展夸克 / UC / 百度 / 阿里云盘与 WebDAV / Emby 个人资源库浏览及播放接入能力。\n- **iPad 冷启动、全屏系统栏与播放器控件排版修复**：增加启动诊断与恢复保护避免 iPad 冷启动白屏；修复 iPad / iPhone 全屏播放时状态栏与底部 Home Indicator 遮挡，以及播放控制按钮与时间文本重叠问题。\n- **多窗口方向监听宿主迁移、画中画、硬件音量与片尾回看续播加固**：完善同一引擎多窗口/分屏切换及重挂空档期的方向监听自动恢复、退出撤销与网盘授权弹窗宿主隔离（保留双栏独立引擎隔离）；优化原生 `AVPlayer` 画中画（PiP）进入与恢复、硬件音量与蓝牙音频路由、竖屏直播伴侣、片尾回看防误跳下一集及退出重开精确续播。\n- **iOS 液态玻璃交互、筛选、搜索与无障碍体验提升**：新增筛选面板与按压滑动菜单，优化底部 Dock、精选发现与全屏搜索体验，并同步完善 VoiceOver 无障碍与减弱动态效果适配。\n\n## 包信息与构建记录\n\n- **未签名主包（iOS / iPadOS 15.0+，原生 iOS 26 / 27 Liquid Glass SDK）**：`MarcoMovie-0.7.7-ios-iphone-ipad-unsigned.ipa`（`69083281` B，兼容别名 `MarcoMovie-0.7.7-ios-unsigned.ipa`），SHA-256：`948dd717c15c2b645243bdf71eb412e4832814bb171332f8c1f1e14d9c010005`。\n- **未签名兼容包（iOS / iPadOS 14.0+ 通用兼容版）**：`MarcoMovie-0.7.7-ios14-unsigned.ipa`（`69082785` B），SHA-256：`3e4eadc9a6a943dd616f163ecea13cc2e1e686366f847aa34c59df6b9e15ed76`。\n- **对应源码包**：`MarcoMovie-ios-v0.7.7-source.zip`（`21690001` B），SHA-256：`ded924efe9f527ef754b7e1e614e777a2d6cdc604ad7824cdcf2fd6902c24081`。\n- **构建提交与 CI 记录**：`e628c3ab0e66535646ac33c85782661e6908a15d`（已合入 `main`，同步完成 `macos/` 桌面工程独立拆分）。[iOS 15.0+ 主包构",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.7.7-ios-iphone-ipad-unsigned.ipa",
+          "size": 69083281,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.7/MarcoMovie-0.7.7-ios-iphone-ipad-unsigned.ipa",
+          "id": 794912070,
+          "updated_at": "2026-11-26T08:18:52Z",
+          "digest": "sha256:948dd717c15c2b645243bdf71eb412e4832814bb171332f8c1f1e14d9c010005",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.7.7-ios-unsigned.ipa",
+          "size": 69083281,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.7/MarcoMovie-0.7.7-ios-unsigned.ipa",
+          "id": 794912069,
+          "updated_at": "2026-11-26T08:19:02Z",
+          "digest": "sha256:948dd717c15c2b645243bdf71eb412e4832814bb171332f8c1f1e14d9c010005",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.7.7-ios14-unsigned.ipa",
+          "size": 69082785,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.7/MarcoMovie-0.7.7-ios14-unsigned.ipa",
+          "id": 794912085,
+          "updated_at": "2026-11-26T08:19:02Z",
+          "digest": "sha256:3e4eadc9a6a943dd616f163ecea13cc2e1e686366f847aa34c59df6b9e15ed76",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "macos-v0.6.1",
+      "name": "Marco Movie macOS 0.6.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-25",
+      "published_at": "2026-11-25T17:40:18Z",
+      "body": "# Marco Movie macOS 0.6.1\n\n发布日期：2026-11-25。应用版本 `0.6.1`（构建号 `73`），架构支持 Apple Silicon（`arm64`）与 Intel（`x86_64`）通用桌面应用。本次更新为 macOS 端专属新增安装/升级后首次启动官方渠道与安全防伪提示弹窗，以及设置页「联系与反馈作者」与「官网交流群链接」入口，完整保留 `0.6.0` 本地订阅、收藏、观看进度与设置数据无损覆盖升级。\n\n## 更新内容\n\n- **安装 / 升级后首次启动官方渠道与安全防伪弹窗（仅 macOS 端）**：应用启动后最先弹出居中模态提示（需显式点击「我知道了」确认，屏蔽背景误触与 Esc 跳过），展示作者各社媒统一账号名 **`PILIPALA来信`**（小红书、B站、抖音、公众号、视频号，支持一键复制）、Marco 官网 **`marcotv.wlj9919.top`**（支持直接访问与一键复制）以及防伪提醒：**「下载软件请认准官网地址，以防不明渠道软件添加病毒等不良内容。」**；确认状态仅记录于本机偏好（不纳入跨端同步/备份），全新安装确认后继续进入 5 幕新手引导，老用户覆盖升级后弹一次即直接进入主页，后续启动不再重复弹出。\n- **设置页「联系与反馈作者」与「官网交流群链接」（仅 macOS 端）**：在 macOS 设置页新增独立「联系与反馈作者」分组（底部附官网防伪安全提醒），直出作者各社媒账号名 `PILIPALA来信`（小红书、B站、抖音、公众号、视频号，全平台同名）与 `Marco 官网：marcotv.wlj9919.top`；点击「联系反馈作者」弹出适配最小窗口尺寸（`720×520`）的联系面板支持一键复制社媒账号名与访问官网，点击「官网交流群链接」直接打开系统浏览器访问 `https://marcotv.wlj9919.top`（浏览器不可用时自动复制链接并提示）。\n\n## 包信息与构建记录\n\n- **macOS 桌面应用包（Apple Silicon / Intel 通用）**：`MarcoMovie-0.6.1-macos-desktop.zip`（`136878750` B，更新兼容别名 `MarcoMovie-0.6.1-macos.zip`），SHA-256：`238707648e4e12ab6f3ae3d5bfd9ced43e8773c0688bd21c7a0c11849f8dbfb7`。\n- **对应源码包**：`MarcoMovie-macos-v0.6.1-source.zip`（`17286699` B），SHA-256：`1c3935f1a0cdc1dc1975923e8ea9534da2957a1365a946361c48eca574afb511`。\n- **构建提交与 CI 记录**：`b310bef6370d9d6824f1149907edc19f368b952c`（已合入 `main`）。[macOS 正式构建与全量校验（Job 139299061113 · Run 45640259558）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45640259558/job/139299061113) / [公开守卫与离线校验（Job 139296632865）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45640259558/job/139296632865)。\n\n## 验证范围与已知限制\n\n- **已完成自动化构建与云端 macOS 校验**：在 `b310bef6370d9d6824f1149907edc19f368b952c` 上于 macOS 云端 Runner 完成 `flutter analyze`、`flutter test -j 2`（`1437` 项通过、`15` 项非桌面平台专属跳过，含新增 macOS 首次启动顺序/老用户升级/多平台隔离/最小窗口 `720×520` 设置页专项测试 `5/5` 通过）、未修改 `.app` 包内 `Mpv.framework/Mpv` 原生回放与 macOS 专项套件（`82/82` 项通过）、`codesign --verify --deep --strict`（无 `get-task-allow`）、Universal `arm64 + x86_64` 双架构切片核验、`Avcodec` `pgssub` 符号校验、Intel 未修改 `.app` 启动冒烟（`ALIVE_3S`）以及 `2215` 个追踪文件公开内容守卫与 README ",
+      "ipas": []
+    },
+    {
+      "tag": "macos-v0.6.0",
+      "name": "Marco Movie macOS 0.6.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-25",
+      "published_at": "2026-11-25T13:14:16Z",
+      "body": "# Marco Movie macOS 0.6.0\n\n发布日期：2026-11-25。应用版本 `0.6.0`（构建号 `72`），架构支持 Apple Silicon（`arm64`）与 Intel（`x86_64`）通用桌面应用。本次更新全面打磨 macOS 桌面浏览、播放字幕避让、剧集识别与弹幕同步、离线双轨 HLS 下载校验、直播首帧稳定性及应用内更新体验，完整保留 `0.5.20` 本地订阅、收藏、观看进度与设置数据无损覆盖升级。\n\n## 更新内容\n\n- **底栏弹出字幕自动上移避让与平滑复位**：播放器底部进度条和工具栏唤出或拖动进度时，独立字幕层与 `libmpv` 内嵌字幕（含双行 ASS/SRT 文字字幕及 PGS 图像字幕，内嵌 `libmpv` 升级至 `v0.7.3` 以完整支持 `pgssub` 解码）自动上移高于控制栏上沿；保留 ASS 顶部标识原位，并覆盖窄窗、普通全屏及超宽裁切（`BoxFit.cover`）几何计算；手动或自动收起底栏均等待淡出完毕后再平滑复位，仅剩细进度线时恢复原位，视频画幅、弹幕位置与拖动区保持稳定。\n- **播放器内直接识别 / 校准本集与弹幕精准绑定**：在播放器选集面板新增「识别／校准本集」，直接复用 `SeriesScrapeSheet` 并定位当前播放文件，展示原文件名、识别作品与季集及判断依据，修正后即时从当前播放时间点重新加载对应弹幕并保持原有播放/暂停状态；按「用户已确认 > Emby/片源结构化季集与容器 MKV 层次标签 > 原文件名/目录季集」优先级判定（无可靠证据显示「待确认」），防止正作误播或误绑外传/预告，同时按作品+季+集精准换线。\n- **弹幕源 WebDAV 独立同步与多端无损合并**：新增独立「同步弹幕源」开关与旁路文件同步，完整支持多设备新增、置顶首选、删除与重排的三向合并（保留远端新增与重排、传播主动删除、保持首行插入优先级），按端点隔离认证凭据与「无需认证」忽略状态，并修复设置面板调透明度覆盖云端新源及关闭同步后仍在途写入的问题。\n- **宽/窄窗桌面浏览体验与窗口记忆**：优化 macOS 首页与详情页宽/窄窗自适应布局、交通灯顶部避让与 `PosterExpandRoute` 展开动效；统一宽窗与窄窗「继续观看」及观看历史真实进度展示（已知时长 0% 渲染真实 0%，未知时长隐藏进度条，不再虚构 15%）；原生记忆并校验正常窗口位置与尺寸（最小 `720×520`，多屏拔出自动夹回主屏并保留红绿灯可见，兼容全屏/最小化切换）。\n- **离线双轨 HLS 下载完整性加固**：完整支持主清单独立音频组（`#EXT-X-MEDIA:TYPE=AUDIO`）双轨下载与本地代理离线播放；严格校验 `BYTERANGE` `HTTP 206` 的 `Content-Range` 与实收字节数，拒绝错区间、短 `206` 及普通无 `Range` 请求返回的残缺 `206` 响应，杜绝残缺分片写入可续传缓存，源站恢复后重试同一任务即可完整恢复音画并保留合法 `HTTP 200` 切片回退。\n- **直播首帧四态状态机与防黑屏/防误换源**：将直播起播显式划分为 `tracksUnknown`、`confirmedAudioOnly`、`awaitingVideoFrame`、`videoFrameRendered` 四态；未确认轨道前或先报音轨后晚发现视频轨时持续保护加载提示并重新武装首帧超时恢复，无时钟推进但持续渲染帧的直播流不再误换源，同时保留纯音频广播、主动暂停挂起超时、旧台信号隔离与同分辨率切台稳定表现。\n- **macOS 应用内检查更新与校验**：接入镜像站（`updates/macos.json`）与 GitHub Release 双源检查，区分远端新版、同版与本地新版，下载时隔离暂存并校验文件大小与 SHA-256，校验通过后支持在 Finder 中显示安装包。\n\n## 包信息与构建记录\n\n- **macOS 桌面应用包（Apple Silicon / Intel 通用）**：`MarcoMovie-0.6.0-macos-desktop.zip`（`136843394` B，更新兼容别名 `MarcoMovie-0.6.0-macos.zip`），SHA-256：`f9851ec416d67887cf5486e0eb01a40e9294edb62aa09db6fb0aa1df91c7caeb`。\n- **对应源码包**：`MarcoMovie-macos-v0.6.0-source.zip`（`17007373` B），SHA-256：`eaaa0e15c475fd5d6fb66c25e88833714f995428e5e0",
+      "ipas": []
+    },
+    {
+      "tag": "android-mobile-v0.7.2",
+      "name": "Marco Movie Android 手机 / 平板 0.7.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-25",
+      "published_at": "2026-11-25T15:12:23Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.7.2\n\n发布日期：2026-11-25。应用版本 `0.7.2`（版本代码 `102`）；最低 Android 6 / API 23，完整提供 `armeabi-v7a` + 16 KB 页面对齐 `arm64-v8a` 双架构原生库。本次为 Android 手机/平板端官方渠道防伪提示与作者反馈入口升级版本。\n\n## 本次更新\n\n- **安装后首次启动官方渠道与安全防伪弹窗（`MobileAuthorNotice` / `MainActivity` / `CrashReportDialog`）**：\n  - 安装后首次正常启动展示影院曜石底部抽屉弹窗，清晰呈现作者各社媒统一账号名 **`PILIPALA来信`**（`小红书`、`B站`、`抖音`、`公众号`、`视频号`，支持一键复制账号名）、Marco 官网 **`marcotv.wlj9919.top`**（支持直接访问或复制网址），并突出提示防伪安全提醒：**「下载软件请认准官网地址，以防不明渠道软件添加病毒等不良内容。」**\n  - 使用独立本机状态文件（`marco_first_launch_notice`）按版本号严格控制仅在首次正常启动弹出一次（不改动 `Prefs.KEYS` 46 项备份结构）；隐私空间内与异常恢复期间自动静默，展示期间避免与启动崩溃弹窗叠加，全新安装关闭弹窗后无缝衔接 5 幕新手引导。\n- **设置页新增「联系与反馈作者」与官网交流群入口（`MobileSettingsScreen` / `MobileSettingsIndex`）**：\n  - 设置首页「互联与系统」新增直达入口 **「联系与反馈作者（PILIPALA来信）」**，一键打开完整社媒账号、Marco 官网与官网交流群面板；\n  - 设置「存储、备份与关于」新增独立分组 **「联系与反馈作者」**，提供 **「各社媒账号名（PILIPALA来信）」**、**「官网交流群（`https://marcotv.wlj9919.top/movie/#group`）」** 与 **「Marco 官网（`marcotv.wlj9919.top`）」**；外部跳转严格限定官方 HTTPS 域名，本机无浏览器时自动降级复制链接至剪贴板；\n  - 设置顶栏搜索索引完整收录 `PILIPALA来信`、`小红书`、`B站`、`抖音`、`公众号`、`视频号`、`交流群`、`反馈`、`marcotv.wlj9919.top` 等关键词直达高亮。\n\n## 验证范围与构建记录\n\n- **全量自动化回归与守卫（精确构建提交 `85571cd1aa31a3f4a1f2f983e5fdebb7d3cf63ff`）**：\n  - 全部 `55/55` 项 `android-mobile/tests/run_*.py` 手机端回归测试（Zulu JDK 17.0.20.1）全部通过，含 `MobileUiRedesignChecks`（`197/197`，新增 7 项首次启动一次性状态机、隐私空间抑制、单次关闭回调、官方 HTTPS 白名单、设置搜索索引与代码接线断言）、`MobileCodexReviewChecks --verify-apk`（`59/59` + 最终 APK DEX 零 `putIfAbsent` + 双 ABI 16 KB Python 扩展校验 + v4 `.idsig` 三组验收）、`ReviewFixChecks`（`62/62`，`Prefs.KEYS == 46`）、`OnboardingStateChecks`（`114/114`）、`Wave2AndroidWireChecks`（`441/441`）与 API 23 字节码校验；\n  - `scripts/format_java.py --check`（`605` 文件）、`scripts/sync_readme_versions.py --check`、`scripts/check_public_content.py`（`2216` 文件）与 `git diff --check` 全部通过；\n  - 官方正式签名（`v1/v2/v3/v4 = true`）、`zipalign` 与 16 KB 对齐校验全部通过。\n- **Android 16 真机实机预览（Xiaomi 14 Ultra，`arm64-v8a`）**：\n  - 同代码正式签名 `0.7.2`（`102`）预览包已在小米 14 Ultra 上完成 `0.7.1 → 0.7.2` 同签名无损覆盖安装并实拍确认首次启动「官方渠道与安全提示」弹窗排版、社媒标签、官网地址与安全提示均正常显示。\n- **硬",
+      "ipas": []
+    },
+    {
+      "tag": "android-mobile-v0.7.1",
+      "name": "Marco Movie Android 手机 / 平板 0.7.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-25",
+      "published_at": "2026-11-25T13:36:13Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.7.1\n\n发布日期：2026-11-25。应用版本 `0.7.1`（版本代码 `101`）；最低 Android 6 / API 23，完整提供 `armeabi-v7a` + 16 KB 页面对齐 `arm64-v8a` 双架构原生库。本次为 Android 手机/平板端界面重构与核心网络/诊断/脚本稳定性升级版本，完成 Codex 多轮独立复审与 Android 16 真机前台验收。\n\n## 本次更新\n\n- **全新影院曜石移动 UI 架构、原创发现首页与无阶梯顺滑动效（`MobileRootShell` / `MobileHomePage` / `MobileDetailScreen` / `MobileMotion` / `MobilePosterTransition` / `MobileBottomSheet`）**：\n  - 全面重构手机/平板端影院曜石视觉体系、悬浮毛玻璃底部/侧边 Dock 与 `MobileIcons` 原生矢量图标；修复底部 Dock 上弹扩展时的阶梯状弹跳，统一为平滑物理曲线；\n  - 上线原创发现精选内容流与海报专题墙（`MobileCuratedDiscovery` / `MobileCuratedSection` / `MobileCuratedWallScreen` / `MobileFavoritePostcard` / `MobileFilterSheet`），优化海报卡片点击展开详情与返回时的无弹跳连续转场；\n  - 重构分级设置页索引与二级配置流（`MobileSettingsScreen` / `MobileSettingsIndex`）、新版新手引导、单次防连点确认底部抽屉及播放器 HUD / 触控手势与细进度条细节。\n- **DoH 并发选路、POST 幂等保护与跨域重定向健壮性修复（`Cms` / `RequestScope`）**：\n  - 修复 Android 6（API 23）在 DoH 地址去重路径调用 API 24+ `LinkedHashMap.putIfAbsent` 的兼容性问题，改用 API 23 安全去重并保持 IPv4 优先与先到先序；\n  - 修复表单 `POST` 发出后因换 UA 或转 DoH 导致的重复提交问题：请求体已发出后遇 HTTP 错误或超时立即停止重试，仅在建立 TCP 连接前失败时故障转移至健康 DoH IP；\n  - 强化订阅与 `.py` 脚本拉取的多 IP 竞速与跨域重定向：单 IP 返回 404 或缺 `Location` 时不重复试探且保留真实错误；多 IP 竞速时快失败 500 或 200 HTML 拦截页不会取消慢成功健康节点；同域重定向锁定当前健康 IP，跨域重定向重新走 DoH 解析并剥离 `Authorization` / `Cookie`，目标域节点跳转登录页 HTML 或异常 302 后继续回退剩余候选 IP 且保留 5 跳上限；DoH 竞速线程池施加有界并发（上限 `12`）并支持 `RequestScope` 即时取消。\n- **崩溃日志智能提醒策略与单次上报保护（`CrashReportStore` / `CrashReportDialog`）**：\n  - 仅在明确确认前台异常退出（含前台 LMK）时触发启动提醒，过滤已确认后台内存回收（`importance >= 400`），同时保留无法判定前后台的旧版报告及已提交 Issue 记录不被误删；\n  - 按报告唯一 ID 去重记录已提示状态（抵御系统时钟回拨与同毫秒报告），避免重复弹窗打扰；上报按钮引入单次消费防连点守卫，杜绝快速双击触发重复提交或迟到关闭回调覆盖已提交状态；支持返回键、点击遮罩与下拉手势顺畅关闭。\n- **插件回调引用计数、内置 CPython 3.11 双 ABI 缓存隔离与构建交付加固（`CspEngine` / `NativePythonEngine` / `build_android_mobile.py`）**：\n  - 修复插件初始化期间跨子加载器 `Activity` 同步时未就绪/失败插件越界发布、以及同一回调多次注册后单次注销导致有效子加载器失去同步的问题，改为按回调对象引用计数并在初始化结束后释放临时引用；\n  - 为内置 CPython 3.11 `lib-dynload` 缓存印记纳入 ABI 标识并在缺失 `.so` 扩展时自动重新解压，避免 32/64 位切换引发 `_ssl` 等扩展加载异常；\n  - 修复干净基线构建时 `urllib3 2.2.3` 源码归档地址（保持固定 SHA-256 校验）、`libmarco_python.",
+      "ipas": []
+    },
+    {
+      "tag": "android-lite-v0.5.10",
+      "name": "Marco Movie Android Lite 0.5.10",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-25",
+      "published_at": "2026-11-25T14:52:19Z",
+      "body": "# Marco Movie Android Lite 0.5.10\r\n\r\n发布日期：2026-11-25。应用版本 `0.5.10`（versionCode `60`）。专为 Android 4.0+（API 14+）老旧电视、机顶盒与老手机打造的超轻量单 DEX 独立版本（包名 `com.pilipala.marcomovie.lite`，可与标准版共存）。\r\n\r\n## 更新内容\r\n\r\n- **安装后首次启动官方渠道与安全提示弹窗**：安装或升级至本版本后首次启动时自动弹出提示，清晰展示作者各社媒账号名 **PILIPALA来信（小红书、B站、抖音、公众号、视频号）**、**Marco官网：marcotv.wlj9919.top**，并提醒 **下载软件请认准官网地址，以防不明渠道软件添加病毒等不良内容**；点击“我知道了”、“查看官网与交流群”或按返回键确认后持久化记录，后续启动不再重复弹出。\r\n- **新增「设置与联系反馈」页面**：顶部导航栏新增「设置」入口，首页快捷栏与扫码配置页亦提供直达入口；页面集中展示作者各社媒账号名（`PILIPALA来信（小红书、B站、抖音、公众号、视频号）`）、Marco 官网及官网交流群链接（`https://marcotv.wlj9919.top/movie/#group`），并提供带二维码的弹窗（支持无浏览器老电视/机顶盒手机扫码访问，及有浏览器设备一键打开）与随时重看首次启动官方声明入口，同时整合 HTTPS 代理模式、扫码配置、多端网络同步、无线投屏、管理线路与重置观看历史等常用设置项。\r\n\r\n## 包信息与构建记录\r\n\r\n- **安装包**：`MarcoMovie-0.5.10-android-lite.apk`（`1320096` B，兼容别名 `MarcoMovie-0.5.10-lite.apk`），包名 `com.pilipala.marcomovie.lite`，`compile_api: 14` / `min_api: 14`，`armeabi-v7a` 单 DEX。\r\n- **APK SHA-256**：`01492f7b046fdace312ace17e3c8ea145fbc577a522a72f58103798e2d242694`。\r\n- **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`（支持 `v1/v2/v3` 签名，可直接保留数据覆盖既有 Lite 版本）。\r\n- **对应源码包 SHA-256**：`MarcoMovie-android-lite-v0.5.10-source.zip`（`17322951` B）— `1176e2011f57ab50742d180bfab8b48b435f65ddd0136c4eeccc0c7daea0bb68`（附构建报告 `build-report.json`）。\r\n- **构建提交**：`8409afc7fe1158fee2e976f1c9bb766955a778b1`（标签 `android-lite-v0.5.10`）。\r\n\r\n## 验证范围与已知限制\r\n\r\n- **已完成自动化构建与模拟器验收**：API 14 `bootclasspath` 与 `D8 --min-api 14` 单 DEX 编译、`280` 项 JVM 回归、`8` 项 TLS 校验、`20` 项三端源一致性校验、公开内容与 README 版本守卫，以及隔离 Android 4.0.2（API 14）ARM 模拟器 `244` 项端到端回归（含首次启动弹窗、持久化与二次启动免弹窗、设置页社媒/官网交流群与二维码弹窗）及官方 `0.5.9`（`78991a42...9f8d`）保留数据覆盖升级（`6 + 16` 项检查）。\r\n- **已知限制**：本轮设备验收基于 Android 4.0.2 模拟器、回环服务与合成媒体；物理 Android 4.x 老旧电视/机顶盒硬件解码与第三方线上片源未在本轮实机验证（`physical_tv_tested: false`）。\r\n",
+      "ipas": []
+    },
+    {
+      "tag": "ios-v0.7.6",
+      "name": "Marco Movie iOS / iPadOS 0.7.6",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-24",
+      "published_at": "2026-11-24T02:56:24Z",
+      "body": "# Marco Movie iOS / iPadOS 0.7.6\n\n发布日期：2026-11-24。应用版本 `0.7.6`（构建号 `99`），继续提供**双包并行构建与 App 内自动分流更新**：主包基于 Xcode `26.6`（`iphoneos26.5` SDK，支持原生 iOS 26 / 27 Liquid Glass，`MinimumOSVersion = 15.0`），同步产出面向 iOS / iPadOS `14.0+` 设备的独立兼容包（Xcode `16.4` / `iphoneos18.5` SDK，`MinimumOSVersion = 14.0`）。本次重点修复 iOS / iPadOS 14–18 底部 Dock 空白毛玻璃条、图标不可见、播放页悬浮条不自动隐藏以及首次安装冷启动白屏问题。\n\n## 更新内容\n\n- **根治 iOS 14–25 幽灵原生 Dock 遮挡与播放页不消失问题（双包同步生效）**：\n  - 修复 `MarcoFlutterViewController.viewDidLayoutSubviews()` 在非 iOS 26 设备上调用 `bringRootChromeToFront()` 时误初始化 `MarcoIos27RootTabChromeController.shared`，导致未配置的空白原生胶囊（`zPosition = 1000`）覆盖 Flutter 底部 Dock、图标不可见且在播放页始终无法自动消失的问题；\n  - 将原生根 Dock 控制器改为 `existingInstance` 延迟实例并增加 `isConfigured` 与 `isAvailable` 双重门禁，iOS 14–25 彻底不再创建或挂载原生根 Dock；\n  - 修复 `< iOS 15` 圆形搜索/Logo 按钮写死 `cornerRadius = 31.0` 在宽屏顶部布局下被裁成菱形的问题，改为随 `dockSize * 0.5` 动态更新；修正 `isEffectiveDark(for:)` 在 `.unspecified` 状态下的深浅色判定。\n- **全路由与播放页全局 Dock 自动隐藏保护**：\n  - 新增 `IosRootTabNavigatorObserver` 与引用计数 `IosLiquidGlassBridge.acquireRootTabSuppression()`，在全屏 `PlayerScreen` 与任意二级路由推入时强制隐藏原生根 Dock，返回主界面后自动恢复，避免任何入口进入播放页后漏出悬浮栏。\n- **iOS 14 首次安装冷启动白屏加固与启动页深浅色自适应**：\n  - 引入 `MarcoBootstrapApp` 在启动瞬间立即绘制首帧并解除白屏 `LaunchScreen`，按系统深浅色显示自适应底色与品牌 Logo，初始化异常时提供“重新加载”恢复页而非静默停留在空白界面；\n  - iOS 端延迟加载 `Mpv.framework`（仅在 `VideoKernel.create()` 实际使用 MPV 时初始化），避免首帧前同步 `dlopen` 阻塞；\n  - 为 `StorageService.init()` 增加 `SharedPreferences` 冷启动竞态退避重试、`getApplicationSupportDirectory()` 2s 超时回退、Keychain 读写 2s 超时保护与 iOS 非阻塞 Keychain 水合（WebDAV 启动同步异步等待 `waitForCredentialsReady()`）；`IosLiquidGlassBridge.ensureInitialized()` 遇到冷启动 `MissingPluginException` 不再永久锁死失败状态；\n  - `LaunchScreen.storyboard`、`Main.storyboard`、`MarcoFlutterViewController.viewDidLoad()` 与 `AppDelegate` 统一适配 iOS 13+ `systemBackgroundColor`，消除深色模式冷启动白闪。\n\n## 包信息与构建记录\n\n- **未签名主包（iOS / iPadOS 15.0+，原生 iOS 26 / 27 Liquid Glass SDK）**：`MarcoMovie-0.7.6-ios-iphone-ipad-unsigned.ipa`（`63909247` B，兼容别名 `MarcoMovie-0.7.6-ios-unsigned.ipa`），SHA-256：`e143423f039780f85d40514a",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.7.6-ios-iphone-ipad-unsigned.ipa",
+          "size": 63909247,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.6/MarcoMovie-0.7.6-ios-iphone-ipad-unsigned.ipa",
+          "id": 785337432,
+          "updated_at": "2026-11-24T02:55:51Z",
+          "digest": "sha256:e143423f039780f85d40514a590b7a1304c9ce76dace4b8e29be9928a79a341a",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.7.6-ios-unsigned.ipa",
+          "size": 63909247,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.6/MarcoMovie-0.7.6-ios-unsigned.ipa",
+          "id": 785337415,
+          "updated_at": "2026-11-24T02:56:22Z",
+          "digest": "sha256:e143423f039780f85d40514a590b7a1304c9ce76dace4b8e29be9928a79a341a",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.7.6-ios14-unsigned.ipa",
+          "size": 63904663,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.6/MarcoMovie-0.7.6-ios14-unsigned.ipa",
+          "id": 785337437,
+          "updated_at": "2026-11-24T02:56:22Z",
+          "digest": "sha256:2e73155cb32176a632afeb715a6c483b526ccda7c4dce5def0791c468e357e4a",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "harmonyos-v0.1.2",
+      "name": "Marco Movie HarmonyOS NEXT 0.1.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-24",
+      "published_at": "2026-11-24T04:32:01Z",
+      "body": "# Marco Movie HarmonyOS NEXT 0.1.2\n\n发布日期：2026-11-24。应用版本：`0.1.2`（构建号 `1000003`），最低系统要求：HarmonyOS NEXT API 12（5.0+）。本次更新全面恢复 API 12 最低系统兼容，修复凭据安全存储、独立更新通道、直播同台换源与暂停防误重开、带请求头首播与倍速回显，并统一本地文件导入、备份往返和全站搜索体验。\n\n## 更新内容\n\n- **恢复 API 12 最低系统兼容**：修复 CI 模板重建导致包内 `minAPIVersion` / `targetAPIVersion` 被抬升至 `5.0.5(17)` 的问题，锁定 OpenHarmony Flutter 引擎并在打包后自动校验 `minAPIVersion = 50000012`、`arm64-v8a` 与 `37` 项 CatPaw 资产。\n- **凭据安全存储与无损迁移注销**：WebDAV 密码与长网盘 Cookie 写入系统 Asset Store（支持分片存储）且异常不再静默回落明文 Preferences；从 `0.1.1` 升级保留两处异值保护，注销中断后由墓碑记录防止冷启动迁回已删凭据。\n- **鸿蒙独立更新通道与版本比较**：显式识别 HarmonyOS 并读取 `/movie/updates/harmonyos.json` 与对应 GitHub Release，校验平台、版本、文件名、大小与 SHA-256；手机与智慧屏均区分远端较新、同版与远端较旧，提供未签名包签名安装指引。\n- **智慧屏直播同台换源与首帧检测**：将“手动换频道”与“自动换同台备用信号”分离，同台信号耗尽后停留在当前频道提示重试不再误跳台；仅在拿到真实渲染首帧或有效播放进度后解除首播超时计时，兼顾无进度回报的健康直播。\n- **修复直播暂停后迟到状态导致自动重开**：直播主动暂停后收到迟到 `playing=true` 与断流 `error` 时保持暂停意图并压制原生回播，等待期间持续显示“已暂停”提示，仅在用户主动点击继续后重新连接原频道。\n- **修复带请求头首播与倍速回显**：原生 `AVPlayer` 在 `setMediaSource` 失败时不再剥离 `Referer` 等请求头回退裸 URL，改为上报可重试错误；界面倍速仅提供当前引擎可执行的档位，切集后显示值与实际速率一致。\n- **统一触屏与智慧屏本地导入、备份往返及换仓搜索**：手机、平板与智慧屏的订阅、直播与配置备份导入导出统一接入鸿蒙原生文档选择器，统一鸿蒙本地备份 `32 MiB` 限制（WebDAV 保持 `8 MiB`）且损坏文件恢复失败保留原配置；智慧屏搜索突破 16 站上限，切仓或换词立即失效并取消旧请求。\n\n## 包信息与构建记录\n\n- **未签名通用 HAP（手机 / 平板 / 2in1 / 智慧屏）**：`MarcoMovie-0.1.2-harmonyos-universal.hap`（`52194925` B，更新兼容别名 `MarcoMovie-0.1.2-harmonyos.hap`），SHA-256：`22fcc43e12a912b994309da06c4ab17726246ca1d3dfd14ea23dc3d51ddf3979`。\n- **对应源码包**：`MarcoMovie-harmonyos-v0.1.2-source.zip`（`16564672` B），SHA-256：`6e49d63845afa5fa8344a6825d0eb56f73575cf810134aaaa890033e7e63a2a8`。\n- **构建提交与 CI 记录**：`0a1e07d53c5ea91defd7e6b9a3eaad6451443e74`。[HarmonyOS NEXT Release 构建与校验（Job 138167806675 · Run 45310961797）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45310961797/job/138167806675) · [公共守卫与离线校验（Job 138166288101）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45310961797/job/138166288101)。\n\n## 验证范围与已知限制\n\n- **自动化与云端构建校验**：已通过 `scripts/check_public_content.py`（`2164` 文件）、`scripts/sync_readme_versions.",
+      "ipas": []
+    },
+    {
+      "tag": "appletv-v0.1.2",
+      "name": "Marco Movie Apple TV 0.1.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-24",
+      "published_at": "2026-11-24T07:53:37Z",
+      "body": "# Marco Movie Apple TV 0.1.2\n\n发布日期：2026-11-24。应用版本：`0.1.2`（构建号 `3`），最低系统要求：tvOS 16.0。\n\n本次更新修复了跨设备续播和收藏同步、私密订阅导出、切集换线时的断点，以及退出播放后分片仍在下载的问题。已通过 Apple TV 4K 模拟器（tvOS 26.2）58 项自动测试。本版尚未经物理 Apple TV 验证。如遇问题，欢迎在 GitHub Issues 附上 Apple TV 型号、tvOS 版本、触发步骤，以及升级前是否正常。\n\n## 更新内容\n\n- **跨设备续播与收藏同步**：统一订阅来源识别与旧设备 ID 映射（兼容仅开启“历史与收藏同步”及双开关同时开启场景），防止同步覆盖本地新增操作，并在来源歧义时保留旧记录不串片。\n- **私密订阅隔离与公开导出过滤**：私密父订阅强制覆盖点播与直播子项并从普通首页、搜索、直播、片库与背景海报中彻底隐藏；普通备份、WebDAV 与局域网扫码导出均过滤私密子站（含顶层数组与单站对象 JSON 形态），避免私密片名与海报被重新上传。\n- **切集换线断点与选集分页**：修复切集、换线和跨线路长剧分页时的断点保存与焦点定位，优化原生选集菜单交互。\n- **播放器分片与资源回收**：修复退出播放或切换片源后本地并发 Range 代理分片仍在后台下载的问题，完善 206 完整性检查与会话撤销清理；同步修复干净检出下的 QuickJS-NG 脚本资源打包。\n\n## 包信息与构建记录\n\n- **未签名 IPA（Apple TV / tvOS 16.0+）**：`MarcoMovie-0.1.2-tvos-appletv-unsigned.ipa`（`3426893` B，更新兼容别名 `MarcoMovie-0.1.2-appletv-unsigned.ipa`），SHA-256：`6a8eabfcb086db4729054e2a46727bd937a05843d78cc00a50928b3fd21e042a`。\n- **对应源码包**：`MarcoMovie-appletv-v0.1.2-source.zip`（`16635551` B），SHA-256：`12a417fe040e25527d8385f3e68372c310080aeba2a35c900d3ed5a1e3df77ea`。\n- **构建提交**：`185534c506748ccf113513e9caa51d9f2a268669`。[Apple TV 构建与模拟器验证记录（45346880559）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45346880559)。\n\n## 验证范围与已知限制\n\n- 已通过公共内容守卫检查、`tvos/test_tvos_project.py`（`8/8`）、macOS 原生 `swift test`（`52/52`）、Apple TV 4K 模拟器（tvOS 26.2）`58/58` 项自动化与 UI/E2E 回归测试及 Xcode `appletvos` Release 打包解包自检（确认 Bundle ID `com.pilipala.marcoMovie.tv`、`0.1.2` / build `3`、`MinimumOSVersion = 16.0`、`js-host` `6` 项与 `catpaw` `26` 项完整）。\n- 已知限制：发布包为未签名 `.ipa`，需通过 Xcode、Sideloadly、自签工具或巨魔（TrollStore tvOS）安装；受 tvOS 系统沙盒限制不支持 Android JAR 插件、JIT 执行或持久化大缓存。\n- 注意事项：本版尚未经物理 Apple TV 验证，如遇问题欢迎在 GitHub Issues 附上 Apple TV 型号、tvOS 版本、触发步骤，以及升级前是否正常。\n",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.1.2-appletv-unsigned.ipa",
+          "size": 3426893,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/appletv-v0.1.2/MarcoMovie-0.1.2-appletv-unsigned.ipa",
+          "id": 786229897,
+          "updated_at": "2026-11-24T07:53:29Z",
+          "digest": "sha256:6a8eabfcb086db4729054e2a46727bd937a05843d78cc00a50928b3fd21e042a",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.1.2-tvos-appletv-unsigned.ipa",
+          "size": 3426893,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/appletv-v0.1.2/MarcoMovie-0.1.2-tvos-appletv-unsigned.ipa",
+          "id": 786229910,
+          "updated_at": "2026-11-24T07:53:29Z",
+          "digest": "sha256:6a8eabfcb086db4729054e2a46727bd937a05843d78cc00a50928b3fd21e042a",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "android-mobile-v0.7.0",
+      "name": "Marco Movie Android 手机 / 平板 0.7.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-24",
+      "published_at": "2026-11-24T14:35:16Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.7.0\n\n发布日期：2026-11-24。应用版本 `0.7.0`（版本代码 `100`）；最低 Android 6 / API 23，完整提供 `armeabi-v7a` + 16 KB 页面对齐 `arm64-v8a` 双架构原生库。本次为 Android 手机/平板独立工程化后的首个大版本：围绕播放稳定性、弹幕同步、首页海报、隐私数据与订阅一致性、分轨离线 HLS 播放与低空间更新续传完成专项修复与 Codex 多轮独立复审。\n\n## 本次更新\n\n- **离线多段 fMP4 HLS 跨段播放与长清单流式选核（`DownloadManager` / `PlaybackController` / `MobileInlinePlayer`）**：\n  - 完整保留分离音轨与多 `#EXT-X-MAP` / `#EXT-X-DISCONTINUITY` 离线 HLS 清单和初始化分段，缺失第二初始化片段或必需音轨时显式报错且绝不误标完成；\n  - `PlaybackController` 采用 UTF-8 逐行流式扫描本地离线 `.m3u8`（移除 `512 KiB` 前缀截断，兼容 `master.m3u8` 与旧版直连单文件 `.m3u8`，命中立即短路，零网络 I/O）：全局选择 **MPV** 时，对不兼容的多 `#EXT-X-MAP` / 断点 fMP4 离线 HLS 自动单次回退至 **Media3** 播放，界面显式标注 `Media3（单次回退）` 并完整保留用户的全局 `MPV` 偏好；长单 MAP 离线 HLS、纯 MPEG-TS 与普通 MP4 继续尊重用户选择的内核。\n- **弹幕拖动同步、首页海报稳定性与小窗/全屏播放统一（`DanmakuView` / `ImageLoader` / `MobileHomePage` / `PlaybackController`）**：\n  - 修复连续拖动及暂停恢复后弹幕冻结停更问题，隐藏、关闭或销毁后立即停止预约绘制；\n  - 修复首页首推与网格海报空白、串图及滚动回显异常，过滤过期回调并保护同 URL 多控件绑定；\n  - 统一竖屏小窗与全屏的选核、回退、进度持久化与会话校验，防止弱网延迟重连或旧回调篡改当前集；遵循 `AUTO_SWITCH_KERNEL` 开关并在切换内核前保全续播位置；修复释放态与 MPV 路径空指针保护，以及社区 IntroDB v4 毫秒区间与手动片尾剩余时长语义统一。\n- **隐私数据、活动订阅、删除墓碑与搜索会话隔离（`ConfigStore` / `SourceController` / `CloudSyncDialog` / `MobileSearchPage`）**：\n  - 私密空间搜索历史与播放进度严格隔离不落盘至公开记录；\n  - 强化配置快照与偏好一致性，消除订阅/本地 JSON 并发刷新或冷启动中断时的选站与相对地址串源；旧版未记录文档身份的同名本地脚本导入提供「替换 / 保留并新增」选择框保护原首选片源；\n  - 接通单删、清空与取消收藏的幂等删除墓碑，防止云同步复活已删记录；多源搜索按查询序号与空间隔离结果并优化增量追加滚动稳定性；完善启动崩溃守卫与故障站跳过恢复，避免迟到旧请求异常误伤健康首选站。\n- **低空间更新续传与密钥说明修正（`UpdateManager` / `UpdatePolicy` / `MobileSettingsScreen`）**：\n  - 更新下载在校验临时文件有效后按剩余字节与 `16 MiB` 预留空间判断续传，覆盖异常 Range 响应与摘要/签名/手机通道隔离校验；修正 MDBList 密钥存储提示与实际本机私有存储行为一致。\n\n## 验证范围与构建记录\n\n- **生产代码选核与自动化回归（精确构建与审阅提交 `d4b06a0954e24760377d444a83ca51db2dab7a2f`）**：\n  - **超过 `512 KiB` 的长清单已通过生产代码选核复验**：以重编 `classes.jar`（`9bd38db1...`）验证 `long-dual`（`532,474 B`，断点位于 `532,128 B`）单次规划至 `Media3`，`long-single`（`532,421 B`）与长纯 MPEG-TS 保留 `MPV`；\n  - 全套 `53/53` 项手机端自动化回归测试（Zulu JDK 17.0.20.1）首跑全通过（`0` 重跑、`0` 失败），公开内容守卫、README 版本校验、`format_java --check` 与 `git diff --check` 全部通过。\n-",
+      "ipas": []
+    },
+    {
+      "tag": "android-lite-v0.5.9",
+      "name": "Marco Movie Android Lite 0.5.9",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-24",
+      "published_at": "2026-11-24T14:25:01Z",
+      "body": "# Marco Movie Android Lite 0.5.9\n\n发布日期：2026-11-24。应用版本 `0.5.9`（versionCode `59`）。专为 Android 4.0+（API 14+）老旧电视、机顶盒与老手机打造的超轻量单 DEX 独立版本（包名 `com.pilipala.marcomovie.lite`，可与标准版共存）。本次更新聚焦观影稳定性、遥控器容错、标准片源与解析适配，以及跨版本升级后的观看历史与收藏归属保护。\n\n## 更新内容\n\n- **播放会话隔离与遥控器容错**：观看历史与续播严格绑定实际播放会话，直播切换、自然结束、退出或重建播放器不再覆盖点播历史或误触发下一集；坏线路、无响应或解析失败状态下仍可用遥控器打开工具栏切换备用线路或返回，迟到的旧线路错误与准备超时不会打断新线路或抢回焦点；投屏控制桥严格绑定当前投屏会话，退出投屏后不会干扰本地播放。\n- **结构化选集、同集换线保进度与跨季隔离**：同时兼容传统 `vod_play_from / vod_play_url` 与结构化 `vod_play_list`（含裸 URL 数组自动顺序编号），保留同名不同编码线路并合并重叠选集；历史持久化线路编码实现精准续播；同集换线（如 `EP2 → 第02集`）保留当前播放进度，中文/英文季号冲突及跨线路共享短标识冲突时保持当前播放并弹出选集，手动选择不同季未看剧集时从头起播且不串用旧进度。\n- **片源解析、严格 MacCMS XML、直播与连续编辑**：支持 HTTP(S) JSON 解析接口传参、按线路路由与全局解析头合并（保留跨域请求头保护）及相对路径补全；严格 `type=0` XML 源在分类、翻页、搜索与详情页正确区分 `ac=list / ac=videolist` 并保留自定义参数；支持仅含直播的配置独立导入、`proxy://` 外部节目单 Referer 传递及 M3U 百分号编码请求头解码；连续编辑片源保留既有手动覆盖（区分继承、手动指定与主动清空），显式 XML 源改名保类型、切换至明确 JSON 接口自动改用 `ac=detail`。\n- **订阅切换、搜索反馈与历史/收藏归属保护**：手输导入、扫码替换与切子仓统一当前源选择并重置旧分类与请求，首次扫码导入后“当前源”立即可用，跨源导航与历史重排按影片身份恢复焦点；单源与全站聚合搜索准确区分 HTTP 200 HTML/XML 错误页、JSON 错误码与带标准 `<!DOCTYPE rss>` 的有效零命中；兼容 `0.5.8` 旧删除墓碑防止同步复活已删记录，在仅加载单一来源但本地存在多来源证据时保护未归属旧历史与收藏，打开旧记录前弹出确认或恢复原源入口。\n\n## 包信息与构建记录\n\n- **安装包**：`MarcoMovie-0.5.9-android-lite.apk`（`1316000` B，更新兼容别名 `MarcoMovie-0.5.9-lite.apk`），包名 `com.pilipala.marcomovie.lite`，`compile_api: 14` / `min_api: 14`，`armeabi-v7a` 单 DEX。\n- **APK SHA-256**：`78991a42f11f3ad2fd035e64671dc3b7a92cd2d014581a06c008a55ac5899f8d`。\n- **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`（支持 `v1/v2/v3` 签名，可直接保留数据覆盖既有 Lite 版本）。\n- **对应源码包 SHA-256**：`MarcoMovie-android-lite-v0.5.9-source.zip`（`16616736` B）— `413fc5e9870137a1bc8e83cc10682303ad0613f98c9c8f821db81026e01687cc`（附构建报告 `build-report.json`）。\n- **构建提交**：`2e9389cbc72cfb2aa981cdb4ff100aa2e579a1b4`（已通过五轮独立复审，标签 `android-lite-v0.5.9`）。\n\n## 验证范围与已知限制\n\n- **已完成自动化构建与模拟器验收**：在 `2e9389cbc72cfb2aa981cdb4ff100aa2e579a1b4` 完成 API 14 `bootclasspath` 与 `D8 --min-api 14` 单 DEX 编译、独立源码快照逐条目一致性复核、`278` 项 JVM 回归、`8`",
+      "ipas": []
+    },
+    {
+      "tag": "windows-v0.7.1",
+      "name": "Marco Movie Windows 0.7.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-23",
+      "published_at": "2026-11-23T06:22:02Z",
+      "body": "# Marco Movie Windows 0.7.1\n\n发布日期：2026-11-23。应用版本 `0.7.1`（构建号 `78`）。本次 Windows x64 专项更新重点解决核显电脑播放流畅度与兼容性、全屏隐藏进度条弹幕静止、海报与剧集不匹配、动态漫画与正式动漫混淆以及剧集内集数错位与弹幕匹配偏差问题。\n\n## 更新内容\n\n- **新增 Windows MDK（`libmdk` / `fvp`）核显兼容播放引擎（`MdkPlatformPlayer` / `VideoKernel`）**：\n  - 引入 `fvp`（底层 `libmdk` + FFmpeg + `libass`）作为与 `libmpv` 并行的 Windows 可选播放引擎，面向 Intel / AMD 核显与轻薄本电脑深度调优：\n    - 默认硬件解码链 `MFT:d3d=11 → D3D11 → DXVA → CUDA → FFmpeg → dav1d`；当播放策略切换为「兼容缓冲」时自动将 `DXVA` 置顶以照顾老旧核显；\n    - 强制启用 `video.decoder=shader_resource=0` 避免部分核显驱动出现 D3D11 SRV 格式不兼容或黑屏，启动期初始化 `d3d11.sync.cpu=1` 与 Windows 中文字体（微软雅黑等）供原生 `libass` 字幕清晰渲染；\n    - 完整支持自定义请求头（跨集自动清理残留 `Referer`/`User-Agent`）、关键帧快速 Seek、0–200% 音量、倍速、循环模式及内嵌/外挂音轨与字幕轨切换。\n  - 在「设置 → 播放」新增 **Windows 播放引擎**（`MDK 核显兼容（推荐核显）` / `MPV 旗舰画质（libmpv）`），并在播放页右下角「更多」菜单与播放失败卡片提供**保留进度实时热切**；当 MDK 遇到不兼容流启动失败时自动无缝回退至 MPV 继续播放。\n- **修复全屏隐藏进度条时弹幕静止不动问题（`DanmuLayer` / `PlayerScreen`）**：\n  - 保留隐藏控制条且关闭底部细进度条时跳过整树 `setState()` 的性能优化，同时为 `DanmuLayer` 新增 `positionListenable`（`ValueListenable<int>`）独立时钟通道，将播放器实时进度直接喂给 `DanmuClockInterpolator`（防跑飞外推保护窗口调整为 `1000ms`），彻底修复进度条自动隐藏 2 秒后弹幕静止不动的问题。\n- **新增剧集内刮削、快速定位集数与弹幕集号校准（`SeriesScraper` / `SeriesScrapeSheet`）**：\n  - 支持在详情页与播放页内对当前剧集重新刮削与分季/集号校准，自动识别正片、SP/OVA/番外与错位命名，并支持快速搜索/定位目标集数；\n  - 将校准后的真实集数同步联动至弹幕查询与加载链路，解决因源站集名错位导致找不到想看的集数及弹幕与当前集不匹配的问题。\n- **优化 Windows 海报与实际剧集匹配准确度 & 区分动态漫画与正式动漫**：\n  - 强化 `PosterLoader`、`CastAvatarService` 与 `WindowsDetail` 的剧集/电影封面及演职员头像匹配策略，结合年份、介质形态与片名做严格过滤，减少同名不同剧与人物词条错误配图；\n  - 在 `CmsParser`、`CuratedDiscovery` 与详情/检索链路中明确识别并隔离「动态漫画 / 漫剧」与正式 3D/2D 动漫，避免两者混排与封面串片。\n\n## 包信息与构建记录\n\n- **Windows 64 位安装版（Inno Setup）**：`MarcoMovie-0.7.1-windows-x64-setup.exe`（`71616917` B，兼容别名 `MarcoMovie-0.7.1-windows-setup.exe`），SHA-256：`ae13048dc0d67152235b4a28e03f7301119f5d11b04c9d52d509319a97e05b06`。\n- **Windows 64 位绿色便携版**：`MarcoMovie-0.7.1-windows-x64-portable.zip`（`102641882` B，兼容别名 `MarcoMovie-0.7.1-windows-x64.zip`），SHA-256：`1a992fc9f917c375177a36a3afc16ebec95aabdb64f47535c60c28a55333407a`。\n- **对应源码包**：`MarcoMovie-wi",
+      "ipas": []
+    },
+    {
+      "tag": "ios-v0.7.5",
+      "name": "Marco Movie iOS / iPadOS 0.7.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-23",
+      "published_at": "2026-11-23T17:14:32Z",
+      "body": "# Marco Movie iOS / iPadOS 0.7.5\n\n发布日期：2026-11-24。应用版本 `0.7.5`（构建号 `98`），本次起提供**双包并行构建与 App 内自动分流更新**：主包基于 Xcode `26.6`（`iphoneos26.5` SDK，支持原生 iOS 26 / 27 Liquid Glass，`MinimumOSVersion = 15.0`），同时提供面向 iOS / iPadOS `14.0+` 设备的独立兼容包（Xcode `16.4` / `iphoneos18.5` SDK，`MinimumOSVersion = 14.0`）。本次更新汇总 `0.7.1` 至 `0.7.5` 的全部交互、播放、片源与详情页稳定性修复。\n\n## 更新内容\n\n- **双包并行构建与 App 内按系统版本自动分流更新**：\n  - 并行产出 **iOS 15.0+ 主包**（含原生 Liquid Glass SDK）与 **iOS 14.0+ 兼容包**；\n  - `AppUpdate` 与 `IosUpdateSheet` 按本机系统主版本自动匹配对应安装包：iOS 14.x 设备自动拉取并校验 `ios14-unsigned.ipa`（绝不误拉 `MinimumOSVersion = 15.0` 的主包），iOS 15.0+ / iOS 26 / iOS 27 设备自动拉取主包，并在保存文件名、旧包清理与镜像站同步中严格隔离。\n- **详情页刷新、线路与剧集身份精准绑定及网盘/M3U 链路修复**：\n  - 修复详情页下拉刷新请求状态、提示文案与松手动作一致性，支持刷新后发现新增剧集并准确保留用户手动选择的线路（覆盖同名线路、MacCMS `sid` 重排及夸克多分享重排场景）；\n  - 修复同名剧集删除后旧选集弹层误播相邻条目的问题，无法唯一确认目标时阻止误播并提示重选；\n  - 修复网盘分享部分撤回与临时 `503` 并发时的缓存回退逻辑：已确认撤回的分享彻底移除，临时故障分享保留历史剧集或可重试状态，过期重进与等待片源响应期间绝不显示或点播已撤回剧集；\n  - 修复 M3U 内嵌夸克分享链接在详情页首帧剥离后丢失原始输入导致首次无法展开的问题，响应前拦截点播、响应后首击即播，下拉刷新可发现新增剧集，并完整保留普通 M3U 直链与有效缓存的即时播放；\n  - 修复 XML 注释旧影片混入、根节点后附带源站错误文本误清缓存、以及夸克未返回 `stoken` 误标下架等问题。\n- **原生液态玻璃交互、首页可读性与片源能力升级（汇总 0.7.1 – 0.7.4）**：\n  - 升级苹果原生 SF Symbols 底部 Dock 图标、修复浮动 Logo 叠层顺序并恢复 `UiKitView` 之上原生 `UIMenu` 弹出；\n  - 优化默认首页卡片文字对比度、海报接缝衔接与高清 Hero 海报匹配；\n  - 增强配置中心、外部媒体库连接器、设备画质分级、剧集刮削、RTSP 直播、播放器 HUD 与 iPad / iPhone Duo 启动适配。\n\n## 包信息与构建记录\n\n- **未签名主包（iOS / iPadOS 15.0+，原生 iOS 26 / 27 Liquid Glass SDK）**：`MarcoMovie-0.7.5-ios-iphone-ipad-unsigned.ipa`（`63908850` B，兼容别名 `MarcoMovie-0.7.5-ios-unsigned.ipa`），SHA-256：`947784dd59bce99e2b56722972f34f62c3a9dd4d8b96e014649b139b63611cb0`。\n- **未签名兼容包（iOS / iPadOS 14.0+ 通用兼容版）**：`MarcoMovie-0.7.5-ios14-unsigned.ipa`（`63910444` B），SHA-256：`15615c0d21a6001e42c1909f12379fa671ea069abd90fe48f7c2271ecf442b1f`。\n- **对应源码包**：`MarcoMovie-ios-v0.7.5-source.zip`（`11533735` B），SHA-256：`3c1c0f76b4c9e904cddd5a2d0e18c09d292431b0d52c9d9af96a73d7dc94f808`。\n- **构建提交与 CI 记录**：`88fd7229c6d0e2c457308ec077b07ef80a9bdaa5`。[iOS 15.0+ 主包构建（Job 137852332364 · Run 45219248528）](https://g",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.7.5-ios-iphone-ipad-unsigned.ipa",
+          "size": 63908850,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.5/MarcoMovie-0.7.5-ios-iphone-ipad-unsigned.ipa",
+          "id": 783826228,
+          "updated_at": "2026-11-23T17:14:30Z",
+          "digest": "sha256:947784dd59bce99e2b56722972f34f62c3a9dd4d8b96e014649b139b63611cb0",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.7.5-ios-unsigned.ipa",
+          "size": 63908850,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.5/MarcoMovie-0.7.5-ios-unsigned.ipa",
+          "id": 783826231,
+          "updated_at": "2026-11-23T17:14:30Z",
+          "digest": "sha256:947784dd59bce99e2b56722972f34f62c3a9dd4d8b96e014649b139b63611cb0",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.7.5-ios14-unsigned.ipa",
+          "size": 63910444,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.5/MarcoMovie-0.7.5-ios14-unsigned.ipa",
+          "id": 783826223,
+          "updated_at": "2026-11-23T17:14:31Z",
+          "digest": "sha256:15615c0d21a6001e42c1909f12379fa671ea069abd90fe48f7c2271ecf442b1f",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "windows-v0.7.0",
+      "name": "Marco Movie Windows 0.7.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-22",
+      "published_at": "2026-11-22T20:44:51Z",
+      "body": "# Marco Movie Windows 0.7.0\n\n发布日期：2026-11-23。应用版本 `0.7.0`（构建号 `77`）。本次大版本更新围绕 Windows x64 桌面端开展视听画质、片源生态与原盘流式播放全方位升级：解封 MPV 三档高画质缩放与 HDR 动态色调映射、新增 4 档人声对白响度增强、随包内置免安装官方 Python 3.11.9 运行时、接入零捆绑原生 Edge WebView2 动态网页嗅探与异步 JS 兜底引擎、上线默认 512 MB 分块落盘缓存与 HLS 点播去广告，并新增蓝光/DVD 原盘 `.iso` 2 KiB 按需 Range 流式直播。\n\n## 更新内容\n\n- **MPV 三档高画质解码、HDR 动态色调映射与 4 档人声响度增强（`WindowsVideoQualityController`）**：\n  - 解除 Windows 端既往固定的 `bilinear` 缩放与关闭峰值检测限制，新增 **「省电兼容 / 高画质 HDR 映射（默认推荐：`spline36` + `mitchell` 缩放、`bt.2446a -> bt.2390 -> spline` 色调映射自动回退链、`hdr-compute-peak=yes` 动态峰值检测与 `gamut-mapping-mode=perceptual`）/ 旗舰超清锐利（`ewa_lanczossharp` + `deband` 去色带）」** 三档画质预设；\n  - 智能硬解联动与超分解耦：常规播放优先零拷贝硬件解码，开启 `Anime4K v4.0.1` 或切换兼容内核时自动联动 `d3d11va-copy`，关闭 Anime4K 时自动恢复当前画质档位专属缩放器；\n  - 新增 4 档 `dynaudnorm` **音频响度与人声对白增强**（关闭 / 轻度 / 标准 / 影院人声），桌面播放页 HUD 与设置页均可实时热切换。\n- **随包内置免安装 Python 3.11.9 原生运行时（`DesktopPythonBridge`）**：\n  - 构建期自动组装并经 SHA-256 严格校验的官方 Python `3.11.9` Embeddable（`win_amd64`）与 `requests`、`urllib3`、`certifi`、`idna`、`charset-normalizer`、`beautifulsoup4`、`soupsieve`、`typing-extensions`、`pyquery`、`cssselect`、`pycryptodome`、`lxml` 完整依赖，开箱即用免装系统 Python（`-I` 隔离模式防止宿主机环境变量干扰）；\n  - 新增常驻 JSON-RPC 子进程池（`maxSessions = 4` LRU 复用、单次调用超时保护与退出自动回收）及 TVBox `Spider` 兼容垫片；Inno Setup 安装程序升级覆盖前自动清理旧 `{app}\\data\\python` 目录。\n- **轻量原生 Edge WebView2 动态嗅探与异步 JS 插件（`MarcoWebview2Plugin`）**：\n  - 零 NuGet 依赖、免捆绑百兆浏览器内核，动态加载系统 Evergreen Edge WebView2 Runtime（缺失 WebView2 的精简版系统自动安静降级，绝不崩溃）；\n  - 实现静音离屏 **Stage-3 动态网页媒体嗅探**（`marco_movie/web_sniffer`：原生 204 广告域名拦截、自定义 `rules` 正则匹配、捕获真实请求头与 Cookie、`clickScript` 自动触发播放、超时销毁）及懒加载离屏 **异步 JS / DRPY2 兜底宿主**（`marco_movie/webview_js`：QuickJS 遇到 `DOMParser` / `crypto.subtle` 等浏览器 API 缺失时自动回退），并完整支持配置 `rules` 与 `ads` 解析持久化。\n- **512 MB 分块落盘缓存（`DiskBlockCache`）、HLS 点播去广告与蓝光原盘 `.iso` 流式代理（`BlurayIsoProxy`）**：\n  - `LocalMediaLease` 新增点播 `#EXT-X-DISCONTINUITY` 短广告片段启发式剥离（直播流不介入）与 `256 KiB` 对齐分块落盘缓存（Windows 默认 `512 MB`，支持 `关闭 / 256 MB / 512 MB / 1 GB / 2 GB` 档位调节与一键清空）；\n  - 新增纯 Dart `BlurayIsoP",
+      "ipas": []
+    },
+    {
+      "tag": "ios-v0.7.0",
+      "name": "Marco Movie iOS / iPadOS 0.7.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-22",
+      "published_at": "2026-11-22T20:43:46Z",
+      "body": "# Marco Movie iOS / iPadOS 0.7.0\n\n发布日期：2026-11-23。应用版本 `0.7.0`（构建号 `93`），基于 Xcode `27.2` / iOS `27.2` SDK 编译，并完整保持 `MinimumOSVersion = 15.0` 向下兼容 iOS / iPadOS `15.0+` 及 iOS `16.4` 巨魔（TrollStore）安装。本次大版本更新围绕 **真·iOS 27 原生液态玻璃交互重构**、**AVPlayer + libmpv 双引擎画中画与人声增强** 以及 **内置 CPython 3.14 生态补齐与 HLS 分块缓存/去广告** 三大方向全面升级。\n\n## 更新内容\n\n- **真·iOS 27 原生液态玻璃宿主体系与二阶物理弹簧动效（`MarcoLiquidGlass.swift` / `Ios27Spring`）**：\n  - 根控制器升级为真系统原生 `UITabBar` + `UIGlassContainerEffect` 宿主（`configureRootTabChrome` / `setRootTabSelectedIndex` / `setRootTabMinimized` / `setRootTabVisible`）与真 `UIButton.Configuration.glass()` / `.prominentGlass()`，支持滚动连续最小化、横竖屏自适应与二级页面/全屏播放页无缝弹簧隐显，彻底取代旧版非原生底部模拟胶囊；\n  - 新增原生 `UIContextMenuInteraction` 长按预览菜单、无箭头原位生长液态菜单、底部/侧边内缩同心圆角悬浮半屏面板（`Ios27LiquidSheet`）以及原位流体缩放转场（`.zoom` 风格路由）；\n  - 全域动效与手势交互对齐 `Ios27Spring`（`.snappy` / `.smooth` / `.bouncy`）二阶物理弹簧模型（支持中途打断速度继承），并在 iOS 15–18 / 巨魔环境与开启「减弱动态效果 / 降低透明度」时自动平滑回退。\n- **AVPlayer + libmpv 双引擎、自动画中画（PiP）、AirPlay 2 与高阶视听增强（`MarcoAvPlayerEngine.swift` / `IosMpvProfile`）**：\n  - 新增 Apple 原生低功耗 `AVQueuePlayer` 播放引擎，支持 `AVPictureInPictureController`（含 `canStartPictureInPictureAutomaticallyFromInline` 上滑退后台自动开启小窗画中画及前台恢复）、AirPlay 2 隔空投屏选择器与原生字幕/音轨切换；\n  - 智能双核协同：标准 HLS / MP4 优先走低功耗原生 `AVPlayer`；遇到 `.mkv` / `.flv` / `.avi` / `.ts`、外挂 `.ass`/`.ssa` 特效字幕或流内解码异常时，自动在当前毫秒级播放进度无缝回退 `libmpv` 续播；\n  - 优化 iOS `libmpv` 内存分级（`< 6 GB` 内存设备默认 `64 MiB`，`>= 6 GB` 设备支持 `128 MiB` 大缓冲开关）、HDR 自动峰值色调映射、4 档动态人声响度增强（`dynaudnorm`）以及 Apple Silicon A15+ / M 系轻量化单通道 `Anime4K_Upscale_CNN_x2_S.glsl` 实时超分（内置 `ProcessInfo.thermalState` 过热自动关闭保护）。\n- **片源播放链路补齐、离线分块缓存、HLS 去广告与内置 CPython 3.14 扩容**：\n  - 新增直链 `256 KiB` 对齐分块落盘缓存（`DiskBlockCache`，支持 HTTP `206` Range、`416` 自动降级回退、LRU 容量淘汰，`Off / 128 MB / 256 MB / 512 MB` 可调与一键清理）及点播 `#EXT-X-DISCONTINUITY` HLS 短广告段启发式剔除（直播流零误伤）；\n  - 打通 `CmsClient` -> `WebMediaResolver` 配置级 `rules` / `ads` 规则透传与 `MarcoWebSnifferAndJsHost.swift`（原生 `WKContentRuleList` 广告拦截、自动点击嗅探与离屏 `WKWebView` 异步 JS / DRPY2 兜底引擎）；\n  - 内置 iOS CPython `3.14` 运",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.7.0-ios-iphone-ipad-unsigned.ipa",
+          "size": 63924528,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.0/MarcoMovie-0.7.0-ios-iphone-ipad-unsigned.ipa",
+          "id": 780400564,
+          "updated_at": "2026-11-22T20:43:43Z",
+          "digest": "sha256:d24a947cae3e9d26a536fde11a113bac95a0c5ef986114ce3ecdf1ffbe891e26",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.7.0-ios-unsigned.ipa",
+          "size": 63924528,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.0/MarcoMovie-0.7.0-ios-unsigned.ipa",
+          "id": 780400563,
+          "updated_at": "2026-11-22T20:43:45Z",
+          "digest": "sha256:d24a947cae3e9d26a536fde11a113bac95a0c5ef986114ce3ecdf1ffbe891e26",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "ios-v0.6.1",
+      "name": "Marco Movie iOS / iPadOS 0.6.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-22",
+      "published_at": "2026-11-22T13:43:19Z",
+      "body": "# Marco Movie iOS / iPadOS 0.6.1\n\n发布日期：2026-11-22。应用版本 `0.6.1`（构建号 `92`），基于 Xcode `27.2` / iOS `27.2` SDK 编译，并完整保持 `MinimumOSVersion = 15.0` 向下兼容 iOS / iPadOS `15.0+` 及 iOS `16.4` 巨魔（TrollStore）安装。本次更新聚焦 iPhone Duo 原生全适配、首页影院级连续氛围过渡、底部导航四按钮重绘与独立选中态动效、独立直播源管理与流畅播放、夸克代理画质切换修复，以及全端日间 / 夜间模式可读性全面治理。\n\n## 更新内容\n\n- **iPhone Duo 原生全适配与 iOS 27.2 SDK 升级**：\n  - 迁移至 `UIScene` 与 `FlutterImplicitEngineDelegate` 现代生命周期，关闭 `UIRequiresFullScreen` 并全面移除 `UIScreen.main` 静态尺寸假设，实时响应窗口折叠/展开与分屏尺寸变化；\n  - 新增 `AppleViewportLayout` 响应式视窗体系，覆盖 iPhone Duo 5.4\" 外屏、7.6\" 展开内屏、横竖屏与 Split View 窄屏，动态协调首页 Hero 高度、海报网格列宽、悬浮 Dock 尺寸与详情页双栏布局；\n  - 保留 `MinimumOSVersion = 15.0` 及全部内嵌 Mach-O `minos <= 15.0`，同时兼顾最新系统液态玻璃特性与 iOS 16.4 巨魔兼容。\n- **首页连续氛围过渡重构与零闪白线性卡片转场**：\n  - 将海报氛围底色层移至 `CustomScrollView` 后方独立 Layer 0，根治旧版 Sliver 0 向下溢出遮罩盖在「光影风向标」文字与卡片上的发灰问题，并彻底移除日间圆角白帽；\n  - 采样海报下半区真实自然色调，经 8 段平滑单色氛围渐变无缝衔接至后方 Layer 0，在首行海报卡片背后自然淡出到纯日间 `#E9ECF2` / 夜间 `#000000` 页面底色；左右滑动轮播封面时氛围色与首栏标题实时插值变色并按明度自动反色；\n  - 修复点击首页推荐与列表剧集卡片打开及返回时的闪白抖动问题，首屏完整呈现首页封面与首行精选卡片。\n- **底部 4 个导航按钮重绘与独立选中态动效**：\n  - 重绘「主页 / 直播 / 片库 / 设置」4 枚双色分层矢量图标（主页影院屏+星芒、直播信号塔+绯红 Live 信号点、片库三层胶片卡+书签、设置六瓣精密表盘齿轮），原生 iOS 26/27 `CoreAnimation / CAShapeLayer` 与 iOS 15–18 / 巨魔 Flutter `CustomPainter` 像素级一致；\n  - 每个按钮配备专属选中态弹性微动效（影院屏星芒弹出、直播绯红雷达波错峰扩散、片库三层卡片阶梯展开、设置齿轮顺时针精密旋转 60° 并点亮中心点），同步支持点按、重复点击微弹与按住液态玻璃横滑逐个联动，并完整遵循系统「减弱动态效果」设置；\n  - 升级选中态微光蓝调磨砂胶囊，日间/夜间模式对比度更清晰。\n- **独立直播源导入、自动归类/测速/台标与流畅直播播放**：\n  - 支持独立导入 M3U / TXT 直播源（网络地址、本地文件、粘贴内容），提供自动智能分组（央视/卫视/4K/港澳台/体育/影视等）、品牌台标匹配与批量延迟测速优快排序（不可用频道自动归入「失效频道」）；\n  - 重做直播页顶部操作布局与导入弹窗排版，提升整体呼吸感与居中按钮规范；优化直播流起播缓冲策略、协议头透传与多路无感回退，提升换台与弱网稳定性。\n- **夸克画质切换代理修复、日间/夜间模式全面适配与 iOS 16.4 巨魔修复**：\n  - 修复播放页切换夸克网盘（CatPaw）清晰度时无法切回本机代理且保留 Cookie 的问题；\n  - 移除无效的液态玻璃强度滑块；全面排查并修复日间/夜间模式切换后设置页字号偏小看不清、搜索栏日间黑底看不清输入、详情页顶栏按钮可读性受影响及原生/Flutter 控件未随主题自适应的问题；\n  - 修复 iOS 16.4 巨魔安装环境下底部悬浮搜索图标漂移的问题。\n\n## 包信息与构建记录\n\n- **未签名 IPA（iPhone / iPad / iPhone Duo 通用）**：`MarcoMovie-0.6.1-ios-iphone-ipad-unsigned.ipa`（`63543076` B，更新兼容别名 `MarcoMovie-0.6.1-ios-unsigned.ipa`），SHA-256：`8f16",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.6.1-ios-iphone-ipad-unsigned.ipa",
+          "size": 63543076,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.6.1/MarcoMovie-0.6.1-ios-iphone-ipad-unsigned.ipa",
+          "id": 779190800,
+          "updated_at": "2026-11-22T13:40:49Z",
+          "digest": "sha256:8f1616c93d7f837929f931b033134d591e4c78fd5727e344419ec078d1f32c08",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.6.1-ios-unsigned.ipa",
+          "size": 63543076,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.6.1/MarcoMovie-0.6.1-ios-unsigned.ipa",
+          "id": 779192841,
+          "updated_at": "2026-11-22T13:43:18Z",
+          "digest": "sha256:8f1616c93d7f837929f931b033134d591e4c78fd5727e344419ec078d1f32c08",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "android-tv-v0.6.2",
+      "name": "Marco Movie Android 电视 / 盒子 0.6.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-22",
+      "published_at": "2026-11-22T16:41:47Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.6.2\n\n发布日期：2026-11-23。应用版本 `0.6.2`（版本代码 `99`）；最低 Android 6 / API 23。本次发布为针对电视端 `0.6.1` 用户反馈的专项修复与多源体验升级：根治播放器释放态空指针闪退与 `libmpv` 原生 `SIGABRT` 崩溃，新增订阅源每日自动更新、多源导入自动分组以及网盘中心与各订阅源配置中心的统一兼容。\n\n## 本次更新\n\n- **修复 0.6.1 播放页闪退与 `libmpv` 原生崩溃（`SIGABRT`）**：\n  - 修复播放器释放后定时进度/状态查询访问空 `ExoPlayer` 引发的 `NullPointerException`（崩溃指纹 `0132b0f66069`）：在 `MoviePlayer` 全量公开查询、暂停、分辨率、规格徽章与解码诊断接口补齐 `released || exo == null` 守卫；\n  - 强化原生 `libmpv` 生命周期与 32 位电视内存控制：`MpvPlayer` 初始化默认采用 `vo=\"null\"` / `force-window=\"no\"`，在切换 `Surface` 及销毁前先显式切回 `vo=\"null\"` 再解绑表面，初始化异常时立即回收原生句柄；32 位 `armeabi-v7a` 设备限制 `demuxer-max-bytes` 为 `32 MiB` 并关闭高开销 `hdr-compute-peak`，同步补齐 `mediaBadges()`、`isHdrVideo()`、音轨/字幕轨及 HDR 回调；\n  - `PlaybackController` 对 DRM 加密流自动跳过 MPV，并在 MPV 初始化抛异常时平滑回退至 `MoviePlayer`（Media3），避免点击播放或切内核直接闪退。\n- **导入订阅源每日自动更新（`SubscriptionManager` / `SourceController`）**：\n  - 新增 24 小时周期订阅源自动刷新机制（默认开启，可在设置页「每日自动更新订阅」开关控制，或随时在设置页及「切换源 / 仓库管理」点击「立即刷新订阅」手动触发）；\n  - 冷启动延后与返回前台静默检查到期订阅，检测到播放器正在播放时自动推迟绝不打断观影；刷新采用原子校验（新配置校验合法后才覆盖，保留本地缓存与用户在片源管理中的启用/隐藏自定义），并记录每个订阅的最后更新时间戳与状态。\n- **支持导入多个订阅源并自动分组**：\n  - 新增纯 Java 多源解析与合并分组引擎（`SubscriptionManager`）：手机扫码推送网页与电视手动地址输入框均支持一次粘贴多行订阅地址（可选「与当前源合并」复选框，支持 `分组名,URL` 自定义分组名），自动为每个订阅的站点打上来源分组标签、保留各自独立的 `jar`/`api`/`ext` 依赖、确定性消解重名 `site.key` 冲突并按来源公平上限合并；\n  - 「切换源 / 仓库管理」新增「多源合并 / 删除」以及子仓库多选合并（`勾选多个子仓库合并并自动分组`），可随时将多个已添加订阅源或子仓库一键合并并自动分组。\n- **网盘中心弹窗与各订阅源「配置中心」全面兼容**：\n  - 自动发现当前订阅（含多源合并分组）内的全部配置中心站点，支持按当前分组优先匹配并在网盘弹窗顶部显式展示当前绑定的配置中心名称与一键「切换配置中心」按钮；\n  - 夸克、UC、百度网盘、阿里云盘四盘快捷按钮直达所选配置中心对应网盘登录动作（非标准 MyDrive 驱动自动降级打开对应动态配置中心页，不再死锁报错），新增「更多网盘 (115/天翼…)」与「打开当前配置中心」直达入口；登录状态按配置中心独立隔离记录，并扩展 115 / 天翼 / 移动 / 123 / 迅雷等 Cookie 文件识别。\n\n## 验证范围与构建记录\n\n- **自动化构建与回归校验（精确构建提交 `0e1ed283e8b6fe5eb44b006e03ac9dc795465cdf`）**：\n  - 公开内容合规守卫 `scripts/check_public_content.py`（`1567` 追踪文件零告警）、`scripts/sync_readme_versions.py --check` 版本对齐与 `scripts/format_java.py --check`（`288` 个 Java 文件）全部通过；\n  - 全部 `35` 组 Android JVM 回归测试套件全量通过，包括新增 `Tv061FeedbackChecks`（`41/41` 项：覆盖 `MoviePlayer`",
+      "ipas": []
+    },
+    {
+      "tag": "android-tv-v0.6.1",
+      "name": "Marco Movie Android 电视 / 盒子 0.6.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-22",
+      "published_at": "2026-11-22T14:29:22Z",
+      "body": "# Marco Movie Android 电视 / 盒子 0.6.1\n\n发布日期：2026-11-22。应用版本 `0.6.1`（版本代码 `97`）；最低 Android 6 / API 23。本次发布整合了全部电视端未发布的体验与能力升级，并同步落地完整高画质多内核播放与片源适配升级（MPV 可选高画质内核 + Media3 OkHttp/HDR/响度增强 + HLS 伪装分片实时代理 + 256 KiB 直链分块缓存 + WebResolver 规则/去广告 + WebView 异步 JS 兜底 + 内置 CPython 3.11 运行时）。\n\n## 本次更新\n\n- **可选 MPV 高画质播放内核（`libmpv 0.4.1`）与 Media3 全面增强**：\n  - 集成官方 Maven `dev.jdtech.mpv:libmpv:0.4.1`，可在播放菜单或设置页随时切换至 **MPV 高画质内核**（`PLAYER_ENGINE = 3`，保留既有 Exo / IJK / 系统播放器选项且异常时自动回退 Media3），支持 `gpu-next` + `libplacebo` HDR 自动峰值色调映射、`libass` 特效字幕、MIT 许可 `Anime4K_Upscale_CNN_x2_S.glsl` 实时超分滤镜及硬解 Direct-Guard 降级保护；\n  - Media3 内核升级为 `media3-datasource-okhttp:1.5.1`（HTTP/2 连接池与断连重试）、基于本机显示能力协商杜比视界基底降级（`hasDisplayDolbyVisionSupport`），并新增 Amlogic / 非广色域电视 HDR 窗体防闪策略（`shouldRequestWindowHdrColorMode`）；\n  - 新增 Media3 `LoudnessEnhancer` 与 MPV 音量增益双路**人声/响度增益**（`0..+12 dB`）。\n- **片源播放链路与脚本运行时升级**：\n  - **HLS 伪装分片实时修正代理（`HlsStreamProxy`）**：仅用 64 KiB 头部流式探测 3×188 字节 `0x47` TS 同步头即可零全片缓冲剥离伪装 PNG/JPG/GIF 头，重写嵌套 m3u8 / Key / Map，并支持可选点播 `#EXT-X-DISCONTINUITY` 广告段启发式过滤；\n  - **256 KiB 直链本地分块缓存（`MediaDiskCache`）**：为直链点播提供 `/kcache/<sid>` 落盘分块缓存（完整 HTTP `206` Range 与 `416` 自动降级、LRU 回收，默认 256 MB，支持关闭至 1024 MB 可调）；\n  - **配置级嗅探规则与广告拦截（`Cms` / `WebResolver`）**：支持解析配置 `rules`（`hosts` / `regex` / `exclude` / `script` / `click`）与 `ads` 列表，提供广告域名拦截、自动点击脚本注入、Cookie 透传、RTMP/RTSP 直链捕获及 API 26+ `onRenderProcessGone` 渲染进程恢复；\n  - **离屏 WebView 异步 JS 兜底与内置原生 CPython 3.11**：QuickJS 遇到 `Promise` / `DOMParser` / ES2022+ 脚本异常时自动回退至离屏 Blink WebView（`WebViewJsEngine`）；内置官方 CPython `3.11.17-0` 与 NDK r28c 编译的 `libmarco_python.so` 桥接（含官方纯 Python `requests` / `urllib3` / `certifi` / `idna` / `charset_normalizer` / `soupsieve` / `pyaes` 与 `Crypto` / `lxml` / `bs4` 兼容层），原生运行 Python 3.11 爬虫源，无需外部 Python 环境。\n- **电视端大版本功能与操控体验整合**：\n  - **AList 原生网盘源引擎（`AlistAccounts` / `AlistEngine`）**：支持挂载多组 AList 服务、自动令牌刷新、自然集数排序、直链播放及中文字幕自动优先挂载；\n  - **智能音轨/字幕记忆与跨源续播兜底**：新增 `SubtitlePreferenceStore`（双语简体中文优先、智能规避口述影像音轨、分剧集记忆偏好）与 `HistoryResumeMatcher`（",
+      "ipas": []
+    },
+    {
+      "tag": "android-mobile-v0.6.0",
+      "name": "Marco Movie Android 手机 / 平板 0.6.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-22",
+      "published_at": "2026-11-22T14:56:27Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.6.0\n\n发布日期：2026-11-22。应用版本 `0.6.0`（版本代码 `98`）；最低 Android 6 / API 23，完整提供 `armeabi-v7a` + 16 KB 页面对齐 `arm64-v8a` 双架构原生库。本次升级同步补齐高画质多内核播放、完整片源代理/缓存/嗅探/运行时生态，以及 AList 原生引擎、智能音轨字幕记忆、跨源续播与崩溃上报等最新能力。\n\n## 本次更新\n\n- **可选 MPV 高画质播放内核（`libmpv 0.4.1`）与 Media3 全面增强**：\n  - 集成官方 Maven `dev.jdtech.mpv:libmpv:0.4.1`（32/64 位双 ABI），可在播放页或设置页切换至 **MPV 高画质内核**（`PLAYER_ENGINE = 3`，异常自动回退 Media3），内置 `gpu-next` + `libplacebo` HDR 自动峰值色调映射、`libass` 特效字幕、MIT 许可 `Anime4K_Upscale_CNN_x2_S.glsl` 实时超分滤镜与 Direct-Guard 硬解保护；\n  - Media3 内核升级为 `media3-datasource-okhttp:1.5.1`（HTTP/2 连接池）、基于显示能力协商杜比视界基底降级（`hasDisplayDolbyVisionSupport`），并新增 Media3 `LoudnessEnhancer` 与 MPV 双路**人声/响度增益**（`0..+12 dB`）；\n  - 同步在 `MobileIosSettings` 与 `MobileShell` 设置页中开放 MPV 内核、HDR 色调映射、Anime4K 超分、HLS 代理/广告过滤、本地分块缓存容量、响度增益、内置 CPython 与 WebView JS 兜底开关。\n- **片源适配与代理缓存全面升级**：\n  - **HLS 伪装分片实时修正代理（`HlsStreamProxy`）**：64 KiB 头部流式探测 3×188 字节 `0x47` TS 同步头，零全片缓冲剥离伪装 PNG/JPG/GIF 头，重写嵌套 m3u8 / Key / Map，并支持可选点播 `#EXT-X-DISCONTINUITY` 广告段启发式过滤；\n  - **256 KiB 直链本地分块缓存（`MediaDiskCache`）**：支持 HTTP `206` Range 与 `416` 回退、LRU 容量管理（默认 256 MB，支持关闭至 1 GB 可调）；\n  - **配置级嗅探规则与广告拦截（`Cms` / `WebResolver`）**：解析 `rules`（`hosts` / `regex` / `exclude` / `script` / `click`）与 `ads` 广告域名，支持广告拦截、脚本自动点击、Cookie 透传、RTMP/RTSP 直链捕获与 API 26+ 渲染进程崩溃恢复；\n  - **离屏 WebView 异步 JS 兜底与内置原生 CPython 3.11**：QuickJS 遇 `Promise` / `DOMParser` / ES2022+ 脚本异常自动回退至离屏 Blink WebView（`WebViewJsEngine`）；内置官方 CPython `3.11.17-0` 与 16 KB 页面对齐 `arm64-v8a` / `armeabi-v7a` `libmarco_python.so` 桥接及官方纯 Python 依赖包（`requests` / `urllib3` / `certifi` / `idna` / `charset_normalizer` / `soupsieve` / `pyaes` + `Crypto` / `lxml` / `bs4` 兼容层）。\n- **核心片源、音轨字幕与诊断能力同步增强**：\n  - 集成 **AList 原生网盘源引擎（`AlistAccounts` / `AlistEngine`）**、**智能音轨与字幕记忆（`SubtitlePreferenceStore`）**、**跨源失效自动续播匹配（`HistoryResumeMatcher`）**、**新版磨砂弹幕设置面板（`DanmuSettingsPanel`）**、**直播分组收藏与屏蔽（`LivePreferences`）** 以及 **崩溃日志收集与上报（`CrashReport*`）**。\n\n## 验证范围与构建记录\n\n- **自动化构建与回归校验（精确构建提交 `36333b602697ec02afe",
+      "ipas": []
+    },
+    {
+      "tag": "windows-v0.6.0",
+      "name": "Marco Movie Windows 0.6.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-21",
+      "published_at": "2026-11-21T13:05:13Z",
+      "body": "# Marco Movie Windows 0.6.0\n\n发布日期：2026-11-21。应用版本 `0.6.0`（构建号 `76`）。本次大版本更新围绕 Windows 桌面端开展专项体验重构：推出「Quiet Cinema Studio」克制深色影院主题体系、彻底重构 PC 桌面播放页 HUD 与防重复「更多」弹层、升级全幅双模态自适应详情大海报与无边框演职员/线路区、修复 M3U 频道内联请求头与 Windows HTTPS 直播播放、重做左对齐筛选面板与采集源过滤逻辑、新增搜索页「海报 / 列表」布局切换，并实现极速关闭与原生 Windows 系统托盘常驻。\n\n## 更新内容\n\n- **Quiet Cinema Studio 桌面主题与居中自适应导航**：收敛旧版高饱和渐变底色，默认切换至低饱和克制深色影院预设（`obsidian`），保留深浅多套预设并修复浅色纸张主题下标题栏图标与文字对比度；首页顶部导航胶囊改为全宽自适应水平居中。\n- **首页等高多卡推荐与高清横屏海报**：统一首页推荐卡片与「最近在看」卡片高度，宽屏拉宽窗口时自动增加推荐剧集卡片数量（不再单卡无限拉长）；修复 `PosterLoader` 中 Bing 宽屏解析正则缺陷并引入严格片名上下文校验，自动拉取真实高清横版海报/剧照，无横图时自动降级为氛围模糊 + 右侧清晰竖版小海报，彻底消除竖图强行拉伸发糊问题。\n- **Windows 桌面播放页 HUD 全面重构**：\n  - 进度条扩展为全宽桌面级布局；\n  - 锁屏按钮移至画面水平中线最左侧；\n  - 播放 / 暂停与快进 / 快退按钮居中展示于画面正中，缓冲加载提示胶囊下移至中控按钮下方，杜绝重叠；\n  - 将「更多」从触屏横向滑块重构为桌面原生紧凑弹出面板，剔除与主工具栏重复的按钮项（倍速、字幕、定时等），仅保留桌面二线控制项并支持 `Esc` 快捷关闭。\n- **沉浸式全幅双模态详情页、真实演员头像与无框极简布局**：\n  - 详情页升级为全幅大屏沉浸舞台：有真实高清横图时展示全幅高清宽屏剧照（仅在左下文字与按钮区做局部渐变淡化）；仅有竖版海报时自动切换 Apple TV+ / Infuse 风格「深景深海报氛围模糊背景 + 右侧完整高清 `2:3` 悬浮主海报卡」，兼顾观感与完整构图；\n  - 线路选择、选集、正倒序、全部剧集、切换片源与剧情简介整合为收纳展开式按钮组，并移除线路栏与演职员区外层的卡片边框，直接悬浮于影院深色画布；同步清洗部分采集源简介里的 `[展开全部]` 重复片段与站点水印；\n  - 新增 `CastAvatarSection` 与 `CastAvatarService`，支持通过百度百科词条卡与 Bing 人像优先解析真实演员照片，并平滑回退姓名首字色标头像。\n- **发现页左对齐筛选面板、搜索双视图与筛选链路修复**：\n  - 重新设计发现页多维筛选面板（分类 / 类型 / 地区 / 年份），全部筛选行严格左对齐并修复 `WoggNetdiskAdapter`、`CspBridge` 与 MacCMS 服务端及本地筛选未实际生效的问题；\n  - 搜索页新增「海报封面 / 列表展示」一键布局切换并记住用户偏好，卡片尺寸随窗口宽度自适应调节。\n- **直播源兼容性与 M3U 内联请求头彻底修复**：\n  - 修复 `LiveCatalogParser` 丢弃 `#EXTINF:` 行内 `http-user-agent` / `http-referer` / `http-origin` / `http-cookie` 与 `#KODIPROP` 请求头的缺陷，使依赖专属 UA（如 `AptvPlayer-UA`、`iPhone`、`aliplayer`）的 IPTV 频道（央视、卫视、4K 频道等）恢复正常播放；\n  - 强制 Windows 端所有 `https://` 直播与点播流走 `LocalMediaLease`（使用系统根证书存储），规避捆绑 `libmpv` 无内置 CA 导致的 mbedTLS 握手失败；补充记录并展示真实上游 HTTP 状态码（如 `HTTP 404 / 403 / 502`），报错时自动清理残留 HUD 提示并隐藏与直播无关的网盘配置入口。\n- **点击关闭极速响应与原生 Windows 系统托盘**：\n  - 新增原生 Win32 系统托盘图标与右键菜单（`WindowsTrayService` + `prepare_platform.py` 注入），在设置页提供「点击关闭按钮时：直接退出 / 隐藏到右下角系统托盘」选项；\n  - 直接退出时改为先瞬时隐藏窗口再并行限超时回收后台会话，彻底消除关闭卡顿。\n\n## 包信息与构建记录\n",
+      "ipas": []
+    },
+    {
+      "tag": "windows-v0.5.25",
+      "name": "Marco Movie Windows 0.5.25",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-21",
+      "published_at": "2026-11-21T03:30:17Z",
+      "body": "# Marco Movie Windows 0.5.25\n\n发布日期：2026-11-21。应用版本 `0.5.25`（构建号 `75`）。本次更新保留 Windows 桌面既有 `winFastGlass` 无模糊高速架构、静态背景与完整本地用户数据兼容，新增桌面专属 `Anime4K v4.0.1` 4 档热切换、`DesktopPlayerHud` 键鼠播放交互与细进度条、清洁室 30 秒分片弹幕引擎、详情媒体规格徽章及宽屏双栏 5 幕新手引导。\n\n## 更新内容\n\n- **桌面专属 Anime4K `v4.0.1` 实时画质增强（热切换 + `bilinear` 守卫）**：在尊重 MIT 许可的前提下内置 `bloc97/Anime4K v4.0.1` 6 枚官方 GLSL 着色器（含逐文件 SHA-256 校验与 `THIRD_PARTY_NOTICES.md` 声明），通过 `Anime4kController` 在播放器内支持 **「关闭 / 性能 / 均衡 / 画质」** 4 档热切换而不中断当前播放（`> 1080p` 片源弹窗展示显卡负载提示）；未开启时严格保持 Windows ANGLE/D3D11 既有低开销 `bilinear` 采样，仅在启用非关闭预设后临时切至 `spline36` 并注入着色器链，切回「关闭」或退出播放立即恢复默认 `bilinear`。\n- **`DesktopPlayerHud` 键鼠播放交互、起播规格与细进度条**：完整保留 Windows `winFastGlass` 无模糊高速面板、静态 `WindowsBackdrop` 与 `185ms` 快速转场架构；`DesktopPlayerHud` 支持鼠标静止 `2.5s` 自动隐去、滚轮调音量、短按/长按 `←` / `→` 复用 `TvRemoteSeekController` 加速预览（带顶部预览胶囊、松手提交、`Esc` 抢占取消）、`S` 循环切换倍速、`[` / `]` 步进调速、`D` 一键开关弹幕、`Space` / `M` / `N` / `P` / `F` / `F11` / `Ctrl+W` 快捷键；嵌入小窗或文本框聚焦时严禁抢占焦点；新增 `StartSpecOverlay` 起播媒体规格徽章条、底部常驻细进度条、`3` 秒跳过倒计时胶囊与定时关闭面板（含最后 `30` 秒延长提示）。\n- **清洁室 30 秒分片弹幕引擎与字幕置顶顺序**：接入 `DanmuSegmentCache` / `DandanplayProvider` / `DanmuLayer`（默认服务地址为空 `\"\"`，支持最多 `8` 个兼容服务源与本机独立设置，不改动同步配置）；实现 `mmdanmu://v1` 来源绑定、有符号时钟、`30s` 分片按需拉取与预取、`HTTP 410` 单飞刷新上限、`180ms` Seek 防抖及静态 ReDoS 拦截器（`DanmuBlockFilter`）；`DanmuLayer` 采用有界 `TextPainter` 对象池实现高分屏低耗时滚动渲染，并与 `VideoKernel.buildSubtitleOverlay()` 配合保证字幕始终置于弹幕层之上。\n- **详情规格徽章、快速安全转场、丝带加载与宽屏 5 幕新手引导**：`windows_detail.dart` 线路胶囊与详情页接入跨端统一纯文字媒体规格徽章（`MediaBadges`）；进入播放页时 Windows 走无黑洞、无额外重绘的 `185ms` 快速缩放过渡（若需截图且耗时 `> 16ms` 自动回退并立即释放 `ui.Image`）；缓冲指示器升级为 `1.6s` `BrandLogoLoader` 金属丝带 `M` 动画（减少动态效果时切为呼吸透明度）；新增宽屏双栏 5 幕独立新手引导（含 `14` 张程序化「示例」海报与快捷键演示，设置页「关于与更新」内提供「重新查看新手引导」入口）及桌面快捷键首播提示胶囊。\n\n## 包信息与构建记录\n\n- **Windows 64 位安装版（Inno Setup）**：`MarcoMovie-0.5.25-windows-x64-setup.exe`（`51068115` B，兼容别名 `MarcoMovie-0.5.25-windows-setup.exe`），SHA-256：`f0ee4cb34bc741e61c524c96e6c64bad1b43c957a5247336c9dee661590388a6`。\n- **Windows 64 位绿色便携版**：`MarcoMovie-0.5.25-windows-x64-portable.zip`（`73846129",
+      "ipas": []
+    },
+    {
+      "tag": "macos-v0.5.20",
+      "name": "Marco Movie macOS 0.5.20",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-21",
+      "published_at": "2026-11-21T03:34:35Z",
+      "body": "# Marco Movie macOS 0.5.20\n\n发布日期：2026-11-21。应用版本 `0.5.20`（构建号 `70`）。本次更新延续 Apple Silicon / Intel 通用桌面架构与本地数据兼容，新增桌面专属 `Anime4K v4.0.1` 4 档热切换、`DesktopPlayerHud` 键鼠交互与细进度条、清洁室 30 秒分片弹幕引擎、Impeller Metal 门户转场、极光背景与丝带加载器及宽屏双栏 5 幕新手引导。\n\n## 更新内容\n\n- **桌面专属 Anime4K `v4.0.1` 实时画质增强（热切换不中断播放）**：内置 MIT 许可 `bloc97/Anime4K v4.0.1` 6 枚官方 GLSL 着色器并经逐文件 SHA-256 校验（许可与清单记录于 `THIRD_PARTY_NOTICES.md` 与 `flutter/assets/shaders/anime4k/manifest.json`），macOS 桌面播放器内支持 **「关闭 / 性能 / 均衡 / 画质」** 4 档实时热切换与高分辨率显卡负载提醒，切回关闭立即卸载着色器链。\n- **`DesktopPlayerHud` 键鼠交互、起播规格与细进度条**：完整保留桌面原有交互与沙盒导入特性，接入 `DesktopPlayerHud`（鼠标静止 `2.5s` 自动隐藏、滚轮调音量、`←` / `→` 加速预览与 `Esc` 取消、`S` / `[` `]` 倍速、`D` 弹幕开关、`Cmd+W` 退出保存进度），新增 `StartSpecOverlay` 起播规格徽章、底部常驻细进度条、`3` 秒跳过倒计时与定时关闭面板；`detail_screen.dart` 线路胶囊与详情页同步接入 `MediaBadges` 纯文字媒体规格徽章。\n- **清洁室 30 秒分片弹幕引擎与无碰撞渲染**：接入 `DanmuSegmentCache` / `DandanplayProvider` / `DanmuLayer`（默认服务地址为空 `\"\"`）与本机独立弹幕设置面板；支持 `mmdanmu://v1` 来源绑定、有符号时钟、`30s` 分片按需拉取与 `60%` 预取、`HTTP 410` 单飞重试、`180ms` Seek 防抖取消、静态 ReDoS 拦截器与有界 `TextPainter` 对象池；与 `VideoKernel.buildSubtitleOverlay()` 配合保证字幕层始终压在弹幕层上方。\n- **Impeller Metal 门户转场、极光背景、丝带加载与宽屏引导**：接入基于 `player_enter.frag` 的影院门户转场（严格在逻辑像素空间运行，独立海报优先同步复用或限幅 `<= 720px` 解码并 `50ms` 超时保护，任何结束/取消/异常路径即时 `dispose()` `ui.Image` 与 `FragmentShader` 纹理，支持减少动态效果、`> 16ms` 超预算及加载失败三重自动降级）；接入 `aurora.frag` 极光背景（路由隐藏、窗口失焦、后台或开启减少动态效果立即停止 `Ticker`）与 `1.6s` `BrandLogoLoader` 金属丝带 `M` 加载器；新增宽屏双栏 5 幕独立新手引导（含 `14` 张程序化「示例」海报）及桌面快捷键首播提示。\n\n## 包信息与构建记录\n\n- **macOS 桌面应用包（Apple Silicon / Intel）**：`MarcoMovie-0.5.20-macos-desktop.zip`（`120066341` B，更新兼容别名 `MarcoMovie-0.5.20-macos.zip`），SHA-256：`fad92c6c1f554ff238ecfbcda4ada170bfb86a30a19fdefe114aec28eb8ef10e`。\n- **对应源码包**：`MarcoMovie-macos-v0.5.20-source.zip`（`10677076` B），SHA-256：`b5bfc9f59d43eff22aa328a6a8eff747d281317ec7dfebfe04b156427f9579db`。\n- **构建提交与 CI 记录**：`78017bfb79cf4430681436b53cfcf67b77f44e5b`。[macOS 原生构建与全量校验（44857333769）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/44857333769) / [公开守卫记录（44857333149）](https",
+      "ipas": []
+    },
+    {
+      "tag": "ios-v0.6.0",
+      "name": "Marco Movie iOS / iPadOS 0.6.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-21",
+      "published_at": "2026-11-21T17:10:34Z",
+      "body": "# Marco Movie iOS / iPadOS 0.6.0\n\n发布日期：2026-11-22。应用版本 `0.6.0`（构建号 `86`），基于 Xcode `26.6` / iOS `26` SDK 编译，并继续兼容 iOS / iPadOS `14.0+`（iOS 14–18 与开启「降低透明度」时自动平滑回退高保真毛玻璃组件）。本次大版本更新围绕 iPhone / iPad 端开展系统级沉浸式体验重构：重做无割裂感全幅沉浸海报首页与下拉弹性放大刷新、推出原创 Marco 发现页（含 3 套物理海报墙动效与自定义板块排序开关）、落地零拖影 iOS 18 原生弹簧卡片展开/坍缩转场、升级无框沉浸专题页、上线全能签/巨魔双模无线投屏与半屏电视遥控器、竖屏伴看模式与真实演职员头像、系统浅色/深色自动跟随与液态玻璃强度实时调节，以及随机款式收藏明信片与灵动岛反馈。\n\n## 更新内容\n\n- **无边界全幅沉浸海报首页与弹性下拉刷新重构**：\n  - 彻底移除旧版 `SliverAppBar` 折叠挤压裁切逻辑，重构首页顶部推荐为全出血高挑电影画布：海报自动提取边缘氛围色向上渲染至灵动岛与状态栏，并采用外置 `ShaderMask` 多段平滑羽化（上方约 `145pt`、下方约 `265pt` 渐隐至 `0%` 透明度），配合上下溢出的连续氛围光晕与丝滑顶栏滚动渐隐面纱，彻底消除下拉刷新与上下滚动时的硬边界分界线与顶栏裁切问题；\n  - 下拉刷新时沉浸海报不再隐藏消失，而是随下拉手势弹性放大并在松手时触发触觉反馈刷新；\n  - 首页「分类栏 + 筛选」下移至「片源最新更新」标题下方，顶部阅读层级更加清爽。\n- **原创 Marco 发现页体系、3 套物理入场动效与沉浸式专题页**：\n  - 打造原创多元发现板块：横版宽屏卡片「光影风向标」、带藤蔓纹饰的合集卡「月度策划」、竖版「热播剧影榜」、堆叠胶囊「灵感片单」、「影业档案室」及「口碑典藏馆」（发现页仅做影单展示，实际起播严格从用户已导入片源中检索匹配）；\n  - 点击任意发现合集进入 3 列海报墙时，内置 **黑洞涡旋吸入爆散**、**俄罗斯方块错落堆叠散射**、**重力坠落弹跳展开** 三套物理入场动效；\n  - 专题海报墙页面采用无边框沉浸式顶栏（顶部氛围色延展至灵动岛 + 滚动渐隐面纱 + 液态玻璃圆形返回键），移除右上角动效切换按钮，视觉更纯净；\n  - 设置页「浏览 → 首页板块与排序」支持逐一开关首页各板块与拖拽调整展示顺序，iOS 端「历史记录」默认关闭（可在设置中随时开启）。\n- **零拖影 iOS 原生弹簧海报展开 / 坍缩转场（`PosterExpandRoute`）**：\n  - 点击首页、片库或专题墙中的任意海报卡时，通过 `PosterExpandRegistry` 与 `PosterExpandSourceCard` 在飞出期间隐去原位静止卡片并复用单一 `RepaintBoundary` 缓存层 1:1 锁定展开，彻底消除中途双层叠影拖影；\n  - 引入基于真实 `SpringSimulation` 的 Apple iOS 18 `.zoom` 弹簧动力学曲线，支持左边缘跟手右滑返回并在松手瞬间无跳变衔接弹簧回弹，精准坍缩回原海报卡片位置。\n- **全能签 / 巨魔双模无线投屏与半屏电视遥控器**：\n  - 新增纯 Dart 局域网 DLNA / UPnP 发现（SSDP 多播 + 局域网活跃子网探测 + 手动 IP 探测）与 Marco Movie 电视端 Bonjour 发现双模协同，同时兼容 TrollStore（巨魔）与全能签等个人自签工具，支持直连推流与本机局域网中继（适配需 Referer / Cookie / UA 鉴权的片源）；\n  - 投屏成功后播放页自动切换至半屏遥控器舞台，支持一键暂停/继续、快进/快退 `15s`、音量调节、拖动进度条、倍速切换、换集与更换/退出设备。\n- **iOS 播放页 Liquid Glass 精雕、竖屏伴看模式与演职员头像**：\n  - 优化横屏播放页：精简贴合型规格徽章、进度条与低位主工具栏融合为紧凑底部胶囊坞、锁屏键独立居左中线、顶栏右侧精简为「投屏 / 收藏 / 下载」并支持锚定气泡弹层与平滑 HUD 显隐动画；\n  - 竖屏播放默认进入伴看模式（顶部 `16:9` 播放视窗 + 下方影片简介、可展开演职员圆形真实头像列表与选集切换），支持一键横屏全屏与物理旋屏自动切换；\n  - 详情页与竖屏伴看页同步接入演职员圆形头像组件（支持公开词条与豆瓣公开元数据解析真实演员照片并平滑回退首字色标）。\n- **系统浅色 / 深色自动跟随、液态玻璃强度调节与收藏明信片**：\n  - 默认主题切换为「跟随系",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.6.0-ios-iphone-ipad-unsigned.ipa",
+          "size": 63233471,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.6.0/MarcoMovie-0.6.0-ios-iphone-ipad-unsigned.ipa",
+          "id": 776269376,
+          "updated_at": "2026-11-21T17:10:33Z",
+          "digest": "sha256:9b85f09f576db844882aef23215e6eabcb560829e423b6567d3f6cccfa1f167e",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.6.0-ios-unsigned.ipa",
+          "size": 63233471,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.6.0/MarcoMovie-0.6.0-ios-unsigned.ipa",
+          "id": 776269372,
+          "updated_at": "2026-11-21T17:10:33Z",
+          "digest": "sha256:9b85f09f576db844882aef23215e6eabcb560829e423b6567d3f6cccfa1f167e",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "ios-v0.5.35",
+      "name": "Marco Movie iOS / iPadOS 0.5.35",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-21",
+      "published_at": "2026-11-21T03:36:53Z",
+      "body": "# Marco Movie iOS / iPadOS 0.5.35\n\n发布日期：2026-11-21。应用版本 `0.5.35`（构建号 `85`），基于 Xcode `26.6` / iOS `26` SDK 编译，并继续兼容 iOS / iPadOS `14.0+`（iOS 14–18 自动平滑回退高保真毛玻璃组件）。本次更新全面重构与原生 `0.5.34` Liquid Glass 美学统一的播放页（`IosPlayerChrome`）、触控长按/横滑/锁定倍速状态机、无黑洞详情进播放门户转场、清洁室 30 秒分片弹幕引擎与原生按钮 5 幕新手引导。\n\n## 更新内容\n\n- **统一 iOS / iPadOS 26 同心液态玻璃播放页重构（`IosPlayerChrome`）**：全面淘汰旧版混合暗色方块胶囊与右侧 `16` 项拥挤竖向滚动条，使播放页与 `0.5.34` 的原生 Liquid Glass 首页、全屏搜索及设置页美学浑然一体：\n  - **顶部空间悬浮栏**：左侧 `40pt` 同心圆角玻璃返回胶囊（`radius = 20pt`，极窄分屏下自动折叠为圆形图标）+ 清晰片名与分集层级 + 整合式动态媒体规格徽章条（`4K`、`DV · ATMOS`、`HDR10+` 等同心纯文字胶囊，与返回键严格安全隔离）+ 右侧 `40pt` 圆形玻璃快捷组（弹幕开关、音轨/字幕、`…` 更多与定时关闭提示点）。\n  - **中央折射播控区与流光底部胶囊坞**：`56pt / 76pt / 56pt` 折射高光玻璃圆形按钮（快退 15s / 播放暂停 / 快进 15s）；底部采用触控时由 `5pt` 弹性膨胀至 `10pt` 的流体伸缩进度条胶囊（`IosFluidScrubberCapsule`，支持片头/片尾标记点，父级取消scrub时自动清理指针防止误跳）+ `<= 7` 项精简主操作胶囊坞（选集/信号、线路、倍速、弹幕设置、画面、锁屏、全屏/竖屏），其余低频操作收归原生菜单。\n  - **零多 `UiKitView` 视频切片与功耗/无障碍守卫**：活跃 `60fps` 视频纹理上方零散落 `UiKitView`；`glasswork.frag` 仅在 HUD 可见期激活，隐藏后零 GPU 着色器开销；`MarcoLiquidGlass.swift` 桥接系统 `UIAccessibility.isReduceTransparencyEnabled` 实时监听与原生 `showOptionSheet`（`UISheetPresentationController` 半屏选择器），倍速、定时关闭、画面/内核、音轨、字幕与弹幕设置优先呼出原生 iOS 26 面板（带防重入单飞锁与 `MarcoDeinitSentinel` 清理），iOS 14–18 与开启降低透明度时自动优雅回退；`ios_settings.dart` 新增的「播放界面与 HUD」与弹幕设置开关均采用原生 `IosNativeSwitch`。\n- **触控长按倍速升级、起播规格与定时/跳过体验**：保留并升级触控长按（`>= 350ms`）`2.0×` 倍速为「长按激活 → 左右横滑顺滑切换 `1.25× / 1.5× / 2.0× / 3.0×` → 上滑 `>= 48dp` 锁定倍速（顶部常驻解锁胶囊）」全链路状态机，支持两侧双击步进（`5s / 10s / 15s` 或播放暂停）与多指/后台/切集安全复位；接入 `StartSpecOverlay` 起播规格条（仅控件隐藏时展示）、底部常驻 `SlimProgressBar`、`3` 秒跳过倒计时胶囊与 `SleepTimerController` 定时关闭（注：桌面 Anime4K 不在 iOS 端开放）。\n- **无黑洞详情进播放门户转场、极光背景与丝带加载**：`IosNativeRouteGate` 新增 `runWithPlaceholders` 深度计数门控（附 `100ms` 帧超时与 `try/finally` 异常恢复），进入播放器截图前单帧将详情页 `UiKitView` 替换为等尺寸玻璃占位符，彻底消除原生玻璃按钮截图黑洞；`player_enter.frag` 严格仅对 `uBackdropTex` 在 OpenGLES 下翻转 Y 轴而不翻转独立解码海报纹理（`uPosterTex`），iPhone 全出血竖屏布局无独立 `2:3` 海报卡时执行纯纵深后退与暗角过渡（零灰块遮挡），iPad 宽屏卡片布局复用渲染图像或限幅 `<= 720px` 解码海报完成门户展开，任何异常/超时/取消即时 `dispose()` GPU 纹理；空态/引导页接入 `aurora.fr",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.5.35-ios-iphone-ipad-unsigned.ipa",
+          "size": 62919248,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.5.35/MarcoMovie-0.5.35-ios-iphone-ipad-unsigned.ipa",
+          "id": 774298290,
+          "updated_at": "2026-11-21T03:36:52Z",
+          "digest": "sha256:4fc577c661825e8acc996ea138eebc8345117f3e8c1854b3467eee23fef03683",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.5.35-ios-unsigned.ipa",
+          "size": 62919248,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.5.35/MarcoMovie-0.5.35-ios-unsigned.ipa",
+          "id": 774298289,
+          "updated_at": "2026-11-21T03:36:52Z",
+          "digest": "sha256:4fc577c661825e8acc996ea138eebc8345117f3e8c1854b3467eee23fef03683",
+          "state": "uploaded"
+        }
+      ]
+    }
   ]
 }

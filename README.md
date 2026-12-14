@@ -1,6 +1,6 @@
 # Laincat 工具箱 — SideStore / AltStore / LiveContainer 源文件
 
-自用的 iOS 侧载源（源名称 **Laincat 工具箱**，图标是 [@laincat](https://github.com/laincat) 的 GitHub 头像）：收录 85 个 iOS 应用，**自动跟随上游 GitHub Release 更新**。
+自用的 iOS 侧载源（源名称 **Laincat 工具箱**，图标是 [@laincat](https://github.com/laincat) 的 GitHub 头像）：收录 86 个 iOS 应用，**自动跟随上游 GitHub Release 更新**。
 
 三个客户端都能用：**SideStore / AltStore / LiveContainer**。
 
@@ -83,6 +83,7 @@
 | LiveContainer+SideStore | `com.kdt.livecontainer` | 3.8.0 | iOS 15.0+ | 无 | [LiveContainer/LiveContainer](https://github.com/LiveContainer/LiveContainer) |
 | Madeira | `com.willfaust.madeora` | 0.2.0 | iOS 18.0+ | 无 | [willfaust/Madeira](https://github.com/willfaust/Madeira) |
 | ManicEMU | `com.aoshuang.manicemu` | 2.0.2 | iOS 15.0+ | 无 | [Manic-EMU/ManicEMU](https://github.com/Manic-EMU/ManicEMU) |
+| MarcoMovie | `com.pilipala.marcoMovie` | 0.8.11 | iOS 15.0+ | 无 | [Pilipala9919/MarcoMovie](https://github.com/Pilipala9919/MarcoMovie) |
 | MeloX | `moye.MeloX` | 2.0 | iOS 26.0+ | 无 | [youshen2/MeloX](https://github.com/youshen2/MeloX) |
 | MiniWatts | `org.zhaohe.MiniWatts` | 1.7.1 | iOS 17.0+ | 无 | [ResistanceTo/MiniWatts](https://github.com/ResistanceTo/MiniWatts) |
 | Mornye | `com.zarz.mornye` | 5.5.1 | iOS 15.0+ | 无 | [mornyeapp/Mornye](https://github.com/mornyeapp/Mornye) |

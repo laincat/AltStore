@@ -945,4 +945,21 @@ UPSTREAM_APPS = [
             "\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。"
         ),
     },
+    {
+        "bundleIdentifier": 'com.pilipala.marcoMovie',
+        "repo": 'Pilipala9919/MarcoMovie',
+        "asset": lambda n: re.match('^MarcoMovie-[0-9]+\\.[0-9]+\\.[0-9]+-ios-iphone-ipad-unsigned\\.ipa$', n) is not None,
+        "name": 'MarcoMovie',
+        "developerName": 'Pilipala9919',
+        "subtitle": '影音娱乐 · 上游 Pilipala9919',
+        "category": 'entertainment',
+        "tintColor": '#D043B2',
+        "installNotes": '由收录请求 #17 自动添加。Bundle ID com.pilipala.marcoMovie 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS 15.0，源里的真实值以 IPA 内 Info.plist 为准。',
+        "installNotesSource": 'https://github.com/Pilipala9919/MarcoMovie',
+        "description": (
+            '由 Pilipala 开发的多端自适应播放器（支持 Android 电视/手机/平板、Apple TV、HarmonyOS NEXT、iOS/iPadOS、Windows、macOS）。仅提供工具，不含影视资源；内容和配置由用户自行合法获取'
+            "\n\n上游项目：https://github.com/Pilipala9919/MarcoMovie"
+            "\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。"
+        ),
+    },
 ]

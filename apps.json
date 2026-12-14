@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "多类 iOS 自签应用源",
-  "description": "收录 85 款 iOS 应用。IPA 来自各项目发布地址，按条目标明版本与最低系统。",
+  "description": "收录 86 款 iOS 应用。IPA 来自各项目发布地址，按条目标明版本与最低系统。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -2570,6 +2570,63 @@
       "installNotesSource": "https://github.com/Manic-EMU/ManicEMU"
     },
     {
+      "name": "MarcoMovie",
+      "bundleIdentifier": "com.pilipala.marcoMovie",
+      "developerName": "Pilipala9919",
+      "subtitle": "影音娱乐 · 上游 Pilipala9919",
+      "localizedDescription": "由 Pilipala 开发的多端自适应播放器（支持 Android 电视/手机/平板、Apple TV、HarmonyOS NEXT、iOS/iPadOS、Windows、macOS）。仅提供工具，不含影视资源；内容和配置由用户自行合法获取\n\n上游项目：https://github.com/Pilipala9919/MarcoMovie\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/Pilipala9919.png?size=460",
+      "tintColor": "#D043B2",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.8.11",
+              "date": "2026-12-10",
+              "publishedAt": "2026-12-10T01:24:30Z",
+              "buildVersion": "118",
+              "buildNumber": "118",
+              "localizedDescription": "Marco Movie iOS / iPadOS 0.8.11（构建号 118）\n\n发布日期：2026-12-10。\niPhone Duo 兼容性\n\n- 主包使用 Xcode 27.2 和 iOS 27.2 SDK 构建，修复 0.8.10 安装后可能以直板 iPhone 兼容窗口显示的问题。\n- 构建和发布时校验主程序 Mach-O 实际链接的 SDK。主包最低支持 iOS 15.0，iOS 14 设备可使用单独的兼容包。\n下载\n\n- iOS 15.0 及以上选择 MarcoMovie-0.8.11-ios-iphone-ipad-unsigned.ipa。\n- iOS 14 选择 MarcoMovie-0.8.11-ios14-unsigned.ipa。\n验证范围\n\n构建提交为 a062fc08。主包通过 26 项 Duo 姿态与旋转测试，主包和兼容包均通过 Mach-O 验包。Duo 的外屏、展开内屏和横屏显示仍待物理设备复测。CI 记录\n安装包 SHA-256\n\n| 文件 | SHA-256 |\n|---|---|\n| MarcoMovie-0.8.11-ios-iphone-ipad-unsigned.ipa | 523cb027950d89cf90178ee0287439f6635dc24377ed528fd8a3db46b9fb5c2e |\n| MarcoMovie-0.8.11-ios-unsigned.ipa | 523cb027950d89cf90178ee0287439f6635dc24377ed528fd8a3db46b9fb5c2e |\n| Marco…",
+              "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.11/MarcoMovie-0.8.11-ios-iphone-ipad-unsigned.ipa",
+              "size": 62473227,
+              "minOSVersion": "15.0",
+              "releaseTag": "ios-v0.8.11",
+              "source": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.8.11"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.8.11",
+          "date": "2026-12-10",
+          "publishedAt": "2026-12-10T01:24:30Z",
+          "buildVersion": "118",
+          "buildNumber": "118",
+          "localizedDescription": "Marco Movie iOS / iPadOS 0.8.11（构建号 118）\n\n发布日期：2026-12-10。\niPhone Duo 兼容性\n\n- 主包使用 Xcode 27.2 和 iOS 27.2 SDK 构建，修复 0.8.10 安装后可能以直板 iPhone 兼容窗口显示的问题。\n- 构建和发布时校验主程序 Mach-O 实际链接的 SDK。主包最低支持 iOS 15.0，iOS 14 设备可使用单独的兼容包。\n下载\n\n- iOS 15.0 及以上选择 MarcoMovie-0.8.11-ios-iphone-ipad-unsigned.ipa。\n- iOS 14 选择 MarcoMovie-0.8.11-ios14-unsigned.ipa。\n验证范围\n\n构建提交为 a062fc08。主包通过 26 项 Duo 姿态与旋转测试，主包和兼容包均通过 Mach-O 验包。Duo 的外屏、展开内屏和横屏显示仍待物理设备复测。CI 记录\n安装包 SHA-256\n\n| 文件 | SHA-256 |\n|---|---|\n| MarcoMovie-0.8.11-ios-iphone-ipad-unsigned.ipa | 523cb027950d89cf90178ee0287439f6635dc24377ed528fd8a3db46b9fb5c2e |\n| MarcoMovie-0.8.11-ios-unsigned.ipa | 523cb027950d89cf90178ee0287439f6635dc24377ed528fd8a3db46b9fb5c2e |\n| Marco…",
+          "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.11/MarcoMovie-0.8.11-ios-iphone-ipad-unsigned.ipa",
+          "size": 62473227,
+          "minOSVersion": "15.0",
+          "releaseTag": "ios-v0.8.11",
+          "source": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.8.11"
+        }
+      ],
+      "version": "0.8.11",
+      "versionDate": "2026-12-10",
+      "versionDescription": "Marco Movie iOS / iPadOS 0.8.11（构建号 118）\n\n发布日期：2026-12-10。\niPhone Duo 兼容性\n\n- 主包使用 Xcode 27.2 和 iOS 27.2 SDK 构建，修复 0.8.10 安装后可能以直板 iPhone 兼容窗口显示的问题。\n- 构建和发布时校验主程序 Mach-O 实际链接的 SDK。主包最低支持 iOS 15.0，iOS 14 设备可使用单独的兼容包。\n下载\n\n- iOS 15.0 及以上选择 MarcoMovie-0.8.11-ios-iphone-ipad-unsigned.ipa。\n- iOS 14 选择 MarcoMovie-0.8.11-ios14-unsigned.ipa。\n验证范围\n\n构建提交为 a062fc08。主包通过 26 项 Duo 姿态与旋转测试，主包和兼容包均通过 Mach-O 验包。Duo 的外屏、展开内屏和横屏显示仍待物理设备复测。CI 记录\n安装包 SHA-256\n\n| 文件 | SHA-256 |\n|---|---|\n| MarcoMovie-0.8.11-ios-iphone-ipad-unsigned.ipa | 523cb027950d89cf90178ee0287439f6635dc24377ed528fd8a3db46b9fb5c2e |\n| MarcoMovie-0.8.11-ios-unsigned.ipa | 523cb027950d89cf90178ee0287439f6635dc24377ed528fd8a3db46b9fb5c2e |\n| Marco…",
+      "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.11/MarcoMovie-0.8.11-ios-iphone-ipad-unsigned.ipa",
+      "size": 62473227,
+      "minOSVersion": "15.0",
+      "installNotes": "由收录请求 #17 自动添加。Bundle ID com.pilipala.marcoMovie 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS 15.0，源里的真实值以 IPA 内 Info.plist 为准。",
+      "installNotesSource": "https://github.com/Pilipala9919/MarcoMovie"
+    },
+    {
       "name": "MeloX",
       "bundleIdentifier": "moye.MeloX",
       "developerName": "youshen2",
@@ -4988,7 +5045,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created",
-      "caption": "收录 85 款应用，IPA 直连各项目发布地址。",
+      "caption": "收录 86 款应用，IPA 直连各项目发布地址。",
       "date": "2026-12-14",
       "tintColor": "#7C5CFF",
       "notify": false
