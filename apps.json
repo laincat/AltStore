@@ -2587,41 +2587,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "0.8.12",
+              "version": "0.8.13",
               "date": "2026-12-14",
-              "publishedAt": "2026-12-14T08:33:33Z",
-              "buildVersion": "119",
-              "buildNumber": "119",
-              "localizedDescription": "Marco Movie iOS / iPadOS 0.8.12（构建号 119）\n\n发布日期：2026-12-14。\n主要优化与修复\n\n- 播放拉起 HUD 零掉帧优化：\n  - 消除底栏玻璃容器（bottomBarSurface）内部 12+ 个工具栏按钮的嵌套 UIGlassEffect 叠层，改为轻量半透明胶囊，仅保留独立悬浮按钮的 Liquid Glass 效果。\n  - 将 isHudVisible / isScreenLocked 从舞台布局签名中剥离，彻底消除拉起或隐藏 HUD 时约 40 个 Auto Layout 约束的反复拆装。\n  - 关闭 hudContainerView 全屏离屏组透明度（allowsGroupOpacity = false），淡出结束后同步隐藏玻璃与悬浮控件暂停后台采样，改用 CoreGraphics 文字阴影并对进度条做可见性门控与差量刷新。\n  - libmpv 渲染管线升级三缓冲 IOSurface 环（kMpvRingSlots = 3）与 QOS_CLASS_USER_INTERACTIVE 渲染队列，Metal 视图启用最新帧合并与周期性纹理缓存清理，并在 C++ 事件线程先限频/去重再派发主线程。\n- 开启中文字幕卡顿根治：\n  - 默认设置 sub-fonts-dir=\"\"、osd-fonts-dir=\"\"、sub-font-provider=\"none\"、embeddedfonts=\"no\" 与 sub-visibility=\"no\"，彻底消除 libass 扫描系统 /System/Library/Fonts/La…",
-              "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.12/MarcoMovie-0.8.12-ios-iphone-ipad-unsigned.ipa",
-              "size": 62500967,
+              "publishedAt": "2026-12-14T18:46:14Z",
+              "buildVersion": "120",
+              "buildNumber": "120",
+              "localizedDescription": "Marco Movie iOS / iPadOS 0.8.13（构建号 120）\n\n发布日期：2026-12-14。\n主要优化与修复\n\n- 首页沉浸式推荐三大评分铭牌与完整分类展示：\n  - 首页沉浸式推荐剧集新增豆瓣、TMDB、烂番茄三个独立评分指数及对应品牌铭牌，并支持零延迟并发聚合豆瓣、TMDB 及免代理评分桥接回填。\n  - 同步在沉浸式推荐区清晰展示剧集对应的剧集类别（电影 / 剧集 / 动漫 / 综艺 / 纪录片 / 短剧）、国家地区与剧集类型毛玻璃标签，并在窄屏与 iPad 横竖屏间自适应换行防截断。\n- 自动识别并独立承接订阅源配置中心：\n  - 自动识别各订阅源自带的配置中心（配置中心、csp_Config、csp_Wexconfig、csp_MyDrive、csp_PanConfig、CatPaw /api/baseset、Python/JS 配置脚本等），将其从播放线路、快捷换源与搜索线路池中彻底分离，不再误当作影视剧集进入详情页。\n  - 在源管理弹窗顶部、首页菜单及配置中心内提供独立的「源配置中心」入口，支持分别进入每个订阅源的专属配置中心，直观核验 11 大网盘 Cookie 是否已同步至该源（含沙盒文件与 ext 参数实况核验及一键同步）。\n- 修复源管理弹窗多选状态「默认分组」小字重复重叠：\n  - 修复进入多选状态时系统 titleForHeaderInSection 与自定义分组头视图同时渲染导致的「默认分组」小字双重错位叠加问题，统一由单一分组头视图承接并清理复用态内置标签。\n- 精简软件更新页更新摘要：\n  - 自动提炼版本核心亮点（最多…",
+              "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.13/MarcoMovie-0.8.13-ios-iphone-ipad-unsigned.ipa",
+              "size": 62665047,
               "minOSVersion": "15.0",
-              "releaseTag": "ios-v0.8.12",
-              "source": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.8.12"
+              "releaseTag": "ios-v0.8.13",
+              "source": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.8.13"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "0.8.12",
+          "version": "0.8.13",
           "date": "2026-12-14",
-          "publishedAt": "2026-12-14T08:33:33Z",
-          "buildVersion": "119",
-          "buildNumber": "119",
-          "localizedDescription": "Marco Movie iOS / iPadOS 0.8.12（构建号 119）\n\n发布日期：2026-12-14。\n主要优化与修复\n\n- 播放拉起 HUD 零掉帧优化：\n  - 消除底栏玻璃容器（bottomBarSurface）内部 12+ 个工具栏按钮的嵌套 UIGlassEffect 叠层，改为轻量半透明胶囊，仅保留独立悬浮按钮的 Liquid Glass 效果。\n  - 将 isHudVisible / isScreenLocked 从舞台布局签名中剥离，彻底消除拉起或隐藏 HUD 时约 40 个 Auto Layout 约束的反复拆装。\n  - 关闭 hudContainerView 全屏离屏组透明度（allowsGroupOpacity = false），淡出结束后同步隐藏玻璃与悬浮控件暂停后台采样，改用 CoreGraphics 文字阴影并对进度条做可见性门控与差量刷新。\n  - libmpv 渲染管线升级三缓冲 IOSurface 环（kMpvRingSlots = 3）与 QOS_CLASS_USER_INTERACTIVE 渲染队列，Metal 视图启用最新帧合并与周期性纹理缓存清理，并在 C++ 事件线程先限频/去重再派发主线程。\n- 开启中文字幕卡顿根治：\n  - 默认设置 sub-fonts-dir=\"\"、osd-fonts-dir=\"\"、sub-font-provider=\"none\"、embeddedfonts=\"no\" 与 sub-visibility=\"no\"，彻底消除 libass 扫描系统 /System/Library/Fonts/La…",
-          "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.12/MarcoMovie-0.8.12-ios-iphone-ipad-unsigned.ipa",
-          "size": 62500967,
+          "publishedAt": "2026-12-14T18:46:14Z",
+          "buildVersion": "120",
+          "buildNumber": "120",
+          "localizedDescription": "Marco Movie iOS / iPadOS 0.8.13（构建号 120）\n\n发布日期：2026-12-14。\n主要优化与修复\n\n- 首页沉浸式推荐三大评分铭牌与完整分类展示：\n  - 首页沉浸式推荐剧集新增豆瓣、TMDB、烂番茄三个独立评分指数及对应品牌铭牌，并支持零延迟并发聚合豆瓣、TMDB 及免代理评分桥接回填。\n  - 同步在沉浸式推荐区清晰展示剧集对应的剧集类别（电影 / 剧集 / 动漫 / 综艺 / 纪录片 / 短剧）、国家地区与剧集类型毛玻璃标签，并在窄屏与 iPad 横竖屏间自适应换行防截断。\n- 自动识别并独立承接订阅源配置中心：\n  - 自动识别各订阅源自带的配置中心（配置中心、csp_Config、csp_Wexconfig、csp_MyDrive、csp_PanConfig、CatPaw /api/baseset、Python/JS 配置脚本等），将其从播放线路、快捷换源与搜索线路池中彻底分离，不再误当作影视剧集进入详情页。\n  - 在源管理弹窗顶部、首页菜单及配置中心内提供独立的「源配置中心」入口，支持分别进入每个订阅源的专属配置中心，直观核验 11 大网盘 Cookie 是否已同步至该源（含沙盒文件与 ext 参数实况核验及一键同步）。\n- 修复源管理弹窗多选状态「默认分组」小字重复重叠：\n  - 修复进入多选状态时系统 titleForHeaderInSection 与自定义分组头视图同时渲染导致的「默认分组」小字双重错位叠加问题，统一由单一分组头视图承接并清理复用态内置标签。\n- 精简软件更新页更新摘要：\n  - 自动提炼版本核心亮点（最多…",
+          "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.13/MarcoMovie-0.8.13-ios-iphone-ipad-unsigned.ipa",
+          "size": 62665047,
           "minOSVersion": "15.0",
-          "releaseTag": "ios-v0.8.12",
-          "source": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.8.12"
+          "releaseTag": "ios-v0.8.13",
+          "source": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.8.13"
         }
       ],
-      "version": "0.8.12",
+      "version": "0.8.13",
       "versionDate": "2026-12-14",
-      "versionDescription": "Marco Movie iOS / iPadOS 0.8.12（构建号 119）\n\n发布日期：2026-12-14。\n主要优化与修复\n\n- 播放拉起 HUD 零掉帧优化：\n  - 消除底栏玻璃容器（bottomBarSurface）内部 12+ 个工具栏按钮的嵌套 UIGlassEffect 叠层，改为轻量半透明胶囊，仅保留独立悬浮按钮的 Liquid Glass 效果。\n  - 将 isHudVisible / isScreenLocked 从舞台布局签名中剥离，彻底消除拉起或隐藏 HUD 时约 40 个 Auto Layout 约束的反复拆装。\n  - 关闭 hudContainerView 全屏离屏组透明度（allowsGroupOpacity = false），淡出结束后同步隐藏玻璃与悬浮控件暂停后台采样，改用 CoreGraphics 文字阴影并对进度条做可见性门控与差量刷新。\n  - libmpv 渲染管线升级三缓冲 IOSurface 环（kMpvRingSlots = 3）与 QOS_CLASS_USER_INTERACTIVE 渲染队列，Metal 视图启用最新帧合并与周期性纹理缓存清理，并在 C++ 事件线程先限频/去重再派发主线程。\n- 开启中文字幕卡顿根治：\n  - 默认设置 sub-fonts-dir=\"\"、osd-fonts-dir=\"\"、sub-font-provider=\"none\"、embeddedfonts=\"no\" 与 sub-visibility=\"no\"，彻底消除 libass 扫描系统 /System/Library/Fonts/La…",
-      "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.12/MarcoMovie-0.8.12-ios-iphone-ipad-unsigned.ipa",
-      "size": 62500967,
+      "versionDescription": "Marco Movie iOS / iPadOS 0.8.13（构建号 120）\n\n发布日期：2026-12-14。\n主要优化与修复\n\n- 首页沉浸式推荐三大评分铭牌与完整分类展示：\n  - 首页沉浸式推荐剧集新增豆瓣、TMDB、烂番茄三个独立评分指数及对应品牌铭牌，并支持零延迟并发聚合豆瓣、TMDB 及免代理评分桥接回填。\n  - 同步在沉浸式推荐区清晰展示剧集对应的剧集类别（电影 / 剧集 / 动漫 / 综艺 / 纪录片 / 短剧）、国家地区与剧集类型毛玻璃标签，并在窄屏与 iPad 横竖屏间自适应换行防截断。\n- 自动识别并独立承接订阅源配置中心：\n  - 自动识别各订阅源自带的配置中心（配置中心、csp_Config、csp_Wexconfig、csp_MyDrive、csp_PanConfig、CatPaw /api/baseset、Python/JS 配置脚本等），将其从播放线路、快捷换源与搜索线路池中彻底分离，不再误当作影视剧集进入详情页。\n  - 在源管理弹窗顶部、首页菜单及配置中心内提供独立的「源配置中心」入口，支持分别进入每个订阅源的专属配置中心，直观核验 11 大网盘 Cookie 是否已同步至该源（含沙盒文件与 ext 参数实况核验及一键同步）。\n- 修复源管理弹窗多选状态「默认分组」小字重复重叠：\n  - 修复进入多选状态时系统 titleForHeaderInSection 与自定义分组头视图同时渲染导致的「默认分组」小字双重错位叠加问题，统一由单一分组头视图承接并清理复用态内置标签。\n- 精简软件更新页更新摘要：\n  - 自动提炼版本核心亮点（最多…",
+      "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.13/MarcoMovie-0.8.13-ios-iphone-ipad-unsigned.ipa",
+      "size": 62665047,
       "minOSVersion": "15.0",
       "installNotes": "由收录请求 #17 自动添加。Bundle ID com.pilipala.marcoMovie 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS 15.0，源里的真实值以 IPA 内 Info.plist 为准。",
       "installNotesSource": "https://github.com/Pilipala9919/MarcoMovie"

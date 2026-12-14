@@ -37350,6 +37350,44 @@
   ],
   "Pilipala9919/MarcoMovie": [
     {
+      "tag": "ios-v0.8.13",
+      "name": "Marco Movie iOS / iPadOS 0.8.13",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-14",
+      "published_at": "2026-12-14T18:46:14Z",
+      "body": "# Marco Movie iOS / iPadOS 0.8.13（构建号 120）\n\n发布日期：2026-12-14。\n\n## 主要优化与修复\n\n- **首页沉浸式推荐三大评分铭牌与完整分类展示**：\n  - 首页沉浸式推荐剧集新增**豆瓣**、**TMDB**、**烂番茄**三个独立评分指数及对应品牌铭牌，并支持零延迟并发聚合豆瓣、TMDB 及免代理评分桥接回填。\n  - 同步在沉浸式推荐区清晰展示剧集对应的**剧集类别**（电影 / 剧集 / 动漫 / 综艺 / 纪录片 / 短剧）、**国家地区**与**剧集类型**毛玻璃标签，并在窄屏与 iPad 横竖屏间自适应换行防截断。\n- **自动识别并独立承接订阅源配置中心**：\n  - 自动识别各订阅源自带的配置中心（`配置中心`、`csp_Config`、`csp_Wexconfig`、`csp_MyDrive`、`csp_PanConfig`、CatPaw `/api/baseset`、Python/JS 配置脚本等），将其从播放线路、快捷换源与搜索线路池中彻底分离，不再误当作影视剧集进入详情页。\n  - 在源管理弹窗顶部、首页菜单及配置中心内提供独立的「源配置中心」入口，支持分别进入每个订阅源的专属配置中心，直观核验 11 大网盘 Cookie 是否已同步至该源（含沙盒文件与 `ext` 参数实况核验及一键同步）。\n- **修复源管理弹窗多选状态「默认分组」小字重复重叠**：\n  - 修复进入多选状态时系统 `titleForHeaderInSection` 与自定义分组头视图同时渲染导致的「默认分组」小字双重错位叠加问题，统一由单一分组头视图承接并清理复用态内置标签。\n- **精简软件更新页更新摘要**：\n  - 自动提炼版本核心亮点（最多 4 条简洁要点），过滤冗长技术细节、验证段落与 SHA-256 表格，并修复未携带构建号时显示 `(0)` 的问题。\n- **修复更新页背景与文字对比度**：\n  - 修复摘要卡片误用 `subtleFill.withAlphaComponent(0.55)` 导致深浅模式下背景与文字颜色过于接近无法阅读的问题，换用深浅双模式高对比度不透明卡片底色与正文字色（对比度 > 13:1），并区分正常/成功/报错状态语义色。\n- **修复拉取更新下载未完成与请求超时**：\n  - 升级为持久化 `.part` + HTTP `Range` 断点续传下载引擎，内置 25 秒无数据假死看门狗、全新连接自动重试（302 重定向保留 `Range` 且强制 HTTPS）与损坏分片自愈。\n  - 下载期间启用引用计数防锁屏与后台任务保活，中断后保留已下进度支持一键续传；检查更新 GitHub 回退改为轻量分页，显著降低检查与下载超时概率。\n\n## 下载\n\n- iOS 15.0 及以上（含 iPhone Duo / iPad）选择 `MarcoMovie-0.8.13-ios-iphone-ipad-unsigned.ipa`。\n- iOS 14 选择 `MarcoMovie-0.8.13-ios14-unsigned.ipa`。\n\n## 验证范围\n\n- CI 构建提交：`7d70cc9220c8e6b610cb63760f2de0f639381d71`\n- CI 全量验证记录：[GitHub Actions Run #49352096299](https://github.com/Pilipala9919/MarcoMovie/actions/runs/49352096299)（5/5 全部通过）\n  - `Offline Guardrails, README Sync & iOS Python Tests`（40 项 Python / Mach-O / 公共内容合规测试）\n  - `Build iOS 14.0+ Native Compat IPA (Xcode 16 / iOS 14.0+ Universal)`\n  - `build-ios / Build iOS & iPadOS IPA (Xcode 27)`（含 Duo 姿态与旋转测试）\n  - `build-ios / Build iOS & iPadOS IPA (Xcode 26)`（含 `MarcoIOSCore` 全量 Swift 单元测试）\n  - `iOS & iPadOS Simulator (iPhone + iPad Portrait/Landscape HD Screenshots)`（含首页 Hero 三大评分铭牌与分类标签几何校验）\n\n## 安装包 SHA-256\n\n| 文件 | 大小 / 说明 | SHA-256 |\n|---|---|---|\n| `Marc",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.8.13-ios-iphone-ipad-unsigned.ipa",
+          "size": 62665047,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.13/MarcoMovie-0.8.13-ios-iphone-ipad-unsigned.ipa",
+          "id": 881188210,
+          "updated_at": "2026-12-14T18:46:10Z",
+          "digest": "sha256:2f6d5b7190f15844a654aed7eba7acbec9300412198b5882e46a4de06e060053",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.8.13-ios-unsigned.ipa",
+          "size": 62665047,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.13/MarcoMovie-0.8.13-ios-unsigned.ipa",
+          "id": 881188220,
+          "updated_at": "2026-12-14T18:46:12Z",
+          "digest": "sha256:2f6d5b7190f15844a654aed7eba7acbec9300412198b5882e46a4de06e060053",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.8.13-ios14-unsigned.ipa",
+          "size": 65247655,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.13/MarcoMovie-0.8.13-ios14-unsigned.ipa",
+          "id": 881188227,
+          "updated_at": "2026-12-14T18:46:10Z",
+          "digest": "sha256:3e33896691f53922732d8c50183325104aa5bb8898b0ea22ae7dddf120c3d5cc",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "ios-v0.8.12",
       "name": "Marco Movie iOS / iPadOS 0.8.12",
       "pre": false,
@@ -38871,16 +38909,6 @@
       "date": "2026-11-21",
       "published_at": "2026-11-21T03:30:17Z",
       "body": "# Marco Movie Windows 0.5.25\n\n发布日期：2026-11-21。应用版本 `0.5.25`（构建号 `75`）。本次更新保留 Windows 桌面既有 `winFastGlass` 无模糊高速架构、静态背景与完整本地用户数据兼容，新增桌面专属 `Anime4K v4.0.1` 4 档热切换、`DesktopPlayerHud` 键鼠播放交互与细进度条、清洁室 30 秒分片弹幕引擎、详情媒体规格徽章及宽屏双栏 5 幕新手引导。\n\n## 更新内容\n\n- **桌面专属 Anime4K `v4.0.1` 实时画质增强（热切换 + `bilinear` 守卫）**：在尊重 MIT 许可的前提下内置 `bloc97/Anime4K v4.0.1` 6 枚官方 GLSL 着色器（含逐文件 SHA-256 校验与 `THIRD_PARTY_NOTICES.md` 声明），通过 `Anime4kController` 在播放器内支持 **「关闭 / 性能 / 均衡 / 画质」** 4 档热切换而不中断当前播放（`> 1080p` 片源弹窗展示显卡负载提示）；未开启时严格保持 Windows ANGLE/D3D11 既有低开销 `bilinear` 采样，仅在启用非关闭预设后临时切至 `spline36` 并注入着色器链，切回「关闭」或退出播放立即恢复默认 `bilinear`。\n- **`DesktopPlayerHud` 键鼠播放交互、起播规格与细进度条**：完整保留 Windows `winFastGlass` 无模糊高速面板、静态 `WindowsBackdrop` 与 `185ms` 快速转场架构；`DesktopPlayerHud` 支持鼠标静止 `2.5s` 自动隐去、滚轮调音量、短按/长按 `←` / `→` 复用 `TvRemoteSeekController` 加速预览（带顶部预览胶囊、松手提交、`Esc` 抢占取消）、`S` 循环切换倍速、`[` / `]` 步进调速、`D` 一键开关弹幕、`Space` / `M` / `N` / `P` / `F` / `F11` / `Ctrl+W` 快捷键；嵌入小窗或文本框聚焦时严禁抢占焦点；新增 `StartSpecOverlay` 起播媒体规格徽章条、底部常驻细进度条、`3` 秒跳过倒计时胶囊与定时关闭面板（含最后 `30` 秒延长提示）。\n- **清洁室 30 秒分片弹幕引擎与字幕置顶顺序**：接入 `DanmuSegmentCache` / `DandanplayProvider` / `DanmuLayer`（默认服务地址为空 `\"\"`，支持最多 `8` 个兼容服务源与本机独立设置，不改动同步配置）；实现 `mmdanmu://v1` 来源绑定、有符号时钟、`30s` 分片按需拉取与预取、`HTTP 410` 单飞刷新上限、`180ms` Seek 防抖及静态 ReDoS 拦截器（`DanmuBlockFilter`）；`DanmuLayer` 采用有界 `TextPainter` 对象池实现高分屏低耗时滚动渲染，并与 `VideoKernel.buildSubtitleOverlay()` 配合保证字幕始终置于弹幕层之上。\n- **详情规格徽章、快速安全转场、丝带加载与宽屏 5 幕新手引导**：`windows_detail.dart` 线路胶囊与详情页接入跨端统一纯文字媒体规格徽章（`MediaBadges`）；进入播放页时 Windows 走无黑洞、无额外重绘的 `185ms` 快速缩放过渡（若需截图且耗时 `> 16ms` 自动回退并立即释放 `ui.Image`）；缓冲指示器升级为 `1.6s` `BrandLogoLoader` 金属丝带 `M` 动画（减少动态效果时切为呼吸透明度）；新增宽屏双栏 5 幕独立新手引导（含 `14` 张程序化「示例」海报与快捷键演示，设置页「关于与更新」内提供「重新查看新手引导」入口）及桌面快捷键首播提示胶囊。\n\n## 包信息与构建记录\n\n- **Windows 64 位安装版（Inno Setup）**：`MarcoMovie-0.5.25-windows-x64-setup.exe`（`51068115` B，兼容别名 `MarcoMovie-0.5.25-windows-setup.exe`），SHA-256：`f0ee4cb34bc741e61c524c96e6c64bad1b43c957a5247336c9dee661590388a6`。\n- **Windows 64 位绿色便携版**：`MarcoMovie-0.5.25-windows-x64-portable.zip`（`73846129",
-      "ipas": []
-    },
-    {
-      "tag": "macos-v0.5.20",
-      "name": "Marco Movie macOS 0.5.20",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-21",
-      "published_at": "2026-11-21T03:34:35Z",
-      "body": "# Marco Movie macOS 0.5.20\n\n发布日期：2026-11-21。应用版本 `0.5.20`（构建号 `70`）。本次更新延续 Apple Silicon / Intel 通用桌面架构与本地数据兼容，新增桌面专属 `Anime4K v4.0.1` 4 档热切换、`DesktopPlayerHud` 键鼠交互与细进度条、清洁室 30 秒分片弹幕引擎、Impeller Metal 门户转场、极光背景与丝带加载器及宽屏双栏 5 幕新手引导。\n\n## 更新内容\n\n- **桌面专属 Anime4K `v4.0.1` 实时画质增强（热切换不中断播放）**：内置 MIT 许可 `bloc97/Anime4K v4.0.1` 6 枚官方 GLSL 着色器并经逐文件 SHA-256 校验（许可与清单记录于 `THIRD_PARTY_NOTICES.md` 与 `flutter/assets/shaders/anime4k/manifest.json`），macOS 桌面播放器内支持 **「关闭 / 性能 / 均衡 / 画质」** 4 档实时热切换与高分辨率显卡负载提醒，切回关闭立即卸载着色器链。\n- **`DesktopPlayerHud` 键鼠交互、起播规格与细进度条**：完整保留桌面原有交互与沙盒导入特性，接入 `DesktopPlayerHud`（鼠标静止 `2.5s` 自动隐藏、滚轮调音量、`←` / `→` 加速预览与 `Esc` 取消、`S` / `[` `]` 倍速、`D` 弹幕开关、`Cmd+W` 退出保存进度），新增 `StartSpecOverlay` 起播规格徽章、底部常驻细进度条、`3` 秒跳过倒计时与定时关闭面板；`detail_screen.dart` 线路胶囊与详情页同步接入 `MediaBadges` 纯文字媒体规格徽章。\n- **清洁室 30 秒分片弹幕引擎与无碰撞渲染**：接入 `DanmuSegmentCache` / `DandanplayProvider` / `DanmuLayer`（默认服务地址为空 `\"\"`）与本机独立弹幕设置面板；支持 `mmdanmu://v1` 来源绑定、有符号时钟、`30s` 分片按需拉取与 `60%` 预取、`HTTP 410` 单飞重试、`180ms` Seek 防抖取消、静态 ReDoS 拦截器与有界 `TextPainter` 对象池；与 `VideoKernel.buildSubtitleOverlay()` 配合保证字幕层始终压在弹幕层上方。\n- **Impeller Metal 门户转场、极光背景、丝带加载与宽屏引导**：接入基于 `player_enter.frag` 的影院门户转场（严格在逻辑像素空间运行，独立海报优先同步复用或限幅 `<= 720px` 解码并 `50ms` 超时保护，任何结束/取消/异常路径即时 `dispose()` `ui.Image` 与 `FragmentShader` 纹理，支持减少动态效果、`> 16ms` 超预算及加载失败三重自动降级）；接入 `aurora.frag` 极光背景（路由隐藏、窗口失焦、后台或开启减少动态效果立即停止 `Ticker`）与 `1.6s` `BrandLogoLoader` 金属丝带 `M` 加载器；新增宽屏双栏 5 幕独立新手引导（含 `14` 张程序化「示例」海报）及桌面快捷键首播提示。\n\n## 包信息与构建记录\n\n- **macOS 桌面应用包（Apple Silicon / Intel）**：`MarcoMovie-0.5.20-macos-desktop.zip`（`120066341` B，更新兼容别名 `MarcoMovie-0.5.20-macos.zip`），SHA-256：`fad92c6c1f554ff238ecfbcda4ada170bfb86a30a19fdefe114aec28eb8ef10e`。\n- **对应源码包**：`MarcoMovie-macos-v0.5.20-source.zip`（`10677076` B），SHA-256：`b5bfc9f59d43eff22aa328a6a8eff747d281317ec7dfebfe04b156427f9579db`。\n- **构建提交与 CI 记录**：`78017bfb79cf4430681436b53cfcf67b77f44e5b`。[macOS 原生构建与全量校验（44857333769）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/44857333769) / [公开守卫记录（44857333149）](https",
       "ipas": []
     }
   ]
