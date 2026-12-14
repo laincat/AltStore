@@ -9513,11 +9513,11 @@
     {
       "tag": "v0.17.0",
       "name": "HentaiPark v0.17.0",
-      "pre": false,
+      "pre": true,
       "draft": false,
       "date": "2026-12-14",
       "published_at": "2026-12-14T12:26:58Z",
-      "body": "## 中文\n\n### 新功能\n\n- 新增 Linux 桌面预览版，可在 Ubuntu 26.04 x86_64 上安装。\n- Android 可直接阅读 EhViewer 等应用的漫画文件夹，自动读取 ComicInfo.xml，原文件保持只读。\n- iOS 和 macOS 可浏览 E-Hentai 原站收藏夹，收藏作品时可指定目标夹。\n- Android、iOS、macOS 和 Windows 支持检查和更新第三方站点，也可批量启停、分类、排序和卸载站点。\n- 新增睡时游戏站，支持搜索、标签筛选和查看资源更新。\n\n### 改进\n\n- Android 发现页将搜索和筛选收进工具栏，选中的筛选项会显示勾选标记。\n- 直链视频下载遇到短暂断流时会自动重试，服务器支持续传时可从断点继续。\n- Web 支持在可信局域网内通过 HTTP 访问，并可通过 Docker Compose 单文件部署。\n- 备份可用密码加密，恢复时仍可导入旧版明文备份。\n\n### 修复\n\n- 修复 E-Hentai 部分原图无法加载，以及旧备份中部分站点的 Cookie 索引不完整导致恢复失败的问题。\n- 修复 Windows 标题栏可拖动区域过小，以及使用 mihomo 默认 IPv6 虚拟地址时站点连接失败的问题。\n- 修复 Android 设置带用户名和密码的代理后，原生请求无法通过代理认证的问题。\n\n### 插件更新\n\n- PixiBB 0.0.9 更新了分类、翻页和评论读取。\n- X 0.0.28 适配新版网页的登录状态检查和时间线读取。\n\n### 注意事项\n\n- Web 升级前请停服并备份数据卷、配置和已有密钥。迁移时请同时保留数据卷和密钥卷，回退旧版需恢复升级前的副本。\n\n## English\n\n### New\n\n- The Linux desktop preview is available for Ubuntu 26.04 on x86_64.\n- Android can read comic folders from EhViewer and other apps, including ComicInfo.xml metadata, without modifying the original files.\n- On iOS and macOS, browse your E-Hentai favorites and choose a folder when saving a work.\n- Android, iOS, macOS and Windows can check for third-party site updates and manage multiple sites at once, including enabling, disabling, categorizing, reordering and uninstalling them.\n- Shuishi Games now supports search, tag filters and resource updates.\n\n### Improvements\n\n- Android moves Discover search and filters into the toolbar and marks selected filters with a checkmark.\n- Direct video downloads now retry temporary interruptions and resume where they left off when the server supports it.\n- The Web edition supports HTTP on trusted local networks and deployment with a single Docker Compose file.\n- You can protect backups with a password and still import older unencrypted backups.\n\n### Fixes\n\n- Fixed some full-size E-Hentai images failing to load and incomplete site cookie indexes preventing older backups from being restored.\n- Fixed the small draggable area in the Windows title bar and connection failures with the default mi",
+      "body": "## 中文\r\n\r\n### 新功能\r\n\r\n- 新增 Linux 桌面预览版，可在 Ubuntu 26.04 x86_64 上安装。\r\n- Android 可直接阅读 EhViewer 等应用的漫画文件夹，自动读取 ComicInfo.xml，原文件保持只读。\r\n- iOS 和 macOS 可浏览 E-Hentai 原站收藏夹，收藏作品时可指定目标夹。\r\n- Android、iOS、macOS 和 Windows 支持检查和更新第三方站点，也可批量启停、分类、排序和卸载站点。\r\n- 新增睡时游戏站，支持搜索、标签筛选和查看资源更新。\r\n\r\n### 改进\r\n\r\n- Android 发现页将搜索和筛选收进工具栏，选中的筛选项会显示勾选标记。\r\n- 直链视频下载遇到短暂断流时会自动重试，服务器支持续传时可从断点继续。\r\n- Web 支持在可信局域网内通过 HTTP 访问，并可通过 Docker Compose 单文件部署。\r\n- 备份可用密码加密，恢复时仍可导入旧版明文备份。\r\n\r\n### 修复\r\n\r\n- 修复 E-Hentai 部分原图无法加载，以及旧备份中部分站点的 Cookie 索引不完整导致恢复失败的问题。\r\n- 修复 Windows 标题栏可拖动区域过小，以及使用 mihomo 默认 IPv6 虚拟地址时站点连接失败的问题。\r\n- 修复 Android 设置带用户名和密码的代理后，原生请求无法通过代理认证的问题。\r\n\r\n### 插件更新\r\n\r\n- PixiBB 0.0.9 更新了分类、翻页和评论读取。\r\n- X 0.0.28 适配新版网页的登录状态检查和时间线读取。\r\n\r\n### 注意事项\r\n\r\n- Web 升级前请停服并备份数据卷、配置和已有密钥。迁移时请同时保留数据卷和密钥卷，回退旧版需恢复升级前的副本。\r\n\r\n## English\r\n\r\n### New\r\n\r\n- The Linux desktop preview is available for Ubuntu 26.04 on x86_64.\r\n- Android can read comic folders from EhViewer and other apps, including ComicInfo.xml metadata, without modifying the original files.\r\n- On iOS and macOS, browse your E-Hentai favorites and choose a folder when saving a work.\r\n- Android, iOS, macOS and Windows can check for third-party site updates and manage multiple sites at once, including enabling, disabling, categorizing, reordering and uninstalling them.\r\n- Shuishi Games now supports search, tag filters and resource updates.\r\n\r\n### Improvements\r\n\r\n- Android moves Discover search and filters into the toolbar and marks selected filters with a checkmark.\r\n- Direct video downloads now retry temporary interruptions and resume where they left off when the server supports it.\r\n- The Web edition supports HTTP on trusted local networks and deployment with a single Docker Compose file.\r\n- You can protect backups with a password and still import older unencrypted backups.\r\n\r\n### Fixes\r\n\r\n- Fixed some full-size E-Hentai images failing to load and incomplete site cookie indexes preventing older backups from being restored.\r\n- Fixed the small draggable area in the Windows t",
       "ipas": [
         {
           "name": "HentaiPark-0.17.0-91-ios-arm64-unsigned.ipa",
@@ -9533,7 +9533,7 @@
     {
       "tag": "v0.16.1",
       "name": "HentaiPark v0.16.1",
-      "pre": false,
+      "pre": true,
       "draft": false,
       "date": "2026-12-07",
       "published_at": "2026-12-07T17:03:44Z",
@@ -9553,7 +9553,7 @@
     {
       "tag": "v0.16.0",
       "name": "HentaiPark v0.16.0",
-      "pre": false,
+      "pre": true,
       "draft": false,
       "date": "2026-12-07",
       "published_at": "2026-12-07T13:01:58Z",
