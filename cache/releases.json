@@ -35876,6 +35876,26 @@
   ],
   "Duke486/PixAP": [
     {
+      "tag": "v2.4.1",
+      "name": "PixAP 2.4.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-14",
+      "published_at": "2026-12-14T13:43:36Z",
+      "body": "## 简体中文\n\n> 如需订阅 SideStore / AltStore 等软件源，可在[项目首页](https://github.com/Duke486/PixAP)一键订阅。\n\n小版本修复与流畅度优化。\n\n- 修复历史记录收藏状态在重启或刷新后可能不同步的问题，并完善多账号切换隔离。\n- 修复从历史记录等入口进入作品详情页时偶尔不在页顶的问题。\n- 优化网络请求、动图播放与图片加载的稳定性及整体流畅度。\n\n### 安装\n\n`PixAP-iOS.ipa` 适用于 iPhone 和 iPad，需 iOS / iPadOS 26.0 及以上，签名后安装；可用 `PixAP-iOS.sha256` 校验文件。\n\n---\n\n## English\n\n> Want to subscribe via SideStore, AltStore, or other sources? One-click subscribe from the [project homepage](https://github.com/Duke486/PixAP).\n\nSmall bug fixes and smoothness improvements.\n\n- Fixed history bookmark states occasionally going out of sync after restarts or refreshes, with stricter multi-account isolation.\n- Fixed artwork detail pages occasionally not starting at the top when opened from History and other feeds.\n- Improved stability and overall responsiveness across networking, animated artwork playback, and image loading.\n\n### Installation\n\n`PixAP-iOS.ipa` works on iPhone and iPad (requires iOS / iPadOS 26.0+). Sign and sideload with your preferred tool, and verify with `PixAP-iOS.sha256`.\n",
+      "ipas": [
+        {
+          "name": "PixAP-iOS.ipa",
+          "size": 16942510,
+          "url": "https://github.com/Duke486/PixAP/releases/download/v2.4.1/PixAP-iOS.ipa",
+          "id": 879884427,
+          "updated_at": "2026-12-14T13:43:04Z",
+          "digest": "sha256:55f0c35d3ca8a9872a5c6938692b2ce1fbaacab02ff6ec08a94397a1895deaf7",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v2.4.0",
       "name": "PixAP 2.4.0",
       "pre": false,
