@@ -37300,6 +37300,44 @@
   ],
   "Pilipala9919/MarcoMovie": [
     {
+      "tag": "ios-v0.8.12",
+      "name": "Marco Movie iOS / iPadOS 0.8.12",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-14",
+      "published_at": "2026-12-14T08:33:33Z",
+      "body": "# Marco Movie iOS / iPadOS 0.8.12（构建号 119）\n\n发布日期：2026-12-14。\n\n## 主要优化与修复\n\n- **播放拉起 HUD 零掉帧优化**：\n  - 消除底栏玻璃容器（`bottomBarSurface`）内部 12+ 个工具栏按钮的嵌套 `UIGlassEffect` 叠层，改为轻量半透明胶囊，仅保留独立悬浮按钮的 Liquid Glass 效果。\n  - 将 `isHudVisible` / `isScreenLocked` 从舞台布局签名中剥离，彻底消除拉起或隐藏 HUD 时约 40 个 Auto Layout 约束的反复拆装。\n  - 关闭 `hudContainerView` 全屏离屏组透明度（`allowsGroupOpacity = false`），淡出结束后同步隐藏玻璃与悬浮控件暂停后台采样，改用 CoreGraphics 文字阴影并对进度条做可见性门控与差量刷新。\n  - libmpv 渲染管线升级三缓冲 IOSurface 环（`kMpvRingSlots = 3`）与 `QOS_CLASS_USER_INTERACTIVE` 渲染队列，Metal 视图启用最新帧合并与周期性纹理缓存清理，并在 C++ 事件线程先限频/去重再派发主线程。\n- **开启中文字幕卡顿根治**：\n  - 默认设置 `sub-fonts-dir=\"\"`、`osd-fonts-dir=\"\"`、`sub-font-provider=\"none\"`、`embeddedfonts=\"no\"` 与 `sub-visibility=\"no\"`，彻底消除 libass 扫描系统 `/System/Library/Fonts/LanguageSupport` 多语种 `.ttc` 字体与隐形 CJK 字形光栅化阻塞；按轨道类型自动切换，仅 PGS / DVD / DVB / VOBSUB 等图形位图字幕启用 `sub-visibility=\"yes\"`，所有文本字幕继续通过 `sub-text` 由 UIKit 原生高速渲染。\n  - 预编译 `SubtitleDocumentCodec.stripMarkup` 正则并加入纯文本快路径；移除 `ensureSubtitleOverlayVisible()` 内每 80ms 触发的根视图 `layoutIfNeeded()`，增加 cue 级去重缓存，且已解析外挂文本字幕不再重复喂给 libass。\n- **二级分类支持（#279）**：\n  - 增强 `CmsParser` 对 JSON `type_pid` / `pid` / 嵌套子类、XML `<ty id=\"...\" pid=\"...\">` 及多格式 `filters`/`filter` 的解析，新增 `CatalogCategoryHierarchy`。\n  - 首页大分类下方新增内联二级分类 / 主子筛选条，支持 `大分类 · 二级分类` 标题联动与切换大分类时清理旧筛选条件；筛选弹窗新增「二级分类」维度标签。\n- **iOS 手机端返回手势修复（#70）**：\n  - 统一 `MarcoInteractivePopCoordinator` 并在 `didShow` 持续维护；将左缘优先区扩至 44pt 并修复触摸尚未绑定时 `shouldBeRequiredToFailBy` 导致的 `UIScrollView`/横向轮播抢手势问题。\n  - 修复隐藏导航栏的详情页与半屏页在默认系统代理下的手势拦截以及左缘控件吞触摸问题。\n\n## 下载\n\n- iOS 15.0 及以上（含 iPhone Duo / iPad）选择 `MarcoMovie-0.8.12-ios-iphone-ipad-unsigned.ipa`。\n- iOS 14 选择 `MarcoMovie-0.8.12-ios14-unsigned.ipa`。\n\n## 验证范围\n\n构建提交为 [d8edd796](https://github.com/Pilipala9919/MarcoMovie/commit/d8edd79632a7cd333d7be325dc705e37ef1304ad)。离线守卫与 37 项 Python 回归测试、全部 `MarcoIOSCore` Swift 单元测试、iPhone / iPad 竖屏 / iPad 横屏模拟器 QA、Xcode 27 Duo 姿态与旋转测试以及主包 / iOS 26 / iOS 14 兼容包 Mach-O 验包均已通过。[CI 记录](https://github.com/Pilipala9919/MarcoMovie/actions/runs/49238604445)\n",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.8.12-ios-iphone-ipad-unsigned.ipa",
+          "size": 62500967,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.12/MarcoMovie-0.8.12-ios-iphone-ipad-unsigned.ipa",
+          "id": 878640283,
+          "updated_at": "2026-12-14T08:33:32Z",
+          "digest": "sha256:335c8e1488ae74db370dd885b7fe8f31b469fc22705f78d65c921c59625f528e",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.8.12-ios-unsigned.ipa",
+          "size": 62500967,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.12/MarcoMovie-0.8.12-ios-unsigned.ipa",
+          "id": 878640268,
+          "updated_at": "2026-12-14T08:33:31Z",
+          "digest": "sha256:335c8e1488ae74db370dd885b7fe8f31b469fc22705f78d65c921c59625f528e",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.8.12-ios14-unsigned.ipa",
+          "size": 65077475,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.12/MarcoMovie-0.8.12-ios14-unsigned.ipa",
+          "id": 878640279,
+          "updated_at": "2026-12-14T08:33:31Z",
+          "digest": "sha256:7fed4e67a287766d8e55fa79433ba2517f2c3ddb7d413c826cdc1b835b795697",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "android-mobile-v0.7.23",
       "name": "Marco Movie Android 手机 / 平板 0.7.23",
       "pre": false,
@@ -38810,35 +38848,6 @@
           "id": 776269372,
           "updated_at": "2026-11-21T17:10:33Z",
           "digest": "sha256:9b85f09f576db844882aef23215e6eabcb560829e423b6567d3f6cccfa1f167e",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "ios-v0.5.35",
-      "name": "Marco Movie iOS / iPadOS 0.5.35",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-21",
-      "published_at": "2026-11-21T03:36:53Z",
-      "body": "# Marco Movie iOS / iPadOS 0.5.35\n\n发布日期：2026-11-21。应用版本 `0.5.35`（构建号 `85`），基于 Xcode `26.6` / iOS `26` SDK 编译，并继续兼容 iOS / iPadOS `14.0+`（iOS 14–18 自动平滑回退高保真毛玻璃组件）。本次更新全面重构与原生 `0.5.34` Liquid Glass 美学统一的播放页（`IosPlayerChrome`）、触控长按/横滑/锁定倍速状态机、无黑洞详情进播放门户转场、清洁室 30 秒分片弹幕引擎与原生按钮 5 幕新手引导。\n\n## 更新内容\n\n- **统一 iOS / iPadOS 26 同心液态玻璃播放页重构（`IosPlayerChrome`）**：全面淘汰旧版混合暗色方块胶囊与右侧 `16` 项拥挤竖向滚动条，使播放页与 `0.5.34` 的原生 Liquid Glass 首页、全屏搜索及设置页美学浑然一体：\n  - **顶部空间悬浮栏**：左侧 `40pt` 同心圆角玻璃返回胶囊（`radius = 20pt`，极窄分屏下自动折叠为圆形图标）+ 清晰片名与分集层级 + 整合式动态媒体规格徽章条（`4K`、`DV · ATMOS`、`HDR10+` 等同心纯文字胶囊，与返回键严格安全隔离）+ 右侧 `40pt` 圆形玻璃快捷组（弹幕开关、音轨/字幕、`…` 更多与定时关闭提示点）。\n  - **中央折射播控区与流光底部胶囊坞**：`56pt / 76pt / 56pt` 折射高光玻璃圆形按钮（快退 15s / 播放暂停 / 快进 15s）；底部采用触控时由 `5pt` 弹性膨胀至 `10pt` 的流体伸缩进度条胶囊（`IosFluidScrubberCapsule`，支持片头/片尾标记点，父级取消scrub时自动清理指针防止误跳）+ `<= 7` 项精简主操作胶囊坞（选集/信号、线路、倍速、弹幕设置、画面、锁屏、全屏/竖屏），其余低频操作收归原生菜单。\n  - **零多 `UiKitView` 视频切片与功耗/无障碍守卫**：活跃 `60fps` 视频纹理上方零散落 `UiKitView`；`glasswork.frag` 仅在 HUD 可见期激活，隐藏后零 GPU 着色器开销；`MarcoLiquidGlass.swift` 桥接系统 `UIAccessibility.isReduceTransparencyEnabled` 实时监听与原生 `showOptionSheet`（`UISheetPresentationController` 半屏选择器），倍速、定时关闭、画面/内核、音轨、字幕与弹幕设置优先呼出原生 iOS 26 面板（带防重入单飞锁与 `MarcoDeinitSentinel` 清理），iOS 14–18 与开启降低透明度时自动优雅回退；`ios_settings.dart` 新增的「播放界面与 HUD」与弹幕设置开关均采用原生 `IosNativeSwitch`。\n- **触控长按倍速升级、起播规格与定时/跳过体验**：保留并升级触控长按（`>= 350ms`）`2.0×` 倍速为「长按激活 → 左右横滑顺滑切换 `1.25× / 1.5× / 2.0× / 3.0×` → 上滑 `>= 48dp` 锁定倍速（顶部常驻解锁胶囊）」全链路状态机，支持两侧双击步进（`5s / 10s / 15s` 或播放暂停）与多指/后台/切集安全复位；接入 `StartSpecOverlay` 起播规格条（仅控件隐藏时展示）、底部常驻 `SlimProgressBar`、`3` 秒跳过倒计时胶囊与 `SleepTimerController` 定时关闭（注：桌面 Anime4K 不在 iOS 端开放）。\n- **无黑洞详情进播放门户转场、极光背景与丝带加载**：`IosNativeRouteGate` 新增 `runWithPlaceholders` 深度计数门控（附 `100ms` 帧超时与 `try/finally` 异常恢复），进入播放器截图前单帧将详情页 `UiKitView` 替换为等尺寸玻璃占位符，彻底消除原生玻璃按钮截图黑洞；`player_enter.frag` 严格仅对 `uBackdropTex` 在 OpenGLES 下翻转 Y 轴而不翻转独立解码海报纹理（`uPosterTex`），iPhone 全出血竖屏布局无独立 `2:3` 海报卡时执行纯纵深后退与暗角过渡（零灰块遮挡），iPad 宽屏卡片布局复用渲染图像或限幅 `<= 720px` 解码海报完成门户展开，任何异常/超时/取消即时 `dispose()` GPU 纹理；空态/引导页接入 `aurora.fr",
-      "ipas": [
-        {
-          "name": "MarcoMovie-0.5.35-ios-iphone-ipad-unsigned.ipa",
-          "size": 62919248,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.5.35/MarcoMovie-0.5.35-ios-iphone-ipad-unsigned.ipa",
-          "id": 774298290,
-          "updated_at": "2026-11-21T03:36:52Z",
-          "digest": "sha256:4fc577c661825e8acc996ea138eebc8345117f3e8c1854b3467eee23fef03683",
-          "state": "uploaded"
-        },
-        {
-          "name": "MarcoMovie-0.5.35-ios-unsigned.ipa",
-          "size": 62919248,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.5.35/MarcoMovie-0.5.35-ios-unsigned.ipa",
-          "id": 774298289,
-          "updated_at": "2026-11-21T03:36:52Z",
-          "digest": "sha256:4fc577c661825e8acc996ea138eebc8345117f3e8c1854b3467eee23fef03683",
           "state": "uploaded"
         }
       ]

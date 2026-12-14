@@ -1493,41 +1493,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "0.8.11",
-              "date": "2026-12-10",
-              "publishedAt": "2026-12-10T01:24:30Z",
-              "buildVersion": "118",
-              "buildNumber": "118",
-              "localizedDescription": "Marco Movie iOS / iPadOS 0.8.11（构建号 118）\n\n发布日期：2026-12-10。\niPhone Duo 兼容性\n\n- 主包使用 Xcode 27.2 和 iOS 27.2 SDK 构建，修复 0.8.10 安装后可能以直板 iPhone 兼容窗口显示的问题。\n- 构建和发布时校验主程序 Mach-O 实际链接的 SDK。主包最低支持 iOS 15.0，iOS 14 设备可使用单独的兼容包。\n下载\n\n- iOS 15.0 及以上选择 MarcoMovie-0.8.11-ios-iphone-ipad-unsigned.ipa。\n- iOS 14 选择 MarcoMovie-0.8.11-ios14-unsigned.ipa。\n验证范围\n\n构建提交为 a062fc08。主包通过 26 项 Duo 姿态与旋转测试，主包和兼容包均通过 Mach-O 验包。Duo 的外屏、展开内屏和横屏显示仍待物理设备复测。CI 记录\n安装包 SHA-256\n\n| 文件 | SHA-256 |\n|---|---|\n| MarcoMovie-0.8.11-ios-iphone-ipad-unsigned.ipa | 523cb027950d89cf90178ee0287439f6635dc24377ed528fd8a3db46b9fb5c2e |\n| MarcoMovie-0.8.11-ios-unsigned.ipa | 523cb027950d89cf90178ee0287439f6635dc24377ed528fd8a3db46b9fb5c2e |\n| Marco…",
-              "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.11/MarcoMovie-0.8.11-ios-iphone-ipad-unsigned.ipa",
-              "size": 62473227,
+              "version": "0.8.12",
+              "date": "2026-12-14",
+              "publishedAt": "2026-12-14T08:33:33Z",
+              "buildVersion": "119",
+              "buildNumber": "119",
+              "localizedDescription": "Marco Movie iOS / iPadOS 0.8.12（构建号 119）\n\n发布日期：2026-12-14。\n主要优化与修复\n\n- 播放拉起 HUD 零掉帧优化：\n  - 消除底栏玻璃容器（bottomBarSurface）内部 12+ 个工具栏按钮的嵌套 UIGlassEffect 叠层，改为轻量半透明胶囊，仅保留独立悬浮按钮的 Liquid Glass 效果。\n  - 将 isHudVisible / isScreenLocked 从舞台布局签名中剥离，彻底消除拉起或隐藏 HUD 时约 40 个 Auto Layout 约束的反复拆装。\n  - 关闭 hudContainerView 全屏离屏组透明度（allowsGroupOpacity = false），淡出结束后同步隐藏玻璃与悬浮控件暂停后台采样，改用 CoreGraphics 文字阴影并对进度条做可见性门控与差量刷新。\n  - libmpv 渲染管线升级三缓冲 IOSurface 环（kMpvRingSlots = 3）与 QOS_CLASS_USER_INTERACTIVE 渲染队列，Metal 视图启用最新帧合并与周期性纹理缓存清理，并在 C++ 事件线程先限频/去重再派发主线程。\n- 开启中文字幕卡顿根治：\n  - 默认设置 sub-fonts-dir=\"\"、osd-fonts-dir=\"\"、sub-font-provider=\"none\"、embeddedfonts=\"no\" 与 sub-visibility=\"no\"，彻底消除 libass 扫描系统 /System/Library/Fonts/La…",
+              "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.12/MarcoMovie-0.8.12-ios-iphone-ipad-unsigned.ipa",
+              "size": 62500967,
               "minOSVersion": "15.0",
-              "releaseTag": "ios-v0.8.11",
-              "source": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.8.11"
+              "releaseTag": "ios-v0.8.12",
+              "source": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.8.12"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "0.8.11",
-          "date": "2026-12-10",
-          "publishedAt": "2026-12-10T01:24:30Z",
-          "buildVersion": "118",
-          "buildNumber": "118",
-          "localizedDescription": "Marco Movie iOS / iPadOS 0.8.11（构建号 118）\n\n发布日期：2026-12-10。\niPhone Duo 兼容性\n\n- 主包使用 Xcode 27.2 和 iOS 27.2 SDK 构建，修复 0.8.10 安装后可能以直板 iPhone 兼容窗口显示的问题。\n- 构建和发布时校验主程序 Mach-O 实际链接的 SDK。主包最低支持 iOS 15.0，iOS 14 设备可使用单独的兼容包。\n下载\n\n- iOS 15.0 及以上选择 MarcoMovie-0.8.11-ios-iphone-ipad-unsigned.ipa。\n- iOS 14 选择 MarcoMovie-0.8.11-ios14-unsigned.ipa。\n验证范围\n\n构建提交为 a062fc08。主包通过 26 项 Duo 姿态与旋转测试，主包和兼容包均通过 Mach-O 验包。Duo 的外屏、展开内屏和横屏显示仍待物理设备复测。CI 记录\n安装包 SHA-256\n\n| 文件 | SHA-256 |\n|---|---|\n| MarcoMovie-0.8.11-ios-iphone-ipad-unsigned.ipa | 523cb027950d89cf90178ee0287439f6635dc24377ed528fd8a3db46b9fb5c2e |\n| MarcoMovie-0.8.11-ios-unsigned.ipa | 523cb027950d89cf90178ee0287439f6635dc24377ed528fd8a3db46b9fb5c2e |\n| Marco…",
-          "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.11/MarcoMovie-0.8.11-ios-iphone-ipad-unsigned.ipa",
-          "size": 62473227,
+          "version": "0.8.12",
+          "date": "2026-12-14",
+          "publishedAt": "2026-12-14T08:33:33Z",
+          "buildVersion": "119",
+          "buildNumber": "119",
+          "localizedDescription": "Marco Movie iOS / iPadOS 0.8.12（构建号 119）\n\n发布日期：2026-12-14。\n主要优化与修复\n\n- 播放拉起 HUD 零掉帧优化：\n  - 消除底栏玻璃容器（bottomBarSurface）内部 12+ 个工具栏按钮的嵌套 UIGlassEffect 叠层，改为轻量半透明胶囊，仅保留独立悬浮按钮的 Liquid Glass 效果。\n  - 将 isHudVisible / isScreenLocked 从舞台布局签名中剥离，彻底消除拉起或隐藏 HUD 时约 40 个 Auto Layout 约束的反复拆装。\n  - 关闭 hudContainerView 全屏离屏组透明度（allowsGroupOpacity = false），淡出结束后同步隐藏玻璃与悬浮控件暂停后台采样，改用 CoreGraphics 文字阴影并对进度条做可见性门控与差量刷新。\n  - libmpv 渲染管线升级三缓冲 IOSurface 环（kMpvRingSlots = 3）与 QOS_CLASS_USER_INTERACTIVE 渲染队列，Metal 视图启用最新帧合并与周期性纹理缓存清理，并在 C++ 事件线程先限频/去重再派发主线程。\n- 开启中文字幕卡顿根治：\n  - 默认设置 sub-fonts-dir=\"\"、osd-fonts-dir=\"\"、sub-font-provider=\"none\"、embeddedfonts=\"no\" 与 sub-visibility=\"no\"，彻底消除 libass 扫描系统 /System/Library/Fonts/La…",
+          "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.12/MarcoMovie-0.8.12-ios-iphone-ipad-unsigned.ipa",
+          "size": 62500967,
           "minOSVersion": "15.0",
-          "releaseTag": "ios-v0.8.11",
-          "source": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.8.11"
+          "releaseTag": "ios-v0.8.12",
+          "source": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.8.12"
         }
       ],
-      "version": "0.8.11",
-      "versionDate": "2026-12-10",
-      "versionDescription": "Marco Movie iOS / iPadOS 0.8.11（构建号 118）\n\n发布日期：2026-12-10。\niPhone Duo 兼容性\n\n- 主包使用 Xcode 27.2 和 iOS 27.2 SDK 构建，修复 0.8.10 安装后可能以直板 iPhone 兼容窗口显示的问题。\n- 构建和发布时校验主程序 Mach-O 实际链接的 SDK。主包最低支持 iOS 15.0，iOS 14 设备可使用单独的兼容包。\n下载\n\n- iOS 15.0 及以上选择 MarcoMovie-0.8.11-ios-iphone-ipad-unsigned.ipa。\n- iOS 14 选择 MarcoMovie-0.8.11-ios14-unsigned.ipa。\n验证范围\n\n构建提交为 a062fc08。主包通过 26 项 Duo 姿态与旋转测试，主包和兼容包均通过 Mach-O 验包。Duo 的外屏、展开内屏和横屏显示仍待物理设备复测。CI 记录\n安装包 SHA-256\n\n| 文件 | SHA-256 |\n|---|---|\n| MarcoMovie-0.8.11-ios-iphone-ipad-unsigned.ipa | 523cb027950d89cf90178ee0287439f6635dc24377ed528fd8a3db46b9fb5c2e |\n| MarcoMovie-0.8.11-ios-unsigned.ipa | 523cb027950d89cf90178ee0287439f6635dc24377ed528fd8a3db46b9fb5c2e |\n| Marco…",
-      "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.11/MarcoMovie-0.8.11-ios-iphone-ipad-unsigned.ipa",
-      "size": 62473227,
+      "version": "0.8.12",
+      "versionDate": "2026-12-14",
+      "versionDescription": "Marco Movie iOS / iPadOS 0.8.12（构建号 119）\n\n发布日期：2026-12-14。\n主要优化与修复\n\n- 播放拉起 HUD 零掉帧优化：\n  - 消除底栏玻璃容器（bottomBarSurface）内部 12+ 个工具栏按钮的嵌套 UIGlassEffect 叠层，改为轻量半透明胶囊，仅保留独立悬浮按钮的 Liquid Glass 效果。\n  - 将 isHudVisible / isScreenLocked 从舞台布局签名中剥离，彻底消除拉起或隐藏 HUD 时约 40 个 Auto Layout 约束的反复拆装。\n  - 关闭 hudContainerView 全屏离屏组透明度（allowsGroupOpacity = false），淡出结束后同步隐藏玻璃与悬浮控件暂停后台采样，改用 CoreGraphics 文字阴影并对进度条做可见性门控与差量刷新。\n  - libmpv 渲染管线升级三缓冲 IOSurface 环（kMpvRingSlots = 3）与 QOS_CLASS_USER_INTERACTIVE 渲染队列，Metal 视图启用最新帧合并与周期性纹理缓存清理，并在 C++ 事件线程先限频/去重再派发主线程。\n- 开启中文字幕卡顿根治：\n  - 默认设置 sub-fonts-dir=\"\"、osd-fonts-dir=\"\"、sub-font-provider=\"none\"、embeddedfonts=\"no\" 与 sub-visibility=\"no\"，彻底消除 libass 扫描系统 /System/Library/Fonts/La…",
+      "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.12/MarcoMovie-0.8.12-ios-iphone-ipad-unsigned.ipa",
+      "size": 62500967,
       "minOSVersion": "15.0",
       "installNotes": "由收录请求 #17 自动添加。Bundle ID com.pilipala.marcoMovie 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS 15.0，源里的真实值以 IPA 内 Info.plist 为准。",
       "installNotesSource": "https://github.com/Pilipala9919/MarcoMovie"
