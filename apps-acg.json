@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source.acg",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "ACG 与视频",
-  "description": "收录 48 款 iOS 应用，涵盖动画、漫画、轻小说、游戏、模拟器与视频应用。",
+  "description": "收录 49 款 iOS 应用，涵盖动画、漫画、轻小说、游戏、模拟器与视频应用。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -652,6 +652,63 @@
       "downloadURL": "https://github.com/breeze-project-org/Breeze/releases/download/v3.1.4/Breeze-iOS-v3.1.4.ipa",
       "size": 29177806,
       "minOSVersion": "15.0"
+    },
+    {
+      "name": "CupO-X",
+      "bundleIdentifier": "com.cupo.x",
+      "developerName": "kbykb",
+      "subtitle": "影音娱乐 · 上游 kbykb",
+      "localizedDescription": "跨平台影视与直播播放器，支持导入自定义影视订阅及 M3U、TXT 直播列表，并提供多音轨、字幕和断点续播。公开版不内置影视或直播源\n\n上游项目：https://github.com/kbykb/CupO-X\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://raw.githubusercontent.com/kbykb/CupO-X/v1.0.20/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024%401x.png",
+      "tintColor": "#4E8DF5",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.0.20",
+              "date": "2026-12-12",
+              "publishedAt": "2026-12-12T08:46:44Z",
+              "buildVersion": "21",
+              "buildNumber": "21",
+              "localizedDescription": "CupO-X v1.0.20\n核心功能与体验升级\n\n1. TV 直播 OSD 遥控器全可达 & 高对比焦框\n   - 重构电视端直播播放页 OSD 焦点链路，遥控器方向键 / 确认键可完整触达全部控制项并配以高对比度焦点框，大屏盲操清晰顺手。\n\n2. 直播多线路 12s 看门狗自动切备用源\n   - 直播起播与播放中断接入 12 秒看门狗自动检测，主线路超时或异常时自动平滑切换备用线路，并做好换台与故障切换防串扰保护。\n\n3. 原生全量 GBK / GB18030 直播源与 8MB 大源后台解析\n   - 原生支持国产 TXT / M3U 直播源全量 GBK / GB18030 编码自动解码，支持每条线路独立自定义 HTTP Header（如 User-Agent / Referer），8MB 超大直播源走后台 Isolate 异步解析不卡 UI。\n\n4. 国内高速镜像更新体验优化\n   - 应用内更新镜像优先启用高速节点 hk.gh-proxy.org，下载安装时自动防息屏并在完成后清理历史旧安装包缓存。\n   - 设置页检测到新版本时置顶提示更新卡片且保持遥控器/键盘焦点不丢失。\n   - > 升级提示：首次从旧版切换至正式签名版需先卸载旧版安装一次，后续全版本均可应用内直接覆盖更新。\n\n5. 0 源空态一键扫码导源引导\n   - 首页与搜片页在尚未配置影视源时新增直观的一键扫码导源引导入口，新手开箱即上手。\n安装包说明\n\n> CupO-X 公开版为纯本地空壳播放器，不包含任何内置影视/直播源或个人账号凭据，安装后可在「设置」导入自定义订阅或扫码配置。\n\n- macOS (…",
+              "downloadURL": "https://github.com/kbykb/CupO-X/releases/download/v1.0.20/CupO-X-v1.0.20-ios-unsigned.ipa",
+              "size": 16440812,
+              "minOSVersion": "15.0",
+              "releaseTag": "v1.0.20",
+              "source": "https://github.com/kbykb/CupO-X/releases/tag/v1.0.20"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0.20",
+          "date": "2026-12-12",
+          "publishedAt": "2026-12-12T08:46:44Z",
+          "buildVersion": "21",
+          "buildNumber": "21",
+          "localizedDescription": "CupO-X v1.0.20\n核心功能与体验升级\n\n1. TV 直播 OSD 遥控器全可达 & 高对比焦框\n   - 重构电视端直播播放页 OSD 焦点链路，遥控器方向键 / 确认键可完整触达全部控制项并配以高对比度焦点框，大屏盲操清晰顺手。\n\n2. 直播多线路 12s 看门狗自动切备用源\n   - 直播起播与播放中断接入 12 秒看门狗自动检测，主线路超时或异常时自动平滑切换备用线路，并做好换台与故障切换防串扰保护。\n\n3. 原生全量 GBK / GB18030 直播源与 8MB 大源后台解析\n   - 原生支持国产 TXT / M3U 直播源全量 GBK / GB18030 编码自动解码，支持每条线路独立自定义 HTTP Header（如 User-Agent / Referer），8MB 超大直播源走后台 Isolate 异步解析不卡 UI。\n\n4. 国内高速镜像更新体验优化\n   - 应用内更新镜像优先启用高速节点 hk.gh-proxy.org，下载安装时自动防息屏并在完成后清理历史旧安装包缓存。\n   - 设置页检测到新版本时置顶提示更新卡片且保持遥控器/键盘焦点不丢失。\n   - > 升级提示：首次从旧版切换至正式签名版需先卸载旧版安装一次，后续全版本均可应用内直接覆盖更新。\n\n5. 0 源空态一键扫码导源引导\n   - 首页与搜片页在尚未配置影视源时新增直观的一键扫码导源引导入口，新手开箱即上手。\n安装包说明\n\n> CupO-X 公开版为纯本地空壳播放器，不包含任何内置影视/直播源或个人账号凭据，安装后可在「设置」导入自定义订阅或扫码配置。\n\n- macOS (…",
+          "downloadURL": "https://github.com/kbykb/CupO-X/releases/download/v1.0.20/CupO-X-v1.0.20-ios-unsigned.ipa",
+          "size": 16440812,
+          "minOSVersion": "15.0",
+          "releaseTag": "v1.0.20",
+          "source": "https://github.com/kbykb/CupO-X/releases/tag/v1.0.20"
+        }
+      ],
+      "version": "1.0.20",
+      "versionDate": "2026-12-12",
+      "versionDescription": "CupO-X v1.0.20\n核心功能与体验升级\n\n1. TV 直播 OSD 遥控器全可达 & 高对比焦框\n   - 重构电视端直播播放页 OSD 焦点链路，遥控器方向键 / 确认键可完整触达全部控制项并配以高对比度焦点框，大屏盲操清晰顺手。\n\n2. 直播多线路 12s 看门狗自动切备用源\n   - 直播起播与播放中断接入 12 秒看门狗自动检测，主线路超时或异常时自动平滑切换备用线路，并做好换台与故障切换防串扰保护。\n\n3. 原生全量 GBK / GB18030 直播源与 8MB 大源后台解析\n   - 原生支持国产 TXT / M3U 直播源全量 GBK / GB18030 编码自动解码，支持每条线路独立自定义 HTTP Header（如 User-Agent / Referer），8MB 超大直播源走后台 Isolate 异步解析不卡 UI。\n\n4. 国内高速镜像更新体验优化\n   - 应用内更新镜像优先启用高速节点 hk.gh-proxy.org，下载安装时自动防息屏并在完成后清理历史旧安装包缓存。\n   - 设置页检测到新版本时置顶提示更新卡片且保持遥控器/键盘焦点不丢失。\n   - > 升级提示：首次从旧版切换至正式签名版需先卸载旧版安装一次，后续全版本均可应用内直接覆盖更新。\n\n5. 0 源空态一键扫码导源引导\n   - 首页与搜片页在尚未配置影视源时新增直观的一键扫码导源引导入口，新手开箱即上手。\n安装包说明\n\n> CupO-X 公开版为纯本地空壳播放器，不包含任何内置影视/直播源或个人账号凭据，安装后可在「设置」导入自定义订阅或扫码配置。\n\n- macOS (…",
+      "downloadURL": "https://github.com/kbykb/CupO-X/releases/download/v1.0.20/CupO-X-v1.0.20-ios-unsigned.ipa",
+      "size": 16440812,
+      "minOSVersion": "15.0",
+      "installNotes": "由收录请求 #18 自动添加。Bundle ID com.cupo.x 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS 15.0，源里的真实值以 IPA 内 Info.plist 为准。",
+      "installNotesSource": "https://github.com/kbykb/CupO-X"
     },
     {
       "name": "DolphiniOS",
@@ -2846,7 +2903,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-acg",
-      "caption": "ACG 与视频源收录 48 款 iOS 应用。",
+      "caption": "ACG 与视频源收录 49 款 iOS 应用。",
       "date": "2026-12-14",
       "tintColor": "#7C5CFF",
       "notify": false
