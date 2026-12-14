@@ -35989,38 +35989,38 @@
   "Provenance-Emu/Provenance": [
     {
       "tag": "alpha",
-      "name": "Provenance Alpha (42bbe8f)",
+      "name": "Provenance Alpha (e0240ec)",
       "pre": true,
       "draft": false,
-      "date": "2026-12-08",
-      "published_at": "2026-12-08T07:03:23Z",
-      "body": "## Alpha Build `42bbe8f`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`42bbe8f`](https://github.com/Provenance-Emu/Provenance/commit/42bbe8f59f47f28f6ede80e7ef560560855e0de9) |\n| **Built** | 2026-12-08 07:02 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/48004564231) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\n619b06c93 build(deps): emulator-content-server 0.1.10\n```\n\n### Merged PRs\n- #3990: [Agent] build(deps): update shared packages\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid developer account or want the extensions.\n\n> This release is automatically updated on every successful develop push.\n\n<details><summary><b>Embedded cores</b> (per-IPA sizes)</summary>\n\n\nCores found inside each built IPA, with their installed size. A core that failed to build usually still ships a framework, so a size far below its siblings is the signal t",
+      "date": "2026-12-14",
+      "published_at": "2026-12-14T07:03:29Z",
+      "body": "## Alpha Build `e0240ec`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`e0240ec`](https://github.com/Provenance-Emu/Provenance/commit/e0240ec9615515dbb124295864ec2ed2cd39bf53) |\n| **Built** | 2026-12-14 07:02 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/49225589571) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\ne0240ec96 bump dolphin\n6db09017a build(stella): fall back to source when the prebuilt engine is stale (#3999)\n25dd52cf1 [Agent] fix: probe rpath candidates lazily in the framework check (#3998)\n6ab3855e4 build: make the embedded-framework check follow dyld load order (#3997)\nb028683ee build: fail the archive when an extension links a framework the app doesn't ship (#3996)\n45b05be6e [Agent] Remind sideloaded installs about updates and signing (#3995)\na96cd5b5d [Agent] build: fetch custom libretro dylibs without a token (#3994)\n2c7f16986 bump dolphin\n16138b3ef CI: upload smoke-build simulator app to Revyl for Proof of Changes (#3991)\na1833ca5d build(dolphin): pin core ee512239ff with shader mode rebuild and PGO\n```\n\n### Merged PRs\n- #3991: CI: upload smoke-build simulator app to Revyl for Proof of Changes\n- #3994: [Agent] build: fetch custom libretro dylibs without a token\n- #3995: [Agent] Remind sideloaded installs about updates and signing\n- #3996: build: fail the archive when an extension links a framework the app doesn't ship\n- #3997: build: make the embedded-framework check follow dyld load order\n- #3998: [Agent] fix: probe rpath candidates lazily in the framework check\n- #3999: build(stella): fall back to source when the prebuilt engine is stale\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed",
       "ipas": [
         {
           "name": "Provenance-iOS-NoExtensions.ipa",
-          "size": 793567441,
+          "size": 792996527,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "id": 849207794,
-          "updated_at": "2026-12-08T07:02:50Z",
-          "digest": "sha256:7e0a4fae11e2764212b0dd0185f06b0edf899b7ca44e21b5fd663bbcd4b9b5ba",
+          "id": 878309788,
+          "updated_at": "2026-12-14T07:03:08Z",
+          "digest": "sha256:34d2eb9e815cb89ba6f8b8c01d8c229fe1fab6fcdee9b3e2dcc509af6a9b1aae",
           "state": "uploaded"
         },
         {
           "name": "Provenance-iOS.ipa",
-          "size": 1205615341,
+          "size": 1205044404,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS.ipa",
-          "id": 849207795,
-          "updated_at": "2026-12-08T07:03:22Z",
-          "digest": "sha256:2083cdceb537ccc2e2ca64c54c225ca323c30b52af3b6121871282f4eeaabaa2",
+          "id": 878309789,
+          "updated_at": "2026-12-14T07:03:27Z",
+          "digest": "sha256:7c7f565860fe028cbacbdecacc2f09985984bec00cf5cf5b286e73fad56da1e5",
           "state": "uploaded"
         },
         {
           "name": "Provenance-tvOS.ipa",
-          "size": 720702829,
+          "size": 720291465,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-tvOS.ipa",
-          "id": 849207792,
-          "updated_at": "2026-12-08T07:02:46Z",
-          "digest": "sha256:8d2148670cb122b73c5543ef50204143ac8a3c7e00727a0531cd21496c7dc7a5",
+          "id": 878309778,
+          "updated_at": "2026-12-14T07:03:07Z",
+          "digest": "sha256:5b8fd3fbc9cc110525e56eb594afeeb4271e231e0bc0f0724e10f5ccd952cdcd",
           "state": "uploaded"
         }
       ]
