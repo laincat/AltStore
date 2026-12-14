@@ -2466,6 +2466,26 @@
   ],
   "ARMSX2/ARMSX2": [
     {
+      "tag": "nightly-20261214",
+      "name": "ARMSX2 nightly 20261214 (2eb73a3455)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-14",
+      "published_at": "2026-12-14T05:14:54Z",
+      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- Android: regenerate the PGO profile on the texture memo, line piece and readback kick spacing\n- GS/VK: price the readback kick's spacing from the kick's cost and the wait per unfinished draw\n- GS/VK: space the readback kick by the last frame's draws, drop its time budget\n- Android: give the Gradle daemon a 6 GB heap\n- GS/TC: a source takes a target's texture only when it shares it\n- GS: a target updated from its dirt leaves the target generation\n- GS: a source joining a page list leaves the page's version\n- Tests: a target moved to the front of its list ends a remembered invalidation by type\n- Tests: the memo's random sequences make two targets of one type at one block\n- GS: texture memo check mode compares every target, not only the remembered one\n- Tests: random sequences of texture cache work find nothing the memo missed\n- Tests: the texture memo's state is writ",
+      "ipas": [
+        {
+          "name": "ARMSX2-nightly-20261214-2eb73a3455-iOS-arm64.ipa",
+          "size": 42483616,
+          "url": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261214/ARMSX2-nightly-20261214-2eb73a3455-iOS-arm64.ipa",
+          "id": 877946770,
+          "updated_at": "2026-12-14T05:14:59Z",
+          "digest": "sha256:0bd05695c95ea0379000e5ce24d2bb422a8b821529fe6ec72313914cd856c28b",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "nightly-20261213",
       "name": "ARMSX2 nightly 20261213 (6dda8839a1)",
       "pre": true,
@@ -2624,26 +2644,6 @@
       "published_at": "2026-12-01T05:14:06Z",
       "body": "# ARMSX2 3.0\r\n\r\nWe've reached 3.0, I'd like to just take a moment to thank everyone who has supported us since we began ARMSX2 last year, we could not be more grateful for the amount of love that we have received, and it makes us proud to know you all have been enjoying ARMSX2. We started this project to revive the PS2 emulation scene on Android, then later extending to iOS and other ARM platforms. Throughout 2.0, we added new features, improved performance and accuracy, improved compatibility, and among many other accomplishments, lead developer @bmdhacks launched Malisx2, a custom driver for Mali that has completely changed what Mediatek devices are capable of, in and outside ARMSX2. There is always more to do, and we will continue to keep improving, but I just wanted to say thanks, from everyone at the ARMSX2 team, thank you. -ARMSX2 Founder, jpolo1224. \r\n\r\nNow, without further ado, let's dive into ARMSX2 3.0, shall we? \r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/6afd9acf-5fc1-471a-9550-f7c9b1827f38\" />\r\n\r\nIn celebration of 3.0, PS2 Mode is here: a second way to use ARMSX2 that starts up like a PlayStation 2 and runs the console's own menus, drawn from your PS2 BIOS. Its Browser lists every game with its memory card icon, System Configuration holds every ARMSX2 setting, and a CD Player and a DVD player play your own music and videos. Across the app: Cover Source, memory card imports that reach your games, a tap on a touch stick for L3/R3, a pause menu you can arrange and peek behind, Vertical Stretch, Shader Resolution and RetroPoints. Remote Play's first invite connects right away, Discord shows your game again when you come back to ARMSX2, and the second screen comes up reliably on dual-screen devices.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/51092921-1062-4808-8471-1b4155b1b892\" />\r\n\r\n## PS2 Mode\r\n\r\nTap **PS2 Mode** in the side drawer and ARMSX2 starts up ",
       "ipas": []
-    },
-    {
-      "tag": "nightly-20261128",
-      "name": "ARMSX2 nightly 20261128 (c727c2d13c)",
-      "pre": true,
-      "draft": false,
-      "date": "2026-11-28",
-      "published_at": "2026-11-28T18:40:59Z",
-      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- iOS(fix): fixed airplay on iOS 27+\n- Credit katsanva in code for PR #1069\n- GS: guard copy road, DATE chain, and hash cache limits against deferred scratch copies\n- GS: defer plain scratch copies and cache derived mip steps\n- Android: a row a game doesn't show keeps its place in the first tab's order\n- Shader Resolution: 67 percent by default on Android, as on ARMSX3\n- Shader Resolution: the RetroArch shader chain at 100, 75, 67 or 50 percent of full size\n- Android: RetroPoints by RetroAchievements' own name\n- Android: a row dragged in the arrange view follows the finger\n- Android: saves stay in their card, the menu reopens at its scroll, a dragged row stays put, RA key without a sync\n- Android: slider arrows, a reorderable first tab, peek, swipe between tabs, disc choices, Vertical Stretch, RetroPoints\n- Android: accept typed VIEW intents from launchers\n\nFull chan",
-      "ipas": [
-        {
-          "name": "ARMSX2-nightly-20261128-c727c2d13c-iOS-arm64.ipa",
-          "size": 41401943,
-          "url": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261128/ARMSX2-nightly-20261128-c727c2d13c-iOS-arm64.ipa",
-          "id": 805600670,
-          "updated_at": "2026-11-28T18:41:05Z",
-          "digest": "sha256:2c5f22f2e06cabea6435bac56b5740a1e9c2cd98a8d20c7fea2578ed00b40c55",
-          "state": "uploaded"
-        }
-      ]
     },
     {
       "tag": "2.9.7",
