@@ -7471,6 +7471,26 @@
   ],
   "ios151/One-releases": [
     {
+      "tag": "v2.1.2-29",
+      "name": "One 2.1.2 (29)",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-14",
+      "published_at": "2026-12-14T03:28:49Z",
+      "body": "## 2.1.2 (build 29)\n\n- 改进：电台、影视打开更快，不再多等几秒\n- 改进：只有点播才会去取完整视频，图文、电台、影视这些不再多发请求\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。\n",
+      "ipas": [
+        {
+          "name": "One-unsigned.ipa",
+          "size": 1667780,
+          "url": "https://github.com/ios151/One-releases/releases/download/v2.1.2-29/One-unsigned.ipa",
+          "id": 877623347,
+          "updated_at": "2026-12-14T03:28:48Z",
+          "digest": "sha256:a0d9df6dfcce188d7bfe611733822f52c2072d91e5cf3eee4511ee8a90838868",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v2.1.1-28",
       "name": "One 2.1.1 (28)",
       "pre": false,
@@ -7846,26 +7866,6 @@
           "id": 670136688,
           "updated_at": "2026-10-23T19:19:00Z",
           "digest": "sha256:d36741d0340b83e2d65640bf90eed2f5910325ff2e1d536f8dfbc7c2688beb31",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v1.5.0-8",
-      "name": "One 1.5.0 (8)",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-23",
-      "published_at": "2026-10-23T05:42:26Z",
-      "body": "## 1.5.0 (build 8)\n\n- 首页改成官网首页的样子：每天一页，只显示当天那一篇图文——大图、署名和推文，下面是评论 / 收藏 / 点赞数和期号；左右滑动换日期，点日期打开日历，点卡片进详情，长按大图可以保存\n- 首页不再列当天的其它内容（到「发现」「点播」里看），右上角也不再有「大图卡片 / 紧凑列表」切换；点播、发现的切换不变\n\n安装包是未签名的，请用自己的证书 / SideStore 等自签后安装。\n",
-      "ipas": [
-        {
-          "name": "One-unsigned.ipa",
-          "size": 1301282,
-          "url": "https://github.com/ios151/One-releases/releases/download/v1.5.0-8/One-unsigned.ipa",
-          "id": 668106378,
-          "updated_at": "2026-10-23T05:42:25Z",
-          "digest": "sha256:b9dd91d0f4d55506d309f5f2d3377d7ab042038241d9707a218b7830206e4bed",
           "state": "uploaded"
         }
       ]
