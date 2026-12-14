@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source.acg",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "ACG 与视频",
-  "description": "收录 49 款 iOS 应用，涵盖动画、漫画、轻小说、游戏、模拟器与视频应用。",
+  "description": "收录 50 款 iOS 应用，涵盖动画、漫画、轻小说、游戏、模拟器与视频应用。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -2247,6 +2247,63 @@
       "installNotesSource": "https://github.com/xmiguel911x/PSX3IOS"
     },
     {
+      "name": "ReelFlow",
+      "bundleIdentifier": "com.reelflow.app",
+      "developerName": "Darklessing",
+      "subtitle": "影音娱乐 · 上游 Darklessing",
+      "localizedDescription": "reelflow player\n\n上游项目：https://github.com/Darklessing/ReelFlow\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/Darklessing.png?size=460",
+      "tintColor": "#32D2CD",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "5.2.2",
+              "date": "2026-12-13",
+              "publishedAt": "2026-12-13T15:09:13Z",
+              "buildVersion": "261213",
+              "buildNumber": "261213",
+              "localizedDescription": "上游未填写本版更新说明，可到项目发布页查看。",
+              "downloadURL": "https://github.com/Darklessing/ReelFlow/releases/download/v5.2.2%2B261213/ReelFlow-v5.2.2%2B261213-ios-unsigned.ipa",
+              "size": 64368162,
+              "minOSVersion": "16.0",
+              "releaseTag": "v5.2.2+261213",
+              "source": "https://github.com/Darklessing/ReelFlow/releases/tag/v5.2.2+261213"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "5.2.2",
+          "date": "2026-12-13",
+          "publishedAt": "2026-12-13T15:09:13Z",
+          "buildVersion": "261213",
+          "buildNumber": "261213",
+          "localizedDescription": "上游未填写本版更新说明，可到项目发布页查看。",
+          "downloadURL": "https://github.com/Darklessing/ReelFlow/releases/download/v5.2.2%2B261213/ReelFlow-v5.2.2%2B261213-ios-unsigned.ipa",
+          "size": 64368162,
+          "minOSVersion": "16.0",
+          "releaseTag": "v5.2.2+261213",
+          "source": "https://github.com/Darklessing/ReelFlow/releases/tag/v5.2.2+261213"
+        }
+      ],
+      "version": "5.2.2",
+      "versionDate": "2026-12-13",
+      "versionDescription": "上游未填写本版更新说明，可到项目发布页查看。",
+      "downloadURL": "https://github.com/Darklessing/ReelFlow/releases/download/v5.2.2%2B261213/ReelFlow-v5.2.2%2B261213-ios-unsigned.ipa",
+      "size": 64368162,
+      "minOSVersion": "16.0",
+      "installNotes": "由收录请求 #16 自动添加。Bundle ID com.reelflow.app 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS 16.0，源里的真实值以 IPA 内 Info.plist 为准。",
+      "installNotesSource": "https://github.com/Darklessing/ReelFlow"
+    },
+    {
       "name": "RewindBox",
       "bundleIdentifier": "com.neogamelab.neostation",
       "developerName": "TarbleFR",
@@ -2903,7 +2960,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-acg",
-      "caption": "ACG 与视频源收录 49 款 iOS 应用。",
+      "caption": "ACG 与视频源收录 50 款 iOS 应用。",
       "date": "2026-12-14",
       "tintColor": "#7C5CFF",
       "notify": false

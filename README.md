@@ -1,6 +1,6 @@
 # Laincat 工具箱 — SideStore / AltStore / LiveContainer 源文件
 
-自用的 iOS 侧载源（源名称 **Laincat 工具箱**，图标是 [@laincat](https://github.com/laincat) 的 GitHub 头像）：收录 84 个 iOS 应用，**自动跟随上游 GitHub Release 更新**。
+自用的 iOS 侧载源（源名称 **Laincat 工具箱**，图标是 [@laincat](https://github.com/laincat) 的 GitHub 头像）：收录 85 个 iOS 应用，**自动跟随上游 GitHub Release 更新**。
 
 三个客户端都能用：**SideStore / AltStore / LiveContainer**。
 
@@ -103,6 +103,7 @@
 | Playport | `dev.playport.app` | 0.5.0 | iOS 26.0+ | 无 | [playportdev/playport](https://github.com/playportdev/playport) |
 | Provenance | `org.provenance-emu.provenance` | 3.3.0 | iOS 16.0+ | 无 | [Provenance-Emu/Provenance](https://github.com/Provenance-Emu/Provenance) |
 | PSX3IOS | `com.miguel.psx3ios` | beta.0.2.7 | iOS 15.0+ | 无 | [xmiguel911x/PSX3IOS](https://github.com/xmiguel911x/PSX3IOS) |
+| ReelFlow | `com.reelflow.app` | 5.2.2 | iOS 16.0+ | 无 | [Darklessing/ReelFlow](https://github.com/Darklessing/ReelFlow) |
 | RewindBox | `com.neogamelab.neostation` | 0.0.8 | iOS 18.0+ | 无 | [TarbleFR/RewindBox](https://github.com/TarbleFR/RewindBox) |
 | Roam Control | `com.roamcontrol` | 0.9.9 | iOS 27.0+ | 无 | [seanhowarthdev/Roam-Control](https://github.com/seanhowarthdev/Roam-Control) |
 | Rush Hours | `com.rushhours.app` | 2.2.2 | iOS 16.4+ | 无 | [ekomlenovic/rush_hour_ios_android](https://github.com/ekomlenovic/rush_hour_ios_android) |

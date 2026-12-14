@@ -928,4 +928,21 @@ UPSTREAM_APPS = [
             "\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。"
         ),
     },
+    {
+        "bundleIdentifier": 'com.reelflow.app',
+        "repo": 'Darklessing/ReelFlow',
+        "asset": lambda n: re.match('^ReelFlow-.*\\.ipa$', n) is not None,
+        "name": 'ReelFlow',
+        "developerName": 'Darklessing',
+        "subtitle": '影音娱乐 · 上游 Darklessing',
+        "category": 'entertainment',
+        "tintColor": '#32D2CD',
+        "installNotes": '由收录请求 #16 自动添加。Bundle ID com.reelflow.app 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS 16.0，源里的真实值以 IPA 内 Info.plist 为准。',
+        "installNotesSource": 'https://github.com/Darklessing/ReelFlow',
+        "description": (
+            'reelflow player'
+            "\n\n上游项目：https://github.com/Darklessing/ReelFlow"
+            "\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。"
+        ),
+    },
 ]

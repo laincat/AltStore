@@ -25,6 +25,8 @@ ACG_AND_VIDEO = frozenset({
     'Provenance',
     # 自动收录（tools/auto_intake.py）加入；确认归属后可手工并入上面的分组。
     'AniBee',
+    # 自动收录（tools/auto_intake.py）加入；确认归属后可手工并入上面的分组。
+    'ReelFlow',
 })
 
 
