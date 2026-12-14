@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # `entertainment` for music and utilities, and Kazumi-Swift is tagged `utilities`.
 ACG_AND_VIDEO = frozenset({
     # Anime, comics, novels, illustrations and video.
-    "Aidoku", "AniBaka", "AniCh", "AnimeFlow", "Animeko", "AvPlay", "Breeze",
+    "Aidoku", "AniBaka", "AniCh", "AnimeFlow", "Animeko", "AvPlay", "Breeze", "CupO-X",
     "EhPanda", "HentaiPark", "HGhubX", "INSAV", "Kazumi", "Kazumi-Swift",
     "LightNovelShelf", "MoviePilot", "MoviePilotLite", "Nekularity", "One",
     "Opaline", "PicaComic", "PicaX", "PiliPlus", "PixAP", "Pixiv-SwiftUI", "SceneBox",
