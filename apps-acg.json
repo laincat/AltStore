@@ -1735,8 +1735,8 @@
       "bundleIdentifier": "com.ios151.one",
       "developerName": "ios151",
       "subtitle": "ONE·一个 原生 iOS 客户端",
-      "localizedDescription": "ONE·一个 的第三方原生 iOS 客户端（SwiftUI，iOS 16+）。图文、影视点播、阅读、电台、写真、漫画，支持系统原生播放器与外部播放器、下载到「文件」App、收藏与搜索。未签名安装包来自上游 GitHub Release，需自行签名安装。\n\n上游仓库只发布安装包，不含源码。　·　项目主页：https://github.com/ios151/One-releases",
-      "iconURL": "https://raw.githubusercontent.com/ios151/One-releases/v2.1.2-29/icon.png",
+      "localizedDescription": "ONE·一个 的第三方原生 iOS 客户端（SwiftUI，iOS 15+）。图文、影视点播、阅读、电台、写真、漫画，支持系统原生播放器与外部播放器、下载到「文件」App、收藏与搜索。未签名安装包来自开发者发布站，需自行签名安装。\n\n项目主页：https://yu9191.pages.dev/",
+      "iconURL": "https://yu9191.pages.dev/icon.png",
       "tintColor": "#007AFF",
       "category": "entertainment",
       "appPermissions": {
@@ -1748,41 +1748,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.1.2",
-              "date": "2026-12-14",
-              "publishedAt": "2026-12-14T03:28:49Z",
-              "buildVersion": "29",
-              "buildNumber": "29",
-              "localizedDescription": "2.1.2 (build 29)\n\n- 改进：电台、影视打开更快，不再多等几秒\n- 改进：只有点播才会去取完整视频，图文、电台、影视这些不再多发请求\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
-              "downloadURL": "https://github.com/ios151/One-releases/releases/download/v2.1.2-29/One-unsigned.ipa",
-              "size": 1667780,
+              "version": "2.2.0",
+              "date": "2026-12-15",
+              "publishedAt": "2026-12-15T07:47:13Z",
+              "buildVersion": "30",
+              "buildNumber": "30",
+              "localizedDescription": "• 新增：全屏播放页重做——顶栏、底栏重新排布，新增循环和锁定；单击显示 / 收起，双击暂停，左右滑动调进度，左右半边上下滑调亮度 / 音量，长按 2 倍速，双指捏合切换铺满\n• 新增：字幕设置面板——延迟、位置、大小、字体、颜色、描边、阴影、简繁转换；还能导入本地字幕（.ass / .srt / .vtt）\n• 新增：全屏里可以截图（存到相册）、查看视频信息、切换合集里的集数，缓冲转圈时显示网速\n• 新增：合集自动连播；卡顿时提示换线路、起播更快（部分视频）；退到后台继续播放声音（默认关，在「我的 → 播放器」里打开；开着隐私模式时不生效）\n• 新增：更新后第一次打开会显示更新说明，「我的 → 更新说明」里随时能看；有新版本时「检查更新」那一行会标出来\n• 新增：版本太旧时会要求先更新，更新页里可以先备份\n• 修复：下载带字幕的视频时字幕没下下来（已经下载过的，更新后会自动补上）\n• 修复：带「外挂中字」标签的视频没有字幕",
+              "downloadURL": "https://yu9191.pages.dev/releases/2.2.0-30/One-unsigned.ipa",
+              "size": 1895655,
               "minOSVersion": "15.0",
-              "releaseTag": "v2.1.2-29",
-              "source": "https://github.com/ios151/One-releases/releases/tag/v2.1.2-29"
+              "releaseTag": "v2.2.0-30",
+              "source": "https://yu9191.pages.dev/altsource.json"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "2.1.2",
-          "date": "2026-12-14",
-          "publishedAt": "2026-12-14T03:28:49Z",
-          "buildVersion": "29",
-          "buildNumber": "29",
-          "localizedDescription": "2.1.2 (build 29)\n\n- 改进：电台、影视打开更快，不再多等几秒\n- 改进：只有点播才会去取完整视频，图文、电台、影视这些不再多发请求\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
-          "downloadURL": "https://github.com/ios151/One-releases/releases/download/v2.1.2-29/One-unsigned.ipa",
-          "size": 1667780,
+          "version": "2.2.0",
+          "date": "2026-12-15",
+          "publishedAt": "2026-12-15T07:47:13Z",
+          "buildVersion": "30",
+          "buildNumber": "30",
+          "localizedDescription": "• 新增：全屏播放页重做——顶栏、底栏重新排布，新增循环和锁定；单击显示 / 收起，双击暂停，左右滑动调进度，左右半边上下滑调亮度 / 音量，长按 2 倍速，双指捏合切换铺满\n• 新增：字幕设置面板——延迟、位置、大小、字体、颜色、描边、阴影、简繁转换；还能导入本地字幕（.ass / .srt / .vtt）\n• 新增：全屏里可以截图（存到相册）、查看视频信息、切换合集里的集数，缓冲转圈时显示网速\n• 新增：合集自动连播；卡顿时提示换线路、起播更快（部分视频）；退到后台继续播放声音（默认关，在「我的 → 播放器」里打开；开着隐私模式时不生效）\n• 新增：更新后第一次打开会显示更新说明，「我的 → 更新说明」里随时能看；有新版本时「检查更新」那一行会标出来\n• 新增：版本太旧时会要求先更新，更新页里可以先备份\n• 修复：下载带字幕的视频时字幕没下下来（已经下载过的，更新后会自动补上）\n• 修复：带「外挂中字」标签的视频没有字幕",
+          "downloadURL": "https://yu9191.pages.dev/releases/2.2.0-30/One-unsigned.ipa",
+          "size": 1895655,
           "minOSVersion": "15.0",
-          "releaseTag": "v2.1.2-29",
-          "source": "https://github.com/ios151/One-releases/releases/tag/v2.1.2-29"
+          "releaseTag": "v2.2.0-30",
+          "source": "https://yu9191.pages.dev/altsource.json"
         }
       ],
-      "version": "2.1.2",
-      "versionDate": "2026-12-14",
-      "versionDescription": "2.1.2 (build 29)\n\n- 改进：电台、影视打开更快，不再多等几秒\n- 改进：只有点播才会去取完整视频，图文、电台、影视这些不再多发请求\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
-      "downloadURL": "https://github.com/ios151/One-releases/releases/download/v2.1.2-29/One-unsigned.ipa",
-      "size": 1667780,
+      "version": "2.2.0",
+      "versionDate": "2026-12-15",
+      "versionDescription": "• 新增：全屏播放页重做——顶栏、底栏重新排布，新增循环和锁定；单击显示 / 收起，双击暂停，左右滑动调进度，左右半边上下滑调亮度 / 音量，长按 2 倍速，双指捏合切换铺满\n• 新增：字幕设置面板——延迟、位置、大小、字体、颜色、描边、阴影、简繁转换；还能导入本地字幕（.ass / .srt / .vtt）\n• 新增：全屏里可以截图（存到相册）、查看视频信息、切换合集里的集数，缓冲转圈时显示网速\n• 新增：合集自动连播；卡顿时提示换线路、起播更快（部分视频）；退到后台继续播放声音（默认关，在「我的 → 播放器」里打开；开着隐私模式时不生效）\n• 新增：更新后第一次打开会显示更新说明，「我的 → 更新说明」里随时能看；有新版本时「检查更新」那一行会标出来\n• 新增：版本太旧时会要求先更新，更新页里可以先备份\n• 修复：下载带字幕的视频时字幕没下下来（已经下载过的，更新后会自动补上）\n• 修复：带「外挂中字」标签的视频没有字幕",
+      "downloadURL": "https://yu9191.pages.dev/releases/2.2.0-30/One-unsigned.ipa",
+      "size": 1895655,
       "minOSVersion": "15.0"
     },
     {
