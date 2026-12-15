@@ -37420,6 +37420,16 @@
   ],
   "Pilipala9919/MarcoMovie": [
     {
+      "tag": "windows-v0.7.7",
+      "name": "Marco Movie Windows x64 0.7.7",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-15",
+      "published_at": "2026-12-15T08:52:30Z",
+      "body": "# Marco Movie Windows x64 0.7.7\n\n发布日期：2026-12-15。应用版本 `0.7.7`（构建号 `84`）；支持 Windows 10 / 11（64 位安装版与绿色便携版）。\n\n## 核心更新\n\n- **全新 Windows 影院美学与沉浸式悬浮布局**：\n  - 全新设计「悬浮玻璃孤岛竖条」侧边导航与 `y = 0` 真正一体化沉浸顶栏，无生硬分割线，兼顾 Windows 高帧率流畅度与通透观感；支持一键收起/展开与快捷键切换。\n  - 首页顶部升级为全画幅沉浸式影院 Hero 舞台，底部自然渐隐衔接下方内容；支持按窗口宽高比自适应切换横/竖版构图，并在宽屏下内置高清兜底海报链避免空白。\n  - 优化非艺术字片名排版，将阴影与高光遮罩彻底分离，消除字体底层隐约方框；设置页左侧导航宽度、字号与区块间距随窗口尺寸自适应缩放。\n- **4K 原画海报、简体中文透明艺术字（ClearLogo）与高速流式刮削**：\n  - 全新 `HeroArtworkCoordinator` 与 `CanonicalArtworkMatcher` 管线：优先拉取 TMDB 原画（`/t/p/original`）与 Metahub 4K 大图，支持未配置 TMDB Key 时免 Key 正常获取艺术字与高清横版海报，并优化系列副标题与季别归属精准匹配。\n  - 艺术字严格优先简体中文，拦截国产剧集误匹配英文艺术字；支持渐进流式回填与多级磁盘缓存，大幅缩短首屏与详情页拉图等待时间。\n- **详情页体验与「剧照」选集模式升级**：\n  - 详情页改为全画幅沉浸式高清 Hero + 艺术字布局，取消突兀的小框海报卡片；支持网格 / 剧照 / 列表多种选集视图并默认展开选集区。\n  - 「剧照」模式接入剧集分集小标题、分集剧情简介与高清剧照拉取（剔除异常占位图床），并统一全部剧照卡片文字区高度不受字数影响；「刮削匹配」新增 TMDB 候选检索。\n- **多协议片源适配、CatPaw 路径加固与坚果云 WebDAV 409 修复**：\n  - 强化猫源（CatPaw）、Python、本地扩展包、AppYsV2 / `v1.vod`、`XYQHiker` 等常用源解析与站源健康体检面板，对依赖安卓 `.jar` / `.so` 的站点提供清晰引导（本地脚本扩展包 / 局域网或 Docker 蜘蛛网关）。\n  - 修复 Windows `\\\\?\\` 扩展路径前缀导致 CatPaw 误报「缺少本机运行组件」的问题，并补齐内置运行时兜底。\n  - 修复坚果云 WebDAV 同步返回 `HTTP 409` 的问题，自动逐级创建缺失远程目录后重试上传与读取。\n\n## 构建与验证说明\n\n- **精确构建提交**：`0b2953a5ce79948d3e6bf110625aece182bded68`\n- **自动化验证**：公开内容合规守卫（`3516` 文件）、`README.md` 版本同步守卫、Inno Setup 6.7.3 安装脚本预检、Windows / 一致性 Flutter 测试套件（`153/153`）、打包 `libmpv-2.dll` 原生播放验证（`13/13`）、内置 Python `3.11.9` 与 Node `22.22.3` 运行时校验及跨平台脚本回归（`58/58`）全部通过。\n- **商业代码签名说明**：Windows 安装包与可执行文件暂未购买商业 EV 代码签名，若系统 SmartScreen 提示请核对 `.sha256` 校验和并与官方 GitHub Release 资产对照。\n\n## 包信息与校验\n\n| 文件 | 说明 | 大小（Bytes） | SHA-256 |\n|---|---|---:|---|\n| `MarcoMovie-0.7.7-windows-x64-setup.exe` | 安装版（Inno Setup，推荐；兼容别名 `MarcoMovie-0.7.7-windows-setup.exe`） | `73242479` | `28efb3c6884298115a4b225a8b8f4478c4ffb3dc2946c94019a6ce435e7637f4` |\n| `MarcoMovie-0.7.7-windows-x64-portable.zip` | 绿色便携版（解压即用；兼容别名 `MarcoMovie-0.7.7-windows-x64.zip`） | `102215754` | `334a3b07942979f98f692689245f8052327b85cb62dc3cdedffe746bd61c292f` |\n| `MarcoMovie-windows-v0.7",
+      "ipas": []
+    },
+    {
       "tag": "ios-v0.8.14",
       "name": "Marco Movie iOS / iPadOS 0.8.14",
       "pre": false,
@@ -37456,6 +37466,16 @@
           "state": "uploaded"
         }
       ]
+    },
+    {
+      "tag": "android-mobile-v0.7.24",
+      "name": "Marco Movie Android 手机 / 平板 0.7.24",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-15",
+      "published_at": "2026-12-15T08:51:51Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.7.24\n\n适用于 Android 6 及以上，版本代码 124。可覆盖升级此前的手机版并保留本地配置与收藏；本次更新仅面向 Android 手机和平板，不更改电视端或其他平台。\n\n- **全新沉浸式导航与 360° 堆叠灵动丸**：首页 / 直播 / 我的采用统一顶栏常驻导航，右上角品牌标识点击呼出收纳式换源、多仓与配置弹窗；除首页顶部大图横幅外支持 120fps 左右丝滑滑动切换板块，设置收归底部灵动丸右侧快捷入口；底部灵动丸升级为单向 360° 任意方向堆叠卡片交互（品牌回顶卡、继续播放卡、快捷收藏卡等，日间/夜间模式平滑过渡），并针对折叠屏与平板优化分栏排版；修复切换板块偶发卡住及侧滑返回误弹回首页的问题。\n- **「我的」页面与观影历史焕新**：欢迎区域去卡片化为 Apple 风格呼吸感排版，内置 8 款朋克风小怪物头像可选；观影历史支持海报墙、紧凑列表、时间轴等多种排列方式一键切换，清理设置页中冗余的毛玻璃等无效开关。\n- **详情页四平台矢量评分铭牌与设置自定义**：详情页全面展示 **豆瓣评分、TMDB 评分、MDBList 评分、烂番茄指数**，分别为四大平台绘制专属矢量小图标铭牌（含新鲜番茄与绿汁飞溅状态），支持在设置「详情页评分铭牌」中自定义开启哪些评分并实时预览效果；无法免配直出的平台在详情页和设置内均提供清晰的 API 获取指引、快捷录入与连通性测试，点击评分铭牌可查看多平台口碑明细。\n- **简体中文艺术字优先与每集剧情自动刮削**：升级 TMDB 艺术字拉取与区域歧义识别规则，严格优先匹配简体中文（`zh-CN`）透明标题艺术字，避免误拉繁体别名或裁切过紧被误判过滤；自动为剧集每集刮削小标题、时长与剧情简介，支持详情页 16:9 分集剧照卡片、全文简介弹窗及播放器内分集标题同步显示；修复「影业档案室」（迪士尼 / 漫威 / DC）海报缺失与卡片数量过少问题。\n- **网盘 Cookie 穿透、UC 双码多端加速与彻底退出登录修复**：修复网盘线路转存失败与 Cookie 未同步问题，在「我的云盘」新增 **UC 网页扫码① + UC TV 多端加速扫码②** 双码配置并穿透同步至全部订阅与多仓；彻底修复「退出登录」实际不生效问题——清除爬虫观察态残留、递归清空 `wexfnwconfig.json` / `config_center.json` / `cloud-drive.json` 嵌套字段、清理 `tv_config` 与全部 JS 源凭据、吊销本地代理授权与播放租约，并增加退出时间戳墓碑防止重进页面或重启时旧文件回弹复活。\n- **播放悬浮 HUD 与小窗比例修复**：播放页顶部时间 / 电量 / 网速改为与电视端一致的无框排版设计，移除音频格式标签并支持手动拖拽调整位置；修复小窗半屏切全屏画面挤在左下角的比例异常，小窗下方选集区默认顶置并精简展示。\n",
+      "ipas": []
     },
     {
       "tag": "ios-v0.8.13",
@@ -38987,26 +39007,6 @@
       "date": "2026-11-22",
       "published_at": "2026-11-22T14:29:22Z",
       "body": "# Marco Movie Android 电视 / 盒子 0.6.1\n\n发布日期：2026-11-22。应用版本 `0.6.1`（版本代码 `97`）；最低 Android 6 / API 23。本次发布整合了全部电视端未发布的体验与能力升级，并同步落地完整高画质多内核播放与片源适配升级（MPV 可选高画质内核 + Media3 OkHttp/HDR/响度增强 + HLS 伪装分片实时代理 + 256 KiB 直链分块缓存 + WebResolver 规则/去广告 + WebView 异步 JS 兜底 + 内置 CPython 3.11 运行时）。\n\n## 本次更新\n\n- **可选 MPV 高画质播放内核（`libmpv 0.4.1`）与 Media3 全面增强**：\n  - 集成官方 Maven `dev.jdtech.mpv:libmpv:0.4.1`，可在播放菜单或设置页随时切换至 **MPV 高画质内核**（`PLAYER_ENGINE = 3`，保留既有 Exo / IJK / 系统播放器选项且异常时自动回退 Media3），支持 `gpu-next` + `libplacebo` HDR 自动峰值色调映射、`libass` 特效字幕、MIT 许可 `Anime4K_Upscale_CNN_x2_S.glsl` 实时超分滤镜及硬解 Direct-Guard 降级保护；\n  - Media3 内核升级为 `media3-datasource-okhttp:1.5.1`（HTTP/2 连接池与断连重试）、基于本机显示能力协商杜比视界基底降级（`hasDisplayDolbyVisionSupport`），并新增 Amlogic / 非广色域电视 HDR 窗体防闪策略（`shouldRequestWindowHdrColorMode`）；\n  - 新增 Media3 `LoudnessEnhancer` 与 MPV 音量增益双路**人声/响度增益**（`0..+12 dB`）。\n- **片源播放链路与脚本运行时升级**：\n  - **HLS 伪装分片实时修正代理（`HlsStreamProxy`）**：仅用 64 KiB 头部流式探测 3×188 字节 `0x47` TS 同步头即可零全片缓冲剥离伪装 PNG/JPG/GIF 头，重写嵌套 m3u8 / Key / Map，并支持可选点播 `#EXT-X-DISCONTINUITY` 广告段启发式过滤；\n  - **256 KiB 直链本地分块缓存（`MediaDiskCache`）**：为直链点播提供 `/kcache/<sid>` 落盘分块缓存（完整 HTTP `206` Range 与 `416` 自动降级、LRU 回收，默认 256 MB，支持关闭至 1024 MB 可调）；\n  - **配置级嗅探规则与广告拦截（`Cms` / `WebResolver`）**：支持解析配置 `rules`（`hosts` / `regex` / `exclude` / `script` / `click`）与 `ads` 列表，提供广告域名拦截、自动点击脚本注入、Cookie 透传、RTMP/RTSP 直链捕获及 API 26+ `onRenderProcessGone` 渲染进程恢复；\n  - **离屏 WebView 异步 JS 兜底与内置原生 CPython 3.11**：QuickJS 遇到 `Promise` / `DOMParser` / ES2022+ 脚本异常时自动回退至离屏 Blink WebView（`WebViewJsEngine`）；内置官方 CPython `3.11.17-0` 与 NDK r28c 编译的 `libmarco_python.so` 桥接（含官方纯 Python `requests` / `urllib3` / `certifi` / `idna` / `charset_normalizer` / `soupsieve` / `pyaes` 与 `Crypto` / `lxml` / `bs4` 兼容层），原生运行 Python 3.11 爬虫源，无需外部 Python 环境。\n- **电视端大版本功能与操控体验整合**：\n  - **AList 原生网盘源引擎（`AlistAccounts` / `AlistEngine`）**：支持挂载多组 AList 服务、自动令牌刷新、自然集数排序、直链播放及中文字幕自动优先挂载；\n  - **智能音轨/字幕记忆与跨源续播兜底**：新增 `SubtitlePreferenceStore`（双语简体中文优先、智能规避口述影像音轨、分剧集记忆偏好）与 `HistoryResumeMatcher`（",
-      "ipas": []
-    },
-    {
-      "tag": "android-mobile-v0.6.0",
-      "name": "Marco Movie Android 手机 / 平板 0.6.0",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-22",
-      "published_at": "2026-11-22T14:56:27Z",
-      "body": "# Marco Movie Android 手机 / 平板 0.6.0\n\n发布日期：2026-11-22。应用版本 `0.6.0`（版本代码 `98`）；最低 Android 6 / API 23，完整提供 `armeabi-v7a` + 16 KB 页面对齐 `arm64-v8a` 双架构原生库。本次升级同步补齐高画质多内核播放、完整片源代理/缓存/嗅探/运行时生态，以及 AList 原生引擎、智能音轨字幕记忆、跨源续播与崩溃上报等最新能力。\n\n## 本次更新\n\n- **可选 MPV 高画质播放内核（`libmpv 0.4.1`）与 Media3 全面增强**：\n  - 集成官方 Maven `dev.jdtech.mpv:libmpv:0.4.1`（32/64 位双 ABI），可在播放页或设置页切换至 **MPV 高画质内核**（`PLAYER_ENGINE = 3`，异常自动回退 Media3），内置 `gpu-next` + `libplacebo` HDR 自动峰值色调映射、`libass` 特效字幕、MIT 许可 `Anime4K_Upscale_CNN_x2_S.glsl` 实时超分滤镜与 Direct-Guard 硬解保护；\n  - Media3 内核升级为 `media3-datasource-okhttp:1.5.1`（HTTP/2 连接池）、基于显示能力协商杜比视界基底降级（`hasDisplayDolbyVisionSupport`），并新增 Media3 `LoudnessEnhancer` 与 MPV 双路**人声/响度增益**（`0..+12 dB`）；\n  - 同步在 `MobileIosSettings` 与 `MobileShell` 设置页中开放 MPV 内核、HDR 色调映射、Anime4K 超分、HLS 代理/广告过滤、本地分块缓存容量、响度增益、内置 CPython 与 WebView JS 兜底开关。\n- **片源适配与代理缓存全面升级**：\n  - **HLS 伪装分片实时修正代理（`HlsStreamProxy`）**：64 KiB 头部流式探测 3×188 字节 `0x47` TS 同步头，零全片缓冲剥离伪装 PNG/JPG/GIF 头，重写嵌套 m3u8 / Key / Map，并支持可选点播 `#EXT-X-DISCONTINUITY` 广告段启发式过滤；\n  - **256 KiB 直链本地分块缓存（`MediaDiskCache`）**：支持 HTTP `206` Range 与 `416` 回退、LRU 容量管理（默认 256 MB，支持关闭至 1 GB 可调）；\n  - **配置级嗅探规则与广告拦截（`Cms` / `WebResolver`）**：解析 `rules`（`hosts` / `regex` / `exclude` / `script` / `click`）与 `ads` 广告域名，支持广告拦截、脚本自动点击、Cookie 透传、RTMP/RTSP 直链捕获与 API 26+ 渲染进程崩溃恢复；\n  - **离屏 WebView 异步 JS 兜底与内置原生 CPython 3.11**：QuickJS 遇 `Promise` / `DOMParser` / ES2022+ 脚本异常自动回退至离屏 Blink WebView（`WebViewJsEngine`）；内置官方 CPython `3.11.17-0` 与 16 KB 页面对齐 `arm64-v8a` / `armeabi-v7a` `libmarco_python.so` 桥接及官方纯 Python 依赖包（`requests` / `urllib3` / `certifi` / `idna` / `charset_normalizer` / `soupsieve` / `pyaes` + `Crypto` / `lxml` / `bs4` 兼容层）。\n- **核心片源、音轨字幕与诊断能力同步增强**：\n  - 集成 **AList 原生网盘源引擎（`AlistAccounts` / `AlistEngine`）**、**智能音轨与字幕记忆（`SubtitlePreferenceStore`）**、**跨源失效自动续播匹配（`HistoryResumeMatcher`）**、**新版磨砂弹幕设置面板（`DanmuSettingsPanel`）**、**直播分组收藏与屏蔽（`LivePreferences`）** 以及 **崩溃日志收集与上报（`CrashReport*`）**。\n\n## 验证范围与构建记录\n\n- **自动化构建与回归校验（精确构建提交 `36333b602697ec02afe",
-      "ipas": []
-    },
-    {
-      "tag": "windows-v0.6.0",
-      "name": "Marco Movie Windows 0.6.0",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-21",
-      "published_at": "2026-11-21T13:05:13Z",
-      "body": "# Marco Movie Windows 0.6.0\n\n发布日期：2026-11-21。应用版本 `0.6.0`（构建号 `76`）。本次大版本更新围绕 Windows 桌面端开展专项体验重构：推出「Quiet Cinema Studio」克制深色影院主题体系、彻底重构 PC 桌面播放页 HUD 与防重复「更多」弹层、升级全幅双模态自适应详情大海报与无边框演职员/线路区、修复 M3U 频道内联请求头与 Windows HTTPS 直播播放、重做左对齐筛选面板与采集源过滤逻辑、新增搜索页「海报 / 列表」布局切换，并实现极速关闭与原生 Windows 系统托盘常驻。\n\n## 更新内容\n\n- **Quiet Cinema Studio 桌面主题与居中自适应导航**：收敛旧版高饱和渐变底色，默认切换至低饱和克制深色影院预设（`obsidian`），保留深浅多套预设并修复浅色纸张主题下标题栏图标与文字对比度；首页顶部导航胶囊改为全宽自适应水平居中。\n- **首页等高多卡推荐与高清横屏海报**：统一首页推荐卡片与「最近在看」卡片高度，宽屏拉宽窗口时自动增加推荐剧集卡片数量（不再单卡无限拉长）；修复 `PosterLoader` 中 Bing 宽屏解析正则缺陷并引入严格片名上下文校验，自动拉取真实高清横版海报/剧照，无横图时自动降级为氛围模糊 + 右侧清晰竖版小海报，彻底消除竖图强行拉伸发糊问题。\n- **Windows 桌面播放页 HUD 全面重构**：\n  - 进度条扩展为全宽桌面级布局；\n  - 锁屏按钮移至画面水平中线最左侧；\n  - 播放 / 暂停与快进 / 快退按钮居中展示于画面正中，缓冲加载提示胶囊下移至中控按钮下方，杜绝重叠；\n  - 将「更多」从触屏横向滑块重构为桌面原生紧凑弹出面板，剔除与主工具栏重复的按钮项（倍速、字幕、定时等），仅保留桌面二线控制项并支持 `Esc` 快捷关闭。\n- **沉浸式全幅双模态详情页、真实演员头像与无框极简布局**：\n  - 详情页升级为全幅大屏沉浸舞台：有真实高清横图时展示全幅高清宽屏剧照（仅在左下文字与按钮区做局部渐变淡化）；仅有竖版海报时自动切换 Apple TV+ / Infuse 风格「深景深海报氛围模糊背景 + 右侧完整高清 `2:3` 悬浮主海报卡」，兼顾观感与完整构图；\n  - 线路选择、选集、正倒序、全部剧集、切换片源与剧情简介整合为收纳展开式按钮组，并移除线路栏与演职员区外层的卡片边框，直接悬浮于影院深色画布；同步清洗部分采集源简介里的 `[展开全部]` 重复片段与站点水印；\n  - 新增 `CastAvatarSection` 与 `CastAvatarService`，支持通过百度百科词条卡与 Bing 人像优先解析真实演员照片，并平滑回退姓名首字色标头像。\n- **发现页左对齐筛选面板、搜索双视图与筛选链路修复**：\n  - 重新设计发现页多维筛选面板（分类 / 类型 / 地区 / 年份），全部筛选行严格左对齐并修复 `WoggNetdiskAdapter`、`CspBridge` 与 MacCMS 服务端及本地筛选未实际生效的问题；\n  - 搜索页新增「海报封面 / 列表展示」一键布局切换并记住用户偏好，卡片尺寸随窗口宽度自适应调节。\n- **直播源兼容性与 M3U 内联请求头彻底修复**：\n  - 修复 `LiveCatalogParser` 丢弃 `#EXTINF:` 行内 `http-user-agent` / `http-referer` / `http-origin` / `http-cookie` 与 `#KODIPROP` 请求头的缺陷，使依赖专属 UA（如 `AptvPlayer-UA`、`iPhone`、`aliplayer`）的 IPTV 频道（央视、卫视、4K 频道等）恢复正常播放；\n  - 强制 Windows 端所有 `https://` 直播与点播流走 `LocalMediaLease`（使用系统根证书存储），规避捆绑 `libmpv` 无内置 CA 导致的 mbedTLS 握手失败；补充记录并展示真实上游 HTTP 状态码（如 `HTTP 404 / 403 / 502`），报错时自动清理残留 HUD 提示并隐藏与直播无关的网盘配置入口。\n- **点击关闭极速响应与原生 Windows 系统托盘**：\n  - 新增原生 Win32 系统托盘图标与右键菜单（`WindowsTrayService` + `prepare_platform.py` 注入），在设置页提供「点击关闭按钮时：直接退出 / 隐藏到右下角系统托盘」选项；\n  - 直接退出时改为先瞬时隐藏窗口再并行限超时回收后台会话，彻底消除关闭卡顿。\n\n## 包信息与构建记录\n",
       "ipas": []
     }
   ]
