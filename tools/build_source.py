@@ -44,6 +44,7 @@ SideStore / AltStore 源文件生成器（仅用标准库，可离线复跑）
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import hashlib
 import json
 import os
 import plistlib
@@ -380,18 +381,20 @@ BASE_APPS = [
     },
     {
         "repo": "ios151/One-releases",
+        "altSourceURL": "https://yu9191.pages.dev/altsource.json",
+        "bundleIdentifier": "com.ios151.one",
         "asset": lambda n: n == "One-unsigned.ipa",
         "name": "One",
         "developerName": "ios151",
         "subtitle": "ONE·一个 原生 iOS 客户端",
         "category": "entertainment",
         "tintColor": "#007AFF",
-        "icon": "icon.png",
+        "iconURL": "https://yu9191.pages.dev/icon.png",
         "description": (
-            "ONE·一个 的第三方原生 iOS 客户端（SwiftUI，iOS 16+）。图文、影视点播、阅读、电台、"
+            "ONE·一个 的第三方原生 iOS 客户端（SwiftUI，iOS 15+）。图文、影视点播、阅读、电台、"
             "写真、漫画，支持系统原生播放器与外部播放器、下载到「文件」App、收藏与搜索。"
-            "未签名安装包来自上游 GitHub Release，需自行签名安装。\n\n"
-            "上游仓库只发布安装包，不含源码。　·　项目主页：https://github.com/ios151/One-releases"
+            "未签名安装包来自开发者发布站，需自行签名安装。\n\n"
+            "项目主页：https://yu9191.pages.dev/"
         ),
     },
     {
@@ -867,9 +870,12 @@ class _ProbeTransport(object):
 def probe_ipa(url, api_url=None):
     """只下载 zip 尾部目录 + Info.plist 压缩块，解析出包内元数据。"""
     source = _ProbeTransport(url, api_url)
-    total = source.total()
+    return probe_ipa_metadata(source.total(), source.ranged)
+
+
+def probe_ipa_metadata(total, ranged):
     tail_len = min(200000, total)
-    tail = source.ranged(total - tail_len, total - 1)
+    tail = ranged(total - tail_len, total - 1)
     i = tail.rfind(b"PK\x05\x06")
     if i < 0 or i + 22 > len(tail):
         raise RuntimeError("未找到 zip 中央目录（EOCD）")
@@ -880,7 +886,7 @@ def probe_ipa(url, api_url=None):
     cd_size, cd_off = struct.unpack_from("<II", tail, i + 12)
     if not (0 < cd_size <= MAX_RESPONSE and cd_off + cd_size <= total - tail_len + i):
         raise ValueError("Invalid central directory bounds")
-    cd = source.ranged(cd_off, cd_off + cd_size - 1)
+    cd = ranged(cd_off, cd_off + cd_size - 1)
 
     p, n, info = 0, len(cd), None
     while p + 46 <= n and cd[p:p + 4] == b"PK\x01\x02":
@@ -900,14 +906,14 @@ def probe_ipa(url, api_url=None):
         if is_main:
             if flags & 1 or not (0 < csize <= MAX_PLIST and 0 < usize <= MAX_PLIST) or lofs + 30 > cd_off:
                 raise ValueError("Invalid Info.plist ZIP entry")
-            lh = source.ranged(lofs, lofs + 29)
+            lh = ranged(lofs, lofs + 29)
             if lh[:4] != b"PK\x03\x04" or struct.unpack_from("<H", lh, 8)[0] != method:
                 raise ValueError("Invalid local ZIP header")
             lf, le = struct.unpack_from("<HH", lh, 26)
             d0 = lofs + 30 + lf + le
             if d0 + csize > cd_off:
                 raise ValueError("Info.plist exceeds archive bounds")
-            comp = source.ranged(d0, d0 + csize - 1)
+            comp = ranged(d0, d0 + csize - 1)
             raw = inflate_plist(comp, method, usize)
             if zlib.crc32(raw) & 0xffffffff != crc:
                 raise ValueError("Info.plist CRC mismatch")
@@ -1023,6 +1029,37 @@ def avplay_releases(homepage):
              'assets': [{'name': name, 'browser_download_url': url}]}]
 
 
+def one_releases(cfg):
+    source_url = cfg['altSourceURL']
+    origin = source_url.rsplit('/', 1)[0]
+    source = json.loads(fetch(source_url)[0])
+    app, = (app for app in source['apps'] if app['bundleIdentifier'] == cfg['bundleIdentifier'])
+    releases = []
+    for version in app['versions']:
+        release = version['version']
+        build = version['buildVersion']
+        if not re.fullmatch(r'\d+\.\d+\.\d+', release) or not re.fullmatch(r'\d+', build):
+            raise ValueError('Invalid One version or build')
+        tag = f'{release}-{build}'
+        name = 'One-unsigned.ipa'
+        url = f'{origin}/releases/{tag}/{name}'
+        if version['downloadURL'] != url:
+            raise ValueError('One download must use the versioned first-party URL')
+        ipa = fetch(url)[0]
+        size = len(ipa)
+        if size != version['size'] or hashlib.sha256(ipa).hexdigest() != version['sha256']:
+            raise ValueError('One IPA does not match the published checksum or size')
+        info = probe_ipa_metadata(size, lambda start, end: ipa[start:end + 1])
+        if (info['bundleIdentifier'], info['version'], info['buildVersion']) != (
+                cfg['bundleIdentifier'], release, build):
+            raise ValueError('One IPA metadata does not match the published version')
+        releases.append({'tag_name': f'v{tag}', 'published_at': version['date'],
+                         'body': version.get('localizedDescription'), 'source': source_url,
+                         'assets': [{'name': name, 'browser_download_url': url, 'size': size,
+                                     'verifiedMetadata': info}]})
+    return releases
+
+
 def get_releases(repo, refresh=False):
     cache = _load("releases.json", {})
     if not refresh and repo in cache and cache[repo]:
@@ -1068,12 +1105,14 @@ def probe_cached(url, force=False, asset=None, api_url=None):
 
 
 def repo_of(app):
-    """从版本记录里的 GitHub 链接反推仓库（用于失败时找回上一版数据）。"""
+    """从版本记录反推目录键（用于失败时找回上一版数据）。"""
     for v in (app.get("versions") or []) + \
              [r for c in (app.get("releaseChannels") or []) for r in c.get("releases", [])]:
         src = v.get("source") or ""
         if src == 'https://javrocket.top':
             return 'anonymousjav/AvPlayRelease'
+        if src == 'https://yu9191.pages.dev/altsource.json':
+            return 'ios151/One-releases'
         if src.startswith("https://github.com/"):
             parts = src[len("https://github.com/"):].split("/")
             if len(parts) >= 2:
@@ -1131,6 +1170,8 @@ def make_versions(picks, repo, bundle_id=None, reprobe=False):
         api_url = ("https://api.github.com/repos/%s/releases/assets/%s" % (repo, asset["id"])
                    if asset.get("id") else None)
         try:
+            if 'verifiedMetadata' in asset:
+                return asset['verifiedMetadata']
             return probe_cached(asset["browser_download_url"], reprobe, asset=asset, api_url=api_url)
         except Exception as exc:  # noqa: BLE001
             print("   ! %s %s %s 探测失败：%r" %
@@ -1331,7 +1372,12 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
         repo = cfg["repo"]
         previous = prev.get(repo) or prev.get(cfg.get("previousRepo")) or {}
         try:
-            rels = avplay_releases(cfg['homepage']) if cfg.get('homepage') else get_releases(repo, refresh)
+            if cfg.get('altSourceURL'):
+                rels = one_releases(cfg)
+            elif cfg.get('homepage'):
+                rels = avplay_releases(cfg['homepage'])
+            else:
+                rels = get_releases(repo, refresh)
         except Exception as e:  # noqa: BLE001
             # 抓不到 Release（限流/断网）时绝不丢应用：沿用上一次生成的条目
             if previous:

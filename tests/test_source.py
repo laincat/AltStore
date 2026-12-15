@@ -1,6 +1,7 @@
 """Offline adversarial regression fixtures. No live credentials or requests."""
 import copy
 from email.message import Message
+import hashlib
 import io
 import json
 import os
@@ -199,6 +200,29 @@ class ArchiveTests(unittest.TestCase):
     def test_real_zip_stored_and_deflate(self):
         for method in [zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED]:
             self.assertEqual(self.probe(self.archive(method))['bundleIdentifier'], 'test.app')
+
+    def test_one_uses_verified_archive_when_origin_ignores_ranges(self):
+        cfg = next(app for app in b.APPS if app['name'] == 'One')
+        ipa = self.archive(value={'CFBundleIdentifier': cfg['bundleIdentifier'],
+                                  'CFBundleShortVersionString': '2.2.0',
+                                  'CFBundleVersion': '30', 'MinimumOSVersion': '15.0'})
+        url = 'https://yu9191.pages.dev/releases/2.2.0-30/One-unsigned.ipa'
+        version = {'version': '2.2.0', 'buildVersion': '30', 'date': '2026-12-15T07:47:13Z',
+                   'downloadURL': url, 'size': len(ipa), 'sha256': hashlib.sha256(ipa).hexdigest()}
+        feed = {'apps': [{'bundleIdentifier': cfg['bundleIdentifier'], 'versions': [version]}]}
+        with patch.object(b, 'fetch', side_effect=[(json.dumps(feed).encode(), {}), (ipa, {})]), \
+                patch.object(b, 'probe_cached', side_effect=AssertionError('unexpected range probe')):
+            picks, _ = b.collect(b.one_releases(cfg), cfg)
+            releases, bundle, failed = b.make_versions(picks, cfg['repo'], cfg['bundleIdentifier'])
+        release, = releases
+        self.assertEqual(bundle, cfg['bundleIdentifier'])
+        self.assertFalse(failed)
+        self.assertEqual(release['source'], cfg['altSourceURL'])
+        self.assertEqual(release['downloadURL'], url)
+        version['sha256'] = '0' * 64
+        with patch.object(b, 'fetch', side_effect=[(json.dumps(feed).encode(), {}), (ipa, {})]), \
+                self.assertRaisesRegex(ValueError, 'checksum'):
+            b.one_releases(cfg)
 
     def test_required_plist_values(self):
         with self.assertRaises(ValueError):

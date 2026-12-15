@@ -145,4 +145,4 @@
 
 ## 说明
 
-本仓库**只做索引**：AvPlay 的 IPA 取自 javrocket.top，其余 IPA 取自各项目的 GitHub Release，未重新打包、未修改任何二进制。开源应用请遵守各项目许可证；AvPlay 上游未提供应用源代码或开源许可证。
+本仓库**只做索引**。AvPlay 的 IPA 来自 javrocket.top，One 的 IPA 来自 yu9191.pages.dev，其余 IPA 来自各项目的 GitHub Release。所有安装包均保持上游原样。开源应用请遵守各项目许可证；AvPlay 上游未提供应用源代码或开源许可证。
