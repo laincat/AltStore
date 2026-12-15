@@ -5,6 +5,11 @@
 
 <!-- changelog:begin -->
 
+## 2026-12-15 20:54 (UTC+8)
+
+- **HentaiPark** 0.17.1 → 0.15.6
+
+
 ## 2026-12-15 18:37 (UTC+8)
 
 - 新增 **Recon Bolt Revived** 2.6
