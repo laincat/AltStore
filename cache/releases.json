@@ -36069,38 +36069,38 @@
   "Provenance-Emu/Provenance": [
     {
       "tag": "alpha",
-      "name": "Provenance Alpha (046e277)",
+      "name": "Provenance Alpha (5043c06)",
       "pre": true,
       "draft": false,
       "date": "2026-12-15",
-      "published_at": "2026-12-15T08:06:04Z",
-      "body": "## Alpha Build `046e277`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`046e277`](https://github.com/Provenance-Emu/Provenance/commit/046e2776a2af03e0cfd550e73e4ae7e5fe8dc963) |\n| **Built** | 2026-12-15 08:05 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/49473399541) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\n046e2776a Pin locked FCEUX, Mupen64Plus and ProSystem releases (#4022)\nc3fa664db Save states: follow-up review fixes for Gambatte conversion (#4021)\n13bb73a86 chore: auto-update license manifest (#4020)\n0e1f7e656 Gambatte: check old record sizes, pin the bridge's Swift names, test the clock\n9b0477fa7 Gambatte: convert states of games with no cartridge RAM\n6fc6c0cea Save states: review fixes for the migration layer and harness\n7bdfb659e Gambatte: refuse old save states that are missing records\ne9171e3f5 Save states: convert old formats at load, starting with Gambatte\n1802f4922 Gambatte: drop unused engine import, mark the new engine's state format\n394d67b32 Gambatte: add the gambatte-core submodule gitlink\n9d113ebc5 Gambatte: build from gambatte-core, Core-Gambatte v0.2.0\n792ba64ef Pin Mednafen 0.1.2, PicoDrive 0.1.2, PPSSPP 0.1.1 and SNES9x 0.1.1 (#4017)\n4c250ca78 revyl skills\n7322ca5c0 Pin Core-Stella 0.1.6 (#4016)\nd6bc59efc Hold Core-Gambatte in the pin bot; pin PicoDrive 0.1.1 and VBA 0.1.2 (#4011)\n8245d3f6e chore(changelog): absorb 1 pending fragment(s) (#4015)\n07c2ab3cd chore(changelog): absorb 1 pending fragment(s) (#4014)\n62f9c8ccc [Agent] fix: hide contentless entries for thin libretro cores (#4010)\nee78e3802 [Agent] fix(uti): add .chd to the Jaguar CD file type in Info.plists (#4013)\na07b69467 chore(changelog): absorb 1 pending fragment(s) (#4009)\n4c64e898d [Agent] fix(sentry): expose shared beforeSend hook for",
+      "published_at": "2026-12-15T23:39:42Z",
+      "body": "## Alpha Build `5043c06`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`5043c06`](https://github.com/Provenance-Emu/Provenance/commit/5043c0692914a5b3f214ecd4fb77fab22c8def40) |\n| **Built** | 2026-12-15 23:38 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/49654073573) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\n5043c0692 chore(changelog): absorb 2 pending fragment(s) (#4026)\naa6d4eedd Genesis Plus GX source fallback fix; pin PPSSPP 0.1.2, SNES9x 0.1.2, Stella 0.1.7 (#4024)\naf5632056 Resume the game after loading a save state from the pause menu (#4023)\n```\n\n### Merged PRs\n- #4023: Resume the game after loading a save state from the pause menu\n- #4024: Genesis Plus GX source fallback fix; pin PPSSPP 0.1.2, SNES9x 0.1.2, Stella 0.1.7\n- #4026: chore(changelog): absorb 2 pending fragment(s)\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid",
       "ipas": [
         {
           "name": "Provenance-iOS-NoExtensions.ipa",
-          "size": 797926672,
+          "size": 798087615,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "id": 884022323,
-          "updated_at": "2026-12-15T08:05:44Z",
-          "digest": "sha256:4e711616c36039943222f05e8f489f1fdda5f41d0aa110dc0580af50ab8f4303",
+          "id": 887701118,
+          "updated_at": "2026-12-15T23:39:41Z",
+          "digest": "sha256:4055eb8328f01c06f727feebcb84225619f09f4999b46f20822d9de4f10549b9",
           "state": "uploaded"
         },
         {
           "name": "Provenance-iOS.ipa",
-          "size": 1209974687,
+          "size": 1210152006,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS.ipa",
-          "id": 884022328,
-          "updated_at": "2026-12-15T08:06:03Z",
-          "digest": "sha256:90d46e69ba49912371e93ccc9c02d5e3fd6bbde78016c20f5e078d7d2c1e40ad",
+          "id": 887701121,
+          "updated_at": "2026-12-15T23:39:39Z",
+          "digest": "sha256:a6e6ea334e1ac29d7609dae7829fe28cf40c4bc50257dc5ca01224cddfb28591",
           "state": "uploaded"
         },
         {
           "name": "Provenance-tvOS.ipa",
-          "size": 725015267,
+          "size": 725172095,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-tvOS.ipa",
-          "id": 884022318,
-          "updated_at": "2026-12-15T08:05:43Z",
-          "digest": "sha256:45d4cc92ef12c4088ebac924e59cf2f5c495b9f64d1f9da872b5db22394e1f65",
+          "id": 887701122,
+          "updated_at": "2026-12-15T23:39:35Z",
+          "digest": "sha256:30e20a59a1adf614e20c25e0c370bea18ab0b4c8003dd671395661c5cff93d43",
           "state": "uploaded"
         }
       ]
