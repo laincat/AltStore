@@ -37508,6 +37508,16 @@
       ]
     },
     {
+      "tag": "android-tv-v0.7.22",
+      "name": "Marco Movie Android TV 0.7.22",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-15",
+      "published_at": "2026-12-15T13:48:52Z",
+      "body": "# Marco Movie Android TV 0.7.22\n\n版本代码 134，适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n### 播放与画质优化\n- **4K 杜比视界 Profile 5 零拷贝硬件渲染**：新增 OpenGL ES 2.0 零拷贝硬件色调映射管线（FP16 合并矩阵 + 无 `pow()` 有理 ST.2084 PQ + 单 `sqrt` BT.1886 伽马），修复无原生杜比视界 Profile 5 解码电视播放 Emby/网盘 4K 杜比视界片源时的偏蓝/偏绿与软拷掉帧卡顿问题，保持自然 SDR 色彩与流畅高帧率硬解播放，并在 HUD 保留源轨杜比视界标识。\n- **夸克/UC 4K 流畅度与双端加速**：内置夸克多路并发分片代理与 CDN 重定向缓存，自动将电视端不兼容硬解的转码 4K60 H.264 提升至 HEVC 原画硬解；新增 UC 网盘双端扫码加速配置（Web Cookie + TV OpenAPI Token），显著提升高码率 4K 播放起播与持续吞吐。\n- **快进体验与预览小窗**：快进/快退提示改为无框紧凑阴影文字，显著加快遥控器长按快进提速曲线（50ms 刷新步进）；修复播放中快进预览小窗黑屏问题，锁定片头与片尾索引块并优先低分辨率流畅解码。\n\n### 直播与首页体验\n- **直播液态玻璃 HUD 与常显时间**：采用液态玻璃风格直播 HUD 与真实台标展示，调优可读性对比度，并新增右上角常显时间显示（支持右键菜单随时开关）；收窄中间频道列表、加宽右侧频道详情卡并大幅优化节目单匹配准确度与速度。\n- **绿色模式推荐保底与片库/搜索体验**：绿色模式下首页大海报与「近期热剧」自动筛选符合条件的剧集补足至少 6 部；修复搜索关键词精确/限定词匹配（过滤无关标题与错误封面）及卡片放大上边缘裁切问题；优化片库线路加载、跨仓去重、豆瓣分集简介/剧照刮削，以及一键线路核验池隔离。\n\n### 网盘同步、配置弹窗与启动稳定性\n- **全协议跨源网盘 Cookie 同步扩展**：扩展支持 CatPaw Node、DRPY、Guard Node、原生 CPython、Wex/AiWex、`TVData/cookie` 与 `clan://` / `file://` 路径改写及动态 `SharedPreferences` 监听；优化网盘页为单次后台异步扫描，消除首页进入网盘时的卡顿。\n- **源配置中心弹窗全面适配**：重构第三方片源配置中心弹窗样式与遥控器聚焦接管逻辑，修复 `GridLayout`、`TableRow`、`RelativeLayout`、`ListView`、超长按钮栏与配置类 `PopupWindow` 按钮/内容超出弹窗边界及无法选中的问题。\n- **启动提速、防闪烁与 ANR 崩溃修复**：修复开屏卡顿、首页遥控失灵、播放中换源弹窗闪烁与崩溃日志提交闪退；针对 Android 12 电视/盒子 `STARTUP` ANR 全面异步化插件 Activity 同步、多仓大 JSON 站点索引、冷启动脚本引擎、`CastService` 关闭与 Android 12 重复模糊渲染。\n",
+      "ipas": []
+    },
+    {
       "tag": "android-mobile-v0.7.24",
       "name": "Marco Movie Android 手机 / 平板 0.7.24",
       "pre": false,
@@ -39037,16 +39047,6 @@
       "date": "2026-11-22",
       "published_at": "2026-11-22T16:41:47Z",
       "body": "# Marco Movie Android 电视 / 盒子 0.6.2\n\n发布日期：2026-11-23。应用版本 `0.6.2`（版本代码 `99`）；最低 Android 6 / API 23。本次发布为针对电视端 `0.6.1` 用户反馈的专项修复与多源体验升级：根治播放器释放态空指针闪退与 `libmpv` 原生 `SIGABRT` 崩溃，新增订阅源每日自动更新、多源导入自动分组以及网盘中心与各订阅源配置中心的统一兼容。\n\n## 本次更新\n\n- **修复 0.6.1 播放页闪退与 `libmpv` 原生崩溃（`SIGABRT`）**：\n  - 修复播放器释放后定时进度/状态查询访问空 `ExoPlayer` 引发的 `NullPointerException`（崩溃指纹 `0132b0f66069`）：在 `MoviePlayer` 全量公开查询、暂停、分辨率、规格徽章与解码诊断接口补齐 `released || exo == null` 守卫；\n  - 强化原生 `libmpv` 生命周期与 32 位电视内存控制：`MpvPlayer` 初始化默认采用 `vo=\"null\"` / `force-window=\"no\"`，在切换 `Surface` 及销毁前先显式切回 `vo=\"null\"` 再解绑表面，初始化异常时立即回收原生句柄；32 位 `armeabi-v7a` 设备限制 `demuxer-max-bytes` 为 `32 MiB` 并关闭高开销 `hdr-compute-peak`，同步补齐 `mediaBadges()`、`isHdrVideo()`、音轨/字幕轨及 HDR 回调；\n  - `PlaybackController` 对 DRM 加密流自动跳过 MPV，并在 MPV 初始化抛异常时平滑回退至 `MoviePlayer`（Media3），避免点击播放或切内核直接闪退。\n- **导入订阅源每日自动更新（`SubscriptionManager` / `SourceController`）**：\n  - 新增 24 小时周期订阅源自动刷新机制（默认开启，可在设置页「每日自动更新订阅」开关控制，或随时在设置页及「切换源 / 仓库管理」点击「立即刷新订阅」手动触发）；\n  - 冷启动延后与返回前台静默检查到期订阅，检测到播放器正在播放时自动推迟绝不打断观影；刷新采用原子校验（新配置校验合法后才覆盖，保留本地缓存与用户在片源管理中的启用/隐藏自定义），并记录每个订阅的最后更新时间戳与状态。\n- **支持导入多个订阅源并自动分组**：\n  - 新增纯 Java 多源解析与合并分组引擎（`SubscriptionManager`）：手机扫码推送网页与电视手动地址输入框均支持一次粘贴多行订阅地址（可选「与当前源合并」复选框，支持 `分组名,URL` 自定义分组名），自动为每个订阅的站点打上来源分组标签、保留各自独立的 `jar`/`api`/`ext` 依赖、确定性消解重名 `site.key` 冲突并按来源公平上限合并；\n  - 「切换源 / 仓库管理」新增「多源合并 / 删除」以及子仓库多选合并（`勾选多个子仓库合并并自动分组`），可随时将多个已添加订阅源或子仓库一键合并并自动分组。\n- **网盘中心弹窗与各订阅源「配置中心」全面兼容**：\n  - 自动发现当前订阅（含多源合并分组）内的全部配置中心站点，支持按当前分组优先匹配并在网盘弹窗顶部显式展示当前绑定的配置中心名称与一键「切换配置中心」按钮；\n  - 夸克、UC、百度网盘、阿里云盘四盘快捷按钮直达所选配置中心对应网盘登录动作（非标准 MyDrive 驱动自动降级打开对应动态配置中心页，不再死锁报错），新增「更多网盘 (115/天翼…)」与「打开当前配置中心」直达入口；登录状态按配置中心独立隔离记录，并扩展 115 / 天翼 / 移动 / 123 / 迅雷等 Cookie 文件识别。\n\n## 验证范围与构建记录\n\n- **自动化构建与回归校验（精确构建提交 `0e1ed283e8b6fe5eb44b006e03ac9dc795465cdf`）**：\n  - 公开内容合规守卫 `scripts/check_public_content.py`（`1567` 追踪文件零告警）、`scripts/sync_readme_versions.py --check` 版本对齐与 `scripts/format_java.py --check`（`288` 个 Java 文件）全部通过；\n  - 全部 `35` 组 Android JVM 回归测试套件全量通过，包括新增 `Tv061FeedbackChecks`（`41/41` 项：覆盖 `MoviePlayer`",
-      "ipas": []
-    },
-    {
-      "tag": "android-tv-v0.6.1",
-      "name": "Marco Movie Android 电视 / 盒子 0.6.1",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-22",
-      "published_at": "2026-11-22T14:29:22Z",
-      "body": "# Marco Movie Android 电视 / 盒子 0.6.1\n\n发布日期：2026-11-22。应用版本 `0.6.1`（版本代码 `97`）；最低 Android 6 / API 23。本次发布整合了全部电视端未发布的体验与能力升级，并同步落地完整高画质多内核播放与片源适配升级（MPV 可选高画质内核 + Media3 OkHttp/HDR/响度增强 + HLS 伪装分片实时代理 + 256 KiB 直链分块缓存 + WebResolver 规则/去广告 + WebView 异步 JS 兜底 + 内置 CPython 3.11 运行时）。\n\n## 本次更新\n\n- **可选 MPV 高画质播放内核（`libmpv 0.4.1`）与 Media3 全面增强**：\n  - 集成官方 Maven `dev.jdtech.mpv:libmpv:0.4.1`，可在播放菜单或设置页随时切换至 **MPV 高画质内核**（`PLAYER_ENGINE = 3`，保留既有 Exo / IJK / 系统播放器选项且异常时自动回退 Media3），支持 `gpu-next` + `libplacebo` HDR 自动峰值色调映射、`libass` 特效字幕、MIT 许可 `Anime4K_Upscale_CNN_x2_S.glsl` 实时超分滤镜及硬解 Direct-Guard 降级保护；\n  - Media3 内核升级为 `media3-datasource-okhttp:1.5.1`（HTTP/2 连接池与断连重试）、基于本机显示能力协商杜比视界基底降级（`hasDisplayDolbyVisionSupport`），并新增 Amlogic / 非广色域电视 HDR 窗体防闪策略（`shouldRequestWindowHdrColorMode`）；\n  - 新增 Media3 `LoudnessEnhancer` 与 MPV 音量增益双路**人声/响度增益**（`0..+12 dB`）。\n- **片源播放链路与脚本运行时升级**：\n  - **HLS 伪装分片实时修正代理（`HlsStreamProxy`）**：仅用 64 KiB 头部流式探测 3×188 字节 `0x47` TS 同步头即可零全片缓冲剥离伪装 PNG/JPG/GIF 头，重写嵌套 m3u8 / Key / Map，并支持可选点播 `#EXT-X-DISCONTINUITY` 广告段启发式过滤；\n  - **256 KiB 直链本地分块缓存（`MediaDiskCache`）**：为直链点播提供 `/kcache/<sid>` 落盘分块缓存（完整 HTTP `206` Range 与 `416` 自动降级、LRU 回收，默认 256 MB，支持关闭至 1024 MB 可调）；\n  - **配置级嗅探规则与广告拦截（`Cms` / `WebResolver`）**：支持解析配置 `rules`（`hosts` / `regex` / `exclude` / `script` / `click`）与 `ads` 列表，提供广告域名拦截、自动点击脚本注入、Cookie 透传、RTMP/RTSP 直链捕获及 API 26+ `onRenderProcessGone` 渲染进程恢复；\n  - **离屏 WebView 异步 JS 兜底与内置原生 CPython 3.11**：QuickJS 遇到 `Promise` / `DOMParser` / ES2022+ 脚本异常时自动回退至离屏 Blink WebView（`WebViewJsEngine`）；内置官方 CPython `3.11.17-0` 与 NDK r28c 编译的 `libmarco_python.so` 桥接（含官方纯 Python `requests` / `urllib3` / `certifi` / `idna` / `charset_normalizer` / `soupsieve` / `pyaes` 与 `Crypto` / `lxml` / `bs4` 兼容层），原生运行 Python 3.11 爬虫源，无需外部 Python 环境。\n- **电视端大版本功能与操控体验整合**：\n  - **AList 原生网盘源引擎（`AlistAccounts` / `AlistEngine`）**：支持挂载多组 AList 服务、自动令牌刷新、自然集数排序、直链播放及中文字幕自动优先挂载；\n  - **智能音轨/字幕记忆与跨源续播兜底**：新增 `SubtitlePreferenceStore`（双语简体中文优先、智能规避口述影像音轨、分剧集记忆偏好）与 `HistoryResumeMatcher`（",
       "ipas": []
     }
   ],
