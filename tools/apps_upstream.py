@@ -965,18 +965,18 @@ UPSTREAM_APPS = [
     {
         "bundleIdentifier": 'com.dtl21.Recon-Bolt',
         "repo": 'TMaume/Recon-Bolt-Revived',
-        "asset": lambda n: re.match('^Recon_Bolt-v.*-NoWidgets\\.ipa$', n) is not None,
+        "asset": lambda n: re.match('^Recon_Bolt-v.*-Widgets\\.ipa$', n) is not None,
         "name": 'Recon Bolt Revived',
         "developerName": 'TMaume',
         "subtitle": '实用工具 · 上游 TMaume',
         "category": 'utilities',
         "tintColor": '#42D142',
         "iconURL": 'https://raw.githubusercontent.com/TMaume/Recon-Bolt-Revived/main/Shared/BundledAssets/app%20icons/AppIconTacticalHeatmap.png',
-        "installNotes": '由收录请求 #19 自动添加。Bundle ID com.dtl21.Recon-Bolt 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS / iPadOS 16.0，源里的真实值以 IPA 内 Info.plist 为准。',
+        "installNotes": '小组件版占用 2 个 App ID；无小组件版占 1 个，可从上游发布页手动下载。两版主应用 Bundle ID 相同，切换可能覆盖当前安装。最低系统以 IPA 内 Info.plist 为准。',
         "installNotesSource": 'https://github.com/TMaume/Recon-Bolt-Revived',
         "description": (
             '《无畏契约》的第三方 iOS 伴侣，提供战绩、段位历史和商店轮换查看。'
-            "\n\n安装选项：订阅内下载的是无小组件版；需要主屏幕或锁屏小组件，可到上游发布页选带 Widgets（非 NoWidgets）的 IPA 手动侧载：https://github.com/TMaume/Recon-Bolt-Revived/releases"
+            "\n\n安装选项：订阅默认下载带主屏幕和锁屏小组件的版本，占用 2 个 App ID。想节省一个 App ID，可到上游发布页下载 NoWidgets IPA 手动侧载：https://github.com/TMaume/Recon-Bolt-Revived/releases"
             "\n两版使用相同的主应用 Bundle ID，不能作为两个独立应用并装；切换可能覆盖当前安装。此应用非 Riot 官方产品，登录前请自行核对 Riot 的第三方应用政策。"
             "\n\n上游项目：https://github.com/TMaume/Recon-Bolt-Revived"
             "\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。"

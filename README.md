@@ -36,7 +36,7 @@
 
 ## 应用清单
 
-**Recon Bolt Revived 2.6：**「其他应用」和总源默认提供无小组件版；需要小组件可从[上游 v2.6 发布页](https://github.com/TMaume/Recon-Bolt-Revived/releases/tag/v2.6)下载 `Recon_Bolt-v2.6-Widgets.ipa` 后手动侧载。两个包的主应用 Bundle ID 和版本号相同，因此不在同一订阅中列成两个安装选项。
+**Recon Bolt Revived 2.6：**「其他应用」和总源默认提供小组件版（占用 2 个 App ID）；要节省一个 App ID，可到[上游发布页](https://github.com/TMaume/Recon-Bolt-Revived/releases)下载 NoWidgets IPA 手动侧载。两个包的主应用 Bundle ID 和版本号相同，因此不在同一订阅中列成两个安装选项。
 
 <!-- apps:begin -->
 | 应用 | Bundle ID | 稳定版 | 最低系统 | 测试版 | 上游 |
