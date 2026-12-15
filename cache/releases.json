@@ -37470,6 +37470,44 @@
       "ipas": []
     },
     {
+      "tag": "ios-v0.8.15",
+      "name": "Marco Movie iOS / iPadOS 0.8.15",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-15",
+      "published_at": "2026-12-15T17:33:32Z",
+      "body": "# Marco Movie iOS / iPadOS 0.8.15（构建号 122）\n\n发布日期：2026-12-15。\n\n## 主要优化与修复\n\n- **修复播放中切后台返回卡顿及刷新/换源无法播放的问题**：\n  - 为 `LoopbackTcpListener` 补齐后台挂起后的内核监听句柄存活检测（`isListeningHealthy` / `verifyLoopbackReachable`）与失效回调，带动本地请求头代理（`LocalHeaderProxyServer`）、网盘 Range 代理（`NetdiskRangeProxyServer`）、SMB 流代理（`SmbMediaStreamProxy`）、Python 本地代理（`PythonLocalProxyServer`）、离线 HLS 租约（`OfflineHlsLease`）、CatPaw 运行时宿主（`CatpawSourceHost`）与流预热器（`PlaybackStreamPrewarmer`）在切回前台或刷新/换源时自动重建监听端口并轮换失效的上游 `URLSession`。\n  - 修复 `MMMpvNativeBridge` 与 `MarcoMpvMetalView` 进后台时的 OpenGL ES / Metal 渲染同步暂停（`glFinish()` + 排空渲染队列），避免 GPU 后台命令提交触发 iOS 挂起异常；完善 `AVAudioSession` 中断恢复、`resetEngineForRecovery()` 兜底重建与 `MarcoAvPlayerEngine` 前台音画恢复，并在 `SceneDelegate`、`AppStateStore`、`CinemaPlayerViewController` 与 `SplitMiniPlayerViewController` 协同执行切回前台后的播放链路恢复。\n- **修复 MDBList 烂番茄 API Key 验证失败**：\n  - 全面迁移至 MDBList 官方 API v2 路径（`/tmdb/{movie|show}/{id}`、`/imdb/{movie|show}/{id}`、`/search/{movie|show|any}?query=...&year=...` 适配嵌套 `ids.imdbid`/`tmdbid`，以及 `/user?apikey=...` 配额连通性兜底），彻底解决旧根路径返回 HTML 文档导致测试失败与评分缺失的问题。\n  - 在 `IOSStorageManager` 与测试入口增加 `normalizeMdblistApiKey`，自动清洗首尾空白、引号与误粘贴的 `apikey=` 前缀，并返回清晰中文诊断提示。\n- **优化本地已缓存视频播放，支持自动下一集连播**：\n  - 新增 `OfflineDownloadPlaylistBuilder` 自动归组同一剧集已完成缓存的分集并按自然剧集序排序，`LibraryViewController` 点击任意本地缓存分集即可带入完整离线播放列表，支持自动连播下一集与手动切集。\n  - 在 `CmsClient.resolvePlayableStream` 入口增加本地文件零网络直通快路径，彻底避免离线切集触发网络/爬虫解析；修复 `MarcoMpvMetalView` 在 `keep-open=yes` 模式下播完末尾触发 `eof-reached` 时未回调 `mpvMetalViewDidComplete` 的问题，使 AVPlayer 与 libmpv 双内核均能稳定自动下一集。\n- **修复 AI 实验室 ChatGPT / Codex 订阅登录打开网页显示错误代码的问题**：\n  - 将 Codex OAuth 回调地址修正为 OpenAI 官方白名单 `http://localhost:1455/auth/callback` 并补齐 `codex_cli_simplified_flow=true`、`originator=codex_cli_rs`、`id_token_add_organizations=true` 参数，彻底解决此前使用 `marcomovie://` 回调导致 `auth.openai.com` 返回原始 JSON 错误代码无法登录的问题。\n  - 新增本地回环桥接服务 `AiOAuthLoopbackCallbackServer`（监听 `127.0.0.1:1455` 与 `[::1]:1455`），授权完成后自动捕获回调并 302 跳转 `marcomovie://oauth/callback` 一键关闭认证页返回应用；同时支持手动粘贴 `l",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.8.15-ios-iphone-ipad-unsigned.ipa",
+          "size": 62845182,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.15/MarcoMovie-0.8.15-ios-iphone-ipad-unsigned.ipa",
+          "id": 886323291,
+          "updated_at": "2026-12-15T17:33:28Z",
+          "digest": "sha256:931c767da03281c11b142180b2333d43418b546b2fd0d3121ce6138cc3b1727e",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.8.15-ios-unsigned.ipa",
+          "size": 62845182,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.15/MarcoMovie-0.8.15-ios-unsigned.ipa",
+          "id": 886323292,
+          "updated_at": "2026-12-15T17:33:29Z",
+          "digest": "sha256:931c767da03281c11b142180b2333d43418b546b2fd0d3121ce6138cc3b1727e",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.8.15-ios14-unsigned.ipa",
+          "size": 65423906,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.15/MarcoMovie-0.8.15-ios14-unsigned.ipa",
+          "id": 886323283,
+          "updated_at": "2026-12-15T17:33:31Z",
+          "digest": "sha256:020bc4b550037ad7a6d3a35889dc72858e0209da7a71cee43836bf6f05491d4e",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "ios-v0.8.14",
       "name": "Marco Movie iOS / iPadOS 0.8.14",
       "pre": false,
@@ -39016,35 +39054,6 @@
           "id": 780400563,
           "updated_at": "2026-11-22T20:43:45Z",
           "digest": "sha256:d24a947cae3e9d26a536fde11a113bac95a0c5ef986114ce3ecdf1ffbe891e26",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "ios-v0.6.1",
-      "name": "Marco Movie iOS / iPadOS 0.6.1",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-22",
-      "published_at": "2026-11-22T13:43:19Z",
-      "body": "# Marco Movie iOS / iPadOS 0.6.1\n\n发布日期：2026-11-22。应用版本 `0.6.1`（构建号 `92`），基于 Xcode `27.2` / iOS `27.2` SDK 编译，并完整保持 `MinimumOSVersion = 15.0` 向下兼容 iOS / iPadOS `15.0+` 及 iOS `16.4` 巨魔（TrollStore）安装。本次更新聚焦 iPhone Duo 原生全适配、首页影院级连续氛围过渡、底部导航四按钮重绘与独立选中态动效、独立直播源管理与流畅播放、夸克代理画质切换修复，以及全端日间 / 夜间模式可读性全面治理。\n\n## 更新内容\n\n- **iPhone Duo 原生全适配与 iOS 27.2 SDK 升级**：\n  - 迁移至 `UIScene` 与 `FlutterImplicitEngineDelegate` 现代生命周期，关闭 `UIRequiresFullScreen` 并全面移除 `UIScreen.main` 静态尺寸假设，实时响应窗口折叠/展开与分屏尺寸变化；\n  - 新增 `AppleViewportLayout` 响应式视窗体系，覆盖 iPhone Duo 5.4\" 外屏、7.6\" 展开内屏、横竖屏与 Split View 窄屏，动态协调首页 Hero 高度、海报网格列宽、悬浮 Dock 尺寸与详情页双栏布局；\n  - 保留 `MinimumOSVersion = 15.0` 及全部内嵌 Mach-O `minos <= 15.0`，同时兼顾最新系统液态玻璃特性与 iOS 16.4 巨魔兼容。\n- **首页连续氛围过渡重构与零闪白线性卡片转场**：\n  - 将海报氛围底色层移至 `CustomScrollView` 后方独立 Layer 0，根治旧版 Sliver 0 向下溢出遮罩盖在「光影风向标」文字与卡片上的发灰问题，并彻底移除日间圆角白帽；\n  - 采样海报下半区真实自然色调，经 8 段平滑单色氛围渐变无缝衔接至后方 Layer 0，在首行海报卡片背后自然淡出到纯日间 `#E9ECF2` / 夜间 `#000000` 页面底色；左右滑动轮播封面时氛围色与首栏标题实时插值变色并按明度自动反色；\n  - 修复点击首页推荐与列表剧集卡片打开及返回时的闪白抖动问题，首屏完整呈现首页封面与首行精选卡片。\n- **底部 4 个导航按钮重绘与独立选中态动效**：\n  - 重绘「主页 / 直播 / 片库 / 设置」4 枚双色分层矢量图标（主页影院屏+星芒、直播信号塔+绯红 Live 信号点、片库三层胶片卡+书签、设置六瓣精密表盘齿轮），原生 iOS 26/27 `CoreAnimation / CAShapeLayer` 与 iOS 15–18 / 巨魔 Flutter `CustomPainter` 像素级一致；\n  - 每个按钮配备专属选中态弹性微动效（影院屏星芒弹出、直播绯红雷达波错峰扩散、片库三层卡片阶梯展开、设置齿轮顺时针精密旋转 60° 并点亮中心点），同步支持点按、重复点击微弹与按住液态玻璃横滑逐个联动，并完整遵循系统「减弱动态效果」设置；\n  - 升级选中态微光蓝调磨砂胶囊，日间/夜间模式对比度更清晰。\n- **独立直播源导入、自动归类/测速/台标与流畅直播播放**：\n  - 支持独立导入 M3U / TXT 直播源（网络地址、本地文件、粘贴内容），提供自动智能分组（央视/卫视/4K/港澳台/体育/影视等）、品牌台标匹配与批量延迟测速优快排序（不可用频道自动归入「失效频道」）；\n  - 重做直播页顶部操作布局与导入弹窗排版，提升整体呼吸感与居中按钮规范；优化直播流起播缓冲策略、协议头透传与多路无感回退，提升换台与弱网稳定性。\n- **夸克画质切换代理修复、日间/夜间模式全面适配与 iOS 16.4 巨魔修复**：\n  - 修复播放页切换夸克网盘（CatPaw）清晰度时无法切回本机代理且保留 Cookie 的问题；\n  - 移除无效的液态玻璃强度滑块；全面排查并修复日间/夜间模式切换后设置页字号偏小看不清、搜索栏日间黑底看不清输入、详情页顶栏按钮可读性受影响及原生/Flutter 控件未随主题自适应的问题；\n  - 修复 iOS 16.4 巨魔安装环境下底部悬浮搜索图标漂移的问题。\n\n## 包信息与构建记录\n\n- **未签名 IPA（iPhone / iPad / iPhone Duo 通用）**：`MarcoMovie-0.6.1-ios-iphone-ipad-unsigned.ipa`（`63543076` B，更新兼容别名 `MarcoMovie-0.6.1-ios-unsigned.ipa`），SHA-256：`8f16",
-      "ipas": [
-        {
-          "name": "MarcoMovie-0.6.1-ios-iphone-ipad-unsigned.ipa",
-          "size": 63543076,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.6.1/MarcoMovie-0.6.1-ios-iphone-ipad-unsigned.ipa",
-          "id": 779190800,
-          "updated_at": "2026-11-22T13:40:49Z",
-          "digest": "sha256:8f1616c93d7f837929f931b033134d591e4c78fd5727e344419ec078d1f32c08",
-          "state": "uploaded"
-        },
-        {
-          "name": "MarcoMovie-0.6.1-ios-unsigned.ipa",
-          "size": 63543076,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.6.1/MarcoMovie-0.6.1-ios-unsigned.ipa",
-          "id": 779192841,
-          "updated_at": "2026-11-22T13:43:18Z",
-          "digest": "sha256:8f1616c93d7f837929f931b033134d591e4c78fd5727e344419ec078d1f32c08",
           "state": "uploaded"
         }
       ]

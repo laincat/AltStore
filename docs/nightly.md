@@ -60,7 +60,7 @@
 | LiveContainer+SideStore | 3.8.0 | nightly (2026-12-14) | 不收：未启用 nightly 轨道 |
 | Madeira | 0.2.0 | 无 | 无预发布 |
 | ManicEMU | 2.0.2 | 无 | 无预发布 |
-| MarcoMovie | 0.8.14 | 无 | 无预发布 |
+| MarcoMovie | 0.8.15 | 无 | 无预发布 |
 | MeloX | 2.0 | 无 | 无预发布 |
 | MiniWatts | 1.7.1 | 无 | 无预发布 |
 | Mornye | 5.5.1 | 无 | 无预发布 |

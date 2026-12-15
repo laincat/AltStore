@@ -2644,41 +2644,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "0.8.14",
+              "version": "0.8.15",
               "date": "2026-12-15",
-              "publishedAt": "2026-12-15T03:32:01Z",
-              "buildVersion": "121",
-              "buildNumber": "121",
-              "localizedDescription": "Marco Movie iOS / iPadOS 0.8.14（构建号 121）\n\n发布日期：2026-12-15。\n主要优化与修复\n\n- 修复配置中心顶部背景与文字可读性：\n  - 将配置中心顶部总览卡与订阅源配置中心详情头部卡改为高对比度不透明卡片底色，彻底消除浅色模式下深灰半透明底色遮盖文字的问题，同步提升统计说明、网盘优先序提示条及底部快捷按钮在深浅模式下的清晰度。\n- 首页沉浸式推荐重设计为无边框专属品牌铭牌：\n  - 移除外框与填充底色，为豆瓣（翡翠绿「豆」字方徽）、TMDB（官方薄荷青渐变徽标）、烂番茄（红番茄 / 绿番茄酱矢量图标）定制高分矢量小铭牌，后接带柔光阴影的白色等宽评分指数，并精简国家地区、剧集类别、剧集类型与年份的排版风格。\n- 新增首页铭牌自定义开关与评分数据源配置通道 / 指引：\n  - 在「设置 → 外观与首页定制 → 首页推荐铭牌与评分数据源」（支持设置页搜索直达）中可自由逐项开关豆瓣、TMDB、烂番茄铭牌及剧集类别、国家地区、剧集类型、上映年份，开关修改返回首页实时生效。\n  - 豆瓣免登录开箱即用；TMDB 新增免 API Key 网页解析兜底；烂番茄新增免费 MDBList 官方 API Key 配置通道（Keychain 加密保存）、一键连通性测试以及三大评分源分步免费获取指引。\n- 更新检测与第三方配置卡片兜底加固：\n  - 当更新镜像站短暂滞后于 GitHub Releases 时自动探测 GitHub Releases 返回最新版本，避免误报「已是最新版本」；补充拦截无播放线路的第三方「点击扫码登录」配置卡片。\n下载\n\n- iO…",
-              "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.14/MarcoMovie-0.8.14-ios-iphone-ipad-unsigned.ipa",
-              "size": 62732013,
+              "publishedAt": "2026-12-15T17:33:32Z",
+              "buildVersion": "122",
+              "buildNumber": "122",
+              "localizedDescription": "Marco Movie iOS / iPadOS 0.8.15（构建号 122）\n\n发布日期：2026-12-15。\n主要优化与修复\n\n- 修复播放中切后台返回卡顿及刷新/换源无法播放的问题：\n  - 为 LoopbackTcpListener 补齐后台挂起后的内核监听句柄存活检测（isListeningHealthy / verifyLoopbackReachable）与失效回调，带动本地请求头代理（LocalHeaderProxyServer）、网盘 Range 代理（NetdiskRangeProxyServer）、SMB 流代理（SmbMediaStreamProxy）、Python 本地代理（PythonLocalProxyServer）、离线 HLS 租约（OfflineHlsLease）、CatPaw 运行时宿主（CatpawSourceHost）与流预热器（PlaybackStreamPrewarmer）在切回前台或刷新/换源时自动重建监听端口并轮换失效的上游 URLSession。\n  - 修复 MMMpvNativeBridge 与 MarcoMpvMetalView 进后台时的 OpenGL ES / Metal 渲染同步暂停（glFinish() + 排空渲染队列），避免 GPU 后台命令提交触发 iOS 挂起异常；完善 AVAudioSession 中断恢复、resetEngineForRecovery() 兜底重建与 MarcoAvPlayerEngine 前台音画恢复，并在 SceneDelegate、AppStateStore、CinemaPla…",
+              "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.15/MarcoMovie-0.8.15-ios-iphone-ipad-unsigned.ipa",
+              "size": 62845182,
               "minOSVersion": "15.0",
-              "releaseTag": "ios-v0.8.14",
-              "source": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.8.14"
+              "releaseTag": "ios-v0.8.15",
+              "source": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.8.15"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "0.8.14",
+          "version": "0.8.15",
           "date": "2026-12-15",
-          "publishedAt": "2026-12-15T03:32:01Z",
-          "buildVersion": "121",
-          "buildNumber": "121",
-          "localizedDescription": "Marco Movie iOS / iPadOS 0.8.14（构建号 121）\n\n发布日期：2026-12-15。\n主要优化与修复\n\n- 修复配置中心顶部背景与文字可读性：\n  - 将配置中心顶部总览卡与订阅源配置中心详情头部卡改为高对比度不透明卡片底色，彻底消除浅色模式下深灰半透明底色遮盖文字的问题，同步提升统计说明、网盘优先序提示条及底部快捷按钮在深浅模式下的清晰度。\n- 首页沉浸式推荐重设计为无边框专属品牌铭牌：\n  - 移除外框与填充底色，为豆瓣（翡翠绿「豆」字方徽）、TMDB（官方薄荷青渐变徽标）、烂番茄（红番茄 / 绿番茄酱矢量图标）定制高分矢量小铭牌，后接带柔光阴影的白色等宽评分指数，并精简国家地区、剧集类别、剧集类型与年份的排版风格。\n- 新增首页铭牌自定义开关与评分数据源配置通道 / 指引：\n  - 在「设置 → 外观与首页定制 → 首页推荐铭牌与评分数据源」（支持设置页搜索直达）中可自由逐项开关豆瓣、TMDB、烂番茄铭牌及剧集类别、国家地区、剧集类型、上映年份，开关修改返回首页实时生效。\n  - 豆瓣免登录开箱即用；TMDB 新增免 API Key 网页解析兜底；烂番茄新增免费 MDBList 官方 API Key 配置通道（Keychain 加密保存）、一键连通性测试以及三大评分源分步免费获取指引。\n- 更新检测与第三方配置卡片兜底加固：\n  - 当更新镜像站短暂滞后于 GitHub Releases 时自动探测 GitHub Releases 返回最新版本，避免误报「已是最新版本」；补充拦截无播放线路的第三方「点击扫码登录」配置卡片。\n下载\n\n- iO…",
-          "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.14/MarcoMovie-0.8.14-ios-iphone-ipad-unsigned.ipa",
-          "size": 62732013,
+          "publishedAt": "2026-12-15T17:33:32Z",
+          "buildVersion": "122",
+          "buildNumber": "122",
+          "localizedDescription": "Marco Movie iOS / iPadOS 0.8.15（构建号 122）\n\n发布日期：2026-12-15。\n主要优化与修复\n\n- 修复播放中切后台返回卡顿及刷新/换源无法播放的问题：\n  - 为 LoopbackTcpListener 补齐后台挂起后的内核监听句柄存活检测（isListeningHealthy / verifyLoopbackReachable）与失效回调，带动本地请求头代理（LocalHeaderProxyServer）、网盘 Range 代理（NetdiskRangeProxyServer）、SMB 流代理（SmbMediaStreamProxy）、Python 本地代理（PythonLocalProxyServer）、离线 HLS 租约（OfflineHlsLease）、CatPaw 运行时宿主（CatpawSourceHost）与流预热器（PlaybackStreamPrewarmer）在切回前台或刷新/换源时自动重建监听端口并轮换失效的上游 URLSession。\n  - 修复 MMMpvNativeBridge 与 MarcoMpvMetalView 进后台时的 OpenGL ES / Metal 渲染同步暂停（glFinish() + 排空渲染队列），避免 GPU 后台命令提交触发 iOS 挂起异常；完善 AVAudioSession 中断恢复、resetEngineForRecovery() 兜底重建与 MarcoAvPlayerEngine 前台音画恢复，并在 SceneDelegate、AppStateStore、CinemaPla…",
+          "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.15/MarcoMovie-0.8.15-ios-iphone-ipad-unsigned.ipa",
+          "size": 62845182,
           "minOSVersion": "15.0",
-          "releaseTag": "ios-v0.8.14",
-          "source": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.8.14"
+          "releaseTag": "ios-v0.8.15",
+          "source": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.8.15"
         }
       ],
-      "version": "0.8.14",
+      "version": "0.8.15",
       "versionDate": "2026-12-15",
-      "versionDescription": "Marco Movie iOS / iPadOS 0.8.14（构建号 121）\n\n发布日期：2026-12-15。\n主要优化与修复\n\n- 修复配置中心顶部背景与文字可读性：\n  - 将配置中心顶部总览卡与订阅源配置中心详情头部卡改为高对比度不透明卡片底色，彻底消除浅色模式下深灰半透明底色遮盖文字的问题，同步提升统计说明、网盘优先序提示条及底部快捷按钮在深浅模式下的清晰度。\n- 首页沉浸式推荐重设计为无边框专属品牌铭牌：\n  - 移除外框与填充底色，为豆瓣（翡翠绿「豆」字方徽）、TMDB（官方薄荷青渐变徽标）、烂番茄（红番茄 / 绿番茄酱矢量图标）定制高分矢量小铭牌，后接带柔光阴影的白色等宽评分指数，并精简国家地区、剧集类别、剧集类型与年份的排版风格。\n- 新增首页铭牌自定义开关与评分数据源配置通道 / 指引：\n  - 在「设置 → 外观与首页定制 → 首页推荐铭牌与评分数据源」（支持设置页搜索直达）中可自由逐项开关豆瓣、TMDB、烂番茄铭牌及剧集类别、国家地区、剧集类型、上映年份，开关修改返回首页实时生效。\n  - 豆瓣免登录开箱即用；TMDB 新增免 API Key 网页解析兜底；烂番茄新增免费 MDBList 官方 API Key 配置通道（Keychain 加密保存）、一键连通性测试以及三大评分源分步免费获取指引。\n- 更新检测与第三方配置卡片兜底加固：\n  - 当更新镜像站短暂滞后于 GitHub Releases 时自动探测 GitHub Releases 返回最新版本，避免误报「已是最新版本」；补充拦截无播放线路的第三方「点击扫码登录」配置卡片。\n下载\n\n- iO…",
-      "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.14/MarcoMovie-0.8.14-ios-iphone-ipad-unsigned.ipa",
-      "size": 62732013,
+      "versionDescription": "Marco Movie iOS / iPadOS 0.8.15（构建号 122）\n\n发布日期：2026-12-15。\n主要优化与修复\n\n- 修复播放中切后台返回卡顿及刷新/换源无法播放的问题：\n  - 为 LoopbackTcpListener 补齐后台挂起后的内核监听句柄存活检测（isListeningHealthy / verifyLoopbackReachable）与失效回调，带动本地请求头代理（LocalHeaderProxyServer）、网盘 Range 代理（NetdiskRangeProxyServer）、SMB 流代理（SmbMediaStreamProxy）、Python 本地代理（PythonLocalProxyServer）、离线 HLS 租约（OfflineHlsLease）、CatPaw 运行时宿主（CatpawSourceHost）与流预热器（PlaybackStreamPrewarmer）在切回前台或刷新/换源时自动重建监听端口并轮换失效的上游 URLSession。\n  - 修复 MMMpvNativeBridge 与 MarcoMpvMetalView 进后台时的 OpenGL ES / Metal 渲染同步暂停（glFinish() + 排空渲染队列），避免 GPU 后台命令提交触发 iOS 挂起异常；完善 AVAudioSession 中断恢复、resetEngineForRecovery() 兜底重建与 MarcoAvPlayerEngine 前台音画恢复，并在 SceneDelegate、AppStateStore、CinemaPla…",
+      "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.15/MarcoMovie-0.8.15-ios-iphone-ipad-unsigned.ipa",
+      "size": 62845182,
       "minOSVersion": "15.0",
       "installNotes": "由收录请求 #17 自动添加。Bundle ID com.pilipala.marcoMovie 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS 15.0，源里的真实值以 IPA 内 Info.plist 为准。",
       "installNotesSource": "https://github.com/Pilipala9919/MarcoMovie"
