@@ -36816,6 +36816,26 @@
   ],
   "kbykb/CupO-X": [
     {
+      "tag": "v1.0.23",
+      "name": "CupO-X v1.0.23",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-15",
+      "published_at": "2026-12-15T08:59:14Z",
+      "body": "## CupO-X v1.0.23 更新内容\n\n### 核心升级\n\n- **社区猫源 `index.js.md5` / `index.js` 聚合包与 Basic Auth 支持**\n  自动识别 `*.js.md5` 与 CatVodNode / CatPawOpen 单文件聚合包：桌面端（macOS / Windows）通过零冲突本地 `127.0.0.1` 宿主自动展开全站源并路由 `/spider/<key>/<action>`，支持多路径 `node` 探测与退出自动回收；移动端导入 Node 聚合包时会提前给出清晰提示。完整支持 `user:pass@host` Basic Auth 自动转首包认证、全链路 UI/日志凭据脱敏及跨域跳转剥离凭据。\n- **五端原生 `.js` 猫源运行时深度补齐**\n  补齐 `cat` 内置运行时（`load` / `Crypto` / `Uri` / `jinja2` / `dayjs` / 完整 `_`、`axios` / `qs` / `Buffer` / `URL` 垫片及 `wrapCheerio` 迭代器与 `:contains()`），修复词法级 ESM 混淆/压缩代码（`import *as` / `;import\"...\"` / 解构导出）、Android 9 老电视 WebView `globalThis` 兼容与 `parseHtmlDom` 防死循环、合法空 `vod_name` 详情不误丢以及 QuickJS `//bb` 字节码清晰提示。\n- **零预设手动加源完整闭环**\n  公开版用户通过设置页导入订阅、手动加站或局域网扫码推送任意猫源/聚合包后自动激活可用影视站，冷重启持久化直连不掉线。\n- **选集长卡视觉微调**\n  同行不等行长集名卡片文字垂直居中对齐。\n\n### 安装包说明\n\n| 平台 | 文件名 | 说明 |\n| --- | --- | --- |\n| Windows (x64) | `CupO-X-v1.0.23-windows-x64.zip` | 绿色便携版，解压即用（支持 Node.js 猫源聚合包） |\n| macOS (Apple Silicon) | `CupO-X-v1.0.23-macos-arm64.dmg` | 拖入「应用程序」即可使用（支持 Node.js 猫源聚合包） |\n| iOS (未签名) | `CupO-X-v1.0.23-ios-unsigned.ipa` | 供自签工具安装（支持标准 CatVodOpen `.js` 单站源） |\n| Android / TV (64 位) | `CupO-X-v1.0.23-android-arm64_v8a.apk` | 主流 64 位手机 / 平板 / 电视（V1+V2 正式双签名，支持应用内覆盖升级） |\n| Android / TV (32 位) | `CupO-X-v1.0.23-android-armeabi_v7a.apk` | 32 位老旧电视 / 盒子（V1+V2 正式双签名） |\n\n> 完整文件哈希校验清单见 `SHA256SUMS.txt` 与 `latest.json`。CupO-X 为纯本地跨平台播放器壳，不内置任何影视/直播源，首次安装后请在「设置」自行导入订阅或站源。\n",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.23-ios-unsigned.ipa",
+          "size": 16713285,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.23/CupO-X-v1.0.23-ios-unsigned.ipa",
+          "id": 884224216,
+          "updated_at": "2026-12-15T08:59:13Z",
+          "digest": "sha256:a6d2b1793ab7a92c62c6bf43adb4bb0ec62ebe3bd13af397e7658dbe10e30801",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.0.22",
       "name": "CupO-X v1.0.22",
       "pre": false,
