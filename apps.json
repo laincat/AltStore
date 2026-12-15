@@ -1537,7 +1537,7 @@
       "developerName": "drdon1234",
       "subtitle": "成人内容聚合客户端（18+）",
       "localizedDescription": "本子、里番、JAV、写真、视频、小说与游戏的聚合客户端，跨站检索，阅读、观看与收藏统一管理。仅限成年人在当地法律允许的范围内使用；内容来自第三方站点，本应用不托管原站内容。IPA 为未签名包，需自行签名安装；覆盖安装应保持 Bundle ID 与签名身份。\n\n开源协议：AGPL-3.0　·　项目主页：https://github.com/twobirdsfly/Hentai-Park",
-      "iconURL": "https://raw.githubusercontent.com/twobirdsfly/Hentai-Park/v0.15.6/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "iconURL": "https://github.com/twobirdsfly.png?size=460",
       "tintColor": "#C96442",
       "category": "entertainment",
       "appPermissions": {
@@ -1549,41 +1549,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "0.15.6",
-              "date": "2026-12-05",
-              "publishedAt": "2026-12-05T19:42:57Z",
-              "buildVersion": "87",
-              "buildNumber": "87",
-              "localizedDescription": "中文\r\n新功能\r\n- Android 可以从 Pornhub 作者页按原站顺序播放全部视频，也可以从书架继续上次的队列和进度。无痕播放时，队列位置仅保留在当前会话中。\r\n修复\r\n- 修复查看开源许可证后界面意外变成英文的问题。跟随系统语言时，世界书术语也会随语言切换。\r\n- 修复应用检查更新时提示“软件版本信息无效”的问题。\r\n- 修复 Windows 上部分 AI 短剧无法获取播放地址，以及站点请求失败时看不到原始错误提示的问题。\r\n- 修复 Windows 打开站点后关闭窗口可能卡在“应用正在关闭”的问题。\r\n- Windows 快捷方式、任务栏、标题栏和安装程序现在显示应用图标。\r\n插件更新\r\n- Pornhub 0.0.14 支持逐页浏览作者的完整视频列表。\r\n注意事项\r\n- 如果旧版应用提示“软件版本信息无效”，请从本次 GitHub 发布页下载适合设备的安装包并覆盖安装。\r\nEnglish\r\nNew\r\n- On Android, play all videos from a Pornhub creator in their original order, or resume the queue and playback position from your library. In incognito mode, your queue position is kept only for the current session.\r\nFixes\r\n- Opening the license page no longer switches the interface to…",
-              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.6/HentaiPark-0.15.6-87-ios-arm64-unsigned.ipa",
-              "size": 18053575,
+              "version": "0.17.1",
+              "date": "2026-12-15",
+              "publishedAt": "2026-12-15T05:45:09Z",
+              "buildVersion": "92",
+              "buildNumber": "92",
+              "localizedDescription": "中文\n新功能\n\n- Windows 支持最小化到系统托盘、订阅更新系统通知，以及酒馆模型列表获取、消息分支和回滚。\n- Linux 新增浅色与深色主题切换、系统媒体控制（MPRIS）以及站点首页推荐视图。\n- Web 新增系统媒体控制，支持通过浏览器或系统媒体控件控制播放。\n改进\n\n- Android 发现页支持首屏快照预加载与有序刷新，统一作品卡片排版并将续看进度集中显示在继续看卡片内。\n- Android、iOS、macOS、Windows、Linux 和 Web 优化了设置页分组、封面网格排版、无限滚动和筛选交互。\n- 改进各平台站点访问验证与挑战重试处理，减少需要手动验证的次数。\n修复\n\n- 修复部分站点分页链接重复导致的循环加载问题，以及无痕模式下发现页缓存未隔离的问题。\n- 修复部分场景下站点验证超时或误判导致的内容无法加载问题。\nEnglish\nNew\n\n- Windows adds minimize to system tray, subscription update notifications, and Tavern model list loading, message branching and rollback.\n- Linux adds light and dark theme switching, system media controls (MPRIS) and a site home feed view.\n- The Web edition adds system media controls for browser and OS media…",
+              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.17.1/HentaiPark-0.17.1-92-ios-arm64-unsigned.ipa",
+              "size": 19565475,
               "minOSVersion": "15.0",
-              "releaseTag": "v0.15.6",
-              "source": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.6"
+              "releaseTag": "v0.17.1",
+              "source": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.17.1"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "0.15.6",
-          "date": "2026-12-05",
-          "publishedAt": "2026-12-05T19:42:57Z",
-          "buildVersion": "87",
-          "buildNumber": "87",
-          "localizedDescription": "中文\r\n新功能\r\n- Android 可以从 Pornhub 作者页按原站顺序播放全部视频，也可以从书架继续上次的队列和进度。无痕播放时，队列位置仅保留在当前会话中。\r\n修复\r\n- 修复查看开源许可证后界面意外变成英文的问题。跟随系统语言时，世界书术语也会随语言切换。\r\n- 修复应用检查更新时提示“软件版本信息无效”的问题。\r\n- 修复 Windows 上部分 AI 短剧无法获取播放地址，以及站点请求失败时看不到原始错误提示的问题。\r\n- 修复 Windows 打开站点后关闭窗口可能卡在“应用正在关闭”的问题。\r\n- Windows 快捷方式、任务栏、标题栏和安装程序现在显示应用图标。\r\n插件更新\r\n- Pornhub 0.0.14 支持逐页浏览作者的完整视频列表。\r\n注意事项\r\n- 如果旧版应用提示“软件版本信息无效”，请从本次 GitHub 发布页下载适合设备的安装包并覆盖安装。\r\nEnglish\r\nNew\r\n- On Android, play all videos from a Pornhub creator in their original order, or resume the queue and playback position from your library. In incognito mode, your queue position is kept only for the current session.\r\nFixes\r\n- Opening the license page no longer switches the interface to…",
-          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.6/HentaiPark-0.15.6-87-ios-arm64-unsigned.ipa",
-          "size": 18053575,
+          "version": "0.17.1",
+          "date": "2026-12-15",
+          "publishedAt": "2026-12-15T05:45:09Z",
+          "buildVersion": "92",
+          "buildNumber": "92",
+          "localizedDescription": "中文\n新功能\n\n- Windows 支持最小化到系统托盘、订阅更新系统通知，以及酒馆模型列表获取、消息分支和回滚。\n- Linux 新增浅色与深色主题切换、系统媒体控制（MPRIS）以及站点首页推荐视图。\n- Web 新增系统媒体控制，支持通过浏览器或系统媒体控件控制播放。\n改进\n\n- Android 发现页支持首屏快照预加载与有序刷新，统一作品卡片排版并将续看进度集中显示在继续看卡片内。\n- Android、iOS、macOS、Windows、Linux 和 Web 优化了设置页分组、封面网格排版、无限滚动和筛选交互。\n- 改进各平台站点访问验证与挑战重试处理，减少需要手动验证的次数。\n修复\n\n- 修复部分站点分页链接重复导致的循环加载问题，以及无痕模式下发现页缓存未隔离的问题。\n- 修复部分场景下站点验证超时或误判导致的内容无法加载问题。\nEnglish\nNew\n\n- Windows adds minimize to system tray, subscription update notifications, and Tavern model list loading, message branching and rollback.\n- Linux adds light and dark theme switching, system media controls (MPRIS) and a site home feed view.\n- The Web edition adds system media controls for browser and OS media…",
+          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.17.1/HentaiPark-0.17.1-92-ios-arm64-unsigned.ipa",
+          "size": 19565475,
           "minOSVersion": "15.0",
-          "releaseTag": "v0.15.6",
-          "source": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.6"
+          "releaseTag": "v0.17.1",
+          "source": "https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.17.1"
         }
       ],
-      "version": "0.15.6",
-      "versionDate": "2026-12-05",
-      "versionDescription": "中文\r\n新功能\r\n- Android 可以从 Pornhub 作者页按原站顺序播放全部视频，也可以从书架继续上次的队列和进度。无痕播放时，队列位置仅保留在当前会话中。\r\n修复\r\n- 修复查看开源许可证后界面意外变成英文的问题。跟随系统语言时，世界书术语也会随语言切换。\r\n- 修复应用检查更新时提示“软件版本信息无效”的问题。\r\n- 修复 Windows 上部分 AI 短剧无法获取播放地址，以及站点请求失败时看不到原始错误提示的问题。\r\n- 修复 Windows 打开站点后关闭窗口可能卡在“应用正在关闭”的问题。\r\n- Windows 快捷方式、任务栏、标题栏和安装程序现在显示应用图标。\r\n插件更新\r\n- Pornhub 0.0.14 支持逐页浏览作者的完整视频列表。\r\n注意事项\r\n- 如果旧版应用提示“软件版本信息无效”，请从本次 GitHub 发布页下载适合设备的安装包并覆盖安装。\r\nEnglish\r\nNew\r\n- On Android, play all videos from a Pornhub creator in their original order, or resume the queue and playback position from your library. In incognito mode, your queue position is kept only for the current session.\r\nFixes\r\n- Opening the license page no longer switches the interface to…",
-      "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.6/HentaiPark-0.15.6-87-ios-arm64-unsigned.ipa",
-      "size": 18053575,
+      "version": "0.17.1",
+      "versionDate": "2026-12-15",
+      "versionDescription": "中文\n新功能\n\n- Windows 支持最小化到系统托盘、订阅更新系统通知，以及酒馆模型列表获取、消息分支和回滚。\n- Linux 新增浅色与深色主题切换、系统媒体控制（MPRIS）以及站点首页推荐视图。\n- Web 新增系统媒体控制，支持通过浏览器或系统媒体控件控制播放。\n改进\n\n- Android 发现页支持首屏快照预加载与有序刷新，统一作品卡片排版并将续看进度集中显示在继续看卡片内。\n- Android、iOS、macOS、Windows、Linux 和 Web 优化了设置页分组、封面网格排版、无限滚动和筛选交互。\n- 改进各平台站点访问验证与挑战重试处理，减少需要手动验证的次数。\n修复\n\n- 修复部分站点分页链接重复导致的循环加载问题，以及无痕模式下发现页缓存未隔离的问题。\n- 修复部分场景下站点验证超时或误判导致的内容无法加载问题。\nEnglish\nNew\n\n- Windows adds minimize to system tray, subscription update notifications, and Tavern model list loading, message branching and rollback.\n- Linux adds light and dark theme switching, system media controls (MPRIS) and a site home feed view.\n- The Web edition adds system media controls for browser and OS media…",
+      "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.17.1/HentaiPark-0.17.1-92-ios-arm64-unsigned.ipa",
+      "size": 19565475,
       "minOSVersion": "15.0"
     },
     {
