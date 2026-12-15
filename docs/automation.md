@@ -100,9 +100,9 @@ issue（opened / labeled，且带 收录请求）
   → 严校验：owner/repo 正则、地址必须 https、Bundle ID 形态、正则必须能编译且只指向 .ipa
   → 缺必填项、分类无法识别、或没有可用 .ipa 资产：只评论 + 待补充信息，issue 保持 open
   → 核对上游 Release 里真的有匹配的 .ipa 资产
-  → 写进 tools/apps_upstream.py（正文提到 apps-acg.json 时同时加进 split_sources.py 的 ACG_AND_VIDEO）
+  → 写进 tools/apps_upstream.py（游戏、模拟器和游戏启动器进 apps-games.json；漫画、影音、音乐或正文指定 apps-acg.json 的非游戏条目写入 ACG_AND_VIDEO；工具和其他应用进 apps-other.json）
   → 完整门禁：build_source --refresh → verify_source --min-apps auto → split_sources → render_docs
-                → 三份订阅各跑 simulate_client --client both → tests → .github/scripts → compileall → git diff --check
+                → 总源和三个分类源各跑 simulate_client --client both → tests → .github/scripts → compileall → git diff --check
   → 全绿：提交并 push main → 评论致谢（应用名 / Bundle ID / 版本 / 最低系统 / 归类 / 订阅链接）→ 加 已收录 → 关闭
   → 任何一步失败：git checkout -- . 回滚 → 评论错误摘要（凭据已抹掉）→ 加 自动收录失败 → issue 保持 open
 ```

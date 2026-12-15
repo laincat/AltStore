@@ -143,7 +143,22 @@ class CatalogTests(unittest.TestCase):
         app, filename = intake.published_app(ROOT, "Duke486/PixAP")
         self.assertEqual(app["bundleIdentifier"], "com.duke486.pixez.ipad")
         self.assertEqual(filename, "apps-acg.json")
-        self.assertEqual(intake.subscription_for(ROOT, "PixAP")[1], intake.SUB_ACG)
+        self.assertEqual(intake.SUBSCRIPTIONS[filename], intake.SUB_ACG)
+
+    def test_intake_routes_by_use(self):
+        for category, expected in (
+            ("影音", "apps-acg.json"), ("音乐", "apps-acg.json"), ("漫画", "apps-acg.json"),
+            ("游戏", "apps-games.json"), ("模拟器", "apps-games.json"),
+            ("游戏启动器", "apps-games.json"), ("工具", "apps-other.json"),
+        ):
+            with self.subTest(category=category):
+                fields = dict(intake.parse_fields(MINIMAL), category=category)
+                request = intake.build_request(fields, MINIMAL)
+                self.assertTrue(request.ok, request)
+                self.assertEqual(intake.requested_source(request), expected)
+        fields = dict(intake.parse_fields(MINIMAL), category="游戏")
+        request = intake.build_request(fields, MINIMAL + "\napps-acg.json")
+        self.assertEqual(intake.requested_source(request), "apps-games.json")
 
     def test_generated_entry_is_equivalent_to_the_hand_made_one(self):
         request = intake.build_request(intake.parse_fields(ISSUE7_RICH), ISSUE7_RICH)

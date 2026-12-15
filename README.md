@@ -12,12 +12,13 @@
 
 | 订阅 | 内容 | CNB | GitHub |
 |---|---|---|---|
-| ACG 与视频 | 动画、漫画、轻小说、游戏、模拟器与影视，含 VeneraX 和真果鉴 | [订阅](https://cnb.cool/laincat/AltStore/-/git/raw/main/apps-acg.json) | [订阅](https://github.com/laincat/AltStore/releases/download/latest/apps-acg.json) |
-| 其他应用 | 工具、音乐、社交等 | [订阅](https://cnb.cool/laincat/AltStore/-/git/raw/main/apps-other.json) | [订阅](https://github.com/laincat/AltStore/releases/download/latest/apps-other.json) |
+| ACG、影视与音乐 | 动画、漫画、轻小说、影视与音乐播放器 | [订阅](https://cnb.cool/laincat/AltStore/-/git/raw/main/apps-acg.json) | [订阅](https://github.com/laincat/AltStore/releases/download/latest/apps-acg.json) |
+| 游戏与模拟器 | 游戏、模拟器与游戏启动器 | [订阅](https://cnb.cool/laincat/AltStore/-/git/raw/main/apps-games.json) | [订阅](https://github.com/laincat/AltStore/releases/download/latest/apps-games.json) |
+| 工具与其他 | 实用工具、远程桌面、社交等 | [订阅](https://cnb.cool/laincat/AltStore/-/git/raw/main/apps-other.json) | [订阅](https://github.com/laincat/AltStore/releases/download/latest/apps-other.json) |
 
-在客户端的「源」页点 `+`，按需添加两份订阅。同一类选一个地址即可。LiveContainer 每个源的展示列表最多渲染 50 项，建议使用两份分类源。[LiveContainer 源码](https://github.com/LiveContainer/LiveContainer/blob/main/LiveContainerSwiftUI/Views/LCAltStoreSourcesView.swift)
+在客户端的「源」页点 `+`，按需添加三份订阅。同一类选一个地址即可。LiveContainer 每个源的展示列表最多渲染 50 项，建议使用三份分类源。[LiveContainer 源码](https://github.com/LiveContainer/LiveContainer/blob/main/LiveContainerSwiftUI/Views/LCAltStoreSourcesView.swift)
 
-原「Laincat 工具箱」总源仍同步更新。已订阅总源的用户可以继续使用原地址，也可以换成两份分类源，避免重复显示应用。[CNB 总源](https://cnb.cool/laincat/AltStore/-/git/raw/main/apps.json) · [GitHub 总源](https://github.com/laincat/AltStore/releases/download/latest/apps.json)
+原「Laincat 工具箱」总源仍同步更新。已订阅总源的用户可以继续使用原地址，也可以换成三份分类源，避免重复显示应用。[CNB 总源](https://cnb.cool/laincat/AltStore/-/git/raw/main/apps.json) · [GitHub 总源](https://github.com/laincat/AltStore/releases/download/latest/apps.json)
 
 ## 想收录应用？
 

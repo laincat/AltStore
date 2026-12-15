@@ -11,7 +11,7 @@
   Bundle ID 必须像 Bundle ID；仓库地址或可用 IPA 资产缺失时只评论 + 打
   `待补充信息`，issue 保持 open，工作树一个字节都不动。
 * **门禁不看结果、只看退出码**：build_source --refresh → verify_source →
-  split_sources → render_docs → 三份订阅各跑 simulate_client → 单测 →
+  split_sources → render_docs → 总源和三个分类源各跑 simulate_client → 单测 →
   compileall → git diff --check。任何一步非 0 就 `git checkout -- .` 回滚，
   评论失败摘要（凭据已抹掉），打 `自动收录失败`，issue 保持 open。
 * **不重复收录**：repo 已在目录里就只评论「已收录 + 订阅链接」并关闭。
@@ -54,8 +54,15 @@ LABELS = {
 }
 
 SUB_ACG = "https://github.com/laincat/AltStore/releases/download/latest/apps-acg.json"
+SUB_GAMES = "https://github.com/laincat/AltStore/releases/download/latest/apps-games.json"
 SUB_OTHER = "https://github.com/laincat/AltStore/releases/download/latest/apps-other.json"
 SUB_ALL = "https://github.com/laincat/AltStore/releases/download/latest/apps.json"
+SUBSCRIPTIONS = {
+    "apps-acg.json": SUB_ACG,
+    "apps-games.json": SUB_GAMES,
+    "apps-other.json": SUB_OTHER,
+    "apps.json": SUB_ALL,
+}
 
 OWNER_REPO_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?/[A-Za-z0-9_.-]{1,100}$")
 BUNDLE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]*(?:\.[A-Za-z0-9-]+)+$")
@@ -67,7 +74,7 @@ CATEGORY_ALIASES = {
     "插画": "books", "绘图": "books", "图片": "books", "图源": "books",
     "entertainment": "entertainment", "影音": "entertainment", "影视": "entertainment",
     "视频": "entertainment", "音乐": "entertainment", "娱乐": "entertainment", "社交": "entertainment",
-    "games": "games", "游戏": "games", "模拟器": "games",
+    "games": "games", "游戏": "games", "模拟器": "games", "游戏启动器": "games",
     "utilities": "utilities", "工具": "utilities", "实用工具": "utilities", "系统": "utilities",
 }
 CATEGORY_SUBTITLE = {
@@ -284,14 +291,14 @@ def build_request(fields: dict, body: str, acg_names=None) -> Request:
 
     raw_category = (fields.get("category") or "").strip()
     if not raw_category:
-        req.missing.append("分类（漫画 / 影音 / 游戏 / 工具）")
+        req.missing.append("分类（漫画 / 影音 / 音乐 / 游戏 / 模拟器 / 工具）")
     else:
         mapped = CATEGORY_ALIASES.get(norm_key(raw_category))
         if mapped:
             req.category = mapped
         else:
             # 分类决定进哪份订阅，猜错比报错更贵，所以按「待补充信息」处理
-            req.missing.append("分类（%r 无法识别，请写 漫画 / 影音 / 游戏 / 工具）" % raw_category)
+            req.missing.append("分类（%r 无法识别，请写 漫画 / 影音 / 音乐 / 游戏 / 模拟器 / 工具）" % raw_category)
 
     if fields.get("subtitle"):
         req.subtitle = clean_value(fields["subtitle"])[:40]
@@ -301,7 +308,10 @@ def build_request(fields: dict, body: str, acg_names=None) -> Request:
         req.missing.append("简介（会写进源里的应用描述）")
 
     text = (body or "").casefold()
-    req.acg = ("apps-acg" in text) or req.category == "games" or (req.name in acg_names)
+    req.acg = req.category != "games" and (
+        "apps-acg" in text or norm_key(raw_category) in {"漫画", "小说", "影音", "影视", "视频", "音乐"}
+        or req.name in acg_names
+    )
     return req
 
 
@@ -382,8 +392,8 @@ def acg_names(root: Path = ROOT) -> set:
 def published_app(root: Path, repo: str):
     """从生成的 apps.json 里按 repo 找到 app 与它所在的订阅文件。"""
     needle = "https://github.com/%s/" % repo.casefold()
-    # 先看两份分类源，再退回总源：注释里要写清「在哪个订阅里」
-    for filename in ("apps-acg.json", "apps-other.json", "apps.json"):
+    # 先看分类源，再退回总源，确保评论链接指向实际收录的订阅。
+    for filename in SUBSCRIPTIONS:
         path = root / filename
         if not path.exists():
             continue
@@ -398,10 +408,10 @@ def published_app(root: Path, repo: str):
     return None, None
 
 
-def subscription_for(root: Path, name: str) -> tuple:
-    if name in acg_names(root):
-        return "apps-acg.json（ACG 与视频）", SUB_ACG
-    return "apps-other.json（其他应用）", SUB_OTHER
+def requested_source(req: Request) -> str:
+    if req.category == "games":
+        return "apps-games.json"
+    return "apps-acg.json" if req.acg else "apps-other.json"
 
 
 # ---------------------------------------------------------------- 生成条目
@@ -496,7 +506,7 @@ def gates(root: Path) -> list:
         ("split_sources", [py, "tools/split_sources.py"]),
         ("render_docs", [py, "tools/render_docs.py"]),
     ]
-    for source in ("apps.json", "apps-acg.json", "apps-other.json"):
+    for source in SUBSCRIPTIONS:
         steps.append(("simulate_client %s" % source,
                       [py, "tools/simulate_client.py", source, "--client", "both"]))
     steps += [
@@ -553,7 +563,7 @@ def rollback(root: Path, before_untracked: set) -> None:
 
 # 只提交这几条流水线产物与配置，别的未跟踪文件一律不碰
 TRACKED_OUTPUTS = (
-    "apps.json", "apps-acg.json", "apps-other.json", "README.md",
+    *SUBSCRIPTIONS, "README.md",
     "docs/Changelog.md", "docs/nightly.md",
     "tools/apps_upstream.py", "tools/split_sources.py",
     "cache/releases.json", "cache/probes.json", "cache/icons.json",
@@ -921,7 +931,8 @@ def run(issue_number, body, *, root=ROOT, dry_run=False, do_push=False, api=None
     if existing and not force_new:
         app, source_file = published_app(root, req.repo)
         name = app.get("name") if app else existing[0]
-        sub_file, sub_url = subscription_for(root, name)
+        sub_file = source_file or requested_source(req)
+        sub_url = SUBSCRIPTIONS[sub_file]
         print("已在目录里：%s（%s，%s）" % (name, existing[1], sub_url))
         if dry_run:
             print("\n--- 计划：只评论「已收录」+ 关闭，不写任何文件 ---")
@@ -1047,8 +1058,8 @@ def run(issue_number, body, *, root=ROOT, dry_run=False, do_push=False, api=None
     app, source_file = published_app(root, req.repo)
     if app is None:
         app = {"name": req.name, "bundleIdentifier": req.bundle, "versions": []}
-        source_file = "apps-acg.json" if req.acg else "apps-other.json"
-    _, sub = subscription_for(root, app.get("name") or req.name)
+        source_file = requested_source(req)
+    sub = SUBSCRIPTIONS[source_file]
     if notify:
         notify.comment(issue_number, success_comment(req, app, source_file, sub, sha, repo_full,
                                                      issue_number))

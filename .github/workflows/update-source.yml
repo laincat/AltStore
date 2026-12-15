@@ -165,7 +165,7 @@ jobs:
           # 同一份 apps.json，两边读的字段完全不同：
           #   SideStore / AltStore → releaseChannels 里的轨道（beta 要用户手动开开关）
           #   LiveContainer        → 只读扁平 versions，且只取 [0]，没有开关也没有版本选择器
-          for source in apps.json apps-acg.json apps-other.json; do
+          for source in apps.json apps-acg.json apps-games.json apps-other.json; do
             python tools/simulate_client.py "$source" --client both
           done
 
@@ -178,7 +178,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add apps.json apps-acg.json apps-other.json cache/*.json README.md docs/Changelog.md docs/nightly.md
+          git add apps.json apps-acg.json apps-games.json apps-other.json cache/*.json README.md docs/Changelog.md docs/nightly.md
           if git diff --cached --quiet; then
             # 显式记一行「源有多陈旧」：本轮生成结果与上次发布一致时，唯一还能
             # 说明健康度的就是时间。2026-12-07 那次事故里，源一直停在 19:10 的
@@ -240,10 +240,11 @@ jobs:
           #
           # 首次（release 还不存在）即使内容一致也要建一次，否则用户会以为没生效。
           cat > /tmp/release-notes.md <<'EOF'
-          固定 tag `latest` 提供三份订阅：
+          固定 tag `latest` 提供总源和三份分类订阅：
 
-          - [ACG 与视频](https://github.com/laincat/AltStore/releases/download/latest/apps-acg.json)
-          - [其他应用](https://github.com/laincat/AltStore/releases/download/latest/apps-other.json)
+          - [ACG、影视与音乐](https://github.com/laincat/AltStore/releases/download/latest/apps-acg.json)
+          - [游戏与模拟器](https://github.com/laincat/AltStore/releases/download/latest/apps-games.json)
+          - [工具与其他](https://github.com/laincat/AltStore/releases/download/latest/apps-other.json)
           - [全部应用](https://github.com/laincat/AltStore/releases/download/latest/apps.json)
           EOF
 
@@ -253,7 +254,7 @@ jobs:
               gh release edit "$TAG" --notes-file /tmp/release-notes.md
             fi
           }
-          files=(apps.json apps-acg.json apps-other.json)
+          files=(apps.json apps-acg.json apps-games.json apps-other.json)
           changed=()
           if [ "$exists" = "true" ]; then
             assets=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" --jq '.assets')
@@ -314,7 +315,7 @@ jobs:
           git -c credential.helper= -c credential.helper="$CRED" \
               clone -q "https://cnb.cool/${CNB_REPO}.git" /tmp/cnb-mirror
 
-          cp apps.json apps-acg.json apps-other.json /tmp/cnb-mirror/
+          cp apps.json apps-acg.json apps-games.json apps-other.json /tmp/cnb-mirror/
           mkdir -p /tmp/cnb-mirror/cache /tmp/cnb-mirror/tools
           cp cache/*.json  /tmp/cnb-mirror/cache/
           cp tools/*.py    /tmp/cnb-mirror/tools/
@@ -343,7 +344,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "$CNB_TOKEN" ]; then echo "CNB release mirror not configured"; exit 0; fi
-          python tools/publish_cnb_release.py --files apps.json apps-acg.json apps-other.json --tag latest --ttl 0
+          python tools/publish_cnb_release.py --files apps.json apps-acg.json apps-games.json apps-other.json --tag latest --ttl 0
 
       # 只看「上游有没有新版」是看不出停摆的：cron 是抽奖（2026-12-08 实测 24 小时
       # 只跑出 4 次 schedule，最长空档 14.4 小时），真正每 5 分钟推一轮的是 Worker，

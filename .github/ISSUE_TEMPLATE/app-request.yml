@@ -69,11 +69,14 @@ body:
     id: category
     attributes:
       label: 分类
-      description: 必填。决定它进哪份订阅（ACG 与视频 / 其他应用）以及源里的分组；正文提到 apps-acg.json 时一定进 ACG 源
+      description: 必填。漫画、影音和音乐进 ACG 源；游戏、模拟器和游戏启动器进游戏源；工具进其他源。
       options:
         - 漫画
         - 影音
+        - 音乐
         - 游戏
+        - 模拟器
+        - 游戏启动器
         - 工具
     validations:
       required: true

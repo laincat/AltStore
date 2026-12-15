@@ -1,9 +1,9 @@
 {
-  "name": "Laincat 工具箱 · ACG 与视频",
+  "name": "Laincat 工具箱 · ACG、影视与音乐",
   "identifier": "com.acgtoolbox.source.acg",
   "iconURL": "https://github.com/laincat.png?size=512",
-  "subtitle": "ACG 与视频",
-  "description": "收录 52 款 iOS 应用，涵盖动画、漫画、轻小说、游戏、模拟器与视频应用。",
+  "subtitle": "ACG、影视与音乐",
+  "description": "收录 42 款 iOS 应用，涵盖动画、漫画、轻小说、影视与音乐应用。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -370,118 +370,6 @@
       "minOSVersion": "16.0"
     },
     {
-      "name": "ARMSX2 Nightly",
-      "bundleIdentifier": "com.armsx2.ios.nightly",
-      "developerName": "ARMSX2",
-      "subtitle": "PlayStation 2 模拟器（每日构建）",
-      "localizedDescription": "PlayStation 2 模拟器的 iOS 每日构建版。上游仅发布预览构建，版本可能变化或不稳定；未签名安装包来自上游 GitHub Release。\n\n开源协议：GPL-3.0　·　项目主页：https://github.com/ARMSX2/ARMSX2",
-      "iconURL": "https://github.com/ARMSX2.png?size=460",
-      "tintColor": "#D95F59",
-      "category": "games",
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {}
-      },
-      "releaseChannels": [
-        {
-          "track": "stable",
-          "releases": [
-            {
-              "version": "2.6.1-nightly.20261214.0451",
-              "date": "2026-12-14",
-              "publishedAt": "2026-12-14T05:14:54Z",
-              "buildVersion": "261",
-              "buildNumber": "261",
-              "localizedDescription": "🧪 预发布 nightly-20261214（2026-12-14）\n\nAutomated nightly build for community testing (unsigned).\n\nEvery download is named ARMSX2-nightly-DATE-COMMIT-PLATFORM, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARM…",
-              "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261214/ARMSX2-nightly-20261214-2eb73a3455-iOS-arm64.ipa",
-              "size": 42483616,
-              "minOSVersion": "17.4",
-              "releaseTag": "nightly-20261214",
-              "source": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261214",
-              "buildDate": "2026-12-14"
-            }
-          ]
-        }
-      ],
-      "versions": [
-        {
-          "version": "2.6.1-nightly.20261214.0451",
-          "date": "2026-12-14",
-          "publishedAt": "2026-12-14T05:14:54Z",
-          "buildVersion": "261",
-          "buildNumber": "261",
-          "localizedDescription": "🧪 预发布 nightly-20261214（2026-12-14）\n\nAutomated nightly build for community testing (unsigned).\n\nEvery download is named ARMSX2-nightly-DATE-COMMIT-PLATFORM, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARM…",
-          "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261214/ARMSX2-nightly-20261214-2eb73a3455-iOS-arm64.ipa",
-          "size": 42483616,
-          "minOSVersion": "17.4",
-          "releaseTag": "nightly-20261214",
-          "source": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261214",
-          "buildDate": "2026-12-14"
-        }
-      ],
-      "version": "2.6.1-nightly.20261214.0451",
-      "versionDate": "2026-12-14",
-      "versionDescription": "🧪 预发布 nightly-20261214（2026-12-14）\n\nAutomated nightly build for community testing (unsigned).\n\nEvery download is named ARMSX2-nightly-DATE-COMMIT-PLATFORM, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARM…",
-      "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261214/ARMSX2-nightly-20261214-2eb73a3455-iOS-arm64.ipa",
-      "size": 42483616,
-      "minOSVersion": "17.4"
-    },
-    {
-      "name": "ARMSX3",
-      "bundleIdentifier": "com.armsx3.ARMSX3",
-      "developerName": "ARMSX2",
-      "subtitle": "PlayStation 3 模拟器（iOS 预览版）",
-      "localizedDescription": "基于 RPCS3 的 PlayStation 3 模拟器 iOS 移植版，需 A14 或更新芯片、iOS 17.4 及以上。运行游戏还需要开启 JIT（应用自带启用器，需配对文件或 StikDebug），以及自行准备 PS3 系统软件与游戏镜像，两者均不随包提供。\n\n上游只发布 ad hoc 签名的 iOS 预览构建，用 AltStore / SideStore 重签可保留其 entitlements；当成完全未签名的包处理会丢失权限并在启动时退出。0.0.2 起包名改为 com.armsx3.ARMSX3，旧版存档与设置不会自动迁移，升级前请在旧版内使用「备份与恢复」导出。\n\n开源协议：GPL-2.0　·　项目主页：https://github.com/ARMSX2/ARMSX3",
-      "iconURL": "https://raw.githubusercontent.com/ARMSX2/ARMSX3/ios-0.0.5/ios/app/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
-      "tintColor": "#0EA5A4",
-      "category": "games",
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {}
-      },
-      "releaseChannels": [
-        {
-          "track": "stable",
-          "releases": [
-            {
-              "version": "0.0.5",
-              "date": "2026-12-01",
-              "publishedAt": "2026-12-01T19:09:36Z",
-              "buildVersion": "13",
-              "buildNumber": "13",
-              "localizedDescription": "First boot and memory\r\n\r\nGames with more than one executable boot sooner. The first boot used to compile every executable on the disc, such as a multiplayer or Zombies build, before the game showed anything. Now the boot compiles only the executable being started, along with the game's libraries as before, and each of the others compiles the first time the game starts it. With two compile threads on a Mac, Call of Duty: Black Ops reached its first frame in 125 s instead of 335 s, Black Ops II in 147 s instead of 273 s and Ghosts in 98 s instead of 186 s.\r\n\r\nThe first multiplayer start takes longer. The time those executables took moves to the first time you start them. On a fresh cache, star…",
-              "downloadURL": "https://github.com/ARMSX2/ARMSX3/releases/download/ios-0.0.5/ARMSX3-0.0.5.ipa",
-              "size": 49793978,
-              "minOSVersion": "17.4",
-              "releaseTag": "ios-0.0.5",
-              "source": "https://github.com/ARMSX2/ARMSX3/releases/tag/ios-0.0.5"
-            }
-          ]
-        }
-      ],
-      "versions": [
-        {
-          "version": "0.0.5",
-          "date": "2026-12-01",
-          "publishedAt": "2026-12-01T19:09:36Z",
-          "buildVersion": "13",
-          "buildNumber": "13",
-          "localizedDescription": "First boot and memory\r\n\r\nGames with more than one executable boot sooner. The first boot used to compile every executable on the disc, such as a multiplayer or Zombies build, before the game showed anything. Now the boot compiles only the executable being started, along with the game's libraries as before, and each of the others compiles the first time the game starts it. With two compile threads on a Mac, Call of Duty: Black Ops reached its first frame in 125 s instead of 335 s, Black Ops II in 147 s instead of 273 s and Ghosts in 98 s instead of 186 s.\r\n\r\nThe first multiplayer start takes longer. The time those executables took moves to the first time you start them. On a fresh cache, star…",
-          "downloadURL": "https://github.com/ARMSX2/ARMSX3/releases/download/ios-0.0.5/ARMSX3-0.0.5.ipa",
-          "size": 49793978,
-          "minOSVersion": "17.4",
-          "releaseTag": "ios-0.0.5",
-          "source": "https://github.com/ARMSX2/ARMSX3/releases/tag/ios-0.0.5"
-        }
-      ],
-      "version": "0.0.5",
-      "versionDate": "2026-12-01",
-      "versionDescription": "First boot and memory\r\n\r\nGames with more than one executable boot sooner. The first boot used to compile every executable on the disc, such as a multiplayer or Zombies build, before the game showed anything. Now the boot compiles only the executable being started, along with the game's libraries as before, and each of the others compiles the first time the game starts it. With two compile threads on a Mac, Call of Duty: Black Ops reached its first frame in 125 s instead of 335 s, Black Ops II in 147 s instead of 273 s and Ghosts in 98 s instead of 186 s.\r\n\r\nThe first multiplayer start takes longer. The time those executables took moves to the first time you start them. On a fresh cache, star…",
-      "downloadURL": "https://github.com/ARMSX2/ARMSX3/releases/download/ios-0.0.5/ARMSX3-0.0.5.ipa",
-      "size": 49793978,
-      "minOSVersion": "17.4"
-    },
-    {
       "name": "AvPlay",
       "bundleIdentifier": "com.javdb.avplay2",
       "developerName": "anonymousjav",
@@ -535,68 +423,6 @@
       "downloadURL": "https://dl.javrocket.top/v2.3.2/AvPlay-2.3.2.ipa",
       "size": 23318678,
       "minOSVersion": "15.3"
-    },
-    {
-      "name": "BCD",
-      "bundleIdentifier": "com.thebcd69.bcd",
-      "developerName": "thebcd69",
-      "subtitle": "影音娱乐 · 上游 thebcd69",
-      "localizedDescription": "A fast, controller-friendly launcher with Steam, GOG and Epic Games built in\n\n上游项目：https://github.com/thebcd69/bcd-games\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
-      "iconURL": "https://raw.githubusercontent.com/thebcd69/bcd-games/main/assets/readme/icon.png",
-      "tintColor": "#32D2CD",
-      "category": "entertainment",
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {}
-      },
-      "releaseChannels": [
-        {
-          "track": "stable",
-          "releases": [
-            {
-              "version": "0.1.1012",
-              "date": "2026-12-14",
-              "publishedAt": "2026-12-14T12:09:20Z",
-              "buildVersion": "1012",
-              "buildNumber": "1012",
-              "localizedDescription": "BCD 0.1.1012 (Beta)\n⚠️ IMPORTANT: Read Before Downloading — LocalDevVPN Users Do NOT Need This Update\n\nThis release is ONLY for users who do not have access to LocalDevVPN (following its removal from the App Store) and need the new opt-in WireGuard loopback alternative.\n\n- There are NO game fixes, engine changes, or performance improvements in 0.1.1012 compared to 0.1.1009.\n- If you already have LocalDevVPN installed and working, you do NOT need to download or install this update — stay on 0.1.1009.\n- LocalDevVPN remains the #1 recommended method and continues to work exactly as before.\n\n---\n\nBCD 0.1.1012 adds an opt-in built-in WireGuard loopback JIT option for both Built-in StikJIT and Sti…",
-              "downloadURL": "https://github.com/thebcd69/bcd-games/releases/download/v0.1.1012/BCD.ipa",
-              "size": 240217760,
-              "minOSVersion": "18.0",
-              "releaseTag": "v0.1.1012",
-              "source": "https://github.com/thebcd69/bcd-games/releases/tag/v0.1.1012"
-            }
-          ]
-        }
-      ],
-      "versions": [
-        {
-          "version": "0.1.1012",
-          "date": "2026-12-14",
-          "publishedAt": "2026-12-14T12:09:20Z",
-          "buildVersion": "1012",
-          "buildNumber": "1012",
-          "localizedDescription": "BCD 0.1.1012 (Beta)\n⚠️ IMPORTANT: Read Before Downloading — LocalDevVPN Users Do NOT Need This Update\n\nThis release is ONLY for users who do not have access to LocalDevVPN (following its removal from the App Store) and need the new opt-in WireGuard loopback alternative.\n\n- There are NO game fixes, engine changes, or performance improvements in 0.1.1012 compared to 0.1.1009.\n- If you already have LocalDevVPN installed and working, you do NOT need to download or install this update — stay on 0.1.1009.\n- LocalDevVPN remains the #1 recommended method and continues to work exactly as before.\n\n---\n\nBCD 0.1.1012 adds an opt-in built-in WireGuard loopback JIT option for both Built-in StikJIT and Sti…",
-          "downloadURL": "https://github.com/thebcd69/bcd-games/releases/download/v0.1.1012/BCD.ipa",
-          "size": 240217760,
-          "minOSVersion": "18.0",
-          "releaseTag": "v0.1.1012",
-          "source": "https://github.com/thebcd69/bcd-games/releases/tag/v0.1.1012"
-        }
-      ],
-      "version": "0.1.1012",
-      "versionDate": "2026-12-14",
-      "versionDescription": "BCD 0.1.1012 (Beta)\n⚠️ IMPORTANT: Read Before Downloading — LocalDevVPN Users Do NOT Need This Update\n\nThis release is ONLY for users who do not have access to LocalDevVPN (following its removal from the App Store) and need the new opt-in WireGuard loopback alternative.\n\n- There are NO game fixes, engine changes, or performance improvements in 0.1.1012 compared to 0.1.1009.\n- If you already have LocalDevVPN installed and working, you do NOT need to download or install this update — stay on 0.1.1009.\n- LocalDevVPN remains the #1 recommended method and continues to work exactly as before.\n\n---\n\nBCD 0.1.1012 adds an opt-in built-in WireGuard loopback JIT option for both Built-in StikJIT and Sti…",
-      "downloadURL": "https://github.com/thebcd69/bcd-games/releases/download/v0.1.1012/BCD.ipa",
-      "size": 240217760,
-      "minOSVersion": "18.0",
-      "screenshots": [
-        "https://raw.githubusercontent.com/thebcd69/bcd-games/main/assets/readme/4937d84c7571.jpg",
-        "https://raw.githubusercontent.com/thebcd69/bcd-games/main/assets/readme/4be504c431c8.jpg",
-        "https://raw.githubusercontent.com/thebcd69/bcd-games/main/assets/readme/908d936c7497.jpg"
-      ],
-      "installNotes": "需 JIT。免费 Apple ID 同时只能保持 3 个侧载 App；上游给出的组合是 LiveContainer + StikDebug 提供 JIT + GetMoreRam 提供 Increased Memory Limit entitlement，再把 BCD 放进 LiveContainer 运行。",
-      "installNotesSource": "https://github.com/thebcd69/bcd-games"
     },
     {
       "name": "Breeze",
@@ -709,122 +535,6 @@
       "minOSVersion": "15.0",
       "installNotes": "由收录请求 #18 自动添加。Bundle ID com.cupo.x 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS 15.0，源里的真实值以 IPA 内 Info.plist 为准。",
       "installNotesSource": "https://github.com/kbykb/CupO-X"
-    },
-    {
-      "name": "DolphiniOS",
-      "bundleIdentifier": "me.oatmealdome.DolphiniOS-njb-patreon-beta",
-      "developerName": "OatmealDome",
-      "subtitle": "影音娱乐 · 上游 OatmealDome",
-      "localizedDescription": "DolphiniOS is a port of the Dolphin Emulator to iOS and iPadOS. For installation instructions and downloads, check our website\n\n上游项目：https://github.com/OatmealDome/dolphin-ios\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
-      "iconURL": "https://github.com/OatmealDome.png?size=460",
-      "tintColor": "#B33BCE",
-      "category": "entertainment",
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {}
-      },
-      "releaseChannels": [
-        {
-          "track": "stable",
-          "releases": [
-            {
-              "version": "5.0.0b6",
-              "date": "2026-06-20",
-              "publishedAt": "2026-06-20T07:01:54Z",
-              "buildVersion": "26",
-              "buildNumber": "26",
-              "localizedDescription": "🧪 预发布 5.0.0b6（2026-06-20）\n\n* Fixed JIT support on A13/A14/M1 devices running iOS 27 beta. (@CelloSerenity)\r\n* Fixed wrong app version number introduced in 5.0.0b5. (@CelloSerenity)\r\n\r\nThe next update will be sometime after the next official Dolphin release. It will include a core update.\r\n\r\nFull Changelog: https://github.com/OatmealDome/dolphin-ios/compare/v5.0.0b5...v5.0.0b6",
-              "downloadURL": "https://github.com/OatmealDome/dolphin-ios/releases/download/v5.0.0b6/Non-Jailbroken.ipa",
-              "size": 17963367,
-              "minOSVersion": "14.0",
-              "releaseTag": "v5.0.0b6",
-              "source": "https://github.com/OatmealDome/dolphin-ios/releases/tag/v5.0.0b6"
-            }
-          ]
-        }
-      ],
-      "versions": [
-        {
-          "version": "5.0.0b6",
-          "date": "2026-06-20",
-          "publishedAt": "2026-06-20T07:01:54Z",
-          "buildVersion": "26",
-          "buildNumber": "26",
-          "localizedDescription": "🧪 预发布 5.0.0b6（2026-06-20）\n\n* Fixed JIT support on A13/A14/M1 devices running iOS 27 beta. (@CelloSerenity)\r\n* Fixed wrong app version number introduced in 5.0.0b5. (@CelloSerenity)\r\n\r\nThe next update will be sometime after the next official Dolphin release. It will include a core update.\r\n\r\nFull Changelog: https://github.com/OatmealDome/dolphin-ios/compare/v5.0.0b5...v5.0.0b6",
-          "downloadURL": "https://github.com/OatmealDome/dolphin-ios/releases/download/v5.0.0b6/Non-Jailbroken.ipa",
-          "size": 17963367,
-          "minOSVersion": "14.0",
-          "releaseTag": "v5.0.0b6",
-          "source": "https://github.com/OatmealDome/dolphin-ios/releases/tag/v5.0.0b6"
-        }
-      ],
-      "version": "5.0.0b6",
-      "versionDate": "2026-06-20",
-      "versionDescription": "🧪 预发布 5.0.0b6（2026-06-20）\n\n* Fixed JIT support on A13/A14/M1 devices running iOS 27 beta. (@CelloSerenity)\r\n* Fixed wrong app version number introduced in 5.0.0b5. (@CelloSerenity)\r\n\r\nThe next update will be sometime after the next official Dolphin release. It will include a core update.\r\n\r\nFull Changelog: https://github.com/OatmealDome/dolphin-ios/compare/v5.0.0b5...v5.0.0b6",
-      "downloadURL": "https://github.com/OatmealDome/dolphin-ios/releases/download/v5.0.0b6/Non-Jailbroken.ipa",
-      "size": 17963367,
-      "minOSVersion": "14.0"
-    },
-    {
-      "name": "DukeX",
-      "bundleIdentifier": "com.mafty.dukex",
-      "developerName": "MaftyManicEMU",
-      "subtitle": "影音娱乐 · 上游 MaftyManicEMU",
-      "localizedDescription": "DukeX is an experimental iOS and macOS frontend for xemu\n\n上游项目：https://github.com/MaftyManicEMU/DukeX\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
-      "iconURL": "https://raw.githubusercontent.com/MaftyManicEMU/DukeX/master/altsource/assets/dukex-icon.png",
-      "tintColor": "#3A41CF",
-      "category": "entertainment",
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {}
-      },
-      "releaseChannels": [
-        {
-          "track": "stable",
-          "releases": [
-            {
-              "version": "1.0.2",
-              "date": "2026-06-30",
-              "publishedAt": "2026-06-30T12:21:27Z",
-              "buildVersion": "102",
-              "buildNumber": "102",
-              "localizedDescription": "DukeX v1.0.2 - Expanding the Xbox Experience\n\nDukeX v1.0.2 is our biggest step yet toward preserving the full original Xbox\nexperience, not just the games. This release introduces the first native macOS\nbuild, expands XB.Live integration, and brings richer community features to both\niOS and macOS.\nWhat's New\n\n- Native macOS release: DukeX is now available as a Mac Catalyst desktop build\n  packaged with a nested Xemu fork, pairing desktop Xemu compatibility with the\n  DukeX interface.\n- XB.Live Rich Presence and playtime tracking: friends can see what you are\n  playing while DukeX tracks supported playtime sessions.\n- XB.Live messaging: threaded conversations, friend messaging, unread\n  indic…",
-              "downloadURL": "https://github.com/MaftyManicEMU/DukeX/releases/download/v1.0.2/DukeX.v1.0.2.ipa",
-              "size": 20345841,
-              "minOSVersion": "16.0",
-              "releaseTag": "v1.0.2",
-              "source": "https://github.com/MaftyManicEMU/DukeX/releases/tag/v1.0.2"
-            }
-          ]
-        }
-      ],
-      "versions": [
-        {
-          "version": "1.0.2",
-          "date": "2026-06-30",
-          "publishedAt": "2026-06-30T12:21:27Z",
-          "buildVersion": "102",
-          "buildNumber": "102",
-          "localizedDescription": "DukeX v1.0.2 - Expanding the Xbox Experience\n\nDukeX v1.0.2 is our biggest step yet toward preserving the full original Xbox\nexperience, not just the games. This release introduces the first native macOS\nbuild, expands XB.Live integration, and brings richer community features to both\niOS and macOS.\nWhat's New\n\n- Native macOS release: DukeX is now available as a Mac Catalyst desktop build\n  packaged with a nested Xemu fork, pairing desktop Xemu compatibility with the\n  DukeX interface.\n- XB.Live Rich Presence and playtime tracking: friends can see what you are\n  playing while DukeX tracks supported playtime sessions.\n- XB.Live messaging: threaded conversations, friend messaging, unread\n  indic…",
-          "downloadURL": "https://github.com/MaftyManicEMU/DukeX/releases/download/v1.0.2/DukeX.v1.0.2.ipa",
-          "size": 20345841,
-          "minOSVersion": "16.0",
-          "releaseTag": "v1.0.2",
-          "source": "https://github.com/MaftyManicEMU/DukeX/releases/tag/v1.0.2"
-        }
-      ],
-      "version": "1.0.2",
-      "versionDate": "2026-06-30",
-      "versionDescription": "DukeX v1.0.2 - Expanding the Xbox Experience\n\nDukeX v1.0.2 is our biggest step yet toward preserving the full original Xbox\nexperience, not just the games. This release introduces the first native macOS\nbuild, expands XB.Live integration, and brings richer community features to both\niOS and macOS.\nWhat's New\n\n- Native macOS release: DukeX is now available as a Mac Catalyst desktop build\n  packaged with a nested Xemu fork, pairing desktop Xemu compatibility with the\n  DukeX interface.\n- XB.Live Rich Presence and playtime tracking: friends can see what you are\n  playing while DukeX tracks supported playtime sessions.\n- XB.Live messaging: threaded conversations, friend messaging, unread\n  indic…",
-      "downloadURL": "https://github.com/MaftyManicEMU/DukeX/releases/download/v1.0.2/DukeX.v1.0.2.ipa",
-      "size": 20345841,
-      "minOSVersion": "16.0",
-      "screenshots": [
-        "https://raw.githubusercontent.com/MaftyManicEMU/DukeX/master/altsource/assets/carousel-screenshots.png",
-        "https://raw.githubusercontent.com/MaftyManicEMU/DukeX/master/altsource/assets/landscape-screenshots.png"
-      ],
-      "installNotes": "xemu 前端，TCG 带 version-aware JIT；iOS 26+ 走 StikDebug 的 Universal.js JIT 交接。上游说明不含 Xbox 系统文件与游戏镜像，兼容性与性能依设备/iOS 版本而异。",
-      "installNotesSource": "https://github.com/MaftyManicEMU/DukeX"
     },
     {
       "name": "EhPanda",
@@ -1018,63 +728,6 @@
       "minOSVersion": "15.0"
     },
     {
-      "name": "iDeck",
-      "bundleIdentifier": "com.kuschqin.madeira.steamui",
-      "developerName": "kuscholar",
-      "subtitle": "影音娱乐 · 上游 kuscholar",
-      "localizedDescription": "iDeck brings Valve's real Steam client in Big Picture to your iPhone and iPad,\n\n上游项目：https://github.com/kuscholar/iDeck\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
-      "iconURL": "https://raw.githubusercontent.com/kuscholar/iDeck/main/docs/assets/ideck/icon.png",
-      "tintColor": "#945ACE",
-      "category": "entertainment",
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {}
-      },
-      "releaseChannels": [
-        {
-          "track": "stable",
-          "releases": [
-            {
-              "version": "0.1.3",
-              "date": "2026-11-06",
-              "publishedAt": "2026-11-06T05:45:57Z",
-              "buildVersion": "145",
-              "buildNumber": "145",
-              "localizedDescription": "🧪 预发布 0.1.3-alpha.6（2026-11-06）\n\nSteam64 setup, one step at a time\n\nExperimental prerelease · Build145 · Known issue: Steam can freeze after the third game exit. This update improves setup; it does not fix that stability issue.\nWhat’s new\n\n- Install Steam64 in the launcher: downloads the matched Steam/browser packages from Valve over HTTPS, verifies sizes/SHA-256 and installs with rollback. Cancel/retry, Verify/Repair and Return to previous environment are available.\n- Four clear actions: Install Steam → Connect LocalDevVPN → Pair this device → Enable JIT. Runtime preparation is automatic, signing/address checks remain mandatory, completed steps are checked/skipped and the view follows the next action.\n- Pair in iDeck: star…",
-              "downloadURL": "https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.6/iDeck-0.1.3-alpha.6-build145.ipa",
-              "size": 173835258,
-              "minOSVersion": "26.0",
-              "releaseTag": "v0.1.3-alpha.6",
-              "source": "https://github.com/kuscholar/iDeck/releases/tag/v0.1.3-alpha.6"
-            }
-          ]
-        }
-      ],
-      "versions": [
-        {
-          "version": "0.1.3",
-          "date": "2026-11-06",
-          "publishedAt": "2026-11-06T05:45:57Z",
-          "buildVersion": "145",
-          "buildNumber": "145",
-          "localizedDescription": "🧪 预发布 0.1.3-alpha.6（2026-11-06）\n\nSteam64 setup, one step at a time\n\nExperimental prerelease · Build145 · Known issue: Steam can freeze after the third game exit. This update improves setup; it does not fix that stability issue.\nWhat’s new\n\n- Install Steam64 in the launcher: downloads the matched Steam/browser packages from Valve over HTTPS, verifies sizes/SHA-256 and installs with rollback. Cancel/retry, Verify/Repair and Return to previous environment are available.\n- Four clear actions: Install Steam → Connect LocalDevVPN → Pair this device → Enable JIT. Runtime preparation is automatic, signing/address checks remain mandatory, completed steps are checked/skipped and the view follows the next action.\n- Pair in iDeck: star…",
-          "downloadURL": "https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.6/iDeck-0.1.3-alpha.6-build145.ipa",
-          "size": 173835258,
-          "minOSVersion": "26.0",
-          "releaseTag": "v0.1.3-alpha.6",
-          "source": "https://github.com/kuscholar/iDeck/releases/tag/v0.1.3-alpha.6"
-        }
-      ],
-      "version": "0.1.3",
-      "versionDate": "2026-11-06",
-      "versionDescription": "🧪 预发布 0.1.3-alpha.6（2026-11-06）\n\nSteam64 setup, one step at a time\n\nExperimental prerelease · Build145 · Known issue: Steam can freeze after the third game exit. This update improves setup; it does not fix that stability issue.\nWhat’s new\n\n- Install Steam64 in the launcher: downloads the matched Steam/browser packages from Valve over HTTPS, verifies sizes/SHA-256 and installs with rollback. Cancel/retry, Verify/Repair and Return to previous environment are available.\n- Four clear actions: Install Steam → Connect LocalDevVPN → Pair this device → Enable JIT. Runtime preparation is automatic, signing/address checks remain mandatory, completed steps are checked/skipped and the view follows the next action.\n- Pair in iDeck: star…",
-      "downloadURL": "https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.6/iDeck-0.1.3-alpha.6-build145.ipa",
-      "size": 173835258,
-      "minOSVersion": "26.0",
-      "installNotes": "把 Steam Big Picture 带到 iOS，需 JIT 且签名要保留 development debugging 权限 （get-task-allow）；上游强调「签名本身不会启用 JIT」，还需 StikDebug 之类的调试器附加。",
-      "installNotesSource": "https://github.com/kuscholar/iDeck"
-    },
-    {
       "name": "INSAV",
       "bundleIdentifier": "com.ios151.insav",
       "developerName": "ios151",
@@ -1128,63 +781,6 @@
       "downloadURL": "https://github.com/ios151/Insav-releases/releases/download/v1.3.2-7/Insav-unsigned.ipa",
       "size": 1641977,
       "minOSVersion": "16.0"
-    },
-    {
-      "name": "Iridium",
-      "bundleIdentifier": "software.iridium",
-      "developerName": "intraducine",
-      "subtitle": "影音娱乐 · 上游 intraducine",
-      "localizedDescription": "Play Windows and console games on iPhone and iPad. Import games you own into one\n\n上游项目：https://github.com/intraducine/iridium\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
-      "iconURL": "https://raw.githubusercontent.com/intraducine/iridium/main/iridium-fex-ios/Source/Tools/FEXConfig/icon.png",
-      "tintColor": "#6F44D5",
-      "category": "entertainment",
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {}
-      },
-      "releaseChannels": [
-        {
-          "track": "stable",
-          "releases": [
-            {
-              "version": "0.2.0",
-              "date": "2026-10-04",
-              "publishedAt": "2026-10-04T02:20:31Z",
-              "buildVersion": "115.1",
-              "buildNumber": "115.1",
-              "localizedDescription": "Iridium 0.2.0\n\nDownload your Steam games directly in Iridium, manage repairs and updates, and try the updated Windows runtime. Game support remains experimental.\nDownload\n\nDownload Iridium (.ipa)\n\nRequires iOS or iPadOS 18+, JIT, and games you own. You only need the IPA to install; supply your own game files or download owned games from Steam.\nInstall\n\n1. Sign and install the IPA and helper with a compatible sideloading tool, or import it into LiveContainer using its supported JIT setup.\n2. Open Iridium and configure JIT in Launch Support.\n3. Open Downloads → Steam to sign in and queue a game, or use Add Game to import a game folder. Choose its executable, add it to your library, then press…",
-              "downloadURL": "https://github.com/intraducine/iridium/releases/download/v0.2.0/Iridium-unsigned.ipa",
-              "size": 399916792,
-              "minOSVersion": "18.0",
-              "releaseTag": "v0.2.0",
-              "source": "https://github.com/intraducine/iridium/releases/tag/v0.2.0"
-            }
-          ]
-        }
-      ],
-      "versions": [
-        {
-          "version": "0.2.0",
-          "date": "2026-10-04",
-          "publishedAt": "2026-10-04T02:20:31Z",
-          "buildVersion": "115.1",
-          "buildNumber": "115.1",
-          "localizedDescription": "Iridium 0.2.0\n\nDownload your Steam games directly in Iridium, manage repairs and updates, and try the updated Windows runtime. Game support remains experimental.\nDownload\n\nDownload Iridium (.ipa)\n\nRequires iOS or iPadOS 18+, JIT, and games you own. You only need the IPA to install; supply your own game files or download owned games from Steam.\nInstall\n\n1. Sign and install the IPA and helper with a compatible sideloading tool, or import it into LiveContainer using its supported JIT setup.\n2. Open Iridium and configure JIT in Launch Support.\n3. Open Downloads → Steam to sign in and queue a game, or use Add Game to import a game folder. Choose its executable, add it to your library, then press…",
-          "downloadURL": "https://github.com/intraducine/iridium/releases/download/v0.2.0/Iridium-unsigned.ipa",
-          "size": 399916792,
-          "minOSVersion": "18.0",
-          "releaseTag": "v0.2.0",
-          "source": "https://github.com/intraducine/iridium/releases/tag/v0.2.0"
-        }
-      ],
-      "version": "0.2.0",
-      "versionDate": "2026-10-04",
-      "versionDescription": "Iridium 0.2.0\n\nDownload your Steam games directly in Iridium, manage repairs and updates, and try the updated Windows runtime. Game support remains experimental.\nDownload\n\nDownload Iridium (.ipa)\n\nRequires iOS or iPadOS 18+, JIT, and games you own. You only need the IPA to install; supply your own game files or download owned games from Steam.\nInstall\n\n1. Sign and install the IPA and helper with a compatible sideloading tool, or import it into LiveContainer using its supported JIT setup.\n2. Open Iridium and configure JIT in Launch Support.\n3. Open Downloads → Steam to sign in and queue a game, or use Add Game to import a game folder. Choose its executable, add it to your library, then press…",
-      "downloadURL": "https://github.com/intraducine/iridium/releases/download/v0.2.0/Iridium-unsigned.ipa",
-      "size": 399916792,
-      "minOSVersion": "18.0",
-      "installNotes": "Windows/主机游戏运行前端，部分游戏需按上游文档配置 JIT（仓库内有 builtin-stikjit 文档）。",
-      "installNotesSource": "https://github.com/intraducine/iridium"
     },
     {
       "name": "i短剧",
@@ -1359,6 +955,123 @@
       ]
     },
     {
+      "name": "KMusic",
+      "bundleIdentifier": "com.macxk.KMusic",
+      "developerName": "Mac-XK",
+      "subtitle": "影音娱乐 · 上游 Mac-XK",
+      "localizedDescription": "一款基于 SwiftUI 开发的多源音乐聚合播放器，支持 iOS/macOS 平台。\n\n上游项目：https://github.com/Mac-XK/KMusic\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/Mac-XK.png?size=460",
+      "tintColor": "#A2D142",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2.3.0",
+              "date": "2026-03-12",
+              "publishedAt": "2026-03-12T08:39:59Z",
+              "buildVersion": "22.2",
+              "buildNumber": "22.2",
+              "localizedDescription": "- 优化增加各种问题",
+              "downloadURL": "https://github.com/Mac-XK/KMusic/releases/download/%E6%AD%8C%E4%B8%80%E5%88%802.3.0/_2.3.0_22.2.ipa",
+              "size": 3836900,
+              "minOSVersion": "14.0",
+              "releaseTag": "歌一刀2.3.0",
+              "source": "https://github.com/Mac-XK/KMusic/releases/tag/歌一刀2.3.0"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "2.3.0",
+          "date": "2026-03-12",
+          "publishedAt": "2026-03-12T08:39:59Z",
+          "buildVersion": "22.2",
+          "buildNumber": "22.2",
+          "localizedDescription": "- 优化增加各种问题",
+          "downloadURL": "https://github.com/Mac-XK/KMusic/releases/download/%E6%AD%8C%E4%B8%80%E5%88%802.3.0/_2.3.0_22.2.ipa",
+          "size": 3836900,
+          "minOSVersion": "14.0",
+          "releaseTag": "歌一刀2.3.0",
+          "source": "https://github.com/Mac-XK/KMusic/releases/tag/歌一刀2.3.0"
+        }
+      ],
+      "version": "2.3.0",
+      "versionDate": "2026-03-12",
+      "versionDescription": "- 优化增加各种问题",
+      "downloadURL": "https://github.com/Mac-XK/KMusic/releases/download/%E6%AD%8C%E4%B8%80%E5%88%802.3.0/_2.3.0_22.2.ipa",
+      "size": 3836900,
+      "minOSVersion": "14.0"
+    },
+    {
+      "name": "Kumone",
+      "bundleIdentifier": "sb.moe.kumone-ios",
+      "developerName": "missuo",
+      "subtitle": "影音娱乐 · 上游 missuo",
+      "localizedDescription": "雲の音 — A native music player for macOS and iOS\n\n上游项目：https://github.com/missuo/kumone\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://raw.githubusercontent.com/missuo/kumone/main/AppIcon.icon/Assets/Background.png",
+      "tintColor": "#C253D5",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.4.2",
+              "date": "2026-12-12",
+              "publishedAt": "2026-12-12T09:20:32Z",
+              "buildVersion": "501",
+              "buildNumber": "501",
+              "localizedDescription": "Fixed\n\n- AutoMix: with smart transitions on, back-to-back tracks from the same album played in order hand over gapless instead of being crossfaded, so albums made to flow from one track into the next play as intended (#263).\n\n---\n修复\n\n- AutoMix：开着智能过渡时，同一张专辑里按顺序相邻的两首歌改为无缝衔接，不再交叉淡入，前后连成一体的专辑能按原样听完（#263）。",
+              "downloadURL": "https://github.com/missuo/kumone/releases/download/v0.4.2/Kumone-iOS-0.4.2.ipa",
+              "size": 4772249,
+              "minOSVersion": "16.0",
+              "releaseTag": "v0.4.2",
+              "source": "https://github.com/missuo/kumone/releases/tag/v0.4.2"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.4.2",
+          "date": "2026-12-12",
+          "publishedAt": "2026-12-12T09:20:32Z",
+          "buildVersion": "501",
+          "buildNumber": "501",
+          "localizedDescription": "Fixed\n\n- AutoMix: with smart transitions on, back-to-back tracks from the same album played in order hand over gapless instead of being crossfaded, so albums made to flow from one track into the next play as intended (#263).\n\n---\n修复\n\n- AutoMix：开着智能过渡时，同一张专辑里按顺序相邻的两首歌改为无缝衔接，不再交叉淡入，前后连成一体的专辑能按原样听完（#263）。",
+          "downloadURL": "https://github.com/missuo/kumone/releases/download/v0.4.2/Kumone-iOS-0.4.2.ipa",
+          "size": 4772249,
+          "minOSVersion": "16.0",
+          "releaseTag": "v0.4.2",
+          "source": "https://github.com/missuo/kumone/releases/tag/v0.4.2"
+        }
+      ],
+      "version": "0.4.2",
+      "versionDate": "2026-12-12",
+      "versionDescription": "Fixed\n\n- AutoMix: with smart transitions on, back-to-back tracks from the same album played in order hand over gapless instead of being crossfaded, so albums made to flow from one track into the next play as intended (#263).\n\n---\n修复\n\n- AutoMix：开着智能过渡时，同一张专辑里按顺序相邻的两首歌改为无缝衔接，不再交叉淡入，前后连成一体的专辑能按原样听完（#263）。",
+      "downloadURL": "https://github.com/missuo/kumone/releases/download/v0.4.2/Kumone-iOS-0.4.2.ipa",
+      "size": 4772249,
+      "minOSVersion": "16.0",
+      "screenshots": [
+        "https://raw.githubusercontent.com/missuo/kumone/main/docs/screenshot-daily.png",
+        "https://raw.githubusercontent.com/missuo/kumone/main/docs/screenshot-home.png",
+        "https://raw.githubusercontent.com/missuo/kumone/main/docs/screenshot-lyrics.png"
+      ],
+      "installNotes": "CarPlay 为可选功能，需 Apple 特批的 CarPlay audio entitlement，绝大多数账号拿不到；默认构建里该功能是关闭的。",
+      "installNotesSource": "https://github.com/missuo/kumone"
+    },
+    {
       "name": "LightNovelShelf",
       "bundleIdentifier": "app.lightnovel.shelf",
       "developerName": "LightNovelShelf",
@@ -1412,125 +1125,6 @@
       "downloadURL": "https://github.com/LightNovelShelf/Flutter/releases/download/v1.13.3/app-ios-unsigned.ipa",
       "size": 11911212,
       "minOSVersion": "15.0"
-    },
-    {
-      "name": "Madeira",
-      "bundleIdentifier": "com.willfaust.madeora",
-      "developerName": "willfaust",
-      "subtitle": "影音娱乐 · 上游 willfaust",
-      "localizedDescription": "Madeira runs Windows PC games on an iPhone, with no jailbreak. Games run as they\n\n上游项目：https://github.com/willfaust/Madeira\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
-      "iconURL": "https://github.com/willfaust.png?size=460",
-      "tintColor": "#BF3B84",
-      "category": "entertainment",
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {}
-      },
-      "releaseChannels": [
-        {
-          "track": "stable",
-          "releases": [
-            {
-              "version": "0.2.0",
-              "date": "2026-11-04",
-              "publishedAt": "2026-11-04T03:29:04Z",
-              "buildVersion": "5",
-              "buildNumber": "5",
-              "localizedDescription": "New\n- More stores. Madeira has a new GOG section: sign in with GOG's own login page, see your library, download and update games with the DLC you own, verify and repair them, and play with Galaxy achievements and stats (Madeira stands in for GOG Galaxy). A new EA app section: sign in, see your library and download games without the EA app. A new itch.io store shows your itch.io games and free games, and downloads and installs them, .7z archives included. Epic Games now handles game downloads and cloud saves together.\n- Store tabs. With more than one store on the library page, a row of tabs at the top (All, Steam, Other, GOG, itch.io, Epic, EA) shows one store at a time. All is the page as be…",
-              "downloadURL": "https://github.com/willfaust/Madeira/releases/download/v0.2.0/Madeira-0.2.0.ipa",
-              "size": 186400561,
-              "minOSVersion": "18.0",
-              "releaseTag": "v0.2.0",
-              "source": "https://github.com/willfaust/Madeira/releases/tag/v0.2.0"
-            }
-          ]
-        }
-      ],
-      "versions": [
-        {
-          "version": "0.2.0",
-          "date": "2026-11-04",
-          "publishedAt": "2026-11-04T03:29:04Z",
-          "buildVersion": "5",
-          "buildNumber": "5",
-          "localizedDescription": "New\n- More stores. Madeira has a new GOG section: sign in with GOG's own login page, see your library, download and update games with the DLC you own, verify and repair them, and play with Galaxy achievements and stats (Madeira stands in for GOG Galaxy). A new EA app section: sign in, see your library and download games without the EA app. A new itch.io store shows your itch.io games and free games, and downloads and installs them, .7z archives included. Epic Games now handles game downloads and cloud saves together.\n- Store tabs. With more than one store on the library page, a row of tabs at the top (All, Steam, Other, GOG, itch.io, Epic, EA) shows one store at a time. All is the page as be…",
-          "downloadURL": "https://github.com/willfaust/Madeira/releases/download/v0.2.0/Madeira-0.2.0.ipa",
-          "size": 186400561,
-          "minOSVersion": "18.0",
-          "releaseTag": "v0.2.0",
-          "source": "https://github.com/willfaust/Madeira/releases/tag/v0.2.0"
-        }
-      ],
-      "version": "0.2.0",
-      "versionDate": "2026-11-04",
-      "versionDescription": "New\n- More stores. Madeira has a new GOG section: sign in with GOG's own login page, see your library, download and update games with the DLC you own, verify and repair them, and play with Galaxy achievements and stats (Madeira stands in for GOG Galaxy). A new EA app section: sign in, see your library and download games without the EA app. A new itch.io store shows your itch.io games and free games, and downloads and installs them, .7z archives included. Epic Games now handles game downloads and cloud saves together.\n- Store tabs. With more than one store on the library page, a row of tabs at the top (All, Steam, Other, GOG, itch.io, Epic, EA) shows one store at a time. All is the page as be…",
-      "downloadURL": "https://github.com/willfaust/Madeira/releases/download/v0.2.0/Madeira-0.2.0.ipa",
-      "size": 186400561,
-      "minOSVersion": "18.0",
-      "installNotes": "JIT 需要调试器附加（iOS 只在调试时允许），上游建议用 StikDebug 自动模式；因 JIT 限制无法上架 App Store。免费 Apple ID 可签名，但需按周期续签。",
-      "installNotesSource": "https://github.com/willfaust/Madeira/blob/main/docs/JIT.md"
-    },
-    {
-      "name": "ManicEMU",
-      "bundleIdentifier": "com.aoshuang.manicemu",
-      "developerName": "Manic-EMU",
-      "subtitle": "影音娱乐 · 上游 Manic-EMU",
-      "localizedDescription": "Manic EMU is an all-in-one retro game emulator for iOS. It brings console,\n\n上游项目：https://github.com/Manic-EMU/ManicEMU\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
-      "iconURL": "https://raw.githubusercontent.com/Manic-EMU/ManicEMU/main/System.core/RomPatcher/webapp/app_icon_192.png",
-      "tintColor": "#A346DD",
-      "category": "entertainment",
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {}
-      },
-      "releaseChannels": [
-        {
-          "track": "stable",
-          "releases": [
-            {
-              "version": "2.0.2",
-              "date": "2026-11-02",
-              "publishedAt": "2026-11-02T08:03:58Z",
-              "buildVersion": "5",
-              "buildNumber": "5",
-              "localizedDescription": "- Improved 3DS performance\r\n- Nimbus in Artic Base now supports the latest Pretendo\r\n- Improved Home Menu performance on the Azahar core\r\n- Fixed Wii pointer behavior for affected users\r\n- Added MeloCafe Link support\r\n- iPad now supports windowed apps\r\n- Redesigned the SNES skin\r\n- Added skin fallback: iPad can use iPhone skins\r\n- Support for iPhone Duo\r\n- Fixed AirPlay not working on iOS 27 or later\r\n- Added BitBop, a new sister app to Manic EMU for retro game music\r\n- Other bug fixes and improvements",
-              "downloadURL": "https://github.com/Manic-EMU/ManicEMU/releases/download/v2.0.2/ManicEMU.v2.0.2.SideloadJIT.ipa",
-              "size": 293317769,
-              "minOSVersion": "15.0",
-              "releaseTag": "v2.0.2",
-              "source": "https://github.com/Manic-EMU/ManicEMU/releases/tag/v2.0.2"
-            }
-          ]
-        }
-      ],
-      "versions": [
-        {
-          "version": "2.0.2",
-          "date": "2026-11-02",
-          "publishedAt": "2026-11-02T08:03:58Z",
-          "buildVersion": "5",
-          "buildNumber": "5",
-          "localizedDescription": "- Improved 3DS performance\r\n- Nimbus in Artic Base now supports the latest Pretendo\r\n- Improved Home Menu performance on the Azahar core\r\n- Fixed Wii pointer behavior for affected users\r\n- Added MeloCafe Link support\r\n- iPad now supports windowed apps\r\n- Redesigned the SNES skin\r\n- Added skin fallback: iPad can use iPhone skins\r\n- Support for iPhone Duo\r\n- Fixed AirPlay not working on iOS 27 or later\r\n- Added BitBop, a new sister app to Manic EMU for retro game music\r\n- Other bug fixes and improvements",
-          "downloadURL": "https://github.com/Manic-EMU/ManicEMU/releases/download/v2.0.2/ManicEMU.v2.0.2.SideloadJIT.ipa",
-          "size": 293317769,
-          "minOSVersion": "15.0",
-          "releaseTag": "v2.0.2",
-          "source": "https://github.com/Manic-EMU/ManicEMU/releases/tag/v2.0.2"
-        }
-      ],
-      "version": "2.0.2",
-      "versionDate": "2026-11-02",
-      "versionDescription": "- Improved 3DS performance\r\n- Nimbus in Artic Base now supports the latest Pretendo\r\n- Improved Home Menu performance on the Azahar core\r\n- Fixed Wii pointer behavior for affected users\r\n- Added MeloCafe Link support\r\n- iPad now supports windowed apps\r\n- Redesigned the SNES skin\r\n- Added skin fallback: iPad can use iPhone skins\r\n- Support for iPhone Duo\r\n- Fixed AirPlay not working on iOS 27 or later\r\n- Added BitBop, a new sister app to Manic EMU for retro game music\r\n- Other bug fixes and improvements",
-      "downloadURL": "https://github.com/Manic-EMU/ManicEMU/releases/download/v2.0.2/ManicEMU.v2.0.2.SideloadJIT.ipa",
-      "size": 293317769,
-      "minOSVersion": "15.0",
-      "screenshots": [
-        "https://raw.githubusercontent.com/Manic-EMU/ManicEMU/main/images_manicemu_ver5_a01.jpg",
-        "https://raw.githubusercontent.com/Manic-EMU/ManicEMU/main/images_manicemu_ver5_a02.jpg",
-        "https://raw.githubusercontent.com/Manic-EMU/ManicEMU/main/images_manicemu_ver5_a03.jpg"
-      ],
-      "installNotes": "多主机模拟器，上游说明 App Store 版与侧载版在 JIT 可用性上可能不同，功能随 JIT 变化。",
-      "installNotesSource": "https://github.com/Manic-EMU/ManicEMU"
     },
     {
       "name": "MarcoMovie",
@@ -1588,6 +1182,125 @@
       "minOSVersion": "15.0",
       "installNotes": "由收录请求 #17 自动添加。Bundle ID com.pilipala.marcoMovie 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS 15.0，源里的真实值以 IPA 内 Info.plist 为准。",
       "installNotesSource": "https://github.com/Pilipala9919/MarcoMovie"
+    },
+    {
+      "name": "MeloX",
+      "bundleIdentifier": "moye.MeloX",
+      "developerName": "youshen2",
+      "subtitle": "影音娱乐 · 上游 youshen2",
+      "localizedDescription": "面向 iPhone、iPad、Mac 与 Apple Watch，使用原生 SwiftUI 构建的第三方网易云音乐播放器\n\n上游项目：https://github.com/youshen2/MeloX\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/youshen2.png?size=460",
+      "tintColor": "#DA7752",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2.0",
+              "date": "2026-12-12",
+              "publishedAt": "2026-12-12T07:52:42Z",
+              "buildVersion": "9110601",
+              "buildNumber": "9110601",
+              "localizedDescription": "English\n\nThis MeloX iOS + Apple Watch release was built automatically by GitHub Actions.\nMeloX Website\n\nVisit the MeloX website for project information and the latest news.\nDownloads\n\n- MeloX-iOS-unsigned.ipa: unsigned iOS package containing the Apple Watch app\n- MeloX-iOS-no-watch-unsigned.ipa: unsigned package for iPhone and iPad only\nInstallation\n\nSign the IPA you choose before installing it.\nBuild Information\n\n- Version: v1.6.1\n- Commit: 0b5ee73a9d0adfc4e35620059c90db033efa0460\n- Build: 199\n简体中文\n\n这是由 GitHub Actions 自动构建的 MeloX iOS + Apple Watch 发行版本。\nMeloX 官网\n\n访问 MeloX 官网 了解项目与最新动态。\n下载说明\n\n- MeloX-iOS-unsigned.ipa：包含 Apple Watch App 的 iOS 未签名安装包\n- MeloX-iOS-no-watch-unsigned.ipa：仅供 iPhone…",
+              "downloadURL": "https://github.com/youshen2/MeloX/releases/download/v1.6.1/MeloX-iOS-unsigned.ipa",
+              "size": 34588870,
+              "minOSVersion": "26.0",
+              "releaseTag": "v1.6.1",
+              "source": "https://github.com/youshen2/MeloX/releases/tag/v1.6.1"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "2.0",
+          "date": "2026-12-12",
+          "publishedAt": "2026-12-12T07:52:42Z",
+          "buildVersion": "9110601",
+          "buildNumber": "9110601",
+          "localizedDescription": "English\n\nThis MeloX iOS + Apple Watch release was built automatically by GitHub Actions.\nMeloX Website\n\nVisit the MeloX website for project information and the latest news.\nDownloads\n\n- MeloX-iOS-unsigned.ipa: unsigned iOS package containing the Apple Watch app\n- MeloX-iOS-no-watch-unsigned.ipa: unsigned package for iPhone and iPad only\nInstallation\n\nSign the IPA you choose before installing it.\nBuild Information\n\n- Version: v1.6.1\n- Commit: 0b5ee73a9d0adfc4e35620059c90db033efa0460\n- Build: 199\n简体中文\n\n这是由 GitHub Actions 自动构建的 MeloX iOS + Apple Watch 发行版本。\nMeloX 官网\n\n访问 MeloX 官网 了解项目与最新动态。\n下载说明\n\n- MeloX-iOS-unsigned.ipa：包含 Apple Watch App 的 iOS 未签名安装包\n- MeloX-iOS-no-watch-unsigned.ipa：仅供 iPhone…",
+          "downloadURL": "https://github.com/youshen2/MeloX/releases/download/v1.6.1/MeloX-iOS-unsigned.ipa",
+          "size": 34588870,
+          "minOSVersion": "26.0",
+          "releaseTag": "v1.6.1",
+          "source": "https://github.com/youshen2/MeloX/releases/tag/v1.6.1"
+        }
+      ],
+      "version": "2.0",
+      "versionDate": "2026-12-12",
+      "versionDescription": "English\n\nThis MeloX iOS + Apple Watch release was built automatically by GitHub Actions.\nMeloX Website\n\nVisit the MeloX website for project information and the latest news.\nDownloads\n\n- MeloX-iOS-unsigned.ipa: unsigned iOS package containing the Apple Watch app\n- MeloX-iOS-no-watch-unsigned.ipa: unsigned package for iPhone and iPad only\nInstallation\n\nSign the IPA you choose before installing it.\nBuild Information\n\n- Version: v1.6.1\n- Commit: 0b5ee73a9d0adfc4e35620059c90db033efa0460\n- Build: 199\n简体中文\n\n这是由 GitHub Actions 自动构建的 MeloX iOS + Apple Watch 发行版本。\nMeloX 官网\n\n访问 MeloX 官网 了解项目与最新动态。\n下载说明\n\n- MeloX-iOS-unsigned.ipa：包含 Apple Watch App 的 iOS 未签名安装包\n- MeloX-iOS-no-watch-unsigned.ipa：仅供 iPhone…",
+      "downloadURL": "https://github.com/youshen2/MeloX/releases/download/v1.6.1/MeloX-iOS-unsigned.ipa",
+      "size": 34588870,
+      "minOSVersion": "26.0",
+      "screenshots": [
+        "https://raw.githubusercontent.com/youshen2/MeloX/main/docs/screenshots/0.png",
+        "https://raw.githubusercontent.com/youshen2/MeloX/main/docs/screenshots/1.png",
+        "https://raw.githubusercontent.com/youshen2/MeloX/main/docs/screenshots/10.png"
+      ]
+    },
+    {
+      "name": "Mornye",
+      "bundleIdentifier": "com.zarz.mornye",
+      "developerName": "mornyeapp",
+      "subtitle": "实用工具 · 上游 mornyeapp",
+      "localizedDescription": "Full-screen cover art, a detailed audio quality label, queue\n\n上游项目：https://github.com/mornyeapp/Mornye\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://raw.githubusercontent.com/mornyeapp/Mornye/main/icon.png",
+      "tintColor": "#CC385D",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "5.5.1",
+              "date": "2026-12-05",
+              "publishedAt": "2026-12-05T19:55:03Z",
+              "buildVersion": "182",
+              "buildNumber": "182",
+              "localizedDescription": "What's New\nAdded\n\n- Direct USB volume on Android: The phone's volume buttons can now adjust a compatible USB DAC while keeping playback bit-perfect.\n- Back up your listening history and recommendations: A backup can now include your listening statistics and what personalized autoplay, mixes and recommendations learned from your listening. Restore it on a new phone or after reinstalling and they carry on where you left off. Turn off *Listening history and recommendations* on the Backup page to leave them out.\n- Artist pictures in your Library: Artists in the Library can show their own picture instead of one of their album covers. Mornye uses the picture from an artist's page once you have ope…",
+              "downloadURL": "https://github.com/mornyeapp/Mornye/releases/download/v5.5.1/Mornye-v5.5.1-ios-unsigned.ipa",
+              "size": 36222344,
+              "minOSVersion": "15.0",
+              "releaseTag": "v5.5.1",
+              "source": "https://github.com/mornyeapp/Mornye/releases/tag/v5.5.1"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "5.5.1",
+          "date": "2026-12-05",
+          "publishedAt": "2026-12-05T19:55:03Z",
+          "buildVersion": "182",
+          "buildNumber": "182",
+          "localizedDescription": "What's New\nAdded\n\n- Direct USB volume on Android: The phone's volume buttons can now adjust a compatible USB DAC while keeping playback bit-perfect.\n- Back up your listening history and recommendations: A backup can now include your listening statistics and what personalized autoplay, mixes and recommendations learned from your listening. Restore it on a new phone or after reinstalling and they carry on where you left off. Turn off *Listening history and recommendations* on the Backup page to leave them out.\n- Artist pictures in your Library: Artists in the Library can show their own picture instead of one of their album covers. Mornye uses the picture from an artist's page once you have ope…",
+          "downloadURL": "https://github.com/mornyeapp/Mornye/releases/download/v5.5.1/Mornye-v5.5.1-ios-unsigned.ipa",
+          "size": 36222344,
+          "minOSVersion": "15.0",
+          "releaseTag": "v5.5.1",
+          "source": "https://github.com/mornyeapp/Mornye/releases/tag/v5.5.1"
+        }
+      ],
+      "version": "5.5.1",
+      "versionDate": "2026-12-05",
+      "versionDescription": "What's New\nAdded\n\n- Direct USB volume on Android: The phone's volume buttons can now adjust a compatible USB DAC while keeping playback bit-perfect.\n- Back up your listening history and recommendations: A backup can now include your listening statistics and what personalized autoplay, mixes and recommendations learned from your listening. Restore it on a new phone or after reinstalling and they carry on where you left off. Turn off *Listening history and recommendations* on the Backup page to leave them out.\n- Artist pictures in your Library: Artists in the Library can show their own picture instead of one of their album covers. Mornye uses the picture from an artist's page once you have ope…",
+      "downloadURL": "https://github.com/mornyeapp/Mornye/releases/download/v5.5.1/Mornye-v5.5.1-ios-unsigned.ipa",
+      "size": 36222344,
+      "minOSVersion": "15.0",
+      "screenshots": [
+        "https://raw.githubusercontent.com/mornyeapp/Mornye/main/assets/readme/showcase-dark.png",
+        "https://raw.githubusercontent.com/mornyeapp/Mornye/main/assets/readme/showcase-light.png"
+      ]
     },
     {
       "name": "MoviePilot",
@@ -1699,6 +1412,61 @@
       "versionDescription": "MoviePilot Release\n\n- Version: 1.3.3\n- Build Date: 2026-12-04\n- Android: Signed universal APK\n- Android: Signed arm64-v8a APK\n- iOS: Unsigned IPA\n\niOS 安装说明：\n- IPA 为未签名包\n- 请使用自己的 Apple Developer 账号通过 AltStore、Sideloadly 或 Xcode 进行签名安装\nWhat's Changed\n* fix(push): iOS 设置 JPush Alias 报 6002 超时且提示原始异常串 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/166\n* feat: 适配 Vue 插件（PVE 守护神 / 爱快路由 / 豆瓣档案 / 夸克网盘 / 随机图床） by @xijin285 in https://github.com/singleton-altman/MoviePilotLite/pull/167\n* feat(media_detail): 豆瓣评论与详情页 UI 优化 by @singleton-altman in https://github.com/singleton-altman/MoviePilotLite/pull/169\n* feat(media_detail): 完善豆瓣评论列表 by @singleton-altman in https://gi…",
       "downloadURL": "https://github.com/singleton-altman/MoviePilotLite/releases/download/release-v1.3.3-2026-12-04/ios-v1.3.3-2026-12-04.ipa",
       "size": 37758545,
+      "minOSVersion": "15.0"
+    },
+    {
+      "name": "Musly",
+      "bundleIdentifier": "com.dddevid.musly",
+      "developerName": "dddevid",
+      "subtitle": "影音娱乐 · 上游 dddevid",
+      "localizedDescription": "A free, cross-platform music player and streaming client for self-hosted libraries, web streams, and local audio files\n\n上游项目：https://github.com/dddevid/Musly\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://raw.githubusercontent.com/dddevid/Musly/master/android/fastlane/metadata/android/en-US/images/icon.png",
+      "tintColor": "#AD40CE",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2.1.0",
+              "date": "2026-12-08",
+              "publishedAt": "2026-12-08T16:59:41Z",
+              "buildVersion": "9",
+              "buildNumber": "9",
+              "localizedDescription": "🎉 Musly v2.1.0\n📦 Downloads\n\nAndroid:\n- app-release.apk (universal APK for all devices)\n\niOS:\n- musly-ios.ipa (sideload with AltStore, Sideloadly, or similar — not signed, iOS 15.0+)\n\nWindows:\n- musly-setup.exe (setup installer, run to install Musly)\n- musly-windows.zip (portable version, extract and run)\n\nmacOS:\n- musly-macos.dmg (drag Musly.app to Applications — not notarized)\n\nLinux:\n- *.deb (Debian, Ubuntu, Linux Mint)\n- *.rpm (Fedora, RHEL, openSUSE)\n- *.pkg.tar.zst (Arch Linux, Manjaro)\n- *.AppImage (Universal AppImage for any distro)\n- *.flatpak (Flatpak standalone bundle)\n- *.snap (Snap package)\n- *.tar.gz (portable standalone tarball)\n\nTizen Smart TV:\n- *.tpk (Native version for Tize…",
+              "downloadURL": "https://github.com/dddevid/Musly/releases/download/v2.1.0/musly-ios.ipa",
+              "size": 14410784,
+              "minOSVersion": "15.0",
+              "releaseTag": "v2.1.0",
+              "source": "https://github.com/dddevid/Musly/releases/tag/v2.1.0"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "2.1.0",
+          "date": "2026-12-08",
+          "publishedAt": "2026-12-08T16:59:41Z",
+          "buildVersion": "9",
+          "buildNumber": "9",
+          "localizedDescription": "🎉 Musly v2.1.0\n📦 Downloads\n\nAndroid:\n- app-release.apk (universal APK for all devices)\n\niOS:\n- musly-ios.ipa (sideload with AltStore, Sideloadly, or similar — not signed, iOS 15.0+)\n\nWindows:\n- musly-setup.exe (setup installer, run to install Musly)\n- musly-windows.zip (portable version, extract and run)\n\nmacOS:\n- musly-macos.dmg (drag Musly.app to Applications — not notarized)\n\nLinux:\n- *.deb (Debian, Ubuntu, Linux Mint)\n- *.rpm (Fedora, RHEL, openSUSE)\n- *.pkg.tar.zst (Arch Linux, Manjaro)\n- *.AppImage (Universal AppImage for any distro)\n- *.flatpak (Flatpak standalone bundle)\n- *.snap (Snap package)\n- *.tar.gz (portable standalone tarball)\n\nTizen Smart TV:\n- *.tpk (Native version for Tize…",
+          "downloadURL": "https://github.com/dddevid/Musly/releases/download/v2.1.0/musly-ios.ipa",
+          "size": 14410784,
+          "minOSVersion": "15.0",
+          "releaseTag": "v2.1.0",
+          "source": "https://github.com/dddevid/Musly/releases/tag/v2.1.0"
+        }
+      ],
+      "version": "2.1.0",
+      "versionDate": "2026-12-08",
+      "versionDescription": "🎉 Musly v2.1.0\n📦 Downloads\n\nAndroid:\n- app-release.apk (universal APK for all devices)\n\niOS:\n- musly-ios.ipa (sideload with AltStore, Sideloadly, or similar — not signed, iOS 15.0+)\n\nWindows:\n- musly-setup.exe (setup installer, run to install Musly)\n- musly-windows.zip (portable version, extract and run)\n\nmacOS:\n- musly-macos.dmg (drag Musly.app to Applications — not notarized)\n\nLinux:\n- *.deb (Debian, Ubuntu, Linux Mint)\n- *.rpm (Fedora, RHEL, openSUSE)\n- *.pkg.tar.zst (Arch Linux, Manjaro)\n- *.AppImage (Universal AppImage for any distro)\n- *.flatpak (Flatpak standalone bundle)\n- *.snap (Snap package)\n- *.tar.gz (portable standalone tarball)\n\nTizen Smart TV:\n- *.tpk (Native version for Tize…",
+      "downloadURL": "https://github.com/dddevid/Musly/releases/download/v2.1.0/musly-ios.ipa",
+      "size": 14410784,
       "minOSVersion": "15.0"
     },
     {
@@ -2185,182 +1953,6 @@
       "minOSVersion": "17.0"
     },
     {
-      "name": "Playport",
-      "bundleIdentifier": "dev.playport.app",
-      "developerName": "playportdev",
-      "subtitle": "影音娱乐 · 上游 playportdev",
-      "localizedDescription": "PC games on your iPhone. Natively, no streaming\n\n上游项目：https://github.com/playportdev/playport\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
-      "iconURL": "https://raw.githubusercontent.com/playportdev/playport/main/app/Icon/AppIcon-dev.png",
-      "tintColor": "#4D66D5",
-      "category": "entertainment",
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {}
-      },
-      "releaseChannels": [
-        {
-          "track": "stable",
-          "releases": [
-            {
-              "version": "0.5.0",
-              "date": "2026-11-02",
-              "publishedAt": "2026-11-02T10:13:17Z",
-              "buildVersion": "1",
-              "buildNumber": "1",
-              "localizedDescription": "Playport 0.5.0: World of Warcraft, Red Dead Redemption 2, The Witcher 3: Wild Hunt – Remastered and touch controls\n\nThis is the big one. World of Warcraft is on your iPhone. Install it straight from\nBlizzard through Playport's new Battle.net store, sign in and step into Azeroth. Red\nDead Redemption 2 rides out of Arthur's cabin, The Witcher 3: Wild Hunt – Remastered\nplays in Kaer Morhen, and no controller is needed any more: on-screen touch controls\nwith three layouts, a full layout editor, a touch keyboard, controller mapping and gyro\naim. Add a redesigned Library, a performance overlay and Vulkan for every game.\n\n> ❤️ Playport is free, and it stays free. If it put a PC game in your pocket,…",
-              "downloadURL": "https://github.com/playportdev/playport/releases/download/v0.5.0/Playport-0.5.0.ipa",
-              "size": 413322913,
-              "minOSVersion": "26.0",
-              "releaseTag": "v0.5.0",
-              "source": "https://github.com/playportdev/playport/releases/tag/v0.5.0"
-            }
-          ]
-        }
-      ],
-      "versions": [
-        {
-          "version": "0.5.0",
-          "date": "2026-11-02",
-          "publishedAt": "2026-11-02T10:13:17Z",
-          "buildVersion": "1",
-          "buildNumber": "1",
-          "localizedDescription": "Playport 0.5.0: World of Warcraft, Red Dead Redemption 2, The Witcher 3: Wild Hunt – Remastered and touch controls\n\nThis is the big one. World of Warcraft is on your iPhone. Install it straight from\nBlizzard through Playport's new Battle.net store, sign in and step into Azeroth. Red\nDead Redemption 2 rides out of Arthur's cabin, The Witcher 3: Wild Hunt – Remastered\nplays in Kaer Morhen, and no controller is needed any more: on-screen touch controls\nwith three layouts, a full layout editor, a touch keyboard, controller mapping and gyro\naim. Add a redesigned Library, a performance overlay and Vulkan for every game.\n\n> ❤️ Playport is free, and it stays free. If it put a PC game in your pocket,…",
-          "downloadURL": "https://github.com/playportdev/playport/releases/download/v0.5.0/Playport-0.5.0.ipa",
-          "size": 413322913,
-          "minOSVersion": "26.0",
-          "releaseTag": "v0.5.0",
-          "source": "https://github.com/playportdev/playport/releases/tag/v0.5.0"
-        }
-      ],
-      "version": "0.5.0",
-      "versionDate": "2026-11-02",
-      "versionDescription": "Playport 0.5.0: World of Warcraft, Red Dead Redemption 2, The Witcher 3: Wild Hunt – Remastered and touch controls\n\nThis is the big one. World of Warcraft is on your iPhone. Install it straight from\nBlizzard through Playport's new Battle.net store, sign in and step into Azeroth. Red\nDead Redemption 2 rides out of Arthur's cabin, The Witcher 3: Wild Hunt – Remastered\nplays in Kaer Morhen, and no controller is needed any more: on-screen touch controls\nwith three layouts, a full layout editor, a touch keyboard, controller mapping and gyro\naim. Add a redesigned Library, a performance overlay and Vulkan for every game.\n\n> ❤️ Playport is free, and it stays free. If it put a PC game in your pocket,…",
-      "downloadURL": "https://github.com/playportdev/playport/releases/download/v0.5.0/Playport-0.5.0.ipa",
-      "size": 413322913,
-      "minOSVersion": "26.0",
-      "screenshots": [
-        "https://raw.githubusercontent.com/playportdev/playport/main/site/screenshots/downloads.webp",
-        "https://raw.githubusercontent.com/playportdev/playport/main/site/screenshots/game-page.webp",
-        "https://raw.githubusercontent.com/playportdev/playport/main/site/screenshots/hollow-knight.webp"
-      ],
-      "installNotes": "一次性配对后可用内置 JIT helper，也可由 StikDebug / LiveContainer 提供 JIT；IPA 为 ad hoc 签名（无证书）并请求 Increased Memory Limit。安装时若签名工具询问是否保留 App Extension，请选择保留（JIT helper 依赖它）。",
-      "installNotesSource": "https://github.com/playportdev/playport"
-    },
-    {
-      "name": "Provenance",
-      "bundleIdentifier": "org.provenance-emu.provenance",
-      "developerName": "Provenance-Emu",
-      "subtitle": "游戏 · 上游 Provenance-Emu",
-      "localizedDescription": "开源多平台模拟器前端，覆盖 FC、SFC、N64、PS1、PSP、NDS、街机等大量核心，统一界面并支持手柄\n\n上游项目：https://github.com/Provenance-Emu/Provenance\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
-      "iconURL": "https://github.com/Provenance-Emu.png?size=460",
-      "tintColor": "#CFA94A",
-      "category": "games",
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {}
-      },
-      "releaseChannels": [
-        {
-          "track": "stable",
-          "releases": [
-            {
-              "version": "3.3.0",
-              "date": "2026-03-14",
-              "publishedAt": "2026-03-14T02:17:44Z",
-              "buildVersion": "2852",
-              "buildNumber": "2852",
-              "localizedDescription": "What's New in 3.3.0\n\nThis is a big one. Four months of work since 3.2.1 covering iCloud sync, a completely revamped tvOS interface, video filters, and a ton of core and stability fixes.\n☁️ iCloud / CloudKit Sync\n- ROMs, save states, BIOS files, and artwork now sync across devices via iCloud\n- Real-time download progress indicators when loading cloud save states\n- Auto BIOS sync on game load when available in iCloud\n- ROM metadata syncs alongside files\n- Artwork syncs after library updates\n- CloudKit records management tab in Settings\n- iCloud upsell UI for new users with empty libraries\n- Sync queue pauses during emulation and resumes after\n📺 New tvOS UI (Default)\n- Completely redesigned tvO…",
-              "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/3.3.0/Provenance-3.3.0-iOS.ipa",
-              "size": 1076407494,
-              "minOSVersion": "16.0",
-              "releaseTag": "3.3.0",
-              "source": "https://github.com/Provenance-Emu/Provenance/releases/tag/3.3.0"
-            }
-          ]
-        }
-      ],
-      "versions": [
-        {
-          "version": "3.3.0",
-          "date": "2026-03-14",
-          "publishedAt": "2026-03-14T02:17:44Z",
-          "buildVersion": "2852",
-          "buildNumber": "2852",
-          "localizedDescription": "What's New in 3.3.0\n\nThis is a big one. Four months of work since 3.2.1 covering iCloud sync, a completely revamped tvOS interface, video filters, and a ton of core and stability fixes.\n☁️ iCloud / CloudKit Sync\n- ROMs, save states, BIOS files, and artwork now sync across devices via iCloud\n- Real-time download progress indicators when loading cloud save states\n- Auto BIOS sync on game load when available in iCloud\n- ROM metadata syncs alongside files\n- Artwork syncs after library updates\n- CloudKit records management tab in Settings\n- iCloud upsell UI for new users with empty libraries\n- Sync queue pauses during emulation and resumes after\n📺 New tvOS UI (Default)\n- Completely redesigned tvO…",
-          "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/3.3.0/Provenance-3.3.0-iOS.ipa",
-          "size": 1076407494,
-          "minOSVersion": "16.0",
-          "releaseTag": "3.3.0",
-          "source": "https://github.com/Provenance-Emu/Provenance/releases/tag/3.3.0"
-        }
-      ],
-      "version": "3.3.0",
-      "versionDate": "2026-03-14",
-      "versionDescription": "What's New in 3.3.0\n\nThis is a big one. Four months of work since 3.2.1 covering iCloud sync, a completely revamped tvOS interface, video filters, and a ton of core and stability fixes.\n☁️ iCloud / CloudKit Sync\n- ROMs, save states, BIOS files, and artwork now sync across devices via iCloud\n- Real-time download progress indicators when loading cloud save states\n- Auto BIOS sync on game load when available in iCloud\n- ROM metadata syncs alongside files\n- Artwork syncs after library updates\n- CloudKit records management tab in Settings\n- iCloud upsell UI for new users with empty libraries\n- Sync queue pauses during emulation and resumes after\n📺 New tvOS UI (Default)\n- Completely redesigned tvO…",
-      "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/3.3.0/Provenance-3.3.0-iOS.ipa",
-      "size": 1076407494,
-      "minOSVersion": "16.0",
-      "installNotes": "由收录请求 #8 自动添加。Bundle ID org.provenance-emu.provenance 与上游一致，设备上已装同 ID 应用会互相覆盖。",
-      "installNotesSource": "https://github.com/Provenance-Emu/Provenance"
-    },
-    {
-      "name": "PSX3IOS",
-      "bundleIdentifier": "com.miguel.psx3ios",
-      "developerName": "xmiguel911x",
-      "subtitle": "影音娱乐 · 上游 xmiguel911x",
-      "localizedDescription": "Status: beta 0.5. Real games boot and play. This is not a\n\n上游项目：https://github.com/xmiguel911x/PSX3IOS\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
-      "iconURL": "https://github.com/xmiguel911x.png?size=460",
-      "tintColor": "#BCC62F",
-      "category": "entertainment",
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {}
-      },
-      "releaseChannels": [
-        {
-          "track": "stable",
-          "releases": [
-            {
-              "version": "beta.0.2.7",
-              "date": "2026-09-01",
-              "publishedAt": "2026-09-01T12:12:58Z",
-              "buildVersion": "202609022211",
-              "buildNumber": "202609022211",
-              "localizedDescription": "🧪 预发布 0.2.7-beta（2026-09-01）\n\nVarious improvements added, jit fixed A15 iOS 17.0 TrollStore Go to settings, JIT mode detected, and leave it on automatic, and bugs fixed",
-              "downloadURL": "https://github.com/xmiguel911x/PSX3IOS/releases/download/v0.2.7-beta/PSX3IOS-beta.0.2.7-unsigned.ipa",
-              "size": 67644766,
-              "minOSVersion": "15.0",
-              "releaseTag": "v0.2.7-beta",
-              "source": "https://github.com/xmiguel911x/PSX3IOS/releases/tag/v0.2.7-beta"
-            }
-          ]
-        }
-      ],
-      "versions": [
-        {
-          "version": "beta.0.2.7",
-          "date": "2026-09-01",
-          "publishedAt": "2026-09-01T12:12:58Z",
-          "buildVersion": "202609022211",
-          "buildNumber": "202609022211",
-          "localizedDescription": "🧪 预发布 0.2.7-beta（2026-09-01）\n\nVarious improvements added, jit fixed A15 iOS 17.0 TrollStore Go to settings, JIT mode detected, and leave it on automatic, and bugs fixed",
-          "downloadURL": "https://github.com/xmiguel911x/PSX3IOS/releases/download/v0.2.7-beta/PSX3IOS-beta.0.2.7-unsigned.ipa",
-          "size": 67644766,
-          "minOSVersion": "15.0",
-          "releaseTag": "v0.2.7-beta",
-          "source": "https://github.com/xmiguel911x/PSX3IOS/releases/tag/v0.2.7-beta"
-        }
-      ],
-      "version": "beta.0.2.7",
-      "versionDate": "2026-09-01",
-      "versionDescription": "🧪 预发布 0.2.7-beta（2026-09-01）\n\nVarious improvements added, jit fixed A15 iOS 17.0 TrollStore Go to settings, JIT mode detected, and leave it on automatic, and bugs fixed",
-      "downloadURL": "https://github.com/xmiguel911x/PSX3IOS/releases/download/v0.2.7-beta/PSX3IOS-beta.0.2.7-unsigned.ipa",
-      "size": 67644766,
-      "minOSVersion": "15.0",
-      "installNotes": "PS3 模拟器，有/无 JIT 都能跑，但上游推荐开 JIT 以获得可用性能。侧载版需 StikDebug + LocalDevVPN 启用 JIT；另有 TrollStore .tipa 变体（iOS 15–17.0）。",
-      "installNotesSource": "https://github.com/xmiguel911x/PSX3IOS"
-    },
-    {
       "name": "ReelFlow",
       "bundleIdentifier": "com.reelflow.app",
       "developerName": "Darklessing",
@@ -2416,129 +2008,6 @@
       "minOSVersion": "16.0",
       "installNotes": "由收录请求 #16 自动添加。Bundle ID com.reelflow.app 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS 16.0，源里的真实值以 IPA 内 Info.plist 为准。",
       "installNotesSource": "https://github.com/Darklessing/ReelFlow"
-    },
-    {
-      "name": "RewindBox",
-      "bundleIdentifier": "com.neogamelab.neostation",
-      "developerName": "TarbleFR",
-      "subtitle": "影音娱乐 · 上游 TarbleFR",
-      "localizedDescription": "Download 0.0.11 · Build 721 · IPA download · SideStore / AltStore source · Credits and licenses\n\n上游项目：https://github.com/TarbleFR/RewindBox\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
-      "iconURL": "https://raw.githubusercontent.com/TarbleFR/RewindBox/main/tools/neoplay-receiver/neoplay-icon.png",
-      "tintColor": "#456DC9",
-      "category": "entertainment",
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {}
-      },
-      "releaseChannels": [
-        {
-          "track": "stable",
-          "releases": [
-            {
-              "version": "0.0.8",
-              "date": "2026-11-10",
-              "publishedAt": "2026-11-10T19:41:55Z",
-              "buildVersion": "721",
-              "buildNumber": "721",
-              "localizedDescription": "RewindBox 0.0.11 — Build 721\r\n\r\nEverything since RewindBox 0.0.10 (Build 559), brought together in one update.\r\n🎮 PlayStation 3 — RPCS3\r\n\r\n- Assassin’s Creed: audio mixing corrections prevent audio periods from being discarded during waits.\r\n- Reduced redundant rendering interruptions and repeated graphics work, including changes to Vulkan/MoltenVK.\r\n- Improved texture caching to reuse more previously calculated results.\r\n- Black Ops II: corrections to SPU synchronization, memory reservations and waits involved in stalls.\r\n- Black Ops II: earlier submission of pending occlusion results, with a separate bounded budget, targets waits on the game’s main CPU threads.\r\n- Corrected short active-wa…",
-              "downloadURL": "https://github.com/TarbleFR/RewindBox/releases/download/0.0.11/RewindBox-0.0.11.ipa",
-              "size": 267033667,
-              "minOSVersion": "18.0",
-              "releaseTag": "0.0.11",
-              "source": "https://github.com/TarbleFR/RewindBox/releases/tag/0.0.11"
-            }
-          ]
-        }
-      ],
-      "versions": [
-        {
-          "version": "0.0.8",
-          "date": "2026-11-10",
-          "publishedAt": "2026-11-10T19:41:55Z",
-          "buildVersion": "721",
-          "buildNumber": "721",
-          "localizedDescription": "RewindBox 0.0.11 — Build 721\r\n\r\nEverything since RewindBox 0.0.10 (Build 559), brought together in one update.\r\n🎮 PlayStation 3 — RPCS3\r\n\r\n- Assassin’s Creed: audio mixing corrections prevent audio periods from being discarded during waits.\r\n- Reduced redundant rendering interruptions and repeated graphics work, including changes to Vulkan/MoltenVK.\r\n- Improved texture caching to reuse more previously calculated results.\r\n- Black Ops II: corrections to SPU synchronization, memory reservations and waits involved in stalls.\r\n- Black Ops II: earlier submission of pending occlusion results, with a separate bounded budget, targets waits on the game’s main CPU threads.\r\n- Corrected short active-wa…",
-          "downloadURL": "https://github.com/TarbleFR/RewindBox/releases/download/0.0.11/RewindBox-0.0.11.ipa",
-          "size": 267033667,
-          "minOSVersion": "18.0",
-          "releaseTag": "0.0.11",
-          "source": "https://github.com/TarbleFR/RewindBox/releases/tag/0.0.11"
-        }
-      ],
-      "version": "0.0.8",
-      "versionDate": "2026-11-10",
-      "versionDescription": "RewindBox 0.0.11 — Build 721\r\n\r\nEverything since RewindBox 0.0.10 (Build 559), brought together in one update.\r\n🎮 PlayStation 3 — RPCS3\r\n\r\n- Assassin’s Creed: audio mixing corrections prevent audio periods from being discarded during waits.\r\n- Reduced redundant rendering interruptions and repeated graphics work, including changes to Vulkan/MoltenVK.\r\n- Improved texture caching to reuse more previously calculated results.\r\n- Black Ops II: corrections to SPU synchronization, memory reservations and waits involved in stalls.\r\n- Black Ops II: earlier submission of pending occlusion results, with a separate bounded budget, targets waits on the game’s main CPU threads.\r\n- Corrected short active-wa…",
-      "downloadURL": "https://github.com/TarbleFR/RewindBox/releases/download/0.0.11/RewindBox-0.0.11.ipa",
-      "size": 267033667,
-      "minOSVersion": "18.0",
-      "screenshots": [
-        "https://raw.githubusercontent.com/TarbleFR/RewindBox/main/assets/readme/neostation-ios-preview.png",
-        "https://raw.githubusercontent.com/TarbleFR/RewindBox/main/assets/readme/rewindbox-preview.png",
-        "https://raw.githubusercontent.com/TarbleFR/RewindBox/main/assets/system_art/rewindbox-glacier/preview.webp"
-      ],
-      "installNotes": "内嵌 MeloNX 等运行时，需 StikJIT 且上游明确「不支持 LiveContainer」。IPA 里的 entitlement 声明本身不等于已获授权，仍需签名/描述文件配合。",
-      "installNotesSource": "https://github.com/TarbleFR/RewindBox"
-    },
-    {
-      "name": "Rush Hours",
-      "bundleIdentifier": "com.rushhours.app",
-      "developerName": "ekomlenovic",
-      "subtitle": "影音娱乐 · 上游 ekomlenovic",
-      "localizedDescription": "Version française plus bas\n\n上游项目：https://github.com/ekomlenovic/rush_hour_ios_android\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
-      "iconURL": "https://raw.githubusercontent.com/ekomlenovic/rush_hour_ios_android/main/assets/icon.png",
-      "tintColor": "#CAA953",
-      "category": "entertainment",
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {}
-      },
-      "releaseChannels": [
-        {
-          "track": "stable",
-          "releases": [
-            {
-              "version": "2.2.2",
-              "date": "2026-11-10",
-              "publishedAt": "2026-11-10T17:40:40Z",
-              "buildVersion": "70",
-              "buildNumber": "70",
-              "localizedDescription": "Release v2.2.2\n\nWhat's new:\n• The 3 daily missions now give 200 XP\n• XP bonuses: every day in a row with your missions done or the daily challenge won boosts all the XP you earn, up to ×3\n• An \"XP bonus\" card in your profile, and your bonus at the end of your XP bar\n• Your level has its own emblem, also next to your nickname in multiplayer\n• The streak flame and the freeze snowflake open their own screen\n\nMulti-platform build from 044d3b3e2c5914f27d1754352b5586c6a456ebe4.\niOS (unsigned IPA)\nInstall with SideStore / AltStore.\nAndroid (APK)\nDirect install.\nChecksums\n\n| File | MD5 | SHA-256 |\n|---|---|---|\n| rush-hours-unsigned.ipa | 720352e7379f5355addd2844488f5832 | a5c80e3a17fc2b97a9de7e0666…",
-              "downloadURL": "https://github.com/ekomlenovic/rush_hour_ios_android/releases/download/v2.2.2-b70/rush-hours-unsigned.ipa",
-              "size": 19091977,
-              "minOSVersion": "16.4",
-              "releaseTag": "v2.2.2-b70",
-              "source": "https://github.com/ekomlenovic/rush_hour_ios_android/releases/tag/v2.2.2-b70"
-            }
-          ]
-        }
-      ],
-      "versions": [
-        {
-          "version": "2.2.2",
-          "date": "2026-11-10",
-          "publishedAt": "2026-11-10T17:40:40Z",
-          "buildVersion": "70",
-          "buildNumber": "70",
-          "localizedDescription": "Release v2.2.2\n\nWhat's new:\n• The 3 daily missions now give 200 XP\n• XP bonuses: every day in a row with your missions done or the daily challenge won boosts all the XP you earn, up to ×3\n• An \"XP bonus\" card in your profile, and your bonus at the end of your XP bar\n• Your level has its own emblem, also next to your nickname in multiplayer\n• The streak flame and the freeze snowflake open their own screen\n\nMulti-platform build from 044d3b3e2c5914f27d1754352b5586c6a456ebe4.\niOS (unsigned IPA)\nInstall with SideStore / AltStore.\nAndroid (APK)\nDirect install.\nChecksums\n\n| File | MD5 | SHA-256 |\n|---|---|---|\n| rush-hours-unsigned.ipa | 720352e7379f5355addd2844488f5832 | a5c80e3a17fc2b97a9de7e0666…",
-          "downloadURL": "https://github.com/ekomlenovic/rush_hour_ios_android/releases/download/v2.2.2-b70/rush-hours-unsigned.ipa",
-          "size": 19091977,
-          "minOSVersion": "16.4",
-          "releaseTag": "v2.2.2-b70",
-          "source": "https://github.com/ekomlenovic/rush_hour_ios_android/releases/tag/v2.2.2-b70"
-        }
-      ],
-      "version": "2.2.2",
-      "versionDate": "2026-11-10",
-      "versionDescription": "Release v2.2.2\n\nWhat's new:\n• The 3 daily missions now give 200 XP\n• XP bonuses: every day in a row with your missions done or the daily challenge won boosts all the XP you earn, up to ×3\n• An \"XP bonus\" card in your profile, and your bonus at the end of your XP bar\n• Your level has its own emblem, also next to your nickname in multiplayer\n• The streak flame and the freeze snowflake open their own screen\n\nMulti-platform build from 044d3b3e2c5914f27d1754352b5586c6a456ebe4.\niOS (unsigned IPA)\nInstall with SideStore / AltStore.\nAndroid (APK)\nDirect install.\nChecksums\n\n| File | MD5 | SHA-256 |\n|---|---|---|\n| rush-hours-unsigned.ipa | 720352e7379f5355addd2844488f5832 | a5c80e3a17fc2b97a9de7e0666…",
-      "downloadURL": "https://github.com/ekomlenovic/rush_hour_ios_android/releases/download/v2.2.2-b70/rush-hours-unsigned.ipa",
-      "size": 19091977,
-      "minOSVersion": "16.4",
-      "screenshots": [
-        "https://raw.githubusercontent.com/ekomlenovic/rush_hour_ios_android/main/assets/android-icon-background.png",
-        "https://raw.githubusercontent.com/ekomlenovic/rush_hour_ios_android/main/assets/android-icon-foreground.png"
-      ],
-      "installNotes": "免费 Apple 账号的 Home Screen Widget 是独立 App Extension，会额外占 1 个 App ID（每周上限 10 个）；若 SideStore 询问是否移除扩展，想保留 widget 就选保留。超出 SideStore 3 应用限制时可用 LiveContainer 装载。",
-      "installNotesSource": "https://github.com/ekomlenovic/rush_hour_ios_android"
     },
     {
       "name": "SceneBox",
@@ -2956,61 +2425,6 @@
       "installNotesSource": "https://github.com/mrdrvt99/YouProEXTRA#main-features"
     },
     {
-      "name": "大富翁4重制版",
-      "bundleIdentifier": "pro.areu.rich4",
-      "developerName": "iam567",
-      "subtitle": "经典大富翁4重制版（大型安装包）",
-      "localizedDescription": "基于 Vite、TypeScript 与 Capacitor 的大富翁4重制版。当前 iOS 安装包约 1.79 GB，请在下载前确认设备有足够空间。\n\n开源协议：GPL-3.0　·　项目主页：https://github.com/iam567/rich4-renew-app",
-      "iconURL": "https://raw.githubusercontent.com/iam567/rich4-renew-app/v1.4.2/game/ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png",
-      "tintColor": "#E9A83A",
-      "category": "games",
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {}
-      },
-      "releaseChannels": [
-        {
-          "track": "stable",
-          "releases": [
-            {
-              "version": "1.4.2",
-              "date": "2026-12-08",
-              "publishedAt": "2026-12-08T15:01:47Z",
-              "buildVersion": "66",
-              "buildNumber": "66",
-              "localizedDescription": "1.4.2 改了什么\n- 先说声抱歉：今天下午的 1.4 更新得比较匆忙，没有仔细检查，出了不少 bug，所以当天临时连着更新了两个版本（1.4.1、1.4.2）。给大家添麻烦了。\n- 盛世起航：所有船都在海上时，每月 1 号不再弹出银行结算。 电脑的船不留存款，那张榜除了自己全是 0，没有意义；10% 利息照发，有存款时会有一行「钱庄结息」提示。\n- 修正（1.4.1）：大富翁城赌馆里，扑克牌是一片白，筹码、牌背和按钮的图也没显示。\n- 这个页面的六个安装包都是 1.4.2，其他内容和 1.4.0 一样。\n- 已经装了 1.4.0、1.4.1 的不用重新下载：打开游戏，在标题画面点「更新」就是 1.4.2（只下载几 MB）。\n- 1.4.2 可以和 1.4.0、1.4.1 一起玩派对模式。\n谢谢大家\n1.4 来了。谢谢每一位在玩、在报 bug、在评论区出主意的朋友。\n\n这一版两件大事：\n\n- 新地图「盛世起航」：大明永乐年间，从南京出发下西洋。这次不买地，改跑船——34 个港口低买高卖，找村庄、当村长、闯关口，第一艘绕完一圈回到南京的船获胜。\n- 大富翁城重做：整座城只剩赌。拉霸机、轮盘、骰宝、比大小，加上牛牛、21 点、百家乐、德州扑克、炸金花五种赌馆，馆主是真人时可以亲自坐庄。\n\n这个游戏属于每一位喜欢大富翁4的玩家：永远不收任何费用，也不做任何商业用途，大家尽管拿去玩、拿去分享。\n\n- 想玩「盛世起航」，请下载这个页面的 1.4.2 安装包覆盖安装，存档会保留（保险起见，可以先在「游戏设置 → 存档备份」导出一份）。\n- 国内下载慢：在国内提供下载需要备案，我个人没办法…",
-              "downloadURL": "https://github.com/iam567/rich4-renew-app/releases/download/v1.4.2/rich4-1.4.2-unsigned.ipa",
-              "size": 1544522042,
-              "minOSVersion": "15.0",
-              "releaseTag": "v1.4.2",
-              "source": "https://github.com/iam567/rich4-renew-app/releases/tag/v1.4.2"
-            }
-          ]
-        }
-      ],
-      "versions": [
-        {
-          "version": "1.4.2",
-          "date": "2026-12-08",
-          "publishedAt": "2026-12-08T15:01:47Z",
-          "buildVersion": "66",
-          "buildNumber": "66",
-          "localizedDescription": "1.4.2 改了什么\n- 先说声抱歉：今天下午的 1.4 更新得比较匆忙，没有仔细检查，出了不少 bug，所以当天临时连着更新了两个版本（1.4.1、1.4.2）。给大家添麻烦了。\n- 盛世起航：所有船都在海上时，每月 1 号不再弹出银行结算。 电脑的船不留存款，那张榜除了自己全是 0，没有意义；10% 利息照发，有存款时会有一行「钱庄结息」提示。\n- 修正（1.4.1）：大富翁城赌馆里，扑克牌是一片白，筹码、牌背和按钮的图也没显示。\n- 这个页面的六个安装包都是 1.4.2，其他内容和 1.4.0 一样。\n- 已经装了 1.4.0、1.4.1 的不用重新下载：打开游戏，在标题画面点「更新」就是 1.4.2（只下载几 MB）。\n- 1.4.2 可以和 1.4.0、1.4.1 一起玩派对模式。\n谢谢大家\n1.4 来了。谢谢每一位在玩、在报 bug、在评论区出主意的朋友。\n\n这一版两件大事：\n\n- 新地图「盛世起航」：大明永乐年间，从南京出发下西洋。这次不买地，改跑船——34 个港口低买高卖，找村庄、当村长、闯关口，第一艘绕完一圈回到南京的船获胜。\n- 大富翁城重做：整座城只剩赌。拉霸机、轮盘、骰宝、比大小，加上牛牛、21 点、百家乐、德州扑克、炸金花五种赌馆，馆主是真人时可以亲自坐庄。\n\n这个游戏属于每一位喜欢大富翁4的玩家：永远不收任何费用，也不做任何商业用途，大家尽管拿去玩、拿去分享。\n\n- 想玩「盛世起航」，请下载这个页面的 1.4.2 安装包覆盖安装，存档会保留（保险起见，可以先在「游戏设置 → 存档备份」导出一份）。\n- 国内下载慢：在国内提供下载需要备案，我个人没办法…",
-          "downloadURL": "https://github.com/iam567/rich4-renew-app/releases/download/v1.4.2/rich4-1.4.2-unsigned.ipa",
-          "size": 1544522042,
-          "minOSVersion": "15.0",
-          "releaseTag": "v1.4.2",
-          "source": "https://github.com/iam567/rich4-renew-app/releases/tag/v1.4.2"
-        }
-      ],
-      "version": "1.4.2",
-      "versionDate": "2026-12-08",
-      "versionDescription": "1.4.2 改了什么\n- 先说声抱歉：今天下午的 1.4 更新得比较匆忙，没有仔细检查，出了不少 bug，所以当天临时连着更新了两个版本（1.4.1、1.4.2）。给大家添麻烦了。\n- 盛世起航：所有船都在海上时，每月 1 号不再弹出银行结算。 电脑的船不留存款，那张榜除了自己全是 0，没有意义；10% 利息照发，有存款时会有一行「钱庄结息」提示。\n- 修正（1.4.1）：大富翁城赌馆里，扑克牌是一片白，筹码、牌背和按钮的图也没显示。\n- 这个页面的六个安装包都是 1.4.2，其他内容和 1.4.0 一样。\n- 已经装了 1.4.0、1.4.1 的不用重新下载：打开游戏，在标题画面点「更新」就是 1.4.2（只下载几 MB）。\n- 1.4.2 可以和 1.4.0、1.4.1 一起玩派对模式。\n谢谢大家\n1.4 来了。谢谢每一位在玩、在报 bug、在评论区出主意的朋友。\n\n这一版两件大事：\n\n- 新地图「盛世起航」：大明永乐年间，从南京出发下西洋。这次不买地，改跑船——34 个港口低买高卖，找村庄、当村长、闯关口，第一艘绕完一圈回到南京的船获胜。\n- 大富翁城重做：整座城只剩赌。拉霸机、轮盘、骰宝、比大小，加上牛牛、21 点、百家乐、德州扑克、炸金花五种赌馆，馆主是真人时可以亲自坐庄。\n\n这个游戏属于每一位喜欢大富翁4的玩家：永远不收任何费用，也不做任何商业用途，大家尽管拿去玩、拿去分享。\n\n- 想玩「盛世起航」，请下载这个页面的 1.4.2 安装包覆盖安装，存档会保留（保险起见，可以先在「游戏设置 → 存档备份」导出一份）。\n- 国内下载慢：在国内提供下载需要备案，我个人没办法…",
-      "downloadURL": "https://github.com/iam567/rich4-renew-app/releases/download/v1.4.2/rich4-1.4.2-unsigned.ipa",
-      "size": 1544522042,
-      "minOSVersion": "15.0"
-    },
-    {
       "name": "真果鉴",
       "bundleIdentifier": "com.yingshib.xg",
       "developerName": "Xanerix",
@@ -3074,7 +2488,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-acg",
-      "caption": "ACG 与视频源收录 52 款 iOS 应用。",
+      "caption": "ACG、影视与音乐源收录 42 款 iOS 应用。",
       "date": "2026-12-15",
       "tintColor": "#7C5CFF",
       "notify": false

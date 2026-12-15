@@ -1,4 +1,4 @@
-"""Publish two browsing sources from the existing, validated iOS catalog."""
+"""Publish three browsing sources from the existing, validated iOS catalog."""
 import argparse
 import json
 from pathlib import Path
@@ -17,12 +17,8 @@ ACG_AND_VIDEO = frozenset({
     "Opaline", "PicaComic", "PicaX", "PiliPlus", "PixAP", "Pixiv-SwiftUI", "SceneBox",
     "Tsumiru", "Venera Prime", "Venera-SSR", "VeneraNext", "VeneraX",
     "YouProEXTRA", "真果鉴",
-    # Games, game emulators and game launchers.
-    "ARMSX2 Nightly", "ARMSX3", "BCD", "DolphiniOS", "DukeX", "iDeck",
-    "Iridium", "Madeira", "ManicEMU", "Playport", "PSX3IOS", "RewindBox",
-    "Rush Hours", "大富翁4重制版",
-    # 自动收录（tools/auto_intake.py）加入；确认归属后可手工并入上面的分组。
-    'Provenance',
+    # Music players.
+    "KMusic", "Kumone", "MeloX", "Mornye", "Musly",
     # 自动收录（tools/auto_intake.py）加入；确认归属后可手工并入上面的分组。
     'AniBee',
     # 自动收录（tools/auto_intake.py）加入；确认归属后可手工并入上面的分组。
@@ -34,16 +30,29 @@ ACG_AND_VIDEO = frozenset({
 })
 
 
+# Some emulators and launchers have a legacy entertainment category.
+GAMES_AND_EMULATORS = frozenset({
+    "ARMSX2 Nightly", "ARMSX3", "BCD", "DolphiniOS", "DukeX", "Fathom", "iDeck",
+    "Iridium", "Madeira", "ManicEMU", "Playport", "Provenance", "PSX3IOS", "RewindBox",
+    "Rush Hours", "UTM", "大富翁4重制版",
+})
+
+
 def split_sources(source):
-    acg, other = [], []
+    acg, games, other = [], [], []
     for app in source["apps"]:
-        group = acg if app["name"] in ACG_AND_VIDEO or app["category"] == "games" else other
-        group.append(app)
+        if app["category"] == "games" or app["name"] in GAMES_AND_EMULATORS:
+            games.append(app)
+        elif app["name"] in ACG_AND_VIDEO:
+            acg.append(app)
+        else:
+            other.append(app)
 
     parts = {}
     for suffix, label, summary, apps in (
-        ("acg", "ACG 与视频", "动画、漫画、轻小说、游戏、模拟器与视频应用", acg),
-        ("other", "其他应用", "工具、音乐、社交及其他应用", other),
+        ("acg", "ACG、影视与音乐", "动画、漫画、轻小说、影视与音乐应用", acg),
+        ("games", "游戏与模拟器", "游戏、模拟器与游戏启动器", games),
+        ("other", "工具与其他", "实用工具、远程桌面、社交及其他应用", other),
     ):
         ids = {app["bundleIdentifier"] for app in apps}
         part = {
