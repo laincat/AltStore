@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "多类 iOS 自签应用源",
-  "description": "收录 86 款 iOS 应用。IPA 来自各项目发布地址，按条目标明版本与最低系统。",
+  "description": "收录 87 款 iOS 应用。IPA 来自各项目发布地址，按条目标明版本与最低系统。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -3801,6 +3801,63 @@
       "installNotesSource": "https://github.com/xmiguel911x/PSX3IOS"
     },
     {
+      "name": "Recon Bolt Revived",
+      "bundleIdentifier": "com.dtl21.Recon-Bolt",
+      "developerName": "TMaume",
+      "subtitle": "实用工具 · 上游 TMaume",
+      "localizedDescription": "《无畏契约》的第三方 iOS 伴侣，提供战绩、段位历史和商店轮换查看。本条目为无小组件版\n\n上游项目：https://github.com/TMaume/Recon-Bolt-Revived\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://raw.githubusercontent.com/TMaume/Recon-Bolt-Revived/main/Shared/BundledAssets/app%20icons/AppIconTacticalHeatmap.png",
+      "tintColor": "#42D142",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2.6",
+              "date": "2026-12-15",
+              "publishedAt": "2026-12-15T00:56:58Z",
+              "buildVersion": "260",
+              "buildNumber": "260",
+              "localizedDescription": "> [!WARNING]\n> Choose the right .ipa for your Apple ID / sideloading setup:\n> - Recon_Bolt-v2.6-Widgets.ipa *(uses 2 App IDs)* — Includes the main app + Home & Lock Screen Widgets extension. Works with paid Apple Developer accounts, TrollStore, and AltStore / SideStore / iloader on free Apple IDs (ALTAppGroups remapping supported) if you have 2 App IDs available. Sideloadly cannot remap ALTAppGroups on free Apple IDs, so widgets will not work with Sideloadly.\n> - Recon_Bolt-v2.6-NoWidgets.ipa *(uses 1 App ID)* — Main app only without the Widgets extension. Recommended for Sideloadly on free Apple IDs or if you want to save App IDs within the 10-App-ID weekly limit.\n\nMajor feature, UI, and pe…",
+              "downloadURL": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.6/Recon_Bolt-v2.6-NoWidgets.ipa",
+              "size": 118769055,
+              "minOSVersion": "16.0",
+              "releaseTag": "v2.6",
+              "source": "https://github.com/TMaume/Recon-Bolt-Revived/releases/tag/v2.6"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "2.6",
+          "date": "2026-12-15",
+          "publishedAt": "2026-12-15T00:56:58Z",
+          "buildVersion": "260",
+          "buildNumber": "260",
+          "localizedDescription": "> [!WARNING]\n> Choose the right .ipa for your Apple ID / sideloading setup:\n> - Recon_Bolt-v2.6-Widgets.ipa *(uses 2 App IDs)* — Includes the main app + Home & Lock Screen Widgets extension. Works with paid Apple Developer accounts, TrollStore, and AltStore / SideStore / iloader on free Apple IDs (ALTAppGroups remapping supported) if you have 2 App IDs available. Sideloadly cannot remap ALTAppGroups on free Apple IDs, so widgets will not work with Sideloadly.\n> - Recon_Bolt-v2.6-NoWidgets.ipa *(uses 1 App ID)* — Main app only without the Widgets extension. Recommended for Sideloadly on free Apple IDs or if you want to save App IDs within the 10-App-ID weekly limit.\n\nMajor feature, UI, and pe…",
+          "downloadURL": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.6/Recon_Bolt-v2.6-NoWidgets.ipa",
+          "size": 118769055,
+          "minOSVersion": "16.0",
+          "releaseTag": "v2.6",
+          "source": "https://github.com/TMaume/Recon-Bolt-Revived/releases/tag/v2.6"
+        }
+      ],
+      "version": "2.6",
+      "versionDate": "2026-12-15",
+      "versionDescription": "> [!WARNING]\n> Choose the right .ipa for your Apple ID / sideloading setup:\n> - Recon_Bolt-v2.6-Widgets.ipa *(uses 2 App IDs)* — Includes the main app + Home & Lock Screen Widgets extension. Works with paid Apple Developer accounts, TrollStore, and AltStore / SideStore / iloader on free Apple IDs (ALTAppGroups remapping supported) if you have 2 App IDs available. Sideloadly cannot remap ALTAppGroups on free Apple IDs, so widgets will not work with Sideloadly.\n> - Recon_Bolt-v2.6-NoWidgets.ipa *(uses 1 App ID)* — Main app only without the Widgets extension. Recommended for Sideloadly on free Apple IDs or if you want to save App IDs within the 10-App-ID weekly limit.\n\nMajor feature, UI, and pe…",
+      "downloadURL": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.6/Recon_Bolt-v2.6-NoWidgets.ipa",
+      "size": 118769055,
+      "minOSVersion": "16.0",
+      "installNotes": "由收录请求 #19 自动添加。Bundle ID com.dtl21.Recon-Bolt 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS / iPadOS 16.0，源里的真实值以 IPA 内 Info.plist 为准。",
+      "installNotesSource": "https://github.com/TMaume/Recon-Bolt-Revived"
+    },
+    {
       "name": "ReelFlow",
       "bundleIdentifier": "com.reelflow.app",
       "developerName": "Darklessing",
@@ -5045,7 +5102,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created",
-      "caption": "收录 86 款应用，IPA 直连各项目发布地址。",
+      "caption": "收录 87 款应用，IPA 直连各项目发布地址。",
       "date": "2026-12-15",
       "tintColor": "#7C5CFF",
       "notify": false

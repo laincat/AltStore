@@ -962,4 +962,22 @@ UPSTREAM_APPS = [
             "\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。"
         ),
     },
+    {
+        "bundleIdentifier": 'com.dtl21.Recon-Bolt',
+        "repo": 'TMaume/Recon-Bolt-Revived',
+        "asset": lambda n: re.match('^Recon_Bolt-v.*-NoWidgets\\.ipa$', n) is not None,
+        "name": 'Recon Bolt Revived',
+        "developerName": 'TMaume',
+        "subtitle": '实用工具 · 上游 TMaume',
+        "category": 'utilities',
+        "tintColor": '#42D142',
+        "iconURL": 'https://raw.githubusercontent.com/TMaume/Recon-Bolt-Revived/main/Shared/BundledAssets/app%20icons/AppIconTacticalHeatmap.png',
+        "installNotes": '由收录请求 #19 自动添加。Bundle ID com.dtl21.Recon-Bolt 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS / iPadOS 16.0，源里的真实值以 IPA 内 Info.plist 为准。',
+        "installNotesSource": 'https://github.com/TMaume/Recon-Bolt-Revived',
+        "description": (
+            '《无畏契约》的第三方 iOS 伴侣，提供战绩、段位历史和商店轮换查看。本条目为无小组件版'
+            "\n\n上游项目：https://github.com/TMaume/Recon-Bolt-Revived"
+            "\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。"
+        ),
+    },
 ]

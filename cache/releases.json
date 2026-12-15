@@ -39049,5 +39049,263 @@
       "body": "# Marco Movie Android 电视 / 盒子 0.6.1\n\n发布日期：2026-11-22。应用版本 `0.6.1`（版本代码 `97`）；最低 Android 6 / API 23。本次发布整合了全部电视端未发布的体验与能力升级，并同步落地完整高画质多内核播放与片源适配升级（MPV 可选高画质内核 + Media3 OkHttp/HDR/响度增强 + HLS 伪装分片实时代理 + 256 KiB 直链分块缓存 + WebResolver 规则/去广告 + WebView 异步 JS 兜底 + 内置 CPython 3.11 运行时）。\n\n## 本次更新\n\n- **可选 MPV 高画质播放内核（`libmpv 0.4.1`）与 Media3 全面增强**：\n  - 集成官方 Maven `dev.jdtech.mpv:libmpv:0.4.1`，可在播放菜单或设置页随时切换至 **MPV 高画质内核**（`PLAYER_ENGINE = 3`，保留既有 Exo / IJK / 系统播放器选项且异常时自动回退 Media3），支持 `gpu-next` + `libplacebo` HDR 自动峰值色调映射、`libass` 特效字幕、MIT 许可 `Anime4K_Upscale_CNN_x2_S.glsl` 实时超分滤镜及硬解 Direct-Guard 降级保护；\n  - Media3 内核升级为 `media3-datasource-okhttp:1.5.1`（HTTP/2 连接池与断连重试）、基于本机显示能力协商杜比视界基底降级（`hasDisplayDolbyVisionSupport`），并新增 Amlogic / 非广色域电视 HDR 窗体防闪策略（`shouldRequestWindowHdrColorMode`）；\n  - 新增 Media3 `LoudnessEnhancer` 与 MPV 音量增益双路**人声/响度增益**（`0..+12 dB`）。\n- **片源播放链路与脚本运行时升级**：\n  - **HLS 伪装分片实时修正代理（`HlsStreamProxy`）**：仅用 64 KiB 头部流式探测 3×188 字节 `0x47` TS 同步头即可零全片缓冲剥离伪装 PNG/JPG/GIF 头，重写嵌套 m3u8 / Key / Map，并支持可选点播 `#EXT-X-DISCONTINUITY` 广告段启发式过滤；\n  - **256 KiB 直链本地分块缓存（`MediaDiskCache`）**：为直链点播提供 `/kcache/<sid>` 落盘分块缓存（完整 HTTP `206` Range 与 `416` 自动降级、LRU 回收，默认 256 MB，支持关闭至 1024 MB 可调）；\n  - **配置级嗅探规则与广告拦截（`Cms` / `WebResolver`）**：支持解析配置 `rules`（`hosts` / `regex` / `exclude` / `script` / `click`）与 `ads` 列表，提供广告域名拦截、自动点击脚本注入、Cookie 透传、RTMP/RTSP 直链捕获及 API 26+ `onRenderProcessGone` 渲染进程恢复；\n  - **离屏 WebView 异步 JS 兜底与内置原生 CPython 3.11**：QuickJS 遇到 `Promise` / `DOMParser` / ES2022+ 脚本异常时自动回退至离屏 Blink WebView（`WebViewJsEngine`）；内置官方 CPython `3.11.17-0` 与 NDK r28c 编译的 `libmarco_python.so` 桥接（含官方纯 Python `requests` / `urllib3` / `certifi` / `idna` / `charset_normalizer` / `soupsieve` / `pyaes` 与 `Crypto` / `lxml` / `bs4` 兼容层），原生运行 Python 3.11 爬虫源，无需外部 Python 环境。\n- **电视端大版本功能与操控体验整合**：\n  - **AList 原生网盘源引擎（`AlistAccounts` / `AlistEngine`）**：支持挂载多组 AList 服务、自动令牌刷新、自然集数排序、直链播放及中文字幕自动优先挂载；\n  - **智能音轨/字幕记忆与跨源续播兜底**：新增 `SubtitlePreferenceStore`（双语简体中文优先、智能规避口述影像音轨、分剧集记忆偏好）与 `HistoryResumeMatcher`（",
       "ipas": []
     }
+  ],
+  "TMaume/Recon-Bolt-Revived": [
+    {
+      "tag": "v2.6",
+      "name": "Recon Bolt Revived v2.6",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-15",
+      "published_at": "2026-12-15T00:56:58Z",
+      "body": "> [!WARNING]\n> **Choose the right `.ipa` for your Apple ID / sideloading setup:**\n> - **`Recon_Bolt-v2.6-Widgets.ipa`** *(uses 2 App IDs)* — Includes the main app + Home & Lock Screen Widgets extension. Works with paid Apple Developer accounts, TrollStore, and **AltStore / SideStore / iloader** on free Apple IDs (`ALTAppGroups` remapping supported) if you have 2 App IDs available. **Sideloadly cannot remap `ALTAppGroups` on free Apple IDs, so widgets will not work with Sideloadly.**\n> - **`Recon_Bolt-v2.6-NoWidgets.ipa`** *(uses 1 App ID)* — Main app only without the Widgets extension. Recommended for **Sideloadly** on free Apple IDs or if you want to save App IDs within the 10-App-ID weekly limit.\n\nMajor feature, UI, and performance update introducing the **9-chapter Act Wrapped**, per-map **Heat Maps**, **Interactive Line-Ups Map**, **Landscape Desk Companion**, preloaded **Stats**, and the **Tactical** app icon suite.\n\n### Highlights\n\n* **Act Wrapped Overhaul (9 Chapters):**\n  * Rebuilt **Act Wrapped** into 9 interactive chapters covering Chronotype & stamina curves, gunplay mechanics & Body Map, spatial kill/cemetery heatmaps, economy & clutches, annotated RR timeline, squad & nemesis social stats, Store & Recon Bolt Archive, and interactive quizzes.\n  * Added **Hype / Roast** editorial tone switching, **Multi-Account Merge**, and customizable **9:16 Share Cards** (4 card types, 4 visual themes, and optional username hiding).\n* **Per-Map Heat Maps & Preloaded Stats:**\n  * Added a dedicated **Heat Maps** subview in Stats showing kill hotspots and death cemetery callout zones for every played map (excluding Skirmish).\n  * Added background preloading (`StatisticsPreloadCache`) for instant Stats tab rendering without UI pop-in.\n* **Interactive Line-Ups Map:**\n  * Added zoomable tactical minimaps with dynamic screen-space spot clustering and direct video previews.\n* **Landscape Desk Companion:**\n  * Added 2nd-screen landscape Desk Mode for live matches and Agent Sele",
+      "ipas": [
+        {
+          "name": "Recon_Bolt-v2.6-NoWidgets.ipa",
+          "size": 118769055,
+          "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.6/Recon_Bolt-v2.6-NoWidgets.ipa",
+          "id": 882546146,
+          "updated_at": "2026-12-15T00:54:24Z",
+          "digest": "sha256:bfb7659491b9251c644b10ee9613276b48758fbb8ff84b0d22732a66c4fc8f0e",
+          "state": "uploaded"
+        },
+        {
+          "name": "Recon_Bolt-v2.6-Widgets.ipa",
+          "size": 242034478,
+          "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.6/Recon_Bolt-v2.6-Widgets.ipa",
+          "id": 882546150,
+          "updated_at": "2026-12-15T00:56:56Z",
+          "digest": "sha256:d2585bebd56588848d8a1f895f7c82ef0fb6b3751c7b36fa1e3b49ed3c69fb06",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v2.5.2",
+      "name": "Recon Bolt Revived v2.5.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-14",
+      "published_at": "2026-12-14T15:56:21Z",
+      "body": "> [!WARNING]\n> **Choose the right `.ipa` for your Apple ID / sideloading setup:**\n> - **`Recon_Bolt-v2.5.2-Widgets.ipa`** *(uses 2 App IDs)* — Includes the main app + Home & Lock Screen Widgets and Live Activities extension. Works with paid Apple Developer accounts, TrollStore, and **AltStore / SideStore / iloader** on free Apple IDs (`ALTAppGroups` remapping supported) if you have 2 App IDs available. **Sideloadly cannot remap `ALTAppGroups` on free Apple IDs, so widgets will not work with Sideloadly.**\n> - **`Recon_Bolt-v2.5.2-NoWidgets.ipa`** *(uses 1 App ID)* — Main app only without the Widgets extension. Recommended for **Sideloadly** on free Apple IDs or if you want to save App IDs within the 10-App-ID weekly limit.\n\nMajor feature, UI, and performance update introducing the **Collection** locker in the Hub, **Live Activities & Dynamic Island** match tracking, **Crosshair Compare**, **Store & Wishlist enhancements**, and expanded **Notifications & Widgets**.\n\n### Highlights\n\n* **Collection Locker (Hub):**\n  * Added a dedicated **Collection** tab in the Hub to browse your owned skins, levels, chromas, and equips with smooth 120fps scrolling and full French localization.\n* **Live Activities & Dynamic Island:**\n  * Added live match tracking on the Lock Screen and Dynamic Island during active games.\n* **Store, Wishlist & Budget:**\n  * Added **Seen count** appearance badges, a discreet **VP budget** indicator, **Wishlist sorting**, and an automatic **Wishlist total VP estimate**.\n  * Improved pending purchase handling, remote image metadata, icon caching, and shop history matching/pagination.\n* **Crosshairs & Match Details:**\n  * Added **Crosshair Compare** side-by-side comparison with image export and refined Crosshair Studio controls.\n  * Upgraded the community crosshair database search with instant filtering by traits.\n  * Added a **Key Round Highlights** filter bar and smoother round timeline animations in Match Details.\n* **Notifications & Widgets:**\n  * Added ",
+      "ipas": [
+        {
+          "name": "Recon_Bolt-v2.5.2-NoWidgets.ipa",
+          "size": 108724322,
+          "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.5.2/Recon_Bolt-v2.5.2-NoWidgets.ipa",
+          "id": 880381149,
+          "updated_at": "2026-12-14T15:47:35Z",
+          "digest": "sha256:e3b90dda2d8c0602978eee73ec231182c77fe8a14833e36a403d488bb59cb682",
+          "state": "uploaded"
+        },
+        {
+          "name": "Recon_Bolt-v2.5.2-Widgets.ipa",
+          "size": 222200078,
+          "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.5.2/Recon_Bolt-v2.5.2-Widgets.ipa",
+          "id": 880381174,
+          "updated_at": "2026-12-14T15:56:19Z",
+          "digest": "sha256:cceb3e45749b521874b38a12b842856b18eb593e2edd38c0c8e70776d82e1a67",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v2.5.1",
+      "name": "Recon Bolt Revived v2.5.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T00:22:47Z",
+      "body": "> [!WARNING]\n> **Choose the right `.ipa` for your Apple ID / sideloading setup:**\n> - **`Recon_Bolt-v2.5.1-Widgets.ipa`** *(uses 2 App IDs)* — Includes the main app + Home & Lock Screen Widgets extension. Works with paid Apple Developer accounts, TrollStore, and **AltStore / SideStore / iloader** on free Apple IDs (`ALTAppGroups` remapping supported) if you have 2 App IDs available.\n> - **`Recon_Bolt-v2.5.1-NoWidgets.ipa`** *(uses 1 App ID)* — Main app only without the Widgets extension. Recommended for free Apple ID sideloading if you want to save App IDs within the 10-App-ID weekly limit.\n\nFeature, UI, and backup update introducing **Profile Studio**, upgraded **Loadout & Profile Share Cards**, **weekly/monthly split `.rbbackup` exports & multi-file batch import**, and **Blueprint Blue** as the default app icon.\n\n### Highlights\n\n* **Profile Studio (Hub):**\n  * Added **Profile Studio** custom card builder with 5 layouts, 7 themes, custom badges, agent portraits, equipped skins, and 9:16 Story export.\n* **Share Cards & UI Overhaul:**\n  * Redesigned Loadout & Profile Share Cards with an accent glow toggle (enabled by default).\n  * Updated Settings with the official Discord community & support links.\n* **Backups (`.rbbackup`) Overhaul:**\n  * Raised single-module decompression limit to **1.5 GiB** and max archive limit to **1 GiB** so large match caches restore without hitting size limits.\n  * Added **By Month** and **By Week** match history splitting on export with automatic size estimates, `Recommended` badge, and per-period selection checkboxes.\n  * Added **multi-file batch import** directly from the file picker (with `-Core` ordering, live progress bar, per-file status, and retry with password support).\n  * Included **Profile Studio designs** and **saved local crosshairs** in backups.\n* **Widgets & App Icons:**\n  * Fixed Lock Screen Battle Pass & Missions widget countdowns.\n  * Set **Blueprint Blue** as the default primary app icon and resolved dark/tinted home scr",
+      "ipas": [
+        {
+          "name": "Recon_Bolt-v2.5.1-NoWidgets.ipa",
+          "size": 105759872,
+          "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.5.1/Recon_Bolt-v2.5.1-NoWidgets.ipa",
+          "id": 852924887,
+          "updated_at": "2026-12-09T00:20:22Z",
+          "digest": "sha256:0112ad14620f6976fa64235b9ef49fc4d233937385f192ef985b11f94ddf8cc2",
+          "state": "uploaded"
+        },
+        {
+          "name": "Recon_Bolt-v2.5.1-Widgets.ipa",
+          "size": 215889965,
+          "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.5.1/Recon_Bolt-v2.5.1-Widgets.ipa",
+          "id": 852924888,
+          "updated_at": "2026-12-09T00:22:47Z",
+          "digest": "sha256:3f97d7bded41a634a37e8e7e5d942261213aedc6e825ed1579de9e6ce8f70f87",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v2.5",
+      "name": "Recon Bolt Revived v2.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T23:43:41Z",
+      "body": "> [!WARNING]\n> **Choose the right `.ipa` for your Apple ID / sideloading setup:**\n> - **`Recon_Bolt-v2.5-Widgets.ipa`** *(uses 2 App IDs)* — Includes the main app + Home & Lock Screen Widgets extension. Use this if you have a paid Apple Developer account, TrollStore, or enough free App IDs.\n> - **`Recon_Bolt-v2.5-NoWidgets.ipa`** *(uses 1 App ID)* — Main app only without the Widgets extension. Recommended for free Apple ID sideloading (AltStore / SideStore / Sideloadly) to stay within the 10-App-ID limit (note that App Groups & widget extensions also require a paid Apple Developer membership to sync across processes).\n\nMajor feature update introducing **6 new interactive Home & Lock Screen widgets**, **Crosshair Studio** with a **12k+ VCRDB database**, **Blueprint app icons**, expanded **Match & Career Stats**, **Store Calendar**, and a **Backup overhaul**.\n\n### Highlights\n\n* **Interactive & Lock Screen Widgets:**\n  * Added **6 new Home & Lock Screen widgets** with interactive actions, offline snapshots, deep links, iOS 18 accented rendering, and custom **Sync Widget Accent** color settings.\n  * Added dual build support so sideloaders can choose between the full widget edition (2 App IDs) or the lightweight app-only edition (1 App ID).\n* **Crosshair Studio & Player Settings:**\n  * Added **Crosshair Studio** with a **12k+ VCRDB crosshair database**, real map background previews, and per-account caching.\n  * Added **Player Settings Inspector** and upgraded **Player Settings Snapshots**.\n* **Stats, Career & Match Details:**\n  * Added tabbed **Win Rate** and **K/D** views, grouped **Hit Distribution**, collapsible **Playtime**, and round-by-round kill & damage breakdowns in Match Details.\n  * Fixed **Session Recap** truncation and refined Career & Stats card layouts.\n* **Store, Live, Hub & Backups:**\n  * Added **Shop History Calendar**, recorded bundle support in Bundle Details / Store / Wishlist, **Live Loadout Inspector** in Agent Select, **Mission XP** pace verdicts,",
+      "ipas": [
+        {
+          "name": "Recon_Bolt-v2.5-NoWidgets.ipa",
+          "size": 100236063,
+          "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.5/Recon_Bolt-v2.5-NoWidgets.ipa",
+          "id": 850020627,
+          "updated_at": "2026-12-08T10:53:24Z",
+          "digest": "sha256:b3f9cfdd7b57db92a526635ad926da3eee79839ea638a02a32ee2cf99cb49fe4",
+          "state": "uploaded"
+        },
+        {
+          "name": "Recon_Bolt-v2.5-Widgets.ipa",
+          "size": 204548650,
+          "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.5/Recon_Bolt-v2.5-Widgets.ipa",
+          "id": 850020626,
+          "updated_at": "2026-12-08T10:53:53Z",
+          "digest": "sha256:ad1ad592775d5d2cecc247aebd84b97bed10beebfdc1453db8c61aef75a0ec22",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v2.4.1",
+      "name": "Recon Bolt Revived v2.4.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-03",
+      "published_at": "2026-12-03T07:28:02Z",
+      "body": "Feature & polish update building on v2.4 with Gauntlet mode support, redesigned Team Deathmatch & FFA Deathmatch match details, live party detection, on-demand bundle asset fetching, Loadout & Store enhancements, and Lineup media fixes.\n\n### Highlights\n\n* **Gauntlet Mode & Match Details:**\n  * Added a 51-ability Gauntlet catalog with per-round HP tracking and dedicated Gauntlet match UI.\n  * Redesigned **Team Deathmatch (TDM)** and **FFA Deathmatch** match details, performance tabs, and share cards (with Team MVP disabled on solo FFA teams).\n* **Live Match & Social:**\n  * Added party detection badges and on-demand player stats overview in Live Match.\n  * Fixed friend name change history tracking and added scoped filtering.\n* **Store, Loadout & Hub:**\n  * Added on-demand fetching for newly released Featured Bundles and an upgraded fallback card/detail view showing bundle price, countdown, item count, included items with prices, and a **Refresh Assets** button.\n  * Added buddy sort/filter menu, buddy inspector, Weapon Detail link in Gun Customizer, long-press multi-format preview for player cards, and active privacy status icons on the collapsed Privacy Settings row.\n  * Reused inventory detail views for store banners, buddies, and sprays, and swapped Contracts **Agents** and **New Agent** tab order.\n  * Added modular **GitHub Release Share Card** in Settings (including Instagram Story `9:16` export).\n* **Fixes:**\n  * Lineups now support YouTube embeds, MP4 redirects, proper URL encoding, and pinch-to-zoom lineup images.\n  * Fixed Session Recap snapshot rendering in dark mode, Account Overview quick button truncation, and uniformized privacy icons.\n\n### How to Install\n\nDownload `Recon_Bolt.ipa` below and sideload it onto your iOS device using one of the following tools:\n\n* Windows / macOS: Sideloadly https://sideloadly.io/\n* Linux: iloader https://github.com/nab138/iloader or `xtool install --usb Recon_Bolt.ipa`",
+      "ipas": [
+        {
+          "name": "Recon_Bolt.ipa",
+          "size": 86014506,
+          "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.4.1/Recon_Bolt.ipa",
+          "id": 826207770,
+          "updated_at": "2026-12-03T08:09:40Z",
+          "digest": "sha256:b813492f40280aaff66ca243cef20afd62853ef05be1d9db3cad4591121cf1fc",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v2.4",
+      "name": "Recon Bolt Revived v2.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-01",
+      "published_at": "2026-12-01T15:11:24Z",
+      "body": "Complete **Tactical Editorial** UI overhaul across the entire app, paired with the new Overhaul app icon suite (**Stealth Crimson** default), Ranked & MMR analysis, Group Performance telemetry, redesigned Duel History, Store & Night Market notifications, and Riot rich-text markup rendering.\n\n### Highlights\n\n- **Tactical Editorial UI Overhaul & App Icons:**\n  - **New Overhaul App Icons:** Set **Stealth Crimson** as the new default Home Screen icon and added an **Overhaul** section in the icon switcher (`Stealth Crimson`, `Obsidian Crimson`, `Crimson Telemetry`), while preserving the classic purple `Revived` icon in Default Icons.\n  - **5-Tab Navigation & Visual System:** Unified `.reconSurface`, beveled pills (`ReconSegmentedBar`), `ReconMetricTile`, and `.reconCardPress` across `Career`, `Live`, `Store`, `Hub`, and `Settings`.\n  - **Career, Match List & Match Details:** Editorial Career Hero, broadcast match cards with fixed Score/RR/KDA layout, cinema Match Details hero with sliding tabs, Rank & RR Impact card, lobby rank/ACS% badges, and redesigned Duel History (hit zones, range, and shield badges).\n  - **Live, Store & Loadout:** Live Mission Control, Store & Accessory showcases, cinema Bundle/Skin/Expression details, Wishlist & Shop History, Weapon Loadout grid, Gun Customizer, Asset Pickers, and Preset editors/inspectors.\n  - **Hub Encyclopedia & Archives:** Artwork-first Agents, Maps, and Weapons encyclopedia, Valorant rich-text markup rendering (`<whitebold>`, `<debuffred>`, `<teal>`) in agent & ability descriptions, Lineups, Contract Archive/Pass, Season Goals, Progress Timelines, and Player Settings Snapshots.\n  - **Party & Settings:** Redesigned Party sheets/settings and all Settings subviews (Account Hero, Theme previews, Accent Swatch Studio, App Icon Picker, Storage Management, Request Log, Assets/Language Picker, and Backup Player Picker).\n- **Analytics & Match Telemetry:**\n  - Added Ranked & MMR Analysis (`RankedAnalysisView`), Group Performance analyt",
+      "ipas": [
+        {
+          "name": "Recon_Bolt.ipa",
+          "size": 77788604,
+          "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.4/Recon_Bolt.ipa",
+          "id": 818049016,
+          "updated_at": "2026-12-01T15:37:59Z",
+          "digest": "sha256:17a07ffffd889d968c514d75ad38079bd34e4ce724112e45b2f3e884ef4f9782",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v2.3",
+      "name": "Recon Bolt Revived v2.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-26",
+      "published_at": "2026-11-26T10:14:14Z",
+      "body": "Party & Custom Game overhaul, Map Ranks analytics, UTC shop history deduplication, and a full app-wide performance optimization pass across UI, storage, backups, and the ValorantAPI SDK.\n\n### Highlights\n\n- **Party & Custom Game Selector:**\n  - Redesigned party management (`PartyInfoBox`, `PartySettingsView`, `PartyServerSelectionView`, `PartyCodeSheet`, `PartyInviteFriendsView`) with practice range agent selector and cleaner custom game controls.\n  - Fixed Custom Game map filtering (`CustomGameConfigs.validMaps`, `ModeCategory`, `PartyCustomGameSettingsSheet`): strict per-mode filtering with zero cross-mode leakage across Standard, Team Deathmatch (`/HURM/`), Skirmish (`/Duel/`), Gauntlet (`/AbilityDraft/`), and `Queues[].MapWeights` fallback, plus automatic map reset when switching modes.\n  - Removed live in-game/party XMPP MUC chat code after Riot blocked the endpoints.\n- **Map Ranks & Match Analytics:**\n  - Added Map Ranks (`MapRatingsView` / `MapRatingCalculator`) with act filtering, best agents, match history, and a linear `O(N)` geometric rating recurrence.\n  - Added cached match accolades lookup, async report computation, and faster match share card rendering.\n- **Shop History & Store:**\n  - Keyed `ShopHistoryStore` by UTC daily rotation window to prevent duplicate overlapping entries and cached Wishlist / Shop History filtering.\n- **App, Storage, Backup & SDK Performance:**\n  - Migrated JSON stores (`WishlistManager`, `ShopHistoryStore`, `SeasonGoalStore`, `LoadoutPresetManager`, `ProgressTimelineStore`, `AccoladesCacheStore`, `LineupsManager`, `PlayerSettingsSnapshotStore`) to async startup loading and batched writes (`recordBatch`).\n  - Optimized `.rbbackup` export/import with native `CommonCrypto` PBKDF2, parallel `StreamingBuilder`, and zero-copy `BinaryCursor`.\n  - Shared `URLSession` instances, added O(1) lookups across `AssetCollection`, `Favorites`, and `SocialManager`, added scene-phase/sheet-aware live polling, and switched heavy SwiftUI lists to `",
+      "ipas": [
+        {
+          "name": "Recon_Bolt.ipa",
+          "size": 58007822,
+          "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.3/Recon_Bolt.ipa",
+          "id": 795316064,
+          "updated_at": "2026-11-26T10:14:13Z",
+          "digest": "sha256:862aa683c24c57f106f5e3daa333a785540428514c703c55c23923440b846ba4",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v2.2",
+      "name": "Recon Bolt Revived v2.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-24",
+      "published_at": "2026-11-24T22:20:32Z",
+      "body": "Feature & UI overhaul for Recon Bolt Revived, introducing modular tamper-verified backups, in-game Riot favorites sync, Progress Timelines, Account Overview, and redesigned Career, Loadout, Shop, and Social views.\n\n### Highlights\n\n* **Modular Tamper-Verified `.rbbackup` Export & Import**:\n  * Export and import cached data (matches, profiles, career summaries, shop history, season goals, progress timelines, loadout & favorites presets, social friends/pinned friends/chat, wishlist, lineups, and app settings) with per-module and per-player selection, optional password encryption, and integrity/semantic validation.\n* **Career, Match Details & Profile**:\n  * **Career Summary**: Redesigned `CareerSummaryView` with horizontal queue tabs (`Competitive`, `Swiftplay`, `Unrated`, `Other Modes`, etc.), current & all-time stats, collapsible previous acts, and **Total Ranks Earned** (`1 per 3 Acts` Rank Legacy tracker).\n  * **Expanded Rank Timeline**: Updated `CareerSummaryCollapsibleCard` with an 8-act rank progression chart, `Lifetime Peak` line, and `This Act` / `All Acts` split win-rate bars.\n  * **Accolades & Agent Mastery**: Added accolade emblems, Recent Matches list, disk caching (`AccoladesCacheStore`), pinned Match Details tab bar, Agent Mastery UI redesign, and Profile/Match share cards.\n* **Loadout, Skins & Presets**:\n  * **Skins & Expressions**: Redesigned pickers and detail views with stats header, star filter menu, context menus, in-game VALORANT favorites sync (`FavoritesManager`), and multi-category wishlist support.\n  * **Loadout & Favorites Presets**: Redesigned preset menus with pinning to top, optional custom photo / player card banners (with filter & sort), partial section selection, and live Riot favorites preset syncing.\n* **Shop & Wishlist**:\n  * Redesigned `WishlistView` (multi-account Daily Check, 2-column rarity-tinted cards, multi-category picker) and `ShopHistoryView` (current shop 2x2 grid, frequency stats, accessory offers tracking).\n* **Hub & Prog",
+      "ipas": [
+        {
+          "name": "Recon_Bolt.ipa",
+          "size": 51800358,
+          "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.2/Recon_Bolt.ipa",
+          "id": 789076758,
+          "updated_at": "2026-11-24T22:20:31Z",
+          "digest": "sha256:314f3f3e434f8a0a5b6afa3d8b675d9a1ea30fabf0f908b0cef4095e0722c36f",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v2.1",
+      "name": "Recon Bolt Revived v2.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-24",
+      "published_at": "2026-11-24T15:42:08Z",
+      "body": "Performance & concurrency overhaul for Recon Bolt Revived and `ValorantAPI-Revived`, along with key bug fixes including native Riot player search.\n\n### Highlights\n\n* **Career & Match List Performance**:\n  * Offloaded heavy `MatchListView` computations (Agent Mastery summaries, Accolades report, Latest Session recap, Season Goal trajectory, and cached match lookups) off the Main Thread, coalesced behind a unified compute key.\n  * Bounded parallel `MatchDetails` pre-fetching (4-way `withTaskGroup` with cancellation support) in `LoadingSection` and `MatchDetailsView`, avoiding request bursts during fast navigation.\n  * Optimized `LocalDataManager` with parallel off-main disk loading, in-memory entry caps (`MatchDetails` capped at 60 entries), and non-blocking utility persistence.\n\n* **Image Pipeline & Disk Cache Overhaul (`ImageManager`)**:\n  * Replaced global `ObservableObject` image invalidations with a two-tier `NSCache` (downsampled + outlined variants with automatic memory-warning purge), off-main `CGImageSource` downsampling buckets (`.icon`, `.medium`, `.banner`, `.full`), and in-flight request coalescing.\n  * Added non-blocking background `HEAD` revalidation for cached assets, startup prewarming for hot assets (maps, agents, latest act ranks), and cached `UIImage.bundledAsset` lookups.\n  * Fixed a bug in `AssetImage.migrate(to:)` where `localFolder == oldLocalFolder` (such as builds without App Groups) wiped the on-disk image cache on every launch.\n\n* **Storage & Main-Thread Responsiveness**:\n  * Moved `AssetCollection` out of `UserDefaults` into `AssetCollection.json` (with one-shot migration and backup fallback), eliminating large synchronous plist reads/writes on launch.\n  * Converted `LocalJSONStore` and `UsernameHistoryStore` to async/debounced/throttled off-main persistence, cached multi-account `SocialManager` persistence, made `ClientLogView` encoding lazy, and capped `ClientLog` bodies at 64 KB in memory.\n\n* **Social, XMPP & Networking Stability**:\n  *",
+      "ipas": [
+        {
+          "name": "Recon_Bolt.ipa",
+          "size": 20779444,
+          "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.1/Recon_Bolt.ipa",
+          "id": 787782776,
+          "updated_at": "2026-11-24T15:42:07Z",
+          "digest": "sha256:0d4fe63e403867b49f14d94968f8617b78eb438ead10fbaced0679c0221c4508",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v2.0",
+      "name": "Recon Bolt Revived v2.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-22",
+      "published_at": "2026-11-22T21:58:32Z",
+      "body": "Major v2.0 update for **Recon Bolt Revived**, introducing redesigned match analytics, agent mastery, social & cloud tools, advanced statistics, and full customization support.\r\n\r\n### Highlights\r\n\r\n- **Match Details Redesign**:\r\n  - New **Summary** tab featuring a Performance Score bell curve, match ranking, and detailed category breakdown (`Fights`, `Support`, `Impact`, `Survivability`, and `Economy`).\r\n  - Redesigned **Scoreboard** with collapsible player cards, team grouping toggle, compact view mode, focused player selector bar, and expanded per-player combat metrics.\r\n  - Interactive **Rounds** timeline with spike plant/defuse badges, kill feed, and per-round player performance.\r\n  - **Duels** head-to-head matrix across teammates and opponents.\r\n  - Dedicated **Performance** tab with Round-by-Round breakdown, Opponent Matchups, Site Preference, and Weapons Used.\r\n- **Career, Statistics & Session Recap**:\r\n  - **Agent Mastery** system across Career & Contracts with Act Level progress, lifetime levels, portrait upgrades, and reward tracks.\r\n  - Clickable **Accolades** grid supporting both **This Act** and **All Acts** breakdowns with personal bests.\r\n  - **Season Goals** tracker with custom target creation and live progression monitoring.\r\n  - **Session Recap** summary card with session RR gains, match results, K/D, ACS, and performance overview.\r\n  - **Advanced Statistics** featuring Agent, Map, Weapon, and Duo breakdowns alongside Economy, K/D Ratio, Hit Distribution, and Win Rate analytics.\r\n  - Improved **Match Cards** with full-bleed agent artwork banners, integrated navigation chevrons, and yellow performance bonus segments around rank progress rings.\r\n- **Live, Loadout & Store**:\r\n  - Dual collapsible **Contracts** dropdowns separating **Agent Masteries** and **Legacy Agent Contracts**.\r\n  - Account **Level Border** switcher in Loadout (`Automatic` + all unlockable borders with live player card preview).\r\n  - **Loadout Presets**, **Favorites Presets**, **Lo",
+      "ipas": [
+        {
+          "name": "Recon_Bolt.ipa",
+          "size": 43189880,
+          "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.0/Recon_Bolt.ipa",
+          "id": 782438058,
+          "updated_at": "2026-11-23T10:06:58Z",
+          "digest": "sha256:a8175f73d619050cc03814620c6c9199844b9fc97d2bdd94139b47cc49143a29",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.4",
+      "name": "Recon Bolt Revived v1.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-22",
+      "published_at": "2026-11-22T11:01:27Z",
+      "body": "Revived build of Recon Bolt (v1.4) based on the original open-source app with updated Riot authentication, fixed API endpoints, performance optimizations, and new game mode support.\n\n### Highlights\n- **Riot WebView OAuth Login & 2FA:** Persistent WKWebView sign-in supporting 2FA app switching and automatic cookie-based session refresh.\n- **API & Asset Fixes:** Bypassed Cloudflare 403 blocks, added dynamic Riot client version resolution, updated `contracts` and `playerloadout` v3 (`ActiveExpressions`), resolved empty `match-details` player names via Riot's Name Service API, and fixed `valorant-api.com` card, search bar, and unranked badge layouts.\n- **New Features, Weapons & Modes:** Added Bandit, Warden, and Outlaw, a confirmed Dodge button during Agent Select, Pro features unlocked by default, disabled incognito player anonymization, and full support for **Gauntlet: Glitched** (8 duo teams, authoritative `1st`–`8th` placement & remaining HP, official team mascots & names, and extracted `\"O\"` / `\"X\"` Robo-Agent portraits, plus a dedicated **Gauntlet Robot** entry in Statistics).\n- **Performance & iOS 26+ Liquid Glass:** Fixed Match Details memory spikes and crashes by downsampling and caching `256×256` agent icons and pre-rendering white icon outlines off-main-thread; enabled the iOS 26+ Liquid Glass floating tab bar (always expanded).\n- **Revived Branding & Bundled Assets:** Renamed app to Recon Bolt Revived, added the smoothed Revived default icon alongside the classic OG icon, updated About/Credits, and bundled UI assets and colors for single-app sideloading (`iOS 16+`, unsigned IPA).\n\n### How to Install\nDownload `Recon-Bolt_v1.4.ipa` below and sideload it onto your iOS device using one of the following tools:\n- **Windows:** [Sideloadly](https://sideloadly.io/)\n- **Linux:** [iloader](https://github.com/nab138/iloader)\n\nFor more information on how to use these tools, please check their documentation or search for tutorials online if needed.\n\n> **Note on Widgets:**",
+      "ipas": [
+        {
+          "name": "Recon-Bolt_v1.4.ipa",
+          "size": 14078797,
+          "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v1.4/Recon-Bolt_v1.4.ipa",
+          "id": 778768130,
+          "updated_at": "2026-11-22T11:01:26Z",
+          "digest": "sha256:5e35c5e341d4d5329677b7ffb5a172c67c5118d4863f5ec737ae517620399f59",
+          "state": "uploaded"
+        }
+      ]
+    }
   ]
 }
