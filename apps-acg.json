@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source.acg",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "ACG 与视频",
-  "description": "收录 51 款 iOS 应用，涵盖动画、漫画、轻小说、游戏、模拟器与视频应用。",
+  "description": "收录 52 款 iOS 应用，涵盖动画、漫画、轻小说、游戏、模拟器与视频应用。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -1185,6 +1185,63 @@
       "minOSVersion": "18.0",
       "installNotes": "Windows/主机游戏运行前端，部分游戏需按上游文档配置 JIT（仓库内有 builtin-stikjit 文档）。",
       "installNotesSource": "https://github.com/intraducine/iridium"
+    },
+    {
+      "name": "i短剧",
+      "bundleIdentifier": "com.local.STV",
+      "developerName": "my-name-is-alan",
+      "subtitle": "影音娱乐 · 上游 my-name-is-alan",
+      "localizedDescription": "支持 iPhone 和 iPad 的短剧播放与阅读框架，可导入自有插件与配置，支持画中画、倍速和断点续播。应用不内置片源或插件\n\n上游项目：https://github.com/my-name-is-alan/iDuanJu\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/my-name-is-alan.png?size=460",
+      "tintColor": "#D043B2",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.0.34",
+              "date": "2026-12-15",
+              "publishedAt": "2026-12-15T12:42:01Z",
+              "buildVersion": "35",
+              "buildNumber": "35",
+              "localizedDescription": "更新内容\n\n- iOS 26/27 顶栏与原生液态玻璃底栏同步修复：\n  - 修复 HomeTabBarScrollBinder / TopBarScrollCollapseObserver 重绑滚动视图时状态归零失步导致顶栏偶发卡死隐藏的问题，并将上滑展开阈值对齐原生底栏、增加停滚自动吸附与全链路底栏展开联动（二级页返回、点击收起态 Dock、音乐迷你条展开、回顶等均同步展开顶栏）。\n  - 消除 iOS 26/27 透明安全区占位触发的系统 UIScrollEdgeEffect 雾化横带（修复播放音乐时迷你条与底栏之间的发白截断条及顶栏收起后的状态栏模糊重影），并动态提升带音乐/听书迷你条时的底部可滚留白。\n- 插件详情二级列表真分页与上限放开（iOS / Android / Desktop）：\n  - 将 detail({ mode: \"list\", items }) 单页条目上限由写死的 120 条放宽至 2000 条，解决超 120 部作品的合集/标签详情被截断的问题。\n  - 新增真分页支持：请求透传 page 与可选游标 cursor，返回解析 hasMore、total / totalCount、nextPage 与 nextCursor / cursor，跨页自动去重并内置零新增防死循环保护；旧插件 100% 向后兼容。\n  - 详情页「作品列表」新增触底自动加载更多、加载进度角标（已加载 M / 共 N 部）、失败重试与手动「加载更多」交互。\n- 全三端架构瘦身：移除 TVBox 与苹果 CMS / 采集站支持（iOS / Android / Desktop…",
+              "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.34-release/STV-1.0.34b35-unsigned.ipa",
+              "size": 55438470,
+              "minOSVersion": "16.0",
+              "releaseTag": "v1.0.34-release",
+              "source": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.34-release"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0.34",
+          "date": "2026-12-15",
+          "publishedAt": "2026-12-15T12:42:01Z",
+          "buildVersion": "35",
+          "buildNumber": "35",
+          "localizedDescription": "更新内容\n\n- iOS 26/27 顶栏与原生液态玻璃底栏同步修复：\n  - 修复 HomeTabBarScrollBinder / TopBarScrollCollapseObserver 重绑滚动视图时状态归零失步导致顶栏偶发卡死隐藏的问题，并将上滑展开阈值对齐原生底栏、增加停滚自动吸附与全链路底栏展开联动（二级页返回、点击收起态 Dock、音乐迷你条展开、回顶等均同步展开顶栏）。\n  - 消除 iOS 26/27 透明安全区占位触发的系统 UIScrollEdgeEffect 雾化横带（修复播放音乐时迷你条与底栏之间的发白截断条及顶栏收起后的状态栏模糊重影），并动态提升带音乐/听书迷你条时的底部可滚留白。\n- 插件详情二级列表真分页与上限放开（iOS / Android / Desktop）：\n  - 将 detail({ mode: \"list\", items }) 单页条目上限由写死的 120 条放宽至 2000 条，解决超 120 部作品的合集/标签详情被截断的问题。\n  - 新增真分页支持：请求透传 page 与可选游标 cursor，返回解析 hasMore、total / totalCount、nextPage 与 nextCursor / cursor，跨页自动去重并内置零新增防死循环保护；旧插件 100% 向后兼容。\n  - 详情页「作品列表」新增触底自动加载更多、加载进度角标（已加载 M / 共 N 部）、失败重试与手动「加载更多」交互。\n- 全三端架构瘦身：移除 TVBox 与苹果 CMS / 采集站支持（iOS / Android / Desktop…",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.34-release/STV-1.0.34b35-unsigned.ipa",
+          "size": 55438470,
+          "minOSVersion": "16.0",
+          "releaseTag": "v1.0.34-release",
+          "source": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.34-release"
+        }
+      ],
+      "version": "1.0.34",
+      "versionDate": "2026-12-15",
+      "versionDescription": "更新内容\n\n- iOS 26/27 顶栏与原生液态玻璃底栏同步修复：\n  - 修复 HomeTabBarScrollBinder / TopBarScrollCollapseObserver 重绑滚动视图时状态归零失步导致顶栏偶发卡死隐藏的问题，并将上滑展开阈值对齐原生底栏、增加停滚自动吸附与全链路底栏展开联动（二级页返回、点击收起态 Dock、音乐迷你条展开、回顶等均同步展开顶栏）。\n  - 消除 iOS 26/27 透明安全区占位触发的系统 UIScrollEdgeEffect 雾化横带（修复播放音乐时迷你条与底栏之间的发白截断条及顶栏收起后的状态栏模糊重影），并动态提升带音乐/听书迷你条时的底部可滚留白。\n- 插件详情二级列表真分页与上限放开（iOS / Android / Desktop）：\n  - 将 detail({ mode: \"list\", items }) 单页条目上限由写死的 120 条放宽至 2000 条，解决超 120 部作品的合集/标签详情被截断的问题。\n  - 新增真分页支持：请求透传 page 与可选游标 cursor，返回解析 hasMore、total / totalCount、nextPage 与 nextCursor / cursor，跨页自动去重并内置零新增防死循环保护；旧插件 100% 向后兼容。\n  - 详情页「作品列表」新增触底自动加载更多、加载进度角标（已加载 M / 共 N 部）、失败重试与手动「加载更多」交互。\n- 全三端架构瘦身：移除 TVBox 与苹果 CMS / 采集站支持（iOS / Android / Desktop…",
+      "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.34-release/STV-1.0.34b35-unsigned.ipa",
+      "size": 55438470,
+      "minOSVersion": "16.0",
+      "installNotes": "由收录请求 #20 自动添加。Bundle ID com.local.STV 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS 16.0，源里的真实值以 IPA 内 Info.plist 为准。",
+      "installNotesSource": "https://github.com/my-name-is-alan/iDuanJu"
     },
     {
       "name": "Kazumi",
@@ -3017,7 +3074,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-acg",
-      "caption": "ACG 与视频源收录 51 款 iOS 应用。",
+      "caption": "ACG 与视频源收录 52 款 iOS 应用。",
       "date": "2026-12-15",
       "tintColor": "#7C5CFF",
       "notify": false

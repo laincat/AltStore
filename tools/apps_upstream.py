@@ -982,4 +982,21 @@ UPSTREAM_APPS = [
             "\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。"
         ),
     },
+    {
+        "bundleIdentifier": 'com.local.STV',
+        "repo": 'my-name-is-alan/iDuanJu',
+        "asset": lambda n: re.match('^STV-[0-9]+\\.[0-9]+\\.[0-9]+b[0-9]+-unsigned\\.ipa$', n) is not None,
+        "name": 'i短剧',
+        "developerName": 'my-name-is-alan',
+        "subtitle": '影音娱乐 · 上游 my-name-is-alan',
+        "category": 'entertainment',
+        "tintColor": '#D043B2',
+        "installNotes": '由收录请求 #20 自动添加。Bundle ID com.local.STV 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS 16.0，源里的真实值以 IPA 内 Info.plist 为准。',
+        "installNotesSource": 'https://github.com/my-name-is-alan/iDuanJu',
+        "description": (
+            '支持 iPhone 和 iPad 的短剧播放与阅读框架，可导入自有插件与配置，支持画中画、倍速和断点续播。应用不内置片源或插件'
+            "\n\n上游项目：https://github.com/my-name-is-alan/iDuanJu"
+            "\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。"
+        ),
+    },
 ]

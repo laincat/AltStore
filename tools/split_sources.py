@@ -29,6 +29,8 @@ ACG_AND_VIDEO = frozenset({
     'ReelFlow',
     # 自动收录（tools/auto_intake.py）加入；确认归属后可手工并入上面的分组。
     'MarcoMovie',
+    # 自动收录（tools/auto_intake.py）加入；确认归属后可手工并入上面的分组。
+    'i短剧',
 })
 
 

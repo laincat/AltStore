@@ -1,6 +1,6 @@
 # Laincat 工具箱 — SideStore / AltStore / LiveContainer 源文件
 
-自用的 iOS 侧载源（源名称 **Laincat 工具箱**，图标是 [@laincat](https://github.com/laincat) 的 GitHub 头像）：收录 87 个 iOS 应用，**自动跟随上游 GitHub Release 更新**。
+自用的 iOS 侧载源（源名称 **Laincat 工具箱**，图标是 [@laincat](https://github.com/laincat) 的 GitHub 头像）：收录 88 个 iOS 应用，**自动跟随上游 GitHub Release 更新**。
 
 三个客户端都能用：**SideStore / AltStore / LiveContainer**。
 
@@ -76,6 +76,7 @@
 | iPadn | `app.local.iPadn` | 2.3.5 | iOS 16.0+ | 无 | [mengangs/ipadn](https://github.com/mengangs/ipadn) |
 | Iridium | `software.iridium` | 0.2.0 | iOS 18.0+ | 无 | [intraducine/iridium](https://github.com/intraducine/iridium) |
 | iTorrent | `com.xitrix.iTorrent2` | 2.3.0 | iOS 16.0+ | 无 | [XITRIX/iTorrent](https://github.com/XITRIX/iTorrent) |
+| i短剧 | `com.local.STV` | 1.0.34 | iOS 16.0+ | 无 | [my-name-is-alan/iDuanJu](https://github.com/my-name-is-alan/iDuanJu) |
 | Kazumi | `com.example.kazumi` | 2.5.0 | iOS 15.0+ | 无 | [Predidit/Kazumi](https://github.com/Predidit/Kazumi) |
 | Kazumi-Swift | `com.linkpass.kazumi` | 3.1.10 | iOS 26.0+ | 无 | [LinkPass888/Kazumi-Swift](https://github.com/LinkPass888/Kazumi-Swift) |
 | KMusic | `com.macxk.KMusic` | 2.3.0 | iOS 14.0+ | 无 | [Mac-XK/KMusic](https://github.com/Mac-XK/KMusic) |
