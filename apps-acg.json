@@ -1493,41 +1493,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "0.8.13",
-              "date": "2026-12-14",
-              "publishedAt": "2026-12-14T18:46:14Z",
-              "buildVersion": "120",
-              "buildNumber": "120",
-              "localizedDescription": "Marco Movie iOS / iPadOS 0.8.13（构建号 120）\n\n发布日期：2026-12-14。\n主要优化与修复\n\n- 首页沉浸式推荐三大评分铭牌与完整分类展示：\n  - 首页沉浸式推荐剧集新增豆瓣、TMDB、烂番茄三个独立评分指数及对应品牌铭牌，并支持零延迟并发聚合豆瓣、TMDB 及免代理评分桥接回填。\n  - 同步在沉浸式推荐区清晰展示剧集对应的剧集类别（电影 / 剧集 / 动漫 / 综艺 / 纪录片 / 短剧）、国家地区与剧集类型毛玻璃标签，并在窄屏与 iPad 横竖屏间自适应换行防截断。\n- 自动识别并独立承接订阅源配置中心：\n  - 自动识别各订阅源自带的配置中心（配置中心、csp_Config、csp_Wexconfig、csp_MyDrive、csp_PanConfig、CatPaw /api/baseset、Python/JS 配置脚本等），将其从播放线路、快捷换源与搜索线路池中彻底分离，不再误当作影视剧集进入详情页。\n  - 在源管理弹窗顶部、首页菜单及配置中心内提供独立的「源配置中心」入口，支持分别进入每个订阅源的专属配置中心，直观核验 11 大网盘 Cookie 是否已同步至该源（含沙盒文件与 ext 参数实况核验及一键同步）。\n- 修复源管理弹窗多选状态「默认分组」小字重复重叠：\n  - 修复进入多选状态时系统 titleForHeaderInSection 与自定义分组头视图同时渲染导致的「默认分组」小字双重错位叠加问题，统一由单一分组头视图承接并清理复用态内置标签。\n- 精简软件更新页更新摘要：\n  - 自动提炼版本核心亮点（最多…",
-              "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.13/MarcoMovie-0.8.13-ios-iphone-ipad-unsigned.ipa",
-              "size": 62665047,
+              "version": "0.8.14",
+              "date": "2026-12-15",
+              "publishedAt": "2026-12-15T03:32:01Z",
+              "buildVersion": "121",
+              "buildNumber": "121",
+              "localizedDescription": "Marco Movie iOS / iPadOS 0.8.14（构建号 121）\n\n发布日期：2026-12-15。\n主要优化与修复\n\n- 修复配置中心顶部背景与文字可读性：\n  - 将配置中心顶部总览卡与订阅源配置中心详情头部卡改为高对比度不透明卡片底色，彻底消除浅色模式下深灰半透明底色遮盖文字的问题，同步提升统计说明、网盘优先序提示条及底部快捷按钮在深浅模式下的清晰度。\n- 首页沉浸式推荐重设计为无边框专属品牌铭牌：\n  - 移除外框与填充底色，为豆瓣（翡翠绿「豆」字方徽）、TMDB（官方薄荷青渐变徽标）、烂番茄（红番茄 / 绿番茄酱矢量图标）定制高分矢量小铭牌，后接带柔光阴影的白色等宽评分指数，并精简国家地区、剧集类别、剧集类型与年份的排版风格。\n- 新增首页铭牌自定义开关与评分数据源配置通道 / 指引：\n  - 在「设置 → 外观与首页定制 → 首页推荐铭牌与评分数据源」（支持设置页搜索直达）中可自由逐项开关豆瓣、TMDB、烂番茄铭牌及剧集类别、国家地区、剧集类型、上映年份，开关修改返回首页实时生效。\n  - 豆瓣免登录开箱即用；TMDB 新增免 API Key 网页解析兜底；烂番茄新增免费 MDBList 官方 API Key 配置通道（Keychain 加密保存）、一键连通性测试以及三大评分源分步免费获取指引。\n- 更新检测与第三方配置卡片兜底加固：\n  - 当更新镜像站短暂滞后于 GitHub Releases 时自动探测 GitHub Releases 返回最新版本，避免误报「已是最新版本」；补充拦截无播放线路的第三方「点击扫码登录」配置卡片。\n下载\n\n- iO…",
+              "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.14/MarcoMovie-0.8.14-ios-iphone-ipad-unsigned.ipa",
+              "size": 62732013,
               "minOSVersion": "15.0",
-              "releaseTag": "ios-v0.8.13",
-              "source": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.8.13"
+              "releaseTag": "ios-v0.8.14",
+              "source": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.8.14"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "0.8.13",
-          "date": "2026-12-14",
-          "publishedAt": "2026-12-14T18:46:14Z",
-          "buildVersion": "120",
-          "buildNumber": "120",
-          "localizedDescription": "Marco Movie iOS / iPadOS 0.8.13（构建号 120）\n\n发布日期：2026-12-14。\n主要优化与修复\n\n- 首页沉浸式推荐三大评分铭牌与完整分类展示：\n  - 首页沉浸式推荐剧集新增豆瓣、TMDB、烂番茄三个独立评分指数及对应品牌铭牌，并支持零延迟并发聚合豆瓣、TMDB 及免代理评分桥接回填。\n  - 同步在沉浸式推荐区清晰展示剧集对应的剧集类别（电影 / 剧集 / 动漫 / 综艺 / 纪录片 / 短剧）、国家地区与剧集类型毛玻璃标签，并在窄屏与 iPad 横竖屏间自适应换行防截断。\n- 自动识别并独立承接订阅源配置中心：\n  - 自动识别各订阅源自带的配置中心（配置中心、csp_Config、csp_Wexconfig、csp_MyDrive、csp_PanConfig、CatPaw /api/baseset、Python/JS 配置脚本等），将其从播放线路、快捷换源与搜索线路池中彻底分离，不再误当作影视剧集进入详情页。\n  - 在源管理弹窗顶部、首页菜单及配置中心内提供独立的「源配置中心」入口，支持分别进入每个订阅源的专属配置中心，直观核验 11 大网盘 Cookie 是否已同步至该源（含沙盒文件与 ext 参数实况核验及一键同步）。\n- 修复源管理弹窗多选状态「默认分组」小字重复重叠：\n  - 修复进入多选状态时系统 titleForHeaderInSection 与自定义分组头视图同时渲染导致的「默认分组」小字双重错位叠加问题，统一由单一分组头视图承接并清理复用态内置标签。\n- 精简软件更新页更新摘要：\n  - 自动提炼版本核心亮点（最多…",
-          "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.13/MarcoMovie-0.8.13-ios-iphone-ipad-unsigned.ipa",
-          "size": 62665047,
+          "version": "0.8.14",
+          "date": "2026-12-15",
+          "publishedAt": "2026-12-15T03:32:01Z",
+          "buildVersion": "121",
+          "buildNumber": "121",
+          "localizedDescription": "Marco Movie iOS / iPadOS 0.8.14（构建号 121）\n\n发布日期：2026-12-15。\n主要优化与修复\n\n- 修复配置中心顶部背景与文字可读性：\n  - 将配置中心顶部总览卡与订阅源配置中心详情头部卡改为高对比度不透明卡片底色，彻底消除浅色模式下深灰半透明底色遮盖文字的问题，同步提升统计说明、网盘优先序提示条及底部快捷按钮在深浅模式下的清晰度。\n- 首页沉浸式推荐重设计为无边框专属品牌铭牌：\n  - 移除外框与填充底色，为豆瓣（翡翠绿「豆」字方徽）、TMDB（官方薄荷青渐变徽标）、烂番茄（红番茄 / 绿番茄酱矢量图标）定制高分矢量小铭牌，后接带柔光阴影的白色等宽评分指数，并精简国家地区、剧集类别、剧集类型与年份的排版风格。\n- 新增首页铭牌自定义开关与评分数据源配置通道 / 指引：\n  - 在「设置 → 外观与首页定制 → 首页推荐铭牌与评分数据源」（支持设置页搜索直达）中可自由逐项开关豆瓣、TMDB、烂番茄铭牌及剧集类别、国家地区、剧集类型、上映年份，开关修改返回首页实时生效。\n  - 豆瓣免登录开箱即用；TMDB 新增免 API Key 网页解析兜底；烂番茄新增免费 MDBList 官方 API Key 配置通道（Keychain 加密保存）、一键连通性测试以及三大评分源分步免费获取指引。\n- 更新检测与第三方配置卡片兜底加固：\n  - 当更新镜像站短暂滞后于 GitHub Releases 时自动探测 GitHub Releases 返回最新版本，避免误报「已是最新版本」；补充拦截无播放线路的第三方「点击扫码登录」配置卡片。\n下载\n\n- iO…",
+          "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.14/MarcoMovie-0.8.14-ios-iphone-ipad-unsigned.ipa",
+          "size": 62732013,
           "minOSVersion": "15.0",
-          "releaseTag": "ios-v0.8.13",
-          "source": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.8.13"
+          "releaseTag": "ios-v0.8.14",
+          "source": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.8.14"
         }
       ],
-      "version": "0.8.13",
-      "versionDate": "2026-12-14",
-      "versionDescription": "Marco Movie iOS / iPadOS 0.8.13（构建号 120）\n\n发布日期：2026-12-14。\n主要优化与修复\n\n- 首页沉浸式推荐三大评分铭牌与完整分类展示：\n  - 首页沉浸式推荐剧集新增豆瓣、TMDB、烂番茄三个独立评分指数及对应品牌铭牌，并支持零延迟并发聚合豆瓣、TMDB 及免代理评分桥接回填。\n  - 同步在沉浸式推荐区清晰展示剧集对应的剧集类别（电影 / 剧集 / 动漫 / 综艺 / 纪录片 / 短剧）、国家地区与剧集类型毛玻璃标签，并在窄屏与 iPad 横竖屏间自适应换行防截断。\n- 自动识别并独立承接订阅源配置中心：\n  - 自动识别各订阅源自带的配置中心（配置中心、csp_Config、csp_Wexconfig、csp_MyDrive、csp_PanConfig、CatPaw /api/baseset、Python/JS 配置脚本等），将其从播放线路、快捷换源与搜索线路池中彻底分离，不再误当作影视剧集进入详情页。\n  - 在源管理弹窗顶部、首页菜单及配置中心内提供独立的「源配置中心」入口，支持分别进入每个订阅源的专属配置中心，直观核验 11 大网盘 Cookie 是否已同步至该源（含沙盒文件与 ext 参数实况核验及一键同步）。\n- 修复源管理弹窗多选状态「默认分组」小字重复重叠：\n  - 修复进入多选状态时系统 titleForHeaderInSection 与自定义分组头视图同时渲染导致的「默认分组」小字双重错位叠加问题，统一由单一分组头视图承接并清理复用态内置标签。\n- 精简软件更新页更新摘要：\n  - 自动提炼版本核心亮点（最多…",
-      "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.13/MarcoMovie-0.8.13-ios-iphone-ipad-unsigned.ipa",
-      "size": 62665047,
+      "version": "0.8.14",
+      "versionDate": "2026-12-15",
+      "versionDescription": "Marco Movie iOS / iPadOS 0.8.14（构建号 121）\n\n发布日期：2026-12-15。\n主要优化与修复\n\n- 修复配置中心顶部背景与文字可读性：\n  - 将配置中心顶部总览卡与订阅源配置中心详情头部卡改为高对比度不透明卡片底色，彻底消除浅色模式下深灰半透明底色遮盖文字的问题，同步提升统计说明、网盘优先序提示条及底部快捷按钮在深浅模式下的清晰度。\n- 首页沉浸式推荐重设计为无边框专属品牌铭牌：\n  - 移除外框与填充底色，为豆瓣（翡翠绿「豆」字方徽）、TMDB（官方薄荷青渐变徽标）、烂番茄（红番茄 / 绿番茄酱矢量图标）定制高分矢量小铭牌，后接带柔光阴影的白色等宽评分指数，并精简国家地区、剧集类别、剧集类型与年份的排版风格。\n- 新增首页铭牌自定义开关与评分数据源配置通道 / 指引：\n  - 在「设置 → 外观与首页定制 → 首页推荐铭牌与评分数据源」（支持设置页搜索直达）中可自由逐项开关豆瓣、TMDB、烂番茄铭牌及剧集类别、国家地区、剧集类型、上映年份，开关修改返回首页实时生效。\n  - 豆瓣免登录开箱即用；TMDB 新增免 API Key 网页解析兜底；烂番茄新增免费 MDBList 官方 API Key 配置通道（Keychain 加密保存）、一键连通性测试以及三大评分源分步免费获取指引。\n- 更新检测与第三方配置卡片兜底加固：\n  - 当更新镜像站短暂滞后于 GitHub Releases 时自动探测 GitHub Releases 返回最新版本，避免误报「已是最新版本」；补充拦截无播放线路的第三方「点击扫码登录」配置卡片。\n下载\n\n- iO…",
+      "downloadURL": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.14/MarcoMovie-0.8.14-ios-iphone-ipad-unsigned.ipa",
+      "size": 62732013,
       "minOSVersion": "15.0",
       "installNotes": "由收录请求 #17 自动添加。Bundle ID com.pilipala.marcoMovie 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS 15.0，源里的真实值以 IPA 内 Info.plist 为准。",
       "installNotesSource": "https://github.com/Pilipala9919/MarcoMovie"
@@ -3018,7 +3018,7 @@
       "title": "源已建立",
       "identifier": "source-created-acg",
       "caption": "ACG 与视频源收录 51 款 iOS 应用。",
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "tintColor": "#7C5CFF",
       "notify": false
     }

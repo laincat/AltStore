@@ -37350,6 +37350,44 @@
   ],
   "Pilipala9919/MarcoMovie": [
     {
+      "tag": "ios-v0.8.14",
+      "name": "Marco Movie iOS / iPadOS 0.8.14",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-15",
+      "published_at": "2026-12-15T03:32:01Z",
+      "body": "# Marco Movie iOS / iPadOS 0.8.14（构建号 121）\n\n发布日期：2026-12-15。\n\n## 主要优化与修复\n\n- **修复配置中心顶部背景与文字可读性**：\n  - 将配置中心顶部总览卡与订阅源配置中心详情头部卡改为高对比度不透明卡片底色，彻底消除浅色模式下深灰半透明底色遮盖文字的问题，同步提升统计说明、网盘优先序提示条及底部快捷按钮在深浅模式下的清晰度。\n- **首页沉浸式推荐重设计为无边框专属品牌铭牌**：\n  - 移除外框与填充底色，为**豆瓣**（翡翠绿「豆」字方徽）、**TMDB**（官方薄荷青渐变徽标）、**烂番茄**（红番茄 / 绿番茄酱矢量图标）定制高分矢量小铭牌，后接带柔光阴影的白色等宽评分指数，并精简国家地区、剧集类别、剧集类型与年份的排版风格。\n- **新增首页铭牌自定义开关与评分数据源配置通道 / 指引**：\n  - 在「设置 → 外观与首页定制 → 首页推荐铭牌与评分数据源」（支持设置页搜索直达）中可自由逐项开关豆瓣、TMDB、烂番茄铭牌及剧集类别、国家地区、剧集类型、上映年份，开关修改返回首页实时生效。\n  - 豆瓣免登录开箱即用；TMDB 新增免 API Key 网页解析兜底；烂番茄新增免费 MDBList 官方 API Key 配置通道（Keychain 加密保存）、一键连通性测试以及三大评分源分步免费获取指引。\n- **更新检测与第三方配置卡片兜底加固**：\n  - 当更新镜像站短暂滞后于 GitHub Releases 时自动探测 GitHub Releases 返回最新版本，避免误报「已是最新版本」；补充拦截无播放线路的第三方「点击扫码登录」配置卡片。\n\n## 下载\n\n- iOS 15.0 及以上（含 iPhone Duo / iPad）选择 `MarcoMovie-0.8.14-ios-iphone-ipad-unsigned.ipa`。\n- iOS 14 选择 `MarcoMovie-0.8.14-ios14-unsigned.ipa`。\n\n## 验证范围\n\n- CI 构建提交：`47a0eea957c44fdd19d20f2d60bf249ef2d4eb45`\n- CI 全量验证记录：[GitHub Actions Run #49450041601](https://github.com/Pilipala9919/MarcoMovie/actions/runs/49450041601)（5/5 全部通过）\n  - `Offline Guardrails, README Sync & iOS Python Tests`（41 项 Python / Mach-O / 公共内容合规测试）\n  - `Build iOS 14.0+ Native Compat IPA (Xcode 16 / iOS 14.0+ Universal)`\n  - `build-ios / Build iOS & iPadOS IPA (Xcode 27)`（含 Duo 姿态与旋转测试）\n  - `build-ios / Build iOS & iPadOS IPA (Xcode 26)`（含 `MarcoIOSCore` 全量 Swift 单元测试）\n  - `iOS & iPadOS Simulator (iPhone + iPad Portrait/Landscape HD Screenshots)`（含无框品牌铭牌、配置中心不透明高对比度卡片及铭牌设置页 UI 校验）\n\n## 安装包 SHA-256\n\n| 文件 | 大小 / 说明 | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.8.14-ios-iphone-ipad-unsigned.ipa` | iOS 15.0+ 主包（推荐） | `cdcabcfb00c3c4d3d8c9f2a53ccdf73c716ac9b4742bf7a5fdfb834c813f2142` |\n| `MarcoMovie-0.8.14-ios-unsigned.ipa` | iOS 15.0+ 主包（同字节兼容文件名） | `cdcabcfb00c3c4d3d8c9f2a53ccdf73c716ac9b4742bf7a5fdfb834c813f2142` |\n| `MarcoMovie-0.8.14-ios14-unsigned.ipa` | iOS 14.0+ 兼容包 | `50ce40b9b6311fb67775797e624486a8ba28d8e4e33407cdb839f94adc093654` |\n| `MarcoMovie-ios-v0.8.14-source.zip` | 60893305",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.8.14-ios-iphone-ipad-unsigned.ipa",
+          "size": 62732013,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.14/MarcoMovie-0.8.14-ios-iphone-ipad-unsigned.ipa",
+          "id": 883085622,
+          "updated_at": "2026-12-15T03:32:00Z",
+          "digest": "sha256:cdcabcfb00c3c4d3d8c9f2a53ccdf73c716ac9b4742bf7a5fdfb834c813f2142",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.8.14-ios-unsigned.ipa",
+          "size": 62732013,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.14/MarcoMovie-0.8.14-ios-unsigned.ipa",
+          "id": 883085624,
+          "updated_at": "2026-12-15T03:32:00Z",
+          "digest": "sha256:cdcabcfb00c3c4d3d8c9f2a53ccdf73c716ac9b4742bf7a5fdfb834c813f2142",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.8.14-ios14-unsigned.ipa",
+          "size": 65308266,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.14/MarcoMovie-0.8.14-ios14-unsigned.ipa",
+          "id": 883085625,
+          "updated_at": "2026-12-15T03:32:00Z",
+          "digest": "sha256:50ce40b9b6311fb67775797e624486a8ba28d8e4e33407cdb839f94adc093654",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "ios-v0.8.13",
       "name": "Marco Movie iOS / iPadOS 0.8.13",
       "pre": false,
@@ -38899,16 +38937,6 @@
       "date": "2026-11-21",
       "published_at": "2026-11-21T13:05:13Z",
       "body": "# Marco Movie Windows 0.6.0\n\n发布日期：2026-11-21。应用版本 `0.6.0`（构建号 `76`）。本次大版本更新围绕 Windows 桌面端开展专项体验重构：推出「Quiet Cinema Studio」克制深色影院主题体系、彻底重构 PC 桌面播放页 HUD 与防重复「更多」弹层、升级全幅双模态自适应详情大海报与无边框演职员/线路区、修复 M3U 频道内联请求头与 Windows HTTPS 直播播放、重做左对齐筛选面板与采集源过滤逻辑、新增搜索页「海报 / 列表」布局切换，并实现极速关闭与原生 Windows 系统托盘常驻。\n\n## 更新内容\n\n- **Quiet Cinema Studio 桌面主题与居中自适应导航**：收敛旧版高饱和渐变底色，默认切换至低饱和克制深色影院预设（`obsidian`），保留深浅多套预设并修复浅色纸张主题下标题栏图标与文字对比度；首页顶部导航胶囊改为全宽自适应水平居中。\n- **首页等高多卡推荐与高清横屏海报**：统一首页推荐卡片与「最近在看」卡片高度，宽屏拉宽窗口时自动增加推荐剧集卡片数量（不再单卡无限拉长）；修复 `PosterLoader` 中 Bing 宽屏解析正则缺陷并引入严格片名上下文校验，自动拉取真实高清横版海报/剧照，无横图时自动降级为氛围模糊 + 右侧清晰竖版小海报，彻底消除竖图强行拉伸发糊问题。\n- **Windows 桌面播放页 HUD 全面重构**：\n  - 进度条扩展为全宽桌面级布局；\n  - 锁屏按钮移至画面水平中线最左侧；\n  - 播放 / 暂停与快进 / 快退按钮居中展示于画面正中，缓冲加载提示胶囊下移至中控按钮下方，杜绝重叠；\n  - 将「更多」从触屏横向滑块重构为桌面原生紧凑弹出面板，剔除与主工具栏重复的按钮项（倍速、字幕、定时等），仅保留桌面二线控制项并支持 `Esc` 快捷关闭。\n- **沉浸式全幅双模态详情页、真实演员头像与无框极简布局**：\n  - 详情页升级为全幅大屏沉浸舞台：有真实高清横图时展示全幅高清宽屏剧照（仅在左下文字与按钮区做局部渐变淡化）；仅有竖版海报时自动切换 Apple TV+ / Infuse 风格「深景深海报氛围模糊背景 + 右侧完整高清 `2:3` 悬浮主海报卡」，兼顾观感与完整构图；\n  - 线路选择、选集、正倒序、全部剧集、切换片源与剧情简介整合为收纳展开式按钮组，并移除线路栏与演职员区外层的卡片边框，直接悬浮于影院深色画布；同步清洗部分采集源简介里的 `[展开全部]` 重复片段与站点水印；\n  - 新增 `CastAvatarSection` 与 `CastAvatarService`，支持通过百度百科词条卡与 Bing 人像优先解析真实演员照片，并平滑回退姓名首字色标头像。\n- **发现页左对齐筛选面板、搜索双视图与筛选链路修复**：\n  - 重新设计发现页多维筛选面板（分类 / 类型 / 地区 / 年份），全部筛选行严格左对齐并修复 `WoggNetdiskAdapter`、`CspBridge` 与 MacCMS 服务端及本地筛选未实际生效的问题；\n  - 搜索页新增「海报封面 / 列表展示」一键布局切换并记住用户偏好，卡片尺寸随窗口宽度自适应调节。\n- **直播源兼容性与 M3U 内联请求头彻底修复**：\n  - 修复 `LiveCatalogParser` 丢弃 `#EXTINF:` 行内 `http-user-agent` / `http-referer` / `http-origin` / `http-cookie` 与 `#KODIPROP` 请求头的缺陷，使依赖专属 UA（如 `AptvPlayer-UA`、`iPhone`、`aliplayer`）的 IPTV 频道（央视、卫视、4K 频道等）恢复正常播放；\n  - 强制 Windows 端所有 `https://` 直播与点播流走 `LocalMediaLease`（使用系统根证书存储），规避捆绑 `libmpv` 无内置 CA 导致的 mbedTLS 握手失败；补充记录并展示真实上游 HTTP 状态码（如 `HTTP 404 / 403 / 502`），报错时自动清理残留 HUD 提示并隐藏与直播无关的网盘配置入口。\n- **点击关闭极速响应与原生 Windows 系统托盘**：\n  - 新增原生 Win32 系统托盘图标与右键菜单（`WindowsTrayService` + `prepare_platform.py` 注入），在设置页提供「点击关闭按钮时：直接退出 / 隐藏到右下角系统托盘」选项；\n  - 直接退出时改为先瞬时隐藏窗口再并行限超时回收后台会话，彻底消除关闭卡顿。\n\n## 包信息与构建记录\n",
-      "ipas": []
-    },
-    {
-      "tag": "windows-v0.5.25",
-      "name": "Marco Movie Windows 0.5.25",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-21",
-      "published_at": "2026-11-21T03:30:17Z",
-      "body": "# Marco Movie Windows 0.5.25\n\n发布日期：2026-11-21。应用版本 `0.5.25`（构建号 `75`）。本次更新保留 Windows 桌面既有 `winFastGlass` 无模糊高速架构、静态背景与完整本地用户数据兼容，新增桌面专属 `Anime4K v4.0.1` 4 档热切换、`DesktopPlayerHud` 键鼠播放交互与细进度条、清洁室 30 秒分片弹幕引擎、详情媒体规格徽章及宽屏双栏 5 幕新手引导。\n\n## 更新内容\n\n- **桌面专属 Anime4K `v4.0.1` 实时画质增强（热切换 + `bilinear` 守卫）**：在尊重 MIT 许可的前提下内置 `bloc97/Anime4K v4.0.1` 6 枚官方 GLSL 着色器（含逐文件 SHA-256 校验与 `THIRD_PARTY_NOTICES.md` 声明），通过 `Anime4kController` 在播放器内支持 **「关闭 / 性能 / 均衡 / 画质」** 4 档热切换而不中断当前播放（`> 1080p` 片源弹窗展示显卡负载提示）；未开启时严格保持 Windows ANGLE/D3D11 既有低开销 `bilinear` 采样，仅在启用非关闭预设后临时切至 `spline36` 并注入着色器链，切回「关闭」或退出播放立即恢复默认 `bilinear`。\n- **`DesktopPlayerHud` 键鼠播放交互、起播规格与细进度条**：完整保留 Windows `winFastGlass` 无模糊高速面板、静态 `WindowsBackdrop` 与 `185ms` 快速转场架构；`DesktopPlayerHud` 支持鼠标静止 `2.5s` 自动隐去、滚轮调音量、短按/长按 `←` / `→` 复用 `TvRemoteSeekController` 加速预览（带顶部预览胶囊、松手提交、`Esc` 抢占取消）、`S` 循环切换倍速、`[` / `]` 步进调速、`D` 一键开关弹幕、`Space` / `M` / `N` / `P` / `F` / `F11` / `Ctrl+W` 快捷键；嵌入小窗或文本框聚焦时严禁抢占焦点；新增 `StartSpecOverlay` 起播媒体规格徽章条、底部常驻细进度条、`3` 秒跳过倒计时胶囊与定时关闭面板（含最后 `30` 秒延长提示）。\n- **清洁室 30 秒分片弹幕引擎与字幕置顶顺序**：接入 `DanmuSegmentCache` / `DandanplayProvider` / `DanmuLayer`（默认服务地址为空 `\"\"`，支持最多 `8` 个兼容服务源与本机独立设置，不改动同步配置）；实现 `mmdanmu://v1` 来源绑定、有符号时钟、`30s` 分片按需拉取与预取、`HTTP 410` 单飞刷新上限、`180ms` Seek 防抖及静态 ReDoS 拦截器（`DanmuBlockFilter`）；`DanmuLayer` 采用有界 `TextPainter` 对象池实现高分屏低耗时滚动渲染，并与 `VideoKernel.buildSubtitleOverlay()` 配合保证字幕始终置于弹幕层之上。\n- **详情规格徽章、快速安全转场、丝带加载与宽屏 5 幕新手引导**：`windows_detail.dart` 线路胶囊与详情页接入跨端统一纯文字媒体规格徽章（`MediaBadges`）；进入播放页时 Windows 走无黑洞、无额外重绘的 `185ms` 快速缩放过渡（若需截图且耗时 `> 16ms` 自动回退并立即释放 `ui.Image`）；缓冲指示器升级为 `1.6s` `BrandLogoLoader` 金属丝带 `M` 动画（减少动态效果时切为呼吸透明度）；新增宽屏双栏 5 幕独立新手引导（含 `14` 张程序化「示例」海报与快捷键演示，设置页「关于与更新」内提供「重新查看新手引导」入口）及桌面快捷键首播提示胶囊。\n\n## 包信息与构建记录\n\n- **Windows 64 位安装版（Inno Setup）**：`MarcoMovie-0.5.25-windows-x64-setup.exe`（`51068115` B，兼容别名 `MarcoMovie-0.5.25-windows-setup.exe`），SHA-256：`f0ee4cb34bc741e61c524c96e6c64bad1b43c957a5247336c9dee661590388a6`。\n- **Windows 64 位绿色便携版**：`MarcoMovie-0.5.25-windows-x64-portable.zip`（`73846129",
       "ipas": []
     }
   ]
