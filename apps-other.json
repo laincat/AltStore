@@ -1935,41 +1935,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "0.10.1",
-              "date": "2026-11-25",
-              "publishedAt": "2026-11-25T07:00:41Z",
+              "version": "0.10.2",
+              "date": "2026-12-15",
+              "publishedAt": "2026-12-15T06:32:09Z",
               "buildVersion": "1",
               "buildNumber": "1",
-              "localizedDescription": "uiux小调整；安卓低版本登录修复与性能优化；安卓14+预测性返回（可关闭）；ios 换 xcode27 打包。\r\nWhat's Changed\r\n\r\n* Android 单栏预测性返回与设备圆角（v0.10.1） by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/212\r\n* fix(android): 修复回答横滑误返回，让预览从起手侧露出 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/218\r\n* 增加可切换的信息流性能模式，并记录 Android 8.1 实测 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/223\r\n* 修复 Windows 本地 Release 包冷启动时的 Sentry 模块缺失 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/220\r\n* 修复 Android 8 平板冷启动后无法恢复登录的问题 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/221\r\n* 修复 Android 8 登录恢复，优化正文加载与信息流滚动 by @huamurui in https://github.com/huamurui/zhihu-minu…",
-              "downloadURL": "https://github.com/huamurui/zhihu-minus-minus/releases/download/v0.10.1/zhihu-minus-minus-v0.10.1-unsigned.ipa",
-              "size": 14916202,
+              "localizedDescription": "What's Changed\r\n\r\n* fix: 点赞按钮接入已有震动反馈 by @hhh2210 in https://github.com/huamurui/zhihu-minus-minus/pull/234\r\n* fix: Android 上内容操作栏改为不透明，悬浮栏里的赞同胶囊去掉中性灰底 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/214\r\n* fix: 收起问题描述后让下方内容留在原处，避免整页空白 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/215\r\n* fix: 用户主页简介按 HTML 显示可见文本，不再出现 <br/> by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/241\r\n* fix: 段落评论数以段落评论接口为准，并修正段落评论分页参数 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/242\r\n* fix: 收藏夹显示修正：已收藏状态、按钮顺序与私密标记 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/240\r\n* feat: 本地过滤可扩展到所有内容列表 by @NobetaSena in htt…",
+              "downloadURL": "https://github.com/huamurui/zhihu-minus-minus/releases/download/v0.10.2/zhihu-minus-minus-v0.10.2-unsigned.ipa",
+              "size": 14945592,
               "minOSVersion": "16.4",
-              "releaseTag": "v0.10.1",
-              "source": "https://github.com/huamurui/zhihu-minus-minus/releases/tag/v0.10.1"
+              "releaseTag": "v0.10.2",
+              "source": "https://github.com/huamurui/zhihu-minus-minus/releases/tag/v0.10.2"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "0.10.1",
-          "date": "2026-11-25",
-          "publishedAt": "2026-11-25T07:00:41Z",
+          "version": "0.10.2",
+          "date": "2026-12-15",
+          "publishedAt": "2026-12-15T06:32:09Z",
           "buildVersion": "1",
           "buildNumber": "1",
-          "localizedDescription": "uiux小调整；安卓低版本登录修复与性能优化；安卓14+预测性返回（可关闭）；ios 换 xcode27 打包。\r\nWhat's Changed\r\n\r\n* Android 单栏预测性返回与设备圆角（v0.10.1） by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/212\r\n* fix(android): 修复回答横滑误返回，让预览从起手侧露出 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/218\r\n* 增加可切换的信息流性能模式，并记录 Android 8.1 实测 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/223\r\n* 修复 Windows 本地 Release 包冷启动时的 Sentry 模块缺失 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/220\r\n* 修复 Android 8 平板冷启动后无法恢复登录的问题 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/221\r\n* 修复 Android 8 登录恢复，优化正文加载与信息流滚动 by @huamurui in https://github.com/huamurui/zhihu-minu…",
-          "downloadURL": "https://github.com/huamurui/zhihu-minus-minus/releases/download/v0.10.1/zhihu-minus-minus-v0.10.1-unsigned.ipa",
-          "size": 14916202,
+          "localizedDescription": "What's Changed\r\n\r\n* fix: 点赞按钮接入已有震动反馈 by @hhh2210 in https://github.com/huamurui/zhihu-minus-minus/pull/234\r\n* fix: Android 上内容操作栏改为不透明，悬浮栏里的赞同胶囊去掉中性灰底 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/214\r\n* fix: 收起问题描述后让下方内容留在原处，避免整页空白 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/215\r\n* fix: 用户主页简介按 HTML 显示可见文本，不再出现 <br/> by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/241\r\n* fix: 段落评论数以段落评论接口为准，并修正段落评论分页参数 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/242\r\n* fix: 收藏夹显示修正：已收藏状态、按钮顺序与私密标记 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/240\r\n* feat: 本地过滤可扩展到所有内容列表 by @NobetaSena in htt…",
+          "downloadURL": "https://github.com/huamurui/zhihu-minus-minus/releases/download/v0.10.2/zhihu-minus-minus-v0.10.2-unsigned.ipa",
+          "size": 14945592,
           "minOSVersion": "16.4",
-          "releaseTag": "v0.10.1",
-          "source": "https://github.com/huamurui/zhihu-minus-minus/releases/tag/v0.10.1"
+          "releaseTag": "v0.10.2",
+          "source": "https://github.com/huamurui/zhihu-minus-minus/releases/tag/v0.10.2"
         }
       ],
-      "version": "0.10.1",
-      "versionDate": "2026-11-25",
-      "versionDescription": "uiux小调整；安卓低版本登录修复与性能优化；安卓14+预测性返回（可关闭）；ios 换 xcode27 打包。\r\nWhat's Changed\r\n\r\n* Android 单栏预测性返回与设备圆角（v0.10.1） by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/212\r\n* fix(android): 修复回答横滑误返回，让预览从起手侧露出 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/218\r\n* 增加可切换的信息流性能模式，并记录 Android 8.1 实测 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/223\r\n* 修复 Windows 本地 Release 包冷启动时的 Sentry 模块缺失 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/220\r\n* 修复 Android 8 平板冷启动后无法恢复登录的问题 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/221\r\n* 修复 Android 8 登录恢复，优化正文加载与信息流滚动 by @huamurui in https://github.com/huamurui/zhihu-minu…",
-      "downloadURL": "https://github.com/huamurui/zhihu-minus-minus/releases/download/v0.10.1/zhihu-minus-minus-v0.10.1-unsigned.ipa",
-      "size": 14916202,
+      "version": "0.10.2",
+      "versionDate": "2026-12-15",
+      "versionDescription": "What's Changed\r\n\r\n* fix: 点赞按钮接入已有震动反馈 by @hhh2210 in https://github.com/huamurui/zhihu-minus-minus/pull/234\r\n* fix: Android 上内容操作栏改为不透明，悬浮栏里的赞同胶囊去掉中性灰底 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/214\r\n* fix: 收起问题描述后让下方内容留在原处，避免整页空白 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/215\r\n* fix: 用户主页简介按 HTML 显示可见文本，不再出现 <br/> by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/241\r\n* fix: 段落评论数以段落评论接口为准，并修正段落评论分页参数 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/242\r\n* fix: 收藏夹显示修正：已收藏状态、按钮顺序与私密标记 by @NobetaSena in https://github.com/huamurui/zhihu-minus-minus/pull/240\r\n* feat: 本地过滤可扩展到所有内容列表 by @NobetaSena in htt…",
+      "downloadURL": "https://github.com/huamurui/zhihu-minus-minus/releases/download/v0.10.2/zhihu-minus-minus-v0.10.2-unsigned.ipa",
+      "size": 14945592,
       "minOSVersion": "16.4",
       "screenshots": [
         "https://raw.githubusercontent.com/huamurui/zhihu-minus-minus/main/docs/screenshot/v0.0.2/photo_10_2026-03-09_01-45-47.jpg",

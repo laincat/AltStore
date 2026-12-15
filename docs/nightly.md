@@ -97,7 +97,7 @@
 | VeneraNext | 1.20.0 | v1.18.4-rc.3 (2026-11-16) | 不收：未启用 nightly 轨道 |
 | VeneraX | 3.0.5 | v3.0.4-beta.2 (2026-11-30) | 不收：该预发布没有 iOS 包 |
 | YouProEXTRA | 21.50.4 | ytl-ipa8 (2026-12-07) | 不收：未启用 nightly 轨道 |
-| ZhihuMinusMinus | 0.10.1 | v0.9.6 (2026-10-30) | 不收：未启用 nightly 轨道 |
+| ZhihuMinusMinus | 0.10.2 | v0.9.6 (2026-10-30) | 不收：未启用 nightly 轨道 |
 | 大富翁4重制版 | 1.4.2 | 无 | 无预发布 |
 | 微信实验室 | 2.0.3 | 无 | 无预发布 |
 | 真果鉴 | 2.0.6 | linux-native-deps (2026-12-06) | 不收：该预发布没有 iOS 包 |

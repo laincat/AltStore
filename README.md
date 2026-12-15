@@ -121,7 +121,7 @@
 | VeneraNext | `com.github.cyrilpeng.veneranext` | 1.20.0 | iOS 14.0+ | 无 | [CyrilPeng/Venera-Next](https://github.com/CyrilPeng/Venera-Next) |
 | VeneraX | `io.github.kyosee.venera` | 3.0.5 | iOS 15.1+ | 无 | [Kyosee/VeneraX](https://github.com/Kyosee/VeneraX) |
 | YouProEXTRA | `com.google.ios.youtube` | 21.50.4 | iOS 17.0+ | 无 | [mrdrvt99/YouProEXTRA](https://github.com/mrdrvt99/YouProEXTRA) |
-| ZhihuMinusMinus | `com.huamurui.ZhihuMinusMinus` | 0.10.1 | iOS 16.4+ | 无 | [huamurui/zhihu-minus-minus](https://github.com/huamurui/zhihu-minus-minus) |
+| ZhihuMinusMinus | `com.huamurui.ZhihuMinusMinus` | 0.10.2 | iOS 16.4+ | 无 | [huamurui/zhihu-minus-minus](https://github.com/huamurui/zhihu-minus-minus) |
 | 大富翁4重制版 | `pro.areu.rich4` | 1.4.2 | iOS 15.0+ | 无 | [iam567/rich4-renew-app](https://github.com/iam567/rich4-renew-app) |
 | 微信实验室 | `com.huami.wclab` | 2.0.3 | iOS 16.0+ | 无 | [huami1314/WCLab](https://github.com/huami1314/WCLab) |
 | 真果鉴 | `com.yingshib.xg` | 2.0.6 | iOS 15.5+ | 无 | [Xanerix/guoapp](https://github.com/Xanerix/guoapp) |
