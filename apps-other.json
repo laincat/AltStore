@@ -119,7 +119,7 @@
       "installNotesSource": "https://github.com/altstoreio/AltStore#minimum-project-requirements"
     },
     {
-      "name": "Apollo for Reddit - GLASS",
+      "name": "Apollo Reborn",
       "bundleIdentifier": "com.christianselig.Apollo",
       "developerName": "Apollo-Reborn",
       "subtitle": "影音娱乐 · 上游 Apollo-Reborn",
@@ -136,48 +136,48 @@
           "track": "stable",
           "releases": [
             {
-              "version": "4.2.0",
-              "date": "2026-12-04",
-              "publishedAt": "2026-12-04T21:05:49Z",
-              "buildVersion": "305",
-              "buildNumber": "305",
-              "localizedDescription": "Features\n\n- Add Reddit's For You feed to Home: pick For You in Home's Sort by… menu to see the posts Reddit picks for you, drawn with Apollo's own post cards (#1641: @jordanearle)\n  - It needs a signed-in account: API-Key-Free accounts load it right away, and API-key accounts sign in to reddit.com once, the same sign-in Polls use. It stays on across launches until you pick another sort\n- Add GraphQL (Beta) for API-Key-Free accounts: with Use GraphQL on, Apollo loads a subreddit's posts, a post's comments and their \"more replies\" through Reddit's GraphQL API, the one Reddit's own apps use, which Reddit counts separately from the usual rate limit (#1811, #1818: @DeltAndy123, @icpryde)\n  - Off…",
-              "downloadURL": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.0/Apollo-Reborn-4.2.0-GLASS.ipa",
-              "size": 135015868,
+              "version": "4.2.1",
+              "date": "2026-12-14",
+              "publishedAt": "2026-12-14T01:12:11Z",
+              "buildVersion": "306",
+              "buildNumber": "306",
+              "localizedDescription": "Features\n\n- Ship two IPAs, Apollo Reborn and Apollo Reborn No Extensions, in place of six: they're the former GLASS builds under new names and install on the same iOS versions as before (#1878: @IllIIllIllIllII)\n  - Every source you already use, including Standard, No Extensions and GLASS Icons, now installs the matching build and updates it in place\n  - Updating from the Standard build on iOS 26 or 27 turns Liquid Glass on; switch back to the classic look under Settings → Apollo Reborn → Interface → Appearance. Below iOS 26 nothing changes, and the iPhone Duo always uses Liquid Glass\n- Add Holiday extras under Settings → Apollo Reborn → Interface → Special, all off by default: Snowfall acro…",
+              "downloadURL": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.1/Apollo-Reborn-4.2.1.ipa",
+              "size": 136008597,
               "minOSVersion": "15.0",
-              "releaseTag": "v1.15.11_4.2.0",
-              "source": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/tag/v1.15.11_4.2.0"
+              "releaseTag": "v1.15.11_4.2.1",
+              "source": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/tag/v1.15.11_4.2.1"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "4.2.0",
-          "date": "2026-12-04",
-          "publishedAt": "2026-12-04T21:05:49Z",
-          "buildVersion": "305",
-          "buildNumber": "305",
-          "localizedDescription": "Features\n\n- Add Reddit's For You feed to Home: pick For You in Home's Sort by… menu to see the posts Reddit picks for you, drawn with Apollo's own post cards (#1641: @jordanearle)\n  - It needs a signed-in account: API-Key-Free accounts load it right away, and API-key accounts sign in to reddit.com once, the same sign-in Polls use. It stays on across launches until you pick another sort\n- Add GraphQL (Beta) for API-Key-Free accounts: with Use GraphQL on, Apollo loads a subreddit's posts, a post's comments and their \"more replies\" through Reddit's GraphQL API, the one Reddit's own apps use, which Reddit counts separately from the usual rate limit (#1811, #1818: @DeltAndy123, @icpryde)\n  - Off…",
-          "downloadURL": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.0/Apollo-Reborn-4.2.0-GLASS.ipa",
-          "size": 135015868,
+          "version": "4.2.1",
+          "date": "2026-12-14",
+          "publishedAt": "2026-12-14T01:12:11Z",
+          "buildVersion": "306",
+          "buildNumber": "306",
+          "localizedDescription": "Features\n\n- Ship two IPAs, Apollo Reborn and Apollo Reborn No Extensions, in place of six: they're the former GLASS builds under new names and install on the same iOS versions as before (#1878: @IllIIllIllIllII)\n  - Every source you already use, including Standard, No Extensions and GLASS Icons, now installs the matching build and updates it in place\n  - Updating from the Standard build on iOS 26 or 27 turns Liquid Glass on; switch back to the classic look under Settings → Apollo Reborn → Interface → Appearance. Below iOS 26 nothing changes, and the iPhone Duo always uses Liquid Glass\n- Add Holiday extras under Settings → Apollo Reborn → Interface → Special, all off by default: Snowfall acro…",
+          "downloadURL": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.1/Apollo-Reborn-4.2.1.ipa",
+          "size": 136008597,
           "minOSVersion": "15.0",
-          "releaseTag": "v1.15.11_4.2.0",
-          "source": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/tag/v1.15.11_4.2.0"
+          "releaseTag": "v1.15.11_4.2.1",
+          "source": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/tag/v1.15.11_4.2.1"
         }
       ],
-      "version": "4.2.0",
-      "versionDate": "2026-12-04",
-      "versionDescription": "Features\n\n- Add Reddit's For You feed to Home: pick For You in Home's Sort by… menu to see the posts Reddit picks for you, drawn with Apollo's own post cards (#1641: @jordanearle)\n  - It needs a signed-in account: API-Key-Free accounts load it right away, and API-key accounts sign in to reddit.com once, the same sign-in Polls use. It stays on across launches until you pick another sort\n- Add GraphQL (Beta) for API-Key-Free accounts: with Use GraphQL on, Apollo loads a subreddit's posts, a post's comments and their \"more replies\" through Reddit's GraphQL API, the one Reddit's own apps use, which Reddit counts separately from the usual rate limit (#1811, #1818: @DeltAndy123, @icpryde)\n  - Off…",
-      "downloadURL": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.0/Apollo-Reborn-4.2.0-GLASS.ipa",
-      "size": 135015868,
+      "version": "4.2.1",
+      "versionDate": "2026-12-14",
+      "versionDescription": "Features\n\n- Ship two IPAs, Apollo Reborn and Apollo Reborn No Extensions, in place of six: they're the former GLASS builds under new names and install on the same iOS versions as before (#1878: @IllIIllIllIllII)\n  - Every source you already use, including Standard, No Extensions and GLASS Icons, now installs the matching build and updates it in place\n  - Updating from the Standard build on iOS 26 or 27 turns Liquid Glass on; switch back to the classic look under Settings → Apollo Reborn → Interface → Appearance. Below iOS 26 nothing changes, and the iPhone Duo always uses Liquid Glass\n- Add Holiday extras under Settings → Apollo Reborn → Interface → Special, all off by default: Snowfall acro…",
+      "downloadURL": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.1/Apollo-Reborn-4.2.1.ipa",
+      "size": 136008597,
       "minOSVersion": "15.0",
       "screenshots": [
         "https://raw.githubusercontent.com/Apollo-Reborn/Apollo-Reborn/main/Resources/ApolloRebornPreviewBanner.jpg",
         "https://raw.githubusercontent.com/Apollo-Reborn/Apollo-Reborn/main/Resources/screenshots/banned-profile-ui/compact-card.png",
         "https://raw.githubusercontent.com/Apollo-Reborn/Apollo-Reborn/main/Resources/screenshots/banned-profile-ui/long-press-peek.png"
       ],
-      "installNotes": "第三方复刻：原 Apollo 已于 2023-06 关停，本条目沿用原官方 Bundle ID com.christianselig.Apollo。上游明确建议侧载时换一个不含 Apollo 的 Bundle ID。GLASS 构建含约 6 个 App Extension，一次侧载约占 7 个 App ID，而免费 Apple ID 每 7 天只有 10 个名额；名额紧张请改用 NOEXTENSIONS 变体（只需 1 个 App ID）。另需自备 Reddit API Key；原生推送（APNs）需要 aps-environment entitlement，仅付费开发者账号可用。",
+      "installNotes": "本源提供含扩展的 Apollo Reborn，4.2.1 起原 GLASS 包沿用标准版文件名。主应用沿用 com.christianselig.Apollo。4.2.1 含 7 个扩展，全部保留时连同主应用共需 8 个 App ID。免费 Apple ID 每 7 天可注册 10 个 App ID，名额不足时可从上游另选只需 1 个 App ID 的 No Extensions 版。Reddit API Key 和推送权限要求见上游说明。",
       "installNotesSource": "https://github.com/Apollo-Reborn/Apollo-Reborn#which-build-should-i-install"
     },
     {

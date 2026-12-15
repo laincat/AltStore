@@ -9,6 +9,16 @@
 """
 import re
 
+
+def apollo_asset(name):
+    # 4.2.1 起原 GLASS 包改用无后缀的文件名。更早的无后缀包是另一种构建。
+    match = re.fullmatch(r'Apollo-Reborn-([0-9]+(?:\.[0-9]+)*)(-GLASS)?\.ipa', name)
+    if not match:
+        return False
+    version = tuple(map(int, match[1].split('.')))
+    return match[2] == ('-GLASS' if version < (4, 2, 1) else None)
+
+
 UPSTREAM_APPS = [
     {
         "bundleIdentifier": 'com.rileytestut.AltStore',
@@ -30,15 +40,15 @@ UPSTREAM_APPS = [
     {
         "bundleIdentifier": 'com.christianselig.Apollo',
         "repo": 'Apollo-Reborn/Apollo-Reborn',
-        "asset": lambda n: re.match('^Apollo\\-Reborn\\-[0-9A-Za-z._+-]+\\-GLASS\\.ipa$', n) is not None,
-        "name": 'Apollo for Reddit - GLASS',
+        "asset": apollo_asset,
+        "name": 'Apollo Reborn',
         "developerName": 'Apollo-Reborn',
         "subtitle": '影音娱乐 · 上游 Apollo-Reborn',
         "category": 'entertainment',
         "tintColor": '#B655CE',
         "iconURL": 'https://raw.githubusercontent.com/Apollo-Reborn/Apollo-Reborn/main/Resources/apollo-reborn-options-icon.png',
         "screenshots": ['https://raw.githubusercontent.com/Apollo-Reborn/Apollo-Reborn/main/Resources/ApolloRebornPreviewBanner.jpg', 'https://raw.githubusercontent.com/Apollo-Reborn/Apollo-Reborn/main/Resources/screenshots/banned-profile-ui/compact-card.png', 'https://raw.githubusercontent.com/Apollo-Reborn/Apollo-Reborn/main/Resources/screenshots/banned-profile-ui/long-press-peek.png'],
-        "installNotes": '第三方复刻：原 Apollo 已于 2023-06 关停，本条目沿用原官方 Bundle ID com.christianselig.Apollo。上游明确建议侧载时换一个不含 Apollo 的 Bundle ID。GLASS 构建含约 6 个 App Extension，一次侧载约占 7 个 App ID，而免费 Apple ID 每 7 天只有 10 个名额；名额紧张请改用 NOEXTENSIONS 变体（只需 1 个 App ID）。另需自备 Reddit API Key；原生推送（APNs）需要 aps-environment entitlement，仅付费开发者账号可用。',
+        "installNotes": '本源提供含扩展的 Apollo Reborn，4.2.1 起原 GLASS 包沿用标准版文件名。主应用沿用 com.christianselig.Apollo。4.2.1 含 7 个扩展，全部保留时连同主应用共需 8 个 App ID。免费 Apple ID 每 7 天可注册 10 个 App ID，名额不足时可从上游另选只需 1 个 App ID 的 No Extensions 版。Reddit API Key 和推送权限要求见上游说明。',
         "installNotesSource": 'https://github.com/Apollo-Reborn/Apollo-Reborn#which-build-should-i-install',
         "description": (
             'iOS tweak for Apollo for Reddit app that lets you continue using Apollo with your own API keys after its shutdown in June 2023. The tweak also unlocks several Ultra features and includes several enhancements and fixes'

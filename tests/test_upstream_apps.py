@@ -28,6 +28,16 @@ class UpstreamAppsTests(unittest.TestCase):
                 self.assertTrue(all(v["source"].startswith(prefixes) for v in app["versions"]))
                 self.assertEqual(app.get("installNotes"), cfg.get("installNotes"))
 
+    def test_apollo_follows_glass_rename_without_switching_variants(self):
+        cfg = next(c for c in builder.APPS if c.get("bundleIdentifier") == "com.christianselig.Apollo")
+        for version, expected in (("4.2.0", "-GLASS"), ("4.2.1", ""), ("4.10.0", "")):
+            with self.subTest(version=version):
+                names = [f"Apollo-Reborn-{version}{suffix}.ipa" for suffix in (
+                    "-NOEXTENSIONS", "", "-GLASS", "-GLASS-NOEXTENSIONS", "-GLASSICONS",
+                )]
+                self.assertEqual([name for name in names if cfg["asset"](name)],
+                                 [f"Apollo-Reborn-{version}{expected}.ipa"])
+
     def test_scenebox_ios_selector_ignores_tvos(self):
         cfg = next(c for c in builder.APPS if c["repo"] == "donbytyqi/scenebox")
         self.assertTrue(cfg["asset"]("SceneBox-1.0.4.ipa"))
