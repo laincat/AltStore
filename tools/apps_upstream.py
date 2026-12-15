@@ -966,7 +966,7 @@ UPSTREAM_APPS = [
         "bundleIdentifier": 'com.dtl21.Recon-Bolt',
         "repo": 'TMaume/Recon-Bolt-Revived',
         "asset": lambda n: re.match('^Recon_Bolt-v.*-NoWidgets\\.ipa$', n) is not None,
-        "name": 'Recon Bolt Revived (No Widgets)',
+        "name": 'Recon Bolt Revived',
         "developerName": 'TMaume',
         "subtitle": '实用工具 · 上游 TMaume',
         "category": 'utilities',
