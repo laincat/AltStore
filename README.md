@@ -55,7 +55,7 @@
 | BCD | `com.thebcd69.bcd` | 0.1.1012 | iOS 18.0+ | 无 | [thebcd69/bcd-games](https://github.com/thebcd69/bcd-games) |
 | Breeze | `com.zephyr.breeze` | 3.1.4 | iOS 15.0+ | 无 | [breeze-project-org/Breeze](https://github.com/breeze-project-org/Breeze) |
 | Camlo | `com.kianuni.Camlo` | 1.3.5 | iOS 26.0+ | 无 | [Kianuni/Camlo](https://github.com/Kianuni/Camlo) |
-| CupO-X | `com.cupo.x` | 1.0.21 | iOS 15.0+ | 无 | [kbykb/CupO-X](https://github.com/kbykb/CupO-X) |
+| CupO-X | `com.cupo.x` | 1.0.22 | iOS 15.0+ | 无 | [kbykb/CupO-X](https://github.com/kbykb/CupO-X) |
 | DLiPA | `com.ahmedbafkir.dlipa` | 1.4 | iOS 13.0+ | 无 | [AhmedBafkir/DLiPA](https://github.com/AhmedBafkir/DLiPA) |
 | Doer | `com.naine.doer` | 1.8.8.1 | iOS 15.0+ | 无 | [moliango/doer](https://github.com/moliango/doer) |
 | DolphiniOS | `me.oatmealdome.DolphiniOS-njb-patreon-beta` | 5.0.0b6 | iOS 14.0+ | 无 | [OatmealDome/dolphin-ios](https://github.com/OatmealDome/dolphin-ios) |

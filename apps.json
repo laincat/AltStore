@@ -958,41 +958,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "1.0.21",
+              "version": "1.0.22",
               "date": "2026-12-15",
-              "publishedAt": "2026-12-15T05:10:43Z",
-              "buildVersion": "22",
-              "buildNumber": "22",
-              "localizedDescription": "CupO-X v1.0.21\n核心性能突破：根治 4K 网盘播放限速三大瓶颈\n\n1. 修复 LocalStreamProxy 206 分片断连，TLS Socket 100% Keep-Alive 复用\n   - 根治 LocalStreamProxy 在 206 分片读取完成前提前 sub.cancel() 强行销毁 HTTP Keep-Alive 连接池的底层瓶颈，实现 TLS Socket 100% 复用，告别反复握手开销。\n   - 同步放大桌面端分片至 4MB、预取滑动窗口扩展至 64MB，充分吃满高码率 4K 原盘带宽。\n\n2. 解除 429 永久降速锁死：3s 冷却去重 + AIMD 自动爬升 + 2.8s 队头对冲\n   - 修复上游偶发 429 限流后并发被永久锁死在 1 路的问题，引入 3 秒冷却窗口去重与 AIMD 自适应爬升，限流恢复后自动拉回满血 8 / 16 路并发。\n   - 新增队头慢块 2.8 秒低速对冲（Hedging）机制，自动用新连接抢跑卡顿分片，消除拖尾缓冲。\n\n3. 电脑端网盘国内直连，彻底绕开 Clash / v2ray 梯子海外减速\n   - 桌面端网盘取链与拉流强制 DIRECT，结合阿里 / 腾讯 DoH 解析真实国内 CDN IP 与物理网卡源地址直连（含 3.5s 快速超时与 TLS 句柄清理），绕开代理 TUN / Fake-IP 导致的海外绕路限速。\n\n4. 跨会话热块缓存 & 真实活跃并发路数显示\n   - 新增跨会话热块缓存，显著加速起播、回拖与多段探测响应；播放器 HUD 实时显示当前真实活跃并发连接数，网盘拉流…",
-              "downloadURL": "https://github.com/kbykb/CupO-X/releases/download/v1.0.21/CupO-X-v1.0.21-ios-unsigned.ipa",
-              "size": 16463025,
+              "publishedAt": "2026-12-15T07:22:34Z",
+              "buildVersion": "23",
+              "buildNumber": "23",
+              "localizedDescription": "CupO-X v1.0.22 更新内容\n核心更新\n\n- 五端原生猫源（CatVodOpen / .js Spider）引擎\n  iOS / macOS（JavaScriptCore）、Android / TV（离屏 WebView）、Windows / 桌面（Node / 纯 Dart 兜底）全端原生运行 .js 猫源与相对 import 模块，支持 {\"video\":{\"sites\":[...]}}、相对路径自动补全与设置页/局域网扫码导入。\n- 非会员 4K 网盘满速引擎\n  夸克 / UC 非会员自动切入 24 路（桌面）/ 16 路（移动）+ 512 KB 小分片 + 8s 空闲超时 冲刺档，告别大块超时与单连限速；新增鉴权 HLS .m3u8 本地代理与 4 路异步切片预取、UID 硬限速自动降级转码流，会员继续保持大块高速通道。\n- 选集长标题 5 端直出全称\n  短集名（如「第01集」）保持紧凑多列，综艺/网盘长集名自动切换 1 列（手机竖屏）/ 2 列（横屏·平板·桌面·TV）弹性高度卡片 直接摊开完整标题，一眼看清正片/加更/沉浸版/4K；同步修复电视详情页 D-Pad 下移自动滚屏与网盘综艺/电影文件名提纯。\n- 老款电视安装兼容（V1+V2 双签名）\n  Android APK 显式开启 V1（JAR）+ V2 双签名，解决老款小米电视等 MIUI TV 安装器校验 V1 签名失败问题（32 位老电视请优先下载 armeabi_v7a.apk；Android 最低系统要求为 Android 7.0 / API 24）。\n安装包说明\n\n| 平台 | 文件名…",
+              "downloadURL": "https://github.com/kbykb/CupO-X/releases/download/v1.0.22/CupO-X-v1.0.22-ios-unsigned.ipa",
+              "size": 16639755,
               "minOSVersion": "15.0",
-              "releaseTag": "v1.0.21",
-              "source": "https://github.com/kbykb/CupO-X/releases/tag/v1.0.21"
+              "releaseTag": "v1.0.22",
+              "source": "https://github.com/kbykb/CupO-X/releases/tag/v1.0.22"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "1.0.21",
+          "version": "1.0.22",
           "date": "2026-12-15",
-          "publishedAt": "2026-12-15T05:10:43Z",
-          "buildVersion": "22",
-          "buildNumber": "22",
-          "localizedDescription": "CupO-X v1.0.21\n核心性能突破：根治 4K 网盘播放限速三大瓶颈\n\n1. 修复 LocalStreamProxy 206 分片断连，TLS Socket 100% Keep-Alive 复用\n   - 根治 LocalStreamProxy 在 206 分片读取完成前提前 sub.cancel() 强行销毁 HTTP Keep-Alive 连接池的底层瓶颈，实现 TLS Socket 100% 复用，告别反复握手开销。\n   - 同步放大桌面端分片至 4MB、预取滑动窗口扩展至 64MB，充分吃满高码率 4K 原盘带宽。\n\n2. 解除 429 永久降速锁死：3s 冷却去重 + AIMD 自动爬升 + 2.8s 队头对冲\n   - 修复上游偶发 429 限流后并发被永久锁死在 1 路的问题，引入 3 秒冷却窗口去重与 AIMD 自适应爬升，限流恢复后自动拉回满血 8 / 16 路并发。\n   - 新增队头慢块 2.8 秒低速对冲（Hedging）机制，自动用新连接抢跑卡顿分片，消除拖尾缓冲。\n\n3. 电脑端网盘国内直连，彻底绕开 Clash / v2ray 梯子海外减速\n   - 桌面端网盘取链与拉流强制 DIRECT，结合阿里 / 腾讯 DoH 解析真实国内 CDN IP 与物理网卡源地址直连（含 3.5s 快速超时与 TLS 句柄清理），绕开代理 TUN / Fake-IP 导致的海外绕路限速。\n\n4. 跨会话热块缓存 & 真实活跃并发路数显示\n   - 新增跨会话热块缓存，显著加速起播、回拖与多段探测响应；播放器 HUD 实时显示当前真实活跃并发连接数，网盘拉流…",
-          "downloadURL": "https://github.com/kbykb/CupO-X/releases/download/v1.0.21/CupO-X-v1.0.21-ios-unsigned.ipa",
-          "size": 16463025,
+          "publishedAt": "2026-12-15T07:22:34Z",
+          "buildVersion": "23",
+          "buildNumber": "23",
+          "localizedDescription": "CupO-X v1.0.22 更新内容\n核心更新\n\n- 五端原生猫源（CatVodOpen / .js Spider）引擎\n  iOS / macOS（JavaScriptCore）、Android / TV（离屏 WebView）、Windows / 桌面（Node / 纯 Dart 兜底）全端原生运行 .js 猫源与相对 import 模块，支持 {\"video\":{\"sites\":[...]}}、相对路径自动补全与设置页/局域网扫码导入。\n- 非会员 4K 网盘满速引擎\n  夸克 / UC 非会员自动切入 24 路（桌面）/ 16 路（移动）+ 512 KB 小分片 + 8s 空闲超时 冲刺档，告别大块超时与单连限速；新增鉴权 HLS .m3u8 本地代理与 4 路异步切片预取、UID 硬限速自动降级转码流，会员继续保持大块高速通道。\n- 选集长标题 5 端直出全称\n  短集名（如「第01集」）保持紧凑多列，综艺/网盘长集名自动切换 1 列（手机竖屏）/ 2 列（横屏·平板·桌面·TV）弹性高度卡片 直接摊开完整标题，一眼看清正片/加更/沉浸版/4K；同步修复电视详情页 D-Pad 下移自动滚屏与网盘综艺/电影文件名提纯。\n- 老款电视安装兼容（V1+V2 双签名）\n  Android APK 显式开启 V1（JAR）+ V2 双签名，解决老款小米电视等 MIUI TV 安装器校验 V1 签名失败问题（32 位老电视请优先下载 armeabi_v7a.apk；Android 最低系统要求为 Android 7.0 / API 24）。\n安装包说明\n\n| 平台 | 文件名…",
+          "downloadURL": "https://github.com/kbykb/CupO-X/releases/download/v1.0.22/CupO-X-v1.0.22-ios-unsigned.ipa",
+          "size": 16639755,
           "minOSVersion": "15.0",
-          "releaseTag": "v1.0.21",
-          "source": "https://github.com/kbykb/CupO-X/releases/tag/v1.0.21"
+          "releaseTag": "v1.0.22",
+          "source": "https://github.com/kbykb/CupO-X/releases/tag/v1.0.22"
         }
       ],
-      "version": "1.0.21",
+      "version": "1.0.22",
       "versionDate": "2026-12-15",
-      "versionDescription": "CupO-X v1.0.21\n核心性能突破：根治 4K 网盘播放限速三大瓶颈\n\n1. 修复 LocalStreamProxy 206 分片断连，TLS Socket 100% Keep-Alive 复用\n   - 根治 LocalStreamProxy 在 206 分片读取完成前提前 sub.cancel() 强行销毁 HTTP Keep-Alive 连接池的底层瓶颈，实现 TLS Socket 100% 复用，告别反复握手开销。\n   - 同步放大桌面端分片至 4MB、预取滑动窗口扩展至 64MB，充分吃满高码率 4K 原盘带宽。\n\n2. 解除 429 永久降速锁死：3s 冷却去重 + AIMD 自动爬升 + 2.8s 队头对冲\n   - 修复上游偶发 429 限流后并发被永久锁死在 1 路的问题，引入 3 秒冷却窗口去重与 AIMD 自适应爬升，限流恢复后自动拉回满血 8 / 16 路并发。\n   - 新增队头慢块 2.8 秒低速对冲（Hedging）机制，自动用新连接抢跑卡顿分片，消除拖尾缓冲。\n\n3. 电脑端网盘国内直连，彻底绕开 Clash / v2ray 梯子海外减速\n   - 桌面端网盘取链与拉流强制 DIRECT，结合阿里 / 腾讯 DoH 解析真实国内 CDN IP 与物理网卡源地址直连（含 3.5s 快速超时与 TLS 句柄清理），绕开代理 TUN / Fake-IP 导致的海外绕路限速。\n\n4. 跨会话热块缓存 & 真实活跃并发路数显示\n   - 新增跨会话热块缓存，显著加速起播、回拖与多段探测响应；播放器 HUD 实时显示当前真实活跃并发连接数，网盘拉流…",
-      "downloadURL": "https://github.com/kbykb/CupO-X/releases/download/v1.0.21/CupO-X-v1.0.21-ios-unsigned.ipa",
-      "size": 16463025,
+      "versionDescription": "CupO-X v1.0.22 更新内容\n核心更新\n\n- 五端原生猫源（CatVodOpen / .js Spider）引擎\n  iOS / macOS（JavaScriptCore）、Android / TV（离屏 WebView）、Windows / 桌面（Node / 纯 Dart 兜底）全端原生运行 .js 猫源与相对 import 模块，支持 {\"video\":{\"sites\":[...]}}、相对路径自动补全与设置页/局域网扫码导入。\n- 非会员 4K 网盘满速引擎\n  夸克 / UC 非会员自动切入 24 路（桌面）/ 16 路（移动）+ 512 KB 小分片 + 8s 空闲超时 冲刺档，告别大块超时与单连限速；新增鉴权 HLS .m3u8 本地代理与 4 路异步切片预取、UID 硬限速自动降级转码流，会员继续保持大块高速通道。\n- 选集长标题 5 端直出全称\n  短集名（如「第01集」）保持紧凑多列，综艺/网盘长集名自动切换 1 列（手机竖屏）/ 2 列（横屏·平板·桌面·TV）弹性高度卡片 直接摊开完整标题，一眼看清正片/加更/沉浸版/4K；同步修复电视详情页 D-Pad 下移自动滚屏与网盘综艺/电影文件名提纯。\n- 老款电视安装兼容（V1+V2 双签名）\n  Android APK 显式开启 V1（JAR）+ V2 双签名，解决老款小米电视等 MIUI TV 安装器校验 V1 签名失败问题（32 位老电视请优先下载 armeabi_v7a.apk；Android 最低系统要求为 Android 7.0 / API 24）。\n安装包说明\n\n| 平台 | 文件名…",
+      "downloadURL": "https://github.com/kbykb/CupO-X/releases/download/v1.0.22/CupO-X-v1.0.22-ios-unsigned.ipa",
+      "size": 16639755,
       "minOSVersion": "15.0",
       "installNotes": "由收录请求 #18 自动添加。Bundle ID com.cupo.x 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS 15.0，源里的真实值以 IPA 内 Info.plist 为准。",
       "installNotesSource": "https://github.com/kbykb/CupO-X"
