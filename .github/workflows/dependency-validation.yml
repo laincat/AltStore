@@ -26,6 +26,10 @@ jobs:
     - run: python -m unittest discover -s .github/scripts
     - run: python -m compileall -q tools .github/scripts
     - run: python tools/verify_source.py --min-apps 20
-    - run: python tools/simulate_client.py --client sidestore
-    - run: python tools/simulate_client.py --client livecontainer
+    - name: Generate and check all subscriptions
+      run: |
+        python tools/split_sources.py
+        for source in apps.json apps-acg.json apps-games.json apps-other.json; do
+          python tools/simulate_client.py "$source" --client both
+        done
 

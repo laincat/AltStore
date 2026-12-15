@@ -97,7 +97,7 @@ function serve({ upstreamTag = "1.0.0", runs = [], commitMinutesAgo, assetMinute
       return response({
         assets: assetMinutesAgo == null
           ? []
-          : ["apps.json", "apps-acg.json", "apps-other.json"].map((name) => ({
+          : ["apps.json", "apps-acg.json", "apps-games.json", "apps-other.json"].map((name) => ({
             name, updated_at: ago(assetMinutesAgo),
           })),
       });

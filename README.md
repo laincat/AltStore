@@ -18,6 +18,8 @@
 
 在客户端的「源」页点 `+`，按需添加三份订阅。同一类选一个地址即可。LiveContainer 每个源的展示列表最多渲染 50 项，建议使用三份分类源。[LiveContainer 源码](https://github.com/LiveContainer/LiveContainer/blob/main/LiveContainerSwiftUI/Views/LCAltStoreSourcesView.swift)
 
+已经添加 ACG 或其他应用源的用户可直接刷新原订阅。原 ACG 中的游戏、模拟器和启动器，以及原其他应用中的 Fathom、UTM，现集中在「游戏与模拟器」。要继续浏览它们，另加游戏源即可。原其他应用中的五个音乐播放器现归「ACG、影视与音乐」。
+
 原「Laincat 工具箱」总源仍同步更新。已订阅总源的用户可以继续使用原地址，也可以换成三份分类源，避免重复显示应用。[CNB 总源](https://cnb.cool/laincat/AltStore/-/git/raw/main/apps.json) · [GitHub 总源](https://github.com/laincat/AltStore/releases/download/latest/apps.json)
 
 ## 想收录应用？
@@ -37,7 +39,7 @@
 
 ## 应用清单
 
-**Recon Bolt Revived 2.6：**「其他应用」和总源默认提供小组件版（占用 2 个 App ID）；要节省一个 App ID，可到[上游发布页](https://github.com/TMaume/Recon-Bolt-Revived/releases)下载 NoWidgets IPA 手动侧载。两个包的主应用 Bundle ID 和版本号相同，因此不在同一订阅中列成两个安装选项。
+**Recon Bolt Revived 2.6：**「工具与其他」和总源默认提供小组件版（占用 2 个 App ID）；要节省一个 App ID，可到[上游发布页](https://github.com/TMaume/Recon-Bolt-Revived/releases)下载 NoWidgets IPA 手动侧载。两个包的主应用 Bundle ID 和版本号相同，因此不在同一订阅中列成两个安装选项。
 
 <!-- apps:begin -->
 | 应用 | Bundle ID | 稳定版 | 最低系统 | 测试版 | 上游 |

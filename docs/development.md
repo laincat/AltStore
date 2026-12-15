@@ -3,12 +3,14 @@
 ## 目录结构
 
 ```
-apps.json                                    # 源文件本体，客户端消费的就是它
+apps.json                                    # 总源
+apps-acg.json / apps-games.json / apps-other.json  # 三个分类订阅
 .github/workflows/update-source.yml          # 定时更新流水线
 .github/workflows/auto-intake.yml            # 收录请求 issue 自动收录
 .github/ISSUE_TEMPLATE/app-request.yml       # 收录请求表单（不带 label，label 由维护者加）
 .github/dependabot.yml                       # 只盯 github-actions 的版本（本仓库没有别的依赖）
 tools/build_source.py                        # 生成脚本（抓 GitHub Release + 探测 IPA 元数据）
+tools/split_sources.py                       # 从总源生成三个分类订阅
 tools/verify_source.py                       # 结构校验，提交前的守门人
 tools/simulate_client.py                     # 模拟两个客户端的解析，回答「改完到底看不看得见」
 tools/render_docs.py                         # 按 apps.json 刷新 README 清单、追加 Changelog

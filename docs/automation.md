@@ -12,7 +12,9 @@
 
 ```
 检查上游 Release（--refresh） → 重新生成 apps.json → verify_source.py 结构校验
-  → 有变更才提交到本仓库 → 发布/滚动更新 Release → 同步产物到 cnb.cool
+  → split_sources.py 生成并校验 ACG、游戏、其他三个分类源
+  → 总源与分类源跑 SideStore / LiveContainer 解析模拟
+  → 有变更才提交 → 更新 GitHub Release 附件 → 同步 CNB 分支与 Release
 ```
 
 - 单次实测约 **12 秒**，公开仓库的 Actions 分钟数免费不限量
