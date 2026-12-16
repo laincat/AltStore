@@ -37658,6 +37658,16 @@
       "ipas": []
     },
     {
+      "tag": "android-mobile-v0.7.28",
+      "name": "Marco Movie Android 手机 / 平板 0.7.28",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-16",
+      "published_at": "2026-12-16T10:37:46Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.7.28\n\n适用于 Android 6 及以上，版本代码 128。沿用正式签名，可覆盖升级此前的手机版并保留本地配置与收藏；本次更新仅面向 Android 手机和平板，不更改电视端或其他平台。\n\n- **修复 Android 16 / MPV Native `SIGABRT` 崩溃与内存膨胀**：移除 `MpvPlayer` 中无读取方的 `sub-text` 字符串属性监听，为全部 `MPVLib.EventObserver` JNI 回调增加异常兜底并将 `freezeWatchdog` 统一调度到主线程；`releaseInternal()` 调整为先置 `vo=\"null\"` 并解绑 Surface 再执行 `stop`/`destroy`；收敛 64 位 `vd-lavc-threads`（6 线程）与 `demuxer-max-bytes` 上限（≤ 96 MB / 128 MB）；修复 `VideoOutput`、`MobileInlinePlayer` 与 `PlaybackController` 在 Surface 切换/接管失败与关闭动效期间提前释放 `ANativeWindow` 的竞态。\n- **修复 Android 12–16 大体积 Tombstone 截断乱码**：将 `CrashReportStore` 读取 `ApplicationExitInfo` 崩溃流上限提升至 `512 KB` 并支持 Protobuf 尾部截断容错，确保完整保留 `Signal`、`AbortMessage`、`Cause` 与崩溃线程堆栈。\n- **修复 `.iso` 蓝光原盘播放失败（含夸克等网盘 4K / Dolby Vision / TrueHD 原盘）**：扩展 `BlurayIsoProxy` 识别夸克 CDN 查询参数文件名、本地代理 `/proxy` 路径与原盘剧集名；修复 63.7 GB+ UHD UDF 2.50 元数据分区跳过块 0（正确识别 `0xFFFFFFFF` 未使用哨兵）、Type 2 分区误判、Reserve VDS、多扇区 AED、大数量 `.mpls` 扫描超时回退及网盘 302 重定向保留 `Cookie` 与过期自刷；新增 `annotateBlurayIsoPreflight()` 将蓝光 `.m2ts`/`.vob`/`.iso` 预检直走 MPV，并在 Media3 内置 192 字节 `BdavM2tsExtractor` 解封装适配器，即便关闭自动切核或强制使用 Media3 也可顺畅播放与拖动进度。\n",
+      "ipas": []
+    },
+    {
       "tag": "android-mobile-v0.7.27",
       "name": "Marco Movie Android 手机 / 平板 0.7.27",
       "pre": false,
@@ -39187,16 +39197,6 @@
       "date": "2026-11-24",
       "published_at": "2026-11-24T14:25:01Z",
       "body": "# Marco Movie Android Lite 0.5.9\n\n发布日期：2026-11-24。应用版本 `0.5.9`（versionCode `59`）。专为 Android 4.0+（API 14+）老旧电视、机顶盒与老手机打造的超轻量单 DEX 独立版本（包名 `com.pilipala.marcomovie.lite`，可与标准版共存）。本次更新聚焦观影稳定性、遥控器容错、标准片源与解析适配，以及跨版本升级后的观看历史与收藏归属保护。\n\n## 更新内容\n\n- **播放会话隔离与遥控器容错**：观看历史与续播严格绑定实际播放会话，直播切换、自然结束、退出或重建播放器不再覆盖点播历史或误触发下一集；坏线路、无响应或解析失败状态下仍可用遥控器打开工具栏切换备用线路或返回，迟到的旧线路错误与准备超时不会打断新线路或抢回焦点；投屏控制桥严格绑定当前投屏会话，退出投屏后不会干扰本地播放。\n- **结构化选集、同集换线保进度与跨季隔离**：同时兼容传统 `vod_play_from / vod_play_url` 与结构化 `vod_play_list`（含裸 URL 数组自动顺序编号），保留同名不同编码线路并合并重叠选集；历史持久化线路编码实现精准续播；同集换线（如 `EP2 → 第02集`）保留当前播放进度，中文/英文季号冲突及跨线路共享短标识冲突时保持当前播放并弹出选集，手动选择不同季未看剧集时从头起播且不串用旧进度。\n- **片源解析、严格 MacCMS XML、直播与连续编辑**：支持 HTTP(S) JSON 解析接口传参、按线路路由与全局解析头合并（保留跨域请求头保护）及相对路径补全；严格 `type=0` XML 源在分类、翻页、搜索与详情页正确区分 `ac=list / ac=videolist` 并保留自定义参数；支持仅含直播的配置独立导入、`proxy://` 外部节目单 Referer 传递及 M3U 百分号编码请求头解码；连续编辑片源保留既有手动覆盖（区分继承、手动指定与主动清空），显式 XML 源改名保类型、切换至明确 JSON 接口自动改用 `ac=detail`。\n- **订阅切换、搜索反馈与历史/收藏归属保护**：手输导入、扫码替换与切子仓统一当前源选择并重置旧分类与请求，首次扫码导入后“当前源”立即可用，跨源导航与历史重排按影片身份恢复焦点；单源与全站聚合搜索准确区分 HTTP 200 HTML/XML 错误页、JSON 错误码与带标准 `<!DOCTYPE rss>` 的有效零命中；兼容 `0.5.8` 旧删除墓碑防止同步复活已删记录，在仅加载单一来源但本地存在多来源证据时保护未归属旧历史与收藏，打开旧记录前弹出确认或恢复原源入口。\n\n## 包信息与构建记录\n\n- **安装包**：`MarcoMovie-0.5.9-android-lite.apk`（`1316000` B，更新兼容别名 `MarcoMovie-0.5.9-lite.apk`），包名 `com.pilipala.marcomovie.lite`，`compile_api: 14` / `min_api: 14`，`armeabi-v7a` 单 DEX。\n- **APK SHA-256**：`78991a42f11f3ad2fd035e64671dc3b7a92cd2d014581a06c008a55ac5899f8d`。\n- **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`（支持 `v1/v2/v3` 签名，可直接保留数据覆盖既有 Lite 版本）。\n- **对应源码包 SHA-256**：`MarcoMovie-android-lite-v0.5.9-source.zip`（`16616736` B）— `413fc5e9870137a1bc8e83cc10682303ad0613f98c9c8f821db81026e01687cc`（附构建报告 `build-report.json`）。\n- **构建提交**：`2e9389cbc72cfb2aa981cdb4ff100aa2e579a1b4`（已通过五轮独立复审，标签 `android-lite-v0.5.9`）。\n\n## 验证范围与已知限制\n\n- **已完成自动化构建与模拟器验收**：在 `2e9389cbc72cfb2aa981cdb4ff100aa2e579a1b4` 完成 API 14 `bootclasspath` 与 `D8 --min-api 14` 单 DEX 编译、独立源码快照逐条目一致性复核、`278` 项 JVM 回归、`8`",
-      "ipas": []
-    },
-    {
-      "tag": "windows-v0.7.1",
-      "name": "Marco Movie Windows 0.7.1",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-23",
-      "published_at": "2026-11-23T06:22:02Z",
-      "body": "# Marco Movie Windows 0.7.1\n\n发布日期：2026-11-23。应用版本 `0.7.1`（构建号 `78`）。本次 Windows x64 专项更新重点解决核显电脑播放流畅度与兼容性、全屏隐藏进度条弹幕静止、海报与剧集不匹配、动态漫画与正式动漫混淆以及剧集内集数错位与弹幕匹配偏差问题。\n\n## 更新内容\n\n- **新增 Windows MDK（`libmdk` / `fvp`）核显兼容播放引擎（`MdkPlatformPlayer` / `VideoKernel`）**：\n  - 引入 `fvp`（底层 `libmdk` + FFmpeg + `libass`）作为与 `libmpv` 并行的 Windows 可选播放引擎，面向 Intel / AMD 核显与轻薄本电脑深度调优：\n    - 默认硬件解码链 `MFT:d3d=11 → D3D11 → DXVA → CUDA → FFmpeg → dav1d`；当播放策略切换为「兼容缓冲」时自动将 `DXVA` 置顶以照顾老旧核显；\n    - 强制启用 `video.decoder=shader_resource=0` 避免部分核显驱动出现 D3D11 SRV 格式不兼容或黑屏，启动期初始化 `d3d11.sync.cpu=1` 与 Windows 中文字体（微软雅黑等）供原生 `libass` 字幕清晰渲染；\n    - 完整支持自定义请求头（跨集自动清理残留 `Referer`/`User-Agent`）、关键帧快速 Seek、0–200% 音量、倍速、循环模式及内嵌/外挂音轨与字幕轨切换。\n  - 在「设置 → 播放」新增 **Windows 播放引擎**（`MDK 核显兼容（推荐核显）` / `MPV 旗舰画质（libmpv）`），并在播放页右下角「更多」菜单与播放失败卡片提供**保留进度实时热切**；当 MDK 遇到不兼容流启动失败时自动无缝回退至 MPV 继续播放。\n- **修复全屏隐藏进度条时弹幕静止不动问题（`DanmuLayer` / `PlayerScreen`）**：\n  - 保留隐藏控制条且关闭底部细进度条时跳过整树 `setState()` 的性能优化，同时为 `DanmuLayer` 新增 `positionListenable`（`ValueListenable<int>`）独立时钟通道，将播放器实时进度直接喂给 `DanmuClockInterpolator`（防跑飞外推保护窗口调整为 `1000ms`），彻底修复进度条自动隐藏 2 秒后弹幕静止不动的问题。\n- **新增剧集内刮削、快速定位集数与弹幕集号校准（`SeriesScraper` / `SeriesScrapeSheet`）**：\n  - 支持在详情页与播放页内对当前剧集重新刮削与分季/集号校准，自动识别正片、SP/OVA/番外与错位命名，并支持快速搜索/定位目标集数；\n  - 将校准后的真实集数同步联动至弹幕查询与加载链路，解决因源站集名错位导致找不到想看的集数及弹幕与当前集不匹配的问题。\n- **优化 Windows 海报与实际剧集匹配准确度 & 区分动态漫画与正式动漫**：\n  - 强化 `PosterLoader`、`CastAvatarService` 与 `WindowsDetail` 的剧集/电影封面及演职员头像匹配策略，结合年份、介质形态与片名做严格过滤，减少同名不同剧与人物词条错误配图；\n  - 在 `CmsParser`、`CuratedDiscovery` 与详情/检索链路中明确识别并隔离「动态漫画 / 漫剧」与正式 3D/2D 动漫，避免两者混排与封面串片。\n\n## 包信息与构建记录\n\n- **Windows 64 位安装版（Inno Setup）**：`MarcoMovie-0.7.1-windows-x64-setup.exe`（`71616917` B，兼容别名 `MarcoMovie-0.7.1-windows-setup.exe`），SHA-256：`ae13048dc0d67152235b4a28e03f7301119f5d11b04c9d52d509319a97e05b06`。\n- **Windows 64 位绿色便携版**：`MarcoMovie-0.7.1-windows-x64-portable.zip`（`102641882` B，兼容别名 `MarcoMovie-0.7.1-windows-x64.zip`），SHA-256：`1a992fc9f917c375177a36a3afc16ebec95aabdb64f47535c60c28a55333407a`。\n- **对应源码包**：`MarcoMovie-wi",
       "ipas": []
     }
   ],
