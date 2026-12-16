@@ -36187,38 +36187,38 @@
   "Provenance-Emu/Provenance": [
     {
       "tag": "alpha",
-      "name": "Provenance Alpha (a0e2bd3)",
+      "name": "Provenance Alpha (ae4fdd7)",
       "pre": true,
       "draft": false,
       "date": "2026-12-16",
-      "published_at": "2026-12-16T04:19:42Z",
-      "body": "## Alpha Build `a0e2bd3`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`a0e2bd3`](https://github.com/Provenance-Emu/Provenance/commit/a0e2bd37135e295d7fbcfbd80f3eca928f6b739b) |\n| **Built** | 2026-12-16 04:18 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/49707642368) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\na0e2bd371 mGBA: link the prebuilt Core-mGBA engine, with source fallback (#4028)\n```\n\n### Merged PRs\n- #4028: mGBA: link the prebuilt Core-mGBA engine, with source fallback\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid developer account or want the extensions.\n\n> This release is automatically updated on every successful develop push.\n\n<details><summary><b>Embedded cores</b> (per-IPA sizes)</summary>\n\n\nCores found inside each built IPA, with their installed size. A core that failed to build usually still ships a framework, so",
+      "published_at": "2026-12-16T08:52:57Z",
+      "body": "## Alpha Build `ae4fdd7`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`ae4fdd7`](https://github.com/Provenance-Emu/Provenance/commit/ae4fdd75104c121120ec3469b8685c2698766c5a) |\n| **Built** | 2026-12-16 08:52 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/49752378598) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\nae4fdd751 chore(changelog): absorb 1 pending fragment(s) (#4040)\n04ebc1ddb [Agent] feat(telemetry): report one performance summary per play session (#4036)\n24749abca fix(privacy): cancel uploads already running when Share Diagnostics is turned off\nf7221245f fix(privacy): refuse Sentry uploads once Share Diagnostics is off\n95fc95665 feat(privacy): add Share Diagnostics opt-out for Sentry reports\n9d5ddb37f fix: stop Sentry screenshots hanging the main thread (#4029)\n25af4e22a [Agent] fix: pick the first valid Atari ST TOS image (#4033)\n4ac1ea036 chore(changelog): absorb 1 pending fragment(s) (#4039)\n225f3fa6d [Agent] fix: keep custom artwork when clearing the artwork cache (#4032)\nc28e35c84 [Agent] fix: keep SNES aspect ratio stable in hi-res modes (#4034)\ncdac41c54 fix(importer): stop mirroring imports into a SwiftData store in the App Group (#4031)\nae8e9abf8 [Agent] test: cover the game import pipeline and fix four bugs it exposed (#4037)\n44b99ff92 docs: use 2013 as the project start date in the README (#4030)\n```\n\n### Merged PRs\n- #4029: fix: stop Sentry screenshots hanging the main thread\n- #4030: docs: use 2013 as the project start date in the README\n- #4031: fix(importer): stop mirroring imports into a SwiftData store in the App Group\n- #4032: [Agent] fix: keep custom artwork when clearing the artwork cache\n- #4033: [Agent] fix: pick the first valid Atari ST TOS image\n- #4034: [Agent] fix: keep SNES aspect ratio sta",
       "ipas": [
         {
           "name": "Provenance-iOS-NoExtensions.ipa",
-          "size": 798040558,
+          "size": 797999552,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "id": 888612236,
-          "updated_at": "2026-12-16T04:19:41Z",
-          "digest": "sha256:b8ba376b3ec65f95f1b6fe0ea0ae9d54d19b478222f5c44a7ec8b9cf49679dc1",
+          "id": 889547789,
+          "updated_at": "2026-12-16T08:52:47Z",
+          "digest": "sha256:31d4cc81aa812485091c81458a59fe67b7b09db2ef9c0eedc9f479e942b13876",
           "state": "uploaded"
         },
         {
           "name": "Provenance-iOS.ipa",
-          "size": 1210104962,
+          "size": 1210071655,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS.ipa",
-          "id": 888612233,
-          "updated_at": "2026-12-16T04:19:34Z",
-          "digest": "sha256:9d0021b55b3d1f67fea172f62c1084e2a83488b4fb4b471e07df0ef9e1a16d7a",
+          "id": 889547790,
+          "updated_at": "2026-12-16T08:52:56Z",
+          "digest": "sha256:b0d8f8fea7e32f1b021d2f89f0243c7970037a9e06236684214e3dd23aa61220",
           "state": "uploaded"
         },
         {
           "name": "Provenance-tvOS.ipa",
-          "size": 725171867,
+          "size": 725189369,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-tvOS.ipa",
-          "id": 888612235,
-          "updated_at": "2026-12-16T04:19:19Z",
-          "digest": "sha256:b1a0eb19deabf6e55f1865bb482d24eedfd576802565313f69318047e7a6e47a",
+          "id": 889547793,
+          "updated_at": "2026-12-16T08:52:38Z",
+          "digest": "sha256:8d6f7529022f630a97eff0d7b3cc19146fec2b423947b2f7d187521163ee926b",
           "state": "uploaded"
         }
       ]
