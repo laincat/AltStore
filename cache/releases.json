@@ -12010,6 +12010,26 @@
   ],
   "thebcd69/bcd-games": [
     {
+      "tag": "v0.1.1014",
+      "name": "BCD 0.1.1014 (Beta)",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-16",
+      "published_at": "2026-12-16T07:59:10Z",
+      "body": "# BCD 0.1.1014 (Beta)\n\nThis update covers the changes since **0.1.1012**. It adds an in-app aspect ratio mod installer, improves Steam Cloud save handling, and updates the game profiles and runtime paths used by Football Manager 27, Hades, NINJA GAIDEN Σ2, WARRIORS OROCHI 3 Ultimate, and other games.\n\n## Aspect ratio mods\n\n- Open **Mods › Aspect Ratio Mod** on a supported Steam game installed on the device. For entries that support automatic installation, BCD downloads the selected files on demand and verifies their SHA-256 checksums. The catalog contains 208 hosted entries and one external author download.\n- Use **Sync** on supported mods to apply changes to the game's configured resolution. **Remove** restores the files BCD backed up and removes the DLL overrides it added for that mod. Manual entries link to the relevant mod page.\n- BCD checks for conflicting files and DLL settings before applying a mod. Close the game and Steam for Windows and let downloads or file operations finish before installing, syncing, or removing one.\n\n## Arcade, controllers, and settings\n\n- On the iPhone Duo outer screen in portrait, the Arcade side rail docks in the vertical system strip below the clock and status controls. The rail scrolls when space is tight, and the current page stays in place when the rail moves.\n- Added a per-game **SDL2 controller fix (disable raw input)** under **Controls**. This lets affected SDL2 games such as Hades use XInput when their raw-input path ignores the controller.\n- The optional early XInput connection now reserves **player 1** even when the touch controller is assigned to another player. Touch input still goes to its selected player.\n- The **Smaller JIT pool** setting explains that a pool size explicitly set in **All Settings** takes priority. Fixed-address launch logs now distinguish the image size BCD measured from the address range the launch actually reserved.\n- Clarified the Direct3D capability warning on GPUs that lack Metal Tier 2 argument ",
+      "ipas": [
+        {
+          "name": "BCD.ipa",
+          "size": 240701010,
+          "url": "https://github.com/thebcd69/bcd-games/releases/download/v0.1.1014/BCD.ipa",
+          "id": 889309810,
+          "updated_at": "2026-12-16T07:55:59Z",
+          "digest": "sha256:a42aff559b049ba549add00d3d217f434c0b69888064e5fb4d6406ace3818e29",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.1.1012",
       "name": "BCD 0.1.1012 (Beta)",
       "pre": false,
