@@ -79,7 +79,7 @@
 | Pixiv-SwiftUI | 0.16.3 | v0.16.1 (2026-09-26) | 不收：未启用 nightly 轨道 |
 | Placard | 2.0.3 | 无 | 无预发布 |
 | Playport | 0.5.0 | 无 | 无预发布 |
-| Provenance | 3.3.0 | alpha (2026-12-15) | 不收：未启用 nightly 轨道 |
+| Provenance | 3.3.0 | alpha (2026-12-16) | 不收：未启用 nightly 轨道 |
 | PSX3IOS | beta.0.2.7 | v0.2.7-beta (2026-09-01) | 以预览版作为稳定版 |
 | Recon Bolt Revived | 2.6 | 无 | 无预发布 |
 | ReelFlow | 5.2.2 | 无 | 无预发布 |
