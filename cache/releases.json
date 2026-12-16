@@ -36964,6 +36964,26 @@
   ],
   "kbykb/CupO-X": [
     {
+      "tag": "v1.0.28",
+      "name": "CupO-X v1.0.28",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-16",
+      "published_at": "2026-12-16T13:58:03Z",
+      "body": "## 更新亮点\n\n- **夸克 / UC 非会员原画满速引擎升级**：改用 32 路桌面 / 24 路移动（晚高峰 19–23 点自动 16 路）× 64 KB 短突发分片策略，配合 AIMD 429 冷却保护与 DoH 多边缘 IP 轮询分散连接，显著提升非会员原画下载聚合速率；\n- **串行 `__puus` 会话锁定与原画优先兜底**：消除 `file/download` 与 `v2/play` 并发 Cookie 覆盖竞态并清理冗余 `Origin` 头，恢复非会员优先原画起播（遇真限速卡顿或 429 仍自动无缝切入可用转码流，真 VIP 4K 零重试秒开）。",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.28-ios-unsigned.ipa",
+          "size": 16750764,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.28/CupO-X-v1.0.28-ios-unsigned.ipa",
+          "id": 890726276,
+          "updated_at": "2026-12-16T13:58:01Z",
+          "digest": "sha256:344fbc4b00ffc4578ce2eb7c2acb4fe2ce5d09e4dfdc0e007131e67b0150a33e",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.0.27",
       "name": "CupO-X v1.0.27",
       "pre": false,
