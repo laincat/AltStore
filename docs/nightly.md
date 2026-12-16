@@ -52,7 +52,7 @@
 | iTorrent | 2.3.0 | v1.9-pre (2023-12-12) | 不收：未启用 nightly 轨道 |
 | i短剧 | 1.0.35 | 无 | 无预发布 |
 | Kazumi | 2.5.0 | 无 | 无预发布 |
-| Kazumi-Swift | 3.1.10 | 无 | 无预发布 |
+| Kazumi-Swift | 3.2.0 | 无 | 无预发布 |
 | KMusic | 2.3.0 | 无 | 无预发布 |
 | Kumone | 0.4.2 | 无 | 无预发布 |
 | LightNovelShelf | 1.13.3 | 无 | 无预发布 |
