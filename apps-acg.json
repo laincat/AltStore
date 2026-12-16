@@ -497,41 +497,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "1.0.24",
-              "date": "2026-12-15",
-              "publishedAt": "2026-12-15T10:19:01Z",
-              "buildVersion": "25",
-              "buildNumber": "25",
-              "localizedDescription": "CupO-X v1.0.24 更新内容\n核心修复\n\n- 修复 Windows / 全端播放 4K / HDR 片源误弹 Failed to allocate AVHWDeviceContext. 假错误弹窗\n  精准过滤 libmpv 硬解探测回退阶段的非致命日志（完整保留 4K 硬件解码能力与真实断流 / 打开失败告警），同时新增真实播放推进自愈机制（排除 seek 跳变与缓冲态），确保正常播放画面不再被残留误报遮挡。\n安装包说明\n\n| 平台 | 文件名 | 说明 |\n| --- | --- | --- |\n| Windows (x64) | CupO-X-v1.0.24-windows-x64.zip | 绿色便携版，解压即用 |\n| macOS (Apple Silicon) | CupO-X-v1.0.24-macos-arm64.dmg | 拖入「应用程序」即可使用 |\n| iOS (未签名) | CupO-X-v1.0.24-ios-unsigned.ipa | 供自签工具安装 |\n| Android / TV (64 位) | CupO-X-v1.0.24-android-arm64_v8a.apk | 主流 64 位手机 / 平板 / 电视（V1+V2 正式双签名，支持应用内覆盖升级） |\n| Android / TV (32 位) | CupO-X-v1.0.24-android-armeabi_v7a.apk | 32 位老旧电视 / 盒子（V1+V2 正式双签名） |\n\n> 完整文件哈希校验清单见 SHA256SUMS.txt 与 latest.json。…",
-              "downloadURL": "https://github.com/kbykb/CupO-X/releases/download/v1.0.24/CupO-X-v1.0.24-ios-unsigned.ipa",
-              "size": 16716053,
+              "version": "1.0.25",
+              "date": "2026-12-16",
+              "publishedAt": "2026-12-16T04:16:40Z",
+              "buildVersion": "26",
+              "buildNumber": "26",
+              "localizedDescription": "What's Changed\n* fix: 修复网盘视频打开、续播和拖动后长时间缓冲的问题 by @peterparker520 in https://github.com/kbykb/CupO-X/pull/7\nNew Contributors\n* @peterparker520 made their first contribution in https://github.com/kbykb/CupO-X/pull/7\n\nFull Changelog: https://github.com/kbykb/CupO-X/compare/v1.0.24...v1.0.25",
+              "downloadURL": "https://github.com/kbykb/CupO-X/releases/download/v1.0.25/CupO-X-v1.0.25-ios-unsigned.ipa",
+              "size": 16716492,
               "minOSVersion": "15.0",
-              "releaseTag": "v1.0.24",
-              "source": "https://github.com/kbykb/CupO-X/releases/tag/v1.0.24"
+              "releaseTag": "v1.0.25",
+              "source": "https://github.com/kbykb/CupO-X/releases/tag/v1.0.25"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "1.0.24",
-          "date": "2026-12-15",
-          "publishedAt": "2026-12-15T10:19:01Z",
-          "buildVersion": "25",
-          "buildNumber": "25",
-          "localizedDescription": "CupO-X v1.0.24 更新内容\n核心修复\n\n- 修复 Windows / 全端播放 4K / HDR 片源误弹 Failed to allocate AVHWDeviceContext. 假错误弹窗\n  精准过滤 libmpv 硬解探测回退阶段的非致命日志（完整保留 4K 硬件解码能力与真实断流 / 打开失败告警），同时新增真实播放推进自愈机制（排除 seek 跳变与缓冲态），确保正常播放画面不再被残留误报遮挡。\n安装包说明\n\n| 平台 | 文件名 | 说明 |\n| --- | --- | --- |\n| Windows (x64) | CupO-X-v1.0.24-windows-x64.zip | 绿色便携版，解压即用 |\n| macOS (Apple Silicon) | CupO-X-v1.0.24-macos-arm64.dmg | 拖入「应用程序」即可使用 |\n| iOS (未签名) | CupO-X-v1.0.24-ios-unsigned.ipa | 供自签工具安装 |\n| Android / TV (64 位) | CupO-X-v1.0.24-android-arm64_v8a.apk | 主流 64 位手机 / 平板 / 电视（V1+V2 正式双签名，支持应用内覆盖升级） |\n| Android / TV (32 位) | CupO-X-v1.0.24-android-armeabi_v7a.apk | 32 位老旧电视 / 盒子（V1+V2 正式双签名） |\n\n> 完整文件哈希校验清单见 SHA256SUMS.txt 与 latest.json。…",
-          "downloadURL": "https://github.com/kbykb/CupO-X/releases/download/v1.0.24/CupO-X-v1.0.24-ios-unsigned.ipa",
-          "size": 16716053,
+          "version": "1.0.25",
+          "date": "2026-12-16",
+          "publishedAt": "2026-12-16T04:16:40Z",
+          "buildVersion": "26",
+          "buildNumber": "26",
+          "localizedDescription": "What's Changed\n* fix: 修复网盘视频打开、续播和拖动后长时间缓冲的问题 by @peterparker520 in https://github.com/kbykb/CupO-X/pull/7\nNew Contributors\n* @peterparker520 made their first contribution in https://github.com/kbykb/CupO-X/pull/7\n\nFull Changelog: https://github.com/kbykb/CupO-X/compare/v1.0.24...v1.0.25",
+          "downloadURL": "https://github.com/kbykb/CupO-X/releases/download/v1.0.25/CupO-X-v1.0.25-ios-unsigned.ipa",
+          "size": 16716492,
           "minOSVersion": "15.0",
-          "releaseTag": "v1.0.24",
-          "source": "https://github.com/kbykb/CupO-X/releases/tag/v1.0.24"
+          "releaseTag": "v1.0.25",
+          "source": "https://github.com/kbykb/CupO-X/releases/tag/v1.0.25"
         }
       ],
-      "version": "1.0.24",
-      "versionDate": "2026-12-15",
-      "versionDescription": "CupO-X v1.0.24 更新内容\n核心修复\n\n- 修复 Windows / 全端播放 4K / HDR 片源误弹 Failed to allocate AVHWDeviceContext. 假错误弹窗\n  精准过滤 libmpv 硬解探测回退阶段的非致命日志（完整保留 4K 硬件解码能力与真实断流 / 打开失败告警），同时新增真实播放推进自愈机制（排除 seek 跳变与缓冲态），确保正常播放画面不再被残留误报遮挡。\n安装包说明\n\n| 平台 | 文件名 | 说明 |\n| --- | --- | --- |\n| Windows (x64) | CupO-X-v1.0.24-windows-x64.zip | 绿色便携版，解压即用 |\n| macOS (Apple Silicon) | CupO-X-v1.0.24-macos-arm64.dmg | 拖入「应用程序」即可使用 |\n| iOS (未签名) | CupO-X-v1.0.24-ios-unsigned.ipa | 供自签工具安装 |\n| Android / TV (64 位) | CupO-X-v1.0.24-android-arm64_v8a.apk | 主流 64 位手机 / 平板 / 电视（V1+V2 正式双签名，支持应用内覆盖升级） |\n| Android / TV (32 位) | CupO-X-v1.0.24-android-armeabi_v7a.apk | 32 位老旧电视 / 盒子（V1+V2 正式双签名） |\n\n> 完整文件哈希校验清单见 SHA256SUMS.txt 与 latest.json。…",
-      "downloadURL": "https://github.com/kbykb/CupO-X/releases/download/v1.0.24/CupO-X-v1.0.24-ios-unsigned.ipa",
-      "size": 16716053,
+      "version": "1.0.25",
+      "versionDate": "2026-12-16",
+      "versionDescription": "What's Changed\n* fix: 修复网盘视频打开、续播和拖动后长时间缓冲的问题 by @peterparker520 in https://github.com/kbykb/CupO-X/pull/7\nNew Contributors\n* @peterparker520 made their first contribution in https://github.com/kbykb/CupO-X/pull/7\n\nFull Changelog: https://github.com/kbykb/CupO-X/compare/v1.0.24...v1.0.25",
+      "downloadURL": "https://github.com/kbykb/CupO-X/releases/download/v1.0.25/CupO-X-v1.0.25-ios-unsigned.ipa",
+      "size": 16716492,
       "minOSVersion": "15.0",
       "installNotes": "由收录请求 #18 自动添加。Bundle ID com.cupo.x 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS 15.0，源里的真实值以 IPA 内 Info.plist 为准。",
       "installNotesSource": "https://github.com/kbykb/CupO-X"
