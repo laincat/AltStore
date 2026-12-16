@@ -37498,6 +37498,16 @@
   ],
   "Pilipala9919/MarcoMovie": [
     {
+      "tag": "android-tv-v0.7.23",
+      "name": "Marco Movie Android TV 0.7.23",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-16",
+      "published_at": "2026-12-16T01:49:30Z",
+      "body": "# Marco Movie Android TV 0.7.23\n\n版本代码 135，适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n### 全源网盘同步与扫码兼容\n- **5 大网盘统一入库与跨源同步**：支持在用户主动确认「同步到全部源」时，自动从源配置中心收割并同步夸克、UC（扫码①）、UC TV 双端加速（扫码②）、百度与阿里云盘凭据至 FTY Guard、CatPaw Node、Wex/AiWex 及本地凭据库；内置夸克移动端服务票据自动换取完整网页 Cookie 与移动端票据，消除夸克/百度/阿里线路重复弹窗扫码。\n- **内置直连扫码登录与清晰状态提示**：新增官方直连网盘扫码登录流程（夸克、UC、百度、阿里），在「网盘与配置中心」区分展示「已入库 · 双端加速已就绪 / 可同步全源」与「当前源已登录 · 待同步全源」状态；退出登录时同步清理 CatPaw 配置镜像。\n- **UC 双端加速防降级保护**：修复重复全源同步时 UC TV 设备绑定 JSON 被裸 `refresh_token` 覆盖降级的问题，并支持从设备 ID 与刷新令牌自动重建完整双端凭证。\n\n### UC / 夸克网盘直连播放与选线优化\n- **UC 网盘跨源播放全面修复**：自动预热仅含 `__pus` 的半截 UC Cookie 补齐 `__puus` 会话态，解决 CatPaw UC 线路 HTTP 500；自动识别并跳过 UC 非会员 1 分钟宣传片，切换至完整正片的 UC TV 双端 `streaming` 流（`TV 4K` 等）；直通 HLS `.m3u8` 播放地址至 Media3 `HlsMediaSource` 并附带 TV UA，消除经字节流代理导致的格式识别失败。\n- **UC 分享子目录检索与免费空间保护**：为 UC 分享链接新增最多 16 层 BFS 子目录查找（修复文件位于子文件夹时无法解析的问题），并优化临时转存目录自动裁剪策略，避免 4K 大文件占满免费账号 10 GB 空间；扩展支持 `drive.uc.cn/s/...`、URL 编码 / Base64 JSON 与多分隔符解析。\n- **智能选线与报错体验优化**：多网盘线路详情页默认优先选中直连或已登录网盘线路并自动跳过「待补链」占位；未登录对应网盘时展示明确中文引导提示而非原始 HTTP 500；为 `folder` 类型空目录卡片补充详情回退探测。\n\n### MarcoRemote 协议 v1.0 遥控接收端\n- **原生遥控协议 v1.0 集成**：内置 `MarcoRemote` 协议 v1.0 安全配对与遥控接收端（TLS 1.2+、证书校验、局域网配对弹窗与设置项），支持应用内非安全弹窗的焦点控制与 `FocusFinder` 回退，以及 TCP Keepalive 和同客户端断线重连无缝接管。\n",
+      "ipas": []
+    },
+    {
       "tag": "windows-v0.7.7",
       "name": "Marco Movie Windows x64 0.7.7",
       "pre": false,
@@ -39066,35 +39076,6 @@
       "published_at": "2026-11-22T20:44:51Z",
       "body": "# Marco Movie Windows 0.7.0\n\n发布日期：2026-11-23。应用版本 `0.7.0`（构建号 `77`）。本次大版本更新围绕 Windows x64 桌面端开展视听画质、片源生态与原盘流式播放全方位升级：解封 MPV 三档高画质缩放与 HDR 动态色调映射、新增 4 档人声对白响度增强、随包内置免安装官方 Python 3.11.9 运行时、接入零捆绑原生 Edge WebView2 动态网页嗅探与异步 JS 兜底引擎、上线默认 512 MB 分块落盘缓存与 HLS 点播去广告，并新增蓝光/DVD 原盘 `.iso` 2 KiB 按需 Range 流式直播。\n\n## 更新内容\n\n- **MPV 三档高画质解码、HDR 动态色调映射与 4 档人声响度增强（`WindowsVideoQualityController`）**：\n  - 解除 Windows 端既往固定的 `bilinear` 缩放与关闭峰值检测限制，新增 **「省电兼容 / 高画质 HDR 映射（默认推荐：`spline36` + `mitchell` 缩放、`bt.2446a -> bt.2390 -> spline` 色调映射自动回退链、`hdr-compute-peak=yes` 动态峰值检测与 `gamut-mapping-mode=perceptual`）/ 旗舰超清锐利（`ewa_lanczossharp` + `deband` 去色带）」** 三档画质预设；\n  - 智能硬解联动与超分解耦：常规播放优先零拷贝硬件解码，开启 `Anime4K v4.0.1` 或切换兼容内核时自动联动 `d3d11va-copy`，关闭 Anime4K 时自动恢复当前画质档位专属缩放器；\n  - 新增 4 档 `dynaudnorm` **音频响度与人声对白增强**（关闭 / 轻度 / 标准 / 影院人声），桌面播放页 HUD 与设置页均可实时热切换。\n- **随包内置免安装 Python 3.11.9 原生运行时（`DesktopPythonBridge`）**：\n  - 构建期自动组装并经 SHA-256 严格校验的官方 Python `3.11.9` Embeddable（`win_amd64`）与 `requests`、`urllib3`、`certifi`、`idna`、`charset-normalizer`、`beautifulsoup4`、`soupsieve`、`typing-extensions`、`pyquery`、`cssselect`、`pycryptodome`、`lxml` 完整依赖，开箱即用免装系统 Python（`-I` 隔离模式防止宿主机环境变量干扰）；\n  - 新增常驻 JSON-RPC 子进程池（`maxSessions = 4` LRU 复用、单次调用超时保护与退出自动回收）及 TVBox `Spider` 兼容垫片；Inno Setup 安装程序升级覆盖前自动清理旧 `{app}\\data\\python` 目录。\n- **轻量原生 Edge WebView2 动态嗅探与异步 JS 插件（`MarcoWebview2Plugin`）**：\n  - 零 NuGet 依赖、免捆绑百兆浏览器内核，动态加载系统 Evergreen Edge WebView2 Runtime（缺失 WebView2 的精简版系统自动安静降级，绝不崩溃）；\n  - 实现静音离屏 **Stage-3 动态网页媒体嗅探**（`marco_movie/web_sniffer`：原生 204 广告域名拦截、自定义 `rules` 正则匹配、捕获真实请求头与 Cookie、`clickScript` 自动触发播放、超时销毁）及懒加载离屏 **异步 JS / DRPY2 兜底宿主**（`marco_movie/webview_js`：QuickJS 遇到 `DOMParser` / `crypto.subtle` 等浏览器 API 缺失时自动回退），并完整支持配置 `rules` 与 `ads` 解析持久化。\n- **512 MB 分块落盘缓存（`DiskBlockCache`）、HLS 点播去广告与蓝光原盘 `.iso` 流式代理（`BlurayIsoProxy`）**：\n  - `LocalMediaLease` 新增点播 `#EXT-X-DISCONTINUITY` 短广告片段启发式剥离（直播流不介入）与 `256 KiB` 对齐分块落盘缓存（Windows 默认 `512 MB`，支持 `关闭 / 256 MB / 512 MB / 1 GB / 2 GB` 档位调节与一键清空）；\n  - 新增纯 Dart `BlurayIsoP",
       "ipas": []
-    },
-    {
-      "tag": "ios-v0.7.0",
-      "name": "Marco Movie iOS / iPadOS 0.7.0",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-22",
-      "published_at": "2026-11-22T20:43:46Z",
-      "body": "# Marco Movie iOS / iPadOS 0.7.0\n\n发布日期：2026-11-23。应用版本 `0.7.0`（构建号 `93`），基于 Xcode `27.2` / iOS `27.2` SDK 编译，并完整保持 `MinimumOSVersion = 15.0` 向下兼容 iOS / iPadOS `15.0+` 及 iOS `16.4` 巨魔（TrollStore）安装。本次大版本更新围绕 **真·iOS 27 原生液态玻璃交互重构**、**AVPlayer + libmpv 双引擎画中画与人声增强** 以及 **内置 CPython 3.14 生态补齐与 HLS 分块缓存/去广告** 三大方向全面升级。\n\n## 更新内容\n\n- **真·iOS 27 原生液态玻璃宿主体系与二阶物理弹簧动效（`MarcoLiquidGlass.swift` / `Ios27Spring`）**：\n  - 根控制器升级为真系统原生 `UITabBar` + `UIGlassContainerEffect` 宿主（`configureRootTabChrome` / `setRootTabSelectedIndex` / `setRootTabMinimized` / `setRootTabVisible`）与真 `UIButton.Configuration.glass()` / `.prominentGlass()`，支持滚动连续最小化、横竖屏自适应与二级页面/全屏播放页无缝弹簧隐显，彻底取代旧版非原生底部模拟胶囊；\n  - 新增原生 `UIContextMenuInteraction` 长按预览菜单、无箭头原位生长液态菜单、底部/侧边内缩同心圆角悬浮半屏面板（`Ios27LiquidSheet`）以及原位流体缩放转场（`.zoom` 风格路由）；\n  - 全域动效与手势交互对齐 `Ios27Spring`（`.snappy` / `.smooth` / `.bouncy`）二阶物理弹簧模型（支持中途打断速度继承），并在 iOS 15–18 / 巨魔环境与开启「减弱动态效果 / 降低透明度」时自动平滑回退。\n- **AVPlayer + libmpv 双引擎、自动画中画（PiP）、AirPlay 2 与高阶视听增强（`MarcoAvPlayerEngine.swift` / `IosMpvProfile`）**：\n  - 新增 Apple 原生低功耗 `AVQueuePlayer` 播放引擎，支持 `AVPictureInPictureController`（含 `canStartPictureInPictureAutomaticallyFromInline` 上滑退后台自动开启小窗画中画及前台恢复）、AirPlay 2 隔空投屏选择器与原生字幕/音轨切换；\n  - 智能双核协同：标准 HLS / MP4 优先走低功耗原生 `AVPlayer`；遇到 `.mkv` / `.flv` / `.avi` / `.ts`、外挂 `.ass`/`.ssa` 特效字幕或流内解码异常时，自动在当前毫秒级播放进度无缝回退 `libmpv` 续播；\n  - 优化 iOS `libmpv` 内存分级（`< 6 GB` 内存设备默认 `64 MiB`，`>= 6 GB` 设备支持 `128 MiB` 大缓冲开关）、HDR 自动峰值色调映射、4 档动态人声响度增强（`dynaudnorm`）以及 Apple Silicon A15+ / M 系轻量化单通道 `Anime4K_Upscale_CNN_x2_S.glsl` 实时超分（内置 `ProcessInfo.thermalState` 过热自动关闭保护）。\n- **片源播放链路补齐、离线分块缓存、HLS 去广告与内置 CPython 3.14 扩容**：\n  - 新增直链 `256 KiB` 对齐分块落盘缓存（`DiskBlockCache`，支持 HTTP `206` Range、`416` 自动降级回退、LRU 容量淘汰，`Off / 128 MB / 256 MB / 512 MB` 可调与一键清理）及点播 `#EXT-X-DISCONTINUITY` HLS 短广告段启发式剔除（直播流零误伤）；\n  - 打通 `CmsClient` -> `WebMediaResolver` 配置级 `rules` / `ads` 规则透传与 `MarcoWebSnifferAndJsHost.swift`（原生 `WKContentRuleList` 广告拦截、自动点击嗅探与离屏 `WKWebView` 异步 JS / DRPY2 兜底引擎）；\n  - 内置 iOS CPython `3.14` 运",
-      "ipas": [
-        {
-          "name": "MarcoMovie-0.7.0-ios-iphone-ipad-unsigned.ipa",
-          "size": 63924528,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.0/MarcoMovie-0.7.0-ios-iphone-ipad-unsigned.ipa",
-          "id": 780400564,
-          "updated_at": "2026-11-22T20:43:43Z",
-          "digest": "sha256:d24a947cae3e9d26a536fde11a113bac95a0c5ef986114ce3ecdf1ffbe891e26",
-          "state": "uploaded"
-        },
-        {
-          "name": "MarcoMovie-0.7.0-ios-unsigned.ipa",
-          "size": 63924528,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.0/MarcoMovie-0.7.0-ios-unsigned.ipa",
-          "id": 780400563,
-          "updated_at": "2026-11-22T20:43:45Z",
-          "digest": "sha256:d24a947cae3e9d26a536fde11a113bac95a0c5ef986114ce3ecdf1ffbe891e26",
-          "state": "uploaded"
-        }
-      ]
     }
   ],
   "TMaume/Recon-Bolt-Revived": [
