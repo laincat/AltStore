@@ -79,7 +79,7 @@
 | iPadn | `app.local.iPadn` | 2.3.5 | iOS 16.0+ | 无 | [mengangs/ipadn](https://github.com/mengangs/ipadn) |
 | Iridium | `software.iridium` | 0.2.0 | iOS 18.0+ | 无 | [intraducine/iridium](https://github.com/intraducine/iridium) |
 | iTorrent | `com.xitrix.iTorrent2` | 2.3.0 | iOS 16.0+ | 无 | [XITRIX/iTorrent](https://github.com/XITRIX/iTorrent) |
-| i短剧 | `com.local.STV` | 1.0.35 | iOS 16.0+ | 无 | [my-name-is-alan/iDuanJu](https://github.com/my-name-is-alan/iDuanJu) |
+| i短剧 | `com.local.STV` | 1.0.36 | iOS 16.0+ | 无 | [my-name-is-alan/iDuanJu](https://github.com/my-name-is-alan/iDuanJu) |
 | Kazumi | `com.example.kazumi` | 2.5.0 | iOS 15.0+ | 无 | [Predidit/Kazumi](https://github.com/Predidit/Kazumi) |
 | Kazumi-Swift | `com.linkpass.kazumi` | 3.2.0 | iOS 26.0+ | 无 | [LinkPass888/Kazumi-Swift](https://github.com/LinkPass888/Kazumi-Swift) |
 | KMusic | `com.macxk.KMusic` | 2.3.0 | iOS 14.0+ | 无 | [Mac-XK/KMusic](https://github.com/Mac-XK/KMusic) |
