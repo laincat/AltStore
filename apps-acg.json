@@ -800,41 +800,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "1.0.34",
-              "date": "2026-12-15",
-              "publishedAt": "2026-12-15T12:42:01Z",
-              "buildVersion": "35",
-              "buildNumber": "35",
-              "localizedDescription": "更新内容\n\n- iOS 26/27 顶栏与原生液态玻璃底栏同步修复：\n  - 修复 HomeTabBarScrollBinder / TopBarScrollCollapseObserver 重绑滚动视图时状态归零失步导致顶栏偶发卡死隐藏的问题，并将上滑展开阈值对齐原生底栏、增加停滚自动吸附与全链路底栏展开联动（二级页返回、点击收起态 Dock、音乐迷你条展开、回顶等均同步展开顶栏）。\n  - 消除 iOS 26/27 透明安全区占位触发的系统 UIScrollEdgeEffect 雾化横带（修复播放音乐时迷你条与底栏之间的发白截断条及顶栏收起后的状态栏模糊重影），并动态提升带音乐/听书迷你条时的底部可滚留白。\n- 插件详情二级列表真分页与上限放开（iOS / Android / Desktop）：\n  - 将 detail({ mode: \"list\", items }) 单页条目上限由写死的 120 条放宽至 2000 条，解决超 120 部作品的合集/标签详情被截断的问题。\n  - 新增真分页支持：请求透传 page 与可选游标 cursor，返回解析 hasMore、total / totalCount、nextPage 与 nextCursor / cursor，跨页自动去重并内置零新增防死循环保护；旧插件 100% 向后兼容。\n  - 详情页「作品列表」新增触底自动加载更多、加载进度角标（已加载 M / 共 N 部）、失败重试与手动「加载更多」交互。\n- 全三端架构瘦身：移除 TVBox 与苹果 CMS / 采集站支持（iOS / Android / Desktop…",
-              "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.34-release/STV-1.0.34b35-unsigned.ipa",
-              "size": 55438470,
+              "version": "1.0.35",
+              "date": "2026-12-16",
+              "publishedAt": "2026-12-16T09:15:43Z",
+              "buildVersion": "36",
+              "buildNumber": "36",
+              "localizedDescription": "更新内容\n\n- 全三端原生支持 type: \"live\" 直播插件（iOS / Android 含 TV / Desktop）：\n  - 将已启用的 type: \"live\" 插件纳入首页来源、发现/分类、搜索及 Android TV 片源与分组，同时排除出点播「换源」流程。\n  - 兼容带完整 detail 频道列表与省略 detail 直出播放的直播插件；播放直播插件时自动进入直播态（锁定 1.0× 倍速、禁用自动连播队列/跳过片头/断点续播与进度条，保留频道抽屉与线路切换）。\n- 三端滑动卡顿专项优化与 iOS 26/27 底栏返回修复：\n  - 修复 iOS 26/27 滚动收起原生液态玻璃底栏后进入二级页返回、底栏展开卡死不再随滚动收起的问题（返回稳定后与首次触控自动重装 tabBarMinimizeBehavior 并重绑纵向 UIScrollView）。\n  - iOS 隔离 HomeView 顶栏收起状态、修复 KVO 异步回弹竞态、拆分后台听书/歌词时钟避免打断根树、移除短剧切集主线程 drawHierarchy 与重复 AVAudioSession IPC、限制插件封面反条纹并发；Android 消除双层全屏离屏玻璃捕获并补齐 Coil 磁盘缓存、反条纹下采样与 Compose 稳定模型配置；PC 端拆分 MaterialApp 主题与高频媒体进度通知，全站封面补齐 DPR cacheWidth 与模糊隔离。\n- 短剧无缝连播队列与连续虚拟弹幕舞台（三端）：\n  - 播放层接入原生队列（iOS AVQueuePlayer + MPV prefetch-pla…",
+              "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.35-release/STV-1.0.35b36-unsigned.ipa",
+              "size": 55745077,
               "minOSVersion": "16.0",
-              "releaseTag": "v1.0.34-release",
-              "source": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.34-release"
+              "releaseTag": "v1.0.35-release",
+              "source": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.35-release"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "1.0.34",
-          "date": "2026-12-15",
-          "publishedAt": "2026-12-15T12:42:01Z",
-          "buildVersion": "35",
-          "buildNumber": "35",
-          "localizedDescription": "更新内容\n\n- iOS 26/27 顶栏与原生液态玻璃底栏同步修复：\n  - 修复 HomeTabBarScrollBinder / TopBarScrollCollapseObserver 重绑滚动视图时状态归零失步导致顶栏偶发卡死隐藏的问题，并将上滑展开阈值对齐原生底栏、增加停滚自动吸附与全链路底栏展开联动（二级页返回、点击收起态 Dock、音乐迷你条展开、回顶等均同步展开顶栏）。\n  - 消除 iOS 26/27 透明安全区占位触发的系统 UIScrollEdgeEffect 雾化横带（修复播放音乐时迷你条与底栏之间的发白截断条及顶栏收起后的状态栏模糊重影），并动态提升带音乐/听书迷你条时的底部可滚留白。\n- 插件详情二级列表真分页与上限放开（iOS / Android / Desktop）：\n  - 将 detail({ mode: \"list\", items }) 单页条目上限由写死的 120 条放宽至 2000 条，解决超 120 部作品的合集/标签详情被截断的问题。\n  - 新增真分页支持：请求透传 page 与可选游标 cursor，返回解析 hasMore、total / totalCount、nextPage 与 nextCursor / cursor，跨页自动去重并内置零新增防死循环保护；旧插件 100% 向后兼容。\n  - 详情页「作品列表」新增触底自动加载更多、加载进度角标（已加载 M / 共 N 部）、失败重试与手动「加载更多」交互。\n- 全三端架构瘦身：移除 TVBox 与苹果 CMS / 采集站支持（iOS / Android / Desktop…",
-          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.34-release/STV-1.0.34b35-unsigned.ipa",
-          "size": 55438470,
+          "version": "1.0.35",
+          "date": "2026-12-16",
+          "publishedAt": "2026-12-16T09:15:43Z",
+          "buildVersion": "36",
+          "buildNumber": "36",
+          "localizedDescription": "更新内容\n\n- 全三端原生支持 type: \"live\" 直播插件（iOS / Android 含 TV / Desktop）：\n  - 将已启用的 type: \"live\" 插件纳入首页来源、发现/分类、搜索及 Android TV 片源与分组，同时排除出点播「换源」流程。\n  - 兼容带完整 detail 频道列表与省略 detail 直出播放的直播插件；播放直播插件时自动进入直播态（锁定 1.0× 倍速、禁用自动连播队列/跳过片头/断点续播与进度条，保留频道抽屉与线路切换）。\n- 三端滑动卡顿专项优化与 iOS 26/27 底栏返回修复：\n  - 修复 iOS 26/27 滚动收起原生液态玻璃底栏后进入二级页返回、底栏展开卡死不再随滚动收起的问题（返回稳定后与首次触控自动重装 tabBarMinimizeBehavior 并重绑纵向 UIScrollView）。\n  - iOS 隔离 HomeView 顶栏收起状态、修复 KVO 异步回弹竞态、拆分后台听书/歌词时钟避免打断根树、移除短剧切集主线程 drawHierarchy 与重复 AVAudioSession IPC、限制插件封面反条纹并发；Android 消除双层全屏离屏玻璃捕获并补齐 Coil 磁盘缓存、反条纹下采样与 Compose 稳定模型配置；PC 端拆分 MaterialApp 主题与高频媒体进度通知，全站封面补齐 DPR cacheWidth 与模糊隔离。\n- 短剧无缝连播队列与连续虚拟弹幕舞台（三端）：\n  - 播放层接入原生队列（iOS AVQueuePlayer + MPV prefetch-pla…",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.35-release/STV-1.0.35b36-unsigned.ipa",
+          "size": 55745077,
           "minOSVersion": "16.0",
-          "releaseTag": "v1.0.34-release",
-          "source": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.34-release"
+          "releaseTag": "v1.0.35-release",
+          "source": "https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.35-release"
         }
       ],
-      "version": "1.0.34",
-      "versionDate": "2026-12-15",
-      "versionDescription": "更新内容\n\n- iOS 26/27 顶栏与原生液态玻璃底栏同步修复：\n  - 修复 HomeTabBarScrollBinder / TopBarScrollCollapseObserver 重绑滚动视图时状态归零失步导致顶栏偶发卡死隐藏的问题，并将上滑展开阈值对齐原生底栏、增加停滚自动吸附与全链路底栏展开联动（二级页返回、点击收起态 Dock、音乐迷你条展开、回顶等均同步展开顶栏）。\n  - 消除 iOS 26/27 透明安全区占位触发的系统 UIScrollEdgeEffect 雾化横带（修复播放音乐时迷你条与底栏之间的发白截断条及顶栏收起后的状态栏模糊重影），并动态提升带音乐/听书迷你条时的底部可滚留白。\n- 插件详情二级列表真分页与上限放开（iOS / Android / Desktop）：\n  - 将 detail({ mode: \"list\", items }) 单页条目上限由写死的 120 条放宽至 2000 条，解决超 120 部作品的合集/标签详情被截断的问题。\n  - 新增真分页支持：请求透传 page 与可选游标 cursor，返回解析 hasMore、total / totalCount、nextPage 与 nextCursor / cursor，跨页自动去重并内置零新增防死循环保护；旧插件 100% 向后兼容。\n  - 详情页「作品列表」新增触底自动加载更多、加载进度角标（已加载 M / 共 N 部）、失败重试与手动「加载更多」交互。\n- 全三端架构瘦身：移除 TVBox 与苹果 CMS / 采集站支持（iOS / Android / Desktop…",
-      "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.34-release/STV-1.0.34b35-unsigned.ipa",
-      "size": 55438470,
+      "version": "1.0.35",
+      "versionDate": "2026-12-16",
+      "versionDescription": "更新内容\n\n- 全三端原生支持 type: \"live\" 直播插件（iOS / Android 含 TV / Desktop）：\n  - 将已启用的 type: \"live\" 插件纳入首页来源、发现/分类、搜索及 Android TV 片源与分组，同时排除出点播「换源」流程。\n  - 兼容带完整 detail 频道列表与省略 detail 直出播放的直播插件；播放直播插件时自动进入直播态（锁定 1.0× 倍速、禁用自动连播队列/跳过片头/断点续播与进度条，保留频道抽屉与线路切换）。\n- 三端滑动卡顿专项优化与 iOS 26/27 底栏返回修复：\n  - 修复 iOS 26/27 滚动收起原生液态玻璃底栏后进入二级页返回、底栏展开卡死不再随滚动收起的问题（返回稳定后与首次触控自动重装 tabBarMinimizeBehavior 并重绑纵向 UIScrollView）。\n  - iOS 隔离 HomeView 顶栏收起状态、修复 KVO 异步回弹竞态、拆分后台听书/歌词时钟避免打断根树、移除短剧切集主线程 drawHierarchy 与重复 AVAudioSession IPC、限制插件封面反条纹并发；Android 消除双层全屏离屏玻璃捕获并补齐 Coil 磁盘缓存、反条纹下采样与 Compose 稳定模型配置；PC 端拆分 MaterialApp 主题与高频媒体进度通知，全站封面补齐 DPR cacheWidth 与模糊隔离。\n- 短剧无缝连播队列与连续虚拟弹幕舞台（三端）：\n  - 播放层接入原生队列（iOS AVQueuePlayer + MPV prefetch-pla…",
+      "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.35-release/STV-1.0.35b36-unsigned.ipa",
+      "size": 55745077,
       "minOSVersion": "16.0",
       "installNotes": "由收录请求 #20 自动添加。Bundle ID com.local.STV 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS 16.0，源里的真实值以 IPA 内 Info.plist 为准。",
       "installNotesSource": "https://github.com/my-name-is-alan/iDuanJu"
