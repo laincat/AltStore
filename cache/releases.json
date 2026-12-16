@@ -19808,6 +19808,44 @@
   ],
   "Manic-EMU/ManicEMU": [
     {
+      "tag": "v2.1.0",
+      "name": "v2.1.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-16",
+      "published_at": "2026-12-16T01:25:41Z",
+      "body": "- Added PS2 support\r\n  · RetroAchievements\r\n  · Advanced core settings\r\n  · Online Cheat Codes, resolution, and Save States\r\n- Added PSV support\r\n  · JIT support\r\n  · Advanced core settings\r\n  · Online Cheat Codes, patches, mods, and trophies\r\n- Integrated the PokeDaisy core\r\n  · A creative, powerful core with a built-in game companion\r\n  · GB, GBC, GBA, and NDS\r\n  · Dual-screen skins for GB, GBC, and GBA\r\n  · NDS adds a \"Game Companion\" settings option to switch what's shown on the secondary screen\r\n- Added watchOS support\r\n  · GB, GBA, GBC, NES, FDS, SNES, SG-1000, GG, MS, MD, and NGP/NGPC\r\n  · Game Save sync\r\n  · Screenshots, Fast Forward, Save States, and volume\r\n  · Manage watchOS games anytime from Manic EMU on iOS\r\n- Added tvOS support\r\n  · Nearly the same experience as Manic EMU on iOS\r\n  · Same platforms as iOS, except WebKit cores such as J2ME and Flash\r\n  · Two Library modes\r\n  · Transfer mode uses your iPhone or iPad as external storage: data is read from the device and written back to iOS in real time\r\n  · Local mode stores data on Apple TV\r\n  · Global navigation with Siri Remote and external controllers\r\n  · Top Shelf shortcuts for history and the Library\r\n  · Use the iOS Remote app trackpad as a pointer on 3DS, NDS, Wii, PokeDaisy, DOS, and Symbian\r\n  · Hold Select in a game to enter pointer mode and tap the screen\r\n  · Dual-screen layout like the 3DS/NDS, with an option to add a main/sub-screen layout, allowing flexible configuration of the position and size of the main and sub screens\r\n- Improved navigation with external controllers\r\n- More accurate, faster cover matching\r\n- BlastEm core for MD, 32X, MCD, MS, GG, and SG-1000\r\n- Bismuth core for NES\r\n- RomM supports hosts on Tailscale\r\n- RetroAchievements now includes built-in sounds, and you can upload your own\r\n- Delta duo skin compatible\r\n- Wii adds a simulated shaking feature\r\n- Fix the issue where Azahar save states fail\r\n- Fix crashes in the NGC/Wii JIT environment\r\n- Fix crashes caused by NGC ",
+      "ipas": [
+        {
+          "name": "ManicEMU.v2.1.0.SideloadJIT.ipa",
+          "size": 326348407,
+          "url": "https://github.com/Manic-EMU/ManicEMU/releases/download/v2.1.0/ManicEMU.v2.1.0.SideloadJIT.ipa",
+          "id": 887890368,
+          "updated_at": "2026-12-16T00:37:52Z",
+          "digest": "sha256:e4d0b920ed24da30315a4afa055c60d877a3bffb78aacd766fe674e5da1fa37d",
+          "state": "uploaded"
+        },
+        {
+          "name": "ManicEMU.v2.1.0.SideloadJIT.WithWatchOS.ipa",
+          "size": 332268919,
+          "url": "https://github.com/Manic-EMU/ManicEMU/releases/download/v2.1.0/ManicEMU.v2.1.0.SideloadJIT.WithWatchOS.ipa",
+          "id": 887897841,
+          "updated_at": "2026-12-16T00:39:59Z",
+          "digest": "sha256:50f01eff2a073ca12273f1617dc4358b0aa94afc2ec37be23f3322fc2017e645",
+          "state": "uploaded"
+        },
+        {
+          "name": "ManicEMUTV.v2.1.0.SideloadJIT.ipa",
+          "size": 242935512,
+          "url": "https://github.com/Manic-EMU/ManicEMU/releases/download/v2.1.0/ManicEMUTV.v2.1.0.SideloadJIT.ipa",
+          "id": 887902518,
+          "updated_at": "2026-12-16T00:41:19Z",
+          "digest": "sha256:7f4ba146d331a3aa7467a2ec61329b21beeb4997915f8f0856cfe75f7d4ac000",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v2.0.2",
       "name": "v2.0.2",
       "pre": false,

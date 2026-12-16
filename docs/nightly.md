@@ -59,7 +59,7 @@
 | LinuxRunner | 1.1.3 | 无 | 无预发布 |
 | LiveContainer+SideStore | 3.8.0 | nightly (2026-12-14) | 不收：未启用 nightly 轨道 |
 | Madeira | 0.2.0 | 无 | 无预发布 |
-| ManicEMU | 2.0.2 | 无 | 无预发布 |
+| ManicEMU | 2.1.0 | 无 | 无预发布 |
 | MarcoMovie | 0.8.15 | 无 | 无预发布 |
 | MeloX | 2.0 | 无 | 无预发布 |
 | MiniWatts | 1.7.1 | 无 | 无预发布 |
