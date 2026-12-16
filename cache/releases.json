@@ -36107,38 +36107,38 @@
   "Provenance-Emu/Provenance": [
     {
       "tag": "alpha",
-      "name": "Provenance Alpha (cc0ccd8)",
+      "name": "Provenance Alpha (a0e2bd3)",
       "pre": true,
       "draft": false,
       "date": "2026-12-16",
-      "published_at": "2026-12-16T02:36:12Z",
-      "body": "## Alpha Build `cc0ccd8`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`cc0ccd8`](https://github.com/Provenance-Emu/Provenance/commit/cc0ccd87cb7ce1535023fed9f182f01b3d85382e) |\n| **Built** | 2026-12-16 02:35 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/49695911660) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\ncc0ccd87c test(pvui): add regression test for Dolphin interpreter CPU exceptions (ICUBE-3T) (#4027)\n```\n\n### Merged PRs\n- #4027: test(pvui): add regression test for Dolphin interpreter CPU exceptions (ICUBE-3T)\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid developer account or want the extensions.\n\n> This release is automatically updated on every successful develop push.\n\n<details><summary><b>Embedded cores</b> (per-IPA sizes)</summary>\n\n\nCores found inside each built IPA, with their installed size. A core that failed to bui",
+      "published_at": "2026-12-16T04:19:42Z",
+      "body": "## Alpha Build `a0e2bd3`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`a0e2bd3`](https://github.com/Provenance-Emu/Provenance/commit/a0e2bd37135e295d7fbcfbd80f3eca928f6b739b) |\n| **Built** | 2026-12-16 04:18 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/49707642368) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\na0e2bd371 mGBA: link the prebuilt Core-mGBA engine, with source fallback (#4028)\n```\n\n### Merged PRs\n- #4028: mGBA: link the prebuilt Core-mGBA engine, with source fallback\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid developer account or want the extensions.\n\n> This release is automatically updated on every successful develop push.\n\n<details><summary><b>Embedded cores</b> (per-IPA sizes)</summary>\n\n\nCores found inside each built IPA, with their installed size. A core that failed to build usually still ships a framework, so",
       "ipas": [
         {
           "name": "Provenance-iOS-NoExtensions.ipa",
-          "size": 798076691,
+          "size": 798040558,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "id": 888278956,
-          "updated_at": "2026-12-16T02:35:49Z",
-          "digest": "sha256:2f164a141c1659d42c039f7feb4a87da98902e45e743cb33130919d3ef3812d6",
+          "id": 888612236,
+          "updated_at": "2026-12-16T04:19:41Z",
+          "digest": "sha256:b8ba376b3ec65f95f1b6fe0ea0ae9d54d19b478222f5c44a7ec8b9cf49679dc1",
           "state": "uploaded"
         },
         {
           "name": "Provenance-iOS.ipa",
-          "size": 1210142268,
+          "size": 1210104962,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS.ipa",
-          "id": 888278961,
-          "updated_at": "2026-12-16T02:36:11Z",
-          "digest": "sha256:fe7ba56e922e426bcdfeb9926968f099428fc4913862494aa0605c25d5be2fde",
+          "id": 888612233,
+          "updated_at": "2026-12-16T04:19:34Z",
+          "digest": "sha256:9d0021b55b3d1f67fea172f62c1084e2a83488b4fb4b471e07df0ef9e1a16d7a",
           "state": "uploaded"
         },
         {
           "name": "Provenance-tvOS.ipa",
-          "size": 725111502,
+          "size": 725171867,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-tvOS.ipa",
-          "id": 888278964,
-          "updated_at": "2026-12-16T02:35:42Z",
-          "digest": "sha256:6e12f60bbf5b74dcfacec1b239542918a1414bd33621ddb1551df97c7bc8132e",
+          "id": 888612235,
+          "updated_at": "2026-12-16T04:19:19Z",
+          "digest": "sha256:b1a0eb19deabf6e55f1865bb482d24eedfd576802565313f69318047e7a6e47a",
           "state": "uploaded"
         }
       ]
@@ -36860,7 +36860,7 @@
       "draft": false,
       "date": "2026-12-16",
       "published_at": "2026-12-16T04:16:40Z",
-      "body": "## What's Changed\n* fix: 修复网盘视频打开、续播和拖动后长时间缓冲的问题 by @peterparker520 in https://github.com/kbykb/CupO-X/pull/7\n\n## New Contributors\n* @peterparker520 made their first contribution in https://github.com/kbykb/CupO-X/pull/7\n\n**Full Changelog**: https://github.com/kbykb/CupO-X/compare/v1.0.24...v1.0.25",
+      "body": "## CupO-X v1.0.25 更新内容\n\n### 核心升级与修复\n\n- **网盘打开 / 续播 / 拖动进度极速起播**（特别感谢 `@peterparker520` 贡献 #7）\n  修复视频跳转后新 Range 请求被旧会话占满并发槽位导致“饿死”、以及会员首轮即平分 4 MB 大块造成长时间缓冲的问题（等待下一分块临时借用 1 个并发名额 + 会员分块从首块起逐轮翻倍）。实测 4–8 MB/s 带宽下桌面端续播耗时从 33–80s+ 降至 **1.9–3.6 秒**，移动端从 12–26s 降至 **1.9–5.6 秒**。\n- **开发测试跨平台修复**\n  `catvod_js_engine_test.dart` 改走 `node -` 标准输入传入脚本，彻底消除 Linux 下超过 128 KiB 命令行参数长度触发的 `Argument list too long` (`E2BIG`) 报错；补齐 `local_stream_proxy_seek_test.dart` 完成器防重入守卫。\n\n### 安装包说明\n\n| 平台 | 文件名 | 说明 |\n| --- | --- | --- |\n| Windows (x64) | `CupO-X-v1.0.25-windows-x64.zip` | 绿色便携版，解压即用 |\n| macOS (Apple Silicon) | `CupO-X-v1.0.25-macos-arm64.dmg` | 拖入「应用程序」即可使用 |\n| iOS (未签名) | `CupO-X-v1.0.25-ios-unsigned.ipa` | 供自签工具安装 |\n| Android / TV (64 位) | `CupO-X-v1.0.25-android-arm64_v8a.apk` | 主流 64 位手机 / 平板 / 电视（V1+V2 正式双签名，支持应用内覆盖升级） |\n| Android / TV (32 位) | `CupO-X-v1.0.25-android-armeabi_v7a.apk` | 32 位老旧电视 / 盒子（V1+V2 正式双签名） |\n\n> 完整文件哈希校验清单见 `SHA256SUMS.txt` 与 `latest.json`。CupO-X 为纯本地跨平台播放器壳，不内置任何影视/直播源，首次安装后请在「设置」自行导入订阅或站源。\n",
       "ipas": [
         {
           "name": "CupO-X-v1.0.25-ios-unsigned.ipa",
