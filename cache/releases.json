@@ -36964,6 +36964,26 @@
   ],
   "kbykb/CupO-X": [
     {
+      "tag": "v1.0.27",
+      "name": "CupO-X v1.0.27",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-16",
+      "published_at": "2026-12-16T12:47:47Z",
+      "body": "## 更新亮点\n\n- **优化夸克 / UC 非会员播放体验**：确认非会员账号时默认优先起播最高可用转码流（告别原画账号级总带宽限速卡顿，原画移至末尾标注供手动切换；真 VIP / 88VIP 仍默认原画 4K 满速）；补齐转存后 `21002` 短重试与兜底接口，压低非会员原画并发至 6–8 路防 429 踩踏，遇 429 或滑动窗口持续卡顿时自动切至可用转码档（暂停/拖动/满缓冲零误切）。\n- **猫源网盘直链自动加速**：CatVod 源直出夸克/UC/百度/阿里网盘链接时自动接入本地多线程代理。",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.27-ios-unsigned.ipa",
+          "size": 16741595,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.27/CupO-X-v1.0.27-ios-unsigned.ipa",
+          "id": 890448332,
+          "updated_at": "2026-12-16T12:47:45Z",
+          "digest": "sha256:b64d17194067fd400c17a713f632cd2d6bb1f82862ffc957c7fd134d29b2735b",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.0.26",
       "name": "CupO-X v1.0.26",
       "pre": false,

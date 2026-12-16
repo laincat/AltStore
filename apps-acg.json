@@ -497,41 +497,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "1.0.26",
+              "version": "1.0.27",
               "date": "2026-12-16",
-              "publishedAt": "2026-12-16T04:55:56Z",
-              "buildVersion": "27",
-              "buildNumber": "27",
-              "localizedDescription": "CupO-X v1.0.26 更新内容\n核心修复与加固\n\n- 修复 TV 端节目源报错弹窗无法用遥控器操作（#6）\n  报错浮层弹出时自动落焦且放行方向键 / 确认键 / 菜单键，新增直接「切换线路」按钮并支持按菜单键呼出换源抽屉，同步完善详情页 / 直播页 / 首页 / 设置页弹窗 TV 焦框与焦点归还。\n- 局域网扫码推送安全加固\n  推送服务启动生成一次性配对令牌嵌入二维码 URL，校验令牌与同源请求，关闭即失效（扫码体验无变化）。\n安装包说明\n\n| 平台 | 文件名 | 说明 |\n| --- | --- | --- |\n| Windows (x64) | CupO-X-v1.0.26-windows-x64.zip | 绿色便携版，解压即用 |\n| macOS (Apple Silicon) | CupO-X-v1.0.26-macos-arm64.dmg | 拖入「应用程序」即可使用 |\n| iOS (未签名) | CupO-X-v1.0.26-ios-unsigned.ipa | 供自签工具安装 |\n| Android / TV (64 位) | CupO-X-v1.0.26-android-arm64_v8a.apk | 主流 64 位手机 / 平板 / 电视（V1+V2 正式双签名，支持应用内覆盖升级） |\n| Android / TV (32 位) | CupO-X-v1.0.26-android-armeabi_v7a.apk | 32 位老旧电视 / 盒子（V1+V2 正式双签名） |\n\n> 完整文件哈希校验清单见 SHA256SUMS.txt 与 lat…",
-              "downloadURL": "https://github.com/kbykb/CupO-X/releases/download/v1.0.26/CupO-X-v1.0.26-ios-unsigned.ipa",
-              "size": 16733950,
+              "publishedAt": "2026-12-16T12:47:47Z",
+              "buildVersion": "28",
+              "buildNumber": "28",
+              "localizedDescription": "更新亮点\n\n- 优化夸克 / UC 非会员播放体验：确认非会员账号时默认优先起播最高可用转码流（告别原画账号级总带宽限速卡顿，原画移至末尾标注供手动切换；真 VIP / 88VIP 仍默认原画 4K 满速）；补齐转存后 21002 短重试与兜底接口，压低非会员原画并发至 6–8 路防 429 踩踏，遇 429 或滑动窗口持续卡顿时自动切至可用转码档（暂停/拖动/满缓冲零误切）。\n- 猫源网盘直链自动加速：CatVod 源直出夸克/UC/百度/阿里网盘链接时自动接入本地多线程代理。",
+              "downloadURL": "https://github.com/kbykb/CupO-X/releases/download/v1.0.27/CupO-X-v1.0.27-ios-unsigned.ipa",
+              "size": 16741595,
               "minOSVersion": "15.0",
-              "releaseTag": "v1.0.26",
-              "source": "https://github.com/kbykb/CupO-X/releases/tag/v1.0.26"
+              "releaseTag": "v1.0.27",
+              "source": "https://github.com/kbykb/CupO-X/releases/tag/v1.0.27"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "1.0.26",
+          "version": "1.0.27",
           "date": "2026-12-16",
-          "publishedAt": "2026-12-16T04:55:56Z",
-          "buildVersion": "27",
-          "buildNumber": "27",
-          "localizedDescription": "CupO-X v1.0.26 更新内容\n核心修复与加固\n\n- 修复 TV 端节目源报错弹窗无法用遥控器操作（#6）\n  报错浮层弹出时自动落焦且放行方向键 / 确认键 / 菜单键，新增直接「切换线路」按钮并支持按菜单键呼出换源抽屉，同步完善详情页 / 直播页 / 首页 / 设置页弹窗 TV 焦框与焦点归还。\n- 局域网扫码推送安全加固\n  推送服务启动生成一次性配对令牌嵌入二维码 URL，校验令牌与同源请求，关闭即失效（扫码体验无变化）。\n安装包说明\n\n| 平台 | 文件名 | 说明 |\n| --- | --- | --- |\n| Windows (x64) | CupO-X-v1.0.26-windows-x64.zip | 绿色便携版，解压即用 |\n| macOS (Apple Silicon) | CupO-X-v1.0.26-macos-arm64.dmg | 拖入「应用程序」即可使用 |\n| iOS (未签名) | CupO-X-v1.0.26-ios-unsigned.ipa | 供自签工具安装 |\n| Android / TV (64 位) | CupO-X-v1.0.26-android-arm64_v8a.apk | 主流 64 位手机 / 平板 / 电视（V1+V2 正式双签名，支持应用内覆盖升级） |\n| Android / TV (32 位) | CupO-X-v1.0.26-android-armeabi_v7a.apk | 32 位老旧电视 / 盒子（V1+V2 正式双签名） |\n\n> 完整文件哈希校验清单见 SHA256SUMS.txt 与 lat…",
-          "downloadURL": "https://github.com/kbykb/CupO-X/releases/download/v1.0.26/CupO-X-v1.0.26-ios-unsigned.ipa",
-          "size": 16733950,
+          "publishedAt": "2026-12-16T12:47:47Z",
+          "buildVersion": "28",
+          "buildNumber": "28",
+          "localizedDescription": "更新亮点\n\n- 优化夸克 / UC 非会员播放体验：确认非会员账号时默认优先起播最高可用转码流（告别原画账号级总带宽限速卡顿，原画移至末尾标注供手动切换；真 VIP / 88VIP 仍默认原画 4K 满速）；补齐转存后 21002 短重试与兜底接口，压低非会员原画并发至 6–8 路防 429 踩踏，遇 429 或滑动窗口持续卡顿时自动切至可用转码档（暂停/拖动/满缓冲零误切）。\n- 猫源网盘直链自动加速：CatVod 源直出夸克/UC/百度/阿里网盘链接时自动接入本地多线程代理。",
+          "downloadURL": "https://github.com/kbykb/CupO-X/releases/download/v1.0.27/CupO-X-v1.0.27-ios-unsigned.ipa",
+          "size": 16741595,
           "minOSVersion": "15.0",
-          "releaseTag": "v1.0.26",
-          "source": "https://github.com/kbykb/CupO-X/releases/tag/v1.0.26"
+          "releaseTag": "v1.0.27",
+          "source": "https://github.com/kbykb/CupO-X/releases/tag/v1.0.27"
         }
       ],
-      "version": "1.0.26",
+      "version": "1.0.27",
       "versionDate": "2026-12-16",
-      "versionDescription": "CupO-X v1.0.26 更新内容\n核心修复与加固\n\n- 修复 TV 端节目源报错弹窗无法用遥控器操作（#6）\n  报错浮层弹出时自动落焦且放行方向键 / 确认键 / 菜单键，新增直接「切换线路」按钮并支持按菜单键呼出换源抽屉，同步完善详情页 / 直播页 / 首页 / 设置页弹窗 TV 焦框与焦点归还。\n- 局域网扫码推送安全加固\n  推送服务启动生成一次性配对令牌嵌入二维码 URL，校验令牌与同源请求，关闭即失效（扫码体验无变化）。\n安装包说明\n\n| 平台 | 文件名 | 说明 |\n| --- | --- | --- |\n| Windows (x64) | CupO-X-v1.0.26-windows-x64.zip | 绿色便携版，解压即用 |\n| macOS (Apple Silicon) | CupO-X-v1.0.26-macos-arm64.dmg | 拖入「应用程序」即可使用 |\n| iOS (未签名) | CupO-X-v1.0.26-ios-unsigned.ipa | 供自签工具安装 |\n| Android / TV (64 位) | CupO-X-v1.0.26-android-arm64_v8a.apk | 主流 64 位手机 / 平板 / 电视（V1+V2 正式双签名，支持应用内覆盖升级） |\n| Android / TV (32 位) | CupO-X-v1.0.26-android-armeabi_v7a.apk | 32 位老旧电视 / 盒子（V1+V2 正式双签名） |\n\n> 完整文件哈希校验清单见 SHA256SUMS.txt 与 lat…",
-      "downloadURL": "https://github.com/kbykb/CupO-X/releases/download/v1.0.26/CupO-X-v1.0.26-ios-unsigned.ipa",
-      "size": 16733950,
+      "versionDescription": "更新亮点\n\n- 优化夸克 / UC 非会员播放体验：确认非会员账号时默认优先起播最高可用转码流（告别原画账号级总带宽限速卡顿，原画移至末尾标注供手动切换；真 VIP / 88VIP 仍默认原画 4K 满速）；补齐转存后 21002 短重试与兜底接口，压低非会员原画并发至 6–8 路防 429 踩踏，遇 429 或滑动窗口持续卡顿时自动切至可用转码档（暂停/拖动/满缓冲零误切）。\n- 猫源网盘直链自动加速：CatVod 源直出夸克/UC/百度/阿里网盘链接时自动接入本地多线程代理。",
+      "downloadURL": "https://github.com/kbykb/CupO-X/releases/download/v1.0.27/CupO-X-v1.0.27-ios-unsigned.ipa",
+      "size": 16741595,
       "minOSVersion": "15.0",
       "installNotes": "由收录请求 #18 自动添加。Bundle ID com.cupo.x 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS 15.0，源里的真实值以 IPA 内 Info.plist 为准。",
       "installNotesSource": "https://github.com/kbykb/CupO-X"
