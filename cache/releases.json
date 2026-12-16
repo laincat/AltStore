@@ -9511,6 +9511,26 @@
   ],
   "twobirdsfly/Hentai-Park": [
     {
+      "tag": "v0.17.2",
+      "name": "HentaiPark v0.17.2",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-16",
+      "published_at": "2026-12-16T10:14:06Z",
+      "body": "## 中文\n\n### 新功能\n\n- Android 聚合搜索支持按内容范围、媒体类型和分类缩小搜索范围，也可以在浏览站点时直接打开站点设置。\n- Linux 首次使用时可以设置封面模糊、窗口失焦时隐藏内容和应用锁，并选择首页展示的分类。\n\n### 改进\n\n- Android、iOS、iPadOS、macOS、Windows 和 Web 优化首次使用引导，支持全选或清空兴趣分类，并显示已选数量。\n- Android 改进首页书架的刷新、分页和横向滑动，优化详情页标签排版，并为缺少封面的音频作品提供默认封面。\n- Android 和 Windows 在站点需要登录、限制访问或内容已删除时显示更明确的提示。\n- 翻译服务遇到临时网络故障时会尝试备用地址，Android 翻译长文本时也会分成更短的段落。\n\n### 修复\n\n- 修复 Web 首次设置时，窗口高度不足或译文较长导致无法点击完成按钮的问题。\n- 修复 Android 快速切换首页栏目时部分选择未保存，以及整页作品被筛选隐藏后书架不再加载的问题。\n\n## English\n\n### New\n\n- Android now lets you narrow cross-site searches by content scope, media type and category, and open site settings while browsing.\n- On Linux, you can now set up cover blurring, hide content when the window loses focus, enable the app lock and choose home categories during first launch.\n\n### Improvements\n\n- First-run setup on Android, iOS, iPadOS, macOS, Windows and the web now lets you select or clear all categories and shows how many are selected.\n- Android improves home shelf refresh, pagination and horizontal scrolling, refines tag layouts on detail pages and adds a default cover for audio works without artwork.\n- Android and Windows now provide clearer messages when a site requires sign-in, restricts access or no longer has the requested content.\n- Translation now tries a fallback address after temporary network failures. Android also splits long passages into smaller chunks for translation.\n\n### Fixes\n\n- Fixed an issue that could put the Finish button out of reach during web setup in short windows or languages with longer labels.\n- Fixed Android home shelf choices sometimes failing to save after rapid changes and shelves stopping pagination when filters hid an entire page.\n",
+      "ipas": [
+        {
+          "name": "HentaiPark-0.17.2-93-ios-arm64-unsigned.ipa",
+          "size": 19575055,
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.17.2/HentaiPark-0.17.2-93-ios-arm64-unsigned.ipa",
+          "id": 889861962,
+          "updated_at": "2026-12-16T10:13:58Z",
+          "digest": "sha256:8a63f74ed0b68543c8f8a118d6b5e20f2692d86097d9310749fc4b0c50e2fbe8",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.17.1",
       "name": "HentaiPark v0.17.1",
       "pre": true,
@@ -9808,16 +9828,6 @@
       "date": "2026-11-14",
       "published_at": "2026-11-14T02:08:11Z",
       "body": "## 中文\n\n### 改进\n- 优化酒馆角色卡和世界书详情页操作布局，收藏保留在主操作区，保存与原文件导出移至更多菜单。\n- 世界书改用独立的分段浏览页面，大型世界书按需加载词条，减少详情页展开和滚动时的卡顿。\n- 酒馆详情、会话标题、世界书内容和已保存资源接入公共翻译能力。\n- Character Tavern 支持完整分页、排序、标签包含与排除、令牌长度、世界书和原创内容筛选。\n- 酒馆书库提供角色卡、世界书、会话与备份的分开导入入口，并校验导入类型。\n\n### 插件更新\n- 新增 RisuRealm 源 0.0.1，支持角色卡与世界书搜索、详情和访客下载。\n- 更新 Chub AI 源至 0.0.3，补充酒馆入口与筛选文案翻译。\n- 更新 Character Tavern 源至 0.0.3，支持分页、官方筛选和多语言文案。\n\n### 注意事项\n- 酒馆需自行配置 AI 服务；消息、角色设定、用户人格及匹配的世界书内容会发送至所选服务，可能产生费用。\n- 会话导出与书库备份未加密，应妥善保管；AI 服务配置和密钥不包含在备份中。\n\n## English\n\n### Improvements\n- Refined Tavern character and lorebook detail actions: favorites stay in the primary action area, while local save and original-file export move into More.\n- Moved lorebook entries to a separate segmented viewer that loads large books on demand, reducing detail-page layout and scrolling jank.\n- Added shared translation support to Tavern details, conversation titles, lorebook content, and saved resources.\n- Added full Character Tavern pagination, sorting, included and excluded tags, token-length, lorebook, and original-content filters.\n- Added separate import entry points for character cards, lorebooks, conversations, and backups with type validation.\n\n### Plugin updates\n- Added the RisuRealm source 0.0.1 with character and lorebook search, details, and guest downloads.\n- Updated Chub AI to 0.0.3 with translated Tavern entry and filter labels.\n- Updated Character Tavern to 0.0.3 with pagination, official filters, and multilingual labels.\n\n### Notes\n- Tavern requires your own AI service. Messages, character settings, user personas, and matched lorebook content are sent to that service and may incur charges.\n- Conversation exports and library backups are unencrypted and should be stored safely. AI service settings and keys are excluded from backups.\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.14.0",
-      "name": "HentaiPark v0.14.0",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-13",
-      "published_at": "2026-11-13T21:09:16Z",
-      "body": "## 中文\n\n### 新功能\n- 新增酒馆域，接入 Chub AI 与 Character Tavern，支持浏览、搜索、收藏和导入导出角色卡与世界书。\n- 新增内置角色聊天器，支持自配 AI 服务、用户人格、开场白选择、世界书关联和流式回复。\n- 支持编辑消息、续写、重新生成与候选切换、会话分支，以及包含角色和世界书的会话导入导出。\n- 酒馆资源、人格和会话纳入书库备份，无痕模式下不自动保存对话变更。\n\n### 改进\n- 聊天消息通过头像、名称和布局区分角色与用户，统一酒馆详情、会话与设置页面的视觉风格。\n- 生成中支持停止和回看历史，回复截断与保存失败提供明确提示和恢复入口。\n- 创作社区移至默认域顺序末尾。\n\n### 注意事项\n- 酒馆需自行配置 AI 服务；消息、角色设定、用户人格及匹配的世界书内容会发送至所选服务，可能产生费用。\n- 会话导出与书库备份未加密，应妥善保管；AI 服务配置和密钥不包含在备份中。部分复杂世界书扩展暂不支持。\n\n## English\n\n### New\n- Added the Tavern domain with Chub AI and Character Tavern, including browsing, searching, favorites, and character card and lorebook import/export.\n- Added built-in character chat with your own AI service, user personas, greeting selection, attached lorebooks, and streaming replies.\n- Added message editing, continuation, regeneration and reply variants, conversation branches, and conversation import/export including character resources and lorebooks.\n- Tavern resources, personas, and conversations are included in library backups; incognito mode does not automatically save conversation changes.\n\n### Improvements\n- Avatars, names, and layout distinguish characters from users, with consistent styling across Tavern details, conversations, and settings.\n- Stop generation or review earlier messages while streaming, with clear output-limit and save-failure feedback and recovery actions.\n- Moved Creative Community to the end of the default domain order.\n\n### Notes\n- Tavern requires your own AI service. Messages, character settings, user personas, and matched lorebook content are sent to that service and may incur charges.\n- Conversation exports and library backups are unencrypted and should be stored safely. AI service settings and keys are excluded from backups. Some complex lorebook extensions are not supported.\n",
       "ipas": []
     }
   ],
@@ -34525,6 +34535,66 @@
     }
   ],
   "mrdrvt99/YouProEXTRA": [
+    {
+      "tag": "ytl-ipa7",
+      "name": "YouTubePlus_21.50.4_6.0.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-16",
+      "published_at": "2026-12-16T10:13:13Z",
+      "body": "### Latest Release, ENJOY!!\r\n\r\n> [!TIP]\r\n> - Full reinstall is recommended\r\n\r\n**Cracked by** [@itzzace](https://github.com/itzzace)\r\n\r\n> [!NOTE]\r\n> - 🔑 No subscription required. \r\n> - ✅ New Downloads manager.\r\n> - 📺 Full 4KHDR support.\r\n> - 📝 [6.0.2 release notes](https://github.com/dayanch96/YTLite/releases/tag/v6.0.2)\r\n> - 🫧  Liquid Glass and iPhone Duo support. disable native tab bar option.\r\n> - 📝 Video player bar glitch is fixed now\r\n> - - -\r\n> #### Extra Tweaks: \r\n> - `YouPip` `YTweaks` `YTABConfig` `YouQuality` `YouChooseQuality` `YouGetCaption` `YTHoldForSpeed` `YTNativeShare`  `YTLowContrastMode` \r\n> -  `Return-YouTube-Dislikes` `DontEatMyContent` `Open in YouTube (Safari Extension)` `VolumeBoostYT`\r\n\r\n> [!WARNING]\r\n> - 21.34.3+ builds require iOS 17+ now.",
+      "ipas": [
+        {
+          "name": "YouTubePlus_21.50.4_6.0.2.ipa",
+          "size": 157269119,
+          "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/ytl-ipa7/YouTubePlus_21.50.4_6.0.2.ipa",
+          "id": 889816392,
+          "updated_at": "2026-12-16T10:02:20Z",
+          "digest": "sha256:e9164e633148b012ae0e4f7a7ba4d617d7c2ea3a33251250c6347e2364175ab6",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "ytl-ipa6",
+      "name": "YouTubePlus_21.33.6_6.0.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-16",
+      "published_at": "2026-12-16T10:15:33Z",
+      "body": "### iOS16+ Release, ENJOY!!\r\n\r\n> [!TIP]\r\n> - Full reinstall is recommended\r\n\r\n**Cracked by** [@itzzace](https://github.com/itzzace)\r\n\r\n> [!NOTE]\r\n> - 🔑  No subscription required. \r\n> - ✅ New Downloads manager.\r\n> - 📺 Full 4KHDR support. \r\n> - 📝 [6.0.2 release notes](https://github.com/dayanch96/YTLite/releases/tag/v6.0.2) \r\n>\r\n> - - -\r\n> #### Extra Tweaks: \r\n> - `YouPip` `YTweaks` `YTABConfig` `YouQuality` `YouChooseQuality` `YouGetCaption` `YTHoldForSpeed` `YTNativeShare` `YTLowContrastMode` \r\n> -  `Return-YouTube-Dislikes` `DontEatMyContent` `Open in YouTube (Safari Extension)` `VolumeBoostYT`\r\n\r\n> [!WARNING]\r\n> - ⚠️ Disable Liquid Glass option in Interface setting if you're on iOS26+\r\n",
+      "ipas": [
+        {
+          "name": "YouTubePlus_21.33.6_6.0.2.ipa",
+          "size": 145471990,
+          "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/ytl-ipa6/YouTubePlus_21.33.6_6.0.2.ipa",
+          "id": 889828874,
+          "updated_at": "2026-12-16T10:05:29Z",
+          "digest": "sha256:3d4d8a4f4f242bb1907de01d6ff9b8294fb7749765459c8641bcdac7a3b3a94a",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "ytl-ipa5",
+      "name": "YouTubePlus_20.21.6_6.0.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-16",
+      "published_at": "2026-12-16T10:16:51Z",
+      "body": "### iOS15+ Release, ENJOY!!\r\n\r\n> [!TIP]\r\n> - Full reinstall is recommended\r\n\r\n**Cracked by** [@itzzace](https://github.com/itzzace)\r\n\r\n> [!NOTE]\r\n> - 🔑 No subscription required. \r\n> - ✅ New Downloads manager.\r\n> - 📝 [6.0.2 release notes](https://github.com/dayanch96/YTLite/releases/tag/v6.0.2)\r\n>\r\n> - - -\r\n> #### Extra Tweaks: \r\n> - `YouPip` `YTUHD` `YTweaks` `YTABConfig` `YouQuality` `YouChooseQuality` `YouGetCaption` `YTHoldForSpeed` `YTNativeShare`\r\n> -  `Return-YouTube-Dislikes` `DontEatMyContent` `Open in YouTube (Safari Extension)`\r\n> - - -\r\n\r\n> [!WARNING]\r\n> - ⚠️ Disable Liquid Glass option in Interface setting if you're on iOS26+\r\n> - ⚠️ Shorts do not work\r\n",
+      "ipas": [
+        {
+          "name": "YouTubePlus_20.21.6_6.0.2.ipa",
+          "size": 125776262,
+          "url": "https://github.com/mrdrvt99/YouProEXTRA/releases/download/ytl-ipa5/YouTubePlus_20.21.6_6.0.2.ipa",
+          "id": 889839260,
+          "updated_at": "2026-12-16T10:08:12Z",
+          "digest": "sha256:93d8cef8b8a9d0766264e3ebbfa8377e374bcc6ff2ed04047da62c92ebaa6bff",
+          "state": "uploaded"
+        }
+      ]
+    },
     {
       "tag": "ytkace-ipa2",
       "name": "YTKACE_21.50.4_1.2.2",
