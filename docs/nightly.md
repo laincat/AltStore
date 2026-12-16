@@ -20,7 +20,7 @@
 | AltStore | 2.3.1 | 无 | 无预发布 |
 | AniBaka | 5.3.0 | 无 | 无预发布 |
 | AniBee | 2.5.0 | 无 | 无预发布 |
-| AniCh | 1.5.30 | 无 | 无预发布 |
+| AniCh | 1.5.31 | 无 | 无预发布 |
 | AnimeFlow | 2.8.0 | 无 | 无预发布 |
 | Animeko | 6.4.1 | v6.4.0-beta02 (2026-10-22) | 收录（nightly 轨道） |
 | Apollo Reborn | 4.2.1 | login-fix-375-test (2026-06-05) | 不收：未启用 nightly 轨道 |
