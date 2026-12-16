@@ -34918,6 +34918,26 @@
   ],
   "huamurui/zhihu-minus-minus": [
     {
+      "tag": "v0.10.3",
+      "name": "v0.10.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-16",
+      "published_at": "2026-12-16T15:01:43Z",
+      "body": "✨ 新增\r\n\r\n- 设置中新增「知乎网页版」，支持在应用内浏览知乎，并拦截外部应用跳转。\r\n\r\n🔧 优化与修复\r\n\r\n- 优化 iOS 底部导航栏交互，回滚时自动展开，避免横向翻页误触发。\r\n- 补充 iOS 点击首页标签刷新时的触感反馈。\r\n- 优化回答预览加载失败时的错误提示，方便排查代理及去广告规则导致的问题。\r\n- 修复话题「精华」和「等待回答」列表加载异常。\r\n- 修复 Android 打开知乎网页版时可能出现的闪退。\r\n- 更新部分依赖及 README，补充更多界面截图。\r\n- 正文图片加载失败后自动重试一次，仍然失败时可点击占位图重新加载。\r\n\r\n❤️ 感谢贡献\r\n\r\n感谢 @hhh2210、@NobetaSena 的贡献！\r\n\r\n完整更新记录：v0.10.2...v0.10.3\r\n\r\n\r\n**Full Changelog**: https://github.com/huamurui/zhihu-minus-minus/compare/v0.10.2...v0.10.3",
+      "ipas": [
+        {
+          "name": "zhihu-minus-minus-v0.10.3-unsigned.ipa",
+          "size": 15361147,
+          "url": "https://github.com/huamurui/zhihu-minus-minus/releases/download/v0.10.3/zhihu-minus-minus-v0.10.3-unsigned.ipa",
+          "id": 890635290,
+          "updated_at": "2026-12-16T13:35:18Z",
+          "digest": "sha256:8315aa449f9412fc38cfc49851e5d87963dfca7787908301a031b2eb9ca73160",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.10.2",
       "name": "v0.10.2",
       "pre": false,
