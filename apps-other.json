@@ -1630,7 +1630,7 @@
       "developerName": "huami",
       "subtitle": "微信灰度实验开关",
       "localizedDescription": "在 iPhone 上开关微信的灰度实验：不注入、不重签微信，也不需要越狱，改的是微信本地的实验缓存。支持精选实验分类开关、远程清单同步、灰度配置导入导出、键值查看与还原、备份（最多 15 份）、热更新管理，以及多开与多账号批量写入。\n\n开源协议：GPL-3.0　·　项目主页：https://github.com/huami1314/WCLab",
-      "iconURL": "https://raw.githubusercontent.com/huami1314/WCLab/v2.0.4/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "iconURL": "https://raw.githubusercontent.com/huami1314/WCLab/v2.0.5/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
       "tintColor": "#07C160",
       "category": "utilities",
       "appPermissions": {
@@ -1642,41 +1642,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.0.4",
+              "version": "2.0.5",
               "date": "2026-12-16",
-              "publishedAt": "2026-12-16T08:33:55Z",
-              "buildVersion": "12161632",
-              "buildNumber": "12161632",
-              "localizedDescription": "- 新增：关于 → 沙盒里支持粘贴外部沙盒 Token（兼容 Facet / blobswap 激活助手），导入后自动持久化并在启动时生效，任意 Bundle ID 侧载均可直接读写微信容器\n- 新增：内置实验特性表更新（通话中进资料页、多人视频水平分屏、来电悬浮卡长昵称换行、收藏多选发送 / 实况图、备注页语音输入等）",
-              "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.4/WCLab_2.0.4.ipa",
-              "size": 1152477,
+              "publishedAt": "2026-12-16T08:43:18Z",
+              "buildVersion": "12161641",
+              "buildNumber": "12161641",
+              "localizedDescription": "- 修复：显式声明非空 UILaunchScreen 与 UIApplicationSceneManifest，防止部分签名工具重签后偶发全面屏上下黑边问题",
+              "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.5/WCLab_2.0.5.ipa",
+              "size": 1152643,
               "minOSVersion": "16.0",
-              "releaseTag": "v2.0.4",
-              "source": "https://github.com/huami1314/WCLab/releases/tag/v2.0.4"
+              "releaseTag": "v2.0.5",
+              "source": "https://github.com/huami1314/WCLab/releases/tag/v2.0.5"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "2.0.4",
+          "version": "2.0.5",
           "date": "2026-12-16",
-          "publishedAt": "2026-12-16T08:33:55Z",
-          "buildVersion": "12161632",
-          "buildNumber": "12161632",
-          "localizedDescription": "- 新增：关于 → 沙盒里支持粘贴外部沙盒 Token（兼容 Facet / blobswap 激活助手），导入后自动持久化并在启动时生效，任意 Bundle ID 侧载均可直接读写微信容器\n- 新增：内置实验特性表更新（通话中进资料页、多人视频水平分屏、来电悬浮卡长昵称换行、收藏多选发送 / 实况图、备注页语音输入等）",
-          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.4/WCLab_2.0.4.ipa",
-          "size": 1152477,
+          "publishedAt": "2026-12-16T08:43:18Z",
+          "buildVersion": "12161641",
+          "buildNumber": "12161641",
+          "localizedDescription": "- 修复：显式声明非空 UILaunchScreen 与 UIApplicationSceneManifest，防止部分签名工具重签后偶发全面屏上下黑边问题",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.5/WCLab_2.0.5.ipa",
+          "size": 1152643,
           "minOSVersion": "16.0",
-          "releaseTag": "v2.0.4",
-          "source": "https://github.com/huami1314/WCLab/releases/tag/v2.0.4"
+          "releaseTag": "v2.0.5",
+          "source": "https://github.com/huami1314/WCLab/releases/tag/v2.0.5"
         }
       ],
-      "version": "2.0.4",
+      "version": "2.0.5",
       "versionDate": "2026-12-16",
-      "versionDescription": "- 新增：关于 → 沙盒里支持粘贴外部沙盒 Token（兼容 Facet / blobswap 激活助手），导入后自动持久化并在启动时生效，任意 Bundle ID 侧载均可直接读写微信容器\n- 新增：内置实验特性表更新（通话中进资料页、多人视频水平分屏、来电悬浮卡长昵称换行、收藏多选发送 / 实况图、备注页语音输入等）",
-      "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.4/WCLab_2.0.4.ipa",
-      "size": 1152477,
+      "versionDescription": "- 修复：显式声明非空 UILaunchScreen 与 UIApplicationSceneManifest，防止部分签名工具重签后偶发全面屏上下黑边问题",
+      "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.5/WCLab_2.0.5.ipa",
+      "size": 1152643,
       "minOSVersion": "16.0",
       "installNotes": "重签用的证书和描述文件必须提供至少一个可用的 App Group；签名工具改写 Group 时，在「关于 → App Group」里手动指定。写入前先彻底退出微信，写完再启动，否则微信可能把内存里的实验表写回去。TrollStore 用户可直接导入 .tipa。",
       "installNotesSource": "https://github.com/huami1314/WCLab#兼容性"
