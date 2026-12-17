@@ -36237,38 +36237,38 @@
   "Provenance-Emu/Provenance": [
     {
       "tag": "alpha",
-      "name": "Provenance Alpha (e001dff)",
+      "name": "Provenance Alpha (7434f3a)",
       "pre": true,
       "draft": false,
-      "date": "2026-12-16",
-      "published_at": "2026-12-16T09:35:24Z",
-      "body": "## Alpha Build `e001dff`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`e001dff`](https://github.com/Provenance-Emu/Provenance/commit/e001dff14368588f3e20fa1ac6245db5671f56a9) |\n| **Built** | 2026-12-16 09:34 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/49758820729) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\ne001dff14 Update the Plus prices in the README (#4041)\n```\n\n### Merged PRs\n- #4041: Update the Plus prices in the README\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid developer account or want the extensions.\n\n> This release is automatically updated on every successful develop push.\n\n<details><summary><b>Embedded cores</b> (per-IPA sizes)</summary>\n\n\nCores found inside each built IPA, with their installed size. A core that failed to build usually still ships a framework, so a size far below its siblings is the signal to look",
+      "date": "2026-12-17",
+      "published_at": "2026-12-17T00:06:04Z",
+      "body": "## Alpha Build `7434f3a`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`7434f3a`](https://github.com/Provenance-Emu/Provenance/commit/7434f3af93a0a216e490cf4f97beccb3b61410fc) |\n| **Built** | 2026-12-17 00:05 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/49934496780) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\n7434f3af9 [Agent] test: verify Dolphin CachedInterpreter CPU exceptions are dropped (ICUBE-12R) (#4043)\n94246f182 docs: give the 4031 changelog entry its number and correct the plan's store path (#4042)\n```\n\n### Merged PRs\n- #4042: docs: give the 4031 changelog entry its number and correct the plan's store path\n- #4043: [Agent] test: verify Dolphin CachedInterpreter CPU exceptions are dropped (ICUBE-12R)\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid developer account or want the extensions.\n\n> This release is automatically u",
       "ipas": [
         {
           "name": "Provenance-iOS-NoExtensions.ipa",
-          "size": 798046326,
+          "size": 798042704,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "id": 889703531,
-          "updated_at": "2026-12-16T09:34:57Z",
-          "digest": "sha256:ecf249c9e83d2d718b168a22b7fb978e015adfc3cb7895fba19f2fcf549d5171",
+          "id": 893097069,
+          "updated_at": "2026-12-17T00:05:41Z",
+          "digest": "sha256:33e58bedcd4d7a2426c0a17f4ab446bb78937c304b17d1253fb0065e8b617a7d",
           "state": "uploaded"
         },
         {
           "name": "Provenance-iOS.ipa",
-          "size": 1210118703,
+          "size": 1210114859,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS.ipa",
-          "id": 889703528,
-          "updated_at": "2026-12-16T09:35:24Z",
-          "digest": "sha256:f2b410c6496788575da6b75f90bdce6a1370d453a1cda1dd25091338a9ace38b",
+          "id": 893097076,
+          "updated_at": "2026-12-17T00:06:03Z",
+          "digest": "sha256:5d9ce148724a47e08b07172671d491e08cb51305c735ede5e4cd078f77bbaab9",
           "state": "uploaded"
         },
         {
           "name": "Provenance-tvOS.ipa",
-          "size": 725189523,
+          "size": 725189421,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-tvOS.ipa",
-          "id": 889703534,
-          "updated_at": "2026-12-16T09:34:57Z",
-          "digest": "sha256:b9dd615afa5c1329e61eb895a82b4e0698d21d46e54813f91cbe3a9354d39533",
+          "id": 893097071,
+          "updated_at": "2026-12-17T00:05:36Z",
+          "digest": "sha256:9d00beeb8d96b319004336e87789e6dbdfc2932a57155674535bbf63c7e3e5bd",
           "state": "uploaded"
         }
       ]
