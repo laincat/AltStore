@@ -99,7 +99,7 @@
 | Musly | `com.dddevid.musly` | 2.1.0 | iOS 15.0+ | 正式 | [dddevid/Musly](https://github.com/dddevid/Musly) |
 | Nekularity | `com.laincat.nekularity` | 0.5.2-beta.1 | iOS 26.0+ | 预发布 | [laincat/Nekularity](https://github.com/laincat/Nekularity) |
 | One | `com.ios151.one` | 2.2.0 | iOS 15.0+ | 正式 | [One](https://yu9191.pages.dev/) |
-| Opaline | `com.verback.YTLite` | 1.12.0 | iOS 12.0+ | 正式 | [verback2308/Opaline](https://github.com/verback2308/Opaline) |
+| Opaline | `com.verback.YTLite` | 1.13.0 | iOS 12.0+ | 正式 | [verback2308/Opaline](https://github.com/verback2308/Opaline) |
 | OpenParsec | `com.aigch.OpenParsec` | 2.0.0 | iOS 15.0+ | 预发布 | [NearFrame/OpenParsec](https://github.com/NearFrame/OpenParsec) |
 | Orchard | `com.makr.orchard` | 0.2 | iOS 16.0+ | 正式 | [MakrSas/orchard-ios](https://github.com/MakrSas/orchard-ios) |
 | PicaComic | `com.github.pacalini.picaComic` | 5.1.3 | iOS 15.1+ | 正式 | [ccbkv/PicaComic](https://github.com/ccbkv/PicaComic) |

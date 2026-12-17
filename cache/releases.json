@@ -28583,6 +28583,27 @@
   ],
   "verback2308/Opaline": [
     {
+      "tag": "1.13.0",
+      "name": "1.13.0 - Lighter interface, more room for video, subtitle size and translation",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-17",
+      "published_at": "2026-12-17T15:44:58Z",
+      "body": "**New**\n\n- Switch off the parts of the interface you don't use. Settings → Appearance → Interface has a switch each for the category chips on Home, the row of channels over Subscriptions, the new video dots, and the channel avatars next to videos. All of them cost extra requests, so on an older device turning them off makes the app noticeably lighter. Everything is on by default.\n- More room on the watch screen. The bar with the title is gone, since the title is right under the video anyway. The arrow that collapses the player sits on the video with the other controls now, and swiping down works as before.\n- Hide rows you don't want on Home ([#122](https://github.com/verback2308/Opaline/issues/122)). Hold a category at the top of Home and choose \"Hide this shelf\"; this works for the standard ones such as Sports and News too. To bring one back, open Settings → Appearance → Hidden shelves.\n- Downloads play one after another ([#120](https://github.com/verback2308/Opaline/issues/120)). Open one from the Downloads list and the rest queue up behind it in the same order, with or without a connection.\n- Choose the subtitle size ([#131](https://github.com/verback2308/Opaline/issues/131)). The default is in Settings → Playback, and the CC menu in the player changes it for the current video only.\n- Auto-translated subtitles ([#133](https://github.com/verback2308/Opaline/issues/133)). The CC menu has an \"Auto-translate\" row with the languages YouTube offers. YouTube does the translating and sometimes refuses; the app tells you when that happens.\n- Arabic, with the whole interface running right to left ([#132](https://github.com/verback2308/Opaline/issues/132)). If you speak it and something reads wrong, please open an issue.\n\n**Fixes**\n\n- The picture no longer freezes while the sound plays on ([#111](https://github.com/verback2308/Opaline/issues/111)). The player could be handed the same piece of video twice, and now it takes only the piece it asked for.\n- Fewer videos cut out ",
+      "ipas": [
+        {
+          "name": "Opaline_1.13.0.ipa",
+          "size": 6760457,
+          "url": "https://github.com/verback2308/Opaline/releases/download/1.13.0/Opaline_1.13.0.ipa",
+          "id": 896530531,
+          "created_at": "2026-12-17T15:44:21Z",
+          "updated_at": "2026-12-17T15:44:22Z",
+          "digest": "sha256:ebad9ba6260dd435131e98e17e986ade937e5f9e4b75c769e8e843d013529e23",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "1.12.0",
       "name": "1.12.0 - Hold to seek, channel search, save a download to Files",
       "pre": false,
