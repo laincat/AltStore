@@ -66,7 +66,7 @@ async function get(url, env, init = {}) {
   SUBREQUESTS += 1;
   const api = new URL(url).origin === GITHUB;
   const response = await fetch(url, {
-    ...init, redirect: api ? "error" : "follow",
+    ...init, redirect: api ? "manual" : "follow",
     headers: api ? { ...headers(env), ...init.headers } : { "user-agent": "altstore-upstream-watch" },
   });
   if (!response.ok) throw new Error(`${response.status} ${url}`);

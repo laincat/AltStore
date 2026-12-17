@@ -6,7 +6,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { checkTarget, runState } from "../src/index.js";
+import { check, checkTarget, runState } from "../src/index.js";
 
 const CATALOG = {
   apps: [{
@@ -116,6 +116,31 @@ const env = (state) => ({ STATE: state, GITHUB_TOKEN: "test-token" });
 
 test.afterEach(() => {
   delete globalThis.fetch;
+});
+
+test("all targets use Worker-compatible redirect modes and reject authenticated redirects", async () => {
+  let reject = false;
+  globalThis.fetch = async (url, init) => {
+    assert.ok(["manual", "follow"].includes(init.redirect));
+    const host = new URL(url).hostname;
+    if (host === "api.github.com") {
+      assert.equal(init.redirect, "manual");
+      assert.equal(init.headers.authorization, "Bearer test-token");
+      if (reject) return { ok: false, status: 302 };
+      return response({ workflow_runs: [run("completed", "success", 1)] });
+    }
+    assert.equal(init.redirect, "follow");
+    assert.equal(init.headers.authorization, undefined);
+    assert.ok(["github.com", "raw.githubusercontent.com"].includes(host));
+    return response({ apps: [] });
+  };
+  const state = kv();
+  const normal = await check(env(state), quiet);
+  assert.deepEqual(normal.results.map(x => [x.target, x.error]),
+    [["altstore", undefined], ["geoip", undefined], ["rules", undefined]]);
+  reject = true;
+  const redirected = await check(env(state), quiet);
+  assert.ok(redirected.results.every(x => x.error?.startsWith("302 ")));
 });
 
 test("dispatches when an upstream tag moved", async () => {
