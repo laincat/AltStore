@@ -54,10 +54,10 @@
 | Animeko | `org.animeko.animeko` | 6.4.1 | iOS 16.0+ | 正式 | [open-ani/animeko](https://github.com/open-ani/animeko) |
 | Apollo Reborn | `com.christianselig.Apollo` | 4.2.1 | iOS 15.0+ | 正式 | [Apollo-Reborn/Apollo-Reborn](https://github.com/Apollo-Reborn/Apollo-Reborn) |
 | ARMSX2 Nightly | `com.armsx2.ios.nightly` | 2.6.1-nightly.20261214.0451 | iOS 17.4+ | 预发布 | [ARMSX2/ARMSX2](https://github.com/ARMSX2/ARMSX2) |
-| ARMSX3 | `com.armsx3.ARMSX3` | 0.0.5 | iOS 17.4+ | 正式 | [ARMSX2/ARMSX3](https://github.com/ARMSX2/ARMSX3) |
+| ARMSX3 | `com.armsx3.ARMSX3` | 0.0.5 | iOS 17.4+ | 预发布 | [ARMSX2/ARMSX3](https://github.com/ARMSX2/ARMSX3) |
 | Asspp | `wiki.qaq.Asspp` | 4.2.0 | iOS 17.0+ | 正式 | [Lakr233/Asspp](https://github.com/Lakr233/Asspp) |
 | AvPlay | `com.javdb.avplay2` | 2.3.3 | iOS 15.3+ | 正式 | [javrocket.top](https://javrocket.top) |
-| BCD | `com.thebcd69.bcd` | 0.1.1014 | iOS 18.0+ | 正式 | [thebcd69/bcd-games](https://github.com/thebcd69/bcd-games) |
+| BCD | `com.thebcd69.bcd` | 0.1.1014 | iOS 18.0+ | 预发布 | [thebcd69/bcd-games](https://github.com/thebcd69/bcd-games) |
 | Breeze | `com.zephyr.breeze` | 3.1.4 | iOS 15.0+ | 正式 | [breeze-project-org/Breeze](https://github.com/breeze-project-org/Breeze) |
 | Camlo | `com.kianuni.Camlo` | 1.3.5 | iOS 26.0+ | 正式 | [Kianuni/Camlo](https://github.com/Kianuni/Camlo) |
 | CupO-X | `com.cupo.x` | 1.0.28 | iOS 15.0+ | 正式 | [kbykb/CupO-X](https://github.com/kbykb/CupO-X) |
