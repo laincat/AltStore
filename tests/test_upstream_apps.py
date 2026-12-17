@@ -16,7 +16,8 @@ class UpstreamAppsTests(unittest.TestCase):
         self.assertEqual(verifier.validate(source, min_apps=len(builder.APPS)), [])
         self.assertEqual(len(source["apps"]), len(builder.APPS))
         published = {app["name"]: app for app in source["apps"]}
-        self.assertEqual(set(published), {app["name"] for app in builder.APPS})
+        self.assertEqual(set(published), {app["name"] if app["name"] in published else app.get("previousName")
+                                          for app in builder.APPS})
         for cfg in builder.UPSTREAM_APPS:
             app = published[cfg["name"]]
             with self.subTest(repo=cfg["repo"]):
@@ -25,7 +26,8 @@ class UpstreamAppsTests(unittest.TestCase):
                 if cfg.get("previousRepo"):
                     repos.append(cfg["previousRepo"])
                 prefixes = tuple(f'https://github.com/{repo}/releases/' for repo in repos)
-                self.assertTrue(all(v["source"].startswith(prefixes) for v in app["versions"]))
+                self.assertTrue(all(v["source"].startswith(prefixes) or v["source"] == cfg.get("altSourceURL")
+                                    for v in app["versions"]))
                 self.assertEqual(app.get("installNotes"), cfg.get("installNotes"))
 
     def test_apollo_follows_glass_rename_without_switching_variants(self):
@@ -37,6 +39,13 @@ class UpstreamAppsTests(unittest.TestCase):
                 )]
                 self.assertEqual([name for name in names if cfg["asset"](name)],
                                  [f"Apollo-Reborn-{version}{expected}.ipa"])
+
+    def test_provenance_supports_both_official_filenames(self):
+        cfg = next(c for c in builder.APPS if c["name"] == "Provenance")
+        self.assertTrue(cfg["asset"]("Provenance.ipa"))
+        self.assertTrue(cfg["asset"]("Provenance-3.3.0-iOS.ipa"))
+        self.assertFalse(cfg["asset"]("Provenance-tvOS.ipa"))
+        self.assertEqual(cfg["bundleIdentifier"], "org.provenance-emu.provenance")
 
     def test_scenebox_ios_selector_ignores_tvos(self):
         cfg = next(c for c in builder.APPS if c["repo"] == "donbytyqi/scenebox")

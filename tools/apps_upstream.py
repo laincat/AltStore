@@ -23,7 +23,8 @@ UPSTREAM_APPS = [
     {
         "bundleIdentifier": 'com.rileytestut.AltStore',
         "repo": 'altstoreio/AltStore',
-        "asset": lambda n: re.match('^AltStore_Classic_Notarized_[0-9A-Za-z._+-]+\\.ipa$', n) is not None,
+        "altSourceURL": "https://apps.altstore.io/",
+        "asset": lambda n: re.fullmatch(r'(?:(?:AltStore_Classic_Notarized_)[0-9A-Za-z._+-]+|[0-9]+(?:_[0-9]+){1,2})\.ipa', n) is not None,
         "name": 'AltStore',
         "developerName": 'altstoreio',
         "subtitle": '实用工具 · 上游 altstoreio',
@@ -34,7 +35,7 @@ UPSTREAM_APPS = [
         "description": (
             'AltStore is an iOS application that allows you to sideload other apps (.ipa files) onto your iOS device with just your Apple ID.…'
             "\n\n上游项目：https://github.com/altstoreio/AltStore"
-            "\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。"
+            "\nIPA 来自 AltStore Classic 官方订阅或 GitHub Release。"
         ),
     },
     {
@@ -130,7 +131,6 @@ UPSTREAM_APPS = [
         "repo": 'OatmealDome/dolphin-ios',
         "asset": lambda n: re.match('^Non\\-Jailbroken\\.ipa$', n) is not None,
         # 该 repo 的 release 全部是 prerelease，只能把预发布当稳定轨道。
-        "prereleaseAsStable": True,
         "name": 'DolphiniOS',
         "developerName": 'OatmealDome',
         "subtitle": '影音娱乐 · 上游 OatmealDome',
@@ -233,7 +233,6 @@ UPSTREAM_APPS = [
         "repo": 'kuscholar/iDeck',
         "asset": lambda n: re.match('^iDeck\\-[0-9A-Za-z._+-]+\\.ipa$', n) is not None,
         # 该 repo 的 release 全部是 prerelease，只能把预发布当稳定轨道。
-        "prereleaseAsStable": True,
         "name": 'iDeck',
         "developerName": 'kuscholar',
         "subtitle": '影音娱乐 · 上游 kuscholar',
@@ -259,7 +258,7 @@ UPSTREAM_APPS = [
         "tintColor": '#D4532B',
         "iconURL": 'https://raw.githubusercontent.com/mengangs/ipadn/main/docs/images/icon.png',
         "description": (
-            '在 iPhone 和 iPad 上搜索、下载、安装你拥有的 App。'
+            '在 iPhone 和 iPad 上搜索、下载、安装你拥有的 App。本源跟随开发者公开发布的 Lite 版。'
             "\n\n上游项目：https://github.com/mengangs/ipadn"
             "\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。"
         ),
@@ -661,7 +660,6 @@ UPSTREAM_APPS = [
         "repo": 'xmiguel911x/PSX3IOS',
         "asset": lambda n: re.match('^PSX3IOS\\-beta\\.[0-9A-Za-z._+-]+\\-unsigned\\.ipa$', n) is not None,
         # 该 repo 的 release 全部是 prerelease，只能把预发布当稳定轨道。
-        "prereleaseAsStable": True,
         "name": 'PSX3IOS',
         "developerName": 'xmiguel911x',
         "subtitle": '影音娱乐 · 上游 xmiguel911x',
@@ -685,7 +683,7 @@ UPSTREAM_APPS = [
         "category": 'entertainment',
         "tintColor": '#456DC9',
         "iconURL": 'https://raw.githubusercontent.com/TarbleFR/RewindBox/main/tools/neoplay-receiver/neoplay-icon.png',
-        "screenshots": ['https://raw.githubusercontent.com/TarbleFR/RewindBox/main/assets/readme/neostation-ios-preview.png', 'https://raw.githubusercontent.com/TarbleFR/RewindBox/main/assets/readme/rewindbox-preview.png', 'https://raw.githubusercontent.com/TarbleFR/RewindBox/main/assets/system_art/rewindbox-glacier/preview.webp'],
+        "screenshots": ['https://raw.githubusercontent.com/TarbleFR/RewindBox/main/assets/readme/neostation-ios-preview.png', 'https://raw.githubusercontent.com/TarbleFR/RewindBox/main/assets/system_art/rewindbox-glacier/preview.webp'],
         "installNotes": '内嵌 MeloNX 等运行时，需 StikJIT 且上游明确「不支持 LiveContainer」。IPA 里的 entitlement 声明本身不等于已获授权，仍需签名/描述文件配合。',
         "installNotesSource": 'https://github.com/TarbleFR/RewindBox',
         "description": (
@@ -889,7 +887,7 @@ UPSTREAM_APPS = [
     {
         "bundleIdentifier": 'org.provenance-emu.provenance',
         "repo": 'Provenance-Emu/Provenance',
-        "asset": lambda n: re.match('^Provenance-[0-9.]+-iOS\\.ipa$', n) is not None,
+        "asset": lambda n: re.fullmatch(r"Provenance(?:-[0-9.]+-iOS)?\.ipa", n) is not None,
         "name": 'Provenance',
         "developerName": 'Provenance-Emu',
         "subtitle": '游戏 · 上游 Provenance-Emu',

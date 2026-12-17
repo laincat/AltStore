@@ -36,12 +36,12 @@
 
 | 目标 | 判断依据 |
 |---|---|
-| AltStore | 订阅里每个应用记录的上游 tag，与上游最新「带 `.ipa` 的版本号 tag」比对 |
+| AltStore | 批量观察最近 12 个发行中各前 50 个附件，另查 nightly 和小果影视的滚动标签。使用校验值或附件标识去重；One 和 AvPlay 查官方来源。生成器核验包内版本，Worker 只判断是否值得重跑。 |
 | GeoIP | `config.json` 里列出的公开 IP 数据源，比对 `ETag` / `Last-Modified` |
 | Rules | `source-status.json` 里列出的规则源，比对 `ETag` / `Last-Modified` |
 
-- **额度**：Workers 免费版每次调用最多 50 个子请求。AltStore 用 GraphQL 批量查发布（约 4 次请求覆盖 79 个上游），加上查运行状态与陈旧度，实测一轮约 **36 个子请求**；探针每个目标最多 12 个地址。
-- **状态**：KV 里按目标记一份上次的签名，首轮只写基线；同一变化不会重复触发，流水线正在跑时自动跳过。
+- **额度**：Workers 免费版每次调用最多 50 个子请求。AltStore 每批查 12 个仓库。GeoIP 和 Rules 各探测至多 12 个地址。
+- **状态**：KV 里按目标记一份上次的签名，首轮只写基线；记录已观察资产，暂时缺失的资产重新出现时不会重复派发，流水线正在运行时延后处理。GitHub 授权头仅发送给 GitHub API。
 - **凭据**：GitHub token 只存在 Worker 的 secret（`GITHUB_TOKEN`）；`repository_dispatch` 只要 Contents 写权限，不需要 Actions 权限。
 - **自愈（2026-12-08 加）**：一次派发丢了不该代价 5 小时。现在 Worker 有两条冗余：
   1. **卡死的运行不算“正在跑”**：`queued` 超过 20 分钟还没启动的 run 视为 GitHub 侧故障，不再阻塞重发（只有真正 `in_progress` 的才等）。
@@ -104,7 +104,7 @@ issue（opened / labeled，且带 收录请求）
   → 核对上游 Release 里真的有匹配的 .ipa 资产
   → 写进 tools/apps_upstream.py（游戏、模拟器和游戏启动器进 apps-games.json；漫画、影音、音乐或正文指定 apps-acg.json 的非游戏条目写入 ACG_AND_VIDEO；工具和其他应用进 apps-other.json）
   → 完整门禁：build_source --refresh → verify_source --min-apps auto → split_sources → render_docs
-                → 总源和三个分类源各跑 simulate_client --client both → tests → .github/scripts → compileall → git diff --check
+                → 总源和三个分类源各跑 simulate_client --client all → tests → .github/scripts → compileall → git diff --check
   → 全绿：提交并 push main → 评论致谢（应用名 / Bundle ID / 版本 / 最低系统 / 归类 / 订阅链接）→ 加 已收录 → 关闭
   → 任何一步失败：git checkout -- . 回滚 → 评论错误摘要（凭据已抹掉）→ 加 自动收录失败 → issue 保持 open
 ```

@@ -1,65 +1,11 @@
-# 两个客户端的差异（重要）
+# 客户端如何选版本
 
-同一个 `apps.json`，两家客户端读的字段**完全不同**：
+- **SideStore** 从 `releaseChannels` 的 `stable` 轨道读取默认版本。该轨道表示默认安装入口，可以包含已核验的预发布，Beta 开关不会把用户切回旧包。客户端可从版本列表中选择低系统兼容项。
+- **AltStore Classic 2.3** 从 `versions` 按顺序选择首个支持设备系统的版本。
+- **LiveContainer** 从扁平 `versions` 读取首项。首项要求更高的系统时不会自动改选兼容版。首项是预发布时显示 BETA 角标，版本说明也标明发行性质。它的源页面最多显示 50 个应用，搜索覆盖完整订阅。
+- **旧客户端** 读取顶层 `version`、`downloadURL` 等字段，与两个新版入口的首项一致。
 
-| | SideStore / AltStore | LiveContainer |
-|---|---|---|
-| 读哪个字段 | `releaseChannels` 里的轨道 | 只读扁平的 `versions` 数组 |
-| 认不认 `releaseChannels` | 认 | **完全不认**（代码里没有这个字段） |
-| 测试版开关 | 有，`设置 → Beta Testing`，**默认关闭** | **没有开关** |
-| 版本选择器 | 有（能挑历史版本） | **没有**，界面上只显示并安装 `versions[0]` |
-| 显示哪个版本 | stable 轨道；开关打开后 beta 轨道**取代** stable | 永远是 `versions[0]` |
-
-所以本仓库**两处都写**：
-
-```jsonc
-{
-  "releaseChannels": [                  // ← SideStore / AltStore 走这里
-    { "track": "stable",  "releases": [ /* 当前稳定版 */ ] },
-    { "track": "nightly", "releases": [ /* 测试版 */ ] }
-  ],
-  "versions": [ /* 测试版, 稳定版 */ ],  // ← LiveContainer 走这里，只取第 1 条
-  "beta": true                          // ← LiveContainer 会显示「测试版」角标
-}
-```
-
-**往扁平 `versions` 里塞测试版，对 SideStore 没有任何副作用。** 它的解码逻辑是：
-
-```swift
-var versions = getReleases(default: stableTrack) ?? []
-if versions.isEmpty {          // ← 只有轨道取不到东西时，才会回头看扁平 versions
-    versions = try container.decodeIfPresent([AppVersion].self, forKey: .versions) ?? ...
-}
-```
-
-stable 轨道非空，这个 `if` 永远不成立（整个 `StoreApp.swift` 里搜 `forKey: .versions` 只有这一处）。
-
-## 测试版（nightly 轨道）
-
-| 客户端 | 怎么才能拿到测试版 |
-|---|---|
-| **LiveContainer** | **什么都不用做**。当源里 `versions[0]` 是测试版时，列表里直接显示、点安装就是它，旁边带「测试版」角标 |
-| **SideStore / AltStore** | 要手动开开关：`设置 → Beta Testing → 打开 Beta Updates`（轨道选 `nightly`，默认就是它，不用改） |
-
-SideStore 那三层门槛（源码 `AltStore/Core/Model/StoreApp.swift`）：
-
-1. `isBetaUpdatesEnabled` —— 设置里的 `Beta Updates` 开关，**默认 false**
-2. `betaUdpatesTrack` —— 轨道名，默认 `nightly`（下拉框只提供 `alpha` 和 `nightly`）
-3. `betaSemVer >= stableSemVer` —— 测试版版本号必须不低于稳定版，否则不显示
-
-```swift
-private var betaReleases: [AppVersion]? {
-    if UserDefaults.standard.isBetaUpdatesEnabled,               // ← 必须手动打开
-       let betaTrack = UserDefaults.standard.betaUdpatesTrack {  // ← 默认 "nightly"
-        ...
-        betaSemVer >= stableSemVer
-    }
-    return nil
-}
-// 展示的版本列表：betaReleases ?? stableTrack.releases
-// 注意是「取代」不是「合并」：开关打开后看到的就是 beta 轨道的内容
-```
-
+SideStore 对同一版本号仅更换构建号的更新可能不弹提醒。源会列出真实构建号，手动查看安装版本可区分新旧包。
 ## ⚠️ 为什么 Animeko 写的是 6.2.0，而不是上游的 6.2.0-alpha01
 
 因为**写成 `6.2.0-alpha01` 就一定装不上**。SideStore 安装前会拿声明值和包内真实值逐字核对，

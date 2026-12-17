@@ -31,7 +31,7 @@ class RenderTableTests(unittest.TestCase):
         lines = render_docs.render_table(apps).splitlines()
         self.assertEqual(len(lines), 2 + 2)
         self.assertTrue(lines[0].startswith("| 应用 | Bundle ID |"))
-        self.assertIn("| A | `a.a` | 2.0 | iOS 16.0+ | 2.1 |".replace("`", chr(96)), lines[2])
+        self.assertIn("| A | `a.a` | 2.0 | iOS 16.0+ | 正式 |".replace("`", chr(96)), lines[2])
         self.assertEqual(lines[2].split("|")[1].strip(), "A")
 
     def test_upstream_link_from_description(self):
@@ -110,54 +110,17 @@ class RepoReadmeTests(unittest.TestCase):
 
 
 class NightlyTableTests(unittest.TestCase):
-    def _apps_and_configs(self):
-        configs = [
-            {"repo": "a/a"},
-            {"repo": "b/b", "nightly": True},
-            {"repo": "c/c", "prereleaseAsStable": True},
-            {"repo": "d/d"},
-            {"repo": "e/e"},
-        ]
-        apps = [
-            app("A", "a.a", "1.0", repo="a/a"),
-            app("B", "b.b", "1.0", repo="b/b", beta="1.1"),
-            app("C", "c.c", "2.0", repo="c/c"),
-            app("D", "d.d", "3.0", repo="d/d"),
-            app("E", "e.e", "1.5", repo="e/e"),
-        ]
-        return apps, configs
-
-    @staticmethod
-    def _rel(tag, day, ipas=True):
-        return {
-            "tag": tag,
-            "pre": True,
-            "draft": False,
-            "date": day,
-            "published_at": day + "T00:00:00Z",
-            "ipas": [{"name": "x.ipa"}] if ipas else [],
-        }
-
-    def test_conclusions_cover_each_case(self):
-        apps, configs = self._apps_and_configs()
-        releases = {
-            "a/a": [],
-            "b/b": [self._rel("v1.1-beta1", "2026-11-01")],
-            "c/c": [self._rel("v2.1", "2026-11-02")],
-            "d/d": [self._rel("v3.1", "2026-11-03", ipas=False)],
-            "e/e": [self._rel("nightly", "2026-11-04")],
-        }
-        table = render_docs.render_nightly_table(apps, releases, configs)
-        self.assertIn("| A | 1.0 | 无 | 无预发布 |", table)
-        self.assertIn("| B | 1.0 | v1.1-beta1 (2026-11-01) | 收录（nightly 轨道） |", table)
-        self.assertIn("| C | 2.0 | v2.1 (2026-11-02) | 以预览版作为稳定版 |", table)
-        self.assertIn("| D | 3.0 | v3.1 (2026-11-03) | 不收：该预发布没有 iOS 包 |", table)
-        self.assertIn("| E | 1.5 | nightly (2026-11-04) | 不收：未启用 nightly 轨道 |", table)
-
-    def test_unknown_repo_is_ignored_not_crashing(self):
-        apps = [app("Z", "z.z", "1.0", repo="z/z")]
-        table = render_docs.render_nightly_table(apps, {}, [])
-        self.assertIn("无预发布", table)
+    def test_reports_the_verified_head_without_treating_metadata_as_an_ipa(self):
+        apps = [app("A", "a.a", "2.0"), app("B", "b.b", "3.0")]
+        apps[0]["releaseChannels"][0]["releases"][0].update(prerelease=True, buildVersion="30")
+        apps[1]["downloadUnavailable"] = "404"
+        cfg = {"repo": "a/a", "name": "A", "asset": lambda name: name.endswith(".ipa")}
+        releases = {"a/a": [{"tag": "linux-native-deps", "pre": True, "ipas": []},
+                            {"tag": "app-pre-release", "pre": True, "ipas": [{"name": "x.ipa"}]}]}
+        table = render_docs.render_nightly_table(apps, releases, [cfg])
+        self.assertIn("| A | 2.0 (30) | app-pre-release | 默认预发布 |", table)
+        self.assertIn("| B | 3.0 (—) | — | 下载失效 |", table)
+        self.assertNotIn("linux-native-deps", table)
 
     def test_nightly_doc_markers_and_rows(self):
         text = (render_docs.NIGHTLY).read_text(encoding="utf-8")

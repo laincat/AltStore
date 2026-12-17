@@ -5,7 +5,7 @@
 三个客户端都能用：**SideStore / AltStore / LiveContainer**。
 
 > ⚠️ SideStore、AltStore 与 LiveContainer 的解析逻辑**不一样**，同一个源在两边看到的东西可能不同。
-> 典型例子是测试版：LiveContainer 直接装 `versions[0]`，SideStore 得先开 Beta 开关。
+> 三个客户端的默认安装项都跟随最新适用 IPA。预发布会在版本说明中标出，LiveContainer 也会显示 BETA 角标。
 > 详见 [docs/clients.md](docs/clients.md)。
 
 ## 添加订阅

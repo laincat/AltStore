@@ -30,6 +30,6 @@ jobs:
       run: |
         python tools/split_sources.py
         for source in apps.json apps-acg.json apps-games.json apps-other.json; do
-          python tools/simulate_client.py "$source" --client both
+          python tools/simulate_client.py "$source" --client all
         done
 

@@ -508,7 +508,7 @@ def gates(root: Path) -> list:
     ]
     for source in SUBSCRIPTIONS:
         steps.append(("simulate_client %s" % source,
-                      [py, "tools/simulate_client.py", source, "--client", "both"]))
+                      [py, "tools/simulate_client.py", source, "--client", "all"]))
     steps += [
         ("unittest tests", [py, "-m", "unittest", "discover", "-s", "tests"]),
         ("unittest .github/scripts", [py, "-m", "unittest", "discover", "-s", ".github/scripts"]),

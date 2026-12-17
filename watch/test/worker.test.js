@@ -67,22 +67,24 @@ const run = (status, conclusion, createdMinutesAgo, updatedMinutesAgo = createdM
 });
 
 // Serves the fixed set of endpoints a catalog check touches and records every call.
-function serve({ upstreamTag = "1.0.0", runs = [], commitMinutesAgo, assetMinutesAgo, files = {} } = {}) {
+function serve({ upstreamTag = "1.0.0", runs = [], commitMinutesAgo, assetMinutesAgo, files = {}, assets, extraReleases = [] } = {}) {
   const calls = [];
   globalThis.fetch = async (url, init = {}) => {
     const href = String(url);
     const method = init.method || "GET";
-    calls.push({ href, method, body: init.body });
+    calls.push({ href, method, body: init.body, headers: init.headers });
     if (href.includes("releases/latest/download/apps.json")) return response(files.catalog || CATALOG);
+    if (href === "https://yu9191.pages.dev/altsource.json") return response(files.one);
+    if (href === "https://apps.altstore.io/") return response(files.altstore);
     if (href.includes("/graphql")) {
       return response({
         data: {
           r0: {
             releases: {
-              nodes: [{
+              nodes: [...extraReleases, {
                 tagName: upstreamTag,
                 isDraft: false,
-                releaseAssets: { nodes: [{ name: "Example.ipa" }] },
+                releaseAssets: { nodes: assets || [{ name: "Example.ipa" }] },
               }],
             },
           },
@@ -125,7 +127,84 @@ test("dispatches when an upstream tag moved", async () => {
   assert.equal(result.reason, "changed");
   assert.equal(dispatches(calls).length, 1);
   assert.equal(JSON.parse(dispatches(calls)[0].body).event_type, "upstream-release");
-  assert.deepEqual(JSON.parse(state.store.get("seen:altstore")), { "acme/example": "1.1.0" });
+  assert.equal(JSON.parse(state.store.get("seen:altstore"))["acme/example"].length, 1);
+});
+
+test("finds unnumbered rolling IPAs and dispatches only once per asset", async () => {
+  const state = kv();
+  const calls = serve({ upstreamTag: "app-pre-release", assets: [{ name: "Example.ipa", digest: "sha256:new" }],
+    extraReleases: [{ tagName: "linux-native-deps", releaseAssets: { nodes: [{ name: "linux.zip" }] } }] });
+  assert.equal((await checkTarget(target, env(state), quiet)).dispatched, true);
+  assert.equal((await checkTarget(target, env(state), quiet)).dispatched, false);
+  assert.equal(dispatches(calls).length, 1);
+});
+
+test("notices same-tag replacement but not edits to release text", async () => {
+  const state = kv();
+  const make = (digest, updatedAt) => [{ name: "Example.ipa", digest, updatedAt }];
+  serve({ assets: make("sha256:old", ago(100)) });
+  assert.equal((await checkTarget(target, env(state), quiet)).dispatched, false);
+  serve({ assets: make("sha256:old", ago(1)) });
+  assert.equal((await checkTarget(target, env(state), quiet)).dispatched, false);
+  serve({ assets: make("sha256:new", ago(0)) });
+  assert.equal((await checkTarget(target, env(state), quiet)).dispatched, true);
+  serve({ assets: [] });
+  assert.equal((await checkTarget(target, env(state), quiet)).dispatched, false);
+  serve({ assets: make("sha256:new", ago(0)) });
+  assert.equal((await checkTarget(target, env(state), quiet)).dispatched, false);
+});
+
+test("does not authenticate the public catalog, its redirect, or the One feed", async () => {
+  const files = { catalog: { apps: [...CATALOG.apps, { bundleIdentifier: "com.ios151.one",
+    versions: [{ source: "https://yu9191.pages.dev/altsource.json", downloadURL: "https://yu9191.pages.dev/old.ipa" }] }] },
+    one: { apps: [{ bundleIdentifier: "com.ios151.one", versions: [{ downloadURL: "https://yu9191.pages.dev/releases/2.3.0-30/One-unsigned.ipa", sha256: "abc" }] }] } };
+  const calls = serve({ files });
+  const result = await checkTarget(target, env(kv()), quiet);
+  assert.equal(result.dispatched, true);
+  assert.ok(calls.some(({ href }) => href.includes("yu9191.pages.dev")));
+  for (const { href, headers } of calls) {
+    if (new URL(href).hostname !== "api.github.com") assert.equal(headers.authorization, undefined);
+  }
+});
+
+test("the same queued or failed dispatch gets only one early retry", async () => {
+  for (const failed of [run("queued", null, 30), run("completed", "failure", 5)]) {
+    const state = kv();
+    const setup = { upstreamTag: "nightly", runs: [] };
+    serve(setup);
+    assert.equal((await checkTarget(target, env(state), quiet)).dispatched, true);
+    state.store.set("sent:altstore", JSON.stringify({ at: ago(35), attempts: 1 }));
+    serve({ ...setup, runs: [failed, run("completed", "success", 40)] });
+    assert.equal((await checkTarget(target, env(state), quiet)).dispatched, true);
+    assert.equal((await checkTarget(target, env(state), quiet)).dispatched, false);
+  }
+});
+
+test("notifies on a same-digest move when the old asset is absent", async () => {
+  const state = kv();
+  const old = CATALOG.apps[0].releaseChannels[0].releases[0];
+  const digest = "sha256:same";
+  const catalog = { apps: [{ versions: [{ ...old, assetDigest: digest }] }] };
+  serve({ files: { catalog }, assets: [{name: "Example.ipa", downloadUrl: old.downloadURL, digest}] });
+  assert.equal((await checkTarget(target, env(state), quiet)).dispatched, false);
+  serve({ files: { catalog }, assets: [{name: "Moved.ipa", downloadUrl: old.downloadURL.replace("Example.ipa", "Moved.ipa"), digest}] });
+  assert.equal((await checkTarget(target, env(state), quiet)).dispatched, true);
+  assert.equal((await checkTarget(target, env(state), quiet)).dispatched, false);
+});
+
+test("watches the AltStore Classic feed even before switching its published URL", async () => {
+  const old = { releaseTag: "v2.3", downloadURL: "https://github.com/altstoreio/AltStore/releases/download/v2.3/Classic.ipa" };
+  const files = { catalog: { apps: [{ bundleIdentifier: "com.rileytestut.AltStore", versions: [old] }] },
+    altstore: { apps: [{ bundleIdentifier: "com.rileytestut.AltStore.Beta", versions: [] },
+      { bundleIdentifier: "com.rileytestut.AltStore", version: "1.6.3", versions: [
+        { downloadURL: "https://cdn.altstore.io/file/altstore/apps/altstore/2_3_4.ipa", sha256: "a" },
+      ] }] } };
+  const state = kv();
+  const calls = serve({ files });
+  assert.equal((await checkTarget(target, env(state), quiet)).reason, "changed");
+  assert.equal((await checkTarget(target, env(state), quiet)).dispatched, false);
+  assert.equal(dispatches(calls).length, 1);
+  assert.equal(calls.find(c => c.href === "https://apps.altstore.io/").headers.authorization, undefined);
 });
 
 test("does not dispatch while a run is genuinely in progress", async () => {

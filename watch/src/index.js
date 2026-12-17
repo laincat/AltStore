@@ -64,7 +64,11 @@ function headers(env) {
 
 async function get(url, env, init = {}) {
   SUBREQUESTS += 1;
-  const response = await fetch(url, { ...init, headers: { ...headers(env), ...init.headers } });
+  const api = new URL(url).origin === GITHUB;
+  const response = await fetch(url, {
+    ...init, redirect: api ? "error" : "follow",
+    headers: api ? { ...headers(env), ...init.headers } : { "user-agent": "altstore-upstream-watch" },
+  });
   if (!response.ok) throw new Error(`${response.status} ${url}`);
   return response;
 }
@@ -93,9 +97,6 @@ async function mapLimit(items, limit, worker) {
   return results;
 }
 
-const versionLike = (tag) => /\d/.test(tag || "");
-const hasIpa = (release) => (release.assets || []).some((asset) => asset.name.toLowerCase().endsWith(".ipa"));
-
 function parseTime(value) {
   const parsed = Date.parse(value || "");
   return Number.isFinite(parsed) ? parsed : null;
@@ -110,61 +111,158 @@ const round = (value) => (Number.isFinite(value) ? Math.round(value) : null);
 
 export function repoOf(version) {
   const source = version?.source || version?.downloadURL || "";
-  const match = /^https:\/\/github\.com\/([^/]+)\/([^/]+)\/releases\//.exec(source);
+  const match = /^https:\/\/github\.com\/([^/]+)\/([^/]+)\/releases\//i.exec(source);
   return match ? `${match[1]}/${match[2]}` : null;
 }
 
-function catalogTags(catalog) {
-  const tags = new Map();
-  for (const app of catalog.apps || []) {
-    const version = (app.releaseChannels || [])
-      .flatMap((channel) => channel.releases || [])
-      .find((release) => release.downloadURL) || app.versions?.[0];
-    const repo = repoOf(version);
-    if (repo && version?.releaseTag) tags.set(repo, version.releaseTag);
-  }
-  return tags;
+function publishedVersions(app) {
+  return app.versions?.length ? app.versions : (app.releaseChannels || []).flatMap(c => c.releases || []);
 }
 
-// Free Workers allow 50 subrequests per invocation, so releases are read in batches
-// through one GraphQL query per chunk instead of one request per repository.
-const BATCH = 20;
+// Keep requests batched for Workers' free-tier subrequest budget. Look up the
+// rolling tags directly as they can outlive the recent-release window.
+const BATCH = 12;
 const GRAPHQL = "https://api.github.com/graphql";
+const RELEASE_FIELDS = `tagName isDraft publishedAt releaseAssets(first: 50) {
+  nodes { id name size digest createdAt downloadUrl }
+}`;
+const ALTSTORE_FEED = "https://apps.altstore.io/";
+const ONE_FEED = "https://yu9191.pages.dev/altsource.json";
+const AVPLAY = "https://javrocket.top";
 
-async function batchReleases(repos, env) {
+function ipaAsset(repo, asset) {
+  if (repo.toLowerCase() === "mrdrvt99/youproextra") return /^YouProExtra_[0-9A-Za-z._+-]+\.ipa$/.test(asset.name);
+  if (repo.toLowerCase() === "livecontainer/livecontainer") return asset.name === "LiveContainer+SideStore.ipa";
+  return /\.ipa$/i.test(asset.name) && !/(?:^|[-_.+])(?:tvos|appletv|simulator|macos)(?:[-_.+]|$)/i.test(asset.name);
+}
+
+async function batchReleases(repos, known, env) {
   const fields = repos.map((repo, index) => {
     const [owner, name] = repo.split("/");
+    const tag = repo.toLowerCase() === "xanerix/guoapp" ? "app-pre-release" : "nightly";
+    const publishedTag = known.get(repo)?.[0]?.releaseTag;
+    const head = publishedTag && publishedTag !== tag
+      ? `head: release(tagName: ${JSON.stringify(publishedTag)}) { ${RELEASE_FIELDS} }` : "";
     return `r${index}: repository(owner: ${JSON.stringify(owner)}, name: ${JSON.stringify(name)})` +
-      ` { releases(first: 3, orderBy: {field: CREATED_AT, direction: DESC})` +
-      ` { nodes { tagName isDraft releaseAssets(first: 15) { nodes { name } } } } }`;
+      ` { releases(first: 12, orderBy: {field: CREATED_AT, direction: DESC}) { nodes { ${RELEASE_FIELDS} } }
+          rolling: release(tagName: ${JSON.stringify(tag)}) { ${RELEASE_FIELDS} } ${head} }`;
   });
   const response = await json(GRAPHQL, env, {
     method: "POST",
     body: JSON.stringify({ query: `query { ${fields.join(" ")} }` }),
   });
+  if (!response.data) throw new Error("GitHub did not return release data");
+  const errors = response.errors || [];
+  if (errors.some(error => !error.path?.length)) throw new Error("GitHub returned a batch release error");
   const out = {};
   repos.forEach((repo, index) => {
-    const node = response.data?.[`r${index}`];
-    const release = (node?.releases?.nodes || [])
-      .filter((item) => !item.isDraft && versionLike(item.tagName))
-      .find((item) => (item.releaseAssets?.nodes || []).some((asset) => asset.name.toLowerCase().endsWith(".ipa")));
-    out[repo] = release ? release.tagName : null;
+    const alias = `r${index}`;
+    const node = response.data[alias];
+    if (!node || errors.some(error => error.path[0] === alias)) return;
+    const releases = [...(node.releases?.nodes || []), node.rolling, node.head].filter(r => r && !r.isDraft);
+    out[repo] = releases.flatMap(release => (release.releaseAssets?.nodes || [])
+      .filter(asset => ipaAsset(repo, asset)).map(asset => ({
+        key: asset.digest || `${asset.id || `${release.tagName}/${asset.name}`}|${asset.size || ""}`,
+        url: asset.downloadUrl, tag: release.tagName, time: asset.createdAt || release.publishedAt,
+      })));
   });
   return out;
 }
 
-async function catalogSignature(target, env) {
+const normalizedUrl = (url) => {
+  try { return decodeURI(url || ""); } catch { return url; }
+};
+
+async function externalCandidates(catalog, env) {
+  const out = {};
+  if (catalog.has(ONE_FEED)) {
+    const feed = await optional(ONE_FEED, env);
+    const app = feed?.apps?.find(a => a.bundleIdentifier === "com.ios151.one");
+    if (app) out[ONE_FEED] = (app.versions || [])
+      .filter(v => /^https:\/\/yu9191\.pages\.dev\/releases\/\d+\.\d+\.\d+-\d+\/One-unsigned\.ipa$/.test(v.downloadURL))
+      .map(v => ({ key: v.sha256 ? `sha256:${v.sha256}` : v.downloadURL, url: v.downloadURL, time: v.date }));
+  }
+  if (catalog.has(ALTSTORE_FEED)) {
+    const feed = await optional(ALTSTORE_FEED, env);
+    const app = feed?.apps?.find(a => a.bundleIdentifier === "com.rileytestut.AltStore");
+    if (app) out[ALTSTORE_FEED] = (app.versions || [])
+      .filter(v => /^https:\/\/cdn.altstore.io\/file\/altstore\/apps\/altstore\/\d+(?:_\d+){1,2}\.ipa$/.test(v.downloadURL))
+      .map(v => ({ key: v.sha256 ? `sha256:${v.sha256}` : v.downloadURL, url: v.downloadURL, time: v.date }));
+  }
+  if (catalog.has(AVPLAY)) {
+    try {
+      const page = await get(AVPLAY, env).then(r => r.text());
+      const version = /当前版本\s*[:：]\s*(\d+(?:\.\d+)+)/.exec(page)?.[1];
+      if (version) {
+        const urls = [...page.matchAll(/href=["'](https:\/\/dl\.javrocket\.top\/v([0-9.]+)\/(?:(\d{1,20})\/)?AvPlay-([0-9.]+)\.ipa)["']/gi)]
+          .filter(match => match[2] === version && match[4] === version)
+          .sort((a, b) => (BigInt(a[3] || 0) < BigInt(b[3] || 0) ? 1 : -1));
+        if (urls.length) {
+          const url = urls[0][1];
+          const validator = await probe(url);
+          out[AVPLAY] = [{ key: validator ? `${url}|${validator}` : url, url }];
+        }
+      }
+    } catch { /* keep last observations during transient failures */ }
+  }
+  return out;
+}
+
+async function catalogSignature(target, env, previous) {
   const catalog = await json(target.catalog, env);
-  const known = catalogTags(catalog);
-  const repos = [...known.keys()];
-  const chunks = [];
-  for (let index = 0; index < repos.length; index += BATCH) chunks.push(repos.slice(index, index + BATCH));
-  const upstream = {};
-  for (const chunk of chunks) Object.assign(upstream, await batchReleases(chunk, env));
-  const pending = Object.entries(upstream)
-    .filter(([repo, tag]) => tag && tag !== known.get(repo))
-    .map(([repo, tag]) => `${repo} ${known.get(repo)} -> ${tag}`);
-  return { state: upstream, pending };
+  const known = new Map();
+  for (const app of catalog.apps || []) {
+    for (const version of publishedVersions(app)) {
+      const origin = app.bundleIdentifier === "com.rileytestut.AltStore" ? ALTSTORE_FEED :
+        repoOf(version) || ([ONE_FEED, AVPLAY].includes(version.source) ? version.source : null);
+      if (!origin) continue;
+      if (!known.has(origin)) known.set(origin, []);
+      known.get(origin).push(version);
+    }
+  }
+  const repos = [...known.keys()].filter(key => !key.startsWith("https://"));
+  const upstream = await externalCandidates(known, env);
+  for (let index = 0; index < repos.length; index += BATCH) {
+    Object.assign(upstream, await batchReleases(repos.slice(index, index + BATCH), known, env));
+  }
+  const state = Object.fromEntries([...known.keys()].map(origin => [origin, previous?.[origin]]));
+  const pending = [];
+  for (const [origin, assets] of Object.entries(upstream)) {
+    if (!assets.length) continue;
+    const incumbent = known.get(origin);
+    const urls = new Set(incumbent.map(v => normalizedUrl(v.downloadURL)));
+    const digests = new Map(incumbent.filter(v => v.assetDigest).map(v => [v.assetDigest, normalizedUrl(v.downloadURL)]));
+    const tags = new Set(incumbent.map(v => v.releaseTag));
+    const latestTime = Math.max(0, ...incumbent.map(v => parseTime(v.assetUploadedAt || v.publishedAt || v.date) || 0));
+    const seen = Array.isArray(previous?.[origin]) ? previous[origin] : [];
+    const candidates = new Map();
+    for (const asset of assets) {
+      if (!candidates.has(asset.key) || urls.has(normalizedUrl(asset.url))) candidates.set(asset.key, asset);
+    }
+    const moves = [];
+    for (const asset of candidates.values()) {
+      const currentUrl = normalizedUrl(asset.url);
+      const oldUrl = digests.get(asset.key);
+      if (oldUrl) {
+        if (currentUrl && currentUrl !== oldUrl && !assets.some(a => normalizedUrl(a.url) === oldUrl)) {
+          const move = `move:${asset.key}:${currentUrl}`;
+          moves.push(move);
+          if (!seen.includes(move)) pending.push(`${origin} official asset moved`);
+        }
+        continue;
+      }
+      if (seen.includes(asset.key)) continue;
+      const sameUrl = urls.has(normalizedUrl(asset.url));
+      const stamp = parseTime(asset.time);
+      if (sameUrl && !seen.length && (!stamp || stamp <= latestTime)) continue;
+      if (!seen.length && !sameUrl && stamp && stamp <= latestTime) continue;
+      if (!asset.url && tags.has(asset.tag) && !seen.length) continue;
+      pending.push(`${origin} ${asset.tag || "asset"}`);
+    }
+    // Keep a bounded union so a temporarily absent asset cannot trigger again on reappearance.
+    state[origin] = [...new Set([...moves, ...candidates.keys(), ...seen])].slice(0, 768);
+  }
+  return { state, pending: [...new Set(pending)] };
 }
 
 function urlsFrom(target, text) {
@@ -271,13 +369,14 @@ async function noteNudge(target, env, streak, log) {
 export async function checkTarget(target, env, log = console) {
   const key = `seen:${target.id}`;
   const nudgeKey = `nudge:${target.id}`;
+  const sentKey = `sent:${target.id}`;
   const previous = JSON.parse((await env.STATE.get(key)) || "null");
   const nudge = JSON.parse((await env.STATE.get(nudgeKey)) || "null");
 
   let current;
   let pending;
   if (target.kind === "catalog") {
-    const result = await catalogSignature(target, env);
+    const result = await catalogSignature(target, env, previous);
     current = result.state;
     pending = result.pending;
   } else {
@@ -286,7 +385,19 @@ export async function checkTarget(target, env, log = console) {
     pending = diffProbe(target, previous, current, result.urls);
   }
 
-  const health = runState(await workflowRuns(target, env));
+  const runs = await workflowRuns(target, env);
+  const health = runState(runs);
+  const sent = target.kind === "catalog" ? JSON.parse((await env.STATE.get(sentKey)) || "null") : null;
+  const sentAt = parseTime(sent?.at);
+  if (sentAt && (health.lastSuccess || 0) < sentAt && !health.busy && sent.attempts < 2 && !pending.length) {
+    const failed = runs.some(run => ["failure", "cancelled", "timed_out", "startup_failure"].includes(run.conclusion)
+      && (parseTime(run.updated_at) || 0) >= sentAt);
+    if (failed || health.stuck || minutesSince(sentAt) >= STUCK_MINUTES) {
+      await dispatch(target, env);
+      await env.STATE.put(sentKey, JSON.stringify({ at: new Date().toISOString(), attempts: sent.attempts + 1 }));
+      return { target: target.id, dispatched: true, pending, reason: "retry-unconfirmed-change" };
+    }
+  }
 
   if (pending.length) {
     if (health.busy) {
@@ -294,6 +405,9 @@ export async function checkTarget(target, env, log = console) {
     }
     await dispatch(target, env);
     await env.STATE.put(key, JSON.stringify(current));
+    if (target.kind === "catalog") {
+      await env.STATE.put(sentKey, JSON.stringify({ at: new Date().toISOString(), attempts: 1 }));
+    }
     // A real change restarts the nudge ladder.
     if (nudge?.streak) {
       await env.STATE.put(nudgeKey, JSON.stringify({ at: nudge.at, streak: 0 }));
@@ -301,6 +415,10 @@ export async function checkTarget(target, env, log = console) {
     log.log?.(`${target.id}: dispatched for ${pending.slice(0, 5).join(", ")}` +
       (health.stuck ? " (previous run never started)" : ""));
     return { target: target.id, dispatched: true, pending, reason: health.stuck ? "stuck-run" : "changed" };
+  }
+
+  if (target.kind === "catalog" && previous && JSON.stringify(previous) !== JSON.stringify(current)) {
+    await env.STATE.put(key, JSON.stringify(current));
   }
 
   if (!previous) {
@@ -340,12 +458,12 @@ export async function check(env, log = console) {
       results.push({ target: target.id, error: error.message, subrequests: SUBREQUESTS - before });
     }
   }
-  return { total: SUBREQUESTS, results };
+  return { total: results.reduce((total, result) => total + result.subrequests, 0), results };
 }
 
 export default {
   async scheduled(_event, env, ctx) {
-    ctx.waitUntil(check(env));
+    ctx.waitUntil(check(env).then(result => console.log(JSON.stringify(result))));
   },
   async fetch(_request, env) {
     const result = await check(env);

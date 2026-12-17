@@ -16,7 +16,7 @@ ACG_AND_VIDEO = frozenset({
     "LightNovelShelf", "MoviePilot", "MoviePilotLite", "Nekularity", "One",
     "Opaline", "PicaComic", "PicaX", "PiliPlus", "PixAP", "Pixiv-SwiftUI", "SceneBox",
     "Tsumiru", "Venera Prime", "Venera-SSR", "VeneraNext", "VeneraX",
-    "YouProEXTRA", "真果鉴",
+    "YouProEXTRA", "真果鉴", "小果影视",
     # Music players.
     "KMusic", "Kumone", "MeloX", "Mornye", "Musly",
     # 自动收录（tools/auto_intake.py）加入；确认归属后可手工并入上面的分组。

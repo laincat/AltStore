@@ -3,44 +3,12 @@
 """
 SideStore / AltStore 源文件生成器（仅用标准库，可离线复跑）
 -----------------------------------------------------------
-流程：
-  1. 调 GitHub API 拉取每个仓库的 Release（区分稳定版 / 预发布版）
-  2. 对每个 IPA 发 HTTP Range 请求，只读取包内 Info.plist（约 100KB/个，不下载整包）
-     从而拿到真实 CFBundleIdentifier / 版本号 / MinimumOSVersion / 体积
-  3. 输出符合 AltStore 源格式规范的 apps.json
+读取上游发行，校验匹配 IPA 的包内身份、版本、构建号和最低系统。GitHub 大包通过
+HTTP Range 读取 Info.plist，官方 One 发行源提供整包校验值。
 
-输出结构（v2 源格式）：
-  apps[].releaseChannels = [
-      {"track": "stable",  "releases": [...]},
-      {"track": "nightly", "releases": [...]}   # 仅配置了 nightly 的应用
-  ]
-  apps[].versions = 所有轨道合并、按包内版本和构建次序排列的扁平列表。
-
-  ⚠️ 两个客户端的解析逻辑完全不同，改动这里前务必先看 tools/simulate_client.py：
-
-  【SideStore / AltStore】StoreApp.swift decodeVersions():
-        var versions = getReleases(default: stableTrack) ?? []
-        if versions.isEmpty { ...才回退去读扁平的 versions... }
-      → 有 releaseChannels 且 stable 轨道非空时，**扁平 versions 被彻底忽略**。
-        beta 默认隐藏，要用户手动开「Beta Testing」开关 + 版本号 >= stable 才显示。
-        （所以往扁平 versions 里塞测试版，对 SideStore 没有任何副作用 —— 这是实测过的。）
-
-  【LiveContainer】LCAltStoreSourcesView.swift:
-        let versions = buildVersions(...)          // 只读扁平 versions
-        let latest   = versions.first ?? 旧式单版本字段
-      → **完全不认识 releaseChannels**，也没有 beta 开关、没有版本选择器，
-        没得选，永远只显示并安装 versions[0]。所以「测试版在 LiveContainer 里看不见」
-        的唯一解法就是把测试版放进扁平 versions 并排到第一位。
-
-  另外两处 LiveContainer 专有约定（SideStore 会无视，多写不冲突）：
-    · 版本条目的 buildVersion 它读的是 `buildNumber` 键 → 本脚本两个键都写
-    · app 级 `"beta": true` 会在 LiveContainer 里显示橙色 BETA 角标
-
-用法：
-  python build_source.py                 # 生成 ../apps.json（稳定版取最新 1 个）
-  python build_source.py --out x.json    # 指定输出
-  python build_source.py --versions 4    # 稳定版轨道保留最近 4 个
-  python build_source.py --refresh       # 强制联网重新抓取
+SideStore 使用 stable 轨道作为默认安装入口，AltStore Classic 从扁平列表找首个
+支持本机系统的版本。两处都列出最新版本与低系统兼容项。LiveContainer 读取 versions[0]，
+构建号使用 buildNumber，预发布首项使用 beta 标记。旧客户端的顶层字段与首项一致。
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -53,6 +21,7 @@ import struct
 import datetime
 import urllib.parse
 import sys
+import tempfile
 import threading
 import time
 import urllib.error
@@ -78,7 +47,7 @@ SOURCE = {
     "subtitle": "多类 iOS 自签应用源",
     "description": (
         "收录 30 款 iOS 应用：番剧与影视类 Kazumi、Animeko、AnimeFlow、AniBaka、AniCh、AvPlay、HGhubX、"
-        "HentaiPark、真果鉴，漫画阅读类 EhPanda、VeneraX、Venera Prime、VeneraNext、Venera-SSR、Breeze、"
+        "HentaiPark、小果影视，漫画阅读类 EhPanda、VeneraX、Venera Prime、VeneraNext、Venera-SSR、Breeze、"
         "PicaX、PicaComic、Aidoku，工具与系统类 One、INSAV、Swipt、AirCard、GestaltX、GestaltEdit、Placard、"
         "Camlo、Nekularity，游戏类 ARMSX2、ARMSX3、Rich4。"
         "IPA 均直连各项目 GitHub Release 官方资产，"
@@ -104,8 +73,6 @@ BASE_APPS = [
         # 界面重写（0.5.0）先以 v0.5.0-beta.x 预发布给真机试，正式版仍旧发 stable。
         # 同 Animeko：开了 nightly 后扁平 versions[0] 会变成预发布，
         # LiveContainer 直接装它；SideStore 侧 stable 轨道仍是 0.4.11，
-        # beta 要用户自己开 Beta Testing 开关。
-        "nightly": True,
         "name": "Nekularity",
         "developerName": "laincat",
         "subtitle": "漫画阅读与源管理",
@@ -141,7 +108,6 @@ BASE_APPS = [
         # ⚠️ 注意：开了 nightly 之后，扁平 versions[0] 会变成预发布 ——
         #    LiveContainer 没有开关也没有版本选择器，会直接装它；
         #    SideStore 侧不受影响，stable 轨道仍是正式版。
-        "nightly": True,
         "name": "Animeko",
         "developerName": "open-ani",
         "subtitle": "一站式弹幕追番平台",
@@ -158,7 +124,6 @@ BASE_APPS = [
         "repo": "EhPanda-Team/EhPanda",
         "asset": lambda n: n in ("EhPanda-AltStore.ipa", "EhPanda.ipa"),
         "compatTag": "v2.8.1",  # 保留最后支持 iOS 26 的稳定版
-        "nightly": True,
         "name": "EhPanda",
         "developerName": "EhPanda Team",
         "subtitle": "非官方 E-Hentai 客户端",
@@ -401,6 +366,7 @@ BASE_APPS = [
         "repo": "ios151/Insav-releases",
         "asset": lambda n: n == "Insav-unsigned.ipa",
         "name": "INSAV",
+        "downloadUnavailable": "原官方下载已失效（HTTP 404），暂未核实替代地址。此条目仅保留原发行记录。",
         "developerName": "ios151",
         "subtitle": "insav 原生 iOS 客户端（成人向）",
         "category": "entertainment",
@@ -477,19 +443,19 @@ BASE_APPS = [
     {
         "repo": "Xanerix/guoapp",
         "asset": lambda n: n.startswith("guoapp-") and n.endswith("-ios-unsigned.ipa"),
-        "name": "真果鉴",
+        "name": "小果影视",
+        "previousName": "真果鉴",
+        "rollingTag": "app-pre-release",
+        "bundleIdentifier": "com.yingshib.xg",
         "developerName": "Xanerix",
         "subtitle": "支持多站源的短剧与影视客户端",
         "category": "entertainment",
         "tintColor": "#E97642",
         "icon": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
         "description": (
-            "Flutter 多平台短剧与影视客户端，包含全部站源，可在设置中逐个开关。"
-            "支持追剧、观看记录、多用户、本地下载与备份。此处收录真果鉴全站源版；"
-            "自 1.0.3 起使用独立 Bundle ID com.guoapp.all，可与仅含红果站源的红果鉴同时安装。"
-            "旧包名版本不能覆盖升级，原有设置、追剧和下载记录不会自动迁移。\n\n"
-            "安装包由上游发布，需自行签名安装。站源可用性取决于源站及网络；"
-            "应用不解除源站 VIP 或其他授权限制。\n\n"
+            "Flutter 多平台短剧与影视客户端（小果影视，原收录名为真果鉴）。"
+            "支持追剧、观看记录、多用户、本地下载与备份。本源跟随 com.yingshib.xg 的官方 iOS 安装包。"
+            "安装包需自行签名；额外站源由用户自行配置。\n\n"
             "开源协议：GPL-3.0　·　项目主页：https://github.com/Xanerix/guoapp"
         ),
     },
@@ -584,7 +550,6 @@ BASE_APPS = [
         "category": "games",
         "tintColor": "#D95F59",
         "icon": "platforms/ios/app/src/main/assets/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
-        "prereleaseAsStable": True,
         "description": (
             "PlayStation 2 模拟器的 iOS 每日构建版。上游仅发布预览构建，版本可能变化或不稳定；"
             "未签名安装包来自上游 GitHub Release。\n\n"
@@ -602,7 +567,6 @@ BASE_APPS = [
         "category": "games",
         "tintColor": "#0EA5A4",
         "icon": "ios/app/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
-        "prereleaseAsStable": True,
         "description": (
             "基于 RPCS3 的 PlayStation 3 模拟器 iOS 移植版，需 A14 或更新芯片、iOS 17.4 及以上。"
             "运行游戏还需要开启 JIT（应用自带启用器，需配对文件或 StikDebug），以及自行准备 "
@@ -638,7 +602,6 @@ BASE_APPS = [
         "category": "utilities",
         "tintColor": "#3B82F6",
         "iconURL": "https://raw.githubusercontent.com/laincat/AltStore/main/icons/Swipt-1024.png",
-        "prereleaseAsStable": True,
         "description": (
             "用 JavaScript swiplet 自动化操作这台 iPhone 或 iPad。"
             "上游只提供 nightly 预发布构建，版本每日更新，未签名，需自行签名安装。\n\n"
@@ -873,19 +836,23 @@ def probe_ipa(url, api_url=None):
     return probe_ipa_metadata(source.total(), source.ranged)
 
 
+class InvalidIPA(ValueError):
+    """A completed probe conclusively disproved the expected package."""
+
+
 def probe_ipa_metadata(total, ranged):
     tail_len = min(200000, total)
     tail = ranged(total - tail_len, total - 1)
     i = tail.rfind(b"PK\x05\x06")
     if i < 0 or i + 22 > len(tail):
-        raise RuntimeError("未找到 zip 中央目录（EOCD）")
+        raise InvalidIPA("未找到 zip 中央目录（EOCD）")
     disk, cd_disk, disk_entries, entries = struct.unpack_from("<HHHH", tail, i + 4)
     comment_len = struct.unpack_from("<H", tail, i + 20)[0]
     if disk or cd_disk or disk_entries != entries or entries == 65535 or i + 22 + comment_len != len(tail):
-        raise ValueError("Unsupported or malformed ZIP directory")
+        raise InvalidIPA("Unsupported or malformed ZIP directory")
     cd_size, cd_off = struct.unpack_from("<II", tail, i + 12)
     if not (0 < cd_size <= MAX_RESPONSE and cd_off + cd_size <= total - tail_len + i):
-        raise ValueError("Invalid central directory bounds")
+        raise InvalidIPA("Invalid central directory bounds")
     cd = ranged(cd_off, cd_off + cd_size - 1)
 
     p, n, info = 0, len(cd), None
@@ -899,32 +866,35 @@ def probe_ipa_metadata(total, ranged):
         cml = struct.unpack_from("<H", cd, p + 32)[0]
         lofs = struct.unpack_from("<I", cd, p + 42)[0]
         if p + 46 + fnl + exl + cml > n:
-            raise ValueError("Truncated ZIP directory entry")
+            raise InvalidIPA("Truncated ZIP directory entry")
         name = cd[p + 46:p + 46 + fnl].decode("utf-8", "replace")
         is_main = (name.startswith("Payload/") and name.endswith(".app/Info.plist")
                    and name.count("/") == 2 and "Watch" not in name)
         if is_main:
             if flags & 1 or not (0 < csize <= MAX_PLIST and 0 < usize <= MAX_PLIST) or lofs + 30 > cd_off:
-                raise ValueError("Invalid Info.plist ZIP entry")
+                raise InvalidIPA("Invalid Info.plist ZIP entry")
             lh = ranged(lofs, lofs + 29)
             if lh[:4] != b"PK\x03\x04" or struct.unpack_from("<H", lh, 8)[0] != method:
-                raise ValueError("Invalid local ZIP header")
+                raise InvalidIPA("Invalid local ZIP header")
             lf, le = struct.unpack_from("<HH", lh, 26)
             d0 = lofs + 30 + lf + le
             if d0 + csize > cd_off:
-                raise ValueError("Info.plist exceeds archive bounds")
+                raise InvalidIPA("Info.plist exceeds archive bounds")
             comp = ranged(d0, d0 + csize - 1)
             raw = inflate_plist(comp, method, usize)
             if zlib.crc32(raw) & 0xffffffff != crc:
-                raise ValueError("Info.plist CRC mismatch")
-            pl = plistlib.loads(raw)
+                raise InvalidIPA("Info.plist CRC mismatch")
+            try:
+                pl = plistlib.loads(raw)
+            except (ValueError, plistlib.InvalidFileException) as exc:
+                raise InvalidIPA("Invalid Info.plist") from exc
             if not isinstance(pl, dict) or any(not isinstance(pl.get(k), str) or not pl[k].strip() for k in
                     ("CFBundleIdentifier", "CFBundleShortVersionString", "CFBundleVersion", "MinimumOSVersion")):
-                raise ValueError("Info.plist lacks required string fields")
+                raise InvalidIPA("Info.plist lacks required string fields")
             platforms = pl.get("CFBundleSupportedPlatforms") or []
             platform = pl.get("DTPlatformName")
             if (platforms and "iPhoneOS" not in platforms) or (platform and platform != "iphoneos"):
-                raise ValueError("IPA targets a platform other than iOS")
+                raise InvalidIPA("IPA targets a platform other than iOS")
             info = {
                 "bundleIdentifier": pl.get("CFBundleIdentifier"),
                 "version": pl.get("CFBundleShortVersionString"),
@@ -936,7 +906,7 @@ def probe_ipa_metadata(total, ranged):
             break
         p += 46 + fnl + exl + cml
     if not info:
-        raise RuntimeError("IPA 内未找到主 App 的 Info.plist")
+        raise InvalidIPA("IPA 内未找到主 App 的 Info.plist")
     return info
 
 
@@ -1009,7 +979,7 @@ def normalize_cached(r):
         "body": r.get("body", ""),
         "assets": [{"name": i["name"], "size": i["size"],
                     "browser_download_url": i["url"],
-                    **{k: i.get(k) for k in ("id", "updated_at", "digest", "state")}} for i in r["ipas"]],
+                    **{k: i.get(k) for k in ("id", "created_at", "updated_at", "digest", "state")}} for i in r["ipas"]],
     }
 
 
@@ -1019,17 +989,25 @@ def avplay_releases(homepage):
     date = re.search(r'更新时间\s*[:：]\s*(\d{4}-\d{2}-\d{2})', page)
     if not version or not date:
         raise ValueError('AvPlay release metadata missing')
-    tag = 'v' + version[1]
-    name = 'AvPlay-' + version[1] + '.ipa'
-    url = 'https://dl.javrocket.top/' + tag + '/' + name
-    if url not in re.findall(r'''href=["']([^"']+)["']''', page):
+    version, day = version[1], date[1]
+    tag = 'v' + version
+    name = f'AvPlay-{version}.ipa'
+    url_pattern = re.compile(r'https://dl\.javrocket\.top/' + re.escape(tag)
+                             + r'/(?:(\d{1,20})/)?' + re.escape(name))
+    urls = [match for url in re.findall(r"href=[\"']([^\"']+)[\"']", page, re.I)
+            if (match := url_pattern.fullmatch(url))]
+    if not urls:
         raise ValueError('AvPlay iOS download missing')
-    published = datetime.date.fromisoformat(date[1]).isoformat() + 'T00:00:00Z'
+    selected = max(urls, key=lambda match: int(match[1] or '0'))
+    asset = {'name': name, 'browser_download_url': selected[0], 'expectedVersion': version}
+    if selected[1]:
+        asset['expectedBuild'] = selected[1]
+    published = datetime.date.fromisoformat(day).isoformat() + 'T00:00:00Z'
     return [{'tag_name': tag, 'published_at': published, 'body': '', 'source': homepage,
-             'assets': [{'name': name, 'browser_download_url': url}]}]
+             'assets': [asset]}]
 
 
-def one_releases(cfg):
+def one_releases(cfg, failures=None):
     source_url = cfg['altSourceURL']
     origin = source_url.rsplit('/', 1)[0]
     source = json.loads(fetch(source_url)[0])
@@ -1045,27 +1023,108 @@ def one_releases(cfg):
         url = f'{origin}/releases/{tag}/{name}'
         if version['downloadURL'] != url:
             raise ValueError('One download must use the versioned first-party URL')
-        ipa = fetch(url)[0]
-        size = len(ipa)
-        if size != version['size'] or hashlib.sha256(ipa).hexdigest() != version['sha256']:
-            raise ValueError('One IPA does not match the published checksum or size')
-        info = probe_ipa_metadata(size, lambda start, end: ipa[start:end + 1])
-        if (info['bundleIdentifier'], info['version'], info['buildVersion']) != (
-                cfg['bundleIdentifier'], release, build):
-            raise ValueError('One IPA metadata does not match the published version')
+        try:
+            ipa = fetch(url)[0]
+            size = len(ipa)
+            if size != version['size'] or hashlib.sha256(ipa).hexdigest() != version['sha256']:
+                raise InvalidIPA('One IPA does not match the published checksum or size')
+            info = probe_ipa_metadata(size, lambda start, end: ipa[start:end + 1])
+            if (info['bundleIdentifier'], info['version'], info['buildVersion']) != (
+                    cfg['bundleIdentifier'], release, build):
+                raise InvalidIPA('One IPA metadata does not match the published version')
+        except Exception as exc:  # noqa: BLE001
+            if failures is None:
+                raise
+            failures[url] = exc
+            print(f"   ! {url}: {exc!r}", file=sys.stderr)
+            continue
         releases.append({'tag_name': f'v{tag}', 'published_at': version['date'],
                          'body': version.get('localizedDescription'), 'source': source_url,
                          'assets': [{'name': name, 'browser_download_url': url, 'size': size,
-                                     'verifiedMetadata': info}]})
+                                     'verifiedMetadata': info, 'digest': 'sha256:' + version['sha256']}]})
     return releases
 
+
+
+def verify_catalog_ipa(url, expected_size, digest, reprobe):
+    identity = {"size": expected_size, "digest": digest}
+    cache = _load("probes.json", {})
+    cached = cache.get(url, {})
+    if not reprobe and cached.get("externalIdentity") == identity:
+        return {key: value for key, value in cached.items() if key != "externalIdentity"}
+    if type(expected_size) is not int or not (0 < expected_size <= 128 * 1024 * 1024):
+        raise InvalidIPA("Unreasonable size for AltStore IPA")
+    with tempfile.TemporaryFile() as archive:
+        with open_url(urllib.request.Request(url, headers=UA)) as response:
+            observed = 0
+            sha = hashlib.sha256()
+            while block := response.read(1024 * 1024):
+                observed += len(block)
+                if observed > expected_size:
+                    raise InvalidIPA("AltStore IPA exceeds expected size")
+                archive.write(block)
+                sha.update(block)
+        if observed != expected_size or sha.hexdigest() != digest:
+            raise InvalidIPA("AltStore IPA size or checksum mismatch")
+
+        def read_range(start, end):
+            archive.seek(start)
+            return archive.read(end - start + 1)
+
+        metadata = probe_ipa_metadata(observed, read_range)
+    cache[url] = dict(metadata, externalIdentity=identity)
+    _save("probes.json", cache)
+    return metadata
+
+
+def altstore_releases(cfg, per_app, reprobe, failures=None):
+    source = cfg["altSourceURL"]
+    data = json.loads(fetch(source)[0])
+    app, = (a for a in data["apps"] if a.get("bundleIdentifier") == cfg["bundleIdentifier"])
+    releases = []
+    floor = None
+    for version in sorted(app["versions"], key=lambda v: version_key(v.get("version")) or (), reverse=True):
+        label = version.get("version", "")
+        minimum = version.get("minOSVersion", "")
+        digest = version.get("sha256", "")
+        if not (re.fullmatch(r"[0-9]+(?:\.[0-9]+){1,2}", label)
+                and re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,2}", minimum)
+                and re.fullmatch(r"[a-f0-9]{64}", digest)):
+            continue
+        if floor is not None and len(releases) >= per_app and numeric_key(minimum) >= floor:
+            continue
+        url = f"https://cdn.altstore.io/file/altstore/apps/altstore/{label.replace('.', '_')}.ipa"
+        if version.get("downloadURL") != url:
+            continue
+        try:
+            info = verify_catalog_ipa(url, version.get("size"), digest, reprobe)
+            if (info["bundleIdentifier"], info["version"], info["minOSVersion"]) != (cfg["bundleIdentifier"], label, minimum):
+                raise InvalidIPA("AltStore public feed does not match the IPA")
+        except Exception as exc:  # noqa: BLE001
+            if failures is not None:
+                failures[url] = exc
+            print(f"   ! {url}: {exc!r}", file=sys.stderr)
+            continue
+        floor = min(floor, numeric_key(minimum)) if floor is not None else numeric_key(minimum)
+        releases.append({"tag_name": f"v{label}", "published_at": version["date"], "source": source,
+                         "body": version.get("localizedDescription"),
+                         "assets": [{"name": url.rsplit("/", 1)[-1], "browser_download_url": url,
+                                     "digest": f"sha256:{digest}", "verifiedMetadata": info}]})
+    return releases
 
 def get_releases(repo, refresh=False):
     cache = _load("releases.json", {})
     if not refresh and repo in cache and cache[repo]:
         return [normalize_cached(x) for x in cache[repo]]
-    page_size = 100 if any(cfg["repo"] == repo for cfg in UPSTREAM_APPS) else 20
+    page_size = 100 if any(cfg["repo"] == repo for cfg in UPSTREAM_APPS) else 30
     rels = gh_json(f"https://api.github.com/repos/{repo}/releases?per_page={page_size}")
+    rolling_tag = next((cfg.get("rollingTag") for cfg in APPS if cfg["repo"] == repo), None)
+    if rolling_tag and not any(r["tag_name"] == rolling_tag for r in rels):
+        try:
+            rels.append(gh_json(f"https://api.github.com/repos/{repo}/releases/tags/{rolling_tag}"))
+        except urllib.error.HTTPError as exc:
+            if not unavailable(exc):
+                raise
     cache[repo] = [{
         "tag": x["tag_name"], "name": x.get("name"), "pre": x.get("prerelease"),
         "draft": x.get("draft"), "date": (x.get("published_at") or "")[:10],
@@ -1073,7 +1132,7 @@ def get_releases(repo, refresh=False):
         "body": (x.get("body") or "")[:2000],
         "ipas": [{"name": a["name"], "size": a["size"],
                   "url": a["browser_download_url"],
-                  **{k: a.get(k) for k in ("id", "updated_at", "digest", "state")}} for a in x.get("assets", [])
+                  **{k: a.get(k) for k in ("id", "created_at", "updated_at", "digest", "state")}} for a in x.get("assets", [])
                  if a["name"].lower().endswith(".ipa")],
     } for x in rels]
     _save("releases.json", cache)
@@ -1111,6 +1170,8 @@ def repo_of(app):
         src = v.get("source") or ""
         if src == 'https://javrocket.top':
             return 'anonymousjav/AvPlayRelease'
+        if src == "https://apps.altstore.io/":
+            return "altstoreio/AltStore"
         if src == 'https://yu9191.pages.dev/altsource.json':
             return 'ios151/One-releases'
         if src.startswith("https://github.com/"):
@@ -1178,33 +1239,58 @@ def make_versions(picks, repo, bundle_id=None, reprobe=False):
                   (repo, release["tag_name"], asset["name"], exc), file=sys.stderr)
             return exc
 
-    out, failed = [], set()
+    out, failed = [], {}
     with ThreadPoolExecutor(max_workers=6) as pool:
         results = list(pool.map(probe, picks))
     for (r, a), m in zip(picks, results):
         if isinstance(m, Exception):
-            if is_transient(m):
-                failed.add(a["browser_download_url"])
+            failed[a["browser_download_url"]] = m
+            continue
+        if not re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,2}", m["minOSVersion"]):
+            failed[a["browser_download_url"]] = InvalidIPA("Invalid minimum iOS version")
+            print("   ! %s %s 最低系统字段无效" % (repo, a["name"]), file=sys.stderr)
+            continue
+        if any(a.get(key, m[field]) != m[field] for key, field in (
+                ("expectedVersion", "version"), ("expectedBuild", "buildVersion"))):
+            failed[a["browser_download_url"]] = InvalidIPA("Version or build mismatch")
+            print("   ! %s %s 包内版本或构建号与官方下载地址不一致" % (repo, a["name"]), file=sys.stderr)
             continue
         if bundle_id is None:
             bundle_id = m["bundleIdentifier"]
         elif m["bundleIdentifier"] != bundle_id:
+            failed[a["browser_download_url"]] = InvalidIPA("Bundle ID mismatch")
             print("   ! %s %s %s bundleId 不一致，已丢弃" %
                   (repo, r["tag_name"], a["name"]), file=sys.stderr)
             continue
+        initial = r["published_at"]
+        uploaded = a.get("created_at") or a.get("updated_at")
+        effective = max(initial, uploaded or initial)
+        tag = r["tag_name"]
+        prerelease = bool(r.get("prerelease") or re.search(
+            r"(?:^|[-_.])(?:pre-release|nightly|beta|alpha|preview|rc)(?=$|[-_.0-9])", tag, re.I
+        ) or re.search(r"(?:^|[-_.0-9])(?:nightly|alpha|beta|preview|rc|b)(?=$|[-_.0-9])",
+                          m["version"].partition("+")[0], re.I))
         version = {
             "version": m["version"],
-            "date": r["published_at"][:10],
-            "publishedAt": r["published_at"],
+            "date": effective[:10],
+            "publishedAt": effective,
+            "releasePublishedAt": initial,
+            "prerelease": prerelease,
             "buildVersion": m["buildVersion"],
             "buildNumber": m["buildVersion"],
-            "localizedDescription": notes_for(r),
+            "localizedDescription": notes_for(dict(r, prerelease=prerelease, published_at=effective)),
             "downloadURL": a["browser_download_url"],
             "size": m["size"],
             "minOSVersion": m["minOSVersion"],
             "releaseTag": r["tag_name"],
             "source": r.get('source') or "https://github.com/%s/releases/tag/%s" % (repo, r["tag_name"]),
         }
+        if uploaded:
+            version["assetUploadedAt"] = uploaded
+        if (asset_id := a.get("id")) is not None:
+            version["assetID"] = str(asset_id)
+        if re.fullmatch(r"sha256:[a-f0-9]{64}", a.get("digest") or ""):
+            version["assetDigest"] = a["digest"]
         if date := explicit_build_date(r, a):
             version["buildDate"] = date
         out.append(version)
@@ -1212,7 +1298,9 @@ def make_versions(picks, repo, bundle_id=None, reprobe=False):
 
 
 def release_identity(v):
-    return tuple(v.get(k) for k in ("version", "buildVersion", "downloadURL", "releaseTag", "date"))
+    return v.get("assetDigest") or tuple(v.get(k) for k in (
+        "version", "buildVersion", "downloadURL", "releaseTag", "size"
+    ))
 
 
 CALENDAR = r"(20\d{2})[-.]?(\d{2})[-.]?(\d{2})"
@@ -1254,7 +1342,7 @@ def explicit_build_date(release, asset):
     # 只取上游明标构建日期的字段，或明确标注日期的 nightly 标签、附件名。
     declared = re.search(r"^\s*(?:[-*] )?(?:Build Date|Built at \(UTC date\)):\s*`?"
                          + CALENDAR + r"(?!\d)", release.get("body") or "", re.I | re.M)
-    named = re.search(r"(?:^|[-_.])nightly[-_.]" + CALENDAR + r"(?!\d)", asset["name"], re.I)
+    named = re.search(r"(?:^|[-_.])(?:nightly|pre)[-_.]" + CALENDAR + r"(?!\d)", asset["name"], re.I)
     tagged = re.fullmatch(r"nightly[-_.]" + CALENDAR, release.get("tag_name") or "", re.I)
     return calendar_date(declared) or calendar_date(named) or calendar_date(tagged)
 
@@ -1350,20 +1438,83 @@ def prefer_previous(versions, previous):
 
 def collect(rels, cfg):
     """Gather eligible IPA assets without applying the output's history limit."""
-    stable, beta = [], []
-    for r in sorted(rels, key=lambda r: r.get("published_at") or "", reverse=True):
-        if r.get("draft") or not r.get("published_at"):
-            continue
-        track = stable
-        if r.get("prerelease") and not cfg.get("prereleaseAsStable"):
-            if not cfg.get("nightly"):
-                continue
-            track = beta
-        track.extend((r, a) for a in r.get("assets", [])
-                     if a.get("state") in (None, "uploaded") and a.get("browser_download_url")
-                     and a["name"].lower().endswith(".ipa") and cfg["asset"](a["name"]))
-    return stable, beta
+    return [(r, a) for r in sorted(rels, key=lambda r: r.get("published_at") or "", reverse=True)
+            if not r.get("draft") and r.get("published_at")
+            for a in r.get("assets", [])
+            if a.get("state") in (None, "uploaded") and a.get("browser_download_url")
+            and a["name"].lower().endswith(".ipa") and cfg["asset"](a["name"])]
 
+
+def ranked_versions(versions, previous):
+    # Prefer an already-published URL when multiple assets contain identical bytes.
+    known_urls = {v["downloadURL"] for v in previous}
+    ordered = sorted(versions, key=lambda v: v["downloadURL"] not in known_urls)
+    known_content = {v["assetDigest"]: v for v in previous if v.get("assetDigest")}
+    unique = {}
+    for v in ordered:
+        key = release_identity(v)
+        prior = known_content.get(key)
+        if prior and prior.get("assetUploadedAt") and (
+                v.get("assetUploadedAt"), v.get("date")) != (prior["assetUploadedAt"], prior["date"]):
+            v = dict(v, assetUploadedAt=prior["assetUploadedAt"], date=prior["date"],
+                     publishedAt=prior["publishedAt"])
+        unique.setdefault(key, v)
+    # A new digest and upload timestamp distinguish a real rebuild from edited release notes.
+    ordered = sorted(unique.values(), key=lambda v: v.get("assetUploadedAt", ""), reverse=True)
+    ranked = sort_versions(prefer_previous(ordered, previous))
+    rebuild_groups = {}
+    for index, v in enumerate(ranked):
+        if v.get("assetDigest") and v.get("assetUploadedAt"):
+            rebuild_groups.setdefault((v["version"], v["buildVersion"]), []).append(index)
+    for indexes in rebuild_groups.values():
+        if len(indexes) < 2:
+            continue
+        tied = [ranked[i] for i in indexes]
+        dates = [build_date(v) for v in tied]
+        if any(dates) and not all(dates):
+            continue  # upload time alone cannot outrank an explicit build date
+        tied.sort(key=lambda v: (build_date(v), v["assetUploadedAt"]), reverse=True)
+        for index, version in zip(indexes, tied):
+            ranked[index] = version
+    return ranked
+
+
+def unavailable(error):
+    return isinstance(error, InvalidIPA) or (isinstance(error, urllib.error.HTTPError) and error.code in (404, 410))
+
+
+
+def restore_previous(previous, current, failed, bundle_id):
+    """Carry a verified incumbent/compatibility package only if still plausible."""
+    urls = {v["downloadURL"] for v in current}
+    digests = {v["assetDigest"] for v in current if v.get("assetDigest")}
+    preview_ids = {release_identity(v) for c in previous.get("releaseChannels", [])
+                   if c["track"] != "stable" for v in c["releases"]}
+    restored = []
+    for prior in previous.get("versions", []):
+        url = prior["downloadURL"]
+        if url in urls or prior.get("assetDigest") in digests or unavailable(failed.get(url)):
+            continue
+        if not re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,2}", prior["minOSVersion"]):
+            continue
+        floor = numeric_key(prior["minOSVersion"])
+        compatible = [v for v in (*current, *restored) if numeric_key(v["minOSVersion"]) <= floor]
+        comparison = ranked_versions([*compatible, prior], previous["versions"])
+        if comparison[0]["downloadURL"] != url:
+            continue
+        if url not in failed:
+            try:
+                info = probe_cached(url)
+                if (info["bundleIdentifier"], info["version"], info["buildVersion"], info["minOSVersion"]) != (
+                        bundle_id, prior["version"], prior["buildVersion"], prior["minOSVersion"]):
+                    failed[url] = InvalidIPA("Previously published URL now serves a different package")
+                    continue
+            except Exception as exc:  # noqa: BLE001
+                failed[url] = exc
+                if unavailable(exc):
+                    continue
+        restored.append(dict(prior, prerelease=prior.get("prerelease", release_identity(prior) in preview_ids)))
+    return restored
 
 def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
     apps, carried = [], []
@@ -1371,16 +1522,33 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
     for cfg in APPS:
         repo = cfg["repo"]
         previous = prev.get(repo) or prev.get(cfg.get("previousRepo")) or {}
+        known_unavailable = previous.get("downloadUnavailable") or cfg.get("downloadUnavailable")
+        official_failures = {}
         try:
-            if cfg.get('altSourceURL'):
-                rels = one_releases(cfg)
+            if cfg.get("altSourceURL") == "https://apps.altstore.io/":
+                try:
+                    rels = altstore_releases(cfg, per_app, reprobe, official_failures)
+                except Exception as exc:  # noqa: BLE001
+                    print(f"   ! AltStore 官方订阅暂不可读：{exc!r}", file=sys.stderr)
+                    rels = []
+                if not rels:
+                    rels = get_releases(repo, refresh)
+            elif cfg.get('altSourceURL'):
+                rels = one_releases(cfg, official_failures)
             elif cfg.get('homepage'):
                 rels = avplay_releases(cfg['homepage'])
             else:
-                rels = get_releases(repo, refresh)
+                rels = get_releases(repo, refresh or bool(known_unavailable))
         except Exception as e:  # noqa: BLE001
             # 抓不到 Release（限流/断网）时绝不丢应用：沿用上一次生成的条目
             if previous:
+                url = previous.get("downloadURL")
+                if isinstance(official_failures.get(url), InvalidIPA):
+                    raise ValueError(f"{cfg['name']} ({repo}): {url}: {official_failures[url]}; no verified replacement") from e
+                status = known_unavailable
+                if status:
+                    previous = dict(previous, downloadUnavailable=status,
+                                    localizedDescription=f"{status}\n\n{cfg['description']}")
                 apps.append(previous)
                 carried.append(cfg["name"])
                 print("  ↺ %-9s 抓取失败（%s），沿用上一次的数据" % (cfg["name"], type(e).__name__))
@@ -1388,76 +1556,62 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
                 print("  ✗ %-9s 抓取失败且无历史数据，跳过：%r" % (cfg["name"], e), file=sys.stderr)
             continue
 
-        previous_tracks = {c["track"]: c["releases"] for c in previous.get("releaseChannels", [])}
-        previous_stable = previous_tracks.get("stable", [])
-        stable_pick, beta_pick = collect(rels, cfg)
-        if not stable_pick:
-            if previous:
-                apps.append(previous)
-                carried.append(cfg["name"])
-                print("  ↺ %-9s 没有可用 IPA，沿用上一次的数据" % cfg["name"])
-            else:
-                print("!! %s 没有可用的 IPA 资产，已跳过" % repo, file=sys.stderr)
-            continue
-
-        stable_versions, bundle_id, failed = make_versions(
-            stable_pick, repo, bundle_id=cfg.get("bundleIdentifier") or previous.get("bundleIdentifier"),
-            reprobe=reprobe,
+        prior = previous.get("versions", [])
+        picks = [(r, a) for r, a in collect(rels, cfg)
+                 if not unavailable(official_failures.get(a["browser_download_url"]))]
+        versions, bundle_id, failed = make_versions(
+            picks, repo, bundle_id=cfg.get("bundleIdentifier") or previous.get("bundleIdentifier"),
+            reprobe=reprobe or bool(known_unavailable),
         )
-        # A temporary network failure on the current IPA must not promote an older build.
-        if previous_stable and previous_stable[0]["downloadURL"] in failed:
-            incumbent = previous_stable[0]
-            if sort_versions([incumbent] + stable_versions)[0] is incumbent:
-                apps.append(previous)
-                carried.append(cfg["name"])
-                continue
-        ranked_stable = {}
-        for v in sort_versions(prefer_previous(stable_versions, previous_stable)):
-            ranked_stable.setdefault(v["releaseTag"], v)
-        stable_versions = list(ranked_stable.values())[:per_app]
-        if not stable_versions:
-            if previous:
-                apps.append(previous)
-                carried.append(cfg["name"])
-                print("  ↺ %-9s 探测全部失败，沿用上一次的数据" % cfg["name"])
-            continue
-        latest = stable_versions[0]
+        failed.update(official_failures)
         compat_tag = cfg.get("compatTag")
-        if compat_tag and all(v["releaseTag"] != compat_tag for v in stable_versions):
-            legacy = [ranked_stable[compat_tag]] if compat_tag in ranked_stable else []
-            if not legacy and previous.get("bundleIdentifier") == bundle_id:
-                legacy = [v for v in previous_stable if v.get("releaseTag") == compat_tag]
-            if not legacy:
-                release = next((r for r in rels if r['tag_name'] == compat_tag), None)
-                if release is None:
-                    release = gh_json(f"https://api.github.com/repos/{repo}/releases/tags/{compat_tag}")
-                picks, _ = collect([release], cfg)
-                legacy, _, _ = make_versions(picks, repo, bundle_id, reprobe)
-            if not legacy:
-                raise ValueError(f"Missing compatibility release {repo} {compat_tag}")
-            stable_versions.append(sort_versions(legacy)[0])
+        keep_tags = {compat_tag} if compat_tag else set()
+        history_prefix = f"https://github.com/{repo}/releases/tag/".casefold()
+        if prior:
+            head_floor = numeric_key(prior[0]["minOSVersion"])
+            keep_tags.update(v["releaseTag"] for v in prior[1:]
+                             if v.get("source", "").casefold().startswith(history_prefix)
+                             and v.get("releaseTag") and numeric_key(v["minOSVersion"]) < head_floor)
+        for tag in sorted(keep_tags - {v["releaseTag"] for v in versions}):
+            try:
+                encoded = urllib.parse.quote(tag, safe="")
+                release = gh_json(f"https://api.github.com/repos/{repo}/releases/tags/{encoded}")
+                compat, _, compat_failed = make_versions(collect([release], cfg), repo, bundle_id, reprobe)
+                failed.update(compat_failed)
+                versions.extend(compat)
+            except Exception as exc:  # noqa: BLE001
+                print("   ! %s %s 兼容版本抓取失败：%r" % (repo, tag, exc), file=sys.stderr)
+        restored = ([] if known_unavailable
+                    else restore_previous(previous, versions, failed, bundle_id))
+        if restored:
+            carried.append(cfg["name"])
+            print("  ↺ %s 保留已核验版本：%s" % (cfg["name"], [v["buildVersion"] for v in restored]))
+        ranked = ranked_versions(versions + restored, prior)
+        if not ranked:
+            if prior and isinstance(failed.get(prior[0]["downloadURL"]), InvalidIPA):
+                url = prior[0]["downloadURL"]
+                raise ValueError(f"{cfg['name']} ({repo}): {url}: {failed[url]}; no verified replacement")
+            if previous and prior:
+                status = known_unavailable or "未找到可用的同应用 IPA。当前已记录的下载已失效。"
+                apps.append(dict(previous, downloadUnavailable=status,
+                                 localizedDescription=f"{status}\n\n{cfg['description']}"))
+                carried.append(cfg["name"])
+            print("  ↺ %s 没有可核验的匹配 IPA" % cfg["name"], file=sys.stderr)
+            continue
 
-        channels = [{"track": "stable", "releases": stable_versions}]
-        beta_versions = []
-        if beta_pick:
-            candidates, _, _ = make_versions(beta_pick, repo, bundle_id, reprobe)
-            beta_versions = sort_versions(prefer_previous(candidates, previous_tracks.get("nightly", [])))[:1]
-            if beta_versions:
-                channels.append({"track": "nightly", "releases": beta_versions})
-
-        # 扁平 versions：合并已启用轨道，按同一套构建规则排序、去重。
-        # 给不认 releaseChannels 的客户端用 —— 尤其是 LiveContainer，
-        # 它只读这个数组、只取 [0] 安装，没有开关也没有版本选择器。
-        # 对 SideStore 无副作用：它有 releaseChannels 时压根不读这个数组（源码已核实）。
-        flat_versions, seen_keys = [], set()
-        for v in sort_versions(prefer_previous(stable_versions + beta_versions, previous.get("versions", []))):
-            key = release_identity(v)
-            if key in seen_keys:
-                continue
-            seen_keys.add(key)
-            flat_versions.append(v)
-        is_beta_head = bool(beta_versions) and flat_versions and \
-            release_identity(flat_versions[0]) in {release_identity(v) for v in beta_versions}
+        flat_versions = ranked[:per_app]
+        min_os = numeric_key(flat_versions[-1]["minOSVersion"])
+        for version in ranked[per_app:]:
+            floor = numeric_key(version["minOSVersion"])
+            if floor < min_os or (compat_tag == version["releaseTag"]
+                                 and not any(v["releaseTag"] == compat_tag for v in flat_versions)):
+                flat_versions.append(version)
+                min_os = min(min_os, floor)
+        latest = flat_versions[0]
+        # The stable track is the client's default route. Preview status is carried by
+        # the release and notes; Beta on and off resolve to the same compatible list.
+        channels = [{"track": "stable", "releases": flat_versions}]
+        is_beta_head = latest["prerelease"]
 
         icon = (cfg.get("iconURL")
                 or ("https://raw.githubusercontent.com/%s/%s/%s" % (repo, latest["releaseTag"], cfg["icon"])
@@ -1501,9 +1655,9 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
             app["installNotesSource"] = cfg["installNotesSource"]
 
         apps.append(app)
-        btag = ("；nightly %s" % beta_versions[0]["version"]) if beta_versions else "；无测试版"
-        print("  ✓ %-10s %-24s stable %-8s minOS %-5s%s"
-              % (cfg["name"], bundle_id, latest["version"], latest["minOSVersion"], btag))
+        print("  ✓ %-10s %-24s %s (%s) minOS %s%s"
+              % (cfg["name"], bundle_id, latest["version"], latest["buildVersion"],
+                 latest["minOSVersion"], " 预发布" if is_beta_head else ""))
         print("      扁平 versions（LiveContainer 只认这个，取第 1 条）：%s%s"
               % ([v["version"] for v in flat_versions],
                  "  ← 首条是测试版，会打 BETA 角标" if is_beta_head else ""))
@@ -1540,7 +1694,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     here = os.path.dirname(os.path.abspath(__file__))
     ap.add_argument("--out", default=os.path.join(here, "..", "apps.json"))
-    ap.add_argument("--versions", type=int, default=1, help="稳定版轨道保留几个版本（默认 1）")
+    ap.add_argument("--versions", type=int, default=1, help="默认保留几个最新版本（另保留低系统兼容版）")
     ap.add_argument("--refresh", action="store_true",
                     help="忽略 cache/ 里的 Release 列表，重新调 GitHub API 抓取")
     ap.add_argument("--reprobe", action="store_true",
