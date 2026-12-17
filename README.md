@@ -1,6 +1,6 @@
 # Laincat 工具箱 — SideStore / AltStore / LiveContainer 源文件
 
-自用的 iOS 侧载源（源名称 **Laincat 工具箱**，图标是 [@laincat](https://github.com/laincat) 的 GitHub 头像）：收录 88 个 iOS 应用，**自动跟随上游 GitHub Release 更新**。
+自用的 iOS 侧载源（源名称 **Laincat 工具箱**，图标是 [@laincat](https://github.com/laincat) 的 GitHub 头像）：收录 89 个 iOS 应用，**自动跟随上游 GitHub Release 更新**。
 
 三个客户端都能用：**SideStore / AltStore / LiveContainer**。
 
@@ -66,6 +66,7 @@
 | DolphiniOS | `me.oatmealdome.DolphiniOS-njb-patreon-beta` | 5.0.0b6 | iOS 14.0+ | 预发布 | [OatmealDome/dolphin-ios](https://github.com/OatmealDome/dolphin-ios) |
 | DukeX | `com.mafty.dukex` | 1.0.2 | iOS 16.0+ | 正式 | [MaftyManicEMU/DukeX](https://github.com/MaftyManicEMU/DukeX) |
 | EhPanda | `app.ehpanda` | 3.1.0 | iOS 27.0+ | 正式 | [EhPanda-Team/EhPanda](https://github.com/EhPanda-Team/EhPanda) |
+| Erosion-CN | `com.jbdotparty.Erosion` | 1.0.11 | iOS 26.0+ | 正式 | [Kianuni/Erosion-CN](https://github.com/Kianuni/Erosion-CN) |
 | Fathom | `app.fathom.emulator` | 1.0.0 | iOS 18.0+ | 正式 | [Leviidev/Fathom](https://github.com/Leviidev/Fathom) |
 | Feather | `thewonderofyou.Feather` | 2.10.0 | iOS 16.0+ | 正式 | [claration/feather](https://github.com/claration/feather) |
 | GestaltEdit | `me.ssus.gestaltedit` | 2.3.1 | iOS 26.0+ | 正式 | [frs0n/GestaltEdit](https://github.com/frs0n/GestaltEdit) |

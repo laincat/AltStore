@@ -5,7 +5,9 @@
   asset        —— 从该 repo 的 Release 资产名归纳，数字段通配以跟随版本更新
   iconURL      —— 上游仓库自有图标；无合格图标时回退到 owner 头像（build_source 默认）
   screenshots  —— 上游仓库自有截图，逐条实测 200 后才写入；拿不到就不填
-  installNotes —— 从上游 README 逐条核对的签名/JIT/Bundle ID 约束，附证据链接
+  installNotes —— 从上游公开资料核对的签名/JIT/Bundle ID 约束，附证据链接
+  appPermissions —— 已核实的权限声明；默认空
+  releaseNotes —— 可选的本地版本说明，替代上游正文展示
 """
 import re
 
@@ -177,6 +179,27 @@ UPSTREAM_APPS = [
             'An x86-64 PC emulator for iOS. Fathom runs x86-64 Linux programs on an iPhone or iPad by'
             "\n\n上游项目：https://github.com/Leviidev/Fathom"
             "\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。"
+        ),
+    },
+    {
+        "bundleIdentifier": 'com.jbdotparty.Erosion',
+        "repo": 'Kianuni/Erosion-CN',
+        "asset": lambda n: re.fullmatch(r'Erosion_v[0-9]+\.[0-9]+\.[0-9]+_Bilingual\.ipa', n) is not None,
+        "name": 'Erosion-CN',
+        "developerName": 'Kianuni',
+        "subtitle": 'iOS / iPadOS 系统配置工具 · 中英双语',
+        "category": 'utilities',
+        "tintColor": '#CF7D46',
+        "iconURL": 'https://raw.githubusercontent.com/Kianuni/Erosion-CN/main/PreviewIcon.png',
+        "appPermissions": {"entitlements": ['com.apple.security.application-groups'], "privacy": {}},
+        "installNotes": '作者声明签名需保留 App Groups 权限。',
+        "installNotesSource": 'https://github.com/Kianuni/Erosion-CN/releases',
+        "releaseNotes": '版本变更见作者发布页。安装门槛和功能支持范围见应用简介。',
+        "description": (
+            'Kianuni 维护的中英双语系统配置工具。当前构建最低可安装于 iOS / iPadOS 26.0。'
+            '按作者说明，26.x 仅部分功能可用，27.0 至 27.2.1 及 27.3 beta 1 功能完整，'
+            '27.3 beta 2 起核心配置读写受限。修改系统配置可能导致设备异常或数据丢失，请先备份。'
+            '软件无法为缺少 eSIM 硬件的设备增加 eSIM 支持。'
         ),
     },
     {

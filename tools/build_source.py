@@ -1120,7 +1120,8 @@ def get_releases(repo, refresh=False):
     cache = _load("releases.json", {})
     if not refresh and repo in cache and cache[repo]:
         return [normalize_cached(x) for x in cache[repo]]
-    page_size = 100 if any(cfg["repo"] == repo for cfg in UPSTREAM_APPS) else 30
+    upstream = next((cfg for cfg in UPSTREAM_APPS if cfg["repo"] == repo), {})
+    page_size = 100 if upstream else 30
     rels = gh_json(f"https://api.github.com/repos/{repo}/releases?per_page={page_size}")
     rolling_tag = next((cfg.get("rollingTag") for cfg in APPS if cfg["repo"] == repo), None)
     if rolling_tag and not any(r["tag_name"] == rolling_tag for r in rels):
@@ -1133,7 +1134,7 @@ def get_releases(repo, refresh=False):
         "tag": x["tag_name"], "name": x.get("name"), "pre": x.get("prerelease"),
         "draft": x.get("draft"), "date": (x.get("published_at") or "")[:10],
         "published_at": x.get("published_at"),
-        "body": (x.get("body") or "")[:2000],
+        "body": cached_release_body(x, upstream),
         "ipas": [{"name": a["name"], "size": a["size"],
                   "url": a["browser_download_url"],
                   **{k: a.get(k) for k in ("id", "created_at", "updated_at", "digest", "state")}} for a in x.get("assets", [])
@@ -1228,7 +1229,7 @@ def notes_for(r):
     return head + ("\n\n" + notes if notes else "")
 
 
-def make_versions(picks, repo, bundle_id=None, reprobe=False):
+def make_versions(picks, repo, bundle_id=None, reprobe=False, release_notes=None):
     """Probe all matching assets before selecting versions from the expected bundle."""
     def probe(pick):
         release, asset = pick
@@ -1282,7 +1283,10 @@ def make_versions(picks, repo, bundle_id=None, reprobe=False):
             "prerelease": prerelease,
             "buildVersion": m["buildVersion"],
             "buildNumber": m["buildVersion"],
-            "localizedDescription": notes_for(dict(r, prerelease=prerelease, published_at=effective)),
+            "localizedDescription": notes_for(dict(
+                r, prerelease=prerelease, published_at=effective,
+                body=r.get("body") if release_notes is None else release_notes,
+            )),
             "downloadURL": a["browser_download_url"],
             "size": m["size"],
             "minOSVersion": m["minOSVersion"],
@@ -1342,13 +1346,24 @@ def embedded_build_date(text):
     )
 
 
+def declared_build_date(release):
+    return calendar_date(re.search(r"^\s*(?:[-*] )?(?:Build Date|Built at \(UTC date\)):\s*`?"
+                                   + CALENDAR + r"(?!\d)", release.get("body") or "", re.I | re.M))
+
+
+def cached_release_body(release, cfg):
+    if "releaseNotes" not in cfg:
+        return (release.get("body") or "")[:2000]
+    # 本地版本说明不引用上游正文，缓存只需保留选版使用的明确构建日期。
+    date = declared_build_date(release)
+    return f"Build Date: {date}" if date else ""
+
+
 def explicit_build_date(release, asset):
     # 只取上游明标构建日期的字段，或明确标注日期的 nightly 标签、附件名。
-    declared = re.search(r"^\s*(?:[-*] )?(?:Build Date|Built at \(UTC date\)):\s*`?"
-                         + CALENDAR + r"(?!\d)", release.get("body") or "", re.I | re.M)
     named = re.search(r"(?:^|[-_.])(?:nightly|pre)[-_.]" + CALENDAR + r"(?!\d)", asset["name"], re.I)
     tagged = re.fullmatch(r"nightly[-_.]" + CALENDAR, release.get("tag_name") or "", re.I)
-    return calendar_date(declared) or calendar_date(named) or calendar_date(tagged)
+    return declared_build_date(release) or calendar_date(named) or calendar_date(tagged)
 
 
 def build_date(v):
@@ -1567,7 +1582,7 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
                  if not unavailable(official_failures.get(a["browser_download_url"]))]
         versions, bundle_id, failed = make_versions(
             picks, repo, bundle_id=cfg.get("bundleIdentifier") or previous.get("bundleIdentifier"),
-            reprobe=reprobe or bool(known_unavailable),
+            reprobe=reprobe or bool(known_unavailable), release_notes=cfg.get("releaseNotes"),
         )
         failed.update(official_failures)
         compat_tag = cfg.get("compatTag")
@@ -1582,7 +1597,9 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
             try:
                 encoded = urllib.parse.quote(tag, safe="")
                 release = gh_json(f"https://api.github.com/repos/{repo}/releases/tags/{encoded}")
-                compat, _, compat_failed = make_versions(collect([release], cfg), repo, bundle_id, reprobe)
+                compat, _, compat_failed = make_versions(
+                    collect([release], cfg), repo, bundle_id, reprobe, release_notes=cfg.get("releaseNotes"),
+                )
                 failed.update(compat_failed)
                 versions.extend(compat)
             except Exception as exc:  # noqa: BLE001
@@ -1635,7 +1652,7 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
             "iconURL": icon,
             "tintColor": cfg["tintColor"],
             "category": cfg["category"],
-            "appPermissions": {"entitlements": [], "privacy": {}},
+            "appPermissions": cfg.get("appPermissions", {"entitlements": [], "privacy": {}}),
             # v2 源格式：稳定 / 测试双轨道（SideStore 读这里）
             "releaseChannels": channels,
             # LiveContainer 等只读扁平列表的客户端走这里；

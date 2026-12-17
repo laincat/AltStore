@@ -63,6 +63,36 @@ class UpstreamAppsTests(unittest.TestCase):
         self.assertFalse(cfg["asset"]("Provenance-tvOS.ipa"))
         self.assertEqual(cfg["bundleIdentifier"], "org.provenance-emu.provenance")
 
+    def test_erosion_cn_uses_official_bilingual_ipa_and_permissions(self):
+        cfg = next(c for c in builder.UPSTREAM_APPS if c["repo"] == "Kianuni/Erosion-CN")
+        filenames = (
+            "Erosion_v1.2.3_Bilingual.ipa", "Erosion_v1.2.3_zh-Hans.ipa",
+            "Erosion_v1.2.3_Bilingual-tvOS.ipa", "Erosion_v1.2.3_Bilingual.zip",
+            "Camlo_v1.2.3_Bilingual.ipa", "Erosion.ipa",
+        )
+        self.assertEqual([name for name in filenames if cfg["asset"](name)], [filenames[0]])
+        permissions = {"entitlements": ["com.apple.security.application-groups"], "privacy": {}}
+        entries = {}
+        for filename in ("apps.json", "apps-other.json", "apps-acg.json", "apps-games.json"):
+            source = json.loads((ROOT / filename).read_text(encoding="utf-8"))
+            entries[filename] = [a for a in source["apps"] if a["bundleIdentifier"] == cfg["bundleIdentifier"]]
+        app, = entries["apps.json"]
+        self.assertEqual(entries["apps-other.json"], [app])
+        self.assertEqual(entries["apps-acg.json"], [])
+        self.assertEqual(entries["apps-games.json"], [])
+        self.assertEqual(app["category"], "utilities")
+        self.assertEqual(app["appPermissions"], permissions)
+        self.assertTrue(app["downloadURL"].startswith("https://github.com/Kianuni/Erosion-CN/releases/download/"))
+        self.assertIn(cfg["releaseNotes"], app["versionDescription"])
+
+    def test_local_release_notes_preserve_build_date_evidence(self):
+        release = {"body": "Upstream notes\nBuild Date: 2026-12-16", "tag_name": "v1.2.3"}
+        asset = {"name": "Example.ipa"}
+        cached = builder.cached_release_body(release, {"releaseNotes": "Local notes"})
+        self.assertEqual(cached, "Build Date: 2026-12-16")
+        self.assertEqual(builder.explicit_build_date(dict(release, body=cached), asset),
+                         builder.explicit_build_date(release, asset))
+
     def test_scenebox_ios_selector_ignores_tvos(self):
         cfg = next(c for c in builder.APPS if c["repo"] == "donbytyqi/scenebox")
         self.assertTrue(cfg["asset"]("SceneBox-1.0.4.ipa"))
