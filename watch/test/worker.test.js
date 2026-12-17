@@ -67,22 +67,23 @@ const run = (status, conclusion, createdMinutesAgo, updatedMinutesAgo = createdM
 });
 
 // Serves the fixed set of endpoints a catalog check touches and records every call.
-function serve({ upstreamTag = "1.0.0", runs = [], commitMinutesAgo, assetMinutesAgo, files = {} } = {}) {
+function serve({ upstreamTag = "1.0.0", runs = [], commitMinutesAgo, assetMinutesAgo, files = {}, assets, extraReleases = [] } = {}) {
   const calls = [];
   globalThis.fetch = async (url, init = {}) => {
     const href = String(url);
     const method = init.method || "GET";
-    calls.push({ href, method, body: init.body });
+    calls.push({ href, method, body: init.body, headers: init.headers });
     if (href.includes("releases/latest/download/apps.json")) return response(files.catalog || CATALOG);
+    if (href === "https://yu9191.pages.dev/altsource.json") return response(files.one);
     if (href.includes("/graphql")) {
       return response({
         data: {
           r0: {
             releases: {
-              nodes: [{
+              nodes: [...extraReleases, {
                 tagName: upstreamTag,
                 isDraft: false,
-                releaseAssets: { nodes: [{ name: "Example.ipa" }] },
+                releaseAssets: { nodes: assets || [{ name: "Example.ipa" }] },
               }],
             },
           },
@@ -125,7 +126,44 @@ test("dispatches when an upstream tag moved", async () => {
   assert.equal(result.reason, "changed");
   assert.equal(dispatches(calls).length, 1);
   assert.equal(JSON.parse(dispatches(calls)[0].body).event_type, "upstream-release");
-  assert.deepEqual(JSON.parse(state.store.get("seen:altstore")), { "acme/example": "1.1.0" });
+  assert.equal(JSON.parse(state.store.get("seen:altstore"))["acme/example"].length, 1);
+});
+
+test("finds unnumbered rolling IPAs and dispatches only once per asset", async () => {
+  const state = kv();
+  const calls = serve({ upstreamTag: "app-pre-release", assets: [{ name: "Example.ipa", digest: "sha256:new" }],
+    extraReleases: [{ tagName: "linux-native-deps", releaseAssets: { nodes: [{ name: "linux.zip" }] } }] });
+  assert.equal((await checkTarget(target, env(state), quiet)).dispatched, true);
+  assert.equal((await checkTarget(target, env(state), quiet)).dispatched, false);
+  assert.equal(dispatches(calls).length, 1);
+});
+
+test("notices same-tag replacement but not edits to release text", async () => {
+  const state = kv();
+  const make = (digest, updatedAt) => [{ name: "Example.ipa", digest, updatedAt }];
+  serve({ assets: make("sha256:old", ago(100)) });
+  assert.equal((await checkTarget(target, env(state), quiet)).dispatched, false);
+  serve({ assets: make("sha256:old", ago(1)) });
+  assert.equal((await checkTarget(target, env(state), quiet)).dispatched, false);
+  serve({ assets: make("sha256:new", ago(0)) });
+  assert.equal((await checkTarget(target, env(state), quiet)).dispatched, true);
+  serve({ assets: [] });
+  assert.equal((await checkTarget(target, env(state), quiet)).dispatched, false);
+  serve({ assets: make("sha256:new", ago(0)) });
+  assert.equal((await checkTarget(target, env(state), quiet)).dispatched, false);
+});
+
+test("does not authenticate the public catalog, its redirect, or the One feed", async () => {
+  const files = { catalog: { apps: [...CATALOG.apps, { bundleIdentifier: "com.ios151.one",
+    versions: [{ source: "https://yu9191.pages.dev/altsource.json", downloadURL: "https://yu9191.pages.dev/old.ipa" }] }] },
+    one: { apps: [{ bundleIdentifier: "com.ios151.one", versions: [{ downloadURL: "https://yu9191.pages.dev/releases/2.3.0-30/One-unsigned.ipa", sha256: "abc" }] }] } };
+  const calls = serve({ files });
+  const result = await checkTarget(target, env(kv()), quiet);
+  assert.equal(result.dispatched, true);
+  assert.ok(calls.some(({ href }) => href.includes("yu9191.pages.dev")));
+  for (const { href, headers } of calls) {
+    if (new URL(href).hostname !== "api.github.com") assert.equal(headers.authorization, undefined);
+  }
 });
 
 test("does not dispatch while a run is genuinely in progress", async () => {

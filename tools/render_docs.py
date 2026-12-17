@@ -88,12 +88,12 @@ def cell(value: str) -> str:
 
 def render_table(apps: list[dict]) -> str:
     rows = [
-        "| 应用 | Bundle ID | 稳定版 | 最低系统 | 测试版 | 上游 |",
+        "| 应用 | Bundle ID | 默认版本 | 最低系统 | 发行状态 | 上游 |",
         "|---|---|---|---|---|---|",
     ]
     for app in sorted(apps, key=lambda a: a["name"].lower()):
         cur = stable(app) or {}
-        nxt = beta(app)
+        status = "下载失效" if app.get("downloadUnavailable") else ("预发布" if cur.get("prerelease") else "正式")
         rows.append(
             "| %s | `%s` | %s | iOS %s+ | %s | %s |"
             % (
@@ -101,7 +101,7 @@ def render_table(apps: list[dict]) -> str:
                 app["bundleIdentifier"],
                 cur.get("version", "—"),
                 cur.get("minOSVersion", "?"),
-                nxt.get("version", "无") if nxt else "无",
+                status,
                 upstream(app),
             )
         )
@@ -123,14 +123,25 @@ def diff_lines(prev: list[dict], cur: list[dict]) -> list[str]:
 
     for bundle, app in after.items():
         old = before.get(bundle)
-        new_version = (stable(app) or {}).get("version") or "?"
+        current = stable(app) or {}
+        new_version = current.get("version") or "?"
         if old is None:
             lines.append("- 新增 **%s** %s" % (app["name"], new_version))
             continue
-        old_version = (stable(old) or {}).get("version") or "?"
+        previous = stable(old) or {}
+        old_version = previous.get("version") or "?"
         if old_version != new_version:
             lines.append("- **%s** %s → %s" % (app["name"], old_version, new_version))
-        elif old.get("name") != app.get("name"):
+        elif previous.get("buildVersion") != current.get("buildVersion"):
+            lines.append("- **%s** %s 构建 %s → %s" % (app["name"], new_version,
+                         previous.get("buildVersion", "?"), current.get("buildVersion", "?")))
+        elif previous.get("assetDigest") and current.get("assetDigest") and previous["assetDigest"] != current["assetDigest"]:
+            lines.append("- **%s** %s 同版本更换安装包" % (app["name"], new_version))
+        elif previous.get("downloadURL") != current.get("downloadURL"):
+            lines.append("- **%s** %s 更新官方下载地址" % (app["name"], new_version))
+        if not old.get("downloadUnavailable") and app.get("downloadUnavailable"):
+            lines.append("- **%s** 原官方下载失效，保留发行记录" % app["name"])
+        if old.get("name") != app.get("name"):
             lines.append("- **%s** 更名为 **%s**" % (old["name"], app["name"]))
 
     for bundle, app in before.items():
@@ -162,7 +173,7 @@ def append_changelog(lines: list[str], stamp: str) -> bool:
 
 
 def app_configs() -> list[dict]:
-    """生成器的应用配置（repo / nightly / prereleaseAsStable）。"""
+    """读取应用和发行资产配置。"""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import build_source
 
@@ -178,32 +189,17 @@ def repo_of(app: dict, configs: list[dict]) -> str | None:
 
 
 def render_nightly_table(apps: list[dict], releases: dict, configs: list[dict]) -> str:
-    rows = ["| 应用 | 稳定版 | 最新预发布 | 结论 |", "|---|---|---|---|"]
+    rows = ["| 应用 | 默认版本（构建） | 最近含匹配 IPA 的预发布标签 | 状态 |", "|---|---|---|---|"]
     for app in sorted(apps, key=lambda a: a["name"].lower()):
-        repo = repo_of(app, configs)
-        cfg = next((c for c in configs if c["repo"] == repo), {})
-        cur = (stable(app) or {}).get("version") or "-"
-        pres = [r for r in (releases.get(repo) or []) if r.get("pre") and not r.get("draft")]
-        pres.sort(key=lambda r: r.get("published_at") or r.get("date") or "", reverse=True)
-        newest = pres[0] if pres else None
-        if newest:
-            when = newest.get("date") or (newest.get("published_at") or "")[:10]
-            col = "%s (%s)" % (newest.get("tag") or "?", when)
-        else:
-            col = "无"
-        if cfg.get("prereleaseAsStable"):
-            note = "以预览版作为稳定版"
-        elif beta(app):
-            note = "收录（nightly 轨道）"
-        elif not newest:
-            note = "无预发布"
-        elif not newest.get("ipas"):
-            note = "不收：该预发布没有 iOS 包"
-        elif not cfg.get("nightly"):
-            note = "不收：未启用 nightly 轨道"
-        else:
-            note = "未收录匹配的测试版 IPA"
-        rows.append("| %s | %s | %s | %s |" % (cell(app["name"]), cur, cell(col), note))
+        cfg = next((c for c in configs if c.get("name") == app["name"] or c.get("previousName") == app["name"]), {})
+        current = stable(app) or {}
+        pres = [r for r in releases.get(cfg.get("repo"), []) if r.get("pre") and not r.get("draft")
+                and any(cfg["asset"](asset["name"]) for asset in r.get("ipas", []))]
+        newest = max(pres, key=lambda r: max([r.get("published_at") or ""] +
+                     [a.get("updated_at") or "" for a in r["ipas"]]), default={})
+        status = "下载失效" if app.get("downloadUnavailable") else ("默认预发布" if current.get("prerelease") else "默认正式版")
+        rows.append("| %s | %s (%s) | %s | %s |" % (cell(app["name"]), current.get("version", "—"),
+                    current.get("buildVersion", "—"), cell(newest.get("tag", "—")), status))
     return chr(10).join(rows)
 
 

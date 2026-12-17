@@ -130,7 +130,6 @@ UPSTREAM_APPS = [
         "repo": 'OatmealDome/dolphin-ios',
         "asset": lambda n: re.match('^Non\\-Jailbroken\\.ipa$', n) is not None,
         # 该 repo 的 release 全部是 prerelease，只能把预发布当稳定轨道。
-        "prereleaseAsStable": True,
         "name": 'DolphiniOS',
         "developerName": 'OatmealDome',
         "subtitle": '影音娱乐 · 上游 OatmealDome',
@@ -233,7 +232,6 @@ UPSTREAM_APPS = [
         "repo": 'kuscholar/iDeck',
         "asset": lambda n: re.match('^iDeck\\-[0-9A-Za-z._+-]+\\.ipa$', n) is not None,
         # 该 repo 的 release 全部是 prerelease，只能把预发布当稳定轨道。
-        "prereleaseAsStable": True,
         "name": 'iDeck',
         "developerName": 'kuscholar',
         "subtitle": '影音娱乐 · 上游 kuscholar',
@@ -661,7 +659,6 @@ UPSTREAM_APPS = [
         "repo": 'xmiguel911x/PSX3IOS',
         "asset": lambda n: re.match('^PSX3IOS\\-beta\\.[0-9A-Za-z._+-]+\\-unsigned\\.ipa$', n) is not None,
         # 该 repo 的 release 全部是 prerelease，只能把预发布当稳定轨道。
-        "prereleaseAsStable": True,
         "name": 'PSX3IOS',
         "developerName": 'xmiguel911x',
         "subtitle": '影音娱乐 · 上游 xmiguel911x',
@@ -889,7 +886,7 @@ UPSTREAM_APPS = [
     {
         "bundleIdentifier": 'org.provenance-emu.provenance',
         "repo": 'Provenance-Emu/Provenance',
-        "asset": lambda n: re.match('^Provenance-[0-9.]+-iOS\\.ipa$', n) is not None,
+        "asset": lambda n: re.fullmatch(r"Provenance(?:-[0-9.]+-iOS)?\.ipa", n) is not None,
         "name": 'Provenance',
         "developerName": 'Provenance-Emu',
         "subtitle": '游戏 · 上游 Provenance-Emu',

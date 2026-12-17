@@ -163,7 +163,7 @@ jobs:
         run: |
           set -e
           # 同一份 apps.json，两边读的字段完全不同：
-          #   SideStore / AltStore → releaseChannels 里的轨道（beta 要用户手动开开关）
+          #   SideStore / AltStore → releaseChannels 的默认轨道（含已验包的预发布）
           #   LiveContainer        → 只读扁平 versions，且只取 [0]，没有开关也没有版本选择器
           for source in apps.json apps-acg.json apps-games.json apps-other.json; do
             python tools/simulate_client.py "$source" --client both

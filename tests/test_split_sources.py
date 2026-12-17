@@ -18,7 +18,8 @@ class SplitSourcesTests(unittest.TestCase):
                          {f"{source['identifier']}.{group}" for group in ("acg", "games", "other")})
         merged = acg["apps"] + games["apps"] + other["apps"]
         self.assertCountEqual(merged, source["apps"])
-        self.assertTrue({"VeneraX", "真果鉴", "Kazumi-Swift"} <= {a["name"] for a in acg["apps"]})
+        self.assertTrue({"VeneraX", "Kazumi-Swift"} <= {a["name"] for a in acg["apps"]})
+        self.assertIn("com.yingshib.xg", {a["bundleIdentifier"] for a in acg["apps"]})
         self.assertTrue({"KMusic", "Kumone", "MeloX", "Musly", "Mornye"} <= {a["name"] for a in acg["apps"]})
         self.assertTrue({"Provenance", "Fathom", "UTM"} <= {a["name"] for a in games["apps"]})
         self.assertTrue({"AltStore", "MiniWatts", "LinuxRunner", "Orchard", "Husk", "OpenParsec",

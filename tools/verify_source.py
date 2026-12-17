@@ -10,7 +10,7 @@ import urllib.parse
 
 TRACKS = {"stable", "alpha", "nightly", "local", "unknown"}
 CRITICAL = ("version", "date", "downloadURL", "size", "minOSVersion", "buildVersion",
-            "buildNumber", "releaseTag", "source", "publishedAt", "buildDate")
+            "buildNumber", "releaseTag", "source", "publishedAt", "buildDate", "prerelease", "assetDigest", "assetID", "assetUploadedAt", "releasePublishedAt")
 
 
 def text(value):
@@ -31,7 +31,7 @@ def https(value):
 
 
 def identity(v):
-    return tuple(v.get(k) for k in ("version", "buildVersion", "downloadURL", "releaseTag", "date"))
+    return v.get("assetDigest") or tuple(v.get(k) for k in ("version", "buildVersion", "downloadURL", "releaseTag", "date"))
 
 
 def fingerprint(v):
@@ -78,6 +78,10 @@ def validate(src, min_apps=1):
                 fail(where, "%s must be a nonempty string" % k)
         if "source" in v and not https(v["source"]):
             fail(where, "invalid source URL")
+        if "prerelease" in v and type(v["prerelease"]) is not bool:
+            fail(where, "prerelease must be boolean")
+        if "assetDigest" in v and not re.fullmatch(r"sha256:[a-f0-9]{64}", str(v["assetDigest"])):
+            fail(where, "invalid asset digest")
         if "buildNumber" in v and v["buildNumber"] != v.get("buildVersion"):
             fail(where, "buildNumber differs from buildVersion")
         return True
@@ -147,11 +151,15 @@ def validate(src, min_apps=1):
         if "beta" in a and type(a["beta"]) is not bool:
             fail(where, "beta must be boolean")
         if valid_flat:
-            expected = any(identity(valid_flat[0]) == identity(v) for v in beta)
+            expected = valid_flat[0].get("prerelease", any(identity(valid_flat[0]) == identity(v) for v in beta))
             if bool(a.get("beta", False)) != expected:
                 fail(where, "beta badge does not match first release identity")
         stable = next((c.get("releases") for c in chans if isinstance(c, dict) and c.get("track") == "stable"), [])
         if stable and isinstance(stable[0], dict):
+            if valid_flat and "prerelease" in valid_flat[0] and (
+                    fingerprint(stable[0]) != fingerprint(valid_flat[0])
+                    or any(c.get("releases") != stable for c in chans if c.get("track") in {"alpha", "nightly"})):
+                fail(where, "default, Beta and flat versions must agree")
             mapping = {"version": "version", "versionDate": "date", "downloadURL": "downloadURL",
                        "size": "size", "minOSVersion": "minOSVersion"}
             for old, new in mapping.items():

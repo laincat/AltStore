@@ -114,6 +114,8 @@ def resolve_sidestore(app, beta_enabled, beta_track=DEFAULT_BETA_TRACK):
             if lb and ls and semver(lb.get("version")) >= semver(ls.get("version")):
                 return beta, "开关 ON + 轨道 %s → 返回 beta 轨道" % beta_track
 
+    if stable and "prerelease" in stable[0]:
+        return stable, "按包内版本与构建选出的默认轨道（Beta 开关不改变结果）"
     return stable, "开关 OFF（或门槛不满足）→ 返回 stable 轨道"
 
 
@@ -176,6 +178,9 @@ def main():
         has_channels = app.get("releaseChannels") is not None
         print("=" * 74)
         print(" %s   (%s)" % (name, bid))
+        if app.get("downloadUnavailable"):
+            print("   下载状态：%s" % app["downloadUnavailable"])
+            continue
 
         ss_on_v, lc_v = [], None
 
