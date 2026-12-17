@@ -6,8 +6,8 @@ SideStore / AltStore 源文件生成器（仅用标准库，可离线复跑）
 读取上游发行，校验匹配 IPA 的包内身份、版本、构建号和最低系统。GitHub 大包通过
 HTTP Range 读取 Info.plist，官方 One 发行源提供整包校验值。
 
-SideStore / AltStore 使用 stable 轨道作为默认安装入口。最新适用的正式版或预发布
-都可以进入此轨道，并保留可验证的低系统兼容项。LiveContainer 读取 versions[0]，
+SideStore 使用 stable 轨道作为默认安装入口，AltStore Classic 从扁平列表找首个
+支持本机系统的版本。两处都列出最新版本与低系统兼容项。LiveContainer 读取 versions[0]，
 构建号使用 buildNumber，预发布首项使用 beta 标记。旧客户端的顶层字段与首项一致。
 """
 import argparse
@@ -21,6 +21,7 @@ import struct
 import datetime
 import urllib.parse
 import sys
+import tempfile
 import threading
 import time
 import urllib.error
@@ -1037,6 +1038,71 @@ def one_releases(cfg):
     return releases
 
 
+
+def verify_catalog_ipa(url, expected_size, digest, reprobe):
+    identity = {"size": expected_size, "digest": digest}
+    cache = _load("probes.json", {})
+    cached = cache.get(url, {})
+    if not reprobe and cached.get("externalIdentity") == identity:
+        return {key: value for key, value in cached.items() if key != "externalIdentity"}
+    if type(expected_size) is not int or not (0 < expected_size <= 128 * 1024 * 1024):
+        raise InvalidIPA("Unreasonable size for AltStore IPA")
+    with tempfile.TemporaryFile() as archive:
+        with open_url(urllib.request.Request(url, headers=UA)) as response:
+            observed = 0
+            sha = hashlib.sha256()
+            while block := response.read(1024 * 1024):
+                observed += len(block)
+                if observed > expected_size:
+                    raise InvalidIPA("AltStore IPA exceeds expected size")
+                archive.write(block)
+                sha.update(block)
+        if observed != expected_size or sha.hexdigest() != digest:
+            raise InvalidIPA("AltStore IPA size or checksum mismatch")
+
+        def read_range(start, end):
+            archive.seek(start)
+            return archive.read(end - start + 1)
+
+        metadata = probe_ipa_metadata(observed, read_range)
+    cache[url] = dict(metadata, externalIdentity=identity)
+    _save("probes.json", cache)
+    return metadata
+
+
+def altstore_releases(cfg, per_app, reprobe):
+    source = cfg["altSourceURL"]
+    data = json.loads(fetch(source)[0])
+    app, = (a for a in data["apps"] if a.get("bundleIdentifier") == cfg["bundleIdentifier"])
+    releases = []
+    floor = None
+    for version in sorted(app["versions"], key=lambda v: version_key(v.get("version")) or (), reverse=True):
+        label = version.get("version", "")
+        minimum = version.get("minOSVersion", "")
+        digest = version.get("sha256", "")
+        if not (re.fullmatch(r"[0-9]+(?:\.[0-9]+){1,2}", label)
+                and re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,2}", minimum)
+                and re.fullmatch(r"[a-f0-9]{64}", digest)):
+            continue
+        if floor is not None and len(releases) >= per_app and numeric_key(minimum) >= floor:
+            continue
+        url = f"https://cdn.altstore.io/file/altstore/apps/altstore/{label.replace('.', '_')}.ipa"
+        if version.get("downloadURL") != url:
+            continue
+        try:
+            info = verify_catalog_ipa(url, version.get("size"), digest, reprobe)
+            if (info["bundleIdentifier"], info["version"], info["minOSVersion"]) != (cfg["bundleIdentifier"], label, minimum):
+                raise InvalidIPA("AltStore public feed does not match the IPA")
+        except Exception as exc:  # noqa: BLE001
+            print(f"   ! {url}: {exc!r}", file=sys.stderr)
+            continue
+        floor = min(floor, numeric_key(minimum)) if floor is not None else numeric_key(minimum)
+        releases.append({"tag_name": f"v{label}", "published_at": version["date"], "source": source,
+                         "body": version.get("localizedDescription"),
+                         "assets": [{"name": url.rsplit("/", 1)[-1], "browser_download_url": url,
+                                     "digest": f"sha256:{digest}", "verifiedMetadata": info}]})
+    return releases
+
 def get_releases(repo, refresh=False):
     cache = _load("releases.json", {})
     if not refresh and repo in cache and cache[repo]:
@@ -1095,6 +1161,8 @@ def repo_of(app):
         src = v.get("source") or ""
         if src == 'https://javrocket.top':
             return 'anonymousjav/AvPlayRelease'
+        if src == "https://apps.altstore.io/":
+            return "altstoreio/AltStore"
         if src == 'https://yu9191.pages.dev/altsource.json':
             return 'ios151/One-releases'
         if src.startswith("https://github.com/"):
@@ -1444,17 +1512,26 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
     for cfg in APPS:
         repo = cfg["repo"]
         previous = prev.get(repo) or prev.get(cfg.get("previousRepo")) or {}
+        known_unavailable = previous.get("downloadUnavailable") or cfg.get("downloadUnavailable")
         try:
-            if cfg.get('altSourceURL'):
+            if cfg.get("altSourceURL") == "https://apps.altstore.io/":
+                try:
+                    rels = altstore_releases(cfg, per_app, reprobe)
+                except Exception as exc:  # noqa: BLE001
+                    print(f"   ! AltStore 官方订阅暂不可读：{exc!r}", file=sys.stderr)
+                    rels = []
+                if not rels:
+                    rels = get_releases(repo, refresh)
+            elif cfg.get('altSourceURL'):
                 rels = one_releases(cfg)
             elif cfg.get('homepage'):
                 rels = avplay_releases(cfg['homepage'])
             else:
-                rels = get_releases(repo, refresh or bool(cfg.get("downloadUnavailable")))
+                rels = get_releases(repo, refresh or bool(known_unavailable))
         except Exception as e:  # noqa: BLE001
             # 抓不到 Release（限流/断网）时绝不丢应用：沿用上一次生成的条目
             if previous:
-                status = cfg.get("downloadUnavailable")
+                status = known_unavailable
                 if status:
                     previous = dict(previous, downloadUnavailable=status,
                                     localizedDescription=f"{status}\n\n{cfg['description']}")
@@ -1469,7 +1546,7 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
         picks = collect(rels, cfg)
         versions, bundle_id, failed = make_versions(
             picks, repo, bundle_id=cfg.get("bundleIdentifier") or previous.get("bundleIdentifier"),
-            reprobe=reprobe or bool(cfg.get("downloadUnavailable")),
+            reprobe=reprobe or bool(known_unavailable),
         )
         compat_tag = cfg.get("compatTag")
         keep_tags = {compat_tag} if compat_tag else set()
@@ -1488,7 +1565,8 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
                 versions.extend(compat)
             except Exception as exc:  # noqa: BLE001
                 print("   ! %s %s 兼容版本抓取失败：%r" % (repo, tag, exc), file=sys.stderr)
-        restored = restore_previous(previous, versions, failed, bundle_id)
+        restored = ([] if known_unavailable
+                    else restore_previous(previous, versions, failed, bundle_id))
         if restored:
             carried.append(cfg["name"])
             print("  ↺ %s 保留已核验版本：%s" % (cfg["name"], [v["buildVersion"] for v in restored]))
@@ -1498,7 +1576,7 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
                 url = prior[0]["downloadURL"]
                 raise ValueError(f"{cfg['name']} ({repo}): {url}: {failed[url]}; no verified replacement")
             if previous and prior:
-                status = cfg.get("downloadUnavailable") or "未找到可用的同应用 IPA。当前已记录的下载已失效。"
+                status = known_unavailable or "未找到可用的同应用 IPA。当前已记录的下载已失效。"
                 apps.append(dict(previous, downloadUnavailable=status,
                                  localizedDescription=f"{status}\n\n{cfg['description']}"))
                 carried.append(cfg["name"])

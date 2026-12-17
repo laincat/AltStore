@@ -353,6 +353,25 @@ class CacheAndOrderingTests(unittest.TestCase):
             old, = b.avplay_releases('https://javrocket.top')
         self.assertNotIn('expectedBuild', old['assets'][0])
 
+    def test_altstore_uses_flat_feed_build_from_ipa_and_preserves_legacy_ios(self):
+        cfg = next(app for app in b.APPS if app['name'] == 'AltStore')
+        def version(label, floor):
+            return {'version': label, 'minOSVersion': floor, 'size': 100, 'sha256': 'a' * 64,
+                    'date': '2026-12-11T01:00:00+08:00',
+                    'downloadURL': f'https://cdn.altstore.io/file/altstore/apps/altstore/{label.replace(".", "_")}.ipa'}
+        app = {'bundleIdentifier': cfg['bundleIdentifier'], 'version': '1.6.3',
+               'versions': [version('2.2.2', '14.0'), version('2.3.4', '17.4'), version('2.3.3', '17.4')]}
+        feed = {'apps': [dict(app, bundleIdentifier=app['bundleIdentifier'] + '.Beta'), app]}
+        metadata = [BuildSelectionTests.metadata(label, build, app['bundleIdentifier'], floor)
+                    for label, build, floor in [('2.3.4', '76', '17.4'), ('2.2.2', '58', '14.0')]]
+        with patch.object(b, 'fetch', return_value=(json.dumps(feed).encode(), {})),                 patch.object(b, 'verify_catalog_ipa', side_effect=metadata) as probe:
+            releases = b.altstore_releases(cfg, 1, False)
+        self.assertEqual(probe.call_count, 2)
+        versions, bundle, failed = b.make_versions(b.collect(releases, cfg), cfg['repo'], cfg['bundleIdentifier'])
+        self.assertFalse(failed)
+        self.assertEqual(bundle, cfg['bundleIdentifier'])
+        self.assertEqual([(v['version'], v['buildVersion']) for v in versions], [('2.3.4', '76'), ('2.2.2', '58')])
+
     def test_release_cache_preserves_identity_timestamp(self):
         r = {'tag': 'v1', 'pre': False, 'draft': False, 'date': '2026-10-01',
              'published_at': '2026-10-01T12:34:56Z', 'ipas': [{'name': 'a.ipa', 'size': 100, 'url': 'https://github.com/a',
@@ -424,6 +443,17 @@ class BuildSelectionTests(unittest.TestCase):
         app, _ = self.generate([rolling], meta)
         self.assertEqual(app['version'], '2.0.7')
 
+    def test_altstore_and_sidestore_pick_compatibility_livecontainer_keeps_head(self):
+        import simulate_client as client
+        current = self.release('nightly', '2026-12-16', ['current'], prerelease=True)
+        legacy = self.release('legacy', '2026-12-13', ['legacy'])
+        app, _ = self.generate([current, legacy], {'current.ipa': self.metadata('3.0', '320', min_os='17.0'),
+                                                   'legacy.ipa': self.metadata('2.0', '262', min_os='14.0')})
+        self.assertEqual(client.resolve_altstore(app, '16.0')['buildVersion'], '262')
+        self.assertEqual(client.resolve_sidestore(app, True, ios='16.0')[0][0]['buildVersion'], '262')
+        self.assertEqual(client.resolve_sidestore(app, False, ios='17.0')[0][0]['buildVersion'], '320')
+        self.assertEqual(client.resolve_livecontainer(app)[0]['buildVersion'], '320')
+
     def test_same_tag_rebuild_beats_old_copy_and_checksum_dedupes(self):
         initial = self.release('nightly', '2026-12-01', ['a'], prerelease=True)
         initial['assets'][0].update(digest='sha256:' + 'a' * 64, updated_at='2026-12-01T07:00:00Z')
@@ -490,6 +520,16 @@ class BuildSelectionTests(unittest.TestCase):
             source, _ = b.build(prev_path='previous.json')
         discover.assert_called_once_with('test/app', True)
         self.assertEqual(source['apps'][0]['downloadUnavailable'], 'HTTP 404 history')
+
+    def test_previously_unavailable_needs_a_fresh_verified_package_to_recover(self):
+        release = self.release('old', '2026-12-15', ['current'])
+        metadata = self.metadata('2.0.0', '262')
+        old, _ = self.generate([release], {'current.ipa': metadata})
+        old['downloadUnavailable'] = 'known 404'
+        app, _ = self.generate([release], {'current.ipa': TimeoutError('temporary')}, previous=old)
+        self.assertEqual(app['downloadUnavailable'], 'known 404')
+        app, _ = self.generate([release], {'current.ipa': metadata}, previous=old)
+        self.assertNotIn('downloadUnavailable', app)
 
     def test_transient_loss_of_current_asset_does_not_roll_back(self):
         current = self.release('current', '2026-11-29', ['current'])

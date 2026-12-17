@@ -75,6 +75,7 @@ function serve({ upstreamTag = "1.0.0", runs = [], commitMinutesAgo, assetMinute
     calls.push({ href, method, body: init.body, headers: init.headers });
     if (href.includes("releases/latest/download/apps.json")) return response(files.catalog || CATALOG);
     if (href === "https://yu9191.pages.dev/altsource.json") return response(files.one);
+    if (href === "https://apps.altstore.io/") return response(files.altstore);
     if (href.includes("/graphql")) {
       return response({
         data: {
@@ -189,6 +190,21 @@ test("notifies on a same-digest move when the old asset is absent", async () => 
   serve({ files: { catalog }, assets: [{name: "Moved.ipa", downloadUrl: old.downloadURL.replace("Example.ipa", "Moved.ipa"), digest}] });
   assert.equal((await checkTarget(target, env(state), quiet)).dispatched, true);
   assert.equal((await checkTarget(target, env(state), quiet)).dispatched, false);
+});
+
+test("watches the AltStore Classic feed even before switching its published URL", async () => {
+  const old = { releaseTag: "v2.3", downloadURL: "https://github.com/altstoreio/AltStore/releases/download/v2.3/Classic.ipa" };
+  const files = { catalog: { apps: [{ bundleIdentifier: "com.rileytestut.AltStore", versions: [old] }] },
+    altstore: { apps: [{ bundleIdentifier: "com.rileytestut.AltStore.Beta", versions: [] },
+      { bundleIdentifier: "com.rileytestut.AltStore", version: "1.6.3", versions: [
+        { downloadURL: "https://cdn.altstore.io/file/altstore/apps/altstore/2_3_4.ipa", sha256: "a" },
+      ] }] } };
+  const state = kv();
+  const calls = serve({ files });
+  assert.equal((await checkTarget(target, env(state), quiet)).reason, "changed");
+  assert.equal((await checkTarget(target, env(state), quiet)).dispatched, false);
+  assert.equal(dispatches(calls).length, 1);
+  assert.equal(calls.find(c => c.href === "https://apps.altstore.io/").headers.authorization, undefined);
 });
 
 test("does not dispatch while a run is genuinely in progress", async () => {

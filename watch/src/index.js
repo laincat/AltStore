@@ -126,6 +126,7 @@ const GRAPHQL = "https://api.github.com/graphql";
 const RELEASE_FIELDS = `tagName isDraft publishedAt releaseAssets(first: 50) {
   nodes { id name size digest createdAt downloadUrl }
 }`;
+const ALTSTORE_FEED = "https://apps.altstore.io/";
 const ONE_FEED = "https://yu9191.pages.dev/altsource.json";
 const AVPLAY = "https://javrocket.top";
 
@@ -181,6 +182,13 @@ async function externalCandidates(catalog, env) {
       .filter(v => /^https:\/\/yu9191\.pages\.dev\/releases\/\d+\.\d+\.\d+-\d+\/One-unsigned\.ipa$/.test(v.downloadURL))
       .map(v => ({ key: v.sha256 ? `sha256:${v.sha256}` : v.downloadURL, url: v.downloadURL, time: v.date }));
   }
+  if (catalog.has(ALTSTORE_FEED)) {
+    const feed = await optional(ALTSTORE_FEED, env);
+    const app = feed?.apps?.find(a => a.bundleIdentifier === "com.rileytestut.AltStore");
+    if (app) out[ALTSTORE_FEED] = (app.versions || [])
+      .filter(v => /^https:\/\/cdn.altstore.io\/file\/altstore\/apps\/altstore\/\d+(?:_\d+){1,2}\.ipa$/.test(v.downloadURL))
+      .map(v => ({ key: v.sha256 ? `sha256:${v.sha256}` : v.downloadURL, url: v.downloadURL, time: v.date }));
+  }
   if (catalog.has(AVPLAY)) {
     try {
       const page = await get(AVPLAY, env).then(r => r.text());
@@ -205,7 +213,8 @@ async function catalogSignature(target, env, previous) {
   const known = new Map();
   for (const app of catalog.apps || []) {
     for (const version of publishedVersions(app)) {
-      const origin = repoOf(version) || ([ONE_FEED, AVPLAY].includes(version.source) ? version.source : null);
+      const origin = app.bundleIdentifier === "com.rileytestut.AltStore" ? ALTSTORE_FEED :
+        repoOf(version) || ([ONE_FEED, AVPLAY].includes(version.source) ? version.source : null);
       if (!origin) continue;
       if (!known.has(origin)) known.set(origin, []);
       known.get(origin).push(version);

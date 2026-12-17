@@ -69,6 +69,8 @@ def beta(app: dict) -> dict | None:
 
 def upstream(app: dict) -> str:
     source = (stable(app) or {}).get('source')
+    if source == 'https://apps.altstore.io/':
+        return '[AltStore 官方源](https://apps.altstore.io/)'
     if source == 'https://javrocket.top':
         return '[javrocket.top](https://javrocket.top)'
     if source == 'https://yu9191.pages.dev/altsource.json':

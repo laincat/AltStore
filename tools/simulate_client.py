@@ -1,65 +1,9 @@
 #!/usr/bin/env python3
 """模拟各家客户端如何解析 apps.json —— 在本地回答「改完用户到底看不看得见」。
 
-为什么要这个脚本：源文件「格式正确」和「用户真能看到」是两件事，而且
-**不同的客户端解析逻辑完全不同**，同一个 apps.json 在两边会得到不同结果。
-
-──────────── 客户端 A：SideStore / AltStore ────────────
-源码 `AltStore/Core/Model/StoreApp.swift` 的 `decodeVersions`：
-
-    var versions = getReleases(default: stableTrack) ?? []
-    if versions.isEmpty {
-        if let appVersions = try container.decodeIfPresent([AppVersion].self, forKey: .versions) {
-            versions = appVersions
-        } else {
-            // 再退到 app 级单版本字段（version / downloadURL / versionDate…）
-        }
-    }
-
-  · 优先读 `releaseChannels` 里的轨道；**只有轨道取不到东西时才回头看扁平 `versions`**。
-    也就是说：只要 stable 轨道非空，扁平 `versions` 里的内容会被彻底忽略 ——
-    所以往扁平列表塞测试版，对 SideStore 没有任何副作用（本脚本可验证）。
-  · 测试版是否显示由 `betaReleases` 决定：
-
-        if isBetaUpdatesEnabled,                        // ① 设置开关，默认 false
-           let betaTrack = betaUdpatesTrack             // ② 轨道名，默认 "nightly"
-        { ... betaSemVer >= stableSemVer ... }          // ③ 版本号门槛
-
-  · 开关打开时 beta 轨道会**取代** stable，不是合并。
-
-──────────── 客户端 B：LiveContainer ────────────
-源码 `LiveContainerSwiftUI/Views/LCAltStoreSourcesView.swift`：
-
-    let versions = buildVersions(from: response, baseURL: baseURL)   // 只读扁平 versions
-    let latest   = versions.first ?? buildLegacyVersion(from: response, baseURL: baseURL)
-    ...
-    isBeta: response.beta ?? false
-
-  · **完全不认识 `releaseChannels`**，只读扁平 `versions` 数组。
-  · **没有 beta 开关、没有版本选择器**，界面上只显示 `versions[0]`，安装也只装它。
-    → 结论：想让测试版在 LiveContainer 里可见，唯一办法是把它放进扁平 versions
-      并排到第一位（本脚本会替你确认排没排对）。
-  · 两处专有约定：
-      - 版本条目的 buildVersion 它解码的键名是 **`buildNumber`**（不是 buildVersion），
-        见 `AltStoreSourceAppVersionResponse.CodingKeys`。两个键都写最稳。
-      - app 级 `"beta": true` → 列表里显示橙色 BETA 角标。
-        （SideStore 也认 `beta` 键（`case isBeta = "beta"`），但只在上面的兜底分支里读，
-          有 releaseChannels 时同样不生效。）
-
-另有两条硬约束（CoreData 模型，改源时必须遵守）：
-  StoreApp     唯一约束 (sourceIdentifier, bundleIdentifier)
-      → 同源里不能有两个相同 bundleIdentifier 的应用条目，会被合并。
-        所以「把测试版拆成独立 app」必须换 bundleIdentifier；换了就不等于 IPA 内真实 ID，
-        安装时会被 VerifyAppOperation 以 mismatchedBundleIdentifiers 拦下
-        （安装流水线第 2 步，校验默认开启且**没有界面开关**）。
-  ReleaseTrack 唯一约束 (sourceID, appBundleID, track)
-      → 同一 app 的 releaseChannels 里 track 名不能重复。
-
-用法：
-  python tools/simulate_client.py                     # 两个客户端都算
-  python tools/simulate_client.py --client sidestore
-  python tools/simulate_client.py --client livecontainer
-  python tools/simulate_client.py --strict            # 有「必须开开关才可见」的测试版时退出码 1
+SideStore 使用 releaseChannels，开 Beta 时可从受支持的测试轨道选择。
+AltStore Classic v2.3 读取 versions，按数组顺序选择首个兼容系统的版本。
+LiveContainer 只取 versions[0]，不按最低系统自动回退，构建号读 buildNumber。
 """
 
 import argparse
@@ -92,20 +36,29 @@ def track_of(app, name):
     return None
 
 
+def supported_versions(versions, ios=None):
+    return [v for v in versions if ios is None or semver(v.get("minOSVersion")) <= semver(ios)]
+
+
+def resolve_altstore(app, ios=None):
+    flat = app.get("versions") or ([app] if app.get("version") and app.get("downloadURL") else [])
+    return next(iter(supported_versions(flat, ios)), None)
+
+
 # ---------------------------------------------------------------- SideStore
 
-def resolve_sidestore(app, beta_enabled, beta_track=DEFAULT_BETA_TRACK):
+def resolve_sidestore(app, beta_enabled, beta_track=DEFAULT_BETA_TRACK, ios=None):
     """返回 (展示的版本列表, 说明)。对齐 decodeVersions → getReleases(default:)。"""
     tracks = app.get("releaseChannels")
-    stable = track_of(app, "stable") or []
+    stable = supported_versions(track_of(app, "stable") or [], ios)
 
     if tracks is None:
         # 没有 releaseChannels：客户端走扁平的 versions 数组（旧式源）
-        flat = app.get("versions") or []
+        flat = supported_versions(app.get("versions") or [], ios)
         return flat, "无 releaseChannels，用扁平 versions"
 
     if beta_enabled:
-        beta = track_of(app, beta_track)
+        beta = supported_versions(track_of(app, beta_track) or [], ios)
         if beta:
             # isSupported：客户端按设备 iOS 版本过滤。本机无法得知用户设备，
             # 因此只要 minOSVersion 存在即视为「可能支持」。
@@ -146,18 +99,20 @@ def resolve_livecontainer(app):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("path", nargs="?", default=DEFAULT_SRC)
-    ap.add_argument("--client", choices=("both", "sidestore", "livecontainer"), default="both",
-                    help="要模拟哪个客户端（默认两个都算）")
+    ap.add_argument("--client", choices=("all", "both", "sidestore", "altstore", "livecontainer"), default="all",
+                    help="要模拟哪个客户端（默认全部；both 保留原有两个客户端）")
     ap.add_argument("--strict", action="store_true",
                     help="存在「必须开开关才可见」的测试版时退出码 1")
     ap.add_argument("--track", default=DEFAULT_BETA_TRACK)
+    ap.add_argument("--ios", help="模拟的设备系统，如 16.0")
     args = ap.parse_args()
 
     with open(args.path, encoding="utf-8") as f:
         src = json.load(f)
 
-    want_ss = args.client in ("both", "sidestore")
-    want_lc = args.client in ("both", "livecontainer")
+    want_ss = args.client in ("all", "both", "sidestore")
+    want_lc = args.client in ("all", "both", "livecontainer")
+    want_as = args.client in ("all", "altstore")
 
     print("源名称: %s" % src.get("name"))
     print("identifier: %s" % src.get("identifier"))
@@ -185,8 +140,8 @@ def main():
         ss_on_v, lc_v = [], None
 
         if want_ss:
-            off, why_off = resolve_sidestore(app, beta_enabled=False, beta_track=args.track)
-            on, why_on = resolve_sidestore(app, beta_enabled=True, beta_track=args.track)
+            off, why_off = resolve_sidestore(app, beta_enabled=False, beta_track=args.track, ios=args.ios)
+            on, why_on = resolve_sidestore(app, beta_enabled=True, beta_track=args.track, ios=args.ios)
             off_v = [v.get("version") for v in off]
             ss_on_v = [v.get("version") for v in on]
             extra = [v for v in ss_on_v if v not in off_v]
@@ -204,6 +159,11 @@ def main():
             else:
                 print("      ✓ 两态一致（该应用没有可用的测试轨道）")
 
+        if want_as:
+            pick = resolve_altstore(app, args.ios)
+            print("   AltStore Classic    → %s" % (f"{pick['version']} ({pick.get('buildVersion', '—')})"
+                                                    if pick else "无兼容版本"))
+
         if want_lc:
             pick, why = resolve_livecontainer(app)
             if pick is None:
@@ -220,6 +180,8 @@ def main():
                       % (lc_v, btxt, badge, why))
                 if pick.get("minOSVersion"):
                     print("                          最低系统 %s" % pick["minOSVersion"])
+                    if args.ios and not supported_versions([pick], args.ios):
+                        print("                          当前系统不支持首项，LiveContainer 不自动回退")
 
         # 两个客户端结论是否一致？不一致不一定是错，但要让人知道
         if want_ss and want_lc and ss_on_v and lc_v and lc_v not in ss_on_v:

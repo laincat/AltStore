@@ -104,7 +104,7 @@ issue（opened / labeled，且带 收录请求）
   → 核对上游 Release 里真的有匹配的 .ipa 资产
   → 写进 tools/apps_upstream.py（游戏、模拟器和游戏启动器进 apps-games.json；漫画、影音、音乐或正文指定 apps-acg.json 的非游戏条目写入 ACG_AND_VIDEO；工具和其他应用进 apps-other.json）
   → 完整门禁：build_source --refresh → verify_source --min-apps auto → split_sources → render_docs
-                → 总源和三个分类源各跑 simulate_client --client both → tests → .github/scripts → compileall → git diff --check
+                → 总源和三个分类源各跑 simulate_client --client all → tests → .github/scripts → compileall → git diff --check
   → 全绿：提交并 push main → 评论致谢（应用名 / Bundle ID / 版本 / 最低系统 / 归类 / 订阅链接）→ 加 已收录 → 关闭
   → 任何一步失败：git checkout -- . 回滚 → 评论错误摘要（凭据已抹掉）→ 加 自动收录失败 → issue 保持 open
 ```

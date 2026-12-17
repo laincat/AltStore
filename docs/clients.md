@@ -1,7 +1,8 @@
 # 客户端如何选版本
 
-- **SideStore / AltStore** 从 `releaseChannels` 的 `stable` 轨道读取默认版本。该轨道表示默认安装入口，可以包含已核验的预发布，Beta 开关不会把用户切回旧包。客户端可从版本列表中选择低系统兼容项。
-- **LiveContainer** 从扁平 `versions` 读取首项。首项是预发布时显示 BETA 角标，版本说明也标明发行性质。它的源页面最多显示 50 个应用，搜索覆盖完整订阅。
+- **SideStore** 从 `releaseChannels` 的 `stable` 轨道读取默认版本。该轨道表示默认安装入口，可以包含已核验的预发布，Beta 开关不会把用户切回旧包。客户端可从版本列表中选择低系统兼容项。
+- **AltStore Classic 2.3** 从 `versions` 按顺序选择首个支持设备系统的版本。
+- **LiveContainer** 从扁平 `versions` 读取首项。首项要求更高的系统时不会自动改选兼容版。首项是预发布时显示 BETA 角标，版本说明也标明发行性质。它的源页面最多显示 50 个应用，搜索覆盖完整订阅。
 - **旧客户端** 读取顶层 `version`、`downloadURL` 等字段，与两个新版入口的首项一致。
 
 ## ⚠️ 为什么 Animeko 写的是 6.2.0，而不是上游的 6.2.0-alpha01

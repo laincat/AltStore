@@ -26,7 +26,8 @@ class UpstreamAppsTests(unittest.TestCase):
                 if cfg.get("previousRepo"):
                     repos.append(cfg["previousRepo"])
                 prefixes = tuple(f'https://github.com/{repo}/releases/' for repo in repos)
-                self.assertTrue(all(v["source"].startswith(prefixes) for v in app["versions"]))
+                self.assertTrue(all(v["source"].startswith(prefixes) or v["source"] == cfg.get("altSourceURL")
+                                    for v in app["versions"]))
                 self.assertEqual(app.get("installNotes"), cfg.get("installNotes"))
 
     def test_apollo_follows_glass_rename_without_switching_variants(self):
