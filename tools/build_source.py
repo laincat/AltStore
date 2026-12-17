@@ -1462,18 +1462,20 @@ def ranked_versions(versions, previous):
     # A new digest and upload timestamp distinguish a real rebuild from edited release notes.
     ordered = sorted(unique.values(), key=lambda v: v.get("assetUploadedAt", ""), reverse=True)
     ranked = sort_versions(prefer_previous(ordered, previous))
-    for index, current in enumerate(ranked):
-        if not current.get("assetDigest") or not current.get("assetUploadedAt"):
+    rebuild_groups = {}
+    for index, v in enumerate(ranked):
+        if v.get("assetDigest") and v.get("assetUploadedAt"):
+            rebuild_groups.setdefault((v["version"], v["buildVersion"]), []).append(index)
+    for indexes in rebuild_groups.values():
+        if len(indexes) < 2:
             continue
-        for later in ranked[index + 1:]:
-            same_build = all(later[k] == current[k] for k in ("version", "buildVersion"))
-            if (same_build and later.get("assetDigest") and later.get("assetUploadedAt", "") > current["assetUploadedAt"]):
-                # Compare only assets known to have different content. The prior URL is
-                # still preferred when neither version has conclusive build evidence.
-                current = later
-        if current is not ranked[index]:
-            ranked.remove(current)
-            ranked.insert(index, current)
+        tied = [ranked[i] for i in indexes]
+        dates = [build_date(v) for v in tied]
+        if any(dates) and not all(dates):
+            continue  # upload time alone cannot outrank an explicit build date
+        tied.sort(key=lambda v: (build_date(v), v["assetUploadedAt"]), reverse=True)
+        for index, version in zip(indexes, tied):
+            ranked[index] = version
     return ranked
 
 
@@ -1486,7 +1488,6 @@ def restore_previous(previous, current, failed, bundle_id):
     """Carry a verified incumbent/compatibility package only if still plausible."""
     urls = {v["downloadURL"] for v in current}
     digests = {v["assetDigest"] for v in current if v.get("assetDigest")}
-    best_floor = min((numeric_key(v["minOSVersion"]) for v in current), default=())
     preview_ids = {release_identity(v) for c in previous.get("releaseChannels", [])
                    if c["track"] != "stable" for v in c["releases"]}
     restored = []
@@ -1497,8 +1498,9 @@ def restore_previous(previous, current, failed, bundle_id):
         if not re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,2}", prior["minOSVersion"]):
             continue
         floor = numeric_key(prior["minOSVersion"])
-        comparison = ranked_versions([*current, prior], previous["versions"])
-        if current and comparison[0]["downloadURL"] != url and floor >= best_floor:
+        compatible = [v for v in (*current, *restored) if numeric_key(v["minOSVersion"]) <= floor]
+        comparison = ranked_versions([*compatible, prior], previous["versions"])
+        if comparison[0]["downloadURL"] != url:
             continue
         if url not in failed:
             try:
@@ -1512,7 +1514,6 @@ def restore_previous(previous, current, failed, bundle_id):
                 if unavailable(exc):
                     continue
         restored.append(dict(prior, prerelease=prior.get("prerelease", release_identity(prior) in preview_ids)))
-        best_floor = min(best_floor, floor) if best_floor else floor
     return restored
 
 def build(per_app=1, refresh=False, reprobe=False, prev_path=None):

@@ -469,6 +469,28 @@ class BuildSelectionTests(unittest.TestCase):
         self.assertEqual(app['versions'][0]['assetDigest'], 'sha256:' + 'b' * 64)
         self.assertEqual(app['versions'][0]['downloadURL'], old['downloadURL'])
 
+    def test_same_build_digest_change_does_not_override_newer_verified_build_date(self):
+        newest = self.release('newest', '2026-12-16', ['newest'], body='Build Date: 2026-12-16')
+        late = self.release('late', '2026-12-17', ['late'], body='Build Date: 2026-12-15')
+        newest['assets'][0].update(digest='sha256:' + 'a' * 64, created_at='2026-12-16T01:00:00Z')
+        late['assets'][0].update(digest='sha256:' + 'b' * 64, created_at='2026-12-17T01:00:00Z')
+        app, _ = self.generate([late, newest], {n: self.metadata('3.0', '42') for n in ('late.ipa', 'newest.ipa')})
+        self.assertTrue(app['downloadURL'].endswith('/newest.ipa'))
+
+    def test_intermediate_compatibility_does_not_disappear_on_timeout(self):
+        newest = self.release('v3', '2026-12-16', ['newest'])
+        middle = self.release('v2', '2026-12-15', ['middle'])
+        oldest = self.release('v1', '2026-12-14', ['oldest'])
+        meta = {key: self.metadata(version, '42', min_os=floor) for key, version, floor in
+                [('newest.ipa', '3.0', '18.0'), ('middle.ipa', '2.0', '15.0'), ('oldest.ipa', '1.0', '12.0')]}
+        old, _ = self.generate([newest, middle, oldest], meta, compatTag='v2')
+        meta['middle.ipa'] = TimeoutError('temporary range failure')
+        with patch.object(b, 'gh_json', side_effect=TimeoutError('temporary release lookup')):
+            app, _ = self.generate([newest, middle, oldest], meta, previous=old, compatTag='v2')
+        from simulate_client import resolve_altstore
+        self.assertEqual(resolve_altstore(app, '15.0')['version'], '2.0')
+        self.assertEqual(resolve_altstore(app, '12.0')['version'], '1.0')
+
     def test_explicit_build_date_beats_release_page_timestamps(self):
         old = self.release('edited', '2026-11-30', ['old'], body='- Build Date: 2026-11-20')
         new = self.release('new', '2026-11-27', ['new'], body='- Build Date: 2026-11-27')
