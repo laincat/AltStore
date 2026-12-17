@@ -77,6 +77,7 @@ UPSTREAM_APPS = [
     {
         "bundleIdentifier": 'com.thebcd69.bcd',
         "repo": 'thebcd69/bcd-games',
+        "prereleaseTags": {"v0.1.1014"},  # upstream release title explicitly labels it beta
         "asset": lambda n: re.match('^BCD\\.ipa$', n) is not None,
         "name": 'BCD',
         "developerName": 'thebcd69',
@@ -754,8 +755,8 @@ UPSTREAM_APPS = [
         "subtitle": '实用工具 · 上游 SideStore',
         "category": 'utilities',
         "tintColor": '#81C039',
-        "installNotes": '官方上游（SideStore/SideStore），Bundle ID com.SideStore.SideStore 属实。本条目取自 0.7.0-alpha 的 SideStore.ipa，上游更新最频繁的是 nightly tag。免电脑续签依赖 LocalDevVPN（需额外 entitlements 的 App Store App）。',
-        "installNotesSource": 'https://github.com/SideStore/SideStore#requirements',
+        "installNotes": '官方上游（SideStore/SideStore），Bundle ID com.SideStore.SideStore 属实。沿用 SideStore.ipa 官方发布包，并跟踪夜间构建。免电脑续签依赖 LocalDevVPN（需额外 entitlements 的 App Store App）。',
+        "installNotesSource": 'https://sidestore.io/apps-v2.json/',
         "description": (
             'SideStore is an iOS application that allows you to sideload apps onto your iOS device with just your Apple ID.…'
             "\n\n上游项目：https://github.com/SideStore/SideStore"

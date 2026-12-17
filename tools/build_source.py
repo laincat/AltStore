@@ -87,6 +87,7 @@ BASE_APPS = [
     },
     {
         "repo": "Predidit/Kazumi",
+        "compatTag": "1.7.6",  # last verified iOS 12 build
         "asset": lambda n: n.startswith("Kazumi_ios_") and n.endswith(".ipa"),
         "name": "Kazumi",
         "developerName": "Predidit",
@@ -139,6 +140,7 @@ BASE_APPS = [
     },
     {
         "repo": "Kyosee/VeneraX",
+        "compatTag": "v2.1.11",  # verified iOS 14 build
         "asset": lambda n: "-ios-" in n and n.endswith(".ipa"),
         "name": "VeneraX",
         "developerName": "Kyosee",
@@ -242,6 +244,7 @@ BASE_APPS = [
     },
     {
         "repo": "breeze-project-org/Breeze",
+        "compatTag": "v2.13.2",  # verified iOS 13 build
         "asset": lambda n: n.lower().endswith(".ipa"),
         "name": "Breeze",
         "developerName": "deretame",
@@ -560,6 +563,7 @@ BASE_APPS = [
         # ARMSX3 的正式版 Release 只有 Android 的 apk；iOS 包只出现在
         # ios-<版本> 预发布里（如 ARMSX3-0.0.2.ipa），所以同样按预览版收录。
         "repo": "ARMSX2/ARMSX3",
+        "prereleaseTags": {"ios-0.0.5"},  # upstream release title explicitly labels it beta
         "asset": lambda n: n.startswith("ARMSX3-") and n.endswith(".ipa"),
         "name": "ARMSX3",
         "developerName": "ARMSX2",
@@ -1438,7 +1442,9 @@ def prefer_previous(versions, previous):
 
 def collect(rels, cfg):
     """Gather eligible IPA assets without applying the output's history limit."""
-    return [(r, a) for r in sorted(rels, key=lambda r: r.get("published_at") or "", reverse=True)
+    beta_tags = cfg.get("prereleaseTags", ())
+    return [(dict(r, prerelease=True) if r.get("tag_name") in beta_tags else r, a)
+            for r in sorted(rels, key=lambda r: r.get("published_at") or "", reverse=True)
             if not r.get("draft") and r.get("published_at")
             for a in r.get("assets", [])
             if a.get("state") in (None, "uploaded") and a.get("browser_download_url")

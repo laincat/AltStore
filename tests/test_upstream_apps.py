@@ -40,6 +40,22 @@ class UpstreamAppsTests(unittest.TestCase):
                 self.assertEqual([name for name in names if cfg["asset"](name)],
                                  [f"Apollo-Reborn-{version}{expected}.ipa"])
 
+    def test_retained_compatibility_tags_are_pinned_explicitly(self):
+        tags = {cfg["repo"]: cfg.get("compatTag") for cfg in builder.APPS}
+        for repo, tag in {"breeze-project-org/Breeze": "v2.13.2",
+                          "Predidit/Kazumi": "1.7.6", "Kyosee/VeneraX": "v2.1.11"}.items():
+            self.assertEqual(tags[repo], tag)
+
+    def test_confirmed_beta_tags_are_marked_without_reclassifying_other_releases(self):
+        for repo, tag, filename in (("ARMSX2/ARMSX3", "ios-0.0.5", "ARMSX3-0.0.5.ipa"),
+                                    ("thebcd69/bcd-games", "v0.1.1014", "BCD.ipa")):
+            cfg = next(a for a in builder.APPS if a["repo"] == repo)
+            release = {"tag_name": tag, "prerelease": False, "published_at": "2026-12-17T00:00:00Z",
+                       "assets": [{"name": filename, "browser_download_url": f"https://example.com/{filename}"}]}
+            picks = builder.collect([release, dict(release, tag_name="elsewhere")], cfg)
+            self.assertEqual([r["prerelease"] for r, _ in picks], [True, False])
+            self.assertFalse(release["prerelease"])
+
     def test_provenance_supports_both_official_filenames(self):
         cfg = next(c for c in builder.APPS if c["name"] == "Provenance")
         self.assertTrue(cfg["asset"]("Provenance.ipa"))
