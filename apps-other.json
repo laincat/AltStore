@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source.other",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "工具与其他",
-  "description": "收录 29 款 iOS 应用，涵盖实用工具、远程桌面、社交及其他应用。",
+  "description": "收录 30 款 iOS 应用，涵盖实用工具、远程桌面、社交及其他应用。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -541,6 +541,75 @@
       "downloadURL": "https://github.com/moliango/doer/releases/download/v1.8.8.1/doer-unsigned.ipa",
       "size": 28504713,
       "minOSVersion": "15.0"
+    },
+    {
+      "name": "Erosion-CN",
+      "bundleIdentifier": "com.jbdotparty.Erosion",
+      "developerName": "Kianuni",
+      "subtitle": "iOS / iPadOS 系统配置工具 · 中英双语",
+      "localizedDescription": "Kianuni 维护的中英双语系统配置工具。当前构建最低可安装于 iOS / iPadOS 26.0。按作者说明，26.x 仅部分功能可用，27.0 至 27.2.1 及 27.3 beta 1 功能完整，27.3 beta 2 起核心配置读写受限。修改系统配置可能导致设备异常或数据丢失，请先备份。软件无法为缺少 eSIM 硬件的设备增加 eSIM 支持。",
+      "iconURL": "https://raw.githubusercontent.com/Kianuni/Erosion-CN/main/PreviewIcon.png",
+      "tintColor": "#CF7D46",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.0.11",
+              "date": "2026-12-16",
+              "publishedAt": "2026-12-16T03:08:01Z",
+              "releasePublishedAt": "2026-12-16T03:08:01Z",
+              "prerelease": false,
+              "buildVersion": "36",
+              "buildNumber": "36",
+              "localizedDescription": "版本变更见作者发布页。安装门槛和功能支持范围见应用简介。",
+              "downloadURL": "https://github.com/Kianuni/Erosion-CN/releases/download/v1.0.11/Erosion_v1.0.11_Bilingual.ipa",
+              "size": 7104594,
+              "minOSVersion": "26.0",
+              "releaseTag": "v1.0.11",
+              "source": "https://github.com/Kianuni/Erosion-CN/releases/tag/v1.0.11",
+              "assetUploadedAt": "2026-12-16T03:04:56Z",
+              "assetID": "888373631",
+              "assetDigest": "sha256:9cc5a40ef1ea7752cb54d08cc3ec2109b3c871985d997233ba9e406211e93a6c"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0.11",
+          "date": "2026-12-16",
+          "publishedAt": "2026-12-16T03:08:01Z",
+          "releasePublishedAt": "2026-12-16T03:08:01Z",
+          "prerelease": false,
+          "buildVersion": "36",
+          "buildNumber": "36",
+          "localizedDescription": "版本变更见作者发布页。安装门槛和功能支持范围见应用简介。",
+          "downloadURL": "https://github.com/Kianuni/Erosion-CN/releases/download/v1.0.11/Erosion_v1.0.11_Bilingual.ipa",
+          "size": 7104594,
+          "minOSVersion": "26.0",
+          "releaseTag": "v1.0.11",
+          "source": "https://github.com/Kianuni/Erosion-CN/releases/tag/v1.0.11",
+          "assetUploadedAt": "2026-12-16T03:04:56Z",
+          "assetID": "888373631",
+          "assetDigest": "sha256:9cc5a40ef1ea7752cb54d08cc3ec2109b3c871985d997233ba9e406211e93a6c"
+        }
+      ],
+      "version": "1.0.11",
+      "versionDate": "2026-12-16",
+      "versionDescription": "版本变更见作者发布页。安装门槛和功能支持范围见应用简介。",
+      "downloadURL": "https://github.com/Kianuni/Erosion-CN/releases/download/v1.0.11/Erosion_v1.0.11_Bilingual.ipa",
+      "size": 7104594,
+      "minOSVersion": "26.0",
+      "installNotes": "作者声明签名需保留 App Groups 权限。",
+      "installNotesSource": "https://github.com/Kianuni/Erosion-CN/releases"
     },
     {
       "name": "Feather",
@@ -2151,7 +2220,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-other",
-      "caption": "工具与其他源收录 29 款 iOS 应用。",
+      "caption": "工具与其他源收录 30 款 iOS 应用。",
       "date": "2026-12-17",
       "tintColor": "#7C5CFF",
       "notify": false
