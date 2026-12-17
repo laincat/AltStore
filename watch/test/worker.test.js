@@ -166,6 +166,31 @@ test("does not authenticate the public catalog, its redirect, or the One feed", 
   }
 });
 
+test("the same queued or failed dispatch gets only one early retry", async () => {
+  for (const failed of [run("queued", null, 30), run("completed", "failure", 5)]) {
+    const state = kv();
+    const setup = { upstreamTag: "nightly", runs: [] };
+    serve(setup);
+    assert.equal((await checkTarget(target, env(state), quiet)).dispatched, true);
+    state.store.set("sent:altstore", JSON.stringify({ at: ago(35), attempts: 1 }));
+    serve({ ...setup, runs: [failed, run("completed", "success", 40)] });
+    assert.equal((await checkTarget(target, env(state), quiet)).dispatched, true);
+    assert.equal((await checkTarget(target, env(state), quiet)).dispatched, false);
+  }
+});
+
+test("notifies on a same-digest move when the old asset is absent", async () => {
+  const state = kv();
+  const old = CATALOG.apps[0].releaseChannels[0].releases[0];
+  const digest = "sha256:same";
+  const catalog = { apps: [{ versions: [{ ...old, assetDigest: digest }] }] };
+  serve({ files: { catalog }, assets: [{name: "Example.ipa", downloadUrl: old.downloadURL, digest}] });
+  assert.equal((await checkTarget(target, env(state), quiet)).dispatched, false);
+  serve({ files: { catalog }, assets: [{name: "Moved.ipa", downloadUrl: old.downloadURL.replace("Example.ipa", "Moved.ipa"), digest}] });
+  assert.equal((await checkTarget(target, env(state), quiet)).dispatched, true);
+  assert.equal((await checkTarget(target, env(state), quiet)).dispatched, false);
+});
+
 test("does not dispatch while a run is genuinely in progress", async () => {
   const state = kv();
   const calls = serve({ upstreamTag: "1.1.0", runs: [run("in_progress", null, 2)] });

@@ -835,19 +835,23 @@ def probe_ipa(url, api_url=None):
     return probe_ipa_metadata(source.total(), source.ranged)
 
 
+class InvalidIPA(ValueError):
+    """A completed probe conclusively disproved the expected package."""
+
+
 def probe_ipa_metadata(total, ranged):
     tail_len = min(200000, total)
     tail = ranged(total - tail_len, total - 1)
     i = tail.rfind(b"PK\x05\x06")
     if i < 0 or i + 22 > len(tail):
-        raise RuntimeError("未找到 zip 中央目录（EOCD）")
+        raise InvalidIPA("未找到 zip 中央目录（EOCD）")
     disk, cd_disk, disk_entries, entries = struct.unpack_from("<HHHH", tail, i + 4)
     comment_len = struct.unpack_from("<H", tail, i + 20)[0]
     if disk or cd_disk or disk_entries != entries or entries == 65535 or i + 22 + comment_len != len(tail):
-        raise ValueError("Unsupported or malformed ZIP directory")
+        raise InvalidIPA("Unsupported or malformed ZIP directory")
     cd_size, cd_off = struct.unpack_from("<II", tail, i + 12)
     if not (0 < cd_size <= MAX_RESPONSE and cd_off + cd_size <= total - tail_len + i):
-        raise ValueError("Invalid central directory bounds")
+        raise InvalidIPA("Invalid central directory bounds")
     cd = ranged(cd_off, cd_off + cd_size - 1)
 
     p, n, info = 0, len(cd), None
@@ -861,32 +865,35 @@ def probe_ipa_metadata(total, ranged):
         cml = struct.unpack_from("<H", cd, p + 32)[0]
         lofs = struct.unpack_from("<I", cd, p + 42)[0]
         if p + 46 + fnl + exl + cml > n:
-            raise ValueError("Truncated ZIP directory entry")
+            raise InvalidIPA("Truncated ZIP directory entry")
         name = cd[p + 46:p + 46 + fnl].decode("utf-8", "replace")
         is_main = (name.startswith("Payload/") and name.endswith(".app/Info.plist")
                    and name.count("/") == 2 and "Watch" not in name)
         if is_main:
             if flags & 1 or not (0 < csize <= MAX_PLIST and 0 < usize <= MAX_PLIST) or lofs + 30 > cd_off:
-                raise ValueError("Invalid Info.plist ZIP entry")
+                raise InvalidIPA("Invalid Info.plist ZIP entry")
             lh = ranged(lofs, lofs + 29)
             if lh[:4] != b"PK\x03\x04" or struct.unpack_from("<H", lh, 8)[0] != method:
-                raise ValueError("Invalid local ZIP header")
+                raise InvalidIPA("Invalid local ZIP header")
             lf, le = struct.unpack_from("<HH", lh, 26)
             d0 = lofs + 30 + lf + le
             if d0 + csize > cd_off:
-                raise ValueError("Info.plist exceeds archive bounds")
+                raise InvalidIPA("Info.plist exceeds archive bounds")
             comp = ranged(d0, d0 + csize - 1)
             raw = inflate_plist(comp, method, usize)
             if zlib.crc32(raw) & 0xffffffff != crc:
-                raise ValueError("Info.plist CRC mismatch")
-            pl = plistlib.loads(raw)
+                raise InvalidIPA("Info.plist CRC mismatch")
+            try:
+                pl = plistlib.loads(raw)
+            except (ValueError, plistlib.InvalidFileException) as exc:
+                raise InvalidIPA("Invalid Info.plist") from exc
             if not isinstance(pl, dict) or any(not isinstance(pl.get(k), str) or not pl[k].strip() for k in
                     ("CFBundleIdentifier", "CFBundleShortVersionString", "CFBundleVersion", "MinimumOSVersion")):
-                raise ValueError("Info.plist lacks required string fields")
+                raise InvalidIPA("Info.plist lacks required string fields")
             platforms = pl.get("CFBundleSupportedPlatforms") or []
             platform = pl.get("DTPlatformName")
             if (platforms and "iPhoneOS" not in platforms) or (platform and platform != "iphoneos"):
-                raise ValueError("IPA targets a platform other than iOS")
+                raise InvalidIPA("IPA targets a platform other than iOS")
             info = {
                 "bundleIdentifier": pl.get("CFBundleIdentifier"),
                 "version": pl.get("CFBundleShortVersionString"),
@@ -898,7 +905,7 @@ def probe_ipa_metadata(total, ranged):
             break
         p += 46 + fnl + exl + cml
     if not info:
-        raise RuntimeError("IPA 内未找到主 App 的 Info.plist")
+        raise InvalidIPA("IPA 内未找到主 App 的 Info.plist")
     return info
 
 
@@ -1162,13 +1169,19 @@ def make_versions(picks, repo, bundle_id=None, reprobe=False):
         if isinstance(m, Exception):
             failed[a["browser_download_url"]] = m
             continue
+        if not re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,2}", m["minOSVersion"]):
+            failed[a["browser_download_url"]] = InvalidIPA("Invalid minimum iOS version")
+            print("   ! %s %s 最低系统字段无效" % (repo, a["name"]), file=sys.stderr)
+            continue
         if any(a.get(key, m[field]) != m[field] for key, field in (
                 ("expectedVersion", "version"), ("expectedBuild", "buildVersion"))):
+            failed[a["browser_download_url"]] = InvalidIPA("Version or build mismatch")
             print("   ! %s %s 包内版本或构建号与官方下载地址不一致" % (repo, a["name"]), file=sys.stderr)
             continue
         if bundle_id is None:
             bundle_id = m["bundleIdentifier"]
         elif m["bundleIdentifier"] != bundle_id:
+            failed[a["browser_download_url"]] = InvalidIPA("Bundle ID mismatch")
             print("   ! %s %s %s bundleId 不一致，已丢弃" %
                   (repo, r["tag_name"], a["name"]), file=sys.stderr)
             continue
@@ -1364,7 +1377,8 @@ def ranked_versions(versions, previous):
     for v in ordered:
         key = release_identity(v)
         prior = known_content.get(key)
-        if prior and prior.get("assetUploadedAt"):
+        if prior and prior.get("assetUploadedAt") and (
+                v.get("assetUploadedAt"), v.get("date")) != (prior["assetUploadedAt"], prior["date"]):
             v = dict(v, assetUploadedAt=prior["assetUploadedAt"], date=prior["date"],
                      publishedAt=prior["publishedAt"])
         unique.setdefault(key, v)
@@ -1387,8 +1401,42 @@ def ranked_versions(versions, previous):
 
 
 def unavailable(error):
-    return isinstance(error, urllib.error.HTTPError) and error.code in (404, 410)
+    return isinstance(error, InvalidIPA) or (isinstance(error, urllib.error.HTTPError) and error.code in (404, 410))
 
+
+
+def restore_previous(previous, current, failed, bundle_id):
+    """Carry a verified incumbent/compatibility package only if still plausible."""
+    urls = {v["downloadURL"] for v in current}
+    digests = {v["assetDigest"] for v in current if v.get("assetDigest")}
+    best_floor = min((numeric_key(v["minOSVersion"]) for v in current), default=())
+    preview_ids = {release_identity(v) for c in previous.get("releaseChannels", [])
+                   if c["track"] != "stable" for v in c["releases"]}
+    restored = []
+    for prior in previous.get("versions", []):
+        url = prior["downloadURL"]
+        if url in urls or prior.get("assetDigest") in digests or unavailable(failed.get(url)):
+            continue
+        if not re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,2}", prior["minOSVersion"]):
+            continue
+        floor = numeric_key(prior["minOSVersion"])
+        comparison = ranked_versions([*current, prior], previous["versions"])
+        if current and comparison[0]["downloadURL"] != url and floor >= best_floor:
+            continue
+        if url not in failed:
+            try:
+                info = probe_cached(url)
+                if (info["bundleIdentifier"], info["version"], info["buildVersion"], info["minOSVersion"]) != (
+                        bundle_id, prior["version"], prior["buildVersion"], prior["minOSVersion"]):
+                    failed[url] = InvalidIPA("Previously published URL now serves a different package")
+                    continue
+            except Exception as exc:  # noqa: BLE001
+                failed[url] = exc
+                if unavailable(exc):
+                    continue
+        restored.append(dict(prior, prerelease=prior.get("prerelease", release_identity(prior) in preview_ids)))
+        best_floor = min(best_floor, floor) if best_floor else floor
+    return restored
 
 def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
     apps, carried = [], []
@@ -1437,32 +1485,24 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
             try:
                 encoded = urllib.parse.quote(tag, safe="")
                 release = gh_json(f"https://api.github.com/repos/{repo}/releases/tags/{encoded}")
-                compat, _, _ = make_versions(collect([release], cfg), repo, bundle_id, reprobe)
+                compat, _, compat_failed = make_versions(collect([release], cfg), repo, bundle_id, reprobe)
+                failed.update(compat_failed)
                 versions.extend(compat)
             except Exception as exc:  # noqa: BLE001
                 print("   ! %s %s 兼容版本抓取失败：%r" % (repo, tag, exc), file=sys.stderr)
-        ranked = ranked_versions(versions, prior)
+        restored = restore_previous(previous, versions, failed, bundle_id)
+        if restored:
+            carried.append(cfg["name"])
+            print("  ↺ %s 保留已核验版本：%s" % (cfg["name"], [v["buildVersion"] for v in restored]))
+        ranked = ranked_versions(versions + restored, prior)
         if not ranked:
-            if previous:
-                apps.append(previous)
+            if previous and prior:
+                status = "未找到可用的同应用 IPA。当前已记录的下载失效或包身份不匹配。"
+                apps.append(dict(previous, downloadUnavailable=status,
+                                 localizedDescription=f"{status}\n\n{cfg['description']}"))
                 carried.append(cfg["name"])
             print("  ↺ %s 没有可核验的匹配 IPA" % cfg["name"], file=sys.stderr)
             continue
-
-        # Missing release records and temporary probe failures cannot silently downgrade users.
-        if prior and sort_versions([prior[0], ranked[0]])[0] is prior[0] and not any(
-                v["downloadURL"] == prior[0]["downloadURL"] for v in ranked):
-            incumbent = prior[0]["downloadURL"]
-            error = failed.get(incumbent)
-            if error is None:
-                try:
-                    probe_cached(incumbent, reprobe)
-                except Exception as exc:  # noqa: BLE001
-                    error = exc
-            if not unavailable(error):
-                apps.append(previous)
-                carried.append(cfg["name"])
-                continue
 
         flat_versions = ranked[:per_app]
         min_os = numeric_key(flat_versions[-1]["minOSVersion"])

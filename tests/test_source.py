@@ -447,6 +447,38 @@ class BuildSelectionTests(unittest.TestCase):
         self.assertEqual(app['versions'][0]['buildDate'], '2026-11-27')
         self.assertEqual(app['versions'][0]['releaseTag'], 'new')
 
+    def test_replaced_current_url_with_wrong_bundle_is_not_carried_as_usable(self):
+        newer = self.release('nightly', '2026-12-16', ['current'])
+        older = self.release('old', '2026-12-15', ['low'])
+        meta = {'current.ipa': self.metadata('2.0.0', '320'),
+                'low.ipa': self.metadata('2.0.0', '262', min_os='14.0')}
+        old, _ = self.generate([newer, older], meta, bundleIdentifier='test.app')
+        meta['current.ipa'] = self.metadata('2.0.0', '333', bundle='other.app')
+        app, _ = self.generate([newer, older], meta, previous=old, bundleIdentifier='test.app')
+        self.assertEqual(app['versions'][0]['buildVersion'], '262')
+        self.assertTrue(all(v['downloadURL'] != old['downloadURL'] for v in app['versions']))
+        app, _ = self.generate([newer], meta, previous=old, bundleIdentifier='test.app')
+        self.assertEqual(app['versions'][0]['buildVersion'], '262')
+        old, _ = self.generate([newer], {'current.ipa': self.metadata('2.0.0', '320')})
+        app, _ = self.generate([newer], meta, previous=old, bundleIdentifier='test.app')
+        self.assertTrue(app['downloadUnavailable'])
+
+    def test_new_url_same_build_rebuilt_advances_and_prior_low_build_survives_timeout(self):
+        first = self.release('nightly', '2026-12-16', ['first'], prerelease=True)
+        second = self.release('nightly', '2026-12-16', ['second'], prerelease=True)
+        first['assets'][0].update(digest='sha256:' + 'a' * 64, created_at='2026-12-16T01:00:00Z')
+        second['assets'][0].update(digest='sha256:' + 'b' * 64, created_at='2026-12-17T01:00:00Z')
+        low = self.release('old', '2026-12-15', ['low'])
+        bad = self.release('ignored', '2026-12-17', ['invalid-os'])
+        meta = {name: self.metadata('2.0.0', '320') for name in ('first.ipa', 'second.ipa')}
+        meta['low.ipa'] = self.metadata('2.0.0', '262', min_os='14.0')
+        meta['invalid-os.ipa'] = self.metadata('3.0.0', '400', min_os='iOS 14')
+        old, _ = self.generate([first, low], meta)
+        meta['low.ipa'] = TimeoutError('temporary')
+        app, _ = self.generate([second, low, bad], meta, previous=old)
+        self.assertTrue(app['downloadURL'].endswith('/second.ipa'))
+        self.assertEqual([v['buildVersion'] for v in app['versions']], ['320', '262'])
+
     def test_transient_loss_of_current_asset_does_not_roll_back(self):
         current = self.release('current', '2026-11-29', ['current'])
         old = self.release('old', '2026-11-30', ['old'])

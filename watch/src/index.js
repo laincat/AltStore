@@ -214,7 +214,7 @@ async function catalogSignature(target, env, previous) {
     if (!assets.length) continue;
     const incumbent = known.get(origin);
     const urls = new Set(incumbent.map(v => normalizedUrl(v.downloadURL)));
-    const digests = new Set(incumbent.map(v => v.assetDigest).filter(Boolean));
+    const digests = new Map(incumbent.filter(v => v.assetDigest).map(v => [v.assetDigest, normalizedUrl(v.downloadURL)]));
     const tags = new Set(incumbent.map(v => v.releaseTag));
     const latestTime = Math.max(0, ...incumbent.map(v => parseTime(v.assetUploadedAt || v.publishedAt || v.date) || 0));
     const seen = Array.isArray(previous?.[origin]) ? previous[origin] : [];
@@ -222,8 +222,19 @@ async function catalogSignature(target, env, previous) {
     for (const asset of assets) {
       if (!candidates.has(asset.key) || urls.has(normalizedUrl(asset.url))) candidates.set(asset.key, asset);
     }
+    const moves = [];
     for (const asset of candidates.values()) {
-      if (seen.includes(asset.key) || digests.has(asset.key)) continue;
+      const currentUrl = normalizedUrl(asset.url);
+      const oldUrl = digests.get(asset.key);
+      if (oldUrl) {
+        if (currentUrl && currentUrl !== oldUrl && !assets.some(a => normalizedUrl(a.url) === oldUrl)) {
+          const move = `move:${asset.key}:${currentUrl}`;
+          moves.push(move);
+          if (!seen.includes(move)) pending.push(`${origin} official asset moved`);
+        }
+        continue;
+      }
+      if (seen.includes(asset.key)) continue;
       const sameUrl = urls.has(normalizedUrl(asset.url));
       const stamp = parseTime(asset.time);
       if (sameUrl && !seen.length && (!stamp || stamp <= latestTime)) continue;
@@ -232,7 +243,7 @@ async function catalogSignature(target, env, previous) {
       pending.push(`${origin} ${asset.tag || "asset"}`);
     }
     // Keep a bounded union so a temporarily absent asset cannot trigger again on reappearance.
-    state[origin] = [...new Set([...candidates.keys(), ...seen])].slice(0, 768);
+    state[origin] = [...new Set([...moves, ...candidates.keys(), ...seen])].slice(0, 768);
   }
   return { state, pending: [...new Set(pending)] };
 }
@@ -341,6 +352,7 @@ async function noteNudge(target, env, streak, log) {
 export async function checkTarget(target, env, log = console) {
   const key = `seen:${target.id}`;
   const nudgeKey = `nudge:${target.id}`;
+  const sentKey = `sent:${target.id}`;
   const previous = JSON.parse((await env.STATE.get(key)) || "null");
   const nudge = JSON.parse((await env.STATE.get(nudgeKey)) || "null");
 
@@ -356,7 +368,19 @@ export async function checkTarget(target, env, log = console) {
     pending = diffProbe(target, previous, current, result.urls);
   }
 
-  const health = runState(await workflowRuns(target, env));
+  const runs = await workflowRuns(target, env);
+  const health = runState(runs);
+  const sent = target.kind === "catalog" ? JSON.parse((await env.STATE.get(sentKey)) || "null") : null;
+  const sentAt = parseTime(sent?.at);
+  if (sentAt && (health.lastSuccess || 0) < sentAt && !health.busy && sent.attempts < 2 && !pending.length) {
+    const failed = runs.some(run => ["failure", "cancelled", "timed_out", "startup_failure"].includes(run.conclusion)
+      && (parseTime(run.updated_at) || 0) >= sentAt);
+    if (failed || health.stuck || minutesSince(sentAt) >= STUCK_MINUTES) {
+      await dispatch(target, env);
+      await env.STATE.put(sentKey, JSON.stringify({ at: new Date().toISOString(), attempts: sent.attempts + 1 }));
+      return { target: target.id, dispatched: true, pending, reason: "retry-unconfirmed-change" };
+    }
+  }
 
   if (pending.length) {
     if (health.busy) {
@@ -364,6 +388,9 @@ export async function checkTarget(target, env, log = console) {
     }
     await dispatch(target, env);
     await env.STATE.put(key, JSON.stringify(current));
+    if (target.kind === "catalog") {
+      await env.STATE.put(sentKey, JSON.stringify({ at: new Date().toISOString(), attempts: 1 }));
+    }
     // A real change restarts the nudge ladder.
     if (nudge?.streak) {
       await env.STATE.put(nudgeKey, JSON.stringify({ at: nudge.at, streak: 0 }));
