@@ -60,7 +60,7 @@
 | BCD | `com.thebcd69.bcd` | 0.1.1014 | iOS 18.0+ | 预发布 | [thebcd69/bcd-games](https://github.com/thebcd69/bcd-games) |
 | Breeze | `com.zephyr.breeze` | 3.1.4 | iOS 15.0+ | 正式 | [breeze-project-org/Breeze](https://github.com/breeze-project-org/Breeze) |
 | Camlo | `com.kianuni.Camlo` | 1.3.5 | iOS 26.0+ | 正式 | [Kianuni/Camlo](https://github.com/Kianuni/Camlo) |
-| CupO-X | `com.cupo.x` | 1.0.28 | iOS 15.0+ | 正式 | [kbykb/CupO-X](https://github.com/kbykb/CupO-X) |
+| CupO-X | `com.cupo.x` | 1.0.29 | iOS 15.0+ | 正式 | [kbykb/CupO-X](https://github.com/kbykb/CupO-X) |
 | DLiPA | `com.ahmedbafkir.dlipa` | 1.4 | iOS 13.0+ | 正式 | [AhmedBafkir/DLiPA](https://github.com/AhmedBafkir/DLiPA) |
 | Doer | `com.naine.doer` | 1.8.8.1 | iOS 15.0+ | 正式 | [moliango/doer](https://github.com/moliango/doer) |
 | DolphiniOS | `me.oatmealdome.DolphiniOS-njb-patreon-beta` | 5.0.0b6 | iOS 14.0+ | 预发布 | [OatmealDome/dolphin-ios](https://github.com/OatmealDome/dolphin-ios) |
@@ -71,7 +71,7 @@
 | Feather | `thewonderofyou.Feather` | 2.10.0 | iOS 16.0+ | 正式 | [claration/feather](https://github.com/claration/feather) |
 | GestaltEdit | `me.ssus.gestaltedit` | 2.3.1 | iOS 26.0+ | 正式 | [frs0n/GestaltEdit](https://github.com/frs0n/GestaltEdit) |
 | GestaltX | `com.huami.gestultx` | 1.1.1 | iOS 26.0+ | 正式 | [huami1314/GestaltX](https://github.com/huami1314/GestaltX) |
-| HentaiPark | `com.hentaipark.hentaiPark` | 0.17.2 | iOS 15.0+ | 预发布 | [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) |
+| HentaiPark | `com.hentaipark.hentaiPark` | 0.17.3 | iOS 15.0+ | 预发布 | [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) |
 | HermesEnabler | `com.example.HermesEnabler` | 1.0 | iOS 17.0+ | 正式 | [pookjw/HermesEnabler](https://github.com/pookjw/HermesEnabler) |
 | HGhubX | `com.hghubx.app` | 3.8.2 | iOS 15.0+ | 正式 | [zxsos/HGhubX](https://github.com/zxsos/HGhubX) |
 | Husk | `com.husk.app` | 3.4 | iOS 15.5+ | 正式 | [Leviidev/Husk](https://github.com/Leviidev/Husk) |

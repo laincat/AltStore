@@ -13151,6 +13151,27 @@
   ],
   "twobirdsfly/Hentai-Park": [
     {
+      "tag": "v0.17.3",
+      "name": "HentaiPark v0.17.3",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-17",
+      "published_at": "2026-12-17T17:56:46Z",
+      "body": "## 中文\n\n### 新功能\n\n- Windows 支持按分类浏览排行榜、逐层打开语音目录，并可在设置中开启站内搜索联想。\n- Android 和 Windows 新增备用 DNS 选项。系统无法解析站点或媒体域名时，可通过 HTTPS 向 Google 查询域名。\n\n### 改进\n\n- Android 的下载通知和离线书库会显示下载进度与已传输大小，下载中断后可重试，失败时会提示原因。\n- Android 酒馆对话增加头像和消息气泡，向上翻看历史时可以暂停跟随新回复。\n- Android 和 Windows 改进站点验证，验证通过后可继续读取原来的页面，保留搜索条件和翻页位置。\n- Windows 漫画阅读器支持滚轮翻页和复制单页或多页图片。支持网页播放的站点在原生线路不可用时可打开网页播放器。\n- Web 阅读器优先使用已下载的章节，优化了长页滚动位置恢复、窄屏视频播放和触摸操作。\n\n### 修复\n\n- 修复 Android 部分短视频首帧不显示、网页视频无法续播，以及使用系统代理时本地播放可能失败的问题。\n- 修复 Windows 调整窗口大小后部分区域无法点击，以及漫画续传时可能混用不同版本图片的问题。\n- 修复 Web 离线漫画部分拼图无法加载、未读数量不准确和事件连接中断后未恢复的问题。\n\n### 插件更新\n\n- 禁漫天堂 0.0.18 支持多选分类，区分标签搜索和关键词搜索。iXXX 0.0.21 修复多语言分类目录。\n- 谷歌智能镜头 0.0.12 支持分批加载反搜结果，筛选超时时保留原始匹配结果。\n- FC2 0.0.14 改进未登录时的搜索提示。黑料网 0.0.13 改进线路识别、搜索翻页和资源地址解析。\n\n### 注意事项\n\n- 备用 DNS 在 Android 默认开启，在 Windows 默认关闭，可在网络设置中更改。查询仅发送域名，不包含页面路径或登录信息。\n- 在 Android 和 Linux 上用本地文件替换第三方站点时，确认后会重置该站点的设置和登录状态。书库、进度和下载会保留。\n\n## English\n\n### New\n\n- Windows now lets you browse rankings by category, navigate folders in audio collections and turn on site search suggestions in Settings.\n- Android and Windows now offer fallback DNS. If the system cannot resolve a site or media domain, the app can query Google over HTTPS.\n\n### Improvements\n\n- Android download notifications and the offline library now show progress and bytes transferred. Interrupted downloads can retry, and failures show a reason.\n- Android tavern conversations now show avatars and chat bubbles. Scrolling up pauses automatic scrolling as replies arrive.\n- Android and Windows can resume the original page after site verification while keeping search filters and the current page number.\n- The Windows comic reader supports mouse wheel navigation and copying one or more pages. Supported sites can open a web player when native playback is unavailable.\n- The web reader now prefers downloaded chapters. Long pages restore their scroll position more reliably, and video controls work better on narrow touchscreens.\n\n### Fixes\n\n- Fixed missing first frames in some Android short video",
+      "ipas": [
+        {
+          "name": "HentaiPark-0.17.3-94-ios-arm64-unsigned.ipa",
+          "size": 19834861,
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.17.3/HentaiPark-0.17.3-94-ios-arm64-unsigned.ipa",
+          "id": 897078765,
+          "created_at": "2026-12-17T17:56:33Z",
+          "updated_at": "2026-12-17T17:56:35Z",
+          "digest": "sha256:ce16d79671d3116cbd53dd850ce1b16c91550049618cf848fdef7af5c8060902",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.17.2",
       "name": "HentaiPark v0.17.2",
       "pre": true,
@@ -13570,16 +13591,6 @@
       "date": "2026-11-10",
       "published_at": "2026-11-10T07:20:19Z",
       "body": "## 中文\n\n### 新功能\n- 新增音声内容域，支持目录筛选、连续播放、同步字幕与可选后台播放。\n- 新增在线游戏内容域，支持网页游戏、全屏与虚拟按键。\n- 新增互动立绘内容域，支持动态立绘浏览与原站交互。\n\n### 改进\n- 排行榜与作品资料统一使用资料插件更新频道。\n\n### 修复\n- 移除已停用的排行榜频道请求，避免影响官方插件更新与撤回检查。\n- 修复备份恢复、书库写入失败重试及阅读状态同步问题。\n- 修复离线导出遗漏、更换目录后旧导出不可见和录制内容离线读取问题。\n- 修复订阅分页、帖子定位与错误标记已读的问题。\n- 修复直播初始化、浏览器超时、朗读语言及筛选联动问题。\n- 登录凭据默认隐藏，支持显隐切换与正确的自动填充类型。\n\n### 插件更新\n- Telegram 0.0.12：修复服务消息导致分页提前结束的问题。\n\n## English\n\n### New\n- Added the audio domain with directory filters, continuous playback, synchronized subtitles and optional background playback.\n- Added online games with fullscreen and virtual controls.\n- Added interactive artwork with animated artwork and original-site interactions.\n\n### Improvements\n- Rankings and work information now share the metadata plugin update channel.\n\n### Fixes\n- Removed requests to the retired rankings channel so it no longer affects official plugin updates and withdrawal checks.\n- Fixed backup restoration, library write retries and reading-state synchronization.\n- Fixed incomplete exports, missing previous exports after directory changes and offline access to recordings.\n- Fixed subscription pagination, post navigation and premature read marking.\n- Fixed live playback initialization, browser timeouts, speech languages and dependent filters.\n- Login credentials are hidden by default with visibility controls and appropriate autofill types.\n\n### Plugin updates\n- Telegram 0.0.12: Fixed pagination stopping early on service messages.\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.12.0",
-      "name": "HentaiPark v0.12.0",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-08",
-      "published_at": "2026-11-08T16:32:16Z",
-      "body": "## 中文\n\n### 新功能\n- 新增 xHamster，支持推荐、搜索和多清晰度视频播放。\n\n### 修复\n- 修复 E-Hentai 本地下载在图片解析或会话 key 失效时失败的问题，失败后可继续下载。\n\n### 插件更新\n- E-Hentai 0.0.20：修复画廊图片解析和本地下载恢复。\n\n## English\n\n### New\n- Added xHamster with recommendations, search and multiple video qualities.\n\n### Fixes\n- Fixed E-Hentai offline downloads failing on image parsing or expired session keys, and allowed failed downloads to resume.\n\n### Plugin updates\n- E-Hentai 0.0.20: fixed gallery image parsing and offline download recovery.\n",
       "ipas": []
     }
   ],
@@ -42277,6 +42288,27 @@
   ],
   "kbykb/CupO-X": [
     {
+      "tag": "v1.0.29",
+      "name": "CupO-X v1.0.29",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-17",
+      "published_at": "2026-12-17T17:57:48Z",
+      "body": "## 更新亮点\n\n- **TVBox 多仓订阅与五端一键切仓**：新增单层（`urls`）与双层（`storeHouse`）多仓订阅支持及全平台一键切仓，兼容中文域名（IDN）、常见密文与图片伪装配置，并在纯直播仓切换时自动保留原有点播列表；\n- **零配置无感局域网历史续播同步**：同网段设备自动发现、增量合并与软删除同步观看历史和续播进度，默认开启可在设置页开关，仅同步观看进度不传任何账号与凭据；\n- **全端性能与流畅度优化**：修复代理首块失败悬挂与普通视频重复杜比探测，长剧集标签渲染大幅提速，优化播放页高频进度局部刷新、首页 6 Tab 按需挂载、聚合搜索并发控流及海报解码内存占用。",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.29-ios-unsigned.ipa",
+          "size": 16857642,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.29/CupO-X-v1.0.29-ios-unsigned.ipa",
+          "id": 897083210,
+          "created_at": "2026-12-17T17:57:42Z",
+          "updated_at": "2026-12-17T17:57:43Z",
+          "digest": "sha256:a0504b383afa83f3cbb0b6d5ead202f2c7d7c9daea0689efbf595c8e6f91ba20",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.0.28",
       "name": "CupO-X v1.0.28",
       "pre": false,
@@ -43036,6 +43068,16 @@
     }
   ],
   "Pilipala9919/MarcoMovie": [
+    {
+      "tag": "android-mobile-v0.7.31",
+      "name": "Marco Movie Android 手机 / 平板 0.7.31",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-17",
+      "published_at": "2026-12-17T17:59:09Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.7.31\n\n适用于 Android 6 及以上，版本代码 131。沿用正式签名，可覆盖升级此前的手机版并保留本地配置与收藏；本次更新仅面向 Android 手机和平板，不更改电视端或其他平台。\n\n- **首页顶栏与底部导航双样式回归与快捷切换**：恢复经典悬浮样式（首页经典品牌字标 + 右侧「多仓 / 换源 / 配置」三键浮栏 + 经典液态玻璃悬浮底栏 / 平板侧边栏），与新版「灵动胶囊」样式自由共存；可在「设置 → 外观与导航」独立切换，或长按底部「设置」按钮从快捷菜单一键切换，全面适配折叠屏、平板顶/侧栏与隐私模式。\n- **MPV HDR10 / B 站画面偏暗与外挂中文字幕渲染修复**：色调映射升级为 `bt.2390` + `target-peak=203`，对 B 站及 HDR10 / HLG / 10-bit / 杜比视界流在首帧前预检启用 `mediacodec-copy` + `vo=gpu-next`（普通 SDR 与直播维持零拷贝 `mediacodec` + `vo=gpu`），并在运行时自动提升不透明硬解 HDR10 轨道同时保留续播定位；自动部署系统 CJK 字体软链至 `libass` 并强制开启字幕可见，彻底消除外挂中文字幕不显示或方块乱码。\n- **本地字幕导入全链路修复**：支持从系统文件选择器导入 `.srt` / `.ass` / `.ssa` / `.vtt` / `.ttml` 及 `.zip` 字幕包（兼容中文文件名 ZIP 与 UTF-8 / UTF-16 / GB18030 / Big5 / Windows-1252 自动识别），后台安全暂存并在选完后自动续播；修复 Media3 文本轨道禁用未重新打开、字幕源 ID 冲突与手机端字幕挂载问题。\n- **电视直播无感切全屏、无缝返回与上次观看频道记忆**：直播预览切入全屏与退出返回直播页直接复用当前播放引擎和画面纹理，彻底消除黑屏重新连接与返回后自动跳回默认首台；按直播源自动记忆上次观看的分组、频道与线路，下次进入自动续播上次观看频道。\n- **应用内悬浮小窗与系统画中画（PiP）体验统一**：优化悬浮小窗视觉去暗幕，点击小窗左上角放大按钮统一返回原播放详情页续播；横屏与竖屏全屏点击画中画及上滑返回桌面均直入系统桌面画中画（默认开启自动画中画），并加固根壳层、搜索页与全屏播放页对系统 PiP 窗口尺寸和 `sourceRectHint` 的边界防护。\n- **夸克 / 百度网盘下载、夸克 App 登录唤起与蓝光原盘 `.iso` (`3002`) 播放修复**：修复夸克/百度网盘解析下载与流式代理兼容问题，补齐 Android 11+ 包可见性声明解决夸克登录点击打开网盘 App 无反应；增强蓝光原盘 `.iso` 识别、UDF 2.50 读取、SSRF 安全防护与租约及时回收。\n",
+      "ipas": []
+    },
     {
       "tag": "android-mobile-v0.7.30",
       "name": "Marco Movie Android 手机 / 平板 0.7.30",
@@ -44615,37 +44657,6 @@
       "published_at": "2026-11-24T04:32:01Z",
       "body": "# Marco Movie HarmonyOS NEXT 0.1.2\n\n发布日期：2026-11-24。应用版本：`0.1.2`（构建号 `1000003`），最低系统要求：HarmonyOS NEXT API 12（5.0+）。本次更新全面恢复 API 12 最低系统兼容，修复凭据安全存储、独立更新通道、直播同台换源与暂停防误重开、带请求头首播与倍速回显，并统一本地文件导入、备份往返和全站搜索体验。\n\n## 更新内容\n\n- **恢复 API 12 最低系统兼容**：修复 CI 模板重建导致包内 `minAPIVersion` / `targetAPIVersion` 被抬升至 `5.0.5(17)` 的问题，锁定 OpenHarmony Flutter 引擎并在打包后自动校验 `minAPIVersion = 50000012`、`arm64-v8a` 与 `37` 项 CatPaw 资产。\n- **凭据安全存储与无损迁移注销**：WebDAV 密码与长网盘 Cookie 写入系统 Asset Store（支持分片存储）且异常不再静默回落明文 Preferences；从 `0.1.1` 升级保留两处异值保护，注销中断后由墓碑记录防止冷启动迁回已删凭据。\n- **鸿蒙独立更新通道与版本比较**：显式识别 HarmonyOS 并读取 `/movie/updates/harmonyos.json` 与对应 GitHub Release，校验平台、版本、文件名、大小与 SHA-256；手机与智慧屏均区分远端较新、同版与远端较旧，提供未签名包签名安装指引。\n- **智慧屏直播同台换源与首帧检测**：将“手动换频道”与“自动换同台备用信号”分离，同台信号耗尽后停留在当前频道提示重试不再误跳台；仅在拿到真实渲染首帧或有效播放进度后解除首播超时计时，兼顾无进度回报的健康直播。\n- **修复直播暂停后迟到状态导致自动重开**：直播主动暂停后收到迟到 `playing=true` 与断流 `error` 时保持暂停意图并压制原生回播，等待期间持续显示“已暂停”提示，仅在用户主动点击继续后重新连接原频道。\n- **修复带请求头首播与倍速回显**：原生 `AVPlayer` 在 `setMediaSource` 失败时不再剥离 `Referer` 等请求头回退裸 URL，改为上报可重试错误；界面倍速仅提供当前引擎可执行的档位，切集后显示值与实际速率一致。\n- **统一触屏与智慧屏本地导入、备份往返及换仓搜索**：手机、平板与智慧屏的订阅、直播与配置备份导入导出统一接入鸿蒙原生文档选择器，统一鸿蒙本地备份 `32 MiB` 限制（WebDAV 保持 `8 MiB`）且损坏文件恢复失败保留原配置；智慧屏搜索突破 16 站上限，切仓或换词立即失效并取消旧请求。\n\n## 包信息与构建记录\n\n- **未签名通用 HAP（手机 / 平板 / 2in1 / 智慧屏）**：`MarcoMovie-0.1.2-harmonyos-universal.hap`（`52194925` B，更新兼容别名 `MarcoMovie-0.1.2-harmonyos.hap`），SHA-256：`22fcc43e12a912b994309da06c4ab17726246ca1d3dfd14ea23dc3d51ddf3979`。\n- **对应源码包**：`MarcoMovie-harmonyos-v0.1.2-source.zip`（`16564672` B），SHA-256：`6e49d63845afa5fa8344a6825d0eb56f73575cf810134aaaa890033e7e63a2a8`。\n- **构建提交与 CI 记录**：`0a1e07d53c5ea91defd7e6b9a3eaad6451443e74`。[HarmonyOS NEXT Release 构建与校验（Job 138167806675 · Run 45310961797）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45310961797/job/138167806675) · [公共守卫与离线校验（Job 138166288101）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45310961797/job/138166288101)。\n\n## 验证范围与已知限制\n\n- **自动化与云端构建校验**：已通过 `scripts/check_public_content.py`（`2164` 文件）、`scripts/sync_readme_versions.",
       "ipas": []
-    },
-    {
-      "tag": "appletv-v0.1.2",
-      "name": "Marco Movie Apple TV 0.1.2",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-24",
-      "published_at": "2026-11-24T07:53:37Z",
-      "body": "# Marco Movie Apple TV 0.1.2\n\n发布日期：2026-11-24。应用版本：`0.1.2`（构建号 `3`），最低系统要求：tvOS 16.0。\n\n本次更新修复了跨设备续播和收藏同步、私密订阅导出、切集换线时的断点，以及退出播放后分片仍在下载的问题。已通过 Apple TV 4K 模拟器（tvOS 26.2）58 项自动测试。本版尚未经物理 Apple TV 验证。如遇问题，欢迎在 GitHub Issues 附上 Apple TV 型号、tvOS 版本、触发步骤，以及升级前是否正常。\n\n## 更新内容\n\n- **跨设备续播与收藏同步**：统一订阅来源识别与旧设备 ID 映射（兼容仅开启“历史与收藏同步”及双开关同时开启场景），防止同步覆盖本地新增操作，并在来源歧义时保留旧记录不串片。\n- **私密订阅隔离与公开导出过滤**：私密父订阅强制覆盖点播与直播子项并从普通首页、搜索、直播、片库与背景海报中彻底隐藏；普通备份、WebDAV 与局域网扫码导出均过滤私密子站（含顶层数组与单站对象 JSON 形态），避免私密片名与海报被重新上传。\n- **切集换线断点与选集分页**：修复切集、换线和跨线路长剧分页时的断点保存与焦点定位，优化原生选集菜单交互。\n- **播放器分片与资源回收**：修复退出播放或切换片源后本地并发 Range 代理分片仍在后台下载的问题，完善 206 完整性检查与会话撤销清理；同步修复干净检出下的 QuickJS-NG 脚本资源打包。\n\n## 包信息与构建记录\n\n- **未签名 IPA（Apple TV / tvOS 16.0+）**：`MarcoMovie-0.1.2-tvos-appletv-unsigned.ipa`（`3426893` B，更新兼容别名 `MarcoMovie-0.1.2-appletv-unsigned.ipa`），SHA-256：`6a8eabfcb086db4729054e2a46727bd937a05843d78cc00a50928b3fd21e042a`。\n- **对应源码包**：`MarcoMovie-appletv-v0.1.2-source.zip`（`16635551` B），SHA-256：`12a417fe040e25527d8385f3e68372c310080aeba2a35c900d3ed5a1e3df77ea`。\n- **构建提交**：`185534c506748ccf113513e9caa51d9f2a268669`。[Apple TV 构建与模拟器验证记录（45346880559）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45346880559)。\n\n## 验证范围与已知限制\n\n- 已通过公共内容守卫检查、`tvos/test_tvos_project.py`（`8/8`）、macOS 原生 `swift test`（`52/52`）、Apple TV 4K 模拟器（tvOS 26.2）`58/58` 项自动化与 UI/E2E 回归测试及 Xcode `appletvos` Release 打包解包自检（确认 Bundle ID `com.pilipala.marcoMovie.tv`、`0.1.2` / build `3`、`MinimumOSVersion = 16.0`、`js-host` `6` 项与 `catpaw` `26` 项完整）。\n- 已知限制：发布包为未签名 `.ipa`，需通过 Xcode、Sideloadly、自签工具或巨魔（TrollStore tvOS）安装；受 tvOS 系统沙盒限制不支持 Android JAR 插件、JIT 执行或持久化大缓存。\n- 注意事项：本版尚未经物理 Apple TV 验证，如遇问题欢迎在 GitHub Issues 附上 Apple TV 型号、tvOS 版本、触发步骤，以及升级前是否正常。\n",
-      "ipas": [
-        {
-          "name": "MarcoMovie-0.1.2-appletv-unsigned.ipa",
-          "size": 3426893,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/appletv-v0.1.2/MarcoMovie-0.1.2-appletv-unsigned.ipa",
-          "id": 786229897,
-          "created_at": "2026-11-24T07:53:20Z",
-          "updated_at": "2026-11-24T07:53:29Z",
-          "digest": "sha256:6a8eabfcb086db4729054e2a46727bd937a05843d78cc00a50928b3fd21e042a",
-          "state": "uploaded"
-        },
-        {
-          "name": "MarcoMovie-0.1.2-tvos-appletv-unsigned.ipa",
-          "size": 3426893,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/appletv-v0.1.2/MarcoMovie-0.1.2-tvos-appletv-unsigned.ipa",
-          "id": 786229910,
-          "created_at": "2026-11-24T07:53:20Z",
-          "updated_at": "2026-11-24T07:53:29Z",
-          "digest": "sha256:6a8eabfcb086db4729054e2a46727bd937a05843d78cc00a50928b3fd21e042a",
-          "state": "uploaded"
-        }
-      ]
     }
   ],
   "TMaume/Recon-Bolt-Revived": [
