@@ -1007,7 +1007,7 @@ def avplay_releases(homepage):
              'assets': [asset]}]
 
 
-def one_releases(cfg):
+def one_releases(cfg, failures=None):
     source_url = cfg['altSourceURL']
     origin = source_url.rsplit('/', 1)[0]
     source = json.loads(fetch(source_url)[0])
@@ -1023,14 +1023,21 @@ def one_releases(cfg):
         url = f'{origin}/releases/{tag}/{name}'
         if version['downloadURL'] != url:
             raise ValueError('One download must use the versioned first-party URL')
-        ipa = fetch(url)[0]
-        size = len(ipa)
-        if size != version['size'] or hashlib.sha256(ipa).hexdigest() != version['sha256']:
-            raise ValueError('One IPA does not match the published checksum or size')
-        info = probe_ipa_metadata(size, lambda start, end: ipa[start:end + 1])
-        if (info['bundleIdentifier'], info['version'], info['buildVersion']) != (
-                cfg['bundleIdentifier'], release, build):
-            raise ValueError('One IPA metadata does not match the published version')
+        try:
+            ipa = fetch(url)[0]
+            size = len(ipa)
+            if size != version['size'] or hashlib.sha256(ipa).hexdigest() != version['sha256']:
+                raise InvalidIPA('One IPA does not match the published checksum or size')
+            info = probe_ipa_metadata(size, lambda start, end: ipa[start:end + 1])
+            if (info['bundleIdentifier'], info['version'], info['buildVersion']) != (
+                    cfg['bundleIdentifier'], release, build):
+                raise InvalidIPA('One IPA metadata does not match the published version')
+        except Exception as exc:  # noqa: BLE001
+            if failures is None:
+                raise
+            failures[url] = exc
+            print(f"   ! {url}: {exc!r}", file=sys.stderr)
+            continue
         releases.append({'tag_name': f'v{tag}', 'published_at': version['date'],
                          'body': version.get('localizedDescription'), 'source': source_url,
                          'assets': [{'name': name, 'browser_download_url': url, 'size': size,
@@ -1070,7 +1077,7 @@ def verify_catalog_ipa(url, expected_size, digest, reprobe):
     return metadata
 
 
-def altstore_releases(cfg, per_app, reprobe):
+def altstore_releases(cfg, per_app, reprobe, failures=None):
     source = cfg["altSourceURL"]
     data = json.loads(fetch(source)[0])
     app, = (a for a in data["apps"] if a.get("bundleIdentifier") == cfg["bundleIdentifier"])
@@ -1094,6 +1101,8 @@ def altstore_releases(cfg, per_app, reprobe):
             if (info["bundleIdentifier"], info["version"], info["minOSVersion"]) != (cfg["bundleIdentifier"], label, minimum):
                 raise InvalidIPA("AltStore public feed does not match the IPA")
         except Exception as exc:  # noqa: BLE001
+            if failures is not None:
+                failures[url] = exc
             print(f"   ! {url}: {exc!r}", file=sys.stderr)
             continue
         floor = min(floor, numeric_key(minimum)) if floor is not None else numeric_key(minimum)
@@ -1513,17 +1522,18 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
         repo = cfg["repo"]
         previous = prev.get(repo) or prev.get(cfg.get("previousRepo")) or {}
         known_unavailable = previous.get("downloadUnavailable") or cfg.get("downloadUnavailable")
+        official_failures = {}
         try:
             if cfg.get("altSourceURL") == "https://apps.altstore.io/":
                 try:
-                    rels = altstore_releases(cfg, per_app, reprobe)
+                    rels = altstore_releases(cfg, per_app, reprobe, official_failures)
                 except Exception as exc:  # noqa: BLE001
                     print(f"   ! AltStore 官方订阅暂不可读：{exc!r}", file=sys.stderr)
                     rels = []
                 if not rels:
                     rels = get_releases(repo, refresh)
             elif cfg.get('altSourceURL'):
-                rels = one_releases(cfg)
+                rels = one_releases(cfg, official_failures)
             elif cfg.get('homepage'):
                 rels = avplay_releases(cfg['homepage'])
             else:
@@ -1531,6 +1541,9 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
         except Exception as e:  # noqa: BLE001
             # 抓不到 Release（限流/断网）时绝不丢应用：沿用上一次生成的条目
             if previous:
+                url = previous.get("downloadURL")
+                if isinstance(official_failures.get(url), InvalidIPA):
+                    raise ValueError(f"{cfg['name']} ({repo}): {url}: {official_failures[url]}; no verified replacement") from e
                 status = known_unavailable
                 if status:
                     previous = dict(previous, downloadUnavailable=status,
@@ -1543,11 +1556,13 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
             continue
 
         prior = previous.get("versions", [])
-        picks = collect(rels, cfg)
+        picks = [(r, a) for r, a in collect(rels, cfg)
+                 if not unavailable(official_failures.get(a["browser_download_url"]))]
         versions, bundle_id, failed = make_versions(
             picks, repo, bundle_id=cfg.get("bundleIdentifier") or previous.get("bundleIdentifier"),
             reprobe=reprobe or bool(known_unavailable),
         )
+        failed.update(official_failures)
         compat_tag = cfg.get("compatTag")
         keep_tags = {compat_tag} if compat_tag else set()
         history_prefix = f"https://github.com/{repo}/releases/tag/".casefold()

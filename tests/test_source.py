@@ -531,6 +531,40 @@ class BuildSelectionTests(unittest.TestCase):
         app, _ = self.generate([release], {'current.ipa': metadata}, previous=old)
         self.assertNotIn('downloadUnavailable', app)
 
+    def test_official_digest_failure_disqualifies_previously_published_url(self):
+        cfg = next(app for app in b.APPS if app['name'] == 'AltStore')
+        def asset(label):
+            return {'version': label, 'minOSVersion': '17.4', 'size': 100,
+                    'sha256': 'a' * 64, 'date': '2026-12-11T01:00:00Z',
+                    'downloadURL': f'https://cdn.altstore.io/file/altstore/apps/altstore/{label.replace(".", "_")}.ipa'}
+        first, other = asset('2.3.4'), asset('2.3.3')
+        metadata = [self.metadata(label, build, cfg['bundleIdentifier'], '17.4')
+                    for label, build in (('2.3.4', '76'), ('2.3.3', '75'))]
+        feed = {'apps': [{'bundleIdentifier': cfg['bundleIdentifier'], 'versions': [first, other]}]}
+        with patch.object(b, 'APPS', [cfg]), patch.object(b, 'fetch', return_value=(json.dumps(feed).encode(), {})):
+            with patch.object(b, 'verify_catalog_ipa', side_effect=metadata):
+                original = b.build()[0]['apps'][0]
+            with (patch.object(b, 'load_previous', return_value={cfg['repo']: original}),
+                  patch.object(b, 'verify_catalog_ipa', side_effect=[b.InvalidIPA('checksum mismatch'), metadata[1]]),
+                  patch.object(b, 'probe_cached', return_value=metadata[0]) as unverified):
+                new = b.build(prev_path='previous.json')[0]['apps'][0]
+        self.assertEqual(new['downloadURL'], other['downloadURL'])
+        unverified.assert_not_called()
+
+    def test_one_old_url_with_a_failed_checksum_cannot_be_carried(self):
+        cfg = next(app for app in b.APPS if app['name'] == 'One')
+        url = 'https://yu9191.pages.dev/releases/2.2.0-30/One-unsigned.ipa'
+        version = {'version': '2.2.0', 'buildVersion': '30', 'date': '2026-12-15T00:00:00Z',
+                   'downloadURL': url, 'size': 4, 'sha256': '0' * 64}
+        feed = {'apps': [{'bundleIdentifier': cfg['bundleIdentifier'], 'versions': [version]}]}
+        prior = {'downloadURL': url, 'versions': [dict(version, minOSVersion='15.0')],
+                 'bundleIdentifier': cfg['bundleIdentifier']}
+        with (patch.object(b, 'APPS', [cfg]),
+              patch.object(b, 'load_previous', return_value={cfg['repo']: prior}),
+              patch.object(b, 'fetch', side_effect=[(json.dumps(feed).encode(), {}), (b'junk', {})]),
+              self.assertRaisesRegex(ValueError, 'checksum or size; no verified replacement')):
+            b.build(prev_path='previous.json')
+
     def test_transient_loss_of_current_asset_does_not_roll_back(self):
         current = self.release('current', '2026-11-29', ['current'])
         old = self.release('old', '2026-11-30', ['old'])
