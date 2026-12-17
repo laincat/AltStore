@@ -26,7 +26,9 @@
             {
               "version": "2.6.1-nightly.20261214.0451",
               "date": "2026-12-14",
-              "publishedAt": "2026-12-14T05:14:54Z",
+              "publishedAt": "2026-12-14T05:14:57Z",
+              "releasePublishedAt": "2026-12-14T05:14:54Z",
+              "prerelease": true,
               "buildVersion": "261",
               "buildNumber": "261",
               "localizedDescription": "🧪 预发布 nightly-20261214（2026-12-14）\n\nAutomated nightly build for community testing (unsigned).\n\nEvery download is named ARMSX2-nightly-DATE-COMMIT-PLATFORM, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARM…",
@@ -35,6 +37,9 @@
               "minOSVersion": "17.4",
               "releaseTag": "nightly-20261214",
               "source": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261214",
+              "assetUploadedAt": "2026-12-14T05:14:57Z",
+              "assetID": "877946770",
+              "assetDigest": "sha256:0bd05695c95ea0379000e5ce24d2bb422a8b821529fe6ec72313914cd856c28b",
               "buildDate": "2026-12-14"
             }
           ]
@@ -44,7 +49,9 @@
         {
           "version": "2.6.1-nightly.20261214.0451",
           "date": "2026-12-14",
-          "publishedAt": "2026-12-14T05:14:54Z",
+          "publishedAt": "2026-12-14T05:14:57Z",
+          "releasePublishedAt": "2026-12-14T05:14:54Z",
+          "prerelease": true,
           "buildVersion": "261",
           "buildNumber": "261",
           "localizedDescription": "🧪 预发布 nightly-20261214（2026-12-14）\n\nAutomated nightly build for community testing (unsigned).\n\nEvery download is named ARMSX2-nightly-DATE-COMMIT-PLATFORM, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARM…",
@@ -53,6 +60,9 @@
           "minOSVersion": "17.4",
           "releaseTag": "nightly-20261214",
           "source": "https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261214",
+          "assetUploadedAt": "2026-12-14T05:14:57Z",
+          "assetID": "877946770",
+          "assetDigest": "sha256:0bd05695c95ea0379000e5ce24d2bb422a8b821529fe6ec72313914cd856c28b",
           "buildDate": "2026-12-14"
         }
       ],
@@ -61,7 +71,8 @@
       "versionDescription": "🧪 预发布 nightly-20261214（2026-12-14）\n\nAutomated nightly build for community testing (unsigned).\n\nEvery download is named ARMSX2-nightly-DATE-COMMIT-PLATFORM, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARM…",
       "downloadURL": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261214/ARMSX2-nightly-20261214-2eb73a3455-iOS-arm64.ipa",
       "size": 42483616,
-      "minOSVersion": "17.4"
+      "minOSVersion": "17.4",
+      "beta": true
     },
     {
       "name": "ARMSX3",
@@ -84,6 +95,8 @@
               "version": "0.0.5",
               "date": "2026-12-01",
               "publishedAt": "2026-12-01T19:09:36Z",
+              "releasePublishedAt": "2026-12-01T19:09:36Z",
+              "prerelease": false,
               "buildVersion": "13",
               "buildNumber": "13",
               "localizedDescription": "First boot and memory\r\n\r\nGames with more than one executable boot sooner. The first boot used to compile every executable on the disc, such as a multiplayer or Zombies build, before the game showed anything. Now the boot compiles only the executable being started, along with the game's libraries as before, and each of the others compiles the first time the game starts it. With two compile threads on a Mac, Call of Duty: Black Ops reached its first frame in 125 s instead of 335 s, Black Ops II in 147 s instead of 273 s and Ghosts in 98 s instead of 186 s.\r\n\r\nThe first multiplayer start takes longer. The time those executables took moves to the first time you start them. On a fresh cache, star…",
@@ -91,7 +104,10 @@
               "size": 49793978,
               "minOSVersion": "17.4",
               "releaseTag": "ios-0.0.5",
-              "source": "https://github.com/ARMSX2/ARMSX3/releases/tag/ios-0.0.5"
+              "source": "https://github.com/ARMSX2/ARMSX3/releases/tag/ios-0.0.5",
+              "assetUploadedAt": "2026-12-01T19:09:30Z",
+              "assetID": "818824217",
+              "assetDigest": "sha256:397ceab3749bd1537ba934fbd9ce405eeed1d1385782d26c8efaf50a058c551c"
             }
           ]
         }
@@ -101,6 +117,8 @@
           "version": "0.0.5",
           "date": "2026-12-01",
           "publishedAt": "2026-12-01T19:09:36Z",
+          "releasePublishedAt": "2026-12-01T19:09:36Z",
+          "prerelease": false,
           "buildVersion": "13",
           "buildNumber": "13",
           "localizedDescription": "First boot and memory\r\n\r\nGames with more than one executable boot sooner. The first boot used to compile every executable on the disc, such as a multiplayer or Zombies build, before the game showed anything. Now the boot compiles only the executable being started, along with the game's libraries as before, and each of the others compiles the first time the game starts it. With two compile threads on a Mac, Call of Duty: Black Ops reached its first frame in 125 s instead of 335 s, Black Ops II in 147 s instead of 273 s and Ghosts in 98 s instead of 186 s.\r\n\r\nThe first multiplayer start takes longer. The time those executables took moves to the first time you start them. On a fresh cache, star…",
@@ -108,7 +126,10 @@
           "size": 49793978,
           "minOSVersion": "17.4",
           "releaseTag": "ios-0.0.5",
-          "source": "https://github.com/ARMSX2/ARMSX3/releases/tag/ios-0.0.5"
+          "source": "https://github.com/ARMSX2/ARMSX3/releases/tag/ios-0.0.5",
+          "assetUploadedAt": "2026-12-01T19:09:30Z",
+          "assetID": "818824217",
+          "assetDigest": "sha256:397ceab3749bd1537ba934fbd9ce405eeed1d1385782d26c8efaf50a058c551c"
         }
       ],
       "version": "0.0.5",
@@ -139,6 +160,8 @@
               "version": "0.1.1014",
               "date": "2026-12-16",
               "publishedAt": "2026-12-16T07:59:10Z",
+              "releasePublishedAt": "2026-12-16T07:59:10Z",
+              "prerelease": false,
               "buildVersion": "1014",
               "buildNumber": "1014",
               "localizedDescription": "BCD 0.1.1014 (Beta)\n\nThis update covers the changes since 0.1.1012. It adds an in-app aspect ratio mod installer, improves Steam Cloud save handling, and updates the game profiles and runtime paths used by Football Manager 27, Hades, NINJA GAIDEN Σ2, WARRIORS OROCHI 3 Ultimate, and other games.\nAspect ratio mods\n\n- Open Mods › Aspect Ratio Mod on a supported Steam game installed on the device. For entries that support automatic installation, BCD downloads the selected files on demand and verifies their SHA-256 checksums. The catalog contains 208 hosted entries and one external author download.\n- Use Sync on supported mods to apply changes to the game's configured resolution. Remove restores…",
@@ -146,7 +169,10 @@
               "size": 240701010,
               "minOSVersion": "18.0",
               "releaseTag": "v0.1.1014",
-              "source": "https://github.com/thebcd69/bcd-games/releases/tag/v0.1.1014"
+              "source": "https://github.com/thebcd69/bcd-games/releases/tag/v0.1.1014",
+              "assetUploadedAt": "2026-12-16T07:46:56Z",
+              "assetID": "889309810",
+              "assetDigest": "sha256:a42aff559b049ba549add00d3d217f434c0b69888064e5fb4d6406ace3818e29"
             }
           ]
         }
@@ -156,6 +182,8 @@
           "version": "0.1.1014",
           "date": "2026-12-16",
           "publishedAt": "2026-12-16T07:59:10Z",
+          "releasePublishedAt": "2026-12-16T07:59:10Z",
+          "prerelease": false,
           "buildVersion": "1014",
           "buildNumber": "1014",
           "localizedDescription": "BCD 0.1.1014 (Beta)\n\nThis update covers the changes since 0.1.1012. It adds an in-app aspect ratio mod installer, improves Steam Cloud save handling, and updates the game profiles and runtime paths used by Football Manager 27, Hades, NINJA GAIDEN Σ2, WARRIORS OROCHI 3 Ultimate, and other games.\nAspect ratio mods\n\n- Open Mods › Aspect Ratio Mod on a supported Steam game installed on the device. For entries that support automatic installation, BCD downloads the selected files on demand and verifies their SHA-256 checksums. The catalog contains 208 hosted entries and one external author download.\n- Use Sync on supported mods to apply changes to the game's configured resolution. Remove restores…",
@@ -163,7 +191,10 @@
           "size": 240701010,
           "minOSVersion": "18.0",
           "releaseTag": "v0.1.1014",
-          "source": "https://github.com/thebcd69/bcd-games/releases/tag/v0.1.1014"
+          "source": "https://github.com/thebcd69/bcd-games/releases/tag/v0.1.1014",
+          "assetUploadedAt": "2026-12-16T07:46:56Z",
+          "assetID": "889309810",
+          "assetDigest": "sha256:a42aff559b049ba549add00d3d217f434c0b69888064e5fb4d6406ace3818e29"
         }
       ],
       "version": "0.1.1014",
@@ -200,7 +231,9 @@
             {
               "version": "5.0.0b6",
               "date": "2026-06-20",
-              "publishedAt": "2026-06-20T07:01:54Z",
+              "publishedAt": "2026-06-20T07:09:16Z",
+              "releasePublishedAt": "2026-06-20T07:01:54Z",
+              "prerelease": true,
               "buildVersion": "26",
               "buildNumber": "26",
               "localizedDescription": "🧪 预发布 5.0.0b6（2026-06-20）\n\n* Fixed JIT support on A13/A14/M1 devices running iOS 27 beta. (@CelloSerenity)\r\n* Fixed wrong app version number introduced in 5.0.0b5. (@CelloSerenity)\r\n\r\nThe next update will be sometime after the next official Dolphin release. It will include a core update.\r\n\r\nFull Changelog: https://github.com/OatmealDome/dolphin-ios/compare/v5.0.0b5...v5.0.0b6",
@@ -208,7 +241,10 @@
               "size": 17963367,
               "minOSVersion": "14.0",
               "releaseTag": "v5.0.0b6",
-              "source": "https://github.com/OatmealDome/dolphin-ios/releases/tag/v5.0.0b6"
+              "source": "https://github.com/OatmealDome/dolphin-ios/releases/tag/v5.0.0b6",
+              "assetUploadedAt": "2026-06-20T07:09:16Z",
+              "assetID": "452803474",
+              "assetDigest": "sha256:8460c194f0b24ab3a15594e800e1533cb14e90e0aa51527b3609c7ac0f9745c2"
             }
           ]
         }
@@ -217,7 +253,9 @@
         {
           "version": "5.0.0b6",
           "date": "2026-06-20",
-          "publishedAt": "2026-06-20T07:01:54Z",
+          "publishedAt": "2026-06-20T07:09:16Z",
+          "releasePublishedAt": "2026-06-20T07:01:54Z",
+          "prerelease": true,
           "buildVersion": "26",
           "buildNumber": "26",
           "localizedDescription": "🧪 预发布 5.0.0b6（2026-06-20）\n\n* Fixed JIT support on A13/A14/M1 devices running iOS 27 beta. (@CelloSerenity)\r\n* Fixed wrong app version number introduced in 5.0.0b5. (@CelloSerenity)\r\n\r\nThe next update will be sometime after the next official Dolphin release. It will include a core update.\r\n\r\nFull Changelog: https://github.com/OatmealDome/dolphin-ios/compare/v5.0.0b5...v5.0.0b6",
@@ -225,7 +263,10 @@
           "size": 17963367,
           "minOSVersion": "14.0",
           "releaseTag": "v5.0.0b6",
-          "source": "https://github.com/OatmealDome/dolphin-ios/releases/tag/v5.0.0b6"
+          "source": "https://github.com/OatmealDome/dolphin-ios/releases/tag/v5.0.0b6",
+          "assetUploadedAt": "2026-06-20T07:09:16Z",
+          "assetID": "452803474",
+          "assetDigest": "sha256:8460c194f0b24ab3a15594e800e1533cb14e90e0aa51527b3609c7ac0f9745c2"
         }
       ],
       "version": "5.0.0b6",
@@ -233,7 +274,8 @@
       "versionDescription": "🧪 预发布 5.0.0b6（2026-06-20）\n\n* Fixed JIT support on A13/A14/M1 devices running iOS 27 beta. (@CelloSerenity)\r\n* Fixed wrong app version number introduced in 5.0.0b5. (@CelloSerenity)\r\n\r\nThe next update will be sometime after the next official Dolphin release. It will include a core update.\r\n\r\nFull Changelog: https://github.com/OatmealDome/dolphin-ios/compare/v5.0.0b5...v5.0.0b6",
       "downloadURL": "https://github.com/OatmealDome/dolphin-ios/releases/download/v5.0.0b6/Non-Jailbroken.ipa",
       "size": 17963367,
-      "minOSVersion": "14.0"
+      "minOSVersion": "14.0",
+      "beta": true
     },
     {
       "name": "DukeX",
@@ -255,7 +297,9 @@
             {
               "version": "1.0.2",
               "date": "2026-06-30",
-              "publishedAt": "2026-06-30T12:21:27Z",
+              "publishedAt": "2026-06-30T12:54:39Z",
+              "releasePublishedAt": "2026-06-30T12:21:27Z",
+              "prerelease": false,
               "buildVersion": "102",
               "buildNumber": "102",
               "localizedDescription": "DukeX v1.0.2 - Expanding the Xbox Experience\n\nDukeX v1.0.2 is our biggest step yet toward preserving the full original Xbox\nexperience, not just the games. This release introduces the first native macOS\nbuild, expands XB.Live integration, and brings richer community features to both\niOS and macOS.\nWhat's New\n\n- Native macOS release: DukeX is now available as a Mac Catalyst desktop build\n  packaged with a nested Xemu fork, pairing desktop Xemu compatibility with the\n  DukeX interface.\n- XB.Live Rich Presence and playtime tracking: friends can see what you are\n  playing while DukeX tracks supported playtime sessions.\n- XB.Live messaging: threaded conversations, friend messaging, unread\n  indic…",
@@ -263,7 +307,10 @@
               "size": 20345841,
               "minOSVersion": "16.0",
               "releaseTag": "v1.0.2",
-              "source": "https://github.com/MaftyManicEMU/DukeX/releases/tag/v1.0.2"
+              "source": "https://github.com/MaftyManicEMU/DukeX/releases/tag/v1.0.2",
+              "assetUploadedAt": "2026-06-30T12:54:39Z",
+              "assetID": "462159780",
+              "assetDigest": "sha256:06565826bc2279e9201d6ffd883c9947e7df97c96a9421f9fba7748e6628d63b"
             }
           ]
         }
@@ -272,7 +319,9 @@
         {
           "version": "1.0.2",
           "date": "2026-06-30",
-          "publishedAt": "2026-06-30T12:21:27Z",
+          "publishedAt": "2026-06-30T12:54:39Z",
+          "releasePublishedAt": "2026-06-30T12:21:27Z",
+          "prerelease": false,
           "buildVersion": "102",
           "buildNumber": "102",
           "localizedDescription": "DukeX v1.0.2 - Expanding the Xbox Experience\n\nDukeX v1.0.2 is our biggest step yet toward preserving the full original Xbox\nexperience, not just the games. This release introduces the first native macOS\nbuild, expands XB.Live integration, and brings richer community features to both\niOS and macOS.\nWhat's New\n\n- Native macOS release: DukeX is now available as a Mac Catalyst desktop build\n  packaged with a nested Xemu fork, pairing desktop Xemu compatibility with the\n  DukeX interface.\n- XB.Live Rich Presence and playtime tracking: friends can see what you are\n  playing while DukeX tracks supported playtime sessions.\n- XB.Live messaging: threaded conversations, friend messaging, unread\n  indic…",
@@ -280,7 +329,10 @@
           "size": 20345841,
           "minOSVersion": "16.0",
           "releaseTag": "v1.0.2",
-          "source": "https://github.com/MaftyManicEMU/DukeX/releases/tag/v1.0.2"
+          "source": "https://github.com/MaftyManicEMU/DukeX/releases/tag/v1.0.2",
+          "assetUploadedAt": "2026-06-30T12:54:39Z",
+          "assetID": "462159780",
+          "assetDigest": "sha256:06565826bc2279e9201d6ffd883c9947e7df97c96a9421f9fba7748e6628d63b"
         }
       ],
       "version": "1.0.2",
@@ -317,6 +369,8 @@
               "version": "1.0.0",
               "date": "2026-09-14",
               "publishedAt": "2026-09-14T23:13:23Z",
+              "releasePublishedAt": "2026-09-14T23:13:23Z",
+              "prerelease": false,
               "buildVersion": "1",
               "buildNumber": "1",
               "localizedDescription": "An x86-64 PC emulator for iOS, running guest code on FEXCore.\n\n2048 and tic tac toe both run. Add them from the Library tab and play with the on-screen arrow keys.\n\nDownloads\n- Fathom.ipa - the app, unsigned, for sideloading. Needs StikDebug attached for JIT.\n- tictactoe - arrows move, Enter places, against a minimax bot that cannot be beaten.\n- play2048 - arrows slide the board.\n\nCopy the two game binaries into Fathom's Programs folder, or import them from the Library tab.",
@@ -324,7 +378,10 @@
               "size": 1175175,
               "minOSVersion": "18.0",
               "releaseTag": "v1.0.0",
-              "source": "https://github.com/Leviidev/Fathom/releases/tag/v1.0.0"
+              "source": "https://github.com/Leviidev/Fathom/releases/tag/v1.0.0",
+              "assetUploadedAt": "2026-09-14T23:13:23Z",
+              "assetID": "564422070",
+              "assetDigest": "sha256:5527909766a037d2a6c881244d5d68945ac75ac8b2e4aa57503cc11d7689f6d1"
             }
           ]
         }
@@ -334,6 +391,8 @@
           "version": "1.0.0",
           "date": "2026-09-14",
           "publishedAt": "2026-09-14T23:13:23Z",
+          "releasePublishedAt": "2026-09-14T23:13:23Z",
+          "prerelease": false,
           "buildVersion": "1",
           "buildNumber": "1",
           "localizedDescription": "An x86-64 PC emulator for iOS, running guest code on FEXCore.\n\n2048 and tic tac toe both run. Add them from the Library tab and play with the on-screen arrow keys.\n\nDownloads\n- Fathom.ipa - the app, unsigned, for sideloading. Needs StikDebug attached for JIT.\n- tictactoe - arrows move, Enter places, against a minimax bot that cannot be beaten.\n- play2048 - arrows slide the board.\n\nCopy the two game binaries into Fathom's Programs folder, or import them from the Library tab.",
@@ -341,7 +400,10 @@
           "size": 1175175,
           "minOSVersion": "18.0",
           "releaseTag": "v1.0.0",
-          "source": "https://github.com/Leviidev/Fathom/releases/tag/v1.0.0"
+          "source": "https://github.com/Leviidev/Fathom/releases/tag/v1.0.0",
+          "assetUploadedAt": "2026-09-14T23:13:23Z",
+          "assetID": "564422070",
+          "assetDigest": "sha256:5527909766a037d2a6c881244d5d68945ac75ac8b2e4aa57503cc11d7689f6d1"
         }
       ],
       "version": "1.0.0",
@@ -374,6 +436,8 @@
               "version": "0.1.3",
               "date": "2026-11-06",
               "publishedAt": "2026-11-06T05:45:57Z",
+              "releasePublishedAt": "2026-11-06T05:45:57Z",
+              "prerelease": true,
               "buildVersion": "145",
               "buildNumber": "145",
               "localizedDescription": "🧪 预发布 0.1.3-alpha.6（2026-11-06）\n\nSteam64 setup, one step at a time\n\nExperimental prerelease · Build145 · Known issue: Steam can freeze after the third game exit. This update improves setup; it does not fix that stability issue.\nWhat’s new\n\n- Install Steam64 in the launcher: downloads the matched Steam/browser packages from Valve over HTTPS, verifies sizes/SHA-256 and installs with rollback. Cancel/retry, Verify/Repair and Return to previous environment are available.\n- Four clear actions: Install Steam → Connect LocalDevVPN → Pair this device → Enable JIT. Runtime preparation is automatic, signing/address checks remain mandatory, completed steps are checked/skipped and the view follows the next action.\n- Pair in iDeck: star…",
@@ -381,7 +445,10 @@
               "size": 173835258,
               "minOSVersion": "26.0",
               "releaseTag": "v0.1.3-alpha.6",
-              "source": "https://github.com/kuscholar/iDeck/releases/tag/v0.1.3-alpha.6"
+              "source": "https://github.com/kuscholar/iDeck/releases/tag/v0.1.3-alpha.6",
+              "assetUploadedAt": "2026-11-06T05:44:05Z",
+              "assetID": "716063183",
+              "assetDigest": "sha256:caf3be231ec7968ca337287d603d90b2674179a362715292d2ddb302d5cacb65"
             }
           ]
         }
@@ -391,6 +458,8 @@
           "version": "0.1.3",
           "date": "2026-11-06",
           "publishedAt": "2026-11-06T05:45:57Z",
+          "releasePublishedAt": "2026-11-06T05:45:57Z",
+          "prerelease": true,
           "buildVersion": "145",
           "buildNumber": "145",
           "localizedDescription": "🧪 预发布 0.1.3-alpha.6（2026-11-06）\n\nSteam64 setup, one step at a time\n\nExperimental prerelease · Build145 · Known issue: Steam can freeze after the third game exit. This update improves setup; it does not fix that stability issue.\nWhat’s new\n\n- Install Steam64 in the launcher: downloads the matched Steam/browser packages from Valve over HTTPS, verifies sizes/SHA-256 and installs with rollback. Cancel/retry, Verify/Repair and Return to previous environment are available.\n- Four clear actions: Install Steam → Connect LocalDevVPN → Pair this device → Enable JIT. Runtime preparation is automatic, signing/address checks remain mandatory, completed steps are checked/skipped and the view follows the next action.\n- Pair in iDeck: star…",
@@ -398,7 +467,10 @@
           "size": 173835258,
           "minOSVersion": "26.0",
           "releaseTag": "v0.1.3-alpha.6",
-          "source": "https://github.com/kuscholar/iDeck/releases/tag/v0.1.3-alpha.6"
+          "source": "https://github.com/kuscholar/iDeck/releases/tag/v0.1.3-alpha.6",
+          "assetUploadedAt": "2026-11-06T05:44:05Z",
+          "assetID": "716063183",
+          "assetDigest": "sha256:caf3be231ec7968ca337287d603d90b2674179a362715292d2ddb302d5cacb65"
         }
       ],
       "version": "0.1.3",
@@ -407,6 +479,7 @@
       "downloadURL": "https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.6/iDeck-0.1.3-alpha.6-build145.ipa",
       "size": 173835258,
       "minOSVersion": "26.0",
+      "beta": true,
       "installNotes": "把 Steam Big Picture 带到 iOS，需 JIT 且签名要保留 development debugging 权限 （get-task-allow）；上游强调「签名本身不会启用 JIT」，还需 StikDebug 之类的调试器附加。",
       "installNotesSource": "https://github.com/kuscholar/iDeck"
     },
@@ -431,6 +504,8 @@
               "version": "0.2.0",
               "date": "2026-10-04",
               "publishedAt": "2026-10-04T02:20:31Z",
+              "releasePublishedAt": "2026-10-04T02:20:31Z",
+              "prerelease": false,
               "buildVersion": "115.1",
               "buildNumber": "115.1",
               "localizedDescription": "Iridium 0.2.0\n\nDownload your Steam games directly in Iridium, manage repairs and updates, and try the updated Windows runtime. Game support remains experimental.\nDownload\n\nDownload Iridium (.ipa)\n\nRequires iOS or iPadOS 18+, JIT, and games you own. You only need the IPA to install; supply your own game files or download owned games from Steam.\nInstall\n\n1. Sign and install the IPA and helper with a compatible sideloading tool, or import it into LiveContainer using its supported JIT setup.\n2. Open Iridium and configure JIT in Launch Support.\n3. Open Downloads → Steam to sign in and queue a game, or use Add Game to import a game folder. Choose its executable, add it to your library, then press…",
@@ -438,7 +513,10 @@
               "size": 399916792,
               "minOSVersion": "18.0",
               "releaseTag": "v0.2.0",
-              "source": "https://github.com/intraducine/iridium/releases/tag/v0.2.0"
+              "source": "https://github.com/intraducine/iridium/releases/tag/v0.2.0",
+              "assetUploadedAt": "2026-10-04T01:34:40Z",
+              "assetID": "608903695",
+              "assetDigest": "sha256:1934922a1fcf1509e305a29d6f0d26579a4318ba95dfcf5b406d5e38f88c9763"
             }
           ]
         }
@@ -448,6 +526,8 @@
           "version": "0.2.0",
           "date": "2026-10-04",
           "publishedAt": "2026-10-04T02:20:31Z",
+          "releasePublishedAt": "2026-10-04T02:20:31Z",
+          "prerelease": false,
           "buildVersion": "115.1",
           "buildNumber": "115.1",
           "localizedDescription": "Iridium 0.2.0\n\nDownload your Steam games directly in Iridium, manage repairs and updates, and try the updated Windows runtime. Game support remains experimental.\nDownload\n\nDownload Iridium (.ipa)\n\nRequires iOS or iPadOS 18+, JIT, and games you own. You only need the IPA to install; supply your own game files or download owned games from Steam.\nInstall\n\n1. Sign and install the IPA and helper with a compatible sideloading tool, or import it into LiveContainer using its supported JIT setup.\n2. Open Iridium and configure JIT in Launch Support.\n3. Open Downloads → Steam to sign in and queue a game, or use Add Game to import a game folder. Choose its executable, add it to your library, then press…",
@@ -455,7 +535,10 @@
           "size": 399916792,
           "minOSVersion": "18.0",
           "releaseTag": "v0.2.0",
-          "source": "https://github.com/intraducine/iridium/releases/tag/v0.2.0"
+          "source": "https://github.com/intraducine/iridium/releases/tag/v0.2.0",
+          "assetUploadedAt": "2026-10-04T01:34:40Z",
+          "assetID": "608903695",
+          "assetDigest": "sha256:1934922a1fcf1509e305a29d6f0d26579a4318ba95dfcf5b406d5e38f88c9763"
         }
       ],
       "version": "0.2.0",
@@ -488,6 +571,8 @@
               "version": "0.2.0",
               "date": "2026-11-04",
               "publishedAt": "2026-11-04T03:29:04Z",
+              "releasePublishedAt": "2026-11-04T03:29:04Z",
+              "prerelease": false,
               "buildVersion": "5",
               "buildNumber": "5",
               "localizedDescription": "New\n- More stores. Madeira has a new GOG section: sign in with GOG's own login page, see your library, download and update games with the DLC you own, verify and repair them, and play with Galaxy achievements and stats (Madeira stands in for GOG Galaxy). A new EA app section: sign in, see your library and download games without the EA app. A new itch.io store shows your itch.io games and free games, and downloads and installs them, .7z archives included. Epic Games now handles game downloads and cloud saves together.\n- Store tabs. With more than one store on the library page, a row of tabs at the top (All, Steam, Other, GOG, itch.io, Epic, EA) shows one store at a time. All is the page as be…",
@@ -495,7 +580,28 @@
               "size": 186400561,
               "minOSVersion": "18.0",
               "releaseTag": "v0.2.0",
-              "source": "https://github.com/willfaust/Madeira/releases/tag/v0.2.0"
+              "source": "https://github.com/willfaust/Madeira/releases/tag/v0.2.0",
+              "assetUploadedAt": "2026-11-04T03:28:57Z",
+              "assetID": "708075502",
+              "assetDigest": "sha256:7cdab35d6029b9a7701775ac794ac2674cac501ec6503465775e7a35ae046154"
+            },
+            {
+              "version": "0.1.3",
+              "date": "2026-10-03",
+              "publishedAt": "2026-10-03T16:49:54Z",
+              "releasePublishedAt": "2026-10-03T16:49:54Z",
+              "prerelease": false,
+              "buildVersion": "4",
+              "buildNumber": "4",
+              "localizedDescription": "New\n- In-app JIT: no StikDebug needed. Madeira can enable JIT by itself through a bundled helper built on StikJIT. On iOS 27 it pairs with the iPhone it runs on: in Settings › Privacy & Security › Developer Mode, tap Pair with Madeira and enter the PIN Madeira shows. No computer needed. On iOS 26, import a pairing file instead. The pairing is kept in the Keychain. StikDebug still works. (#127)\n- Play turns JIT on for you. If JIT is off, Play enables it and then starts the game. The button reads Starting JIT meanwhile.\n- Madeira JIT shortcut (iOS 27, optional). LocalDevVPN's loopback does not work over cellular data. The shortcut connects LocalDevVPN, turns Cellular Data off when there is no…",
+              "downloadURL": "https://github.com/willfaust/Madeira/releases/download/v0.1.3/Madeira-0.1.3.ipa",
+              "size": 145554426,
+              "minOSVersion": "17.0",
+              "releaseTag": "v0.1.3",
+              "source": "https://github.com/willfaust/Madeira/releases/tag/v0.1.3",
+              "assetUploadedAt": "2026-10-03T16:42:50Z",
+              "assetID": "608154455",
+              "assetDigest": "sha256:71e900cbc140778bd6fa67c1062821981ed98e6bfb674d853cfeefd6d242e1c0"
             }
           ]
         }
@@ -505,6 +611,8 @@
           "version": "0.2.0",
           "date": "2026-11-04",
           "publishedAt": "2026-11-04T03:29:04Z",
+          "releasePublishedAt": "2026-11-04T03:29:04Z",
+          "prerelease": false,
           "buildVersion": "5",
           "buildNumber": "5",
           "localizedDescription": "New\n- More stores. Madeira has a new GOG section: sign in with GOG's own login page, see your library, download and update games with the DLC you own, verify and repair them, and play with Galaxy achievements and stats (Madeira stands in for GOG Galaxy). A new EA app section: sign in, see your library and download games without the EA app. A new itch.io store shows your itch.io games and free games, and downloads and installs them, .7z archives included. Epic Games now handles game downloads and cloud saves together.\n- Store tabs. With more than one store on the library page, a row of tabs at the top (All, Steam, Other, GOG, itch.io, Epic, EA) shows one store at a time. All is the page as be…",
@@ -512,7 +620,28 @@
           "size": 186400561,
           "minOSVersion": "18.0",
           "releaseTag": "v0.2.0",
-          "source": "https://github.com/willfaust/Madeira/releases/tag/v0.2.0"
+          "source": "https://github.com/willfaust/Madeira/releases/tag/v0.2.0",
+          "assetUploadedAt": "2026-11-04T03:28:57Z",
+          "assetID": "708075502",
+          "assetDigest": "sha256:7cdab35d6029b9a7701775ac794ac2674cac501ec6503465775e7a35ae046154"
+        },
+        {
+          "version": "0.1.3",
+          "date": "2026-10-03",
+          "publishedAt": "2026-10-03T16:49:54Z",
+          "releasePublishedAt": "2026-10-03T16:49:54Z",
+          "prerelease": false,
+          "buildVersion": "4",
+          "buildNumber": "4",
+          "localizedDescription": "New\n- In-app JIT: no StikDebug needed. Madeira can enable JIT by itself through a bundled helper built on StikJIT. On iOS 27 it pairs with the iPhone it runs on: in Settings › Privacy & Security › Developer Mode, tap Pair with Madeira and enter the PIN Madeira shows. No computer needed. On iOS 26, import a pairing file instead. The pairing is kept in the Keychain. StikDebug still works. (#127)\n- Play turns JIT on for you. If JIT is off, Play enables it and then starts the game. The button reads Starting JIT meanwhile.\n- Madeira JIT shortcut (iOS 27, optional). LocalDevVPN's loopback does not work over cellular data. The shortcut connects LocalDevVPN, turns Cellular Data off when there is no…",
+          "downloadURL": "https://github.com/willfaust/Madeira/releases/download/v0.1.3/Madeira-0.1.3.ipa",
+          "size": 145554426,
+          "minOSVersion": "17.0",
+          "releaseTag": "v0.1.3",
+          "source": "https://github.com/willfaust/Madeira/releases/tag/v0.1.3",
+          "assetUploadedAt": "2026-10-03T16:42:50Z",
+          "assetID": "608154455",
+          "assetDigest": "sha256:71e900cbc140778bd6fa67c1062821981ed98e6bfb674d853cfeefd6d242e1c0"
         }
       ],
       "version": "0.2.0",
@@ -545,6 +674,8 @@
               "version": "2.1.0",
               "date": "2026-12-16",
               "publishedAt": "2026-12-16T01:25:41Z",
+              "releasePublishedAt": "2026-12-16T01:25:41Z",
+              "prerelease": false,
               "buildVersion": "9",
               "buildNumber": "9",
               "localizedDescription": "- Added PS2 support\r\n  · RetroAchievements\r\n  · Advanced core settings\r\n  · Online Cheat Codes, resolution, and Save States\r\n- Added PSV support\r\n  · JIT support\r\n  · Advanced core settings\r\n  · Online Cheat Codes, patches, mods, and trophies\r\n- Integrated the PokeDaisy core\r\n  · A creative, powerful core with a built-in game companion\r\n  · GB, GBC, GBA, and NDS\r\n  · Dual-screen skins for GB, GBC, and GBA\r\n  · NDS adds a \"Game Companion\" settings option to switch what's shown on the secondary screen\r\n- Added watchOS support\r\n  · GB, GBA, GBC, NES, FDS, SNES, SG-1000, GG, MS, MD, and NGP/NGPC\r\n  · Game Save sync\r\n  · Screenshots, Fast Forward, Save States, and volume\r\n  · Manage watchOS games…",
@@ -552,7 +683,10 @@
               "size": 326348407,
               "minOSVersion": "15.0",
               "releaseTag": "v2.1.0",
-              "source": "https://github.com/Manic-EMU/ManicEMU/releases/tag/v2.1.0"
+              "source": "https://github.com/Manic-EMU/ManicEMU/releases/tag/v2.1.0",
+              "assetUploadedAt": "2026-12-16T00:37:02Z",
+              "assetID": "887890368",
+              "assetDigest": "sha256:e4d0b920ed24da30315a4afa055c60d877a3bffb78aacd766fe674e5da1fa37d"
             }
           ]
         }
@@ -562,6 +696,8 @@
           "version": "2.1.0",
           "date": "2026-12-16",
           "publishedAt": "2026-12-16T01:25:41Z",
+          "releasePublishedAt": "2026-12-16T01:25:41Z",
+          "prerelease": false,
           "buildVersion": "9",
           "buildNumber": "9",
           "localizedDescription": "- Added PS2 support\r\n  · RetroAchievements\r\n  · Advanced core settings\r\n  · Online Cheat Codes, resolution, and Save States\r\n- Added PSV support\r\n  · JIT support\r\n  · Advanced core settings\r\n  · Online Cheat Codes, patches, mods, and trophies\r\n- Integrated the PokeDaisy core\r\n  · A creative, powerful core with a built-in game companion\r\n  · GB, GBC, GBA, and NDS\r\n  · Dual-screen skins for GB, GBC, and GBA\r\n  · NDS adds a \"Game Companion\" settings option to switch what's shown on the secondary screen\r\n- Added watchOS support\r\n  · GB, GBA, GBC, NES, FDS, SNES, SG-1000, GG, MS, MD, and NGP/NGPC\r\n  · Game Save sync\r\n  · Screenshots, Fast Forward, Save States, and volume\r\n  · Manage watchOS games…",
@@ -569,7 +705,10 @@
           "size": 326348407,
           "minOSVersion": "15.0",
           "releaseTag": "v2.1.0",
-          "source": "https://github.com/Manic-EMU/ManicEMU/releases/tag/v2.1.0"
+          "source": "https://github.com/Manic-EMU/ManicEMU/releases/tag/v2.1.0",
+          "assetUploadedAt": "2026-12-16T00:37:02Z",
+          "assetID": "887890368",
+          "assetDigest": "sha256:e4d0b920ed24da30315a4afa055c60d877a3bffb78aacd766fe674e5da1fa37d"
         }
       ],
       "version": "2.1.0",
@@ -606,7 +745,9 @@
             {
               "version": "0.5.0",
               "date": "2026-11-02",
-              "publishedAt": "2026-11-02T10:13:17Z",
+              "publishedAt": "2026-11-02T13:37:00Z",
+              "releasePublishedAt": "2026-11-02T10:13:17Z",
+              "prerelease": false,
               "buildVersion": "1",
               "buildNumber": "1",
               "localizedDescription": "Playport 0.5.0: World of Warcraft, Red Dead Redemption 2, The Witcher 3: Wild Hunt – Remastered and touch controls\n\nThis is the big one. World of Warcraft is on your iPhone. Install it straight from\nBlizzard through Playport's new Battle.net store, sign in and step into Azeroth. Red\nDead Redemption 2 rides out of Arthur's cabin, The Witcher 3: Wild Hunt – Remastered\nplays in Kaer Morhen, and no controller is needed any more: on-screen touch controls\nwith three layouts, a full layout editor, a touch keyboard, controller mapping and gyro\naim. Add a redesigned Library, a performance overlay and Vulkan for every game.\n\n> ❤️ Playport is free, and it stays free. If it put a PC game in your pocket,…",
@@ -614,7 +755,10 @@
               "size": 413322913,
               "minOSVersion": "26.0",
               "releaseTag": "v0.5.0",
-              "source": "https://github.com/playportdev/playport/releases/tag/v0.5.0"
+              "source": "https://github.com/playportdev/playport/releases/tag/v0.5.0",
+              "assetUploadedAt": "2026-11-02T13:37:00Z",
+              "assetID": "701880528",
+              "assetDigest": "sha256:2620958cb60a0b452351976ec5d43fd179d1a2ada9d1cc4adef5b7b89beca04a"
             }
           ]
         }
@@ -623,7 +767,9 @@
         {
           "version": "0.5.0",
           "date": "2026-11-02",
-          "publishedAt": "2026-11-02T10:13:17Z",
+          "publishedAt": "2026-11-02T13:37:00Z",
+          "releasePublishedAt": "2026-11-02T10:13:17Z",
+          "prerelease": false,
           "buildVersion": "1",
           "buildNumber": "1",
           "localizedDescription": "Playport 0.5.0: World of Warcraft, Red Dead Redemption 2, The Witcher 3: Wild Hunt – Remastered and touch controls\n\nThis is the big one. World of Warcraft is on your iPhone. Install it straight from\nBlizzard through Playport's new Battle.net store, sign in and step into Azeroth. Red\nDead Redemption 2 rides out of Arthur's cabin, The Witcher 3: Wild Hunt – Remastered\nplays in Kaer Morhen, and no controller is needed any more: on-screen touch controls\nwith three layouts, a full layout editor, a touch keyboard, controller mapping and gyro\naim. Add a redesigned Library, a performance overlay and Vulkan for every game.\n\n> ❤️ Playport is free, and it stays free. If it put a PC game in your pocket,…",
@@ -631,7 +777,10 @@
           "size": 413322913,
           "minOSVersion": "26.0",
           "releaseTag": "v0.5.0",
-          "source": "https://github.com/playportdev/playport/releases/tag/v0.5.0"
+          "source": "https://github.com/playportdev/playport/releases/tag/v0.5.0",
+          "assetUploadedAt": "2026-11-02T13:37:00Z",
+          "assetID": "701880528",
+          "assetDigest": "sha256:2620958cb60a0b452351976ec5d43fd179d1a2ada9d1cc4adef5b7b89beca04a"
         }
       ],
       "version": "0.5.0",
@@ -666,9 +815,29 @@
           "track": "stable",
           "releases": [
             {
+              "version": "3.3.1",
+              "date": "2026-03-30",
+              "publishedAt": "2026-03-30T03:20:16Z",
+              "releasePublishedAt": "2026-03-30T03:20:16Z",
+              "prerelease": true,
+              "buildVersion": "2853",
+              "buildNumber": "2853",
+              "localizedDescription": "🧪 预发布 3.3.1（2026-03-30）\n\nFixes some issues with 3.3.0 maybe,\r\n\r\nI'm skipping this release officially in favor for 3.4.0",
+              "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/3.3.1/Provenance.ipa",
+              "size": 1166502021,
+              "minOSVersion": "17.0",
+              "releaseTag": "3.3.1",
+              "source": "https://github.com/Provenance-Emu/Provenance/releases/tag/3.3.1",
+              "assetUploadedAt": "2026-03-30T03:19:06Z",
+              "assetID": "384388084",
+              "assetDigest": "sha256:cbec31324695aaf80b6ebad45cedddbdad174659428659d7295120d6da9dbb9f"
+            },
+            {
               "version": "3.3.0",
               "date": "2026-03-14",
               "publishedAt": "2026-03-14T02:17:44Z",
+              "releasePublishedAt": "2026-03-14T02:17:44Z",
+              "prerelease": false,
               "buildVersion": "2852",
               "buildNumber": "2852",
               "localizedDescription": "What's New in 3.3.0\n\nThis is a big one. Four months of work since 3.2.1 covering iCloud sync, a completely revamped tvOS interface, video filters, and a ton of core and stability fixes.\n☁️ iCloud / CloudKit Sync\n- ROMs, save states, BIOS files, and artwork now sync across devices via iCloud\n- Real-time download progress indicators when loading cloud save states\n- Auto BIOS sync on game load when available in iCloud\n- ROM metadata syncs alongside files\n- Artwork syncs after library updates\n- CloudKit records management tab in Settings\n- iCloud upsell UI for new users with empty libraries\n- Sync queue pauses during emulation and resumes after\n📺 New tvOS UI (Default)\n- Completely redesigned tvO…",
@@ -676,16 +845,73 @@
               "size": 1076407494,
               "minOSVersion": "16.0",
               "releaseTag": "3.3.0",
-              "source": "https://github.com/Provenance-Emu/Provenance/releases/tag/3.3.0"
+              "source": "https://github.com/Provenance-Emu/Provenance/releases/tag/3.3.0",
+              "assetUploadedAt": "2026-03-14T02:15:43Z",
+              "assetID": "373517352",
+              "assetDigest": "sha256:2aaf7fe05cbe86a5d8c5c012c4b87a688d68fd160f53cca1f486d2e7d0f70f8c"
+            },
+            {
+              "version": "2.2.0",
+              "date": "2022-12-09",
+              "publishedAt": "2022-12-09T14:33:56Z",
+              "releasePublishedAt": "2022-12-09T14:33:56Z",
+              "prerelease": false,
+              "buildVersion": "2795",
+              "buildNumber": "2795",
+              "localizedDescription": "[2.2.0] - 2022-12-02\r\n\r\nSuper special thanks to @Carter1190 @dnicolson @ianclawson @mrjschulte @stuartcarnie for providing pull requests.\r\nSpecial thanks for all the Patreon and Discord members that provided testing feedback and support.\r\nAdded\r\n\r\n- Light/Dark theme\r\n- tvOS artwork options\r\n- Saturn Core options\r\n- Option for onscreen joystick with keyboard on/off, or never.\r\n- add build.yml for github actions\r\n- stella: joystick deadzone\r\nFixed\r\n\r\n- tvOS various layout, styling improvements\r\n- fixes #1915 joystick layout busted\r\n- BoxArt fix nil crash\r\n- add sfc extension\r\n- Catalyst, fix crash on game load\r\n- catalyst: remove broken bliss\r\n- fixes #1973 incorrect paths in xcworkspace\r\n- fi…",
+              "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/2.2.0/Provenance.ipa",
+              "size": 33978209,
+              "minOSVersion": "13.0",
+              "releaseTag": "2.2.0",
+              "source": "https://github.com/Provenance-Emu/Provenance/releases/tag/2.2.0",
+              "assetUploadedAt": "2022-12-09T14:09:30Z",
+              "assetID": "87598498"
+            },
+            {
+              "version": "2.1.0",
+              "date": "2022-02-16",
+              "publishedAt": "2022-02-16T20:54:55Z",
+              "releasePublishedAt": "2022-02-16T20:54:55Z",
+              "prerelease": false,
+              "buildVersion": "2780",
+              "buildNumber": "2780",
+              "localizedDescription": "Full release overview \r\n\r\nhttps://provenance-emu.com/blog/2022/02/15/release-2.1.0/\r\nWhat's Changed (Auto Generated by GitHub)\r\n* Speedup Mednafen compile, and LIKELY compiler hints by @JoeMatt in https://github.com/Provenance-Emu/Provenance/pull/1680\r\n* Fix submodule errors by @dnicolson in https://github.com/Provenance-Emu/Provenance/pull/1687\r\n* M68K tvOS Compiler setting sync up by @mrjschulte in https://github.com/Provenance-Emu/Provenance/pull/1690\r\n* Update dependencies by @dnicolson in https://github.com/Provenance-Emu/Provenance/pull/1688\r\n* refs #1639 Add xcconfig files for sign settings by @JoeMatt in https://github.com/Provenance-Emu/Provenance/pull/1640\r\n* make xcconfg work, bet…",
+              "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/2.1.0/Provenance.ipa",
+              "size": 36120321,
+              "minOSVersion": "11.0",
+              "releaseTag": "2.1.0",
+              "source": "https://github.com/Provenance-Emu/Provenance/releases/tag/2.1.0",
+              "assetUploadedAt": "2022-02-16T04:25:10Z",
+              "assetID": "56977377"
             }
           ]
         }
       ],
       "versions": [
         {
+          "version": "3.3.1",
+          "date": "2026-03-30",
+          "publishedAt": "2026-03-30T03:20:16Z",
+          "releasePublishedAt": "2026-03-30T03:20:16Z",
+          "prerelease": true,
+          "buildVersion": "2853",
+          "buildNumber": "2853",
+          "localizedDescription": "🧪 预发布 3.3.1（2026-03-30）\n\nFixes some issues with 3.3.0 maybe,\r\n\r\nI'm skipping this release officially in favor for 3.4.0",
+          "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/3.3.1/Provenance.ipa",
+          "size": 1166502021,
+          "minOSVersion": "17.0",
+          "releaseTag": "3.3.1",
+          "source": "https://github.com/Provenance-Emu/Provenance/releases/tag/3.3.1",
+          "assetUploadedAt": "2026-03-30T03:19:06Z",
+          "assetID": "384388084",
+          "assetDigest": "sha256:cbec31324695aaf80b6ebad45cedddbdad174659428659d7295120d6da9dbb9f"
+        },
+        {
           "version": "3.3.0",
           "date": "2026-03-14",
           "publishedAt": "2026-03-14T02:17:44Z",
+          "releasePublishedAt": "2026-03-14T02:17:44Z",
+          "prerelease": false,
           "buildVersion": "2852",
           "buildNumber": "2852",
           "localizedDescription": "What's New in 3.3.0\n\nThis is a big one. Four months of work since 3.2.1 covering iCloud sync, a completely revamped tvOS interface, video filters, and a ton of core and stability fixes.\n☁️ iCloud / CloudKit Sync\n- ROMs, save states, BIOS files, and artwork now sync across devices via iCloud\n- Real-time download progress indicators when loading cloud save states\n- Auto BIOS sync on game load when available in iCloud\n- ROM metadata syncs alongside files\n- Artwork syncs after library updates\n- CloudKit records management tab in Settings\n- iCloud upsell UI for new users with empty libraries\n- Sync queue pauses during emulation and resumes after\n📺 New tvOS UI (Default)\n- Completely redesigned tvO…",
@@ -693,15 +919,53 @@
           "size": 1076407494,
           "minOSVersion": "16.0",
           "releaseTag": "3.3.0",
-          "source": "https://github.com/Provenance-Emu/Provenance/releases/tag/3.3.0"
+          "source": "https://github.com/Provenance-Emu/Provenance/releases/tag/3.3.0",
+          "assetUploadedAt": "2026-03-14T02:15:43Z",
+          "assetID": "373517352",
+          "assetDigest": "sha256:2aaf7fe05cbe86a5d8c5c012c4b87a688d68fd160f53cca1f486d2e7d0f70f8c"
+        },
+        {
+          "version": "2.2.0",
+          "date": "2022-12-09",
+          "publishedAt": "2022-12-09T14:33:56Z",
+          "releasePublishedAt": "2022-12-09T14:33:56Z",
+          "prerelease": false,
+          "buildVersion": "2795",
+          "buildNumber": "2795",
+          "localizedDescription": "[2.2.0] - 2022-12-02\r\n\r\nSuper special thanks to @Carter1190 @dnicolson @ianclawson @mrjschulte @stuartcarnie for providing pull requests.\r\nSpecial thanks for all the Patreon and Discord members that provided testing feedback and support.\r\nAdded\r\n\r\n- Light/Dark theme\r\n- tvOS artwork options\r\n- Saturn Core options\r\n- Option for onscreen joystick with keyboard on/off, or never.\r\n- add build.yml for github actions\r\n- stella: joystick deadzone\r\nFixed\r\n\r\n- tvOS various layout, styling improvements\r\n- fixes #1915 joystick layout busted\r\n- BoxArt fix nil crash\r\n- add sfc extension\r\n- Catalyst, fix crash on game load\r\n- catalyst: remove broken bliss\r\n- fixes #1973 incorrect paths in xcworkspace\r\n- fi…",
+          "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/2.2.0/Provenance.ipa",
+          "size": 33978209,
+          "minOSVersion": "13.0",
+          "releaseTag": "2.2.0",
+          "source": "https://github.com/Provenance-Emu/Provenance/releases/tag/2.2.0",
+          "assetUploadedAt": "2022-12-09T14:09:30Z",
+          "assetID": "87598498"
+        },
+        {
+          "version": "2.1.0",
+          "date": "2022-02-16",
+          "publishedAt": "2022-02-16T20:54:55Z",
+          "releasePublishedAt": "2022-02-16T20:54:55Z",
+          "prerelease": false,
+          "buildVersion": "2780",
+          "buildNumber": "2780",
+          "localizedDescription": "Full release overview \r\n\r\nhttps://provenance-emu.com/blog/2022/02/15/release-2.1.0/\r\nWhat's Changed (Auto Generated by GitHub)\r\n* Speedup Mednafen compile, and LIKELY compiler hints by @JoeMatt in https://github.com/Provenance-Emu/Provenance/pull/1680\r\n* Fix submodule errors by @dnicolson in https://github.com/Provenance-Emu/Provenance/pull/1687\r\n* M68K tvOS Compiler setting sync up by @mrjschulte in https://github.com/Provenance-Emu/Provenance/pull/1690\r\n* Update dependencies by @dnicolson in https://github.com/Provenance-Emu/Provenance/pull/1688\r\n* refs #1639 Add xcconfig files for sign settings by @JoeMatt in https://github.com/Provenance-Emu/Provenance/pull/1640\r\n* make xcconfg work, bet…",
+          "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/2.1.0/Provenance.ipa",
+          "size": 36120321,
+          "minOSVersion": "11.0",
+          "releaseTag": "2.1.0",
+          "source": "https://github.com/Provenance-Emu/Provenance/releases/tag/2.1.0",
+          "assetUploadedAt": "2022-02-16T04:25:10Z",
+          "assetID": "56977377"
         }
       ],
-      "version": "3.3.0",
-      "versionDate": "2026-03-14",
-      "versionDescription": "What's New in 3.3.0\n\nThis is a big one. Four months of work since 3.2.1 covering iCloud sync, a completely revamped tvOS interface, video filters, and a ton of core and stability fixes.\n☁️ iCloud / CloudKit Sync\n- ROMs, save states, BIOS files, and artwork now sync across devices via iCloud\n- Real-time download progress indicators when loading cloud save states\n- Auto BIOS sync on game load when available in iCloud\n- ROM metadata syncs alongside files\n- Artwork syncs after library updates\n- CloudKit records management tab in Settings\n- iCloud upsell UI for new users with empty libraries\n- Sync queue pauses during emulation and resumes after\n📺 New tvOS UI (Default)\n- Completely redesigned tvO…",
-      "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/3.3.0/Provenance-3.3.0-iOS.ipa",
-      "size": 1076407494,
-      "minOSVersion": "16.0",
+      "version": "3.3.1",
+      "versionDate": "2026-03-30",
+      "versionDescription": "🧪 预发布 3.3.1（2026-03-30）\n\nFixes some issues with 3.3.0 maybe,\r\n\r\nI'm skipping this release officially in favor for 3.4.0",
+      "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/3.3.1/Provenance.ipa",
+      "size": 1166502021,
+      "minOSVersion": "17.0",
+      "beta": true,
       "installNotes": "由收录请求 #8 自动添加。Bundle ID org.provenance-emu.provenance 与上游一致，设备上已装同 ID 应用会互相覆盖。",
       "installNotesSource": "https://github.com/Provenance-Emu/Provenance"
     },
@@ -724,16 +988,21 @@
           "releases": [
             {
               "version": "beta.0.2.7",
-              "date": "2026-09-01",
-              "publishedAt": "2026-09-01T12:12:58Z",
+              "date": "2026-09-02",
+              "publishedAt": "2026-09-02T20:35:33Z",
+              "releasePublishedAt": "2026-09-01T12:12:58Z",
+              "prerelease": true,
               "buildVersion": "202609022211",
               "buildNumber": "202609022211",
-              "localizedDescription": "🧪 预发布 0.2.7-beta（2026-09-01）\n\nVarious improvements added, jit fixed A15 iOS 17.0 TrollStore Go to settings, JIT mode detected, and leave it on automatic, and bugs fixed",
+              "localizedDescription": "🧪 预发布 0.2.7-beta（2026-09-02）\n\nVarious improvements added, jit fixed A15 iOS 17.0 TrollStore Go to settings, JIT mode detected, and leave it on automatic, and bugs fixed",
               "downloadURL": "https://github.com/xmiguel911x/PSX3IOS/releases/download/v0.2.7-beta/PSX3IOS-beta.0.2.7-unsigned.ipa",
               "size": 67644766,
               "minOSVersion": "15.0",
               "releaseTag": "v0.2.7-beta",
-              "source": "https://github.com/xmiguel911x/PSX3IOS/releases/tag/v0.2.7-beta"
+              "source": "https://github.com/xmiguel911x/PSX3IOS/releases/tag/v0.2.7-beta",
+              "assetUploadedAt": "2026-09-02T20:35:33Z",
+              "assetID": "541725194",
+              "assetDigest": "sha256:86401e2332ff0c139e3a07db834b18bdf48225d8df77af88640042211232a14f"
             }
           ]
         }
@@ -741,24 +1010,30 @@
       "versions": [
         {
           "version": "beta.0.2.7",
-          "date": "2026-09-01",
-          "publishedAt": "2026-09-01T12:12:58Z",
+          "date": "2026-09-02",
+          "publishedAt": "2026-09-02T20:35:33Z",
+          "releasePublishedAt": "2026-09-01T12:12:58Z",
+          "prerelease": true,
           "buildVersion": "202609022211",
           "buildNumber": "202609022211",
-          "localizedDescription": "🧪 预发布 0.2.7-beta（2026-09-01）\n\nVarious improvements added, jit fixed A15 iOS 17.0 TrollStore Go to settings, JIT mode detected, and leave it on automatic, and bugs fixed",
+          "localizedDescription": "🧪 预发布 0.2.7-beta（2026-09-02）\n\nVarious improvements added, jit fixed A15 iOS 17.0 TrollStore Go to settings, JIT mode detected, and leave it on automatic, and bugs fixed",
           "downloadURL": "https://github.com/xmiguel911x/PSX3IOS/releases/download/v0.2.7-beta/PSX3IOS-beta.0.2.7-unsigned.ipa",
           "size": 67644766,
           "minOSVersion": "15.0",
           "releaseTag": "v0.2.7-beta",
-          "source": "https://github.com/xmiguel911x/PSX3IOS/releases/tag/v0.2.7-beta"
+          "source": "https://github.com/xmiguel911x/PSX3IOS/releases/tag/v0.2.7-beta",
+          "assetUploadedAt": "2026-09-02T20:35:33Z",
+          "assetID": "541725194",
+          "assetDigest": "sha256:86401e2332ff0c139e3a07db834b18bdf48225d8df77af88640042211232a14f"
         }
       ],
       "version": "beta.0.2.7",
-      "versionDate": "2026-09-01",
-      "versionDescription": "🧪 预发布 0.2.7-beta（2026-09-01）\n\nVarious improvements added, jit fixed A15 iOS 17.0 TrollStore Go to settings, JIT mode detected, and leave it on automatic, and bugs fixed",
+      "versionDate": "2026-09-02",
+      "versionDescription": "🧪 预发布 0.2.7-beta（2026-09-02）\n\nVarious improvements added, jit fixed A15 iOS 17.0 TrollStore Go to settings, JIT mode detected, and leave it on automatic, and bugs fixed",
       "downloadURL": "https://github.com/xmiguel911x/PSX3IOS/releases/download/v0.2.7-beta/PSX3IOS-beta.0.2.7-unsigned.ipa",
       "size": 67644766,
       "minOSVersion": "15.0",
+      "beta": true,
       "installNotes": "PS3 模拟器，有/无 JIT 都能跑，但上游推荐开 JIT 以获得可用性能。侧载版需 StikDebug + LocalDevVPN 启用 JIT；另有 TrollStore .tipa 变体（iOS 15–17.0）。",
       "installNotesSource": "https://github.com/xmiguel911x/PSX3IOS"
     },
@@ -783,6 +1058,8 @@
               "version": "0.0.8",
               "date": "2026-11-10",
               "publishedAt": "2026-11-10T19:41:55Z",
+              "releasePublishedAt": "2026-11-10T19:41:55Z",
+              "prerelease": false,
               "buildVersion": "721",
               "buildNumber": "721",
               "localizedDescription": "RewindBox 0.0.11 — Build 721\r\n\r\nEverything since RewindBox 0.0.10 (Build 559), brought together in one update.\r\n🎮 PlayStation 3 — RPCS3\r\n\r\n- Assassin’s Creed: audio mixing corrections prevent audio periods from being discarded during waits.\r\n- Reduced redundant rendering interruptions and repeated graphics work, including changes to Vulkan/MoltenVK.\r\n- Improved texture caching to reuse more previously calculated results.\r\n- Black Ops II: corrections to SPU synchronization, memory reservations and waits involved in stalls.\r\n- Black Ops II: earlier submission of pending occlusion results, with a separate bounded budget, targets waits on the game’s main CPU threads.\r\n- Corrected short active-wa…",
@@ -790,7 +1067,10 @@
               "size": 267033667,
               "minOSVersion": "18.0",
               "releaseTag": "0.0.11",
-              "source": "https://github.com/TarbleFR/RewindBox/releases/tag/0.0.11"
+              "source": "https://github.com/TarbleFR/RewindBox/releases/tag/0.0.11",
+              "assetUploadedAt": "2026-11-10T19:26:40Z",
+              "assetID": "732661386",
+              "assetDigest": "sha256:bc640a83a01de8a623c16fb0b5977edf16ac6010b61c9c2489ae334d3db3c0d7"
             }
           ]
         }
@@ -800,6 +1080,8 @@
           "version": "0.0.8",
           "date": "2026-11-10",
           "publishedAt": "2026-11-10T19:41:55Z",
+          "releasePublishedAt": "2026-11-10T19:41:55Z",
+          "prerelease": false,
           "buildVersion": "721",
           "buildNumber": "721",
           "localizedDescription": "RewindBox 0.0.11 — Build 721\r\n\r\nEverything since RewindBox 0.0.10 (Build 559), brought together in one update.\r\n🎮 PlayStation 3 — RPCS3\r\n\r\n- Assassin’s Creed: audio mixing corrections prevent audio periods from being discarded during waits.\r\n- Reduced redundant rendering interruptions and repeated graphics work, including changes to Vulkan/MoltenVK.\r\n- Improved texture caching to reuse more previously calculated results.\r\n- Black Ops II: corrections to SPU synchronization, memory reservations and waits involved in stalls.\r\n- Black Ops II: earlier submission of pending occlusion results, with a separate bounded budget, targets waits on the game’s main CPU threads.\r\n- Corrected short active-wa…",
@@ -807,7 +1089,10 @@
           "size": 267033667,
           "minOSVersion": "18.0",
           "releaseTag": "0.0.11",
-          "source": "https://github.com/TarbleFR/RewindBox/releases/tag/0.0.11"
+          "source": "https://github.com/TarbleFR/RewindBox/releases/tag/0.0.11",
+          "assetUploadedAt": "2026-11-10T19:26:40Z",
+          "assetID": "732661386",
+          "assetDigest": "sha256:bc640a83a01de8a623c16fb0b5977edf16ac6010b61c9c2489ae334d3db3c0d7"
         }
       ],
       "version": "0.0.8",
@@ -818,7 +1103,6 @@
       "minOSVersion": "18.0",
       "screenshots": [
         "https://raw.githubusercontent.com/TarbleFR/RewindBox/main/assets/readme/neostation-ios-preview.png",
-        "https://raw.githubusercontent.com/TarbleFR/RewindBox/main/assets/readme/rewindbox-preview.png",
         "https://raw.githubusercontent.com/TarbleFR/RewindBox/main/assets/system_art/rewindbox-glacier/preview.webp"
       ],
       "installNotes": "内嵌 MeloNX 等运行时，需 StikJIT 且上游明确「不支持 LiveContainer」。IPA 里的 entitlement 声明本身不等于已获授权，仍需签名/描述文件配合。",
@@ -845,6 +1129,8 @@
               "version": "2.2.2",
               "date": "2026-11-10",
               "publishedAt": "2026-11-10T17:40:40Z",
+              "releasePublishedAt": "2026-11-10T17:40:40Z",
+              "prerelease": false,
               "buildVersion": "70",
               "buildNumber": "70",
               "localizedDescription": "Release v2.2.2\n\nWhat's new:\n• The 3 daily missions now give 200 XP\n• XP bonuses: every day in a row with your missions done or the daily challenge won boosts all the XP you earn, up to ×3\n• An \"XP bonus\" card in your profile, and your bonus at the end of your XP bar\n• Your level has its own emblem, also next to your nickname in multiplayer\n• The streak flame and the freeze snowflake open their own screen\n\nMulti-platform build from 044d3b3e2c5914f27d1754352b5586c6a456ebe4.\niOS (unsigned IPA)\nInstall with SideStore / AltStore.\nAndroid (APK)\nDirect install.\nChecksums\n\n| File | MD5 | SHA-256 |\n|---|---|---|\n| rush-hours-unsigned.ipa | 720352e7379f5355addd2844488f5832 | a5c80e3a17fc2b97a9de7e0666…",
@@ -852,7 +1138,10 @@
               "size": 19091977,
               "minOSVersion": "16.4",
               "releaseTag": "v2.2.2-b70",
-              "source": "https://github.com/ekomlenovic/rush_hour_ios_android/releases/tag/v2.2.2-b70"
+              "source": "https://github.com/ekomlenovic/rush_hour_ios_android/releases/tag/v2.2.2-b70",
+              "assetUploadedAt": "2026-11-10T17:40:39Z",
+              "assetID": "732352901",
+              "assetDigest": "sha256:a5c80e3a17fc2b97a9de7e0666417edc219f79529dbf1ba200b99203bd5e18c5"
             }
           ]
         }
@@ -862,6 +1151,8 @@
           "version": "2.2.2",
           "date": "2026-11-10",
           "publishedAt": "2026-11-10T17:40:40Z",
+          "releasePublishedAt": "2026-11-10T17:40:40Z",
+          "prerelease": false,
           "buildVersion": "70",
           "buildNumber": "70",
           "localizedDescription": "Release v2.2.2\n\nWhat's new:\n• The 3 daily missions now give 200 XP\n• XP bonuses: every day in a row with your missions done or the daily challenge won boosts all the XP you earn, up to ×3\n• An \"XP bonus\" card in your profile, and your bonus at the end of your XP bar\n• Your level has its own emblem, also next to your nickname in multiplayer\n• The streak flame and the freeze snowflake open their own screen\n\nMulti-platform build from 044d3b3e2c5914f27d1754352b5586c6a456ebe4.\niOS (unsigned IPA)\nInstall with SideStore / AltStore.\nAndroid (APK)\nDirect install.\nChecksums\n\n| File | MD5 | SHA-256 |\n|---|---|---|\n| rush-hours-unsigned.ipa | 720352e7379f5355addd2844488f5832 | a5c80e3a17fc2b97a9de7e0666…",
@@ -869,7 +1160,10 @@
           "size": 19091977,
           "minOSVersion": "16.4",
           "releaseTag": "v2.2.2-b70",
-          "source": "https://github.com/ekomlenovic/rush_hour_ios_android/releases/tag/v2.2.2-b70"
+          "source": "https://github.com/ekomlenovic/rush_hour_ios_android/releases/tag/v2.2.2-b70",
+          "assetUploadedAt": "2026-11-10T17:40:39Z",
+          "assetID": "732352901",
+          "assetDigest": "sha256:a5c80e3a17fc2b97a9de7e0666417edc219f79529dbf1ba200b99203bd5e18c5"
         }
       ],
       "version": "2.2.2",
@@ -905,7 +1199,9 @@
             {
               "version": "5.0.9",
               "date": "2026-11-18",
-              "publishedAt": "2026-11-18T09:03:04Z",
+              "publishedAt": "2026-11-18T10:09:36Z",
+              "releasePublishedAt": "2026-11-18T09:03:04Z",
+              "prerelease": false,
               "buildVersion": "132",
               "buildNumber": "132",
               "localizedDescription": "Highlights\n* (macOS) DirectX graphics support for Windows: Modern accelerated graphics for Windows 11 is now available on UTM for the first time. The driver is still experimental and games compatibility is currently limited.\n* Vulkan 1.3 graphics support for Linux: Vulkan 1.3 is now supported on Linux guests with VirtIO Venus drivers in Mesa. Additionally, OpenGL 4.1 is supported with the new Apple Core OpenGL backend (macOS only).\n* Snapshots: Save your VM at any point and go back to it later from the new Snapshots tab. Works with QEMU VMs on macOS and iOS 26, and with Apple Virtualization VMs on macOS 27.\n* (macOS) Apple Virtualization on macOS 27: Pass USB devices through to your VM, turn…",
@@ -913,7 +1209,45 @@
               "size": 150730029,
               "minOSVersion": "15.0",
               "releaseTag": "v5.0.9-2",
-              "source": "https://github.com/utmapp/UTM/releases/tag/v5.0.9-2"
+              "source": "https://github.com/utmapp/UTM/releases/tag/v5.0.9-2",
+              "assetUploadedAt": "2026-11-18T10:09:36Z",
+              "assetID": "762886493",
+              "assetDigest": "sha256:81a01267b5785e10e868e6ad8a471efa66e267fb8f189fd971c6511a48bcc0c5"
+            },
+            {
+              "version": "5.0.5",
+              "date": "2026-09-02",
+              "publishedAt": "2026-09-02T05:57:49Z",
+              "releasePublishedAt": "2026-09-02T05:14:37Z",
+              "prerelease": true,
+              "buildVersion": "124",
+              "buildNumber": "124",
+              "localizedDescription": "🧪 预发布 5.0.5（2026-09-02）\n\nHighlights\r\n* (macOS) DirectX graphics support for Windows: Modern accelerated graphics for Windows 11 is now available on UTM for the first time. The driver is still experimental and games compatibility is currently limited.\r\n* Vulkan 1.3 graphics support for Linux: Vulkan 1.3 is now supported on Linux guests with VirtIO Venus drivers in Mesa. Additionally, OpenGL 4.1 is supported with the new Apple Core OpenGL backend (macOS only).\r\nNotes\r\n* We now have a development blog! Follow us for in-depth technical deep dives such as how we brought DirectX to QEMU.\r\n* (macOS) To use the new graphics driver for Windows 11, we recommend a fresh install because the driver is still experimental and its…",
+              "downloadURL": "https://github.com/utmapp/UTM/releases/download/v5.0.5/UTM.ipa",
+              "size": 144463010,
+              "minOSVersion": "14.0",
+              "releaseTag": "v5.0.5",
+              "source": "https://github.com/utmapp/UTM/releases/tag/v5.0.5",
+              "assetUploadedAt": "2026-09-02T05:57:49Z",
+              "assetID": "540704196",
+              "assetDigest": "sha256:b232378f5ab3caea5ebf5a3f30b0c6aac7b0c77136be6af4e607df5bd5b16ef4"
+            },
+            {
+              "version": "3.2.4",
+              "date": "2022-05-21",
+              "publishedAt": "2022-05-21T19:42:14Z",
+              "releasePublishedAt": "2022-05-20T22:22:00Z",
+              "prerelease": false,
+              "buildVersion": "58",
+              "buildNumber": "58",
+              "localizedDescription": "Installation\r\niOS: Visit [https://getutm.app/install/][1] for the most up to date installation instructions.\r\nmacOS: Download \"UTM.dmg\" below and copy the contents to your /Applications directory.\r\nHighlights\r\n* QEMU 7.0.0: The backend has been updated to the latest release. Check out https://www.qemu.org/2022/04/19/qemu-7-0-0/ for more details. Additionally, other backend components such as SPICE GTK, libusbredir, and more have also been updated.\r\n* Reclaiming space: the host will attempt to TRIM any page of all zeros when committed to the QCOW2 disk image. Additionally, a new button in disk settings will allow you to re-convert a disk image to reclaim space (of all-zero pages) as well as c…",
+              "downloadURL": "https://github.com/utmapp/UTM/releases/download/v3.2.4/UTM.ipa",
+              "size": 155169818,
+              "minOSVersion": "11.0",
+              "releaseTag": "v3.2.4",
+              "source": "https://github.com/utmapp/UTM/releases/tag/v3.2.4",
+              "assetUploadedAt": "2022-05-21T19:42:14Z",
+              "assetID": "66215978"
             }
           ]
         }
@@ -922,7 +1256,9 @@
         {
           "version": "5.0.9",
           "date": "2026-11-18",
-          "publishedAt": "2026-11-18T09:03:04Z",
+          "publishedAt": "2026-11-18T10:09:36Z",
+          "releasePublishedAt": "2026-11-18T09:03:04Z",
+          "prerelease": false,
           "buildVersion": "132",
           "buildNumber": "132",
           "localizedDescription": "Highlights\n* (macOS) DirectX graphics support for Windows: Modern accelerated graphics for Windows 11 is now available on UTM for the first time. The driver is still experimental and games compatibility is currently limited.\n* Vulkan 1.3 graphics support for Linux: Vulkan 1.3 is now supported on Linux guests with VirtIO Venus drivers in Mesa. Additionally, OpenGL 4.1 is supported with the new Apple Core OpenGL backend (macOS only).\n* Snapshots: Save your VM at any point and go back to it later from the new Snapshots tab. Works with QEMU VMs on macOS and iOS 26, and with Apple Virtualization VMs on macOS 27.\n* (macOS) Apple Virtualization on macOS 27: Pass USB devices through to your VM, turn…",
@@ -930,7 +1266,45 @@
           "size": 150730029,
           "minOSVersion": "15.0",
           "releaseTag": "v5.0.9-2",
-          "source": "https://github.com/utmapp/UTM/releases/tag/v5.0.9-2"
+          "source": "https://github.com/utmapp/UTM/releases/tag/v5.0.9-2",
+          "assetUploadedAt": "2026-11-18T10:09:36Z",
+          "assetID": "762886493",
+          "assetDigest": "sha256:81a01267b5785e10e868e6ad8a471efa66e267fb8f189fd971c6511a48bcc0c5"
+        },
+        {
+          "version": "5.0.5",
+          "date": "2026-09-02",
+          "publishedAt": "2026-09-02T05:57:49Z",
+          "releasePublishedAt": "2026-09-02T05:14:37Z",
+          "prerelease": true,
+          "buildVersion": "124",
+          "buildNumber": "124",
+          "localizedDescription": "🧪 预发布 5.0.5（2026-09-02）\n\nHighlights\r\n* (macOS) DirectX graphics support for Windows: Modern accelerated graphics for Windows 11 is now available on UTM for the first time. The driver is still experimental and games compatibility is currently limited.\r\n* Vulkan 1.3 graphics support for Linux: Vulkan 1.3 is now supported on Linux guests with VirtIO Venus drivers in Mesa. Additionally, OpenGL 4.1 is supported with the new Apple Core OpenGL backend (macOS only).\r\nNotes\r\n* We now have a development blog! Follow us for in-depth technical deep dives such as how we brought DirectX to QEMU.\r\n* (macOS) To use the new graphics driver for Windows 11, we recommend a fresh install because the driver is still experimental and its…",
+          "downloadURL": "https://github.com/utmapp/UTM/releases/download/v5.0.5/UTM.ipa",
+          "size": 144463010,
+          "minOSVersion": "14.0",
+          "releaseTag": "v5.0.5",
+          "source": "https://github.com/utmapp/UTM/releases/tag/v5.0.5",
+          "assetUploadedAt": "2026-09-02T05:57:49Z",
+          "assetID": "540704196",
+          "assetDigest": "sha256:b232378f5ab3caea5ebf5a3f30b0c6aac7b0c77136be6af4e607df5bd5b16ef4"
+        },
+        {
+          "version": "3.2.4",
+          "date": "2022-05-21",
+          "publishedAt": "2022-05-21T19:42:14Z",
+          "releasePublishedAt": "2022-05-20T22:22:00Z",
+          "prerelease": false,
+          "buildVersion": "58",
+          "buildNumber": "58",
+          "localizedDescription": "Installation\r\niOS: Visit [https://getutm.app/install/][1] for the most up to date installation instructions.\r\nmacOS: Download \"UTM.dmg\" below and copy the contents to your /Applications directory.\r\nHighlights\r\n* QEMU 7.0.0: The backend has been updated to the latest release. Check out https://www.qemu.org/2022/04/19/qemu-7-0-0/ for more details. Additionally, other backend components such as SPICE GTK, libusbredir, and more have also been updated.\r\n* Reclaiming space: the host will attempt to TRIM any page of all zeros when committed to the QCOW2 disk image. Additionally, a new button in disk settings will allow you to re-convert a disk image to reclaim space (of all-zero pages) as well as c…",
+          "downloadURL": "https://github.com/utmapp/UTM/releases/download/v3.2.4/UTM.ipa",
+          "size": 155169818,
+          "minOSVersion": "11.0",
+          "releaseTag": "v3.2.4",
+          "source": "https://github.com/utmapp/UTM/releases/tag/v3.2.4",
+          "assetUploadedAt": "2022-05-21T19:42:14Z",
+          "assetID": "66215978"
         }
       ],
       "version": "5.0.9",
@@ -968,6 +1342,8 @@
               "version": "1.4.2",
               "date": "2026-12-08",
               "publishedAt": "2026-12-08T15:01:47Z",
+              "releasePublishedAt": "2026-12-08T15:01:47Z",
+              "prerelease": false,
               "buildVersion": "66",
               "buildNumber": "66",
               "localizedDescription": "1.4.2 改了什么\n- 先说声抱歉：今天下午的 1.4 更新得比较匆忙，没有仔细检查，出了不少 bug，所以当天临时连着更新了两个版本（1.4.1、1.4.2）。给大家添麻烦了。\n- 盛世起航：所有船都在海上时，每月 1 号不再弹出银行结算。 电脑的船不留存款，那张榜除了自己全是 0，没有意义；10% 利息照发，有存款时会有一行「钱庄结息」提示。\n- 修正（1.4.1）：大富翁城赌馆里，扑克牌是一片白，筹码、牌背和按钮的图也没显示。\n- 这个页面的六个安装包都是 1.4.2，其他内容和 1.4.0 一样。\n- 已经装了 1.4.0、1.4.1 的不用重新下载：打开游戏，在标题画面点「更新」就是 1.4.2（只下载几 MB）。\n- 1.4.2 可以和 1.4.0、1.4.1 一起玩派对模式。\n谢谢大家\n1.4 来了。谢谢每一位在玩、在报 bug、在评论区出主意的朋友。\n\n这一版两件大事：\n\n- 新地图「盛世起航」：大明永乐年间，从南京出发下西洋。这次不买地，改跑船——34 个港口低买高卖，找村庄、当村长、闯关口，第一艘绕完一圈回到南京的船获胜。\n- 大富翁城重做：整座城只剩赌。拉霸机、轮盘、骰宝、比大小，加上牛牛、21 点、百家乐、德州扑克、炸金花五种赌馆，馆主是真人时可以亲自坐庄。\n\n这个游戏属于每一位喜欢大富翁4的玩家：永远不收任何费用，也不做任何商业用途，大家尽管拿去玩、拿去分享。\n\n- 想玩「盛世起航」，请下载这个页面的 1.4.2 安装包覆盖安装，存档会保留（保险起见，可以先在「游戏设置 → 存档备份」导出一份）。\n- 国内下载慢：在国内提供下载需要备案，我个人没办法…",
@@ -975,7 +1351,10 @@
               "size": 1544522042,
               "minOSVersion": "15.0",
               "releaseTag": "v1.4.2",
-              "source": "https://github.com/iam567/rich4-renew-app/releases/tag/v1.4.2"
+              "source": "https://github.com/iam567/rich4-renew-app/releases/tag/v1.4.2",
+              "assetUploadedAt": "2026-12-08T14:42:01Z",
+              "assetID": "850870094",
+              "assetDigest": "sha256:2f2d0b133bfd19563b29cc9e06d691260cbd204bebe9e4fc85da21474e2d5340"
             }
           ]
         }
@@ -985,6 +1364,8 @@
           "version": "1.4.2",
           "date": "2026-12-08",
           "publishedAt": "2026-12-08T15:01:47Z",
+          "releasePublishedAt": "2026-12-08T15:01:47Z",
+          "prerelease": false,
           "buildVersion": "66",
           "buildNumber": "66",
           "localizedDescription": "1.4.2 改了什么\n- 先说声抱歉：今天下午的 1.4 更新得比较匆忙，没有仔细检查，出了不少 bug，所以当天临时连着更新了两个版本（1.4.1、1.4.2）。给大家添麻烦了。\n- 盛世起航：所有船都在海上时，每月 1 号不再弹出银行结算。 电脑的船不留存款，那张榜除了自己全是 0，没有意义；10% 利息照发，有存款时会有一行「钱庄结息」提示。\n- 修正（1.4.1）：大富翁城赌馆里，扑克牌是一片白，筹码、牌背和按钮的图也没显示。\n- 这个页面的六个安装包都是 1.4.2，其他内容和 1.4.0 一样。\n- 已经装了 1.4.0、1.4.1 的不用重新下载：打开游戏，在标题画面点「更新」就是 1.4.2（只下载几 MB）。\n- 1.4.2 可以和 1.4.0、1.4.1 一起玩派对模式。\n谢谢大家\n1.4 来了。谢谢每一位在玩、在报 bug、在评论区出主意的朋友。\n\n这一版两件大事：\n\n- 新地图「盛世起航」：大明永乐年间，从南京出发下西洋。这次不买地，改跑船——34 个港口低买高卖，找村庄、当村长、闯关口，第一艘绕完一圈回到南京的船获胜。\n- 大富翁城重做：整座城只剩赌。拉霸机、轮盘、骰宝、比大小，加上牛牛、21 点、百家乐、德州扑克、炸金花五种赌馆，馆主是真人时可以亲自坐庄。\n\n这个游戏属于每一位喜欢大富翁4的玩家：永远不收任何费用，也不做任何商业用途，大家尽管拿去玩、拿去分享。\n\n- 想玩「盛世起航」，请下载这个页面的 1.4.2 安装包覆盖安装，存档会保留（保险起见，可以先在「游戏设置 → 存档备份」导出一份）。\n- 国内下载慢：在国内提供下载需要备案，我个人没办法…",
@@ -992,7 +1373,10 @@
           "size": 1544522042,
           "minOSVersion": "15.0",
           "releaseTag": "v1.4.2",
-          "source": "https://github.com/iam567/rich4-renew-app/releases/tag/v1.4.2"
+          "source": "https://github.com/iam567/rich4-renew-app/releases/tag/v1.4.2",
+          "assetUploadedAt": "2026-12-08T14:42:01Z",
+          "assetID": "850870094",
+          "assetDigest": "sha256:2f2d0b133bfd19563b29cc9e06d691260cbd204bebe9e4fc85da21474e2d5340"
         }
       ],
       "version": "1.4.2",

@@ -27,6 +27,8 @@
               "version": "1.3.2",
               "date": "2026-10-04",
               "publishedAt": "2026-10-04T12:22:53Z",
+              "releasePublishedAt": "2026-10-04T12:22:53Z",
+              "prerelease": false,
               "buildVersion": "1.3.2",
               "buildNumber": "1.3.2",
               "localizedDescription": "What's Changed in v1.3.2 🚀\n\nThis update brings full feature parity with AirCard macOS v1.2.6, restores robust card discovery across all iOS versions, introduces automatic bank/network recognition with custom card nicknames, delivers an ultra-fast tunnel cache (0.02s connections), and completely resolves wallpaper flashing for Collections and Mercury wallpapers.\n💳 Wallet Card Discovery & Bank Identification\n• Universal Wallet Log Parser: Ported the proven WalletScanParser from AirCard macOS. Captures cards from Dashboard loading (...): for SOO+, passIDs[InSession], passIDs[global], and modern JSON NFC activations (\"identifier\": \"HEX\").\n• Automatic Bank & Network Detection: Recognizes Visa, Ma…",
@@ -34,7 +36,10 @@
               "size": 4638147,
               "minOSVersion": "18.0",
               "releaseTag": "v1.3.2",
-              "source": "https://github.com/Mak5er/AirCard-iOS/releases/tag/v1.3.2"
+              "source": "https://github.com/Mak5er/AirCard-iOS/releases/tag/v1.3.2",
+              "assetUploadedAt": "2026-10-04T12:22:52Z",
+              "assetID": "609803779",
+              "assetDigest": "sha256:49aff0267546a2b27ad7eeef036c8af7f9b1d230fce0e92b24d7f6b97cfd7a86"
             }
           ]
         }
@@ -44,6 +49,8 @@
           "version": "1.3.2",
           "date": "2026-10-04",
           "publishedAt": "2026-10-04T12:22:53Z",
+          "releasePublishedAt": "2026-10-04T12:22:53Z",
+          "prerelease": false,
           "buildVersion": "1.3.2",
           "buildNumber": "1.3.2",
           "localizedDescription": "What's Changed in v1.3.2 🚀\n\nThis update brings full feature parity with AirCard macOS v1.2.6, restores robust card discovery across all iOS versions, introduces automatic bank/network recognition with custom card nicknames, delivers an ultra-fast tunnel cache (0.02s connections), and completely resolves wallpaper flashing for Collections and Mercury wallpapers.\n💳 Wallet Card Discovery & Bank Identification\n• Universal Wallet Log Parser: Ported the proven WalletScanParser from AirCard macOS. Captures cards from Dashboard loading (...): for SOO+, passIDs[InSession], passIDs[global], and modern JSON NFC activations (\"identifier\": \"HEX\").\n• Automatic Bank & Network Detection: Recognizes Visa, Ma…",
@@ -51,7 +58,10 @@
           "size": 4638147,
           "minOSVersion": "18.0",
           "releaseTag": "v1.3.2",
-          "source": "https://github.com/Mak5er/AirCard-iOS/releases/tag/v1.3.2"
+          "source": "https://github.com/Mak5er/AirCard-iOS/releases/tag/v1.3.2",
+          "assetUploadedAt": "2026-10-04T12:22:52Z",
+          "assetID": "609803779",
+          "assetDigest": "sha256:49aff0267546a2b27ad7eeef036c8af7f9b1d230fce0e92b24d7f6b97cfd7a86"
         }
       ],
       "version": "1.3.2",
@@ -66,7 +76,7 @@
       "bundleIdentifier": "com.rileytestut.AltStore",
       "developerName": "altstoreio",
       "subtitle": "实用工具 · 上游 altstoreio",
-      "localizedDescription": "AltStore is an iOS application that allows you to sideload other apps (.ipa files) onto your iOS device with just your Apple ID.…\n\n上游项目：https://github.com/altstoreio/AltStore\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "localizedDescription": "AltStore is an iOS application that allows you to sideload other apps (.ipa files) onto your iOS device with just your Apple ID.…\n\n上游项目：https://github.com/altstoreio/AltStore\nIPA 来自 AltStore Classic 官方订阅或 GitHub Release。",
       "iconURL": "https://github.com/altstoreio.png?size=460",
       "tintColor": "#CFA94A",
       "category": "utilities",
@@ -79,41 +89,79 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.3.1",
-              "date": "2026-09-30",
-              "publishedAt": "2026-09-30T20:16:23Z",
-              "buildVersion": "63",
-              "buildNumber": "63",
-              "localizedDescription": "New\r\n\r\nRemote AltServer\r\n* Supports sideloading apps without a computer\r\n* Install, refresh, and (de-)activate apps from anywhere with a WiFi connection\r\n* Tap “Set up Remote AltServer” in AltStore settings to get started\r\n* Thanks @jkcoxson and the entire SideStore team for making this possible!\r\n\r\nLiquid Glass UI\r\n* Updated design to fit at home on iOS 26\r\nImproved\r\n\r\n* Includes ALT_CLASSIC_VER header with current build version when fetching sources\r\n* Uses app's tint color as background color when loading app icon\r\n* Improved error messages for better troubleshooting guidance\r\n* Raised minimum iOS version to 17.4\r\nFixed\r\n* Fixed unreadable text in light mode for some news alerts (thanks @…",
-              "downloadURL": "https://github.com/altstoreio/AltStore/releases/download/v2.3/AltStore_Classic_Notarized_2_3.ipa",
-              "size": 40616419,
+              "version": "2.3.4",
+              "date": "2026-12-10",
+              "publishedAt": "2026-12-10T13:00:00-04:00",
+              "releasePublishedAt": "2026-12-10T13:00:00-04:00",
+              "prerelease": false,
+              "buildVersion": "76",
+              "buildNumber": "76",
+              "localizedDescription": "• Fixed installing apps with Remote AltServer when installed via AltStore PAL (thanks @pamplemouche!)\n• Fixed repeated 2FA prompts when using Remote AltServer (thanks @sshane & @ehfreema!)\n• Fixed 2FA failing for Apple IDs with Advanced Data Protection enabled (thanks @Daan-25!)\n• Fixed additional 503 errors when sideloading and refreshing apps with AltServer\n• Fixed \"A Mac with macOS version 10.13 or later is required\" error when signing in",
+              "downloadURL": "https://cdn.altstore.io/file/altstore/apps/altstore/2_3_4.ipa",
+              "size": 40617151,
               "minOSVersion": "17.4",
-              "releaseTag": "v2.3",
-              "source": "https://github.com/altstoreio/AltStore/releases/tag/v2.3"
+              "releaseTag": "v2.3.4",
+              "source": "https://apps.altstore.io/",
+              "assetDigest": "sha256:7ca9d0a62155dea2d5c34a6713483a70c50438a6406a05cff1981146c11151ac"
+            },
+            {
+              "version": "2.2.2",
+              "date": "2026-09-08",
+              "publishedAt": "2026-09-08T15:00:00-05:00",
+              "releasePublishedAt": "2026-09-08T15:00:00-05:00",
+              "prerelease": false,
+              "buildVersion": "54",
+              "buildNumber": "54",
+              "localizedDescription": "⚠️ You must manually install this update by re-installing AltStore with AltServer. You do NOT need to delete AltStore first.\n\nThis update fixes “data is not in the correct format” error when signing-in with Apple ID.",
+              "downloadURL": "https://cdn.altstore.io/file/altstore/apps/altstore/2_2_2.ipa",
+              "size": 32770196,
+              "minOSVersion": "14.0",
+              "releaseTag": "v2.2.2",
+              "source": "https://apps.altstore.io/",
+              "assetDigest": "sha256:afa85752546e3f775aacb7dc747bb1d45764634cbb607f44e50570ee536ab6e7"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "2.3.1",
-          "date": "2026-09-30",
-          "publishedAt": "2026-09-30T20:16:23Z",
-          "buildVersion": "63",
-          "buildNumber": "63",
-          "localizedDescription": "New\r\n\r\nRemote AltServer\r\n* Supports sideloading apps without a computer\r\n* Install, refresh, and (de-)activate apps from anywhere with a WiFi connection\r\n* Tap “Set up Remote AltServer” in AltStore settings to get started\r\n* Thanks @jkcoxson and the entire SideStore team for making this possible!\r\n\r\nLiquid Glass UI\r\n* Updated design to fit at home on iOS 26\r\nImproved\r\n\r\n* Includes ALT_CLASSIC_VER header with current build version when fetching sources\r\n* Uses app's tint color as background color when loading app icon\r\n* Improved error messages for better troubleshooting guidance\r\n* Raised minimum iOS version to 17.4\r\nFixed\r\n* Fixed unreadable text in light mode for some news alerts (thanks @…",
-          "downloadURL": "https://github.com/altstoreio/AltStore/releases/download/v2.3/AltStore_Classic_Notarized_2_3.ipa",
-          "size": 40616419,
+          "version": "2.3.4",
+          "date": "2026-12-10",
+          "publishedAt": "2026-12-10T13:00:00-04:00",
+          "releasePublishedAt": "2026-12-10T13:00:00-04:00",
+          "prerelease": false,
+          "buildVersion": "76",
+          "buildNumber": "76",
+          "localizedDescription": "• Fixed installing apps with Remote AltServer when installed via AltStore PAL (thanks @pamplemouche!)\n• Fixed repeated 2FA prompts when using Remote AltServer (thanks @sshane & @ehfreema!)\n• Fixed 2FA failing for Apple IDs with Advanced Data Protection enabled (thanks @Daan-25!)\n• Fixed additional 503 errors when sideloading and refreshing apps with AltServer\n• Fixed \"A Mac with macOS version 10.13 or later is required\" error when signing in",
+          "downloadURL": "https://cdn.altstore.io/file/altstore/apps/altstore/2_3_4.ipa",
+          "size": 40617151,
           "minOSVersion": "17.4",
-          "releaseTag": "v2.3",
-          "source": "https://github.com/altstoreio/AltStore/releases/tag/v2.3"
+          "releaseTag": "v2.3.4",
+          "source": "https://apps.altstore.io/",
+          "assetDigest": "sha256:7ca9d0a62155dea2d5c34a6713483a70c50438a6406a05cff1981146c11151ac"
+        },
+        {
+          "version": "2.2.2",
+          "date": "2026-09-08",
+          "publishedAt": "2026-09-08T15:00:00-05:00",
+          "releasePublishedAt": "2026-09-08T15:00:00-05:00",
+          "prerelease": false,
+          "buildVersion": "54",
+          "buildNumber": "54",
+          "localizedDescription": "⚠️ You must manually install this update by re-installing AltStore with AltServer. You do NOT need to delete AltStore first.\n\nThis update fixes “data is not in the correct format” error when signing-in with Apple ID.",
+          "downloadURL": "https://cdn.altstore.io/file/altstore/apps/altstore/2_2_2.ipa",
+          "size": 32770196,
+          "minOSVersion": "14.0",
+          "releaseTag": "v2.2.2",
+          "source": "https://apps.altstore.io/",
+          "assetDigest": "sha256:afa85752546e3f775aacb7dc747bb1d45764634cbb607f44e50570ee536ab6e7"
         }
       ],
-      "version": "2.3.1",
-      "versionDate": "2026-09-30",
-      "versionDescription": "New\r\n\r\nRemote AltServer\r\n* Supports sideloading apps without a computer\r\n* Install, refresh, and (de-)activate apps from anywhere with a WiFi connection\r\n* Tap “Set up Remote AltServer” in AltStore settings to get started\r\n* Thanks @jkcoxson and the entire SideStore team for making this possible!\r\n\r\nLiquid Glass UI\r\n* Updated design to fit at home on iOS 26\r\nImproved\r\n\r\n* Includes ALT_CLASSIC_VER header with current build version when fetching sources\r\n* Uses app's tint color as background color when loading app icon\r\n* Improved error messages for better troubleshooting guidance\r\n* Raised minimum iOS version to 17.4\r\nFixed\r\n* Fixed unreadable text in light mode for some news alerts (thanks @…",
-      "downloadURL": "https://github.com/altstoreio/AltStore/releases/download/v2.3/AltStore_Classic_Notarized_2_3.ipa",
-      "size": 40616419,
+      "version": "2.3.4",
+      "versionDate": "2026-12-10",
+      "versionDescription": "• Fixed installing apps with Remote AltServer when installed via AltStore PAL (thanks @pamplemouche!)\n• Fixed repeated 2FA prompts when using Remote AltServer (thanks @sshane & @ehfreema!)\n• Fixed 2FA failing for Apple IDs with Advanced Data Protection enabled (thanks @Daan-25!)\n• Fixed additional 503 errors when sideloading and refreshing apps with AltServer\n• Fixed \"A Mac with macOS version 10.13 or later is required\" error when signing in",
+      "downloadURL": "https://cdn.altstore.io/file/altstore/apps/altstore/2_3_4.ipa",
+      "size": 40617151,
       "minOSVersion": "17.4",
       "installNotes": "官方上游（altstoreio/AltStore），Bundle ID com.rileytestut.AltStore 属实，与已安装的官方 AltStore 同 ID。上游说明它是普通沙盒 App，不需特殊 entitlements。若设备上已装官方 AltStore，本条目会覆盖同一 ID。",
       "installNotesSource": "https://github.com/altstoreio/AltStore#minimum-project-requirements"
@@ -139,6 +187,8 @@
               "version": "4.2.1",
               "date": "2026-12-14",
               "publishedAt": "2026-12-14T01:12:11Z",
+              "releasePublishedAt": "2026-12-14T01:12:11Z",
+              "prerelease": false,
               "buildVersion": "306",
               "buildNumber": "306",
               "localizedDescription": "Features\n\n- Ship two IPAs, Apollo Reborn and Apollo Reborn No Extensions, in place of six: they're the former GLASS builds under new names and install on the same iOS versions as before (#1878: @IllIIllIllIllII)\n  - Every source you already use, including Standard, No Extensions and GLASS Icons, now installs the matching build and updates it in place\n  - Updating from the Standard build on iOS 26 or 27 turns Liquid Glass on; switch back to the classic look under Settings → Apollo Reborn → Interface → Appearance. Below iOS 26 nothing changes, and the iPhone Duo always uses Liquid Glass\n- Add Holiday extras under Settings → Apollo Reborn → Interface → Special, all off by default: Snowfall acro…",
@@ -146,7 +196,10 @@
               "size": 136008597,
               "minOSVersion": "15.0",
               "releaseTag": "v1.15.11_4.2.1",
-              "source": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/tag/v1.15.11_4.2.1"
+              "source": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/tag/v1.15.11_4.2.1",
+              "assetUploadedAt": "2026-12-14T01:10:37Z",
+              "assetID": "877190892",
+              "assetDigest": "sha256:f445b773a2341e0b3c36de5498e83f73373bde0dc8c68135fb0893dd3ad88c8e"
             }
           ]
         }
@@ -156,6 +209,8 @@
           "version": "4.2.1",
           "date": "2026-12-14",
           "publishedAt": "2026-12-14T01:12:11Z",
+          "releasePublishedAt": "2026-12-14T01:12:11Z",
+          "prerelease": false,
           "buildVersion": "306",
           "buildNumber": "306",
           "localizedDescription": "Features\n\n- Ship two IPAs, Apollo Reborn and Apollo Reborn No Extensions, in place of six: they're the former GLASS builds under new names and install on the same iOS versions as before (#1878: @IllIIllIllIllII)\n  - Every source you already use, including Standard, No Extensions and GLASS Icons, now installs the matching build and updates it in place\n  - Updating from the Standard build on iOS 26 or 27 turns Liquid Glass on; switch back to the classic look under Settings → Apollo Reborn → Interface → Appearance. Below iOS 26 nothing changes, and the iPhone Duo always uses Liquid Glass\n- Add Holiday extras under Settings → Apollo Reborn → Interface → Special, all off by default: Snowfall acro…",
@@ -163,7 +218,10 @@
           "size": 136008597,
           "minOSVersion": "15.0",
           "releaseTag": "v1.15.11_4.2.1",
-          "source": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/tag/v1.15.11_4.2.1"
+          "source": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/tag/v1.15.11_4.2.1",
+          "assetUploadedAt": "2026-12-14T01:10:37Z",
+          "assetID": "877190892",
+          "assetDigest": "sha256:f445b773a2341e0b3c36de5498e83f73373bde0dc8c68135fb0893dd3ad88c8e"
         }
       ],
       "version": "4.2.1",
@@ -200,7 +258,9 @@
             {
               "version": "4.2.0",
               "date": "2026-10-20",
-              "publishedAt": "2026-10-20T03:08:48Z",
+              "publishedAt": "2026-10-20T03:30:07Z",
+              "releasePublishedAt": "2026-10-20T03:08:48Z",
+              "prerelease": false,
               "buildVersion": "0",
               "buildNumber": "0",
               "localizedDescription": "Changes\n\n- Recover downloads when Apple returns an empty HTTP 500 by retrying the version-pinned request through the bag’s update endpoint.\n- Update ApplePackage to 2.0.3 with Swift 6.2 compatibility fixes.\n- Report Keychain save failures before completing login, and preserve stored data when loading fails.\n- Improve empty account layout, editable device identifiers, and account table column widths.\n- Remove personal metadata from bundled installation certificates and omit the CA private key.\n- Explicitly clear development teams for release builds and check packaged artifacts before publication.\nInstallation certificate\n\nThe local installation CA was replaced to remove personal metadata. If…",
@@ -208,7 +268,28 @@
               "size": 16458246,
               "minOSVersion": "17.0",
               "releaseTag": "4.2.2",
-              "source": "https://github.com/Lakr233/Asspp/releases/tag/4.2.2"
+              "source": "https://github.com/Lakr233/Asspp/releases/tag/4.2.2",
+              "assetUploadedAt": "2026-10-20T03:30:07Z",
+              "assetID": "658153516",
+              "assetDigest": "sha256:a51a06be4f79ac1d1283701da87b45e2228f9fcc39ef4f88599f4abca986f388"
+            },
+            {
+              "version": "3.0",
+              "date": "2025-10-16",
+              "publishedAt": "2025-10-16T21:15:10Z",
+              "releasePublishedAt": "2025-10-16T21:15:10Z",
+              "prerelease": false,
+              "buildVersion": "25",
+              "buildNumber": "25",
+              "localizedDescription": "What's Changed\r\n* Fix macOS login sheet by @LiYanan2004 in https://github.com/Lakr233/Asspp/pull/48\r\n* Update macOS password field style\r\n* Update macOS installer with more detailed error information\r\n* Update App icons with more accurate corner radius\r\nNew Contributors\r\n* @LiYanan2004 made their first contribution in https://github.com/Lakr233/Asspp/pull/48\r\n\r\nFull Changelog: https://github.com/Lakr233/Asspp/compare/3.0.24...3.0.25",
+              "downloadURL": "https://github.com/Lakr233/Asspp/releases/download/3.0.25/Asspp.ipa",
+              "size": 10917639,
+              "minOSVersion": "15.0",
+              "releaseTag": "3.0.25",
+              "source": "https://github.com/Lakr233/Asspp/releases/tag/3.0.25",
+              "assetUploadedAt": "2025-10-16T21:14:03Z",
+              "assetID": "305194253",
+              "assetDigest": "sha256:8a108dfb00d0aa129643e48ba6f172ce9a1b71d336ce9fa9374d80dc5cba7462"
             }
           ]
         }
@@ -217,7 +298,9 @@
         {
           "version": "4.2.0",
           "date": "2026-10-20",
-          "publishedAt": "2026-10-20T03:08:48Z",
+          "publishedAt": "2026-10-20T03:30:07Z",
+          "releasePublishedAt": "2026-10-20T03:08:48Z",
+          "prerelease": false,
           "buildVersion": "0",
           "buildNumber": "0",
           "localizedDescription": "Changes\n\n- Recover downloads when Apple returns an empty HTTP 500 by retrying the version-pinned request through the bag’s update endpoint.\n- Update ApplePackage to 2.0.3 with Swift 6.2 compatibility fixes.\n- Report Keychain save failures before completing login, and preserve stored data when loading fails.\n- Improve empty account layout, editable device identifiers, and account table column widths.\n- Remove personal metadata from bundled installation certificates and omit the CA private key.\n- Explicitly clear development teams for release builds and check packaged artifacts before publication.\nInstallation certificate\n\nThe local installation CA was replaced to remove personal metadata. If…",
@@ -225,7 +308,28 @@
           "size": 16458246,
           "minOSVersion": "17.0",
           "releaseTag": "4.2.2",
-          "source": "https://github.com/Lakr233/Asspp/releases/tag/4.2.2"
+          "source": "https://github.com/Lakr233/Asspp/releases/tag/4.2.2",
+          "assetUploadedAt": "2026-10-20T03:30:07Z",
+          "assetID": "658153516",
+          "assetDigest": "sha256:a51a06be4f79ac1d1283701da87b45e2228f9fcc39ef4f88599f4abca986f388"
+        },
+        {
+          "version": "3.0",
+          "date": "2025-10-16",
+          "publishedAt": "2025-10-16T21:15:10Z",
+          "releasePublishedAt": "2025-10-16T21:15:10Z",
+          "prerelease": false,
+          "buildVersion": "25",
+          "buildNumber": "25",
+          "localizedDescription": "What's Changed\r\n* Fix macOS login sheet by @LiYanan2004 in https://github.com/Lakr233/Asspp/pull/48\r\n* Update macOS password field style\r\n* Update macOS installer with more detailed error information\r\n* Update App icons with more accurate corner radius\r\nNew Contributors\r\n* @LiYanan2004 made their first contribution in https://github.com/Lakr233/Asspp/pull/48\r\n\r\nFull Changelog: https://github.com/Lakr233/Asspp/compare/3.0.24...3.0.25",
+          "downloadURL": "https://github.com/Lakr233/Asspp/releases/download/3.0.25/Asspp.ipa",
+          "size": 10917639,
+          "minOSVersion": "15.0",
+          "releaseTag": "3.0.25",
+          "source": "https://github.com/Lakr233/Asspp/releases/tag/3.0.25",
+          "assetUploadedAt": "2025-10-16T21:14:03Z",
+          "assetID": "305194253",
+          "assetDigest": "sha256:8a108dfb00d0aa129643e48ba6f172ce9a1b71d336ce9fa9374d80dc5cba7462"
         }
       ],
       "version": "4.2.0",
@@ -259,6 +363,8 @@
               "version": "1.3.5",
               "date": "2026-12-12",
               "publishedAt": "2026-12-12T13:40:42Z",
+              "releasePublishedAt": "2026-12-12T13:40:42Z",
+              "prerelease": false,
               "buildVersion": "28",
               "buildNumber": "28",
               "localizedDescription": "Camlo v1.3.5 (Build 28)\n修复真机锁屏「昼夜双生」不随系统深色模式切换 (#10)\n- 重构为同包 Light / Dark 原生状态树 *(特别感谢 @skyblue-girl 在 #10 提供的真机对照排查与补丁参考)*：针对 PosterBoard / CollectionsPoster 在真机锁屏上不按描述符 dark 字段切换独立 7401 副包的机制，现将标准动画通道（LayeredAnimation）下的日间与夜间图层树合并编译进同一套 7400 .ca 包内，由 <Stage> Light / <Stage> Dark 原生状态驱动系统深浅色切换；同时在非当前外观下自动将隐藏侧 CAEmitterLayer 的粒子 birthRate 归零以降低锁屏待机功耗。\n- 明确 3D 陀螺仪（ParameterizedCA）与昼夜自动切换的通道边界：因 ParameterizedCA 底层由 <wallpaperPropertyGroups>（v_sleep / v_lock / v_home）驱动，系统侧无深浅色状态维度，工坊内「昼夜双生」与「3D 陀螺仪视差」现已设为自动二选一互斥并展示明确说明，同时移除无效重复的 7401 / wallpaper_dark.ca 副包，避免壁纸包体积无谓翻倍。\n- 修复工坊「对调」按钮与升级 120Hz 实时舞台 / X-Ray：修复变身工坊点击锁屏/解锁「对调」按钮时未同步交换夜间底图与夜间抠图的问题；升级金库 120Hz 实时预览舞台（同包 Light / Dark 状态平滑过渡不重载）与 X-Ray 透…",
@@ -266,7 +372,10 @@
               "size": 9566762,
               "minOSVersion": "26.0",
               "releaseTag": "v1.3.5",
-              "source": "https://github.com/Kianuni/Camlo/releases/tag/v1.3.5"
+              "source": "https://github.com/Kianuni/Camlo/releases/tag/v1.3.5",
+              "assetUploadedAt": "2026-12-12T13:39:58Z",
+              "assetID": "870263371",
+              "assetDigest": "sha256:69f656eb821b6387cc74fb533edd2467156e787effd35bc406c7984fda608c8d"
             }
           ]
         }
@@ -276,6 +385,8 @@
           "version": "1.3.5",
           "date": "2026-12-12",
           "publishedAt": "2026-12-12T13:40:42Z",
+          "releasePublishedAt": "2026-12-12T13:40:42Z",
+          "prerelease": false,
           "buildVersion": "28",
           "buildNumber": "28",
           "localizedDescription": "Camlo v1.3.5 (Build 28)\n修复真机锁屏「昼夜双生」不随系统深色模式切换 (#10)\n- 重构为同包 Light / Dark 原生状态树 *(特别感谢 @skyblue-girl 在 #10 提供的真机对照排查与补丁参考)*：针对 PosterBoard / CollectionsPoster 在真机锁屏上不按描述符 dark 字段切换独立 7401 副包的机制，现将标准动画通道（LayeredAnimation）下的日间与夜间图层树合并编译进同一套 7400 .ca 包内，由 <Stage> Light / <Stage> Dark 原生状态驱动系统深浅色切换；同时在非当前外观下自动将隐藏侧 CAEmitterLayer 的粒子 birthRate 归零以降低锁屏待机功耗。\n- 明确 3D 陀螺仪（ParameterizedCA）与昼夜自动切换的通道边界：因 ParameterizedCA 底层由 <wallpaperPropertyGroups>（v_sleep / v_lock / v_home）驱动，系统侧无深浅色状态维度，工坊内「昼夜双生」与「3D 陀螺仪视差」现已设为自动二选一互斥并展示明确说明，同时移除无效重复的 7401 / wallpaper_dark.ca 副包，避免壁纸包体积无谓翻倍。\n- 修复工坊「对调」按钮与升级 120Hz 实时舞台 / X-Ray：修复变身工坊点击锁屏/解锁「对调」按钮时未同步交换夜间底图与夜间抠图的问题；升级金库 120Hz 实时预览舞台（同包 Light / Dark 状态平滑过渡不重载）与 X-Ray 透…",
@@ -283,7 +394,10 @@
           "size": 9566762,
           "minOSVersion": "26.0",
           "releaseTag": "v1.3.5",
-          "source": "https://github.com/Kianuni/Camlo/releases/tag/v1.3.5"
+          "source": "https://github.com/Kianuni/Camlo/releases/tag/v1.3.5",
+          "assetUploadedAt": "2026-12-12T13:39:58Z",
+          "assetID": "870263371",
+          "assetDigest": "sha256:69f656eb821b6387cc74fb533edd2467156e787effd35bc406c7984fda608c8d"
         }
       ],
       "version": "1.3.5",
@@ -314,6 +428,8 @@
               "version": "1.4",
               "date": "2026-08-03",
               "publishedAt": "2026-08-03T08:46:29Z",
+              "releasePublishedAt": "2026-08-03T08:46:29Z",
+              "prerelease": false,
               "buildVersion": "1",
               "buildNumber": "1",
               "localizedDescription": "What's Changed \r\n\r\n- Fixed authentication issues\r\n- Multi-language support (AI translations):\r\n  - Chinese, Simplified\r\n  - French\r\n  - German\r\n  - Hindi\r\n  - Indonesian\r\n  - Italian\r\n  - Japanese\r\n  - Korean\r\n  - Russian\r\n  - Spanish\r\n  - Turkish\r\n  - Vietnamese\r\nSupport the app ♡\r\nIf you find this project useful, I would be very grateful for your support in its continuation and development.",
@@ -321,7 +437,10 @@
               "size": 534245,
               "minOSVersion": "13.0",
               "releaseTag": "v1.4",
-              "source": "https://github.com/AhmedBafkir/DLiPA/releases/tag/v1.4"
+              "source": "https://github.com/AhmedBafkir/DLiPA/releases/tag/v1.4",
+              "assetUploadedAt": "2026-08-03T08:42:15Z",
+              "assetID": "499826096",
+              "assetDigest": "sha256:72012beabf55a12d70c5ad3bbe95384e7fd450c8de1bf6fbc62f8844512eea0f"
             }
           ]
         }
@@ -331,6 +450,8 @@
           "version": "1.4",
           "date": "2026-08-03",
           "publishedAt": "2026-08-03T08:46:29Z",
+          "releasePublishedAt": "2026-08-03T08:46:29Z",
+          "prerelease": false,
           "buildVersion": "1",
           "buildNumber": "1",
           "localizedDescription": "What's Changed \r\n\r\n- Fixed authentication issues\r\n- Multi-language support (AI translations):\r\n  - Chinese, Simplified\r\n  - French\r\n  - German\r\n  - Hindi\r\n  - Indonesian\r\n  - Italian\r\n  - Japanese\r\n  - Korean\r\n  - Russian\r\n  - Spanish\r\n  - Turkish\r\n  - Vietnamese\r\nSupport the app ♡\r\nIf you find this project useful, I would be very grateful for your support in its continuation and development.",
@@ -338,7 +459,10 @@
           "size": 534245,
           "minOSVersion": "13.0",
           "releaseTag": "v1.4",
-          "source": "https://github.com/AhmedBafkir/DLiPA/releases/tag/v1.4"
+          "source": "https://github.com/AhmedBafkir/DLiPA/releases/tag/v1.4",
+          "assetUploadedAt": "2026-08-03T08:42:15Z",
+          "assetID": "499826096",
+          "assetDigest": "sha256:72012beabf55a12d70c5ad3bbe95384e7fd450c8de1bf6fbc62f8844512eea0f"
         }
       ],
       "version": "1.4",
@@ -374,6 +498,8 @@
               "version": "1.8.8.1",
               "date": "2026-11-17",
               "publishedAt": "2026-11-17T09:01:54Z",
+              "releasePublishedAt": "2026-11-17T09:01:54Z",
+              "prerelease": false,
               "buildVersion": "47",
               "buildNumber": "47",
               "localizedDescription": "Full Changelog: https://github.com/moliango/doer/compare/v1.8.8...v1.8.8.1",
@@ -381,7 +507,10 @@
               "size": 28504713,
               "minOSVersion": "15.0",
               "releaseTag": "v1.8.8.1",
-              "source": "https://github.com/moliango/doer/releases/tag/v1.8.8.1"
+              "source": "https://github.com/moliango/doer/releases/tag/v1.8.8.1",
+              "assetUploadedAt": "2026-11-17T09:01:52Z",
+              "assetID": "758342890",
+              "assetDigest": "sha256:155f04d94d78c297672e22907bc9e0bfa7f49bb684ce4e99d36806dc5ab90769"
             }
           ]
         }
@@ -391,6 +520,8 @@
           "version": "1.8.8.1",
           "date": "2026-11-17",
           "publishedAt": "2026-11-17T09:01:54Z",
+          "releasePublishedAt": "2026-11-17T09:01:54Z",
+          "prerelease": false,
           "buildVersion": "47",
           "buildNumber": "47",
           "localizedDescription": "Full Changelog: https://github.com/moliango/doer/compare/v1.8.8...v1.8.8.1",
@@ -398,7 +529,10 @@
           "size": 28504713,
           "minOSVersion": "15.0",
           "releaseTag": "v1.8.8.1",
-          "source": "https://github.com/moliango/doer/releases/tag/v1.8.8.1"
+          "source": "https://github.com/moliango/doer/releases/tag/v1.8.8.1",
+          "assetUploadedAt": "2026-11-17T09:01:52Z",
+          "assetID": "758342890",
+          "assetDigest": "sha256:155f04d94d78c297672e22907bc9e0bfa7f49bb684ce4e99d36806dc5ab90769"
         }
       ],
       "version": "1.8.8.1",
@@ -429,6 +563,8 @@
               "version": "2.10.0",
               "date": "2026-12-09",
               "publishedAt": "2026-12-09T05:49:34Z",
+              "releasePublishedAt": "2026-12-09T05:49:34Z",
+              "prerelease": false,
               "buildVersion": "2.10.0",
               "buildNumber": "2.10.0",
               "localizedDescription": "Thank you for all your feedback and contributions!\r\n\r\n> [!TIP]\r\n> For idevice configuration, you can use Impactor for easily retrieving a pairing file for installing!\r\nWhat's Changed\r\n* Added app update checker inside of library.\r\n* Added option to merge entitlements inside of signing options.\r\n* Added option to force disable Liquid Glass in signing options by @ssalggnikool  in #678\r\n* Added Korean localization by @seomin0610 in #674\r\n* Added an alert before initiating a download via URL scheme.\r\n* Added minimum iOS information within app details by @Am1nCmd in #721\r\n* Added MikeBuildsApps as a default source.\r\n* Fixed Mac Catalyst importing issues by @Nyasami in #763\r\n* Fixed crash when che…",
@@ -436,7 +572,10 @@
               "size": 14207944,
               "minOSVersion": "16.0",
               "releaseTag": "v2.10.1",
-              "source": "https://github.com/claration/feather/releases/tag/v2.10.1"
+              "source": "https://github.com/claration/feather/releases/tag/v2.10.1",
+              "assetUploadedAt": "2026-12-09T05:18:25Z",
+              "assetID": "853853739",
+              "assetDigest": "sha256:5eae7eb0ed3050a3f0d2e212c324e6ac8b7fa3f21721414e10c6ff952222fb6d"
             }
           ]
         }
@@ -446,6 +585,8 @@
           "version": "2.10.0",
           "date": "2026-12-09",
           "publishedAt": "2026-12-09T05:49:34Z",
+          "releasePublishedAt": "2026-12-09T05:49:34Z",
+          "prerelease": false,
           "buildVersion": "2.10.0",
           "buildNumber": "2.10.0",
           "localizedDescription": "Thank you for all your feedback and contributions!\r\n\r\n> [!TIP]\r\n> For idevice configuration, you can use Impactor for easily retrieving a pairing file for installing!\r\nWhat's Changed\r\n* Added app update checker inside of library.\r\n* Added option to merge entitlements inside of signing options.\r\n* Added option to force disable Liquid Glass in signing options by @ssalggnikool  in #678\r\n* Added Korean localization by @seomin0610 in #674\r\n* Added an alert before initiating a download via URL scheme.\r\n* Added minimum iOS information within app details by @Am1nCmd in #721\r\n* Added MikeBuildsApps as a default source.\r\n* Fixed Mac Catalyst importing issues by @Nyasami in #763\r\n* Fixed crash when che…",
@@ -453,7 +594,10 @@
           "size": 14207944,
           "minOSVersion": "16.0",
           "releaseTag": "v2.10.1",
-          "source": "https://github.com/claration/feather/releases/tag/v2.10.1"
+          "source": "https://github.com/claration/feather/releases/tag/v2.10.1",
+          "assetUploadedAt": "2026-12-09T05:18:25Z",
+          "assetID": "853853739",
+          "assetDigest": "sha256:5eae7eb0ed3050a3f0d2e212c324e6ac8b7fa3f21721414e10c6ff952222fb6d"
         }
       ],
       "version": "2.10.0",
@@ -482,8 +626,10 @@
           "releases": [
             {
               "version": "2.3.1",
-              "date": "2026-11-16",
-              "publishedAt": "2026-11-16T16:03:54Z",
+              "date": "2026-11-17",
+              "publishedAt": "2026-11-17T14:42:03Z",
+              "releasePublishedAt": "2026-11-16T16:03:54Z",
+              "prerelease": false,
               "buildVersion": "14",
               "buildNumber": "14",
               "localizedDescription": "What’s new\n\n- Fixed the Watch setup sheet dismissing immediately on its first presentation.\n- Added a native unsupported-system screen on iOS / iPadOS 26 and blocked on-device MobileGestalt access on unsupported systems. On-device editing requires iOS / iPadOS 27 or later.\nDownload and signing\n\nGestaltEdit-v2.3.1-unsigned.ipa is a local Release build, version 2.3.1 (14), containing the iPhone app and Watch helper.\n\nBoth apps carry ad-hoc placeholder signatures with their App Group entitlements. Re-sign both with suitable App Group-enabled profiles and preserve the embedded Watch app before installation. For Apple Watch signing and installation, see the community tool WatchBridge, which is no…",
@@ -491,7 +637,10 @@
               "size": 7261456,
               "minOSVersion": "26.0",
               "releaseTag": "v2.3.1",
-              "source": "https://github.com/frs0n/GestaltEdit/releases/tag/v2.3.1"
+              "source": "https://github.com/frs0n/GestaltEdit/releases/tag/v2.3.1",
+              "assetUploadedAt": "2026-11-17T14:42:03Z",
+              "assetID": "759421725",
+              "assetDigest": "sha256:e87e73c9383cf70aad976275cb47fe9cd1eec8e701f2b91e73397e172eaa5790"
             }
           ]
         }
@@ -499,8 +648,10 @@
       "versions": [
         {
           "version": "2.3.1",
-          "date": "2026-11-16",
-          "publishedAt": "2026-11-16T16:03:54Z",
+          "date": "2026-11-17",
+          "publishedAt": "2026-11-17T14:42:03Z",
+          "releasePublishedAt": "2026-11-16T16:03:54Z",
+          "prerelease": false,
           "buildVersion": "14",
           "buildNumber": "14",
           "localizedDescription": "What’s new\n\n- Fixed the Watch setup sheet dismissing immediately on its first presentation.\n- Added a native unsupported-system screen on iOS / iPadOS 26 and blocked on-device MobileGestalt access on unsupported systems. On-device editing requires iOS / iPadOS 27 or later.\nDownload and signing\n\nGestaltEdit-v2.3.1-unsigned.ipa is a local Release build, version 2.3.1 (14), containing the iPhone app and Watch helper.\n\nBoth apps carry ad-hoc placeholder signatures with their App Group entitlements. Re-sign both with suitable App Group-enabled profiles and preserve the embedded Watch app before installation. For Apple Watch signing and installation, see the community tool WatchBridge, which is no…",
@@ -508,11 +659,14 @@
           "size": 7261456,
           "minOSVersion": "26.0",
           "releaseTag": "v2.3.1",
-          "source": "https://github.com/frs0n/GestaltEdit/releases/tag/v2.3.1"
+          "source": "https://github.com/frs0n/GestaltEdit/releases/tag/v2.3.1",
+          "assetUploadedAt": "2026-11-17T14:42:03Z",
+          "assetID": "759421725",
+          "assetDigest": "sha256:e87e73c9383cf70aad976275cb47fe9cd1eec8e701f2b91e73397e172eaa5790"
         }
       ],
       "version": "2.3.1",
-      "versionDate": "2026-11-16",
+      "versionDate": "2026-11-17",
       "versionDescription": "What’s new\n\n- Fixed the Watch setup sheet dismissing immediately on its first presentation.\n- Added a native unsupported-system screen on iOS / iPadOS 26 and blocked on-device MobileGestalt access on unsupported systems. On-device editing requires iOS / iPadOS 27 or later.\nDownload and signing\n\nGestaltEdit-v2.3.1-unsigned.ipa is a local Release build, version 2.3.1 (14), containing the iPhone app and Watch helper.\n\nBoth apps carry ad-hoc placeholder signatures with their App Group entitlements. Re-sign both with suitable App Group-enabled profiles and preserve the embedded Watch app before installation. For Apple Watch signing and installation, see the community tool WatchBridge, which is no…",
       "downloadURL": "https://github.com/frs0n/GestaltEdit/releases/download/v2.3.1/GestaltEdit-v2.3.1-unsigned.ipa",
       "size": 7261456,
@@ -538,7 +692,9 @@
             {
               "version": "1.1.1",
               "date": "2026-11-13",
-              "publishedAt": "2026-11-13T16:46:05Z",
+              "publishedAt": "2026-11-13T16:46:06Z",
+              "releasePublishedAt": "2026-11-13T16:46:05Z",
+              "prerelease": false,
               "buildVersion": "11140102",
               "buildNumber": "11140102",
               "localizedDescription": "English | 简体中文\n\nBuild 11140102.\nAdded\n\n- App Audio Library: replace notification sounds with custom audio. Apps not shown in the list can use the capture guide to obtain their notification-sound paths.\n- Pairing & Device Connection: used to obtain required paths.\nChanged\n\n- Case-insensitive cache UUID comparison (#131)\n- Reject trailing text in date fields (#132)\n- Share-inbox fallback (#133)\n- Validate backup metadata filenames (#134)\n- Reduce cache descriptor string-scan allocations (#135)\n- Reuse one preview snapshot for field search (#136)\n- Preserve field edits over layout presets (#137)\n- Preserve existing plist keys when editing fields (#138)\n- Reduce allocations in exact plist compar…",
@@ -546,7 +702,10 @@
               "size": 6774794,
               "minOSVersion": "26.0",
               "releaseTag": "v1.1.1",
-              "source": "https://github.com/huami1314/GestaltX/releases/tag/v1.1.1"
+              "source": "https://github.com/huami1314/GestaltX/releases/tag/v1.1.1",
+              "assetUploadedAt": "2026-11-13T16:46:06Z",
+              "assetID": "744397028",
+              "assetDigest": "sha256:0621b070cafacb2f1f83fad459697d02263e513b04d77b462da333c5b0a4e708"
             }
           ]
         }
@@ -555,7 +714,9 @@
         {
           "version": "1.1.1",
           "date": "2026-11-13",
-          "publishedAt": "2026-11-13T16:46:05Z",
+          "publishedAt": "2026-11-13T16:46:06Z",
+          "releasePublishedAt": "2026-11-13T16:46:05Z",
+          "prerelease": false,
           "buildVersion": "11140102",
           "buildNumber": "11140102",
           "localizedDescription": "English | 简体中文\n\nBuild 11140102.\nAdded\n\n- App Audio Library: replace notification sounds with custom audio. Apps not shown in the list can use the capture guide to obtain their notification-sound paths.\n- Pairing & Device Connection: used to obtain required paths.\nChanged\n\n- Case-insensitive cache UUID comparison (#131)\n- Reject trailing text in date fields (#132)\n- Share-inbox fallback (#133)\n- Validate backup metadata filenames (#134)\n- Reduce cache descriptor string-scan allocations (#135)\n- Reuse one preview snapshot for field search (#136)\n- Preserve field edits over layout presets (#137)\n- Preserve existing plist keys when editing fields (#138)\n- Reduce allocations in exact plist compar…",
@@ -563,7 +724,10 @@
           "size": 6774794,
           "minOSVersion": "26.0",
           "releaseTag": "v1.1.1",
-          "source": "https://github.com/huami1314/GestaltX/releases/tag/v1.1.1"
+          "source": "https://github.com/huami1314/GestaltX/releases/tag/v1.1.1",
+          "assetUploadedAt": "2026-11-13T16:46:06Z",
+          "assetID": "744397028",
+          "assetDigest": "sha256:0621b070cafacb2f1f83fad459697d02263e513b04d77b462da333c5b0a4e708"
         }
       ],
       "version": "1.1.1",
@@ -594,6 +758,8 @@
               "version": "1.0",
               "date": "2026-11-30",
               "publishedAt": "2026-11-30T15:21:19Z",
+              "releasePublishedAt": "2026-11-30T15:21:19Z",
+              "prerelease": false,
               "buildVersion": "1",
               "buildNumber": "1",
               "localizedDescription": "Added support for watchOS 27.0 beta 1~8\r\nNOT 27.3 beta 2\r\nNOT 26.x",
@@ -601,7 +767,10 @@
               "size": 964996,
               "minOSVersion": "17.0",
               "releaseTag": "1.6.6",
-              "source": "https://github.com/pookjw/HermesEnabler/releases/tag/1.6.6"
+              "source": "https://github.com/pookjw/HermesEnabler/releases/tag/1.6.6",
+              "assetUploadedAt": "2026-11-30T15:21:00Z",
+              "assetID": "813233249",
+              "assetDigest": "sha256:50afd920e0bd9e3599c4529429d93482bd619a165677967d746174cae4cd5e3a"
             }
           ]
         }
@@ -611,6 +780,8 @@
           "version": "1.0",
           "date": "2026-11-30",
           "publishedAt": "2026-11-30T15:21:19Z",
+          "releasePublishedAt": "2026-11-30T15:21:19Z",
+          "prerelease": false,
           "buildVersion": "1",
           "buildNumber": "1",
           "localizedDescription": "Added support for watchOS 27.0 beta 1~8\r\nNOT 27.3 beta 2\r\nNOT 26.x",
@@ -618,7 +789,10 @@
           "size": 964996,
           "minOSVersion": "17.0",
           "releaseTag": "1.6.6",
-          "source": "https://github.com/pookjw/HermesEnabler/releases/tag/1.6.6"
+          "source": "https://github.com/pookjw/HermesEnabler/releases/tag/1.6.6",
+          "assetUploadedAt": "2026-11-30T15:21:00Z",
+          "assetID": "813233249",
+          "assetDigest": "sha256:50afd920e0bd9e3599c4529429d93482bd619a165677967d746174cae4cd5e3a"
         }
       ],
       "version": "1.0",
@@ -652,6 +826,8 @@
               "version": "3.4",
               "date": "2026-11-05",
               "publishedAt": "2026-11-05T03:33:53Z",
+              "releasePublishedAt": "2026-11-05T03:33:53Z",
+              "prerelease": false,
               "buildVersion": "149",
               "buildNumber": "149",
               "localizedDescription": "What's new?\n\n3.4 is a compatibility release. About 97% of the 472 F-Droid apps we test now run, up from 85%. On the 169 Play Store apps we test, about 90% run, not counting apps with anti-tamper or fraud protection, which Husk doesn't try to bypass. All of these numbers are from testing on a Mac.\nMore Android apps\n- Microsoft Word opens (Excel and PowerPoint share its libraries)\n- Slack, Gmail, Teams, Deezer, Flipboard and Picsart get past the crashes that stopped them\n- More engines and frameworks start: React Native's new architecture, Qt 6 / QML, and apps using JavaScriptCore\n- libGDX and other OpenGL apps draw again (3.3 broke these)\n- Apps that keep secrets in Android's secure key store…",
@@ -659,7 +835,10 @@
               "size": 142303569,
               "minOSVersion": "15.5",
               "releaseTag": "3.4",
-              "source": "https://github.com/Leviidev/Husk/releases/tag/3.4"
+              "source": "https://github.com/Leviidev/Husk/releases/tag/3.4",
+              "assetUploadedAt": "2026-11-05T03:32:57Z",
+              "assetID": "711925305",
+              "assetDigest": "sha256:3907f099d91411c24d703d825276102d2ba213c628cd6701fb977c25fe398fab"
             }
           ]
         }
@@ -669,6 +848,8 @@
           "version": "3.4",
           "date": "2026-11-05",
           "publishedAt": "2026-11-05T03:33:53Z",
+          "releasePublishedAt": "2026-11-05T03:33:53Z",
+          "prerelease": false,
           "buildVersion": "149",
           "buildNumber": "149",
           "localizedDescription": "What's new?\n\n3.4 is a compatibility release. About 97% of the 472 F-Droid apps we test now run, up from 85%. On the 169 Play Store apps we test, about 90% run, not counting apps with anti-tamper or fraud protection, which Husk doesn't try to bypass. All of these numbers are from testing on a Mac.\nMore Android apps\n- Microsoft Word opens (Excel and PowerPoint share its libraries)\n- Slack, Gmail, Teams, Deezer, Flipboard and Picsart get past the crashes that stopped them\n- More engines and frameworks start: React Native's new architecture, Qt 6 / QML, and apps using JavaScriptCore\n- libGDX and other OpenGL apps draw again (3.3 broke these)\n- Apps that keep secrets in Android's secure key store…",
@@ -676,7 +857,10 @@
           "size": 142303569,
           "minOSVersion": "15.5",
           "releaseTag": "3.4",
-          "source": "https://github.com/Leviidev/Husk/releases/tag/3.4"
+          "source": "https://github.com/Leviidev/Husk/releases/tag/3.4",
+          "assetUploadedAt": "2026-11-05T03:32:57Z",
+          "assetID": "711925305",
+          "assetDigest": "sha256:3907f099d91411c24d703d825276102d2ba213c628cd6701fb977c25fe398fab"
         }
       ],
       "version": "3.4",
@@ -698,7 +882,7 @@
       "bundleIdentifier": "app.local.iPadn",
       "developerName": "mengangs",
       "subtitle": "实用工具 · 上游 mengangs",
-      "localizedDescription": "在 iPhone 和 iPad 上搜索、下载、安装你拥有的 App。\n\n上游项目：https://github.com/mengangs/ipadn\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "localizedDescription": "在 iPhone 和 iPad 上搜索、下载、安装你拥有的 App。本源跟随开发者公开发布的 Lite 版。\n\n上游项目：https://github.com/mengangs/ipadn\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
       "iconURL": "https://raw.githubusercontent.com/mengangs/ipadn/main/docs/images/icon.png",
       "tintColor": "#D4532B",
       "category": "utilities",
@@ -714,6 +898,8 @@
               "version": "2.3.5",
               "date": "2026-11-23",
               "publishedAt": "2026-11-23T15:22:43Z",
+              "releasePublishedAt": "2026-11-23T15:22:43Z",
+              "prerelease": false,
               "buildVersion": "41",
               "buildNumber": "41",
               "localizedDescription": "iPadn 2.3.5\r\n\r\n目录 / Contents：简体中文 · TestFlight 说明与免责 · English · TestFlight Notice\r\n\r\n本次为 v2.3.5 稳定性修复与体验升级版：根治 iOS 16.0–16.2 强链接符号闪退、iOS 27.2 beta 2 历史版本加载闪退 与 iPadOS 全屏/专业模式导航栏异常；TestFlight 现支持切换下载 Apple TV 等多平台测试包并统一展示单色客户端标识，同时修复大型/多变体游戏误报「产物校验失败，已清理」及详情页顶部虚化异常；在「设置 › 外观与图标」开放自定义全部 177 个 Apple 商店地区（支持搜索筛选、勾选、拖拽排序与国旗展示）；并修复 FairPlay 高熵插件误拒、登录 5020/2FA 提示、未购免费应用首次获取旧版报错与「应用包」批量导入打断问题。安装包均未签名，请使用自用签名工具签名后安装。\r\n🔧 核心修复与优化\r\n\r\n- 修复 iOS 16/27 闪退与 iPadOS 专业模式导航异常\r\n  - 移除强链接 iOS 17+/18+ 的 UnevenRoundedRectangle 与全部 .onGeometryChange 调用，改用向后兼容路径与几何读取实现，根治 iOS 16.0 / 16.0.2 / 16.2 打开界面或卡片时因动态符号缺失导致的闪退。\r\n  - 修复 iOS 27.2 beta 2 在应用详情页加载历史版本时偶发崩溃的问题（修正版本行布局优先级与骨架屏几何回调防抖阈值）。\r\n  - 修复 iPadOS 全屏及开启「专业模式」后导航…",
@@ -721,7 +907,10 @@
               "size": 49971723,
               "minOSVersion": "16.0",
               "releaseTag": "v2.3.5",
-              "source": "https://github.com/mengangs/ipadn/releases/tag/v2.3.5"
+              "source": "https://github.com/mengangs/ipadn/releases/tag/v2.3.5",
+              "assetUploadedAt": "2026-11-23T15:22:24Z",
+              "assetID": "783441122",
+              "assetDigest": "sha256:a9c0c64e1df8e2e707d2b5b4e66cff0c3714eac07b7e87bfa0ef99a3d8359310"
             }
           ]
         }
@@ -731,6 +920,8 @@
           "version": "2.3.5",
           "date": "2026-11-23",
           "publishedAt": "2026-11-23T15:22:43Z",
+          "releasePublishedAt": "2026-11-23T15:22:43Z",
+          "prerelease": false,
           "buildVersion": "41",
           "buildNumber": "41",
           "localizedDescription": "iPadn 2.3.5\r\n\r\n目录 / Contents：简体中文 · TestFlight 说明与免责 · English · TestFlight Notice\r\n\r\n本次为 v2.3.5 稳定性修复与体验升级版：根治 iOS 16.0–16.2 强链接符号闪退、iOS 27.2 beta 2 历史版本加载闪退 与 iPadOS 全屏/专业模式导航栏异常；TestFlight 现支持切换下载 Apple TV 等多平台测试包并统一展示单色客户端标识，同时修复大型/多变体游戏误报「产物校验失败，已清理」及详情页顶部虚化异常；在「设置 › 外观与图标」开放自定义全部 177 个 Apple 商店地区（支持搜索筛选、勾选、拖拽排序与国旗展示）；并修复 FairPlay 高熵插件误拒、登录 5020/2FA 提示、未购免费应用首次获取旧版报错与「应用包」批量导入打断问题。安装包均未签名，请使用自用签名工具签名后安装。\r\n🔧 核心修复与优化\r\n\r\n- 修复 iOS 16/27 闪退与 iPadOS 专业模式导航异常\r\n  - 移除强链接 iOS 17+/18+ 的 UnevenRoundedRectangle 与全部 .onGeometryChange 调用，改用向后兼容路径与几何读取实现，根治 iOS 16.0 / 16.0.2 / 16.2 打开界面或卡片时因动态符号缺失导致的闪退。\r\n  - 修复 iOS 27.2 beta 2 在应用详情页加载历史版本时偶发崩溃的问题（修正版本行布局优先级与骨架屏几何回调防抖阈值）。\r\n  - 修复 iPadOS 全屏及开启「专业模式」后导航…",
@@ -738,7 +929,10 @@
           "size": 49971723,
           "minOSVersion": "16.0",
           "releaseTag": "v2.3.5",
-          "source": "https://github.com/mengangs/ipadn/releases/tag/v2.3.5"
+          "source": "https://github.com/mengangs/ipadn/releases/tag/v2.3.5",
+          "assetUploadedAt": "2026-11-23T15:22:24Z",
+          "assetID": "783441122",
+          "assetDigest": "sha256:a9c0c64e1df8e2e707d2b5b4e66cff0c3714eac07b7e87bfa0ef99a3d8359310"
         }
       ],
       "version": "2.3.5",
@@ -769,6 +963,8 @@
               "version": "2.3.0",
               "date": "2026-12-01",
               "publishedAt": "2026-12-01T13:25:01Z",
+              "releasePublishedAt": "2026-12-01T13:25:01Z",
+              "prerelease": false,
               "buildVersion": "1",
               "buildNumber": "1",
               "localizedDescription": "What’s new:\r\n- iPhone Duo support.\r\n- iPhone Duo oriented VLC mode, in tabletop mode, watch on the top half and keep VLC’s playback controls within reach on the bottom half.\r\n- Pinch to fill. Pinch out in VLC to fill the screen, then pinch in to fit the whole picture again.\r\n- Tamil and Turkish are now available in iTorrent.\r\nImprovements:\r\n- Polished navigation and toolbars for iOS 27.\r\n- Refreshed download Live Activities on the Lock Screen.\r\n- Updated libtorrent to 2.1.2 \r\n- Improved Picture in Picture and AirPlay playback in VLC.\r\n- Refreshed the Patreon supporters list.\r\nFixes:\r\n- Fixed false download-complete notifications when reopening the app.\r\n- Fixed crashes when browsing torrent…",
@@ -776,7 +972,10 @@
               "size": 25073464,
               "minOSVersion": "16.0",
               "releaseTag": "v2.3.0-1",
-              "source": "https://github.com/XITRIX/iTorrent/releases/tag/v2.3.0-1"
+              "source": "https://github.com/XITRIX/iTorrent/releases/tag/v2.3.0-1",
+              "assetUploadedAt": "2026-12-01T13:24:59Z",
+              "assetID": "817536762",
+              "assetDigest": "sha256:28bfb87d3b252623e0d3b933db583f851d0803824bbaf99940162c218e6dd721"
             }
           ]
         }
@@ -786,6 +985,8 @@
           "version": "2.3.0",
           "date": "2026-12-01",
           "publishedAt": "2026-12-01T13:25:01Z",
+          "releasePublishedAt": "2026-12-01T13:25:01Z",
+          "prerelease": false,
           "buildVersion": "1",
           "buildNumber": "1",
           "localizedDescription": "What’s new:\r\n- iPhone Duo support.\r\n- iPhone Duo oriented VLC mode, in tabletop mode, watch on the top half and keep VLC’s playback controls within reach on the bottom half.\r\n- Pinch to fill. Pinch out in VLC to fill the screen, then pinch in to fit the whole picture again.\r\n- Tamil and Turkish are now available in iTorrent.\r\nImprovements:\r\n- Polished navigation and toolbars for iOS 27.\r\n- Refreshed download Live Activities on the Lock Screen.\r\n- Updated libtorrent to 2.1.2 \r\n- Improved Picture in Picture and AirPlay playback in VLC.\r\n- Refreshed the Patreon supporters list.\r\nFixes:\r\n- Fixed false download-complete notifications when reopening the app.\r\n- Fixed crashes when browsing torrent…",
@@ -793,7 +994,10 @@
           "size": 25073464,
           "minOSVersion": "16.0",
           "releaseTag": "v2.3.0-1",
-          "source": "https://github.com/XITRIX/iTorrent/releases/tag/v2.3.0-1"
+          "source": "https://github.com/XITRIX/iTorrent/releases/tag/v2.3.0-1",
+          "assetUploadedAt": "2026-12-01T13:24:59Z",
+          "assetID": "817536762",
+          "assetDigest": "sha256:28bfb87d3b252623e0d3b933db583f851d0803824bbaf99940162c218e6dd721"
         }
       ],
       "version": "2.3.0",
@@ -824,6 +1028,8 @@
               "version": "1.1.3",
               "date": "2026-11-29",
               "publishedAt": "2026-11-29T21:20:14Z",
+              "releasePublishedAt": "2026-11-29T21:20:14Z",
+              "prerelease": false,
               "buildVersion": "915",
               "buildNumber": "915",
               "localizedDescription": "LinuxRunner brings ARM64 Linux applications and desktop environments to iPhone and iPad without a jailbreak. Version 1.1.3 puts Blender on the GPU, adds experimental Vulkan and OpenGL 4.6, and turns the iPhone into a 24/7 home server with Pi-hole and faster self-hosted services.\nWhat's New\n\n- Blender on the GPU: every draw of the test scene now runs on Apple's GPU through the Mesa/Metal bridge. Measured on an iPhone 16 Pro (iOS 27.2): about 20 FPS in Blender. New on Metal: geometry-shader lines, integer outline textures, large uniform blocks, up to 256 instances, program point sizes, exact GPU texture copies and shared contexts. We keep working on Blender performance: upcoming releases aim f…",
@@ -831,7 +1037,10 @@
               "size": 31815793,
               "minOSVersion": "15.0",
               "releaseTag": "v1.1.3",
-              "source": "https://github.com/mxhm11cr/LinuxRunner/releases/tag/v1.1.3"
+              "source": "https://github.com/mxhm11cr/LinuxRunner/releases/tag/v1.1.3",
+              "assetUploadedAt": "2026-11-29T21:06:23Z",
+              "assetID": "809887597",
+              "assetDigest": "sha256:905b5492001b3e7c1cf425a75d2cd3206e3c278612c2f6c02b1f3a9f69feffc0"
             }
           ]
         }
@@ -841,6 +1050,8 @@
           "version": "1.1.3",
           "date": "2026-11-29",
           "publishedAt": "2026-11-29T21:20:14Z",
+          "releasePublishedAt": "2026-11-29T21:20:14Z",
+          "prerelease": false,
           "buildVersion": "915",
           "buildNumber": "915",
           "localizedDescription": "LinuxRunner brings ARM64 Linux applications and desktop environments to iPhone and iPad without a jailbreak. Version 1.1.3 puts Blender on the GPU, adds experimental Vulkan and OpenGL 4.6, and turns the iPhone into a 24/7 home server with Pi-hole and faster self-hosted services.\nWhat's New\n\n- Blender on the GPU: every draw of the test scene now runs on Apple's GPU through the Mesa/Metal bridge. Measured on an iPhone 16 Pro (iOS 27.2): about 20 FPS in Blender. New on Metal: geometry-shader lines, integer outline textures, large uniform blocks, up to 256 instances, program point sizes, exact GPU texture copies and shared contexts. We keep working on Blender performance: upcoming releases aim f…",
@@ -848,7 +1059,10 @@
           "size": 31815793,
           "minOSVersion": "15.0",
           "releaseTag": "v1.1.3",
-          "source": "https://github.com/mxhm11cr/LinuxRunner/releases/tag/v1.1.3"
+          "source": "https://github.com/mxhm11cr/LinuxRunner/releases/tag/v1.1.3",
+          "assetUploadedAt": "2026-11-29T21:06:23Z",
+          "assetID": "809887597",
+          "assetDigest": "sha256:905b5492001b3e7c1cf425a75d2cd3206e3c278612c2f6c02b1f3a9f69feffc0"
         }
       ],
       "version": "1.1.3",
@@ -883,42 +1097,53 @@
           "track": "stable",
           "releases": [
             {
-              "version": "3.8.0",
-              "date": "2026-07-17",
-              "publishedAt": "2026-07-17T07:44:20Z",
-              "buildVersion": "3.8.0",
-              "buildNumber": "3.8.0",
-              "localizedDescription": "⚠️This build is OUTDATED. Please use nightly version instead.\r\nLiveContainer 3.8.0\r\n\r\n> [!Warning]\r\n> The standalone version requires SideStore 0.6.2+ or AltStore 2.2.1+ for installation.\r\n> To install LiveContainer with built-in SideStore (LiveContainer+SideStore.ipa), please use Impactor or iloader. See our installation guide for details.\r\nNew Features\r\nStorage Management\r\n\r\n- Added a new storage management view with a breakdown of app bundles, containers, temporary files, app group data, tweaks, and other files. (Hidden apps' size is included in \"other\" section until unlocked)\r\n- Added per-app storage details, including app bundle size, container sizes, and last-used date.\r\n- Added action…",
-              "downloadURL": "https://github.com/LiveContainer/LiveContainer/releases/download/3.8.0/LiveContainer%2BSideStore.ipa",
-              "size": 35403538,
+              "version": "3.8.15",
+              "date": "2026-12-14",
+              "publishedAt": "2026-12-14T02:54:46Z",
+              "releasePublishedAt": "2026-12-14T02:54:46Z",
+              "prerelease": true,
+              "buildVersion": "3.8.15",
+              "buildNumber": "3.8.15",
+              "localizedDescription": "🧪 预发布 nightly（2026-12-14）\n\nCommit: 5c4900e1f20d802c043646f55c93c66dcd131db0\nMessage: fix #1794\n\nThis is a nightly release created automatically with GitHub Actions workflow.",
+              "downloadURL": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer%2BSideStore.ipa",
+              "size": 22030240,
               "minOSVersion": "15.0",
-              "releaseTag": "3.8.0",
-              "source": "https://github.com/LiveContainer/LiveContainer/releases/tag/3.8.0"
+              "releaseTag": "nightly",
+              "source": "https://github.com/LiveContainer/LiveContainer/releases/tag/nightly",
+              "assetUploadedAt": "2026-12-14T02:54:46Z",
+              "assetID": "877520973",
+              "assetDigest": "sha256:5bf7e4c13be58faca00706fc9d89e6d31e6e87613a9a9f4bfafbe2d5ee619eaa"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "3.8.0",
-          "date": "2026-07-17",
-          "publishedAt": "2026-07-17T07:44:20Z",
-          "buildVersion": "3.8.0",
-          "buildNumber": "3.8.0",
-          "localizedDescription": "⚠️This build is OUTDATED. Please use nightly version instead.\r\nLiveContainer 3.8.0\r\n\r\n> [!Warning]\r\n> The standalone version requires SideStore 0.6.2+ or AltStore 2.2.1+ for installation.\r\n> To install LiveContainer with built-in SideStore (LiveContainer+SideStore.ipa), please use Impactor or iloader. See our installation guide for details.\r\nNew Features\r\nStorage Management\r\n\r\n- Added a new storage management view with a breakdown of app bundles, containers, temporary files, app group data, tweaks, and other files. (Hidden apps' size is included in \"other\" section until unlocked)\r\n- Added per-app storage details, including app bundle size, container sizes, and last-used date.\r\n- Added action…",
-          "downloadURL": "https://github.com/LiveContainer/LiveContainer/releases/download/3.8.0/LiveContainer%2BSideStore.ipa",
-          "size": 35403538,
+          "version": "3.8.15",
+          "date": "2026-12-14",
+          "publishedAt": "2026-12-14T02:54:46Z",
+          "releasePublishedAt": "2026-12-14T02:54:46Z",
+          "prerelease": true,
+          "buildVersion": "3.8.15",
+          "buildNumber": "3.8.15",
+          "localizedDescription": "🧪 预发布 nightly（2026-12-14）\n\nCommit: 5c4900e1f20d802c043646f55c93c66dcd131db0\nMessage: fix #1794\n\nThis is a nightly release created automatically with GitHub Actions workflow.",
+          "downloadURL": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer%2BSideStore.ipa",
+          "size": 22030240,
           "minOSVersion": "15.0",
-          "releaseTag": "3.8.0",
-          "source": "https://github.com/LiveContainer/LiveContainer/releases/tag/3.8.0"
+          "releaseTag": "nightly",
+          "source": "https://github.com/LiveContainer/LiveContainer/releases/tag/nightly",
+          "assetUploadedAt": "2026-12-14T02:54:46Z",
+          "assetID": "877520973",
+          "assetDigest": "sha256:5bf7e4c13be58faca00706fc9d89e6d31e6e87613a9a9f4bfafbe2d5ee619eaa"
         }
       ],
-      "version": "3.8.0",
-      "versionDate": "2026-07-17",
-      "versionDescription": "⚠️This build is OUTDATED. Please use nightly version instead.\r\nLiveContainer 3.8.0\r\n\r\n> [!Warning]\r\n> The standalone version requires SideStore 0.6.2+ or AltStore 2.2.1+ for installation.\r\n> To install LiveContainer with built-in SideStore (LiveContainer+SideStore.ipa), please use Impactor or iloader. See our installation guide for details.\r\nNew Features\r\nStorage Management\r\n\r\n- Added a new storage management view with a breakdown of app bundles, containers, temporary files, app group data, tweaks, and other files. (Hidden apps' size is included in \"other\" section until unlocked)\r\n- Added per-app storage details, including app bundle size, container sizes, and last-used date.\r\n- Added action…",
-      "downloadURL": "https://github.com/LiveContainer/LiveContainer/releases/download/3.8.0/LiveContainer%2BSideStore.ipa",
-      "size": 35403538,
+      "version": "3.8.15",
+      "versionDate": "2026-12-14",
+      "versionDescription": "🧪 预发布 nightly（2026-12-14）\n\nCommit: 5c4900e1f20d802c043646f55c93c66dcd131db0\nMessage: fix #1794\n\nThis is a nightly release created automatically with GitHub Actions workflow.",
+      "downloadURL": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer%2BSideStore.ipa",
+      "size": 22030240,
       "minOSVersion": "15.0",
+      "beta": true,
       "screenshots": [
         "https://raw.githubusercontent.com/LiveContainer/LiveContainer/main/screenshots/livecontainer_icon.png",
         "https://raw.githubusercontent.com/LiveContainer/LiveContainer/main/screenshots/release.png"
@@ -947,6 +1172,8 @@
               "version": "1.7.1",
               "date": "2026-12-06",
               "publishedAt": "2026-12-06T05:02:49Z",
+              "releasePublishedAt": "2026-12-06T05:02:49Z",
+              "prerelease": false,
               "buildVersion": "23",
               "buildNumber": "23",
               "localizedDescription": "Unsigned build — sign it with your own Apple ID before installing.\nhttps://github.com/ResistanceTo/MiniWatts#install\n修复\n\n- 电池能量可以直接输入。 设置 → 电池能量 改成了数字输入框，保留两位小数（比如 36.59 Wh），输入后点键盘上方的\"完成\"即生效；旁边的 +/− 仍可微调。可输入范围放宽到 1–100 Wh，iPad 的电池也能填进去。以前只能按 0.1 Wh 一下地点，从 15 Wh 点到 36.6 Wh 要点 216 次。(#34)\n\n---\nFixes\n\n- The battery energy can be typed. Settings → Battery energy is a number field now, to two decimals (for example 36.59 Wh), applied when you tap Done above the keyboard; the +/− buttons are still there for small adjustments. The range is 1–100 Wh, so an iPad's battery fits too. It used to move 0.1 Wh a tap — 216 taps from 15 Wh to 36.6 Wh. (#34)\n\nFull Changelog: https://github.com/ResistanceTo/Min…",
@@ -954,7 +1181,10 @@
               "size": 3381818,
               "minOSVersion": "17.0",
               "releaseTag": "v1.7.1",
-              "source": "https://github.com/ResistanceTo/MiniWatts/releases/tag/v1.7.1"
+              "source": "https://github.com/ResistanceTo/MiniWatts/releases/tag/v1.7.1",
+              "assetUploadedAt": "2026-12-06T05:02:47Z",
+              "assetID": "839559021",
+              "assetDigest": "sha256:2f39adc652260faa1de8da5c7496de9effeb99f60362610be3db1110de22dc32"
             }
           ]
         }
@@ -964,6 +1194,8 @@
           "version": "1.7.1",
           "date": "2026-12-06",
           "publishedAt": "2026-12-06T05:02:49Z",
+          "releasePublishedAt": "2026-12-06T05:02:49Z",
+          "prerelease": false,
           "buildVersion": "23",
           "buildNumber": "23",
           "localizedDescription": "Unsigned build — sign it with your own Apple ID before installing.\nhttps://github.com/ResistanceTo/MiniWatts#install\n修复\n\n- 电池能量可以直接输入。 设置 → 电池能量 改成了数字输入框，保留两位小数（比如 36.59 Wh），输入后点键盘上方的\"完成\"即生效；旁边的 +/− 仍可微调。可输入范围放宽到 1–100 Wh，iPad 的电池也能填进去。以前只能按 0.1 Wh 一下地点，从 15 Wh 点到 36.6 Wh 要点 216 次。(#34)\n\n---\nFixes\n\n- The battery energy can be typed. Settings → Battery energy is a number field now, to two decimals (for example 36.59 Wh), applied when you tap Done above the keyboard; the +/− buttons are still there for small adjustments. The range is 1–100 Wh, so an iPad's battery fits too. It used to move 0.1 Wh a tap — 216 taps from 15 Wh to 36.6 Wh. (#34)\n\nFull Changelog: https://github.com/ResistanceTo/Min…",
@@ -971,7 +1203,10 @@
           "size": 3381818,
           "minOSVersion": "17.0",
           "releaseTag": "v1.7.1",
-          "source": "https://github.com/ResistanceTo/MiniWatts/releases/tag/v1.7.1"
+          "source": "https://github.com/ResistanceTo/MiniWatts/releases/tag/v1.7.1",
+          "assetUploadedAt": "2026-12-06T05:02:47Z",
+          "assetID": "839559021",
+          "assetDigest": "sha256:2f39adc652260faa1de8da5c7496de9effeb99f60362610be3db1110de22dc32"
         }
       ],
       "version": "1.7.1",
@@ -1007,8 +1242,28 @@
           "releases": [
             {
               "version": "2.0.0",
+              "date": "2026-12-09",
+              "publishedAt": "2026-12-09T22:36:31Z",
+              "releasePublishedAt": "2026-12-09T22:36:30Z",
+              "prerelease": true,
+              "buildVersion": "320",
+              "buildNumber": "320",
+              "localizedDescription": "🧪 预发布 nightly（2026-12-09）\n\nThis is a nightly release created automatically with GitHub Actions workflow.",
+              "downloadURL": "https://github.com/NearFrame/OpenParsec/releases/download/nightly/OpenParsec.ipa",
+              "size": 2017023,
+              "minOSVersion": "15.0",
+              "releaseTag": "nightly",
+              "source": "https://github.com/NearFrame/OpenParsec/releases/tag/nightly",
+              "assetUploadedAt": "2026-12-09T22:36:31Z",
+              "assetID": "857572500",
+              "assetDigest": "sha256:c04d3259853ca7d343af10f70e2732dacb39a95f03b4eb59d57d5df1a9e00419"
+            },
+            {
+              "version": "2.0.0",
               "date": "2026-11-13",
               "publishedAt": "2026-11-13T07:02:53Z",
+              "releasePublishedAt": "2026-11-13T07:02:53Z",
+              "prerelease": false,
               "buildVersion": "262",
               "buildNumber": "262",
               "localizedDescription": "Welcome to OpenParsec v2.0.0!\r\n\r\nThis is the release promised back in 1.4.0, with everything that's been on the nightly since october.\r\n\r\nWe now have a Metal renderer, streams that hold and reconnect by themselves, new connecting screens,reworked settings, and other control-related improvements.\r\n\r\n---\r\n\r\nBefore you update:\r\n- auto reconnect is now switched on by default, see settings > developer for additional settings\r\n- everyone is now on the new Metal renderer. OpenGL is remains optional as a fallback\\\r\n- this is the last release for ios 14. it runs with some rough edges but remains functional. Future releases will be pinned, and we plan to require ios 15 starting from the next release.…",
@@ -1016,7 +1271,10 @@
               "size": 4445097,
               "minOSVersion": "14.0",
               "releaseTag": "2.0.0",
-              "source": "https://github.com/NearFrame/OpenParsec/releases/tag/2.0.0"
+              "source": "https://github.com/NearFrame/OpenParsec/releases/tag/2.0.0",
+              "assetUploadedAt": "2026-11-13T07:01:31Z",
+              "assetID": "742641261",
+              "assetDigest": "sha256:3407a4392082e3f5687e8f9b0435e64f473a2c3c908c94a515fa68e1c1b3660a"
             }
           ]
         }
@@ -1024,8 +1282,28 @@
       "versions": [
         {
           "version": "2.0.0",
+          "date": "2026-12-09",
+          "publishedAt": "2026-12-09T22:36:31Z",
+          "releasePublishedAt": "2026-12-09T22:36:30Z",
+          "prerelease": true,
+          "buildVersion": "320",
+          "buildNumber": "320",
+          "localizedDescription": "🧪 预发布 nightly（2026-12-09）\n\nThis is a nightly release created automatically with GitHub Actions workflow.",
+          "downloadURL": "https://github.com/NearFrame/OpenParsec/releases/download/nightly/OpenParsec.ipa",
+          "size": 2017023,
+          "minOSVersion": "15.0",
+          "releaseTag": "nightly",
+          "source": "https://github.com/NearFrame/OpenParsec/releases/tag/nightly",
+          "assetUploadedAt": "2026-12-09T22:36:31Z",
+          "assetID": "857572500",
+          "assetDigest": "sha256:c04d3259853ca7d343af10f70e2732dacb39a95f03b4eb59d57d5df1a9e00419"
+        },
+        {
+          "version": "2.0.0",
           "date": "2026-11-13",
           "publishedAt": "2026-11-13T07:02:53Z",
+          "releasePublishedAt": "2026-11-13T07:02:53Z",
+          "prerelease": false,
           "buildVersion": "262",
           "buildNumber": "262",
           "localizedDescription": "Welcome to OpenParsec v2.0.0!\r\n\r\nThis is the release promised back in 1.4.0, with everything that's been on the nightly since october.\r\n\r\nWe now have a Metal renderer, streams that hold and reconnect by themselves, new connecting screens,reworked settings, and other control-related improvements.\r\n\r\n---\r\n\r\nBefore you update:\r\n- auto reconnect is now switched on by default, see settings > developer for additional settings\r\n- everyone is now on the new Metal renderer. OpenGL is remains optional as a fallback\\\r\n- this is the last release for ios 14. it runs with some rough edges but remains functional. Future releases will be pinned, and we plan to require ios 15 starting from the next release.…",
@@ -1033,15 +1311,19 @@
           "size": 4445097,
           "minOSVersion": "14.0",
           "releaseTag": "2.0.0",
-          "source": "https://github.com/NearFrame/OpenParsec/releases/tag/2.0.0"
+          "source": "https://github.com/NearFrame/OpenParsec/releases/tag/2.0.0",
+          "assetUploadedAt": "2026-11-13T07:01:31Z",
+          "assetID": "742641261",
+          "assetDigest": "sha256:3407a4392082e3f5687e8f9b0435e64f473a2c3c908c94a515fa68e1c1b3660a"
         }
       ],
       "version": "2.0.0",
-      "versionDate": "2026-11-13",
-      "versionDescription": "Welcome to OpenParsec v2.0.0!\r\n\r\nThis is the release promised back in 1.4.0, with everything that's been on the nightly since october.\r\n\r\nWe now have a Metal renderer, streams that hold and reconnect by themselves, new connecting screens,reworked settings, and other control-related improvements.\r\n\r\n---\r\n\r\nBefore you update:\r\n- auto reconnect is now switched on by default, see settings > developer for additional settings\r\n- everyone is now on the new Metal renderer. OpenGL is remains optional as a fallback\\\r\n- this is the last release for ios 14. it runs with some rough edges but remains functional. Future releases will be pinned, and we plan to require ios 15 starting from the next release.…",
-      "downloadURL": "https://github.com/NearFrame/OpenParsec/releases/download/2.0.0/OpenParsec.ipa",
-      "size": 4445097,
-      "minOSVersion": "14.0"
+      "versionDate": "2026-12-09",
+      "versionDescription": "🧪 预发布 nightly（2026-12-09）\n\nThis is a nightly release created automatically with GitHub Actions workflow.",
+      "downloadURL": "https://github.com/NearFrame/OpenParsec/releases/download/nightly/OpenParsec.ipa",
+      "size": 2017023,
+      "minOSVersion": "15.0",
+      "beta": true
     },
     {
       "name": "Orchard",
@@ -1064,6 +1346,8 @@
               "version": "0.2",
               "date": "2026-09-25",
               "publishedAt": "2026-09-25T16:12:05Z",
+              "releasePublishedAt": "2026-09-25T16:12:05Z",
+              "prerelease": false,
               "buildVersion": "6",
               "buildNumber": "6",
               "localizedDescription": "Orchard for iPhone 0.2: a faster emulator and a faster Metal path, plus a fix for guests that end up in Recovery.\n\nSetup and settings: README.\nFaster\n\nOn an iPhone 15 (A16), light scenes now reach 30–40 frames a second. Dragging a window runs at 10–15 frames a second (in 0.1 it dropped to around 7 once the Dock and menu bar were up).\n\n- CPU (QEMU TCG)\n  - The jump cache is bigger and better hashed, and keeps each process's blocks across context switches. Block-lookup misses fell from ~15% to ~3%.\n  - Changing ASID flushes only the user half of the TLB.\n  - The PMU is off, and fewer system-register writes end a translation block or flush the TLB.\n- Fast pointer authentication (on by default,…",
@@ -1071,7 +1355,10 @@
               "size": 18477287,
               "minOSVersion": "16.0",
               "releaseTag": "v0.2",
-              "source": "https://github.com/MakrSas/orchard-ios/releases/tag/v0.2"
+              "source": "https://github.com/MakrSas/orchard-ios/releases/tag/v0.2",
+              "assetUploadedAt": "2026-09-25T16:10:25Z",
+              "assetID": "588723911",
+              "assetDigest": "sha256:e8ebd32c325954d80dfaf0d3e1438cb1fc95bef040ee54edcd2d087ca46bbc81"
             }
           ]
         }
@@ -1081,6 +1368,8 @@
           "version": "0.2",
           "date": "2026-09-25",
           "publishedAt": "2026-09-25T16:12:05Z",
+          "releasePublishedAt": "2026-09-25T16:12:05Z",
+          "prerelease": false,
           "buildVersion": "6",
           "buildNumber": "6",
           "localizedDescription": "Orchard for iPhone 0.2: a faster emulator and a faster Metal path, plus a fix for guests that end up in Recovery.\n\nSetup and settings: README.\nFaster\n\nOn an iPhone 15 (A16), light scenes now reach 30–40 frames a second. Dragging a window runs at 10–15 frames a second (in 0.1 it dropped to around 7 once the Dock and menu bar were up).\n\n- CPU (QEMU TCG)\n  - The jump cache is bigger and better hashed, and keeps each process's blocks across context switches. Block-lookup misses fell from ~15% to ~3%.\n  - Changing ASID flushes only the user half of the TLB.\n  - The PMU is off, and fewer system-register writes end a translation block or flush the TLB.\n- Fast pointer authentication (on by default,…",
@@ -1088,7 +1377,10 @@
           "size": 18477287,
           "minOSVersion": "16.0",
           "releaseTag": "v0.2",
-          "source": "https://github.com/MakrSas/orchard-ios/releases/tag/v0.2"
+          "source": "https://github.com/MakrSas/orchard-ios/releases/tag/v0.2",
+          "assetUploadedAt": "2026-09-25T16:10:25Z",
+          "assetID": "588723911",
+          "assetDigest": "sha256:e8ebd32c325954d80dfaf0d3e1438cb1fc95bef040ee54edcd2d087ca46bbc81"
         }
       ],
       "version": "0.2",
@@ -1121,6 +1413,8 @@
               "version": "2.0.3",
               "date": "2026-11-14",
               "publishedAt": "2026-11-14T07:47:09Z",
+              "releasePublishedAt": "2026-11-14T07:47:09Z",
+              "prerelease": false,
               "buildVersion": "1",
               "buildNumber": "1",
               "localizedDescription": "- 修复发布 IPA 未嵌入 App Group 权限声明的问题，便于重签工具识别所需权限。\n- 打包时验证实际签名和最终 IPA 中的 App Group 配置。\n\n本地编译，附带 ad-hoc 临时签名，仍需自行重签安装。",
@@ -1128,7 +1422,10 @@
               "size": 6699817,
               "minOSVersion": "26.0",
               "releaseTag": "v2.0.3",
-              "source": "https://github.com/frs0n/placard/releases/tag/v2.0.3"
+              "source": "https://github.com/frs0n/placard/releases/tag/v2.0.3",
+              "assetUploadedAt": "2026-11-14T07:47:08Z",
+              "assetID": "746735057",
+              "assetDigest": "sha256:eeec5ab5063477d1f65b3835eb4ebabb2186ad766d84ae7f5e610b50dcc23f83"
             }
           ]
         }
@@ -1138,6 +1435,8 @@
           "version": "2.0.3",
           "date": "2026-11-14",
           "publishedAt": "2026-11-14T07:47:09Z",
+          "releasePublishedAt": "2026-11-14T07:47:09Z",
+          "prerelease": false,
           "buildVersion": "1",
           "buildNumber": "1",
           "localizedDescription": "- 修复发布 IPA 未嵌入 App Group 权限声明的问题，便于重签工具识别所需权限。\n- 打包时验证实际签名和最终 IPA 中的 App Group 配置。\n\n本地编译，附带 ad-hoc 临时签名，仍需自行重签安装。",
@@ -1145,7 +1444,10 @@
           "size": 6699817,
           "minOSVersion": "26.0",
           "releaseTag": "v2.0.3",
-          "source": "https://github.com/frs0n/placard/releases/tag/v2.0.3"
+          "source": "https://github.com/frs0n/placard/releases/tag/v2.0.3",
+          "assetUploadedAt": "2026-11-14T07:47:08Z",
+          "assetID": "746735057",
+          "assetDigest": "sha256:eeec5ab5063477d1f65b3835eb4ebabb2186ad766d84ae7f5e610b50dcc23f83"
         }
       ],
       "version": "2.0.3",
@@ -1176,6 +1478,8 @@
               "version": "2.6",
               "date": "2026-12-15",
               "publishedAt": "2026-12-15T00:56:58Z",
+              "releasePublishedAt": "2026-12-15T00:56:58Z",
+              "prerelease": false,
               "buildVersion": "260",
               "buildNumber": "260",
               "localizedDescription": "> [!WARNING]\n> Choose the right .ipa for your Apple ID / sideloading setup:\n> - Recon_Bolt-v2.6-Widgets.ipa *(uses 2 App IDs)* — Includes the main app + Home & Lock Screen Widgets extension. Works with paid Apple Developer accounts, TrollStore, and AltStore / SideStore / iloader on free Apple IDs (ALTAppGroups remapping supported) if you have 2 App IDs available. Sideloadly cannot remap ALTAppGroups on free Apple IDs, so widgets will not work with Sideloadly.\n> - Recon_Bolt-v2.6-NoWidgets.ipa *(uses 1 App ID)* — Main app only without the Widgets extension. Recommended for Sideloadly on free Apple IDs or if you want to save App IDs within the 10-App-ID weekly limit.\n\nMajor feature, UI, and pe…",
@@ -1183,7 +1487,10 @@
               "size": 242034478,
               "minOSVersion": "16.0",
               "releaseTag": "v2.6",
-              "source": "https://github.com/TMaume/Recon-Bolt-Revived/releases/tag/v2.6"
+              "source": "https://github.com/TMaume/Recon-Bolt-Revived/releases/tag/v2.6",
+              "assetUploadedAt": "2026-12-15T00:48:52Z",
+              "assetID": "882546150",
+              "assetDigest": "sha256:d2585bebd56588848d8a1f895f7c82ef0fb6b3751c7b36fa1e3b49ed3c69fb06"
             }
           ]
         }
@@ -1193,6 +1500,8 @@
           "version": "2.6",
           "date": "2026-12-15",
           "publishedAt": "2026-12-15T00:56:58Z",
+          "releasePublishedAt": "2026-12-15T00:56:58Z",
+          "prerelease": false,
           "buildVersion": "260",
           "buildNumber": "260",
           "localizedDescription": "> [!WARNING]\n> Choose the right .ipa for your Apple ID / sideloading setup:\n> - Recon_Bolt-v2.6-Widgets.ipa *(uses 2 App IDs)* — Includes the main app + Home & Lock Screen Widgets extension. Works with paid Apple Developer accounts, TrollStore, and AltStore / SideStore / iloader on free Apple IDs (ALTAppGroups remapping supported) if you have 2 App IDs available. Sideloadly cannot remap ALTAppGroups on free Apple IDs, so widgets will not work with Sideloadly.\n> - Recon_Bolt-v2.6-NoWidgets.ipa *(uses 1 App ID)* — Main app only without the Widgets extension. Recommended for Sideloadly on free Apple IDs or if you want to save App IDs within the 10-App-ID weekly limit.\n\nMajor feature, UI, and pe…",
@@ -1200,7 +1509,10 @@
           "size": 242034478,
           "minOSVersion": "16.0",
           "releaseTag": "v2.6",
-          "source": "https://github.com/TMaume/Recon-Bolt-Revived/releases/tag/v2.6"
+          "source": "https://github.com/TMaume/Recon-Bolt-Revived/releases/tag/v2.6",
+          "assetUploadedAt": "2026-12-15T00:48:52Z",
+          "assetID": "882546150",
+          "assetDigest": "sha256:d2585bebd56588848d8a1f895f7c82ef0fb6b3751c7b36fa1e3b49ed3c69fb06"
         }
       ],
       "version": "2.6",
@@ -1231,8 +1543,10 @@
           "releases": [
             {
               "version": "0.9.9",
-              "date": "2026-10-20",
-              "publishedAt": "2026-10-20T19:33:03Z",
+              "date": "2026-11-25",
+              "publishedAt": "2026-11-25T10:26:51Z",
+              "releasePublishedAt": "2026-10-20T19:33:03Z",
+              "prerelease": false,
               "buildVersion": "105",
               "buildNumber": "105",
               "localizedDescription": "> [!IMPORTANT]\n> Distribution update - 25 November 2026\n>\n> Roam Control was released on the App Store on 24 November 2026. Following a subsequent re-evaluation by Apple, App Store and TestFlight availability have been disabled.\n>\n> The original Roam Control 0.9.9 (Build 105) IPA is available again for independent sideloading. This is an existing release, not a new update.\n>\n> Apple has been contacted and clarification is pending.\n>\n> Do not unnecessarily delete or uninstall your existing Roam Control installation. Migration to the App Store remains suspended.\n>\n> Existing users are encouraged to create a backup through Settings > Backup & Restore, where supported, and save it safely outside…",
@@ -1240,7 +1554,10 @@
               "size": 4627321,
               "minOSVersion": "27.0",
               "releaseTag": "v0.9.9",
-              "source": "https://github.com/seanhowarthdev/Roam-Control/releases/tag/v0.9.9"
+              "source": "https://github.com/seanhowarthdev/Roam-Control/releases/tag/v0.9.9",
+              "assetUploadedAt": "2026-11-25T10:26:51Z",
+              "assetID": "791081972",
+              "assetDigest": "sha256:211f1057c70292da468226b39808d8777549c02923c14afc504d9e1d2daba86e"
             }
           ]
         }
@@ -1248,8 +1565,10 @@
       "versions": [
         {
           "version": "0.9.9",
-          "date": "2026-10-20",
-          "publishedAt": "2026-10-20T19:33:03Z",
+          "date": "2026-11-25",
+          "publishedAt": "2026-11-25T10:26:51Z",
+          "releasePublishedAt": "2026-10-20T19:33:03Z",
+          "prerelease": false,
           "buildVersion": "105",
           "buildNumber": "105",
           "localizedDescription": "> [!IMPORTANT]\n> Distribution update - 25 November 2026\n>\n> Roam Control was released on the App Store on 24 November 2026. Following a subsequent re-evaluation by Apple, App Store and TestFlight availability have been disabled.\n>\n> The original Roam Control 0.9.9 (Build 105) IPA is available again for independent sideloading. This is an existing release, not a new update.\n>\n> Apple has been contacted and clarification is pending.\n>\n> Do not unnecessarily delete or uninstall your existing Roam Control installation. Migration to the App Store remains suspended.\n>\n> Existing users are encouraged to create a backup through Settings > Backup & Restore, where supported, and save it safely outside…",
@@ -1257,11 +1576,14 @@
           "size": 4627321,
           "minOSVersion": "27.0",
           "releaseTag": "v0.9.9",
-          "source": "https://github.com/seanhowarthdev/Roam-Control/releases/tag/v0.9.9"
+          "source": "https://github.com/seanhowarthdev/Roam-Control/releases/tag/v0.9.9",
+          "assetUploadedAt": "2026-11-25T10:26:51Z",
+          "assetID": "791081972",
+          "assetDigest": "sha256:211f1057c70292da468226b39808d8777549c02923c14afc504d9e1d2daba86e"
         }
       ],
       "version": "0.9.9",
-      "versionDate": "2026-10-20",
+      "versionDate": "2026-11-25",
       "versionDescription": "> [!IMPORTANT]\n> Distribution update - 25 November 2026\n>\n> Roam Control was released on the App Store on 24 November 2026. Following a subsequent re-evaluation by Apple, App Store and TestFlight availability have been disabled.\n>\n> The original Roam Control 0.9.9 (Build 105) IPA is available again for independent sideloading. This is an existing release, not a new update.\n>\n> Apple has been contacted and clarification is pending.\n>\n> Do not unnecessarily delete or uninstall your existing Roam Control installation. Migration to the App Store remains suspended.\n>\n> Existing users are encouraged to create a backup through Settings > Backup & Restore, where supported, and save it safely outside…",
       "downloadURL": "https://github.com/seanhowarthdev/Roam-Control/releases/download/v0.9.9/RoamControl-0.9.9-Build105.ipa",
       "size": 4627321,
@@ -1290,44 +1612,89 @@
           "track": "stable",
           "releases": [
             {
-              "version": "0.7.0-20260911.328+6032424a",
-              "date": "2026-09-15",
-              "publishedAt": "2026-09-15T11:12:49Z",
+              "version": "0.7.0-20261027.1507+cd260851",
+              "date": "2026-10-27",
+              "publishedAt": "2026-10-27T04:19:38Z",
+              "releasePublishedAt": "2023-01-04T14:07:28Z",
+              "prerelease": true,
               "buildVersion": "0700",
               "buildNumber": "0700",
-              "localizedDescription": "Build Info\r\n\r\nBuilt at (UTC): Fri Sep 11 21:25:58 2026\r\nBuilt at (UTC date): 2026-09-11\r\nCommit SHA: 6032424a0e56c1c319762e786099bdd9186a238b\r\nVersion: 0.7.0-20260911.328+6032424a\r\nWhat's Changed:\r\n- fixes for 503 during sign-in: There were some changes from apple server side which broke 0.6.4 and prior versions and prevent them from signing into sidestore. This temporary version addresses the sign-in issue with 503 status code\r\nFull Changelog: 0.6.4...0.7.0-alpha",
-              "downloadURL": "https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa",
-              "size": 27770821,
+              "localizedDescription": "🧪 预发布 nightly（2026-10-27）\n\nThis is an ⚠️ EXPERIMENTAL ⚠️ Nightly build for commit cd260851ae99bf1fc946b123db24e89c8cd21dc6.\n\nNightly builds are extremely experimental builds only meant to be used by developers and beta testers. They often contain bugs and experimental features. Use at your own risk!\nBuild Info\n\nBuilt at (UTC): Tue Oct 27 04:19:32 2026\nBuilt at (UTC date): 2026-10-27\nCommit SHA: cd260851ae99bf1fc946b123db24e89c8cd21dc6\nVersion: 0.7.0-20261027.1507+cd260851\nWhat's Changed:\n- Update SDK to 27.2 and runner to xcode-27\nFull Changelog: d97ec133...cd260851",
+              "downloadURL": "https://github.com/SideStore/SideStore/releases/download/nightly/SideStore.ipa",
+              "size": 30681634,
               "minOSVersion": "15.0",
-              "releaseTag": "0.7.0-alpha",
-              "source": "https://github.com/SideStore/SideStore/releases/tag/0.7.0-alpha",
-              "buildDate": "2026-09-11"
+              "releaseTag": "nightly",
+              "source": "https://github.com/SideStore/SideStore/releases/tag/nightly",
+              "assetUploadedAt": "2026-10-27T04:19:38Z",
+              "assetID": "680417233",
+              "assetDigest": "sha256:3423b6296158713d9497cd6c0816c3214e2369abf40d772e1249d7c2096316fc",
+              "buildDate": "2026-10-27"
+            },
+            {
+              "version": "0.5.10-pr.812+2d17a45",
+              "date": "2024-12-27",
+              "publishedAt": "2024-12-27T08:53:47Z",
+              "releasePublishedAt": "2024-12-27T08:53:47Z",
+              "prerelease": false,
+              "buildVersion": "1",
+              "buildNumber": "1",
+              "localizedDescription": "This is a hot fix for previous update causing source issues.",
+              "downloadURL": "https://github.com/SideStore/SideStore/releases/download/0.5.10/SideStore.ipa",
+              "size": 9267842,
+              "minOSVersion": "14.0",
+              "releaseTag": "0.5.10",
+              "source": "https://github.com/SideStore/SideStore/releases/tag/0.5.10",
+              "assetUploadedAt": "2024-12-27T08:53:17Z",
+              "assetID": "216141705"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "0.7.0-20260911.328+6032424a",
-          "date": "2026-09-15",
-          "publishedAt": "2026-09-15T11:12:49Z",
+          "version": "0.7.0-20261027.1507+cd260851",
+          "date": "2026-10-27",
+          "publishedAt": "2026-10-27T04:19:38Z",
+          "releasePublishedAt": "2023-01-04T14:07:28Z",
+          "prerelease": true,
           "buildVersion": "0700",
           "buildNumber": "0700",
-          "localizedDescription": "Build Info\r\n\r\nBuilt at (UTC): Fri Sep 11 21:25:58 2026\r\nBuilt at (UTC date): 2026-09-11\r\nCommit SHA: 6032424a0e56c1c319762e786099bdd9186a238b\r\nVersion: 0.7.0-20260911.328+6032424a\r\nWhat's Changed:\r\n- fixes for 503 during sign-in: There were some changes from apple server side which broke 0.6.4 and prior versions and prevent them from signing into sidestore. This temporary version addresses the sign-in issue with 503 status code\r\nFull Changelog: 0.6.4...0.7.0-alpha",
-          "downloadURL": "https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa",
-          "size": 27770821,
+          "localizedDescription": "🧪 预发布 nightly（2026-10-27）\n\nThis is an ⚠️ EXPERIMENTAL ⚠️ Nightly build for commit cd260851ae99bf1fc946b123db24e89c8cd21dc6.\n\nNightly builds are extremely experimental builds only meant to be used by developers and beta testers. They often contain bugs and experimental features. Use at your own risk!\nBuild Info\n\nBuilt at (UTC): Tue Oct 27 04:19:32 2026\nBuilt at (UTC date): 2026-10-27\nCommit SHA: cd260851ae99bf1fc946b123db24e89c8cd21dc6\nVersion: 0.7.0-20261027.1507+cd260851\nWhat's Changed:\n- Update SDK to 27.2 and runner to xcode-27\nFull Changelog: d97ec133...cd260851",
+          "downloadURL": "https://github.com/SideStore/SideStore/releases/download/nightly/SideStore.ipa",
+          "size": 30681634,
           "minOSVersion": "15.0",
-          "releaseTag": "0.7.0-alpha",
-          "source": "https://github.com/SideStore/SideStore/releases/tag/0.7.0-alpha",
-          "buildDate": "2026-09-11"
+          "releaseTag": "nightly",
+          "source": "https://github.com/SideStore/SideStore/releases/tag/nightly",
+          "assetUploadedAt": "2026-10-27T04:19:38Z",
+          "assetID": "680417233",
+          "assetDigest": "sha256:3423b6296158713d9497cd6c0816c3214e2369abf40d772e1249d7c2096316fc",
+          "buildDate": "2026-10-27"
+        },
+        {
+          "version": "0.5.10-pr.812+2d17a45",
+          "date": "2024-12-27",
+          "publishedAt": "2024-12-27T08:53:47Z",
+          "releasePublishedAt": "2024-12-27T08:53:47Z",
+          "prerelease": false,
+          "buildVersion": "1",
+          "buildNumber": "1",
+          "localizedDescription": "This is a hot fix for previous update causing source issues.",
+          "downloadURL": "https://github.com/SideStore/SideStore/releases/download/0.5.10/SideStore.ipa",
+          "size": 9267842,
+          "minOSVersion": "14.0",
+          "releaseTag": "0.5.10",
+          "source": "https://github.com/SideStore/SideStore/releases/tag/0.5.10",
+          "assetUploadedAt": "2024-12-27T08:53:17Z",
+          "assetID": "216141705"
         }
       ],
-      "version": "0.7.0-20260911.328+6032424a",
-      "versionDate": "2026-09-15",
-      "versionDescription": "Build Info\r\n\r\nBuilt at (UTC): Fri Sep 11 21:25:58 2026\r\nBuilt at (UTC date): 2026-09-11\r\nCommit SHA: 6032424a0e56c1c319762e786099bdd9186a238b\r\nVersion: 0.7.0-20260911.328+6032424a\r\nWhat's Changed:\r\n- fixes for 503 during sign-in: There were some changes from apple server side which broke 0.6.4 and prior versions and prevent them from signing into sidestore. This temporary version addresses the sign-in issue with 503 status code\r\nFull Changelog: 0.6.4...0.7.0-alpha",
-      "downloadURL": "https://github.com/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa",
-      "size": 27770821,
+      "version": "0.7.0-20261027.1507+cd260851",
+      "versionDate": "2026-10-27",
+      "versionDescription": "🧪 预发布 nightly（2026-10-27）\n\nThis is an ⚠️ EXPERIMENTAL ⚠️ Nightly build for commit cd260851ae99bf1fc946b123db24e89c8cd21dc6.\n\nNightly builds are extremely experimental builds only meant to be used by developers and beta testers. They often contain bugs and experimental features. Use at your own risk!\nBuild Info\n\nBuilt at (UTC): Tue Oct 27 04:19:32 2026\nBuilt at (UTC date): 2026-10-27\nCommit SHA: cd260851ae99bf1fc946b123db24e89c8cd21dc6\nVersion: 0.7.0-20261027.1507+cd260851\nWhat's Changed:\n- Update SDK to 27.2 and runner to xcode-27\nFull Changelog: d97ec133...cd260851",
+      "downloadURL": "https://github.com/SideStore/SideStore/releases/download/nightly/SideStore.ipa",
+      "size": 30681634,
       "minOSVersion": "15.0",
+      "beta": true,
       "installNotes": "官方上游（SideStore/SideStore），Bundle ID com.SideStore.SideStore 属实。本条目取自 0.7.0-alpha 的 SideStore.ipa，上游更新最频繁的是 nightly tag。免电脑续签依赖 LocalDevVPN（需额外 entitlements 的 App Store App）。",
       "installNotesSource": "https://github.com/SideStore/SideStore#requirements"
     },
@@ -1352,6 +1719,8 @@
               "version": "1.1.1",
               "date": "2026-11-02",
               "publishedAt": "2026-11-02T16:14:09Z",
+              "releasePublishedAt": "2026-11-02T16:14:09Z",
+              "prerelease": false,
               "buildVersion": "3",
               "buildNumber": "3",
               "localizedDescription": "English\n\nHistorical iOS / iPadOS 1.1.1 (build 3). Adds CineStill 800T to the shared catalog, including red halation with 0–8 EV highlight headroom and a new illustrated cover. It reuses the Vision3 500T emulsion data and print calibration with upstream attribution.\n\nThe arm64 IPA in Assets is unsigned, requires iOS/iPadOS 18 or later, and needs user-managed signing and provisioning. See INSTALL.md, SHA256SUMS.txt and the included entitlement file. The 800T simulator checks and public packaging passed; the full mobile smoke check later stopped at a memory limit, and the installed Duo development build was not exercised. Validation record\n\n---\n简体中文\n\n> 当前两端下载： macOS 1.0.1 · iOS 1.1.1\n\n新增 CineSt…",
@@ -1359,7 +1728,10 @@
               "size": 92284015,
               "minOSVersion": "18.0",
               "releaseTag": "v1.1.1",
-              "source": "https://github.com/akinal5765-byte/Silverphase/releases/tag/v1.1.1"
+              "source": "https://github.com/akinal5765-byte/Silverphase/releases/tag/v1.1.1",
+              "assetUploadedAt": "2026-11-02T16:11:04Z",
+              "assetID": "702345576",
+              "assetDigest": "sha256:e0d9937c90a80ed68ae02beb672ad8ab4e7a4fb95ab901c5f2a4ff5d5242bba0"
             }
           ]
         }
@@ -1369,6 +1741,8 @@
           "version": "1.1.1",
           "date": "2026-11-02",
           "publishedAt": "2026-11-02T16:14:09Z",
+          "releasePublishedAt": "2026-11-02T16:14:09Z",
+          "prerelease": false,
           "buildVersion": "3",
           "buildNumber": "3",
           "localizedDescription": "English\n\nHistorical iOS / iPadOS 1.1.1 (build 3). Adds CineStill 800T to the shared catalog, including red halation with 0–8 EV highlight headroom and a new illustrated cover. It reuses the Vision3 500T emulsion data and print calibration with upstream attribution.\n\nThe arm64 IPA in Assets is unsigned, requires iOS/iPadOS 18 or later, and needs user-managed signing and provisioning. See INSTALL.md, SHA256SUMS.txt and the included entitlement file. The 800T simulator checks and public packaging passed; the full mobile smoke check later stopped at a memory limit, and the installed Duo development build was not exercised. Validation record\n\n---\n简体中文\n\n> 当前两端下载： macOS 1.0.1 · iOS 1.1.1\n\n新增 CineSt…",
@@ -1376,7 +1750,10 @@
           "size": 92284015,
           "minOSVersion": "18.0",
           "releaseTag": "v1.1.1",
-          "source": "https://github.com/akinal5765-byte/Silverphase/releases/tag/v1.1.1"
+          "source": "https://github.com/akinal5765-byte/Silverphase/releases/tag/v1.1.1",
+          "assetUploadedAt": "2026-11-02T16:11:04Z",
+          "assetID": "702345576",
+          "assetDigest": "sha256:e0d9937c90a80ed68ae02beb672ad8ab4e7a4fb95ab901c5f2a4ff5d5242bba0"
         }
       ],
       "version": "1.1.1",
@@ -1408,7 +1785,9 @@
             {
               "version": "3.4.0",
               "date": "2026-12-16",
-              "publishedAt": "2026-12-16T06:07:23Z",
+              "publishedAt": "2026-12-16T06:09:19Z",
+              "releasePublishedAt": "2026-12-16T06:07:23Z",
+              "prerelease": false,
               "buildVersion": "1",
               "buildNumber": "1",
               "localizedDescription": "* Yet another loopback VPN migration\r\n* Proper Apple TV support\r\n* Misc fixes, including #507\r\nWhat's Changed\r\n* feat: add Swipterm to supported apps by @nekohasekai in https://github.com/StikDebug/StikDebug/pull/505\r\nNew Contributors\r\n* @nekohasekai made their first contribution in https://github.com/StikDebug/StikDebug/pull/505\r\n\r\nFull Changelog: https://github.com/StikDebug/StikDebug/compare/3.3.0...3.4.0",
@@ -1416,7 +1795,10 @@
               "size": 17399661,
               "minOSVersion": "17.4",
               "releaseTag": "3.4.0",
-              "source": "https://github.com/StikDebug/StikDebug/releases/tag/3.4.0"
+              "source": "https://github.com/StikDebug/StikDebug/releases/tag/3.4.0",
+              "assetUploadedAt": "2026-12-16T06:09:19Z",
+              "assetID": "888973432",
+              "assetDigest": "sha256:15267b067ee7c7db6d43208fbb644402ee022bc27d1b26ef16247306e88a00aa"
             }
           ]
         }
@@ -1425,7 +1807,9 @@
         {
           "version": "3.4.0",
           "date": "2026-12-16",
-          "publishedAt": "2026-12-16T06:07:23Z",
+          "publishedAt": "2026-12-16T06:09:19Z",
+          "releasePublishedAt": "2026-12-16T06:07:23Z",
+          "prerelease": false,
           "buildVersion": "1",
           "buildNumber": "1",
           "localizedDescription": "* Yet another loopback VPN migration\r\n* Proper Apple TV support\r\n* Misc fixes, including #507\r\nWhat's Changed\r\n* feat: add Swipterm to supported apps by @nekohasekai in https://github.com/StikDebug/StikDebug/pull/505\r\nNew Contributors\r\n* @nekohasekai made their first contribution in https://github.com/StikDebug/StikDebug/pull/505\r\n\r\nFull Changelog: https://github.com/StikDebug/StikDebug/compare/3.3.0...3.4.0",
@@ -1433,7 +1817,10 @@
           "size": 17399661,
           "minOSVersion": "17.4",
           "releaseTag": "3.4.0",
-          "source": "https://github.com/StikDebug/StikDebug/releases/tag/3.4.0"
+          "source": "https://github.com/StikDebug/StikDebug/releases/tag/3.4.0",
+          "assetUploadedAt": "2026-12-16T06:09:19Z",
+          "assetID": "888973432",
+          "assetDigest": "sha256:15267b067ee7c7db6d43208fbb644402ee022bc27d1b26ef16247306e88a00aa"
         }
       ],
       "version": "3.4.0",
@@ -1470,6 +1857,8 @@
               "version": "0.1.0",
               "date": "2026-12-13",
               "publishedAt": "2026-12-13T01:25:46Z",
+              "releasePublishedAt": "2026-12-13T01:25:46Z",
+              "prerelease": true,
               "buildVersion": "114",
               "buildNumber": "114",
               "localizedDescription": "🧪 预发布 nightly（2026-12-13）\n\n* Expose Darwin notifications to swiplets and support jailbroken iOS 16.4 in the builder\n* Fix missed taps on switches on jailbroken iOS\n* Retry accessibility reads while apps start on jailbroken iOS\n* Fix stale foreground app tracking after process termination on iOS\n* Recover Bonjour advertising on iOS and macOS after registration failures\n* Fix element coordinates of apps placed in compatibility mode on iOS\n* Pre-authorize notifications on jailbroken iOS\n* Fix background assertion crash on iOS\n* Update README and deb metadata for jailbroken iOS\n* Refactor jailbroken iOS backend\n* Support jailbroken iOS down to 16.4\n* Add jailbroken iOS backend and deb packaging\n* Fix Bonjour advertisement…",
@@ -1477,7 +1866,10 @@
               "size": 65666672,
               "minOSVersion": "16.4",
               "releaseTag": "nightly",
-              "source": "https://github.com/swipt-automation/swipt/releases/tag/nightly"
+              "source": "https://github.com/swipt-automation/swipt/releases/tag/nightly",
+              "assetUploadedAt": "2026-12-13T01:25:40Z",
+              "assetID": "872520418",
+              "assetDigest": "sha256:0b57b388430201b60eca3b4d2d7629528fdd47a49ea2bcb1e5de51b5163641a9"
             }
           ]
         }
@@ -1487,6 +1879,8 @@
           "version": "0.1.0",
           "date": "2026-12-13",
           "publishedAt": "2026-12-13T01:25:46Z",
+          "releasePublishedAt": "2026-12-13T01:25:46Z",
+          "prerelease": true,
           "buildVersion": "114",
           "buildNumber": "114",
           "localizedDescription": "🧪 预发布 nightly（2026-12-13）\n\n* Expose Darwin notifications to swiplets and support jailbroken iOS 16.4 in the builder\n* Fix missed taps on switches on jailbroken iOS\n* Retry accessibility reads while apps start on jailbroken iOS\n* Fix stale foreground app tracking after process termination on iOS\n* Recover Bonjour advertising on iOS and macOS after registration failures\n* Fix element coordinates of apps placed in compatibility mode on iOS\n* Pre-authorize notifications on jailbroken iOS\n* Fix background assertion crash on iOS\n* Update README and deb metadata for jailbroken iOS\n* Refactor jailbroken iOS backend\n* Support jailbroken iOS down to 16.4\n* Add jailbroken iOS backend and deb packaging\n* Fix Bonjour advertisement…",
@@ -1494,7 +1888,10 @@
           "size": 65666672,
           "minOSVersion": "16.4",
           "releaseTag": "nightly",
-          "source": "https://github.com/swipt-automation/swipt/releases/tag/nightly"
+          "source": "https://github.com/swipt-automation/swipt/releases/tag/nightly",
+          "assetUploadedAt": "2026-12-13T01:25:40Z",
+          "assetID": "872520418",
+          "assetDigest": "sha256:0b57b388430201b60eca3b4d2d7629528fdd47a49ea2bcb1e5de51b5163641a9"
         }
       ],
       "version": "0.1.0",
@@ -1502,7 +1899,8 @@
       "versionDescription": "🧪 预发布 nightly（2026-12-13）\n\n* Expose Darwin notifications to swiplets and support jailbroken iOS 16.4 in the builder\n* Fix missed taps on switches on jailbroken iOS\n* Retry accessibility reads while apps start on jailbroken iOS\n* Fix stale foreground app tracking after process termination on iOS\n* Recover Bonjour advertising on iOS and macOS after registration failures\n* Fix element coordinates of apps placed in compatibility mode on iOS\n* Pre-authorize notifications on jailbroken iOS\n* Fix background assertion crash on iOS\n* Update README and deb metadata for jailbroken iOS\n* Refactor jailbroken iOS backend\n* Support jailbroken iOS down to 16.4\n* Add jailbroken iOS backend and deb packaging\n* Fix Bonjour advertisement…",
       "downloadURL": "https://github.com/swipt-automation/swipt/releases/download/nightly/Swipt.ipa",
       "size": 65666672,
-      "minOSVersion": "16.4"
+      "minOSVersion": "16.4",
+      "beta": true
     },
     {
       "name": "TiebaPure",
@@ -1525,6 +1923,8 @@
               "version": "1.4.15",
               "date": "2026-10-10",
               "publishedAt": "2026-10-10T06:07:37Z",
+              "releasePublishedAt": "2026-10-10T06:07:37Z",
+              "prerelease": false,
               "buildVersion": "59",
               "buildNumber": "59",
               "localizedDescription": "What's included\n\n- Stabilizes Home tab reselection and refresh behavior after scrolling.\n- Returning from a thread or search now closes that screen first; the next Home tap refreshes the feed.\n- A Home tap during an in-flight refresh returns to the top without creating a duplicate request.\n- Bumps the app and Open In extension to version 1.4.15 (build 59).\nDownload\n\nTiebaPure-v1.4.15-unsigned.ipa is an intentionally unsigned arm64 IPA for local installation/signing.\n\n- Minimum iOS: 16.4\n- Commit: 5a87225190d6a79b1e3ad3b7d846edd407d416c7\n- SHA-256: 28fbe31e673b1f2769043456324521afd87d04ade8d92d33832e967c19c31123\n\nCI ci-ok passed on PR #86, including unit tests, iOS compatibility checks, UI sm…",
@@ -1532,7 +1932,28 @@
               "size": 9347637,
               "minOSVersion": "16.4",
               "releaseTag": "v1.4.15",
-              "source": "https://github.com/infinityf4p/TiebaPure-iOS/releases/tag/v1.4.15"
+              "source": "https://github.com/infinityf4p/TiebaPure-iOS/releases/tag/v1.4.15",
+              "assetUploadedAt": "2026-10-10T06:07:31Z",
+              "assetID": "627163585",
+              "assetDigest": "sha256:28fbe31e673b1f2769043456324521afd87d04ade8d92d33832e967c19c31123"
+            },
+            {
+              "version": "1.0.2",
+              "date": "2026-07-14",
+              "publishedAt": "2026-07-14T16:15:03Z",
+              "releasePublishedAt": "2026-07-14T16:15:03Z",
+              "prerelease": false,
+              "buildVersion": "6",
+              "buildNumber": "6",
+              "localizedDescription": "主要修复\n\n- 修复 iOS 验证码登录：兼容百度在 WebKit 中实际下发的 Cookie 属性，在精确 HTTPS 成功回调后安全提取并保存账号。\n- 登录成功回调不再渲染，避免其 Universal Link 调起官方贴吧 App；同时拦截 window.open、外部 App scheme 和应用商店跳转。\n- 修复首页和帖子页下拉刷新距离、非顶部误触发、搜索框错位与刷新动画问题。\n- 搜索改为独立页面，支持搜索历史、一次返回和中间右滑返回。\n- 恢复帖子、搜索及楼中楼的交互式返回动画，并修复图片区域右滑误打开预览。\n- 帖子主贴、楼层回复和楼中楼内容不再被单行或省略号截断；优化回复布局、分隔线和“查看全部回复”高度。\n- 图片查看器支持再次点击返回来源页及保存原图，并加强下载大小、MIME、像素和 URL 安全校验。\n- 统一公开作者信息为 infinityf4p，并保留 TiebaLite 来源、GPL 和第三方资源说明。\n安全与隐私\n\n- 登录账号使用 Keychain，登录 WebView 使用非持久数据仓库，API 使用独立 ephemeral URLSession。\n- Release 版本不输出登录诊断，不包含 DEBUG 登录夹具、签名或描述文件。\n- 隐私清单与 PRIVACY.md 已同步更新。\n验证\n\n- iPhone 17 / iOS 26.1 模拟器完整测试：171 通过、4 项按条件跳过、0 失败（共 175 项）。\n- xcodebuild analyze：通过。\n- unsigned IPA 结构、隐私清单、作者信息和私钥/令牌扫描：通…",
+              "downloadURL": "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.0.2/TiebaPure-v1.0.2-unsigned.ipa",
+              "size": 2061440,
+              "minOSVersion": "16.0",
+              "releaseTag": "v1.0.2",
+              "source": "https://github.com/infinityf4p/TiebaPure-iOS/releases/tag/v1.0.2",
+              "assetUploadedAt": "2026-07-14T16:15:01Z",
+              "assetID": "476894641",
+              "assetDigest": "sha256:1aac980cf97a77b57af27b79508e966c71fe3981f52c859a8a3e567bb5237031"
             }
           ]
         }
@@ -1542,6 +1963,8 @@
           "version": "1.4.15",
           "date": "2026-10-10",
           "publishedAt": "2026-10-10T06:07:37Z",
+          "releasePublishedAt": "2026-10-10T06:07:37Z",
+          "prerelease": false,
           "buildVersion": "59",
           "buildNumber": "59",
           "localizedDescription": "What's included\n\n- Stabilizes Home tab reselection and refresh behavior after scrolling.\n- Returning from a thread or search now closes that screen first; the next Home tap refreshes the feed.\n- A Home tap during an in-flight refresh returns to the top without creating a duplicate request.\n- Bumps the app and Open In extension to version 1.4.15 (build 59).\nDownload\n\nTiebaPure-v1.4.15-unsigned.ipa is an intentionally unsigned arm64 IPA for local installation/signing.\n\n- Minimum iOS: 16.4\n- Commit: 5a87225190d6a79b1e3ad3b7d846edd407d416c7\n- SHA-256: 28fbe31e673b1f2769043456324521afd87d04ade8d92d33832e967c19c31123\n\nCI ci-ok passed on PR #86, including unit tests, iOS compatibility checks, UI sm…",
@@ -1549,7 +1972,28 @@
           "size": 9347637,
           "minOSVersion": "16.4",
           "releaseTag": "v1.4.15",
-          "source": "https://github.com/infinityf4p/TiebaPure-iOS/releases/tag/v1.4.15"
+          "source": "https://github.com/infinityf4p/TiebaPure-iOS/releases/tag/v1.4.15",
+          "assetUploadedAt": "2026-10-10T06:07:31Z",
+          "assetID": "627163585",
+          "assetDigest": "sha256:28fbe31e673b1f2769043456324521afd87d04ade8d92d33832e967c19c31123"
+        },
+        {
+          "version": "1.0.2",
+          "date": "2026-07-14",
+          "publishedAt": "2026-07-14T16:15:03Z",
+          "releasePublishedAt": "2026-07-14T16:15:03Z",
+          "prerelease": false,
+          "buildVersion": "6",
+          "buildNumber": "6",
+          "localizedDescription": "主要修复\n\n- 修复 iOS 验证码登录：兼容百度在 WebKit 中实际下发的 Cookie 属性，在精确 HTTPS 成功回调后安全提取并保存账号。\n- 登录成功回调不再渲染，避免其 Universal Link 调起官方贴吧 App；同时拦截 window.open、外部 App scheme 和应用商店跳转。\n- 修复首页和帖子页下拉刷新距离、非顶部误触发、搜索框错位与刷新动画问题。\n- 搜索改为独立页面，支持搜索历史、一次返回和中间右滑返回。\n- 恢复帖子、搜索及楼中楼的交互式返回动画，并修复图片区域右滑误打开预览。\n- 帖子主贴、楼层回复和楼中楼内容不再被单行或省略号截断；优化回复布局、分隔线和“查看全部回复”高度。\n- 图片查看器支持再次点击返回来源页及保存原图，并加强下载大小、MIME、像素和 URL 安全校验。\n- 统一公开作者信息为 infinityf4p，并保留 TiebaLite 来源、GPL 和第三方资源说明。\n安全与隐私\n\n- 登录账号使用 Keychain，登录 WebView 使用非持久数据仓库，API 使用独立 ephemeral URLSession。\n- Release 版本不输出登录诊断，不包含 DEBUG 登录夹具、签名或描述文件。\n- 隐私清单与 PRIVACY.md 已同步更新。\n验证\n\n- iPhone 17 / iOS 26.1 模拟器完整测试：171 通过、4 项按条件跳过、0 失败（共 175 项）。\n- xcodebuild analyze：通过。\n- unsigned IPA 结构、隐私清单、作者信息和私钥/令牌扫描：通…",
+          "downloadURL": "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.0.2/TiebaPure-v1.0.2-unsigned.ipa",
+          "size": 2061440,
+          "minOSVersion": "16.0",
+          "releaseTag": "v1.0.2",
+          "source": "https://github.com/infinityf4p/TiebaPure-iOS/releases/tag/v1.0.2",
+          "assetUploadedAt": "2026-07-14T16:15:01Z",
+          "assetID": "476894641",
+          "assetDigest": "sha256:1aac980cf97a77b57af27b79508e966c71fe3981f52c859a8a3e567bb5237031"
         }
       ],
       "version": "1.4.15",
@@ -1585,6 +2029,8 @@
               "version": "0.10.3",
               "date": "2026-12-16",
               "publishedAt": "2026-12-16T15:01:43Z",
+              "releasePublishedAt": "2026-12-16T15:01:43Z",
+              "prerelease": false,
               "buildVersion": "1",
               "buildNumber": "1",
               "localizedDescription": "✨ 新增\r\n\r\n- 设置中新增「知乎网页版」，支持在应用内浏览知乎，并拦截外部应用跳转。\r\n\r\n🔧 优化与修复\r\n\r\n- 优化 iOS 底部导航栏交互，回滚时自动展开，避免横向翻页误触发。\r\n- 补充 iOS 点击首页标签刷新时的触感反馈。\r\n- 优化回答预览加载失败时的错误提示，方便排查代理及去广告规则导致的问题。\r\n- 修复话题「精华」和「等待回答」列表加载异常。\r\n- 修复 Android 打开知乎网页版时可能出现的闪退。\r\n- 更新部分依赖及 README，补充更多界面截图。\r\n- 正文图片加载失败后自动重试一次，仍然失败时可点击占位图重新加载。\r\n\r\n❤️ 感谢贡献\r\n\r\n感谢 @hhh2210、@NobetaSena 的贡献！\r\n\r\n完整更新记录：v0.10.2...v0.10.3\r\n\r\n\r\nFull Changelog: https://github.com/huamurui/zhihu-minus-minus/compare/v0.10.2...v0.10.3",
@@ -1592,7 +2038,10 @@
               "size": 15361147,
               "minOSVersion": "16.4",
               "releaseTag": "v0.10.3",
-              "source": "https://github.com/huamurui/zhihu-minus-minus/releases/tag/v0.10.3"
+              "source": "https://github.com/huamurui/zhihu-minus-minus/releases/tag/v0.10.3",
+              "assetUploadedAt": "2026-12-16T13:35:16Z",
+              "assetID": "890635290",
+              "assetDigest": "sha256:8315aa449f9412fc38cfc49851e5d87963dfca7787908301a031b2eb9ca73160"
             }
           ]
         }
@@ -1602,6 +2051,8 @@
           "version": "0.10.3",
           "date": "2026-12-16",
           "publishedAt": "2026-12-16T15:01:43Z",
+          "releasePublishedAt": "2026-12-16T15:01:43Z",
+          "prerelease": false,
           "buildVersion": "1",
           "buildNumber": "1",
           "localizedDescription": "✨ 新增\r\n\r\n- 设置中新增「知乎网页版」，支持在应用内浏览知乎，并拦截外部应用跳转。\r\n\r\n🔧 优化与修复\r\n\r\n- 优化 iOS 底部导航栏交互，回滚时自动展开，避免横向翻页误触发。\r\n- 补充 iOS 点击首页标签刷新时的触感反馈。\r\n- 优化回答预览加载失败时的错误提示，方便排查代理及去广告规则导致的问题。\r\n- 修复话题「精华」和「等待回答」列表加载异常。\r\n- 修复 Android 打开知乎网页版时可能出现的闪退。\r\n- 更新部分依赖及 README，补充更多界面截图。\r\n- 正文图片加载失败后自动重试一次，仍然失败时可点击占位图重新加载。\r\n\r\n❤️ 感谢贡献\r\n\r\n感谢 @hhh2210、@NobetaSena 的贡献！\r\n\r\n完整更新记录：v0.10.2...v0.10.3\r\n\r\n\r\nFull Changelog: https://github.com/huamurui/zhihu-minus-minus/compare/v0.10.2...v0.10.3",
@@ -1609,7 +2060,10 @@
           "size": 15361147,
           "minOSVersion": "16.4",
           "releaseTag": "v0.10.3",
-          "source": "https://github.com/huamurui/zhihu-minus-minus/releases/tag/v0.10.3"
+          "source": "https://github.com/huamurui/zhihu-minus-minus/releases/tag/v0.10.3",
+          "assetUploadedAt": "2026-12-16T13:35:16Z",
+          "assetID": "890635290",
+          "assetDigest": "sha256:8315aa449f9412fc38cfc49851e5d87963dfca7787908301a031b2eb9ca73160"
         }
       ],
       "version": "0.10.3",
@@ -1644,7 +2098,9 @@
             {
               "version": "2.0.5",
               "date": "2026-12-16",
-              "publishedAt": "2026-12-16T08:43:18Z",
+              "publishedAt": "2026-12-16T08:43:19Z",
+              "releasePublishedAt": "2026-12-16T08:43:18Z",
+              "prerelease": false,
               "buildVersion": "12161641",
               "buildNumber": "12161641",
               "localizedDescription": "- 修复：显式声明非空 UILaunchScreen 与 UIApplicationSceneManifest，防止部分签名工具重签后偶发全面屏上下黑边问题",
@@ -1652,7 +2108,10 @@
               "size": 1152643,
               "minOSVersion": "16.0",
               "releaseTag": "v2.0.5",
-              "source": "https://github.com/huami1314/WCLab/releases/tag/v2.0.5"
+              "source": "https://github.com/huami1314/WCLab/releases/tag/v2.0.5",
+              "assetUploadedAt": "2026-12-16T08:43:19Z",
+              "assetID": "889514863",
+              "assetDigest": "sha256:ae1d382f9bdc17d9e963eceb92f25a81b8b1e06cac899828ff07e2ae27fe8c4d"
             }
           ]
         }
@@ -1661,7 +2120,9 @@
         {
           "version": "2.0.5",
           "date": "2026-12-16",
-          "publishedAt": "2026-12-16T08:43:18Z",
+          "publishedAt": "2026-12-16T08:43:19Z",
+          "releasePublishedAt": "2026-12-16T08:43:18Z",
+          "prerelease": false,
           "buildVersion": "12161641",
           "buildNumber": "12161641",
           "localizedDescription": "- 修复：显式声明非空 UILaunchScreen 与 UIApplicationSceneManifest，防止部分签名工具重签后偶发全面屏上下黑边问题",
@@ -1669,7 +2130,10 @@
           "size": 1152643,
           "minOSVersion": "16.0",
           "releaseTag": "v2.0.5",
-          "source": "https://github.com/huami1314/WCLab/releases/tag/v2.0.5"
+          "source": "https://github.com/huami1314/WCLab/releases/tag/v2.0.5",
+          "assetUploadedAt": "2026-12-16T08:43:19Z",
+          "assetID": "889514863",
+          "assetDigest": "sha256:ae1d382f9bdc17d9e963eceb92f25a81b8b1e06cac899828ff07e2ae27fe8c4d"
         }
       ],
       "version": "2.0.5",
