@@ -479,6 +479,18 @@ class BuildSelectionTests(unittest.TestCase):
         self.assertTrue(app['downloadURL'].endswith('/second.ipa'))
         self.assertEqual([v['buildVersion'] for v in app['versions']], ['320', '262'])
 
+    def test_known_dead_release_does_not_revive_from_the_cache(self):
+        release = self.release('old', '2026-12-15', ['old'])
+        meta = {'old.ipa': self.metadata('2.0.0', '262')}
+        old, _ = self.generate([release], meta)
+        mock_error = urllib.error.HTTPError(old['downloadURL'], 404, 'not found', {}, None)
+        cfg = {'repo': 'test/app', 'name': 'Test', 'description': 'App', 'downloadUnavailable': 'HTTP 404 history'}
+        with (patch.object(b, 'APPS', [cfg]), patch.object(b, 'get_releases', side_effect=mock_error) as discover,
+              patch.object(b, 'load_previous', return_value={'test/app': old})):
+            source, _ = b.build(prev_path='previous.json')
+        discover.assert_called_once_with('test/app', True)
+        self.assertEqual(source['apps'][0]['downloadUnavailable'], 'HTTP 404 history')
+
     def test_transient_loss_of_current_asset_does_not_roll_back(self):
         current = self.release('current', '2026-11-29', ['current'])
         old = self.release('old', '2026-11-30', ['old'])

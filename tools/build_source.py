@@ -1450,12 +1450,12 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
             elif cfg.get('homepage'):
                 rels = avplay_releases(cfg['homepage'])
             else:
-                rels = get_releases(repo, refresh)
+                rels = get_releases(repo, refresh or bool(cfg.get("downloadUnavailable")))
         except Exception as e:  # noqa: BLE001
             # 抓不到 Release（限流/断网）时绝不丢应用：沿用上一次生成的条目
             if previous:
                 status = cfg.get("downloadUnavailable")
-                if status and unavailable(e):
+                if status:
                     previous = dict(previous, downloadUnavailable=status,
                                     localizedDescription=f"{status}\n\n{cfg['description']}")
                 apps.append(previous)
@@ -1469,7 +1469,7 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
         picks = collect(rels, cfg)
         versions, bundle_id, failed = make_versions(
             picks, repo, bundle_id=cfg.get("bundleIdentifier") or previous.get("bundleIdentifier"),
-            reprobe=reprobe,
+            reprobe=reprobe or bool(cfg.get("downloadUnavailable")),
         )
         compat_tag = cfg.get("compatTag")
         keep_tags = {compat_tag} if compat_tag else set()
