@@ -64,7 +64,7 @@
 | MeloX | 2.0 | 无 | 无预发布 |
 | MiniWatts | 1.7.1 | 无 | 无预发布 |
 | Mornye | 5.5.1 | 无 | 无预发布 |
-| MoviePilot | 2.1.3 | 无 | 无预发布 |
+| MoviePilot | 2.1.4 | 无 | 无预发布 |
 | MoviePilotLite | 1.3.3 | 无 | 无预发布 |
 | Musly | 2.1.0 | v1.0.0 (2026-01-01) | 不收：该预发布没有 iOS 包 |
 | Nekularity | 0.5.1 | v0.5.0-beta.2 (2026-12-07) | 收录（nightly 轨道） |

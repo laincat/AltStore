@@ -93,7 +93,7 @@
 | MeloX | `moye.MeloX` | 2.0 | iOS 26.0+ | 无 | [youshen2/MeloX](https://github.com/youshen2/MeloX) |
 | MiniWatts | `org.zhaohe.MiniWatts` | 1.7.1 | iOS 17.0+ | 无 | [ResistanceTo/MiniWatts](https://github.com/ResistanceTo/MiniWatts) |
 | Mornye | `com.zarz.mornye` | 5.5.1 | iOS 15.0+ | 无 | [mornyeapp/Mornye](https://github.com/mornyeapp/Mornye) |
-| MoviePilot | `com.moviepilot.app` | 2.1.3 | iOS 16.0+ | 无 | [jxxghp/MoviePilot-App](https://github.com/jxxghp/MoviePilot-App) |
+| MoviePilot | `com.moviepilot.app` | 2.1.4 | iOS 16.0+ | 无 | [jxxghp/MoviePilot-App](https://github.com/jxxghp/MoviePilot-App) |
 | MoviePilotLite | `com.altman.moviepilot` | 1.3.3 | iOS 15.0+ | 无 | [singleton-altman/MoviePilotLite](https://github.com/singleton-altman/MoviePilotLite) |
 | Musly | `com.dddevid.musly` | 2.1.0 | iOS 15.0+ | 无 | [dddevid/Musly](https://github.com/dddevid/Musly) |
 | Nekularity | `com.laincat.nekularity` | 0.5.1 | iOS 26.0+ | 0.5.0-beta.2 | [laincat/Nekularity](https://github.com/laincat/Nekularity) |

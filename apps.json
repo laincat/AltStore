@@ -2882,41 +2882,41 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.1.3",
-              "date": "2026-12-07",
-              "publishedAt": "2026-12-07T22:46:34Z",
-              "buildVersion": "49",
-              "buildNumber": "49",
-              "localizedDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.3），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 三端多分卷播放：媒体服务器详情支持选择版本、音轨与字幕，按分卷顺序自动连播并累计显示进度；所选 media_source_id 完整透传至起播接口。\n- iPad 与 iOS 播放体验修复：修复 iPad 主导航构建时的栈溢出，补充系统菜单辅助功能标签及原生播放章节验收覆盖。\n- Android 仪表盘与更新体验优化：修复插件仪表盘图片显示，实时刷新可见 CPU/内存资源，并将手动检查更新置于自动检查和代理配置之前。\n- HarmonyOS 与三端设置界面同步：规范 Android/Harmony 设置与内联表单，补齐鸿蒙核心界面及媒体播放能力。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.3 | MoviePilot-2.1.3-ios-unsigned.ipa | 需要 iOS 16+（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| Android（推荐） | 2.1.3 | MoviePilot-2.1.3-android-arm64-v8a.apk | 适用于绝大多数现代 64 位 ARM 手机与平板（Android 10 /…",
-              "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.3/MoviePilot-2.1.3-ios-unsigned.ipa",
-              "size": 53865640,
+              "version": "2.1.4",
+              "date": "2026-12-17",
+              "publishedAt": "2026-12-17T05:52:12Z",
+              "buildVersion": "50",
+              "buildNumber": "50",
+              "localizedDescription": "MoviePilot 2.1.4 同步更新 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端客户端。\n本版本核心亮点\n\n- 媒体库浏览。名称排序时，可在右缘点按或拖动字母，直接跳到全库中符合当前筛选的首个条目。中文片名按拼音首字母归组，排序和筛选按媒体库保存。Jellyfin 合集识别需要后端 v3.3.4 或更新版本。全库索引需要包含索引接口改动的后端。 后端索引改动\n- 订阅广场与搜索。订阅广场触底自动加载下一页，Android 和鸿蒙修复多名称资源搜索提前超时。\n- 智能助手与音乐。改进历史会话恢复和图片处理，插件音频断流后从当前曲目的播放位置继续读取。\n- 设置与界面。设置首页新增独立的 GitHub 授权组件，发现、下载、文件、整理和设置首页支持随实例切换语言。移除手机端的通知模板、整理选项和分类策略维护入口。\n- iOS 播放与鸿蒙通知。iOS 提供标准及兼容安装包，优化后台播放。鸿蒙接入业务通知，实际推送需要支持 Push Kit 的签名安装。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS 标准包 | 2.1.4 | MoviePilot-2.1.4-ios-unsigned.ipa | iOS / iPadOS 17.4+，使用 AetherEngine 7.83.1。下载后重签安装。 |\n| iOS / iPadOS 兼容包 | 2.1.4 | MoviePilot-2.1.4-ios-legacy-unsig…",
+              "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.4/MoviePilot-2.1.4-ios-legacy-unsigned.ipa",
+              "size": 30535925,
               "minOSVersion": "16.0",
-              "releaseTag": "v2.1.3",
-              "source": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.3"
+              "releaseTag": "v2.1.4",
+              "source": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.4"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "2.1.3",
-          "date": "2026-12-07",
-          "publishedAt": "2026-12-07T22:46:34Z",
-          "buildVersion": "49",
-          "buildNumber": "49",
-          "localizedDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.3），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 三端多分卷播放：媒体服务器详情支持选择版本、音轨与字幕，按分卷顺序自动连播并累计显示进度；所选 media_source_id 完整透传至起播接口。\n- iPad 与 iOS 播放体验修复：修复 iPad 主导航构建时的栈溢出，补充系统菜单辅助功能标签及原生播放章节验收覆盖。\n- Android 仪表盘与更新体验优化：修复插件仪表盘图片显示，实时刷新可见 CPU/内存资源，并将手动检查更新置于自动检查和代理配置之前。\n- HarmonyOS 与三端设置界面同步：规范 Android/Harmony 设置与内联表单，补齐鸿蒙核心界面及媒体播放能力。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.3 | MoviePilot-2.1.3-ios-unsigned.ipa | 需要 iOS 16+（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| Android（推荐） | 2.1.3 | MoviePilot-2.1.3-android-arm64-v8a.apk | 适用于绝大多数现代 64 位 ARM 手机与平板（Android 10 /…",
-          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.3/MoviePilot-2.1.3-ios-unsigned.ipa",
-          "size": 53865640,
+          "version": "2.1.4",
+          "date": "2026-12-17",
+          "publishedAt": "2026-12-17T05:52:12Z",
+          "buildVersion": "50",
+          "buildNumber": "50",
+          "localizedDescription": "MoviePilot 2.1.4 同步更新 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端客户端。\n本版本核心亮点\n\n- 媒体库浏览。名称排序时，可在右缘点按或拖动字母，直接跳到全库中符合当前筛选的首个条目。中文片名按拼音首字母归组，排序和筛选按媒体库保存。Jellyfin 合集识别需要后端 v3.3.4 或更新版本。全库索引需要包含索引接口改动的后端。 后端索引改动\n- 订阅广场与搜索。订阅广场触底自动加载下一页，Android 和鸿蒙修复多名称资源搜索提前超时。\n- 智能助手与音乐。改进历史会话恢复和图片处理，插件音频断流后从当前曲目的播放位置继续读取。\n- 设置与界面。设置首页新增独立的 GitHub 授权组件，发现、下载、文件、整理和设置首页支持随实例切换语言。移除手机端的通知模板、整理选项和分类策略维护入口。\n- iOS 播放与鸿蒙通知。iOS 提供标准及兼容安装包，优化后台播放。鸿蒙接入业务通知，实际推送需要支持 Push Kit 的签名安装。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS 标准包 | 2.1.4 | MoviePilot-2.1.4-ios-unsigned.ipa | iOS / iPadOS 17.4+，使用 AetherEngine 7.83.1。下载后重签安装。 |\n| iOS / iPadOS 兼容包 | 2.1.4 | MoviePilot-2.1.4-ios-legacy-unsig…",
+          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.4/MoviePilot-2.1.4-ios-legacy-unsigned.ipa",
+          "size": 30535925,
           "minOSVersion": "16.0",
-          "releaseTag": "v2.1.3",
-          "source": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.3"
+          "releaseTag": "v2.1.4",
+          "source": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.4"
         }
       ],
-      "version": "2.1.3",
-      "versionDate": "2026-12-07",
-      "versionDescription": "MoviePilot 现已全面提供 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端全原生客户端（统一版本 2.1.3），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n本版本核心亮点\n\n- 三端多分卷播放：媒体服务器详情支持选择版本、音轨与字幕，按分卷顺序自动连播并累计显示进度；所选 media_source_id 完整透传至起播接口。\n- iPad 与 iOS 播放体验修复：修复 iPad 主导航构建时的栈溢出，补充系统菜单辅助功能标签及原生播放章节验收覆盖。\n- Android 仪表盘与更新体验优化：修复插件仪表盘图片显示，实时刷新可见 CPU/内存资源，并将手动检查更新置于自动检查和代理配置之前。\n- HarmonyOS 与三端设置界面同步：规范 Android/Harmony 设置与内联表单，补齐鸿蒙核心界面及媒体播放能力。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS | 2.1.3 | MoviePilot-2.1.3-ios-unsigned.ipa | 需要 iOS 16+（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| Android（推荐） | 2.1.3 | MoviePilot-2.1.3-android-arm64-v8a.apk | 适用于绝大多数现代 64 位 ARM 手机与平板（Android 10 /…",
-      "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.3/MoviePilot-2.1.3-ios-unsigned.ipa",
-      "size": 53865640,
+      "version": "2.1.4",
+      "versionDate": "2026-12-17",
+      "versionDescription": "MoviePilot 2.1.4 同步更新 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端客户端。\n本版本核心亮点\n\n- 媒体库浏览。名称排序时，可在右缘点按或拖动字母，直接跳到全库中符合当前筛选的首个条目。中文片名按拼音首字母归组，排序和筛选按媒体库保存。Jellyfin 合集识别需要后端 v3.3.4 或更新版本。全库索引需要包含索引接口改动的后端。 后端索引改动\n- 订阅广场与搜索。订阅广场触底自动加载下一页，Android 和鸿蒙修复多名称资源搜索提前超时。\n- 智能助手与音乐。改进历史会话恢复和图片处理，插件音频断流后从当前曲目的播放位置继续读取。\n- 设置与界面。设置首页新增独立的 GitHub 授权组件，发现、下载、文件、整理和设置首页支持随实例切换语言。移除手机端的通知模板、整理选项和分类策略维护入口。\n- iOS 播放与鸿蒙通知。iOS 提供标准及兼容安装包，优化后台播放。鸿蒙接入业务通知，实际推送需要支持 Push Kit 的签名安装。\n安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| iOS / iPadOS 标准包 | 2.1.4 | MoviePilot-2.1.4-ios-unsigned.ipa | iOS / iPadOS 17.4+，使用 AetherEngine 7.83.1。下载后重签安装。 |\n| iOS / iPadOS 兼容包 | 2.1.4 | MoviePilot-2.1.4-ios-legacy-unsig…",
+      "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.4/MoviePilot-2.1.4-ios-legacy-unsigned.ipa",
+      "size": 30535925,
       "minOSVersion": "16.0"
     },
     {
@@ -5160,7 +5160,7 @@
       "title": "源已建立",
       "identifier": "source-created",
       "caption": "收录 88 款应用，IPA 直连各项目发布地址。",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "tintColor": "#7C5CFF",
       "notify": false
     }

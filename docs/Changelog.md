@@ -5,6 +5,11 @@
 
 <!-- changelog:begin -->
 
+## 2026-12-17 13:56 (UTC+8)
+
+- **MoviePilot** 2.1.3 → 2.1.4
+
+
 ## 2026-12-16 23:02 (UTC+8)
 
 - **ZhihuMinusMinus** 0.10.2 → 0.10.3
