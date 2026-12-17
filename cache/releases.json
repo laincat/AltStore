@@ -3104,6 +3104,26 @@
   ],
   "laincat/Nekularity": [
     {
+      "tag": "v0.5.2-beta.1",
+      "name": "v0.5.2-beta.1",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-17",
+      "published_at": "2026-12-17T07:59:42Z",
+      "body": "## What's Changed\n* 汐页原生 SwiftUI 改版与发布前修复 by @laincat in https://github.com/laincat/Nekularity/pull/22\n\n\n**Full Changelog**: https://github.com/laincat/Nekularity/compare/v0.4.11...v0.5.2-beta.1",
+      "ipas": [
+        {
+          "name": "Nekularity.ipa",
+          "size": 27353525,
+          "url": "https://github.com/laincat/Nekularity/releases/download/v0.5.2-beta.1/Nekularity.ipa",
+          "id": 894701320,
+          "updated_at": "2026-12-17T07:59:42Z",
+          "digest": "sha256:f1552c748bb4572fe1d904ba862abe4e9caae063dc5c8149efd33250867cb09a",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.5.1",
       "name": "v0.5.1",
       "pre": false,
@@ -3479,26 +3499,6 @@
           "id": 709699541,
           "updated_at": "2026-11-04T13:55:32Z",
           "digest": "sha256:9dfa95840c1b105a7f8ecf0a0aaf4abfaaf363614fbff8509d2c8c61622a0ff0",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v0.3.5",
-      "name": "v0.3.5",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-04",
-      "published_at": "2026-11-04T07:47:11Z",
-      "body": "改进网络请求取消与 Magpie 供应商包兼容性。\n\n- 修复失败、响应超限和取消后的传输状态释放，避免已完成请求继续回调，以及取消和任务注册交错导致挂起。\n- 修复请求 ID 复用时旧请求清理误删新任务映射的问题。\n- 使用预编译 JS 入口的 Magpie 包，不再因未使用的 TypeScript 源文件或损坏的备用入口而被拒绝；实际使用的入口和依赖仍须满足当前宿主能力。\n- 升级 Core 至 ccb6268，包含多端统一源合集的底层接口；客户端统一目录入口与模块执行器仍在后续工作中。\n\nApp 与 Widget：0.3.5 / build 17。最低 iOS 26.0。IPA 未签名。\n同功能源码的已验收组合通过 Swift Testing 443 tests / 82 suites，另有 XCTest 31 项、0 失败。本次发布 CI 41791891766 已通过 Kit 测试、设备 App 构建及 UI 测试编译；CI 不执行 UI。真机、后台、PiP 和真实账号仍单独验收。\n\n---\n\nImproves request cancellation and Magpie provider-package compatibility.\n\n- Releases transport state after failures, response limits and cancellation; prevents callbacks after completion and hangs when cancellation races with task attachment.\n- Prevents an older request from removing a newer task that reuses its ID.\n- Packages with a prebuilt JS entry are no longer rejected because of unused TypeScript sources or a broken fallback entry. Selected code and actual imports must still satisfy host capabilities.\n- Updates Core to ccb6268, including shared-source collection foundations. Unified client catalogue integration and module execution remain future work.\n\nApp and Widget: 0.3.5 / build 17. Minimum iOS 26.0. The IPA is unsigned.\nThe accepted functionally equivalent combination passed Swift Testing 443 tests / 82 suites and 31 XCTest cases with no failures. Release CI 41791891766 passed Kit tests, the device App build and UI-test compilation; it did not execute UI tests. Devices, background, PiP and real accounts retain separate acceptance.\n",
-      "ipas": [
-        {
-          "name": "Nekularity.ipa",
-          "size": 29478760,
-          "url": "https://github.com/laincat/Nekularity/releases/download/v0.3.5/Nekularity.ipa",
-          "id": 708695531,
-          "updated_at": "2026-11-04T07:47:10Z",
-          "digest": "sha256:34091cbbaa23db16b95f34d1ee86a4909c3b0e99a649216274f6760efcc801bd",
           "state": "uploaded"
         }
       ]
