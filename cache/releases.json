@@ -43016,6 +43016,16 @@
   ],
   "Pilipala9919/MarcoMovie": [
     {
+      "tag": "android-mobile-v0.7.30",
+      "name": "Marco Movie Android 手机 / 平板 0.7.30",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-17",
+      "published_at": "2026-12-17T10:52:47Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.7.30\n\n适用于 Android 6 及以上，版本代码 130。沿用正式签名，可覆盖升级此前的手机版并保留本地配置与收藏；本次更新仅面向 Android 手机和平板，不更改电视端或其他平台。\n\n- **应用内悬浮小窗播放与系统画中画无感续播**：新增应用内可拖拽边缘吸附悬浮小窗播放器（`MobileFloatingMiniPlayer`），支持在播放页一键缩为应用内小窗，以及从系统画中画（PiP）切回本软件时自动转为应用内悬浮小窗而非强制回跳全屏；边看视频边自由浏览首页、搜索找片、提前添加与查看离线缓存进度。\n- **离线下载自动退避重连、完成通知与网盘 `206` 分片续拉修复**：下载遇到网络抖动或流代理瞬断时自动按指数退避重连最多 3 次后才停止失败，新增下载完成应用内横幅与系统状态栏提醒（`MobileDownloadNotifier`，点击直达下载管理）；升级 `DownloadManager` 兼容夸克/UC 本地流代理首包 `HTTP 206 Partial Content`、多段 `Range` 顺序续拉与 `412`/`416` 自动回退 `bytes=0-`（消除「服务器未返回完整视频」误判），按 RFC 9110 仅对强 ETag 发送 `If-Range`，自动从文件名保留 `.mkv`/`.ts` 真实容器后缀，并在 `CspEngine` 引入有界多槽位云盘代理租约环（`MAX_RETAINED_SHARE_LEASES = 6`）防止后台解析新任务吊销正在播放的流。\n- **自定义多搜索分组管理**：在搜索页新增多搜索分组配置能力，支持创建、编辑、重命名与删除多个自定义片源分组（按当前订阅作用域持久化，隐私空间独立隔离），搜索时一键点选分组即可仅并发检索该分组内的指定片源。\n- **直播秒开缓存与后台静默增量刷新**：在 `LiveCatalog`、`LiveController` 与 `MobileLivePage` 新增直播频道列表磁盘快照水合、同源内存复用与后台异步静默刷新机制，大幅缩短每次进入直播页的首屏等待时间。\n- **MPV 色彩准确度、4K 秒级快进与防灰屏/主线程卡顿重构**：自适应 DASH/HLS 多轨道流（如 B 站 4K）在 8-bit SDR 屏幕加载时自动优选原生 ≥1080P SDR 兄弟轨道并恢复 `MediaCodec` 硬解（覆盖目录级杜比预检软解标记，消除 HDR 映射偏暗灰暗感）；严格限定仅全范围（`full`）无 RPU 流触发杜比视界 Profile 5 软解，确保有限范围「臻彩 4KSDR」全程保持硬件解码；彻底移除 `evaluateDolbyVisionDecodePipeline` 高频回调中的同步 JNI 属性读取以消除主线程阻塞与点击呼不出 HUD；开启 `hr-seek=no` 关键帧秒级快进、恢复本地 TS/HLS `+genpts+discardcorrupt` 时间戳连续性，并修复双击快进 `+10s/+20s` 提示驻留不消失。\n- **非网盘源误弹夸克提示修复、首页海报与 HUD 细节精修及精简瘦身**：修复非网盘线路受第三方插件全局状态污染误弹夸克扫码提示的问题；修复全屏 HUD 中央播放/暂停按钮点击弹跳时圆边被父容器裁平；重构浅色/深色模式首页沉浸海报全高度无断层氛围渐变（消除 78% 高度截断横线与深红褐色块）及纯白透明剧名 Logo 深色墨水反色适配；在 `CrashReportStore` 过滤并自动清理 Android 系统 WebView 隔离渲染子进程（`isolated not needed`）退出误报；全面清理移动端未使用的 TV 遗留类与冗余资源并优化热点路径流畅度。\n",
+      "ipas": []
+    },
+    {
       "tag": "android-mobile-v0.7.29",
       "name": "Marco Movie Android 手机 / 平板 0.7.29",
       "pre": false,
@@ -44615,16 +44625,6 @@
           "state": "uploaded"
         }
       ]
-    },
-    {
-      "tag": "android-mobile-v0.7.0",
-      "name": "Marco Movie Android 手机 / 平板 0.7.0",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-24",
-      "published_at": "2026-11-24T14:35:16Z",
-      "body": "# Marco Movie Android 手机 / 平板 0.7.0\n\n发布日期：2026-11-24。应用版本 `0.7.0`（版本代码 `100`）；最低 Android 6 / API 23，完整提供 `armeabi-v7a` + 16 KB 页面对齐 `arm64-v8a` 双架构原生库。本次为 Android 手机/平板独立工程化后的首个大版本：围绕播放稳定性、弹幕同步、首页海报、隐私数据与订阅一致性、分轨离线 HLS 播放与低空间更新续传完成专项修复与 Codex 多轮独立复审。\n\n## 本次更新\n\n- **离线多段 fMP4 HLS 跨段播放与长清单流式选核（`DownloadManager` / `PlaybackController` / `MobileInlinePlayer`）**：\n  - 完整保留分离音轨与多 `#EXT-X-MAP` / `#EXT-X-DISCONTINUITY` 离线 HLS 清单和初始化分段，缺失第二初始化片段或必需音轨时显式报错且绝不误标完成；\n  - `PlaybackController` 采用 UTF-8 逐行流式扫描本地离线 `.m3u8`（移除 `512 KiB` 前缀截断，兼容 `master.m3u8` 与旧版直连单文件 `.m3u8`，命中立即短路，零网络 I/O）：全局选择 **MPV** 时，对不兼容的多 `#EXT-X-MAP` / 断点 fMP4 离线 HLS 自动单次回退至 **Media3** 播放，界面显式标注 `Media3（单次回退）` 并完整保留用户的全局 `MPV` 偏好；长单 MAP 离线 HLS、纯 MPEG-TS 与普通 MP4 继续尊重用户选择的内核。\n- **弹幕拖动同步、首页海报稳定性与小窗/全屏播放统一（`DanmakuView` / `ImageLoader` / `MobileHomePage` / `PlaybackController`）**：\n  - 修复连续拖动及暂停恢复后弹幕冻结停更问题，隐藏、关闭或销毁后立即停止预约绘制；\n  - 修复首页首推与网格海报空白、串图及滚动回显异常，过滤过期回调并保护同 URL 多控件绑定；\n  - 统一竖屏小窗与全屏的选核、回退、进度持久化与会话校验，防止弱网延迟重连或旧回调篡改当前集；遵循 `AUTO_SWITCH_KERNEL` 开关并在切换内核前保全续播位置；修复释放态与 MPV 路径空指针保护，以及社区 IntroDB v4 毫秒区间与手动片尾剩余时长语义统一。\n- **隐私数据、活动订阅、删除墓碑与搜索会话隔离（`ConfigStore` / `SourceController` / `CloudSyncDialog` / `MobileSearchPage`）**：\n  - 私密空间搜索历史与播放进度严格隔离不落盘至公开记录；\n  - 强化配置快照与偏好一致性，消除订阅/本地 JSON 并发刷新或冷启动中断时的选站与相对地址串源；旧版未记录文档身份的同名本地脚本导入提供「替换 / 保留并新增」选择框保护原首选片源；\n  - 接通单删、清空与取消收藏的幂等删除墓碑，防止云同步复活已删记录；多源搜索按查询序号与空间隔离结果并优化增量追加滚动稳定性；完善启动崩溃守卫与故障站跳过恢复，避免迟到旧请求异常误伤健康首选站。\n- **低空间更新续传与密钥说明修正（`UpdateManager` / `UpdatePolicy` / `MobileSettingsScreen`）**：\n  - 更新下载在校验临时文件有效后按剩余字节与 `16 MiB` 预留空间判断续传，覆盖异常 Range 响应与摘要/签名/手机通道隔离校验；修正 MDBList 密钥存储提示与实际本机私有存储行为一致。\n\n## 验证范围与构建记录\n\n- **生产代码选核与自动化回归（精确构建与审阅提交 `d4b06a0954e24760377d444a83ca51db2dab7a2f`）**：\n  - **超过 `512 KiB` 的长清单已通过生产代码选核复验**：以重编 `classes.jar`（`9bd38db1...`）验证 `long-dual`（`532,474 B`，断点位于 `532,128 B`）单次规划至 `Media3`，`long-single`（`532,421 B`）与长纯 MPEG-TS 保留 `MPV`；\n  - 全套 `53/53` 项手机端自动化回归测试（Zulu JDK 17.0.20.1）首跑全通过（`0` 重跑、`0` 失败），公开内容守卫、README 版本校验、`format_java --check` 与 `git diff --check` 全部通过。\n-",
-      "ipas": []
     }
   ],
   "TMaume/Recon-Bolt-Revived": [
