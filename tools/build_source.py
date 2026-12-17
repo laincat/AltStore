@@ -1444,12 +1444,6 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
     for cfg in APPS:
         repo = cfg["repo"]
         previous = prev.get(repo) or prev.get(cfg.get("previousRepo")) or {}
-        if previous and cfg.get("downloadUnavailable"):
-            status = cfg["downloadUnavailable"]
-            apps.append(dict(previous, downloadUnavailable=status,
-                             localizedDescription=f"{status}\n\n{cfg['description']}"))
-            carried.append(cfg["name"])
-            continue
         try:
             if cfg.get('altSourceURL'):
                 rels = one_releases(cfg)
@@ -1460,6 +1454,10 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
         except Exception as e:  # noqa: BLE001
             # 抓不到 Release（限流/断网）时绝不丢应用：沿用上一次生成的条目
             if previous:
+                status = cfg.get("downloadUnavailable")
+                if status and unavailable(e):
+                    previous = dict(previous, downloadUnavailable=status,
+                                    localizedDescription=f"{status}\n\n{cfg['description']}")
                 apps.append(previous)
                 carried.append(cfg["name"])
                 print("  ↺ %-9s 抓取失败（%s），沿用上一次的数据" % (cfg["name"], type(e).__name__))
@@ -1496,8 +1494,11 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
             print("  ↺ %s 保留已核验版本：%s" % (cfg["name"], [v["buildVersion"] for v in restored]))
         ranked = ranked_versions(versions + restored, prior)
         if not ranked:
+            if prior and isinstance(failed.get(prior[0]["downloadURL"]), InvalidIPA):
+                url = prior[0]["downloadURL"]
+                raise ValueError(f"{cfg['name']} ({repo}): {url}: {failed[url]}; no verified replacement")
             if previous and prior:
-                status = "未找到可用的同应用 IPA。当前已记录的下载失效或包身份不匹配。"
+                status = cfg.get("downloadUnavailable") or "未找到可用的同应用 IPA。当前已记录的下载已失效。"
                 apps.append(dict(previous, downloadUnavailable=status,
                                  localizedDescription=f"{status}\n\n{cfg['description']}"))
                 carried.append(cfg["name"])

@@ -460,8 +460,8 @@ class BuildSelectionTests(unittest.TestCase):
         app, _ = self.generate([newer], meta, previous=old, bundleIdentifier='test.app')
         self.assertEqual(app['versions'][0]['buildVersion'], '262')
         old, _ = self.generate([newer], {'current.ipa': self.metadata('2.0.0', '320')})
-        app, _ = self.generate([newer], meta, previous=old, bundleIdentifier='test.app')
-        self.assertTrue(app['downloadUnavailable'])
+        with self.assertRaisesRegex(ValueError, r"current\.ipa: Bundle ID mismatch; no verified replacement"):
+            self.generate([newer], meta, previous=old, bundleIdentifier="test.app")
 
     def test_new_url_same_build_rebuilt_advances_and_prior_low_build_survives_timeout(self):
         first = self.release('nightly', '2026-12-16', ['first'], prerelease=True)

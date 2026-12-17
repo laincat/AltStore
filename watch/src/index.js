@@ -129,29 +129,38 @@ const RELEASE_FIELDS = `tagName isDraft publishedAt releaseAssets(first: 50) {
 const ONE_FEED = "https://yu9191.pages.dev/altsource.json";
 const AVPLAY = "https://javrocket.top";
 
-function ipaAsset(asset) {
+function ipaAsset(repo, asset) {
+  if (repo.toLowerCase() === "mrdrvt99/youproextra") return /^YouProExtra_[0-9A-Za-z._+-]+\.ipa$/.test(asset.name);
+  if (repo.toLowerCase() === "livecontainer/livecontainer") return asset.name === "LiveContainer+SideStore.ipa";
   return /\.ipa$/i.test(asset.name) && !/(?:^|[-_.+])(?:tvos|appletv|simulator|macos)(?:[-_.+]|$)/i.test(asset.name);
 }
 
-async function batchReleases(repos, env) {
+async function batchReleases(repos, known, env) {
   const fields = repos.map((repo, index) => {
     const [owner, name] = repo.split("/");
     const tag = repo.toLowerCase() === "xanerix/guoapp" ? "app-pre-release" : "nightly";
+    const publishedTag = known.get(repo)?.[0]?.releaseTag;
+    const head = publishedTag && publishedTag !== tag
+      ? `head: release(tagName: ${JSON.stringify(publishedTag)}) { ${RELEASE_FIELDS} }` : "";
     return `r${index}: repository(owner: ${JSON.stringify(owner)}, name: ${JSON.stringify(name)})` +
       ` { releases(first: 12, orderBy: {field: CREATED_AT, direction: DESC}) { nodes { ${RELEASE_FIELDS} } }
-          rolling: release(tagName: ${JSON.stringify(tag)}) { ${RELEASE_FIELDS} } }`;
+          rolling: release(tagName: ${JSON.stringify(tag)}) { ${RELEASE_FIELDS} } ${head} }`;
   });
   const response = await json(GRAPHQL, env, {
     method: "POST",
     body: JSON.stringify({ query: `query { ${fields.join(" ")} }` }),
   });
+  if (!response.data) throw new Error("GitHub did not return release data");
+  const errors = response.errors || [];
+  if (errors.some(error => !error.path?.length)) throw new Error("GitHub returned a batch release error");
   const out = {};
   repos.forEach((repo, index) => {
-    const node = response.data?.[`r${index}`];
-    if (!node) return;
-    const releases = [...(node.releases?.nodes || []), node.rolling].filter(r => r && !r.isDraft);
+    const alias = `r${index}`;
+    const node = response.data[alias];
+    if (!node || errors.some(error => error.path[0] === alias)) return;
+    const releases = [...(node.releases?.nodes || []), node.rolling, node.head].filter(r => r && !r.isDraft);
     out[repo] = releases.flatMap(release => (release.releaseAssets?.nodes || [])
-      .filter(ipaAsset).map(asset => ({
+      .filter(asset => ipaAsset(repo, asset)).map(asset => ({
         key: asset.digest || `${asset.id || `${release.tagName}/${asset.name}`}|${asset.size || ""}`,
         url: asset.downloadUrl, tag: release.tagName, time: asset.createdAt || release.publishedAt,
       })));
@@ -195,7 +204,6 @@ async function catalogSignature(target, env, previous) {
   const catalog = await json(target.catalog, env);
   const known = new Map();
   for (const app of catalog.apps || []) {
-    if (app.downloadUnavailable) continue;
     for (const version of publishedVersions(app)) {
       const origin = repoOf(version) || ([ONE_FEED, AVPLAY].includes(version.source) ? version.source : null);
       if (!origin) continue;
@@ -206,7 +214,7 @@ async function catalogSignature(target, env, previous) {
   const repos = [...known.keys()].filter(key => !key.startsWith("https://"));
   const upstream = await externalCandidates(known, env);
   for (let index = 0; index < repos.length; index += BATCH) {
-    Object.assign(upstream, await batchReleases(repos.slice(index, index + BATCH), env));
+    Object.assign(upstream, await batchReleases(repos.slice(index, index + BATCH), known, env));
   }
   const state = Object.fromEntries([...known.keys()].map(origin => [origin, previous?.[origin]]));
   const pending = [];
