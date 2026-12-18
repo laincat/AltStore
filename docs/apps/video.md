@@ -22,7 +22,7 @@
 
 `com.javdb.avplay2` · [javrocket.top](https://javrocket.top)
 
-- 默认 `2.3.3`（构建 `2030303`） · iOS 15.3+ · [发行记录](https://javrocket.top)
+- 默认 `2.3.4`（构建 `2030401`） · iOS 15.3+ · [发行记录](https://javrocket.top)
 
 [回到本分类](#应用)
 
