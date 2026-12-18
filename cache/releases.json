@@ -7978,6 +7978,27 @@
   ],
   "CyrilPeng/Venera-Next": [
     {
+      "tag": "v1.20.2",
+      "name": "v1.20.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-18",
+      "published_at": "2026-12-18T04:50:27Z",
+      "body": "### WebDAV 升级提醒\n\n- 旧版仍可能上传过期数据。请先分别备份本机和云端数据，**所有参与同步的设备都升级后再恢复同步**。\n- 升级后，请在首页确认一次同步方向。若某台设备的数据最全，先在该设备「上传」，成功后再用其他设备「下载」。若云端数据最全，各设备直接「下载」即可。下载会替换本机数据，不会自动合并。\n\n### 修复\n\n- 修复 WebDAV 自动同步可能用本机旧数据覆盖云端新备份的问题。两端都改过时会暂停同步，上传失败也会保留原备份。仅修改同步模式或间隔不再触发首次上传。\n- 修复新版本弹窗展开「更新内容」后，右侧滚动条遮住行末文字的问题。\n",
+      "ipas": [
+        {
+          "name": "VeneraNext-ios-1.20.2+259.ipa",
+          "size": 22168163,
+          "url": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.20.2/VeneraNext-ios-1.20.2%2B259.ipa",
+          "id": 899403210,
+          "created_at": "2026-12-18T04:49:44Z",
+          "updated_at": "2026-12-18T04:49:45Z",
+          "digest": "sha256:7d2396728ec0fb7b23eeaddc83d69a233d25615456d3beb63cf1446a00731d9e",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.20.1",
       "name": "v1.20.1",
       "pre": false,
@@ -8582,27 +8603,6 @@
           "created_at": "2026-07-10T09:22:17Z",
           "updated_at": "2026-07-10T09:22:19Z",
           "digest": "sha256:f8242afdd37e71dc68170772f40b1eed12d30ee35a3af8e898e13241920a7f72",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v1.11.0-rc.2",
-      "name": "v1.11.0-rc.2",
-      "pre": true,
-      "draft": false,
-      "date": "2026-07-10",
-      "published_at": "2026-07-10T04:09:17Z",
-      "body": "### 新增\n\n- 本地漫画 CBZ/ZIP/7Z 导入支持顶层目录下的章节子目录结构，便于导入整部漫画打包后的单文件归档。\n- 新增 WebDAV 漫画库在线阅读渠道，仅支持远端目录图片结构按需加载；CBZ/ZIP/7Z 继续作为导入导出、归档和分发格式，不用于在线预览。\n\n### 文档\n\n- 按文档类型整理 `doc/` 分类目录，补充中英文文档索引、漫画源开发中文说明和图片增强实验设计记录。\n- 明确区分本地漫画压缩包导入导出、WebDAV CBZ 归档和 WebDAV 漫画库在线阅读三类能力。\n",
-      "ipas": [
-        {
-          "name": "VeneraNext-ios-1.11.0-rc.2+208.ipa",
-          "size": 15908217,
-          "url": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.11.0-rc.2/VeneraNext-ios-1.11.0-rc.2%2B208.ipa",
-          "id": 472083695,
-          "created_at": "2026-07-10T04:09:18Z",
-          "updated_at": "2026-07-10T04:09:20Z",
-          "digest": "sha256:9ef8e7fd90e0eac756439254be622e4da4b62c3c2cce30119a4e9a37d548f4c6",
           "state": "uploaded"
         }
       ]

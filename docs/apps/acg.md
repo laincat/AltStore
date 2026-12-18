@@ -231,7 +231,7 @@
 
 `com.github.cyrilpeng.veneranext` · [CyrilPeng/Venera-Next](https://github.com/CyrilPeng/Venera-Next)
 
-- 默认 `1.20.1`（构建 `258`） · iOS 14.0+ · [发行记录](https://github.com/CyrilPeng/Venera-Next/releases/tag/v1.20.1)
+- 默认 `1.20.2`（构建 `259`） · iOS 14.0+ · [发行记录](https://github.com/CyrilPeng/Venera-Next/releases/tag/v1.20.2)
 - 最近匹配的预发布资产标签 `v1.18.4-rc.3`
 
 [回到本分类](#应用)
