@@ -1,0 +1,247 @@
+# ACG 与阅读
+
+[应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
+
+动画、漫画、轻小说、插画与电子阅读应用，共 24 项。
+
+## 应用
+
+[Aidoku](#app-app.aidoku.aidoku) · [AniBaka](#app-ani.baka) · [AniBee](#app-com.toji.anibee) · [AniCh](#app-app.anich) · [AnimeFlow](#app-com.ligg.animeflow) · [Animeko](#app-org.animeko.animeko) · [Breeze](#app-com.zephyr.breeze) · [EhPanda](#app-app.ehpanda) · [HentaiPark](#app-com.hentaipark.hentaipark) · [Kazumi](#app-com.example.kazumi) · [Kazumi-Swift](#app-com.linkpass.kazumi) · [LightNovelShelf](#app-app.lightnovel.shelf) · [Nekularity](#app-com.laincat.nekularity) · [One](#app-com.ios151.one) · [Paperback](#app-dev.faizandurrani.moe.paperback.app) · [PicaComic](#app-com.github.pacalini.picacomic) · [PicaX](#app-moye.picax) · [PixAP](#app-com.duke486.pixez.ipad) · [Pixiv-SwiftUI](#app-org.eu.eslzzyl.pixiv-swiftui) · [Tsumiru](#app-com.suwayomi.tachidesksorayomi) · [Venera Prime](#app-com.github.wgh136.venera.prime) · [Venera-SSR](#app-com.github.kiastr.venera-ssr) · [VeneraNext](#app-com.github.cyrilpeng.veneranext) · [VeneraX](#app-io.github.kyosee.venera)
+
+<a name="app-app.aidoku.aidoku"></a>
+### Aidoku
+
+`app.aidoku.Aidoku` · [Aidoku/Aidoku](https://github.com/Aidoku/Aidoku)
+
+- 默认 `0.9.1`（构建 `2`） · iOS 15.0+ · [发行记录](https://github.com/Aidoku/Aidoku/releases/tag/v0.9.1)
+- 兼容 `0.6.11`（构建 `4`） · iOS 14.0+ · [发行记录](https://github.com/Aidoku/Aidoku/releases/tag/v0.6.11)
+
+[回到本分类](#应用)
+
+<a name="app-ani.baka"></a>
+### AniBaka
+
+`ani.baka` · [AniBakaBaka/AniBaka](https://github.com/AniBakaBaka/AniBaka)
+
+- 默认 `5.3.0`（构建 `261211`） · iOS 13.0+ · [发行记录](https://github.com/AniBakaBaka/AniBaka/releases/tag/5.3.0+261211)
+
+[回到本分类](#应用)
+
+<a name="app-com.toji.anibee"></a>
+### AniBee
+
+`com.toji.anibee` · [sezkc16/anibee](https://github.com/sezkc16/anibee)
+
+- 默认 `2.5.0`（构建 `58`） · iOS 15.6+ · [发行记录](https://github.com/sezkc16/anibee/releases/tag/v2.5.0)
+
+[回到本分类](#应用)
+
+<a name="app-app.anich"></a>
+### AniCh
+
+`app.anich` · [Sle2p/AniCh](https://github.com/Sle2p/AniCh)
+
+- 默认 `1.5.31`（构建 `1`） · iOS 12.0+ · [发行记录](https://github.com/Sle2p/AniCh/releases/tag/1.5.31)
+
+[回到本分类](#应用)
+
+<a name="app-com.ligg.animeflow"></a>
+### AnimeFlow
+
+`com.ligg.animeflow` · [openAnimeFlow/AnimeFlow](https://github.com/openAnimeFlow/AnimeFlow)
+
+- 默认 `2.8.0`（构建 `2.8.0`） · iOS 15.0+ · [发行记录](https://github.com/openAnimeFlow/AnimeFlow/releases/tag/v2.8.0)
+
+[回到本分类](#应用)
+
+<a name="app-org.animeko.animeko"></a>
+### Animeko
+
+`org.animeko.animeko` · [open-ani/animeko](https://github.com/open-ani/animeko)
+
+- 默认 `6.4.1`（构建 `6.4.199`） · iOS 16.0+ · [发行记录](https://github.com/open-ani/animeko/releases/tag/v6.4.1)
+- 兼容 `6.3.0`（构建 `6.3.99`） · iOS 14.0+ · [发行记录](https://github.com/open-ani/animeko/releases/tag/v6.3.0)
+- 最近匹配的预发布资产标签 `v6.4.0-beta02`
+
+[回到本分类](#应用)
+
+<a name="app-com.zephyr.breeze"></a>
+### Breeze
+
+`com.zephyr.breeze` · [breeze-project-org/Breeze](https://github.com/breeze-project-org/Breeze)
+
+- 默认 `3.1.4`（构建 `2227`） · iOS 15.0+ · [发行记录](https://github.com/breeze-project-org/Breeze/releases/tag/v3.1.4)
+- 兼容 `2.13.2`（构建 `2181`） · iOS 13.0+ · [发行记录](https://github.com/breeze-project-org/Breeze/releases/tag/v2.13.2)
+
+[回到本分类](#应用)
+
+<a name="app-app.ehpanda"></a>
+### EhPanda
+
+`app.ehpanda` · [EhPanda-Team/EhPanda](https://github.com/EhPanda-Team/EhPanda)
+
+- 默认 `3.1.0`（构建 `170`） · iOS 27.0+ · [发行记录](https://github.com/EhPanda-Team/EhPanda/releases/tag/3.1.0)
+- 兼容 `2.8.1`（构建 `158`） · iOS 26.0+ · [发行记录](https://github.com/EhPanda-Team/EhPanda/releases/tag/v2.8.1)
+- 兼容 `2.7.10`（构建 `156`） · iOS 17.0+ · [发行记录](https://github.com/EhPanda-Team/EhPanda/releases/tag/v2.7.10)
+- 兼容 `2.7.5`（构建 `151`） · iOS 16.0+ · [发行记录](https://github.com/EhPanda-Team/EhPanda/releases/tag/v2.7.5)
+- 兼容 `2.4.1`（构建 `137`） · iOS 15.0+ · [发行记录](https://github.com/EhPanda-Team/EhPanda/releases/tag/v2.4.1_b137)
+
+[回到本分类](#应用)
+
+<a name="app-com.hentaipark.hentaipark"></a>
+### HentaiPark
+
+`com.hentaipark.hentaiPark` · [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park)
+
+- 默认 `0.17.3`（构建 `94`） · iOS 15.0+ · 预发布 · [发行记录](https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.17.3)
+- 最近匹配的预发布资产标签 `v0.17.3`
+
+[回到本分类](#应用)
+
+<a name="app-com.example.kazumi"></a>
+### Kazumi
+
+`com.example.kazumi` · [Predidit/Kazumi](https://github.com/Predidit/Kazumi)
+
+- 默认 `2.5.0`（构建 `20500`） · iOS 15.0+ · [发行记录](https://github.com/Predidit/Kazumi/releases/tag/2.5.0)
+- 兼容 `2.2.7`（构建 `20207`） · iOS 13.0+ · [发行记录](https://github.com/Predidit/Kazumi/releases/tag/2.2.7)
+- 兼容 `1.7.6`（构建 `10706`） · iOS 12.0+ · [发行记录](https://github.com/Predidit/Kazumi/releases/tag/1.7.6)
+
+[回到本分类](#应用)
+
+<a name="app-com.linkpass.kazumi"></a>
+### Kazumi-Swift
+
+`com.linkpass.kazumi` · [LinkPass888/Kazumi-Swift](https://github.com/LinkPass888/Kazumi-Swift)
+
+- 默认 `3.2.0`（构建 `30200`） · iOS 26.0+ · [发行记录](https://github.com/LinkPass888/Kazumi-Swift/releases/tag/v3.2.0)
+
+[回到本分类](#应用)
+
+<a name="app-app.lightnovel.shelf"></a>
+### LightNovelShelf
+
+`app.lightnovel.shelf` · [LightNovelShelf/Flutter](https://github.com/LightNovelShelf/Flutter)
+
+- 默认 `1.13.3`（构建 `27`） · iOS 15.0+ · [发行记录](https://github.com/LightNovelShelf/Flutter/releases/tag/v1.13.3)
+
+[回到本分类](#应用)
+
+<a name="app-com.laincat.nekularity"></a>
+### Nekularity
+
+`com.laincat.nekularity` · [laincat/Nekularity](https://github.com/laincat/Nekularity)
+
+- 默认 `0.5.2-beta.1`（构建 `37`） · iOS 26.0+ · 预发布 · [发行记录](https://github.com/laincat/Nekularity/releases/tag/v0.5.2-beta.1)
+- 最近匹配的预发布资产标签 `v0.5.2-beta.1`
+
+[回到本分类](#应用)
+
+<a name="app-com.ios151.one"></a>
+### One
+
+`com.ios151.one` · [One](https://yu9191.pages.dev/)
+
+- 默认 `2.2.0`（构建 `30`） · iOS 15.0+ · [发行记录](https://yu9191.pages.dev/altsource.json)
+
+[回到本分类](#应用)
+
+<a name="app-dev.faizandurrani.moe.paperback.app"></a>
+### Paperback
+
+`dev.faizandurrani.moe.paperback.app` · [Paperback-iOS/app](https://github.com/Paperback-iOS/app)
+
+- 默认 `0.8.11`（构建 `2`） · iOS 13.0+ · [发行记录](https://github.com/Paperback-iOS/app/releases/tag/v0.8.11-r2)
+- 最近匹配的预发布资产标签 `v0.6.0-b2.0.4`
+
+[回到本分类](#应用)
+
+<a name="app-com.github.pacalini.picacomic"></a>
+### PicaComic
+
+`com.github.pacalini.picaComic` · [ccbkv/PicaComic](https://github.com/ccbkv/PicaComic)
+
+- 默认 `5.1.3`（构建 `46208`） · iOS 15.1+ · [发行记录](https://github.com/ccbkv/PicaComic/releases/tag/5.1.3)
+- 兼容 `5.0.5`（构建 `46201`） · iOS 15.0+ · [发行记录](https://github.com/ccbkv/PicaComic/releases/tag/5.0.5)
+- 兼容 `4.8.2`（构建 `46182`） · iOS 13.0+ · [发行记录](https://github.com/ccbkv/PicaComic/releases/tag/4.8.2)
+
+[回到本分类](#应用)
+
+<a name="app-moye.picax"></a>
+### PicaX
+
+`moye.PicaX` · [youshen2/PicaX](https://github.com/youshen2/PicaX)
+
+- 默认 `1.4.0`（构建 `2612121`） · iOS 15.2+ · [发行记录](https://github.com/youshen2/PicaX/releases/tag/v1.4.0)
+- 兼容 `1.1.6`（构建 `2607211`） · iOS 15.0+ · [发行记录](https://github.com/youshen2/PicaX/releases/tag/v1.1.6)
+
+[回到本分类](#应用)
+
+<a name="app-com.duke486.pixez.ipad"></a>
+### PixAP
+
+`com.duke486.pixez.ipad` · [Duke486/PixAP](https://github.com/Duke486/PixAP)
+
+- 默认 `2.4.1`（构建 `573`） · iOS 26.0+ · [发行记录](https://github.com/Duke486/PixAP/releases/tag/v2.4.1)
+
+[回到本分类](#应用)
+
+<a name="app-org.eu.eslzzyl.pixiv-swiftui"></a>
+### Pixiv-SwiftUI
+
+`org.eu.eslzzyl.Pixiv-SwiftUI` · [Eslzzyl/Pixiv-SwiftUI](https://github.com/Eslzzyl/Pixiv-SwiftUI)
+
+- 默认 `0.16.3`（构建 `1`） · iOS 17.0+ · [发行记录](https://github.com/Eslzzyl/Pixiv-SwiftUI/releases/tag/v0.16.3)
+- 最近匹配的预发布资产标签 `v0.16.1`
+
+[回到本分类](#应用)
+
+<a name="app-com.suwayomi.tachidesksorayomi"></a>
+### Tsumiru
+
+`com.suwayomi.tachideskSorayomi` · [Suwayomi/Suwayomi-Tsumiru](https://github.com/Suwayomi/Suwayomi-Tsumiru)
+
+- 默认 `1.7.0`（构建 `5008`） · iOS 15.0+ · [发行记录](https://github.com/Suwayomi/Suwayomi-Tsumiru/releases/tag/v1.7.0)
+- 兼容 `1.1.5`（构建 `51`） · iOS 14.0+ · [发行记录](https://github.com/Suwayomi/Suwayomi-Tsumiru/releases/tag/v1.1.5)
+- 兼容 `0.9.2`（构建 `44`） · iOS 13.0+ · [发行记录](https://github.com/Suwayomi/Suwayomi-Tsumiru/releases/tag/v0.9.2)
+- 最近匹配的预发布资产标签 `v1.3.1`
+
+[回到本分类](#应用)
+
+<a name="app-com.github.wgh136.venera.prime"></a>
+### Venera Prime
+
+`com.github.wgh136.venera.prime` · [venera-app/venera-prime](https://github.com/venera-app/venera-prime)
+
+- 默认 `2.8.5`（构建 `285`） · iOS 14.0+ · [发行记录](https://github.com/venera-app/venera-prime/releases/tag/v2.8.5)
+
+[回到本分类](#应用)
+
+<a name="app-com.github.kiastr.venera-ssr"></a>
+### Venera-SSR
+
+`com.github.kiastr.venera-ssr` · [Kiastr/Venera-SSR](https://github.com/Kiastr/Venera-SSR)
+
+- 默认 `2.1.5`（构建 `215`） · iOS 14.0+ · [发行记录](https://github.com/Kiastr/Venera-SSR/releases/tag/v2.1.5)
+
+[回到本分类](#应用)
+
+<a name="app-com.github.cyrilpeng.veneranext"></a>
+### VeneraNext
+
+`com.github.cyrilpeng.veneranext` · [CyrilPeng/Venera-Next](https://github.com/CyrilPeng/Venera-Next)
+
+- 默认 `1.20.1`（构建 `258`） · iOS 14.0+ · [发行记录](https://github.com/CyrilPeng/Venera-Next/releases/tag/v1.20.1)
+- 最近匹配的预发布资产标签 `v1.18.4-rc.3`
+
+[回到本分类](#应用)
+
+<a name="app-io.github.kyosee.venera"></a>
+### VeneraX
+
+`io.github.kyosee.venera` · [Kyosee/VeneraX](https://github.com/Kyosee/VeneraX)
+
+- 默认 `3.0.5`（构建 `271`） · iOS 15.1+ · [发行记录](https://github.com/Kyosee/VeneraX/releases/tag/v3.0.5)
+- 兼容 `2.1.11`（构建 `227`） · iOS 14.0+ · [发行记录](https://github.com/Kyosee/VeneraX/releases/tag/v2.1.11)
+
+[回到本分类](#应用)

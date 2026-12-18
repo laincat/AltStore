@@ -276,7 +276,7 @@ UPSTREAM_APPS = [
     {
         "bundleIdentifier": 'app.local.iPadn',
         "repo": 'mengangs/ipadn',
-        "asset": lambda n: re.match('^iPadn\\-[0-9A-Za-z._+-]+\\-unsigned\\.ipa$', n) is not None,
+        "asset": lambda n: re.fullmatch(r'iPadn-[0-9A-Za-z._+-]+-lite-unsigned\.ipa', n) is not None,
         "name": 'iPadn',
         "developerName": 'mengangs',
         "subtitle": '实用工具 · 上游 mengangs',

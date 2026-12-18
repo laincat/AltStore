@@ -1,71 +1,4 @@
-# ==============================================================================
-#  SideStore 源文件 apps.json 的自动更新（GitHub Actions 版）
-#
-#  ── 为什么要有这一份 ──────────────────────────────────────────────────────
-#  原方案把自动更新放在 cnb.cool 的云原生构建里。问题是 CNB 免费额度只有
-#  160 核时/月，而且构建开始前要「预冻结」5 分钟（0.08 核时）——额度见底时
-#  所有构建直接失败。2026-09 就被 laincat/Rules 一个仓库把额度烧光了。
-#
-#  GitHub Actions 在公开仓库上**不计分钟数**，且原生直连 GitHub Release
-#  （不需要任何镜像代理），是目前最省心的执行端。
-#
-#  ── 两种用法，靠 secret 是否存在自动切换 ─────────────────────────────────
-#  1) 只更新本仓库（默认）——源地址用 GitHub 侧的直链
-#  2) 再同步回 cnb.cool（可选）——额外配 CNB_TOKEN / CNB_USER 两个 secrets，
-#     cnb.cool 那份就变成纯托管镜像，国内访问更快
-#
-#  ── 触发方式：为什么是「高频轮询」而不是「上游发版就触发」───────────────
-#  理想做法是订阅那 6 个上游仓库的 release 事件，一发版就同步。但 GitHub
-#  的 release 事件**只在事件发生的那个仓库里触发工作流**，跨仓库收不到 ——
-#  除非上游主动往我们的 API 打 repository_dispatch，而给别人的仓库配 webhook
-#  是我们做不到的（得有那个仓库的管理权限）。
-#
-#  所以实际可行的是**短间隔轮询**。官方约束（docs.github.com“Events that
-#  trigger workflows”）：
-#    · 定时任务最短间隔是 **5 分钟**
-#    · 负载高时会延迟，甚至**丢弃排队中的任务**；整点前后负载最高，
-#      官方建议「避开整点」→ 本文件用 7,22,37,52 就是刻意错开整点
-#    · 定时任务只在**默认分支**上生效
-#
-#  ⚠️ 2026-12-07 实测：整点避开也不够 —— 11:26 之后连续 6 小时没有任何 schedule
-#  运行被启动（job 卡在 queued、jobs 为空，API 连取消都拒绝）。所以本文件改成
-#  每小时**三个**错开的槽位（:07 / :27 / :47）：一份排队被吞掉，下一份 20 分钟后
-#  还有机会。三个槽位共用同一个 concurrency 组，不会互相打断已在写产物的那轮。
-#
-#  ⚠️ 2026-12-08 复核：三个槽位也大半被丢 —— 24 小时里只启动 4 次，最长空档 14.4
-#  小时。真正每 5 分钟拉一轮的是 watch/ 里的 Worker，cron 只能算抽奖；Worker 停摆时
-#  靠本文件末尾的「源新鲜度自检」把源陈旧这件事写进 job summary。详见 docs/automation.md。
-#
-#  本任务单次实测仅 **12 秒**（生成 5s + 提交 2s + 固定开销 5s），且公开仓库
-#  的 Actions 分钟数免费不限量 → 每小时三槽约 72 轮/天、总计约 15 分钟/天，
-#  成本可忽略。轮询还有个好处：**偶尔被丢弃一轮完全无所谓**，下一轮会补上。
-#
-#  ── 配额/成本 ────────────────────────────────────────────────────────────
-#  公开仓库的 Actions 分钟数免费且不限量。
-#  每小时三槽 + Worker 的 dispatch + 手动触发，对 GitHub 侧无任何成本。
-#
-#  ⚠️ 实测补充（2026-09-16）：cron 是 best-effort，而且「越密越丢」
-#  拿三个仍在活跃使用 cron 的公开仓库做的对照：
-#    · DIYgod/RSSHub         每天 1 次   → 连续 10 天 100%，迟到 +5~6 分
-#    · home-assistant/core   每小时      → 基本不漏，但迟到 +11~15 分
-#    · NixOS/nixpkgs         每 10 分钟  → 193 分钟里只跑了 10 次（应约 19 次），约 53%
-#  结论：**密 cron 不是「更快」，是「更多次抽奖」。** 丢槽不累积（下一槽会补上），
-#  所以轮询场景下反而该跑密一点 —— 前提是单次任务足够轻（本任务实测约 12 秒）。
-#
-#  ⚠️ 另一个坑：**新建的工作流，cron 要先「注册」**。GitHub 需要 15 分钟到
-#  1 小时以上才会认领一个新的 schedule；在第一次 schedule 运行真正发生之前，
-#  Actions 页面上只显示 "This workflow has a workflow_dispatch event trigger"，
-#  看起来就像 schedule 根本没被解析。所以刚上线时「一个定时都没跑」是正常的，
-#  别急着改配置。判断方法（**别盯 UI** —— Actions 页面正文是客户端渲染的，
-#  curl 到的 HTML 里没有那句话）：
-#    curl -s -H "Authorization: Bearer $TOKEN" \
-#      "https://api.github.com/repos/laincat/AltStore/actions/runs?event=schedule"
-#  返回 total_count = 0 就是还没被认领过。
-#
-#  ── 想做到「秒级」怎么办 ─────────────────────────────────────────────────
-#  见下面 repository_dispatch 那段的注释。
-# ==============================================================================
-
+# 调度、发布和故障处理见 docs/maintenance/automation.md。
 name: 更新 SideStore 源
 
 on:
@@ -79,19 +12,17 @@ on:
   # 手动触发（改了脚本或想立刻刷新时用）
   workflow_dispatch:
 
-  # 给外部事件源留的入口：任何拿到本仓库 token 的服务都可以 POST
-  #   https://api.github.com/repos/laincat/AltStore/dispatches
-  #   {"event_type":"upstream-release"}
-  # 打过来立刻跑一轮，不受定时槽位间隔限制（想做真正的「发版即同步」时，
-  # 可以用 Cloudflare Workers 的 1 分钟定时之类，去轮询上游 release 再打这个接口）。
+  # Worker 与维护者用同一个派发事件。
   repository_dispatch:
     types: [upstream-release]
 
-  # 只有"会改变生成结果"的改动才触发，避免改 README 也跑一轮
+  # GITHUB_TOKEN 的自动提交不会触发下一次运行。
   push:
     branches: [main]
     paths:
       - "tools/**"
+      - "README.md"
+      - "docs/**"
       - ".github/workflows/update-source.yml"
 
 # 要把生成结果提交回本仓库，必须有写权限
@@ -153,20 +84,10 @@ jobs:
           python tools/split_sources.py --list-files > "$manifest"
           mapfile -t files < "$manifest"
           [[ ${#files[@]} -gt 1 && ${files[0]} == apps.json ]]
-          # 清除本轮应生成的分类文件，避免误用 checkout 里的旧副本。
-          for source in "${files[@]:1}"; do
-            [[ $source =~ ^apps-[a-z0-9_-]+\.json$ ]]
-            rm -f -- "$source"
-          done
           python tools/split_sources.py
 
-      - name: 更新 README 应用清单与更新记录
-        run: |
-          set -e
-          # 表格按 apps.json 重新生成；有版本变化时把本轮变化追加到 docs/Changelog.md。
-          # 预发布复核表同样按 cache/releases.json 重新生成。
-          # 没有变化时这两个文件不会改动，不会产生空提交。
-          python tools/render_docs.py
+      - name: 更新应用目录与更新记录
+        run: python tools/render_docs.py --manifest "$RUNNER_TEMP/catalog-docs.txt"
 
       - name: 核对三个客户端的解析结果
         run: |
@@ -197,18 +118,12 @@ jobs:
           fi
 
           mapfile -t files < "$RUNNER_TEMP/catalog-files.txt"
-          git add -- "${files[@]}" cache/*.json README.md docs/Changelog.md docs/nightly.md
+          mapfile -t docs < "$RUNNER_TEMP/catalog-docs.txt"
+          [[ ${#docs[@]} -gt 0 ]]
+          git add -- "${files[@]}" "${docs[@]}" cache/releases.json cache/probes.json cache/icons.json
           if git diff --cached --quiet; then
-            # 显式记一行「源有多陈旧」：本轮生成结果与上次发布一致时，唯一还能
-            # 说明健康度的就是时间。2026-12-07 那次事故里，源一直停在 19:10 的
-            # 状态，日志里却只有一句「上游无新版本」，看不出有更新没进源。
             age=$(( ( $(date -u +%s) - $(git log -1 --format=%ct -- apps.json) ) / 60 ))
             echo "apps.json 本次未变；源最后更新于 ${age} 分钟前"
-            # 陈旧告警只留末尾那个「源新鲜度自检」一条（唯一权威点）：同一条件打两条
-            # warning 会互相稀释，warn 多了人就麻木了。这里只留普通日志。
-            if [ "$age" -ge 90 ]; then
-              echo "本轮未变，source 已陈旧 ${age} 分钟 —— 告警见末尾「源新鲜度自检」"
-            fi
             echo "stale_minutes=$age" >> "$GITHUB_OUTPUT"
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
@@ -223,84 +138,7 @@ jobs:
         if: steps.commit.outputs.skipped != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -e
-          TAG="latest"
-
-          # ── 为什么是「固定 tag + 滚动覆盖」，而不是「一次内容一个 tag」──────
-          # 本流水线每小时最多跑三轮。若每轮都建 tag/release，就是一天 72 个、
-          # 一周 672 个 —— 另一个仓库踩过同款坑：tag 用构建时间戳，一次清掉
-          # 1409 个。这里 tag 名永远叫 latest，只覆盖它下面的 asset，于是：
-          #   · URL 永久稳定：/releases/download/latest/apps.json
-          #   · tag / release 数量恒定为 1，不随时间膨胀
-          # ─────────────────────────────────────────────────────────────
-
-          exists=false
-          if gh release view "$TAG" >/dev/null 2>&1; then exists=true; fi
-
-          # 比对每份订阅的附件哈希，补发缺失的附件。
-          # 这里踩过一个坑（2026-09-18 实测）：push 触发的运行里，apps.json 本身
-          # 就已经是新内容，「提交到本仓库」那步自然报 changed=false —— 于是这里
-          # 直接跳过，结果 raw 与 cnb.cool 两份都更新了，唯独 Release 附件停在旧
-          # 版本上，而且这一步还显示 success，从状态里完全看不出来。
-          # 改成 sha256 比对后就没这个问题：不管变化来自本轮的自动提交，还是来自
-          # 触发这次运行的 push 本身，都能正确识别。
-          # 拿不到 digest 时 have 为空 → 判定为「需要上传」，失败方向是安全的。
-          #
-          # 首次（release 还不存在）即使内容一致也要建一次，否则用户会以为没生效。
-          mapfile -t files < "$RUNNER_TEMP/catalog-files.txt"
-          {
-            printf '固定 tag `%s` 提供总源和分类订阅：\n\n' "$TAG"
-            for file in "${files[@]:1}"; do
-              label=$(jq -r --arg file "$file" '.subtitle // $file' "$file")
-              printf -- '- [%s](https://github.com/%s/releases/download/%s/%s)\n' "$label" "$GITHUB_REPOSITORY" "$TAG" "$file"
-            done
-            printf -- '- [全部应用](https://github.com/%s/releases/download/%s/apps.json)\n' "$GITHUB_REPOSITORY" "$TAG"
-          } > /tmp/release-notes.md
-
-          sync_release_notes() {
-            current=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" --jq '.body // ""' | tr -d '\r')
-            if [ "$current" != "$(cat /tmp/release-notes.md)" ]; then
-              gh release edit "$TAG" --notes-file /tmp/release-notes.md
-            fi
-          }
-          changed=()
-          if [ "$exists" = "true" ]; then
-            assets=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" --jq '.assets')
-            for file in "${files[@]}"; do
-              want=$(sha256sum "$file" | awk '{print $1}')
-              have=$(jq -r --arg name "$file" '.[] | select(.name == $name) | .digest // ""' <<< "$assets")
-              if [ "$have" != "sha256:$want" ]; then changed+=("$file"); fi
-            done
-            if [ "${#changed[@]}" -eq 0 ]; then
-              sync_release_notes
-              echo "附件与当前源文件一致，跳过上传"
-              echo "url=https://github.com/${GITHUB_REPOSITORY}/releases/tag/$TAG" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-          fi
-
-          # ⚠️ 用 git rev-parse HEAD，不要用 $GITHUB_SHA：
-          #    schedule 触发时 GITHUB_SHA 是「触发那一刻」的提交，而上面刚产生
-          #    了新提交（自动更新），两者不是同一个。用错会让 tag 指向旧树。
-          SHA=$(git rev-parse HEAD)
-          git tag -f "$TAG" "$SHA"
-          # tag push 不会触发本工作流（触发器限定了 branches: [main]，tag 不匹配）
-          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push -f origin "refs/tags/$TAG"
-
-          if [ "$exists" = "true" ]; then
-            gh release upload "$TAG" "${changed[@]}" --clobber
-            sync_release_notes
-            echo "已滚动更新：${changed[*]}（tag ${TAG} -> ${SHA:0:7}）"
-          else
-            gh release create "$TAG" "${files[@]}" \
-              --title "最新源文件（滚动更新）" \
-              --notes-file /tmp/release-notes.md \
-              --latest
-            echo "已创建 release：$TAG"
-          fi
-
-          echo "url=https://github.com/${GITHUB_REPOSITORY}/releases/tag/$TAG" >> "$GITHUB_OUTPUT"
+        run: python tools/publish_github_release.py
 
       - name: 同步到 cnb.cool（没配 secret 就跳过）
         if: steps.commit.outputs.skipped != 'true'
@@ -308,9 +146,9 @@ jobs:
           CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
           CNB_USER: ${{ secrets.CNB_USER }}
         run: |
-          set -e
+          set -euo pipefail
 
-          if [ -z "$CNB_TOKEN" ]; then echo "CNB mirror not configured"; exit 0; fi
+          if [ -z "${CNB_TOKEN:-}" ]; then echo "CNB mirror not configured"; exit 0; fi
 
           # 凭据只在这条命令里临时注入：不写进 .git/config，不落盘。
           # 前面那个空的 -c credential.helper= 用来清掉系统级 helper。
@@ -326,11 +164,7 @@ jobs:
               clone -q "https://cnb.cool/${CNB_REPO}.git" /tmp/cnb-mirror
 
           mapfile -t files < "$RUNNER_TEMP/catalog-files.txt"
-          cp -- "${files[@]}" /tmp/cnb-mirror/
-          mkdir -p /tmp/cnb-mirror/cache /tmp/cnb-mirror/tools
-          cp cache/*.json  /tmp/cnb-mirror/cache/
-          cp tools/*.py    /tmp/cnb-mirror/tools/
-          cp README.md     /tmp/cnb-mirror/README.md
+          git archive HEAD -- "${files[@]}" README.md docs tools cache | tar -xf - -C /tmp/cnb-mirror
 
           cd /tmp/cnb-mirror
           git config user.name  "github-actions[bot]"
@@ -359,11 +193,7 @@ jobs:
           mapfile -t files < "$RUNNER_TEMP/catalog-files.txt"
           python tools/publish_cnb_release.py --files "${files[@]}" --tag latest --ttl 0
 
-      # 只看「上游有没有新版」是看不出停摆的：cron 是抽奖（2026-12-08 实测 24 小时
-      # 只跑出 4 次 schedule，最长空档 14.4 小时），真正每 5 分钟推一轮的是 Worker，
-      # 而 Worker 是单一依赖 —— 它停摆时没有任何步骤会报错，只会留下一片绿色的旧源。
-      # 所以任何触发走到这里都量一次 apps.json 的实际年龄：源旧了就说出来，
-      # 不用等到有人怀疑某个应用为什么还没更新。只告警，不失败（上游确实可能没新版）。
+      # 用提交时间记录订阅年龄，供维护者判断调度是否异常。
       - name: 源新鲜度自检
         if: always()
         run: |

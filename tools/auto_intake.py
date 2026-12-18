@@ -12,7 +12,7 @@
   `待补充信息`，issue 保持 open，工作树一个字节都不动。
 * **门禁不看结果、只看退出码**：build_source --refresh → verify_source →
   split_sources → render_docs → 总源和各分类源分别跑 simulate_client → 单测 →
-  compileall → git diff --check。任何一步非 0 就 `git checkout -- .` 回滚，
+  compileall → git diff --check。任何一步非 0 就回滚生成的文件，
   评论失败摘要（凭据已抹掉），打 `自动收录失败`，issue 保持 open。
 * **不重复收录**：仓库和 Bundle ID 均相同时回复订阅链接；跨仓库的 Bundle ID 冲突交由人工处理。
 * 只用标准库；`--dry-run` 可以完全离线地看它会生成什么。
@@ -32,6 +32,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -40,7 +41,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from build_source import repo_of
-from split_sources import SOURCE_FILES, source_group
+from render_docs import history_stamp
+from split_sources import GROUPS, SOURCE_FILES, source_group
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -53,7 +55,7 @@ LABELS = {
     LABEL_REQUEST: ("0E8A16", "自动收录的触发门禁，维护者手动加上"),
     LABEL_NEEDS: ("FBCA04", "自动收录缺少必要信息，补齐后重新加 收录请求"),
     LABEL_DONE: ("1D76DB", "自动收录已合并进目录"),
-    LABEL_FAILED: ("B60205", "自动收录门禁失败，已回滚，可重试"),
+    LABEL_FAILED: ("B60205", "自动收录未完成，可重试"),
 }
 
 SUBSCRIPTIONS = {name: f"https://github.com/laincat/AltStore/releases/download/latest/{name}"
@@ -479,13 +481,17 @@ def insert_entry(root: Path, block: str) -> bool:
 
 
 # ---------------------------------------------------------------- 门禁
-def gates(root: Path) -> list:
+def gates(root: Path, manifest: Path | None = None, stamp: str | None = None) -> list:
     py = sys.executable
+    stamp = stamp or history_stamp()
+    render = [py, "tools/render_docs.py", "--date", stamp]
+    if manifest is not None:
+        render.extend(["--manifest", str(manifest)])
     steps = [
         ("build_source --refresh", [py, "tools/build_source.py", "--refresh"]),
         ("verify_source --min-apps auto", [py, "tools/verify_source.py", "--min-apps", "auto"]),
         ("split_sources", [py, "tools/split_sources.py"]),
-        ("render_docs", [py, "tools/render_docs.py"]),
+        ("render_docs", render),
     ]
     for source in SUBSCRIPTIONS:
         steps.append(("simulate_client %s" % source,
@@ -494,15 +500,25 @@ def gates(root: Path) -> list:
         ("unittest tests", [py, "-m", "unittest", "discover", "-s", "tests"]),
         ("unittest .github/scripts", [py, "-m", "unittest", "discover", "-s", ".github/scripts"]),
         ("compileall", [py, "-m", "compileall", "-q", "tools", "tests", ".github/scripts"]),
-        ("git diff --check", ["git", "diff", "--check"]),
+        ("git diff --check", ["git", "diff", "--check", "--", *attempt_paths(stamp)]),
     ]
     return steps
 
 
-def run_gates(root: Path, log=None, *, req: Request | None = None) -> tuple:
+def run_gates(root: Path, *, req: Request | None = None, doc_outputs: list | None = None,
+              stamp: str | None = None) -> tuple:
     """跑完整门禁；返回 (是否全绿, 失败步骤名, 输出)。"""
+    with tempfile.TemporaryDirectory() as directory:
+        manifest = Path(directory) / "generated-docs.txt"
+        result = run_steps(root, gates(root, manifest, stamp), req)
+        if doc_outputs is not None and manifest.exists():
+            doc_outputs.extend(manifest.read_text(encoding="utf-8").splitlines())
+        return result
+
+
+def run_steps(root, steps, req):
     chunks = []
-    for label, argv in gates(root):
+    for label, argv in steps:
         print("  → %s" % label)
         started = time.time()
         try:
@@ -530,35 +546,44 @@ def git(root: Path, *args: str, check: bool = False) -> subprocess.CompletedProc
                           check=check)
 
 
-def untracked(root: Path) -> set:
-    done = git(root, "ls-files", "--others", "--exclude-standard")
-    return {line for line in done.stdout.splitlines() if line}
-
-
-def rollback(root: Path, before_untracked: set) -> None:
-    """恢复被门禁改动的文件，只删本轮新出现的生成物。"""
-    git(root, "checkout", "--", ".")
-    for name in sorted(untracked(root) - before_untracked):
-        if (name.startswith(("apps", "docs/", "cache/", "README"))
-                or name.endswith(".pyc") or "__pycache__" in name):
-            target = root / name
-            if target.is_file():
-                target.unlink()
-
-
-# 只提交这几条流水线产物与配置，别的未跟踪文件一律不碰
+# 回滚和提交都使用具体产物路径，目录里可以有用户自己的文件。
 TRACKED_OUTPUTS = (
-    *SUBSCRIPTIONS, "README.md",
-    "docs/Changelog.md", "docs/nightly.md",
-    "tools/apps_upstream.py",
-    "cache/releases.json", "cache/probes.json", "cache/icons.json",
+    *SUBSCRIPTIONS, "README.md", "docs/apps/README.md", *(f"docs/apps/{key}.md" for key in GROUPS),
+    "tools/apps_upstream.py", "cache/releases.json", "cache/probes.json", "cache/icons.json",
 )
 
 
-def commit(root: Path, req: Request, issue: int) -> str:
-    git(root, "add", "--", *TRACKED_OUTPUTS)
-    git(root, "config", "user.name", "github-actions[bot]")
-    git(root, "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+def output_paths(doc_outputs):
+    return tuple(dict.fromkeys((*TRACKED_OUTPUTS, *doc_outputs)))
+
+
+def attempt_paths(stamp: str) -> tuple[str, ...]:
+    return (*TRACKED_OUTPUTS, "docs/history/README.md", f"docs/history/{stamp[:7]}.md",
+            *(f"{name}.tmp" for name in SUBSCRIPTIONS))
+
+
+def conflicting_outputs(root: Path, paths: tuple[str, ...]) -> str:
+    return git(root, "status", "--porcelain=v1", "--no-renames", "--untracked-files=all",
+               "--ignored=matching", "--", *paths, check=True).stdout.rstrip()
+
+
+def rollback(root: Path, outputs: tuple[str, ...]) -> None:
+    """恢复本轮开始前已确认干净的路径，也清理未完成的生成物。"""
+    tracked = git(root, "ls-tree", "-r", "--name-only", "HEAD", "--", *outputs, check=True).stdout.splitlines()
+    if tracked:
+        git(root, "restore", "--source=HEAD", "--staged", "--worktree", "--", *tracked, check=True)
+    for name in sorted(set(outputs) - set(tracked)):
+        target = root / name
+        if target.is_file():
+            git(root, "rm", "--cached", "--ignore-unmatch", "--", name, check=True)
+            target.unlink()
+
+
+def commit(root: Path, req: Request, issue: int, doc_outputs=()) -> str:
+    outputs = output_paths(doc_outputs)
+    staged = git(root, "add", "--", *outputs)
+    if staged.returncode:
+        raise ValueError("git add 失败：%s" % staged.stderr.strip())
     message = [
         "Add %s to the catalog" % req.name,
         "",
@@ -567,12 +592,14 @@ def commit(root: Path, req: Request, issue: int) -> str:
         "Refs #%d" % issue if issue else "",
     ]
     text = "\n".join(line for line in message if line is not None).rstrip() + "\n"
-    if git(root, "diff", "--cached", "--quiet").returncode == 0:
+    if git(root, "diff", "--cached", "--quiet", "--", *outputs).returncode == 0:
         print("工作树没有可提交的改动（条目已存在），沿用当前提交")
         return git(root, "rev-parse", "HEAD").stdout.strip()
-    done = git(root, "commit", "-m", text)
+    done = git(root, "-c", "user.name=github-actions[bot]",
+               "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
+               "commit", "--only", "-m", text, "--", *outputs)
     if done.returncode != 0:
-        raise SystemExit("git commit 失败：%s" % done.stderr.strip())
+        raise ValueError("git commit 失败：%s" % done.stderr.strip())
     return git(root, "rev-parse", "HEAD").stdout.strip()
 
 
@@ -756,7 +783,7 @@ def missing_comment(req: Request) -> str:
 
 def failure_comment(step: str, output: str, secrets=()) -> str:
     return "\n".join([
-        "### 自动收录失败，工作树已回滚",
+        "### 自动收录未完成",
         "",
         "门禁步骤 `%s` 没有通过，本次没有写入任何内容，`main` 也没被改动。" % step,
         "",
@@ -999,39 +1026,62 @@ def run(issue_number, body, *, root=ROOT, dry_run=False, do_push=False, api=None
             print("  ✓ 关键字段与 asset 行为一致")
         return 0
 
-    before = untracked(root)
-    _, changes = plan_and_apply(req, root, issue_number, dry_run=False)
-    print("已写入：%s" % "、".join(changes or ["（无文件变化，可能条目已存在）"]))
+    # Pin the month for the collision check, renderer and any retry across midnight.
+    stamp = history_stamp()
+    paths = attempt_paths(stamp)
 
-    ok, step, output = run_gates(root, req=req)
-    if not ok:
-        rollback(root, before)
-        print("门禁失败：%s，已回滚" % step)
+    def fail(step, output):
+        print("收录停止：%s" % step)
         print(tail(output, 1200))
         if notify:
             notify.comment(issue_number, failure_comment(step, output, secrets))
             notify.add_labels(issue_number, [LABEL_FAILED])
+
+    def attempt():
+        conflicts = conflicting_outputs(root, paths)
+        if conflicts:
+            fail("产物路径有现有改动，已保留", conflicts)
+            return None
+        _, changes = plan_and_apply(req, root, issue_number, dry_run=False)
+        print("已写入：%s" % "、".join(changes or ["（无文件变化，可能条目已存在）"]))
+        doc_outputs = []
+        ok, step, output = run_gates(root, req=req, doc_outputs=doc_outputs, stamp=stamp)
+        if ok:
+            try:
+                if set(doc_outputs) - set(paths):
+                    raise ValueError("文档清单包含本轮未检查的路径")
+                return commit(root, req, issue_number, doc_outputs)
+            except ValueError as exc:
+                step, output = "提交收录产物", str(exc)
+        rollback(root, paths)
+        fail(f"{step}，已回滚本轮产物", output)
+        return None
+
+    sha = attempt()
+    if sha is None:
         return 1
 
-    sha = commit(root, req, issue_number)
     print("已提交 %s" % sha[:7])
 
     if do_push:
         pushed, message = push(root)
         if not pushed:
             print("推送被拒，按远端 main 重新生成一次：%s" % message.splitlines()[-1:])
-            git(root, "fetch", "--quiet", "origin", "main")
-            git(root, "reset", "--hard", "--quiet", "origin/main")
-            before = untracked(root)
-            plan_and_apply(req, root, issue_number, dry_run=False)
-            ok, step, output = run_gates(root, req=req)
-            if not ok:
-                rollback(root, before)
+            conflicts = conflicting_outputs(root, paths)
+            if conflicts:
+                fail("重试前发现产物路径有现有改动，已保留", conflicts)
+                return 1
+            fetched = git(root, "fetch", "--quiet", "origin", "main")
+            checkout = fetched if fetched.returncode else git(root, "switch", "--detach", "--quiet", "origin/main")
+            if checkout.returncode:
+                print("无法安全检出远端 main：%s" % checkout.stderr.strip())
                 if notify:
-                    notify.comment(issue_number, failure_comment(step, output, secrets))
+                    notify.comment(issue_number, failure_comment("检出远端 main", checkout.stderr, secrets))
                     notify.add_labels(issue_number, [LABEL_FAILED])
                 return 1
-            sha = commit(root, req, issue_number)
+            sha = attempt()
+            if sha is None:
+                return 1
             pushed, message = push(root)
         if not pushed:
             print("第二次推送仍失败：%s" % message)
