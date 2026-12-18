@@ -1269,7 +1269,7 @@ UPSTREAM_APPS = [
         "category": 'entertainment',
         "sourceGroup": 'social',
         "tintColor": '#4963BD',
-        "iconURL": 'https://github.com/BandarHL.png',
+        "iconURL": 'https://github.com/NeoFreeBird.png?size=460',
         "description": 'NeoFreeBird 团队维护的 X 修改版，带界面调整与媒体功能；登录第三方修改包存在账号和隐私风险。跟踪上游 X 外观的 v7 分支；与官方 X 和其他同标识改包互相覆盖。\n\n上游项目：https://github.com/NeoFreeBird/app',
     },
     {

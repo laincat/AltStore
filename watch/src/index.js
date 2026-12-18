@@ -127,6 +127,17 @@ const RELEASE_FIELDS = `tagName isDraft publishedAt releaseAssets(first: 50) {
   nodes { id name size digest createdAt downloadUrl }
 }`;
 const ALTSTORE_FEED = "https://apps.altstore.io/";
+const DELTA_FEED_KEY = `${ALTSTORE_FEED}#delta`;
+const OFFICIAL_APPS = new Map([
+  ["com.rileytestut.AltStore", {
+    origin: ALTSTORE_FEED,
+    asset: /^https:\/\/cdn\.altstore\.io\/file\/altstore\/apps\/altstore\/\d+(?:_\d+){1,2}\.ipa$/,
+  }],
+  ["com.rileytestut.Delta", {
+    origin: DELTA_FEED_KEY,
+    asset: /^https:\/\/cdn\.altstore\.io\/file\/altstore\/apps\/delta\/\d+(?:_\d+){1,2}\.ipa$/,
+  }],
+]);
 const ONE_FEED = "https://yu9191.pages.dev/altsource.json";
 const AVPLAY = "https://javrocket.top";
 
@@ -136,13 +147,13 @@ function ipaAsset(repo, asset) {
   return /\.ipa$/i.test(asset.name) && !/(?:^|[-_.+])(?:tvos|appletv|simulator|macos)(?:[-_.+]|$)/i.test(asset.name);
 }
 
-async function batchReleases(repos, known, env) {
+async function batchReleases(repos, heads, env) {
   const fields = repos.map((repo, index) => {
     const [owner, name] = repo.split("/");
     const tag = repo.toLowerCase() === "xanerix/guoapp" ? "app-pre-release" : "nightly";
-    const publishedTag = known.get(repo)?.[0]?.releaseTag;
-    const head = publishedTag && publishedTag !== tag
-      ? `head: release(tagName: ${JSON.stringify(publishedTag)}) { ${RELEASE_FIELDS} }` : "";
+    const publishedTags = [...(heads.get(repo) || [])].filter(publishedTag => publishedTag !== tag);
+    const head = publishedTags.map((publishedTag, index) =>
+      `head${index}: release(tagName: ${JSON.stringify(publishedTag)}) { ${RELEASE_FIELDS} }`).join(" ");
     return `r${index}: repository(owner: ${JSON.stringify(owner)}, name: ${JSON.stringify(name)})` +
       ` { releases(first: 12, orderBy: {field: CREATED_AT, direction: DESC}) { nodes { ${RELEASE_FIELDS} } }
           rolling: release(tagName: ${JSON.stringify(tag)}) { ${RELEASE_FIELDS} } ${head} }`;
@@ -158,8 +169,10 @@ async function batchReleases(repos, known, env) {
   repos.forEach((repo, index) => {
     const alias = `r${index}`;
     const node = response.data[alias];
-    if (!node || errors.some(error => error.path[0] === alias)) return;
-    const releases = [...(node.releases?.nodes || []), node.rolling, node.head].filter(r => r && !r.isDraft);
+    if (!node || errors.some(error => error.path[0] === alias &&
+        (error.path.length === 1 || error.path[1] === "releases"))) return;
+    const headReleases = Object.entries(node).filter(([key]) => /^head\d+$/.test(key)).map(([, release]) => release);
+    const releases = [...(node.releases?.nodes || []), node.rolling, ...headReleases].filter(r => r && !r.isDraft);
     out[repo] = releases.flatMap(release => (release.releaseAssets?.nodes || [])
       .filter(asset => ipaAsset(repo, asset)).map(asset => ({
         key: asset.digest || `${asset.id || `${release.tagName}/${asset.name}`}|${asset.size || ""}`,
@@ -173,6 +186,21 @@ const normalizedUrl = (url) => {
   try { return decodeURI(url || ""); } catch { return url; }
 };
 
+function deltaAssetVersion(url) {
+  return /\/(\d+(?:_\d+){1,2})\.ipa$/.exec(url)?.[1].replaceAll("_", ".");
+}
+
+function olderVersion(candidate, current) {
+  if (!candidate || !current || !/^\d+(?:\.\d+){1,2}$/.test(current)) return false;
+  const candidateParts = candidate.split(".").map(Number);
+  const currentParts = current.split(".").map(Number);
+  for (let i = 0; i < 3; i += 1) {
+    const difference = (candidateParts[i] ?? 0) - (currentParts[i] ?? 0);
+    if (difference) return difference < 0;
+  }
+  return false;
+}
+
 async function externalCandidates(catalog, env) {
   const out = {};
   if (catalog.has(ONE_FEED)) {
@@ -182,12 +210,20 @@ async function externalCandidates(catalog, env) {
       .filter(v => /^https:\/\/yu9191\.pages\.dev\/releases\/\d+\.\d+\.\d+-\d+\/One-unsigned\.ipa$/.test(v.downloadURL))
       .map(v => ({ key: v.sha256 ? `sha256:${v.sha256}` : v.downloadURL, url: v.downloadURL, time: v.date }));
   }
-  if (catalog.has(ALTSTORE_FEED)) {
+  const official = [...OFFICIAL_APPS].filter(([, app]) => catalog.has(app.origin));
+  if (official.length) {
     const feed = await optional(ALTSTORE_FEED, env);
-    const app = feed?.apps?.find(a => a.bundleIdentifier === "com.rileytestut.AltStore");
-    if (app) out[ALTSTORE_FEED] = (app.versions || [])
-      .filter(v => /^https:\/\/cdn.altstore.io\/file\/altstore\/apps\/altstore\/\d+(?:_\d+){1,2}\.ipa$/.test(v.downloadURL))
-      .map(v => ({ key: v.sha256 ? `sha256:${v.sha256}` : v.downloadURL, url: v.downloadURL, time: v.date }));
+    for (const [bundleIdentifier, { origin, asset }] of official) {
+      const app = feed?.apps?.find(entry => entry.bundleIdentifier === bundleIdentifier);
+      if (!app) continue;
+      const [current] = catalog.get(origin);
+      const deltaVersion = origin === DELTA_FEED_KEY && (current.version || deltaAssetVersion(current.downloadURL));
+      out[origin] = (app.versions || [])
+        .filter(version => asset.test(version.downloadURL) &&
+          (!deltaVersion || !olderVersion(deltaAssetVersion(version.downloadURL), deltaVersion)))
+        .map(version => ({ key: version.sha256 ? `sha256:${version.sha256}` : version.downloadURL,
+          url: version.downloadURL, time: version.date }));
+    }
   }
   if (catalog.has(AVPLAY)) {
     try {
@@ -211,10 +247,17 @@ async function externalCandidates(catalog, env) {
 async function catalogSignature(target, env, previous) {
   const catalog = await json(target.catalog, env);
   const known = new Map();
+  const heads = new Map();
   for (const app of catalog.apps || []) {
-    for (const version of publishedVersions(app)) {
-      const origin = app.bundleIdentifier === "com.rileytestut.AltStore" ? ALTSTORE_FEED :
-        repoOf(version) || ([ONE_FEED, AVPLAY].includes(version.source) ? version.source : null);
+    const versions = publishedVersions(app);
+    for (const version of versions) {
+      const repo = repoOf(version);
+      const origin = OFFICIAL_APPS.get(app.bundleIdentifier)?.origin || repo ||
+        ([ONE_FEED, AVPLAY].includes(version.source) ? version.source : null);
+      if (origin === repo && version === versions[0] && version.releaseTag) {
+        if (!heads.has(repo)) heads.set(repo, new Set());
+        heads.get(repo).add(version.releaseTag);
+      }
       if (!origin) continue;
       if (!known.has(origin)) known.set(origin, []);
       known.get(origin).push(version);
@@ -223,7 +266,7 @@ async function catalogSignature(target, env, previous) {
   const repos = [...known.keys()].filter(key => !key.startsWith("https://"));
   const upstream = await externalCandidates(known, env);
   for (let index = 0; index < repos.length; index += BATCH) {
-    Object.assign(upstream, await batchReleases(repos.slice(index, index + BATCH), known, env));
+    Object.assign(upstream, await batchReleases(repos.slice(index, index + BATCH), heads, env));
   }
   const state = Object.fromEntries([...known.keys()].map(origin => [origin, previous?.[origin]]));
   const pending = [];
@@ -233,7 +276,12 @@ async function catalogSignature(target, env, previous) {
     const urls = new Set(incumbent.map(v => normalizedUrl(v.downloadURL)));
     const digests = new Map(incumbent.filter(v => v.assetDigest).map(v => [v.assetDigest, normalizedUrl(v.downloadURL)]));
     const tags = new Set(incumbent.map(v => v.releaseTag));
-    const latestTime = Math.max(0, ...incumbent.map(v => parseTime(v.assetUploadedAt || v.publishedAt || v.date) || 0));
+    const latestByTag = new Map();
+    for (const version of incumbent) {
+      const time = parseTime(version.assetUploadedAt || version.publishedAt || version.date) || 0;
+      latestByTag.set(version.releaseTag, Math.max(time, latestByTag.get(version.releaseTag) || 0));
+    }
+    const latestTime = Math.max(0, ...latestByTag.values());
     const seen = Array.isArray(previous?.[origin]) ? previous[origin] : [];
     const candidates = new Map();
     for (const asset of assets) {
@@ -254,8 +302,10 @@ async function catalogSignature(target, env, previous) {
       if (seen.includes(asset.key)) continue;
       const sameUrl = urls.has(normalizedUrl(asset.url));
       const stamp = parseTime(asset.time);
-      if (sameUrl && !seen.length && (!stamp || stamp <= latestTime)) continue;
-      if (!seen.length && !sameUrl && stamp && stamp <= latestTime) continue;
+      if (origin === DELTA_FEED_KEY && !sameUrl && (!stamp || stamp <= latestTime)) continue;
+      const incumbentTime = latestByTag.get(asset.tag) ?? latestTime;
+      if (sameUrl && !seen.length && (!stamp || stamp <= incumbentTime)) continue;
+      if (!seen.length && !sameUrl && stamp && stamp <= incumbentTime) continue;
       if (!asset.url && tags.has(asset.tag) && !seen.length) continue;
       pending.push(`${origin} ${asset.tag || "asset"}`);
     }
