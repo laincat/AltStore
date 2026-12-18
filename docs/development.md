@@ -4,15 +4,15 @@
 
 ```
 apps.json                                    # 总源
-apps-acg.json / apps-games.json / apps-other.json  # 三个分类订阅
+apps-{acg,games,other,video,music,social}.json  # 浏览分类订阅
 .github/workflows/update-source.yml          # 定时更新流水线
 .github/workflows/auto-intake.yml            # 收录请求 issue 自动收录
 .github/ISSUE_TEMPLATE/app-request.yml       # 收录请求表单（不带 label，label 由维护者加）
 .github/dependabot.yml                       # 只盯 github-actions 的版本（本仓库没有别的依赖）
 tools/build_source.py                        # 生成脚本（抓 GitHub Release + 探测 IPA 元数据）
-tools/split_sources.py                       # 从总源生成三个分类订阅
+tools/split_sources.py                       # 从总源生成分类订阅
 tools/verify_source.py                       # 结构校验，提交前的守门人
-tools/simulate_client.py                     # 模拟两个客户端的解析，回答「改完到底看不看得见」
+tools/simulate_client.py                     # 模拟 SideStore、AltStore Classic、LiveContainer
 tools/render_docs.py                         # 按 apps.json 刷新 README 清单、追加 Changelog
 tools/auto_intake.py                         # 解析收录请求 issue、写条目、跑门禁、评论与关闭
 docs/                                        # 拆分后的说明文档
@@ -28,7 +28,8 @@ cache/icons.json                             # 图标可达性缓存
 python tools/build_source.py                 # 用缓存，联网最少
 python tools/build_source.py --refresh       # 重新抓 Release 列表
 python tools/build_source.py --reprobe       # 连 IPA 元数据也重探（一般不需要）
-python tools/build_source.py --versions 4    # 稳定版轨道最多保留 4 个排在前面的 Release，另保留兼容版
+python tools/build_source.py --versions 4    # 默认轨道保留排在前面的 4 个构建，另保留兼容版
+python tools/split_sources.py --list-files    # 列出总源和全部分类源，供验证和发布共用
 
 python tools/auto_intake.py --body-file /tmp/issue.md --dry-run --offline   # 收录请求：只看会生成什么（分类/简介必填，缺了只会提示补）
 python tools/auto_intake.py --body-file /tmp/issue.md --dry-run --force-new # 已收录的仓库也生成一遍并对照

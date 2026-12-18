@@ -1,0 +1,561 @@
+{
+  "name": "Laincat 工具箱 · 音乐",
+  "identifier": "com.acgtoolbox.source.music",
+  "iconURL": "https://github.com/laincat.png?size=512",
+  "subtitle": "音乐",
+  "description": "收录 8 款 iOS 应用，涵盖音乐播放器、客户端与曲库工具。",
+  "tintColor": "#7C5CFF",
+  "apps": [
+    {
+      "name": "KMusic",
+      "bundleIdentifier": "com.macxk.KMusic",
+      "developerName": "Mac-XK",
+      "subtitle": "影音娱乐 · 上游 Mac-XK",
+      "localizedDescription": "一款基于 SwiftUI 开发的多源音乐聚合播放器，支持 iOS/macOS 平台。\n\n上游项目：https://github.com/Mac-XK/KMusic\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/Mac-XK.png?size=460",
+      "tintColor": "#A2D142",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2.3.0",
+              "date": "2026-03-12",
+              "publishedAt": "2026-03-12T08:39:59Z",
+              "releasePublishedAt": "2026-03-12T08:39:59Z",
+              "prerelease": false,
+              "buildVersion": "22.2",
+              "buildNumber": "22.2",
+              "localizedDescription": "- 优化增加各种问题",
+              "downloadURL": "https://github.com/Mac-XK/KMusic/releases/download/%E6%AD%8C%E4%B8%80%E5%88%802.3.0/_2.3.0_22.2.ipa",
+              "size": 3836900,
+              "minOSVersion": "14.0",
+              "releaseTag": "歌一刀2.3.0",
+              "source": "https://github.com/Mac-XK/KMusic/releases/tag/歌一刀2.3.0",
+              "assetUploadedAt": "2026-03-12T08:39:53Z",
+              "assetID": "372194461",
+              "assetDigest": "sha256:f53c2363cad89ffe1b5cf64836daa6b39741bcf55ab7aadb0ed3f393ef83ad04"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "2.3.0",
+          "date": "2026-03-12",
+          "publishedAt": "2026-03-12T08:39:59Z",
+          "releasePublishedAt": "2026-03-12T08:39:59Z",
+          "prerelease": false,
+          "buildVersion": "22.2",
+          "buildNumber": "22.2",
+          "localizedDescription": "- 优化增加各种问题",
+          "downloadURL": "https://github.com/Mac-XK/KMusic/releases/download/%E6%AD%8C%E4%B8%80%E5%88%802.3.0/_2.3.0_22.2.ipa",
+          "size": 3836900,
+          "minOSVersion": "14.0",
+          "releaseTag": "歌一刀2.3.0",
+          "source": "https://github.com/Mac-XK/KMusic/releases/tag/歌一刀2.3.0",
+          "assetUploadedAt": "2026-03-12T08:39:53Z",
+          "assetID": "372194461",
+          "assetDigest": "sha256:f53c2363cad89ffe1b5cf64836daa6b39741bcf55ab7aadb0ed3f393ef83ad04"
+        }
+      ],
+      "version": "2.3.0",
+      "versionDate": "2026-03-12",
+      "versionDescription": "- 优化增加各种问题",
+      "downloadURL": "https://github.com/Mac-XK/KMusic/releases/download/%E6%AD%8C%E4%B8%80%E5%88%802.3.0/_2.3.0_22.2.ipa",
+      "size": 3836900,
+      "minOSVersion": "14.0"
+    },
+    {
+      "name": "Kumone",
+      "bundleIdentifier": "sb.moe.kumone-ios",
+      "developerName": "missuo",
+      "subtitle": "影音娱乐 · 上游 missuo",
+      "localizedDescription": "雲の音 — A native music player for macOS and iOS\n\n上游项目：https://github.com/missuo/kumone\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://raw.githubusercontent.com/missuo/kumone/main/AppIcon.icon/Assets/Background.png",
+      "tintColor": "#C253D5",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.4.2",
+              "date": "2026-12-12",
+              "publishedAt": "2026-12-12T09:20:32Z",
+              "releasePublishedAt": "2026-12-12T09:20:32Z",
+              "prerelease": false,
+              "buildVersion": "501",
+              "buildNumber": "501",
+              "localizedDescription": "Fixed\n\n- AutoMix: with smart transitions on, back-to-back tracks from the same album played in order hand over gapless instead of being crossfaded, so albums made to flow from one track into the next play as intended (#263).\n\n---\n修复\n\n- AutoMix：开着智能过渡时，同一张专辑里按顺序相邻的两首歌改为无缝衔接，不再交叉淡入，前后连成一体的专辑能按原样听完（#263）。",
+              "downloadURL": "https://github.com/missuo/kumone/releases/download/v0.4.2/Kumone-iOS-0.4.2.ipa",
+              "size": 4772249,
+              "minOSVersion": "16.0",
+              "releaseTag": "v0.4.2",
+              "source": "https://github.com/missuo/kumone/releases/tag/v0.4.2",
+              "assetUploadedAt": "2026-12-12T09:20:30Z",
+              "assetID": "869411157",
+              "assetDigest": "sha256:f2517aace3d917cc79db1446ccad63a3abef4515bedffb009e29c268a1e9b8f0"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.4.2",
+          "date": "2026-12-12",
+          "publishedAt": "2026-12-12T09:20:32Z",
+          "releasePublishedAt": "2026-12-12T09:20:32Z",
+          "prerelease": false,
+          "buildVersion": "501",
+          "buildNumber": "501",
+          "localizedDescription": "Fixed\n\n- AutoMix: with smart transitions on, back-to-back tracks from the same album played in order hand over gapless instead of being crossfaded, so albums made to flow from one track into the next play as intended (#263).\n\n---\n修复\n\n- AutoMix：开着智能过渡时，同一张专辑里按顺序相邻的两首歌改为无缝衔接，不再交叉淡入，前后连成一体的专辑能按原样听完（#263）。",
+          "downloadURL": "https://github.com/missuo/kumone/releases/download/v0.4.2/Kumone-iOS-0.4.2.ipa",
+          "size": 4772249,
+          "minOSVersion": "16.0",
+          "releaseTag": "v0.4.2",
+          "source": "https://github.com/missuo/kumone/releases/tag/v0.4.2",
+          "assetUploadedAt": "2026-12-12T09:20:30Z",
+          "assetID": "869411157",
+          "assetDigest": "sha256:f2517aace3d917cc79db1446ccad63a3abef4515bedffb009e29c268a1e9b8f0"
+        }
+      ],
+      "version": "0.4.2",
+      "versionDate": "2026-12-12",
+      "versionDescription": "Fixed\n\n- AutoMix: with smart transitions on, back-to-back tracks from the same album played in order hand over gapless instead of being crossfaded, so albums made to flow from one track into the next play as intended (#263).\n\n---\n修复\n\n- AutoMix：开着智能过渡时，同一张专辑里按顺序相邻的两首歌改为无缝衔接，不再交叉淡入，前后连成一体的专辑能按原样听完（#263）。",
+      "downloadURL": "https://github.com/missuo/kumone/releases/download/v0.4.2/Kumone-iOS-0.4.2.ipa",
+      "size": 4772249,
+      "minOSVersion": "16.0",
+      "screenshots": [
+        "https://raw.githubusercontent.com/missuo/kumone/main/docs/screenshot-daily.png",
+        "https://raw.githubusercontent.com/missuo/kumone/main/docs/screenshot-home.png",
+        "https://raw.githubusercontent.com/missuo/kumone/main/docs/screenshot-lyrics.png"
+      ],
+      "installNotes": "CarPlay 为可选功能，需 Apple 特批的 CarPlay audio entitlement，绝大多数账号拿不到；默认构建里该功能是关闭的。",
+      "installNotesSource": "https://github.com/missuo/kumone"
+    },
+    {
+      "name": "MeloX",
+      "bundleIdentifier": "moye.MeloX",
+      "developerName": "youshen2",
+      "subtitle": "影音娱乐 · 上游 youshen2",
+      "localizedDescription": "面向 iPhone、iPad、Mac 与 Apple Watch，使用原生 SwiftUI 构建的第三方网易云音乐播放器\n\n上游项目：https://github.com/youshen2/MeloX\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/youshen2.png?size=460",
+      "tintColor": "#DA7752",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2.0",
+              "date": "2026-12-12",
+              "publishedAt": "2026-12-12T07:52:42Z",
+              "releasePublishedAt": "2026-12-12T07:52:42Z",
+              "prerelease": false,
+              "buildVersion": "9110601",
+              "buildNumber": "9110601",
+              "localizedDescription": "English\n\nThis MeloX iOS + Apple Watch release was built automatically by GitHub Actions.\nMeloX Website\n\nVisit the MeloX website for project information and the latest news.\nDownloads\n\n- MeloX-iOS-unsigned.ipa: unsigned iOS package containing the Apple Watch app\n- MeloX-iOS-no-watch-unsigned.ipa: unsigned package for iPhone and iPad only\nInstallation\n\nSign the IPA you choose before installing it.\nBuild Information\n\n- Version: v1.6.1\n- Commit: 0b5ee73a9d0adfc4e35620059c90db033efa0460\n- Build: 199\n简体中文\n\n这是由 GitHub Actions 自动构建的 MeloX iOS + Apple Watch 发行版本。\nMeloX 官网\n\n访问 MeloX 官网 了解项目与最新动态。\n下载说明\n\n- MeloX-iOS-unsigned.ipa：包含 Apple Watch App 的 iOS 未签名安装包\n- MeloX-iOS-no-watch-unsigned.ipa：仅供 iPhone…",
+              "downloadURL": "https://github.com/youshen2/MeloX/releases/download/v1.6.1/MeloX-iOS-unsigned.ipa",
+              "size": 34588870,
+              "minOSVersion": "26.0",
+              "releaseTag": "v1.6.1",
+              "source": "https://github.com/youshen2/MeloX/releases/tag/v1.6.1",
+              "assetUploadedAt": "2026-12-12T07:52:40Z",
+              "assetID": "869155589",
+              "assetDigest": "sha256:a74cd12efb028b306fe5728a2953e13d7171e822916c6af6ef7472a220a086d3"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "2.0",
+          "date": "2026-12-12",
+          "publishedAt": "2026-12-12T07:52:42Z",
+          "releasePublishedAt": "2026-12-12T07:52:42Z",
+          "prerelease": false,
+          "buildVersion": "9110601",
+          "buildNumber": "9110601",
+          "localizedDescription": "English\n\nThis MeloX iOS + Apple Watch release was built automatically by GitHub Actions.\nMeloX Website\n\nVisit the MeloX website for project information and the latest news.\nDownloads\n\n- MeloX-iOS-unsigned.ipa: unsigned iOS package containing the Apple Watch app\n- MeloX-iOS-no-watch-unsigned.ipa: unsigned package for iPhone and iPad only\nInstallation\n\nSign the IPA you choose before installing it.\nBuild Information\n\n- Version: v1.6.1\n- Commit: 0b5ee73a9d0adfc4e35620059c90db033efa0460\n- Build: 199\n简体中文\n\n这是由 GitHub Actions 自动构建的 MeloX iOS + Apple Watch 发行版本。\nMeloX 官网\n\n访问 MeloX 官网 了解项目与最新动态。\n下载说明\n\n- MeloX-iOS-unsigned.ipa：包含 Apple Watch App 的 iOS 未签名安装包\n- MeloX-iOS-no-watch-unsigned.ipa：仅供 iPhone…",
+          "downloadURL": "https://github.com/youshen2/MeloX/releases/download/v1.6.1/MeloX-iOS-unsigned.ipa",
+          "size": 34588870,
+          "minOSVersion": "26.0",
+          "releaseTag": "v1.6.1",
+          "source": "https://github.com/youshen2/MeloX/releases/tag/v1.6.1",
+          "assetUploadedAt": "2026-12-12T07:52:40Z",
+          "assetID": "869155589",
+          "assetDigest": "sha256:a74cd12efb028b306fe5728a2953e13d7171e822916c6af6ef7472a220a086d3"
+        }
+      ],
+      "version": "2.0",
+      "versionDate": "2026-12-12",
+      "versionDescription": "English\n\nThis MeloX iOS + Apple Watch release was built automatically by GitHub Actions.\nMeloX Website\n\nVisit the MeloX website for project information and the latest news.\nDownloads\n\n- MeloX-iOS-unsigned.ipa: unsigned iOS package containing the Apple Watch app\n- MeloX-iOS-no-watch-unsigned.ipa: unsigned package for iPhone and iPad only\nInstallation\n\nSign the IPA you choose before installing it.\nBuild Information\n\n- Version: v1.6.1\n- Commit: 0b5ee73a9d0adfc4e35620059c90db033efa0460\n- Build: 199\n简体中文\n\n这是由 GitHub Actions 自动构建的 MeloX iOS + Apple Watch 发行版本。\nMeloX 官网\n\n访问 MeloX 官网 了解项目与最新动态。\n下载说明\n\n- MeloX-iOS-unsigned.ipa：包含 Apple Watch App 的 iOS 未签名安装包\n- MeloX-iOS-no-watch-unsigned.ipa：仅供 iPhone…",
+      "downloadURL": "https://github.com/youshen2/MeloX/releases/download/v1.6.1/MeloX-iOS-unsigned.ipa",
+      "size": 34588870,
+      "minOSVersion": "26.0",
+      "screenshots": [
+        "https://raw.githubusercontent.com/youshen2/MeloX/main/docs/screenshots/0.png",
+        "https://raw.githubusercontent.com/youshen2/MeloX/main/docs/screenshots/1.png",
+        "https://raw.githubusercontent.com/youshen2/MeloX/main/docs/screenshots/10.png"
+      ]
+    },
+    {
+      "name": "Mornye",
+      "bundleIdentifier": "com.zarz.mornye",
+      "developerName": "mornyeapp",
+      "subtitle": "实用工具 · 上游 mornyeapp",
+      "localizedDescription": "Full-screen cover art, a detailed audio quality label, queue\n\n上游项目：https://github.com/mornyeapp/Mornye\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://raw.githubusercontent.com/mornyeapp/Mornye/main/icon.png",
+      "tintColor": "#CC385D",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "5.5.1",
+              "date": "2026-12-05",
+              "publishedAt": "2026-12-05T19:55:03Z",
+              "releasePublishedAt": "2026-12-05T19:55:03Z",
+              "prerelease": false,
+              "buildVersion": "182",
+              "buildNumber": "182",
+              "localizedDescription": "What's New\nAdded\n\n- Direct USB volume on Android: The phone's volume buttons can now adjust a compatible USB DAC while keeping playback bit-perfect.\n- Back up your listening history and recommendations: A backup can now include your listening statistics and what personalized autoplay, mixes and recommendations learned from your listening. Restore it on a new phone or after reinstalling and they carry on where you left off. Turn off *Listening history and recommendations* on the Backup page to leave them out.\n- Artist pictures in your Library: Artists in the Library can show their own picture instead of one of their album covers. Mornye uses the picture from an artist's page once you have ope…",
+              "downloadURL": "https://github.com/mornyeapp/Mornye/releases/download/v5.5.1/Mornye-v5.5.1-ios-unsigned.ipa",
+              "size": 36222344,
+              "minOSVersion": "15.0",
+              "releaseTag": "v5.5.1",
+              "source": "https://github.com/mornyeapp/Mornye/releases/tag/v5.5.1",
+              "assetUploadedAt": "2026-12-05T19:54:57Z",
+              "assetID": "838028112",
+              "assetDigest": "sha256:88fa7b9e0444eaa576c76e1a86344890874ea62b937bb4742aa19a4830d4308b"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "5.5.1",
+          "date": "2026-12-05",
+          "publishedAt": "2026-12-05T19:55:03Z",
+          "releasePublishedAt": "2026-12-05T19:55:03Z",
+          "prerelease": false,
+          "buildVersion": "182",
+          "buildNumber": "182",
+          "localizedDescription": "What's New\nAdded\n\n- Direct USB volume on Android: The phone's volume buttons can now adjust a compatible USB DAC while keeping playback bit-perfect.\n- Back up your listening history and recommendations: A backup can now include your listening statistics and what personalized autoplay, mixes and recommendations learned from your listening. Restore it on a new phone or after reinstalling and they carry on where you left off. Turn off *Listening history and recommendations* on the Backup page to leave them out.\n- Artist pictures in your Library: Artists in the Library can show their own picture instead of one of their album covers. Mornye uses the picture from an artist's page once you have ope…",
+          "downloadURL": "https://github.com/mornyeapp/Mornye/releases/download/v5.5.1/Mornye-v5.5.1-ios-unsigned.ipa",
+          "size": 36222344,
+          "minOSVersion": "15.0",
+          "releaseTag": "v5.5.1",
+          "source": "https://github.com/mornyeapp/Mornye/releases/tag/v5.5.1",
+          "assetUploadedAt": "2026-12-05T19:54:57Z",
+          "assetID": "838028112",
+          "assetDigest": "sha256:88fa7b9e0444eaa576c76e1a86344890874ea62b937bb4742aa19a4830d4308b"
+        }
+      ],
+      "version": "5.5.1",
+      "versionDate": "2026-12-05",
+      "versionDescription": "What's New\nAdded\n\n- Direct USB volume on Android: The phone's volume buttons can now adjust a compatible USB DAC while keeping playback bit-perfect.\n- Back up your listening history and recommendations: A backup can now include your listening statistics and what personalized autoplay, mixes and recommendations learned from your listening. Restore it on a new phone or after reinstalling and they carry on where you left off. Turn off *Listening history and recommendations* on the Backup page to leave them out.\n- Artist pictures in your Library: Artists in the Library can show their own picture instead of one of their album covers. Mornye uses the picture from an artist's page once you have ope…",
+      "downloadURL": "https://github.com/mornyeapp/Mornye/releases/download/v5.5.1/Mornye-v5.5.1-ios-unsigned.ipa",
+      "size": 36222344,
+      "minOSVersion": "15.0",
+      "screenshots": [
+        "https://raw.githubusercontent.com/mornyeapp/Mornye/main/assets/readme/showcase-dark.png",
+        "https://raw.githubusercontent.com/mornyeapp/Mornye/main/assets/readme/showcase-light.png"
+      ]
+    },
+    {
+      "name": "MusicDL",
+      "bundleIdentifier": "com.guohuiyuan.musicdl",
+      "developerName": "guohuiyuan",
+      "subtitle": "音乐搜索与下载",
+      "localizedDescription": "提供多来源音乐搜索与下载，请仅获取获授权的内容。\n\n上游项目：https://github.com/guohuiyuan/go-music-dl",
+      "iconURL": "https://raw.githubusercontent.com/guohuiyuan/go-music-dl/main/internal/web/templates/static/images/icon.png",
+      "tintColor": "#B45384",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.1.10",
+              "date": "2026-12-15",
+              "publishedAt": "2026-12-15T14:18:08Z",
+              "releasePublishedAt": "2026-12-15T14:15:26Z",
+              "prerelease": false,
+              "buildVersion": "496",
+              "buildNumber": "496",
+              "localizedDescription": "Changelog\n* 46eaa110a5e7931387efb52a5001456b375fb23d chore：更新应用版本至 1.1.10\n* 74ced73cdf37279d76700e9f00dc2d09898d722d feat(web): 独立「AI 接口需要密钥」开关 (#303)\n* e00f3f5b1b492216cc7e038a8a347d9a383e762e feat: select platform music folders and open native file browsers\n* ae7a6e380fdba358bb47f7cdcfa4306d4d985fbb fix(core): inspect payload after ID3v2 header and validate MPEG sync in DetectAudioExtBySignature (#304)\n* d01843f3aea8d6a86249804aee6a9c804178eb0e fix(ios): confirm directory opening after picker presentation\n* cb7b5a99290cc1b4c923d16332e5a8136685845c fix(ios): recover stalled WebViews on foreground without refreshing healthy pages\n* 634f18bbb9f07c47b5e82228c95ed833fe2ab850 fix(ios): restore t…",
+              "downloadURL": "https://github.com/guohuiyuan/go-music-dl/releases/download/v1.1.10/music-dl-ios-unsigned.ipa",
+              "size": 15638047,
+              "minOSVersion": "13.0",
+              "releaseTag": "v1.1.10",
+              "source": "https://github.com/guohuiyuan/go-music-dl/releases/tag/v1.1.10",
+              "assetUploadedAt": "2026-12-15T14:18:08Z",
+              "assetID": "885465867",
+              "assetDigest": "sha256:06d87286080bea8384df3d89065c1a7b88bd5f5694b418d741894ea5990672b4"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.1.10",
+          "date": "2026-12-15",
+          "publishedAt": "2026-12-15T14:18:08Z",
+          "releasePublishedAt": "2026-12-15T14:15:26Z",
+          "prerelease": false,
+          "buildVersion": "496",
+          "buildNumber": "496",
+          "localizedDescription": "Changelog\n* 46eaa110a5e7931387efb52a5001456b375fb23d chore：更新应用版本至 1.1.10\n* 74ced73cdf37279d76700e9f00dc2d09898d722d feat(web): 独立「AI 接口需要密钥」开关 (#303)\n* e00f3f5b1b492216cc7e038a8a347d9a383e762e feat: select platform music folders and open native file browsers\n* ae7a6e380fdba358bb47f7cdcfa4306d4d985fbb fix(core): inspect payload after ID3v2 header and validate MPEG sync in DetectAudioExtBySignature (#304)\n* d01843f3aea8d6a86249804aee6a9c804178eb0e fix(ios): confirm directory opening after picker presentation\n* cb7b5a99290cc1b4c923d16332e5a8136685845c fix(ios): recover stalled WebViews on foreground without refreshing healthy pages\n* 634f18bbb9f07c47b5e82228c95ed833fe2ab850 fix(ios): restore t…",
+          "downloadURL": "https://github.com/guohuiyuan/go-music-dl/releases/download/v1.1.10/music-dl-ios-unsigned.ipa",
+          "size": 15638047,
+          "minOSVersion": "13.0",
+          "releaseTag": "v1.1.10",
+          "source": "https://github.com/guohuiyuan/go-music-dl/releases/tag/v1.1.10",
+          "assetUploadedAt": "2026-12-15T14:18:08Z",
+          "assetID": "885465867",
+          "assetDigest": "sha256:06d87286080bea8384df3d89065c1a7b88bd5f5694b418d741894ea5990672b4"
+        }
+      ],
+      "version": "1.1.10",
+      "versionDate": "2026-12-15",
+      "versionDescription": "Changelog\n* 46eaa110a5e7931387efb52a5001456b375fb23d chore：更新应用版本至 1.1.10\n* 74ced73cdf37279d76700e9f00dc2d09898d722d feat(web): 独立「AI 接口需要密钥」开关 (#303)\n* e00f3f5b1b492216cc7e038a8a347d9a383e762e feat: select platform music folders and open native file browsers\n* ae7a6e380fdba358bb47f7cdcfa4306d4d985fbb fix(core): inspect payload after ID3v2 header and validate MPEG sync in DetectAudioExtBySignature (#304)\n* d01843f3aea8d6a86249804aee6a9c804178eb0e fix(ios): confirm directory opening after picker presentation\n* cb7b5a99290cc1b4c923d16332e5a8136685845c fix(ios): recover stalled WebViews on foreground without refreshing healthy pages\n* 634f18bbb9f07c47b5e82228c95ed833fe2ab850 fix(ios): restore t…",
+      "downloadURL": "https://github.com/guohuiyuan/go-music-dl/releases/download/v1.1.10/music-dl-ios-unsigned.ipa",
+      "size": 15638047,
+      "minOSVersion": "13.0",
+      "sourceGroup": "music"
+    },
+    {
+      "name": "Musly",
+      "bundleIdentifier": "com.dddevid.musly",
+      "developerName": "dddevid",
+      "subtitle": "影音娱乐 · 上游 dddevid",
+      "localizedDescription": "A free, cross-platform music player and streaming client for self-hosted libraries, web streams, and local audio files\n\n上游项目：https://github.com/dddevid/Musly\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://raw.githubusercontent.com/dddevid/Musly/master/android/fastlane/metadata/android/en-US/images/icon.png",
+      "tintColor": "#AD40CE",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2.1.0",
+              "date": "2026-12-08",
+              "publishedAt": "2026-12-08T16:59:41Z",
+              "releasePublishedAt": "2026-12-08T16:59:41Z",
+              "prerelease": false,
+              "buildVersion": "9",
+              "buildNumber": "9",
+              "localizedDescription": "🎉 Musly v2.1.0\n📦 Downloads\n\nAndroid:\n- app-release.apk (universal APK for all devices)\n\niOS:\n- musly-ios.ipa (sideload with AltStore, Sideloadly, or similar — not signed, iOS 15.0+)\n\nWindows:\n- musly-setup.exe (setup installer, run to install Musly)\n- musly-windows.zip (portable version, extract and run)\n\nmacOS:\n- musly-macos.dmg (drag Musly.app to Applications — not notarized)\n\nLinux:\n- *.deb (Debian, Ubuntu, Linux Mint)\n- *.rpm (Fedora, RHEL, openSUSE)\n- *.pkg.tar.zst (Arch Linux, Manjaro)\n- *.AppImage (Universal AppImage for any distro)\n- *.flatpak (Flatpak standalone bundle)\n- *.snap (Snap package)\n- *.tar.gz (portable standalone tarball)\n\nTizen Smart TV:\n- *.tpk (Native version for Tize…",
+              "downloadURL": "https://github.com/dddevid/Musly/releases/download/v2.1.0/musly-ios.ipa",
+              "size": 14410784,
+              "minOSVersion": "15.0",
+              "releaseTag": "v2.1.0",
+              "source": "https://github.com/dddevid/Musly/releases/tag/v2.1.0",
+              "assetUploadedAt": "2026-12-08T16:59:36Z",
+              "assetID": "851397510",
+              "assetDigest": "sha256:b803a7d95564584b497d0ca0055ac6a96c9c06148db97271637fa313313eb964"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "2.1.0",
+          "date": "2026-12-08",
+          "publishedAt": "2026-12-08T16:59:41Z",
+          "releasePublishedAt": "2026-12-08T16:59:41Z",
+          "prerelease": false,
+          "buildVersion": "9",
+          "buildNumber": "9",
+          "localizedDescription": "🎉 Musly v2.1.0\n📦 Downloads\n\nAndroid:\n- app-release.apk (universal APK for all devices)\n\niOS:\n- musly-ios.ipa (sideload with AltStore, Sideloadly, or similar — not signed, iOS 15.0+)\n\nWindows:\n- musly-setup.exe (setup installer, run to install Musly)\n- musly-windows.zip (portable version, extract and run)\n\nmacOS:\n- musly-macos.dmg (drag Musly.app to Applications — not notarized)\n\nLinux:\n- *.deb (Debian, Ubuntu, Linux Mint)\n- *.rpm (Fedora, RHEL, openSUSE)\n- *.pkg.tar.zst (Arch Linux, Manjaro)\n- *.AppImage (Universal AppImage for any distro)\n- *.flatpak (Flatpak standalone bundle)\n- *.snap (Snap package)\n- *.tar.gz (portable standalone tarball)\n\nTizen Smart TV:\n- *.tpk (Native version for Tize…",
+          "downloadURL": "https://github.com/dddevid/Musly/releases/download/v2.1.0/musly-ios.ipa",
+          "size": 14410784,
+          "minOSVersion": "15.0",
+          "releaseTag": "v2.1.0",
+          "source": "https://github.com/dddevid/Musly/releases/tag/v2.1.0",
+          "assetUploadedAt": "2026-12-08T16:59:36Z",
+          "assetID": "851397510",
+          "assetDigest": "sha256:b803a7d95564584b497d0ca0055ac6a96c9c06148db97271637fa313313eb964"
+        }
+      ],
+      "version": "2.1.0",
+      "versionDate": "2026-12-08",
+      "versionDescription": "🎉 Musly v2.1.0\n📦 Downloads\n\nAndroid:\n- app-release.apk (universal APK for all devices)\n\niOS:\n- musly-ios.ipa (sideload with AltStore, Sideloadly, or similar — not signed, iOS 15.0+)\n\nWindows:\n- musly-setup.exe (setup installer, run to install Musly)\n- musly-windows.zip (portable version, extract and run)\n\nmacOS:\n- musly-macos.dmg (drag Musly.app to Applications — not notarized)\n\nLinux:\n- *.deb (Debian, Ubuntu, Linux Mint)\n- *.rpm (Fedora, RHEL, openSUSE)\n- *.pkg.tar.zst (Arch Linux, Manjaro)\n- *.AppImage (Universal AppImage for any distro)\n- *.flatpak (Flatpak standalone bundle)\n- *.snap (Snap package)\n- *.tar.gz (portable standalone tarball)\n\nTizen Smart TV:\n- *.tpk (Native version for Tize…",
+      "downloadURL": "https://github.com/dddevid/Musly/releases/download/v2.1.0/musly-ios.ipa",
+      "size": 14410784,
+      "minOSVersion": "15.0"
+    },
+    {
+      "name": "Spotube 5 (Legacy)",
+      "bundleIdentifier": "oss.krtirtho.spotube.stable",
+      "developerName": "KRTirtho / Spotube Team",
+      "subtitle": "旧版开源音乐客户端",
+      "localizedDescription": "保留 Spotube 5 系列的 iOS 版本，适合旧系统；上游服务或插件变更可能影响使用。\n\n上游项目：https://github.com/team-spotube/spotube",
+      "iconURL": "https://github.com/KRTirtho.png",
+      "tintColor": "#B45384",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "5.1.2",
+              "date": "2026-06-05",
+              "publishedAt": "2026-06-05T05:10:43Z",
+              "releasePublishedAt": "2026-06-05T05:10:18Z",
+              "prerelease": false,
+              "buildVersion": "45",
+              "buildNumber": "45",
+              "localizedDescription": "Bug Fixes\r\n\r\n- newpipe: Fallback to muxed streams if no audio stream is available\r\n- Dismiss search dropdown and keyboard on submission\r\n- Custom image helper null exception\r\n\r\nFull Changelog: https://github.com/KRTirtho/spotube/compare/v5.1.1...v5.1.2",
+              "downloadURL": "https://github.com/team-spotube/spotube/releases/download/v5.1.2/Spotube-iOS.ipa",
+              "size": 34853093,
+              "minOSVersion": "14.0",
+              "releaseTag": "v5.1.2",
+              "source": "https://github.com/team-spotube/spotube/releases/tag/v5.1.2",
+              "assetUploadedAt": "2026-06-05T05:10:43Z",
+              "assetID": "438976994",
+              "assetDigest": "sha256:9ec07f5ff1302567075b3c02cb3a4baac5fa475a65f71a3878f2d78744ba7bc0"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "5.1.2",
+          "date": "2026-06-05",
+          "publishedAt": "2026-06-05T05:10:43Z",
+          "releasePublishedAt": "2026-06-05T05:10:18Z",
+          "prerelease": false,
+          "buildVersion": "45",
+          "buildNumber": "45",
+          "localizedDescription": "Bug Fixes\r\n\r\n- newpipe: Fallback to muxed streams if no audio stream is available\r\n- Dismiss search dropdown and keyboard on submission\r\n- Custom image helper null exception\r\n\r\nFull Changelog: https://github.com/KRTirtho/spotube/compare/v5.1.1...v5.1.2",
+          "downloadURL": "https://github.com/team-spotube/spotube/releases/download/v5.1.2/Spotube-iOS.ipa",
+          "size": 34853093,
+          "minOSVersion": "14.0",
+          "releaseTag": "v5.1.2",
+          "source": "https://github.com/team-spotube/spotube/releases/tag/v5.1.2",
+          "assetUploadedAt": "2026-06-05T05:10:43Z",
+          "assetID": "438976994",
+          "assetDigest": "sha256:9ec07f5ff1302567075b3c02cb3a4baac5fa475a65f71a3878f2d78744ba7bc0"
+        }
+      ],
+      "version": "5.1.2",
+      "versionDate": "2026-06-05",
+      "versionDescription": "Bug Fixes\r\n\r\n- newpipe: Fallback to muxed streams if no audio stream is available\r\n- Dismiss search dropdown and keyboard on submission\r\n- Custom image helper null exception\r\n\r\nFull Changelog: https://github.com/KRTirtho/spotube/compare/v5.1.1...v5.1.2",
+      "downloadURL": "https://github.com/team-spotube/spotube/releases/download/v5.1.2/Spotube-iOS.ipa",
+      "size": 34853093,
+      "minOSVersion": "14.0",
+      "sourceGroup": "music"
+    },
+    {
+      "name": "Spotube 6",
+      "bundleIdentifier": "org.spotube.spotube.Spotube",
+      "developerName": "Spotube Team",
+      "subtitle": "开源音乐客户端",
+      "localizedDescription": "Spotube 6 系列客户端，可按需使用插件连接音乐服务；可用性取决于插件与服务。部分版本在包内统一标为 1.0（构建 1），具体发行标签见版本说明。\n\n上游项目：https://github.com/team-spotube/spotube",
+      "iconURL": "https://github.com/team-spotube.png",
+      "tintColor": "#B45384",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.0",
+              "date": "2026-12-14",
+              "publishedAt": "2026-12-14T11:54:41Z",
+              "releasePublishedAt": "2023-02-05T03:00:20Z",
+              "prerelease": true,
+              "buildVersion": "1",
+              "buildNumber": "1",
+              "localizedDescription": "🧪 预发布 nightly（2026-12-14）\n\n上游在 IPA 中使用固定的版本与构建字段。发行轨道、标签和时间以本版的上游记录为准。",
+              "downloadURL": "https://github.com/team-spotube/spotube/releases/download/nightly/Spotube-ios.ipa",
+              "size": 47898311,
+              "minOSVersion": "15.0",
+              "releaseTag": "nightly",
+              "source": "https://github.com/team-spotube/spotube/releases/tag/nightly",
+              "assetUploadedAt": "2026-12-14T11:54:41Z",
+              "assetID": "879442329",
+              "assetDigest": "sha256:2e9c33d4afee887834dcef3d8c90dc2b35508f2ee1e331c04fceead706f5e4d2"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0",
+          "date": "2026-12-14",
+          "publishedAt": "2026-12-14T11:54:41Z",
+          "releasePublishedAt": "2023-02-05T03:00:20Z",
+          "prerelease": true,
+          "buildVersion": "1",
+          "buildNumber": "1",
+          "localizedDescription": "🧪 预发布 nightly（2026-12-14）\n\n上游在 IPA 中使用固定的版本与构建字段。发行轨道、标签和时间以本版的上游记录为准。",
+          "downloadURL": "https://github.com/team-spotube/spotube/releases/download/nightly/Spotube-ios.ipa",
+          "size": 47898311,
+          "minOSVersion": "15.0",
+          "releaseTag": "nightly",
+          "source": "https://github.com/team-spotube/spotube/releases/tag/nightly",
+          "assetUploadedAt": "2026-12-14T11:54:41Z",
+          "assetID": "879442329",
+          "assetDigest": "sha256:2e9c33d4afee887834dcef3d8c90dc2b35508f2ee1e331c04fceead706f5e4d2"
+        }
+      ],
+      "version": "1.0",
+      "versionDate": "2026-12-14",
+      "versionDescription": "🧪 预发布 nightly（2026-12-14）\n\n上游在 IPA 中使用固定的版本与构建字段。发行轨道、标签和时间以本版的上游记录为准。",
+      "downloadURL": "https://github.com/team-spotube/spotube/releases/download/nightly/Spotube-ios.ipa",
+      "size": 47898311,
+      "minOSVersion": "15.0",
+      "sourceGroup": "music",
+      "beta": true
+    }
+  ],
+  "featuredApps": [],
+  "news": [
+    {
+      "title": "源已建立",
+      "identifier": "source-created-music",
+      "caption": "音乐源收录 8 款 iOS 应用。",
+      "date": "2026-12-17",
+      "tintColor": "#7C5CFF",
+      "notify": false
+    }
+  ]
+}

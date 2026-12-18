@@ -1,4 +1,4 @@
-"""Publish three browsing sources from the existing, validated iOS catalog."""
+"""Publish browsing sources from the full iOS catalog."""
 import argparse
 import json
 from pathlib import Path
@@ -7,53 +7,56 @@ from verify_source import validate
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Use app names from the catalog. Several upstreams use broad categories such as
-# `entertainment` for music and utilities, and Kazumi-Swift is tagged `utilities`.
-ACG_AND_VIDEO = frozenset({
-    # Anime, comics, novels, illustrations and video.
-    "Aidoku", "AniBaka", "AniCh", "AnimeFlow", "Animeko", "AvPlay", "Breeze", "CupO-X",
-    "EhPanda", "HentaiPark", "HGhubX", "INSAV", "Kazumi", "Kazumi-Swift",
-    "LightNovelShelf", "MoviePilot", "MoviePilotLite", "Nekularity", "One",
-    "Opaline", "PicaComic", "PicaX", "PiliPlus", "PixAP", "Pixiv-SwiftUI", "SceneBox",
-    "Tsumiru", "Venera Prime", "Venera-SSR", "VeneraNext", "VeneraX",
-    "YouProEXTRA", "真果鉴", "小果影视",
-    # Music players.
-    "KMusic", "Kumone", "MeloX", "Mornye", "Musly",
-    # 自动收录（tools/auto_intake.py）加入；确认归属后可手工并入上面的分组。
-    'AniBee',
-    # 自动收录（tools/auto_intake.py）加入；确认归属后可手工并入上面的分组。
-    'ReelFlow',
-    # 自动收录（tools/auto_intake.py）加入；确认归属后可手工并入上面的分组。
-    'MarcoMovie',
-    # 自动收录（tools/auto_intake.py）加入；确认归属后可手工并入上面的分组。
-    'i短剧',
-})
+# Use the lowest complete-list limit across the supported clients.
+BROWSE_LIMIT = 50
+GROUPS = {
+    "acg": ("ACG 与阅读", "动画、漫画、轻小说、插画与电子阅读应用"),
+    "games": ("游戏与模拟器", "游戏、游戏机模拟器与游戏启动器"),
+    "other": ("工具与其他", "实用工具、开发、虚拟机、远程桌面与其他应用"),
+    "video": ("影视与视频", "电影、剧集、短视频与视频播放器"),
+    "music": ("音乐", "音乐播放器、客户端与曲库工具"),
+    "social": ("社交与通讯", "社交平台、论坛与即时通讯客户端"),
+}
+SOURCE_FILES = ("apps.json", *(f"apps-{group}.json" for group in GROUPS))
+
+# These apps predate sourceGroup. Their client-facing category is retained.
+LEGACY_GROUPS = {
+    "acg": frozenset({"AniBaka", "AniBee", "AniCh", "AnimeFlow", "Animeko", "HentaiPark",
+                      "Kazumi", "Kazumi-Swift", "Nekularity", "One"}),
+    "games": frozenset({"BCD", "DolphiniOS", "DukeX", "Fathom", "iDeck", "Iridium", "Madeira",
+                        "ManicEMU", "Playport", "PSX3IOS", "RewindBox", "Rush Hours"}),
+    "video": frozenset({"AvPlay", "CupO-X", "HGhubX", "INSAV", "MarcoMovie", "MoviePilot",
+                        "MoviePilotLite", "Opaline", "PiliPlus", "ReelFlow", "SceneBox",
+                        "YouProEXTRA", "i短剧", "真果鉴", "小果影视"}),
+    "music": frozenset({"KMusic", "Kumone", "MeloX", "Mornye", "Musly"}),
+    "other": frozenset({"MiniWatts"}),  # Battery monitor with a legacy books category.
+    "social": frozenset({"Apollo Reborn", "TiebaPure", "ZhihuMinusMinus"}),
+}
+CATEGORY_GROUPS = {"books": "acg", "games": "games", "music": "music", "social": "social"}
 
 
-# Some emulators and launchers have a legacy entertainment category.
-GAMES_AND_EMULATORS = frozenset({
-    "ARMSX2 Nightly", "ARMSX3", "BCD", "DolphiniOS", "DukeX", "Fathom", "iDeck",
-    "Iridium", "Madeira", "ManicEMU", "Playport", "Provenance", "PSX3IOS", "RewindBox",
-    "Rush Hours", "UTM", "大富翁4重制版",
-})
+def source_group(app):
+    explicit = app.get("sourceGroup")
+    if explicit is not None:
+        if explicit not in GROUPS:
+            raise ValueError(f"{app['name']}: 未知分类源 {explicit!r}")
+        return explicit
+    for group, names in LEGACY_GROUPS.items():
+        if app["name"] in names:
+            return group
+    return CATEGORY_GROUPS.get(app["category"], "other")
 
 
 def split_sources(source):
-    acg, games, other = [], [], []
+    groups = {group: [] for group in GROUPS}
     for app in source["apps"]:
-        if app["category"] == "games" or app["name"] in GAMES_AND_EMULATORS:
-            games.append(app)
-        elif app["name"] in ACG_AND_VIDEO:
-            acg.append(app)
-        else:
-            other.append(app)
+        groups[source_group(app)].append(app)
 
     parts = {}
-    for suffix, label, summary, apps in (
-        ("acg", "ACG、影视与音乐", "动画、漫画、轻小说、影视与音乐应用", acg),
-        ("games", "游戏与模拟器", "游戏、模拟器与游戏启动器", games),
-        ("other", "工具与其他", "实用工具、远程桌面、社交及其他应用", other),
-    ):
+    for suffix, (label, summary) in GROUPS.items():
+        apps = groups[suffix]
+        if len(apps) > BROWSE_LIMIT:
+            raise ValueError(f"{label}有 {len(apps)} 项，超过浏览上限 {BROWSE_LIMIT}，请按用途再细分")
         ids = {app["bundleIdentifier"] for app in apps}
         part = {
             **source,
@@ -79,9 +82,16 @@ def split_sources(source):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--file", type=Path, default=ROOT / "apps.json")
+    parser.add_argument("--list-files", action="store_true", help="列出总源和所有分类源文件名")
     args = parser.parse_args()
+    if args.list_files:
+        print("\n".join(SOURCE_FILES))
+        return
     source = json.loads(args.file.read_text(encoding="utf-8"))
-    parts = split_sources(source)
+    try:
+        parts = split_sources(source)
+    except ValueError as exc:
+        parser.exit(1, f"{exc}\n")
     for name, part in parts.items():
         errors = validate(part)
         if errors:

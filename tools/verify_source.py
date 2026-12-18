@@ -109,9 +109,10 @@ def validate(src, min_apps=1):
             fail(where, "invalid iconURL")
         bid = a.get("bundleIdentifier")
         if text(bid):
-            if bid in seen:
+            key = bid.casefold()
+            if key in seen:
                 fail(where, "duplicate bundleIdentifier")
-            seen.add(bid)
+            seen.add(key)
         chans, flat = a.get("releaseChannels"), a.get("versions")
         if not isinstance(chans, list) or not chans or not isinstance(flat, list) or not flat:
             fail(where, "releaseChannels and versions must be nonempty arrays")

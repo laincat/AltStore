@@ -11,10 +11,10 @@
   Bundle ID 必须像 Bundle ID；仓库地址或可用 IPA 资产缺失时只评论 + 打
   `待补充信息`，issue 保持 open，工作树一个字节都不动。
 * **门禁不看结果、只看退出码**：build_source --refresh → verify_source →
-  split_sources → render_docs → 总源和三个分类源各跑 simulate_client → 单测 →
+  split_sources → render_docs → 总源和各分类源分别跑 simulate_client → 单测 →
   compileall → git diff --check。任何一步非 0 就 `git checkout -- .` 回滚，
   评论失败摘要（凭据已抹掉），打 `自动收录失败`，issue 保持 open。
-* **不重复收录**：repo 已在目录里就只评论「已收录 + 订阅链接」并关闭。
+* **不重复收录**：仓库和 Bundle ID 均相同时回复订阅链接；跨仓库的 Bundle ID 冲突交由人工处理。
 * 只用标准库；`--dry-run` 可以完全离线地看它会生成什么。
 
 用法：
@@ -39,6 +39,9 @@ import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from build_source import repo_of
+from split_sources import SOURCE_FILES, source_group
+
 ROOT = Path(__file__).resolve().parents[1]
 
 LABEL_REQUEST = "收录请求"
@@ -53,16 +56,12 @@ LABELS = {
     LABEL_FAILED: ("B60205", "自动收录门禁失败，已回滚，可重试"),
 }
 
-SUB_ACG = "https://github.com/laincat/AltStore/releases/download/latest/apps-acg.json"
-SUB_GAMES = "https://github.com/laincat/AltStore/releases/download/latest/apps-games.json"
-SUB_OTHER = "https://github.com/laincat/AltStore/releases/download/latest/apps-other.json"
-SUB_ALL = "https://github.com/laincat/AltStore/releases/download/latest/apps.json"
-SUBSCRIPTIONS = {
-    "apps-acg.json": SUB_ACG,
-    "apps-games.json": SUB_GAMES,
-    "apps-other.json": SUB_OTHER,
-    "apps.json": SUB_ALL,
-}
+SUBSCRIPTIONS = {name: f"https://github.com/laincat/AltStore/releases/download/latest/{name}"
+                 for name in SOURCE_FILES}
+SUB_ACG = SUBSCRIPTIONS["apps-acg.json"]
+SUB_GAMES = SUBSCRIPTIONS["apps-games.json"]
+SUB_OTHER = SUBSCRIPTIONS["apps-other.json"]
+SUB_ALL = SUBSCRIPTIONS["apps.json"]
 
 OWNER_REPO_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?/[A-Za-z0-9_.-]{1,100}$")
 BUNDLE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]*(?:\.[A-Za-z0-9-]+)+$")
@@ -70,12 +69,16 @@ GITHUB_URL_RE = re.compile(r"https://github\.com/([A-Za-z0-9][A-Za-z0-9-]*)/([A-
 ASSET_MAX = 200
 
 CATEGORY_ALIASES = {
-    "books": "books", "漫画": "books", "阅读": "books", "阅读器": "books", "小说": "books",
+    "books": "books", "acg": "books", "漫画": "books", "阅读": "books", "阅读器": "books", "小说": "books",
     "插画": "books", "绘图": "books", "图片": "books", "图源": "books",
     "entertainment": "entertainment", "影音": "entertainment", "影视": "entertainment",
     "视频": "entertainment", "音乐": "entertainment", "娱乐": "entertainment", "社交": "entertainment",
     "games": "games", "游戏": "games", "模拟器": "games", "游戏启动器": "games",
     "utilities": "utilities", "工具": "utilities", "实用工具": "utilities", "系统": "utilities",
+}
+CATEGORY_GROUPS = {
+    "漫画": "acg", "小说": "acg", "acg": "acg",
+    "视频": "video", "影视": "video", "影音": "video", "音乐": "music", "社交": "social",
 }
 CATEGORY_SUBTITLE = {
     "books": "阅读",
@@ -206,7 +209,7 @@ class Request:
     category: str = ""
     subtitle: str = ""
     summary: str = ""
-    acg: bool = False
+    source_group: str = "other"
     missing: list = field(default_factory=list)
     errors: list = field(default_factory=list)
     notes: list = field(default_factory=list)
@@ -220,9 +223,8 @@ class Request:
         return not self.missing and not self.errors
 
 
-def build_request(fields: dict, body: str, acg_names=None) -> Request:
+def build_request(fields: dict, body: str) -> Request:
     req = Request()
-    acg_names = acg_names or set()
 
     name = (fields.get("name") or "").strip()
     if not name:
@@ -290,15 +292,17 @@ def build_request(fields: dict, body: str, acg_names=None) -> Request:
         req.notes.append("未给图标地址，按 build_source 默认回退到 owner 头像")
 
     raw_category = (fields.get("category") or "").strip()
-    if not raw_category:
-        req.missing.append("分类（漫画 / 影音 / 音乐 / 游戏 / 模拟器 / 工具）")
+    category_key = norm_key(raw_category)
+    req.category = CATEGORY_ALIASES.get(category_key, "")
+    if not req.category:
+        choices = "漫画 / 小说 / ACG / 影音 / 音乐 / 社交 / 游戏 / 模拟器 / 工具"
+        detail = "%r 无法识别，请写 " % raw_category if raw_category else ""
+        req.missing.append("分类（%s%s）" % (detail, choices))
+    if req.category == "games":
+        req.source_group = "games"
     else:
-        mapped = CATEGORY_ALIASES.get(norm_key(raw_category))
-        if mapped:
-            req.category = mapped
-        else:
-            # 分类决定进哪份订阅，猜错比报错更贵，所以按「待补充信息」处理
-            req.missing.append("分类（%r 无法识别，请写 漫画 / 影音 / 音乐 / 游戏 / 模拟器 / 工具）" % raw_category)
+        legacy_group = "acg" if "apps-acg" in (body or "").casefold() else "other"
+        req.source_group = CATEGORY_GROUPS.get(category_key, legacy_group)
 
     if fields.get("subtitle"):
         req.subtitle = clean_value(fields["subtitle"])[:40]
@@ -307,11 +311,6 @@ def build_request(fields: dict, body: str, acg_names=None) -> Request:
     else:
         req.missing.append("简介（会写进源里的应用描述）")
 
-    text = (body or "").casefold()
-    req.acg = req.category != "games" and (
-        "apps-acg" in text or norm_key(raw_category) in {"漫画", "小说", "影音", "影视", "视频", "音乐"}
-        or req.name in acg_names
-    )
     return req
 
 
@@ -322,8 +321,12 @@ def tint_for(name: str) -> str:
 
 # ---------------------------------------------------------------- 目录状态
 def catalog_entries(root: Path = ROOT) -> dict:
-    """已配置的上游：repo（小写）→ (name, 相对路径)。用 AST 读，不执行模块。"""
-    found = {}
+    """Index configured apps by casefolded repo and bundle, including previous repo aliases."""
+    published_bundles = {}
+    for app in read_apps(root / "apps.json"):
+        if repo := repo_of(app):
+            published_bundles.setdefault((repo.casefold(), app["name"]), set()).add(app["bundleIdentifier"].casefold())
+    configs = []
     for path in (root / "tools" / "apps_upstream.py", root / "tools" / "build_source.py"):
         if not path.exists():
             continue
@@ -340,78 +343,74 @@ def catalog_entries(root: Path = ROOT) -> dict:
                 continue
             name = data.get("name")
             label = name.value if isinstance(name, ast.Constant) and isinstance(name.value, str) else repo.value
-            found.setdefault(repo.value.casefold(), (label, str(path.relative_to(root))))
-            previous = data.get("previousRepo")
-            if isinstance(previous, ast.Constant) and isinstance(previous.value, str):
-                found.setdefault(previous.value.casefold(), (label, str(path.relative_to(root))))
-    return found
-
-
-def catalog_bundles(root: Path = ROOT) -> dict:
-    """已配置的 Bundle ID（小写）→ (name, repo, 相对路径)。"""
-    found = {}
-    for path in (root / "tools" / "apps_upstream.py", root / "tools" / "build_source.py"):
-        if not path.exists():
-            continue
-        tree = ast.parse(path.read_text(encoding="utf-8"))
-        for node in ast.walk(tree):
-            if not isinstance(node, ast.Dict):
-                continue
-            data = {}
-            for key, value in zip(node.keys, node.values):
-                if isinstance(key, ast.Constant) and isinstance(key.value, str):
-                    data[key.value] = value
             bundle = data.get("bundleIdentifier")
-            if not (isinstance(bundle, ast.Constant) and isinstance(bundle.value, str)):
-                continue
-            name = data.get("name")
-            repo = data.get("repo")
-            found.setdefault(bundle.value.casefold(), (
-                name.value if isinstance(name, ast.Constant) else bundle.value,
-                repo.value if isinstance(repo, ast.Constant) else "",
-                str(path.relative_to(root)),
-            ))
+            bundle_key = bundle.value.casefold() if isinstance(bundle, ast.Constant) and isinstance(bundle.value, str) else None
+            previous = data.get("previousRepo")
+            repos = [repo.value]
+            if isinstance(previous, ast.Constant) and isinstance(previous.value, str):
+                repos.append(previous.value)
+            previous_name = data.get("previousName")
+            names = [label]
+            if isinstance(previous_name, ast.Constant) and isinstance(previous_name.value, str):
+                names.append(previous_name.value)
+            configs.append((bundle_key, names, (label, str(path.relative_to(root)), tuple(repos))))
+    found = {}
+    for bundle, _, entry in configs:
+        if bundle:
+            for repo in entry[2]:
+                found.setdefault((repo.casefold(), bundle), entry)
+    for bundle, names, entry in configs:
+        if bundle:
+            continue
+        repos = [repo.casefold() for repo in entry[2]]
+        candidates = {candidate for repo in repos for name in names
+                      for candidate in published_bundles.get((repo, name), ()) if (repo, candidate) not in found}
+        resolved = next(iter(candidates)) if len(candidates) == 1 else None
+        for repo in repos:
+            found.setdefault((repo, resolved), entry)
     return found
 
 
-def acg_names(root: Path = ROOT) -> set:
-    path = root / "tools" / "split_sources.py"
-    if not path.exists():
-        return set()
-    tree = ast.parse(path.read_text(encoding="utf-8"))
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == "ACG_AND_VIDEO"
-                                                for t in node.targets):
-            try:
-                return set(ast.literal_eval(node.value.args[0]))
-            except (AttributeError, ValueError):
-                return set()
-    return set()
+def catalog_bundles(entries: dict) -> dict:
+    """Index configured bundles for collision checks across repositories."""
+    found = {}
+    for (_, bundle), entry in entries.items():
+        if bundle:
+            found.setdefault(bundle, entry)
+    return found
 
 
-def published_app(root: Path, repo: str):
-    """从生成的 apps.json 里按 repo 找到 app 与它所在的订阅文件。"""
-    needle = "https://github.com/%s/" % repo.casefold()
-    # 先看分类源，再退回总源，确保评论链接指向实际收录的订阅。
-    for filename in SUBSCRIPTIONS:
-        path = root / filename
-        if not path.exists():
-            continue
-        try:
-            source = json.loads(path.read_text(encoding="utf-8"))
-        except ValueError:
-            continue
-        for app in source.get("apps", []):
-            for version in app.get("versions", []):
-                if str(version.get("source", "")).casefold().startswith(needle):
-                    return app, filename
-    return None, None
+def read_apps(path: Path) -> list:
+    try:
+        return json.loads(path.read_text(encoding="utf-8")).get("apps", [])
+    except (FileNotFoundError, ValueError):
+        return []
+
+
+def published_app(root: Path, repo: str, bundle: str, *aliases: str):
+    """Find the published app by repo and bundle, preferring its split subscription."""
+    repos = {upstream.casefold() for upstream in (repo, *aliases)}
+    prefixes = tuple(f"https://github.com/{upstream}/" for upstream in repos)
+    legacy_match = (None, None)
+    filenames = [name for name in SOURCE_FILES if name != "apps.json"] + ["apps.json"]
+    for filename in filenames:
+        for app in read_apps(root / filename):
+            if app.get("bundleIdentifier", "").casefold() != bundle.casefold():
+                continue
+            versions = [*app.get("versions", []),
+                        *(v for channel in app.get("releaseChannels", []) for v in channel.get("releases", []))]
+            if (repo_of(app) or "").casefold() not in repos and not any(
+                    str(v.get("source", "")).casefold().startswith(prefixes) for v in versions):
+                continue
+            if filename == f"apps-{source_group(app)}.json":
+                return app, filename
+            if legacy_match[0] is None:
+                legacy_match = (app, filename)
+    return legacy_match
 
 
 def requested_source(req: Request) -> str:
-    if req.category == "games":
-        return "apps-games.json"
-    return "apps-acg.json" if req.acg else "apps-other.json"
+    return f"apps-{req.source_group}.json"
 
 
 # ---------------------------------------------------------------- 生成条目
@@ -433,6 +432,7 @@ def render_entry(req: Request, issue: int = 0, root: Path = ROOT) -> str:
         '        "developerName": %r,' % req.owner,
         '        "subtitle": %r,' % subtitle,
         '        "category": %r,' % req.category,
+        '        "sourceGroup": %r,' % req.source_group,
         '        "tintColor": %r,' % tint_for(req.name),
     ]
     if req.icon:
@@ -478,25 +478,6 @@ def insert_entry(root: Path, block: str) -> bool:
     return True
 
 
-def insert_acg(root: Path, name: str) -> bool:
-    path = root / "tools" / "split_sources.py"
-    text = path.read_text(encoding="utf-8")
-    start = text.find("ACG_AND_VIDEO = frozenset({")
-    if start < 0:
-        raise SystemExit("split_sources.py 里找不到 ACG_AND_VIDEO")
-    end = text.find("})", start)
-    if end < 0:
-        raise SystemExit("split_sources.py 里 ACG_AND_VIDEO 没有闭合")
-    body = text[start:end]
-    if re.search(r"""["']%s["']""" % re.escape(name), body):
-        return False
-    marker = "    # 自动收录（tools/auto_intake.py）加入；确认归属后可手工并入上面的分组。\n"
-    addition = marker + "    %r,\n" % name
-    text = text[:end] + addition + text[end:]
-    path.write_text(text, encoding="utf-8")
-    return True
-
-
 # ---------------------------------------------------------------- 门禁
 def gates(root: Path) -> list:
     py = sys.executable
@@ -518,7 +499,7 @@ def gates(root: Path) -> list:
     return steps
 
 
-def run_gates(root: Path, log=None) -> tuple:
+def run_gates(root: Path, log=None, *, req: Request | None = None) -> tuple:
     """跑完整门禁；返回 (是否全绿, 失败步骤名, 输出)。"""
     chunks = []
     for label, argv in gates(root):
@@ -537,6 +518,10 @@ def run_gates(root: Path, log=None) -> tuple:
         if done.returncode != 0:
             return False, label, "\n\n".join(chunks)
         print("  ✓ %s" % label)
+    if req:
+        app, _ = published_app(root, req.repo, req.bundle)
+        if app is None or app["bundleIdentifier"] != req.bundle:
+            return False, "verify_source", "未找到同仓库及精确 Bundle ID 的已生成应用。"
     return True, "", "\n\n".join(chunks)
 
 
@@ -565,7 +550,7 @@ def rollback(root: Path, before_untracked: set) -> None:
 TRACKED_OUTPUTS = (
     *SUBSCRIPTIONS, "README.md",
     "docs/Changelog.md", "docs/nightly.md",
-    "tools/apps_upstream.py", "tools/split_sources.py",
+    "tools/apps_upstream.py",
     "cache/releases.json", "cache/probes.json", "cache/icons.json",
 )
 
@@ -862,18 +847,20 @@ COMPARE_SOFT_KEYS = ("category", "subtitle", "tintColor", "description")
 
 
 def compare_with_catalog(root: Path, block: str, repo: str) -> tuple:
-    """把生成的条目与目录里同 repo 的现有条目逐字段对照。
+    """把生成的条目与目录里同仓库和 Bundle ID 的条目逐字段对照。
 
     返回 (关键差异, 展示差异)：前者为空才算「等价」。
     """
     sys.path.insert(0, str(root / "tools"))
     import apps_upstream  # noqa: E402 - 只读配置，无网络副作用
 
-    reference = next((cfg for cfg in apps_upstream.UPSTREAM_APPS
-                      if str(cfg.get("repo", "")).casefold() == repo.casefold()), None)
-    if reference is None:
-        return ["目录里没有 %s 的现有条目，跳过对照" % repo], []
     generated = eval_entry(block)
+    bundle = generated["bundleIdentifier"]
+    reference = next((cfg for cfg in apps_upstream.UPSTREAM_APPS
+                      if cfg["repo"].casefold() == repo.casefold()
+                      and cfg["bundleIdentifier"].casefold() == bundle.casefold()), None)
+    if reference is None:
+        return ["目录里没有 %s / %s 的现有条目，跳过对照" % (repo, bundle)], []
     hard, soft = [], []
     for key in COMPARE_KEYS:
         left, right = reference.get(key), generated.get(key)
@@ -883,7 +870,7 @@ def compare_with_catalog(root: Path, block: str, repo: str) -> tuple:
         left, right = reference.get(key), generated.get(key)
         if left != right:
             soft.append("%s：现有 %r ↔ 生成 %r" % (key, left, right))
-    app, _ = published_app(root, repo)
+    app, _ = published_app(root, repo, bundle)
     samples = []
     if app:
         samples = [str(v.get("downloadURL", "")).rsplit("/", 1)[-1] for v in app.get("versions", [])]
@@ -903,10 +890,10 @@ def plan_and_apply(req: Request, root: Path, issue: int, dry_run: bool) -> tuple
         return block, []
     changes = []
     # 重试路径上远端可能已经把条目带上来了，先确认再写，避免重复条目
-    if req.repo.casefold() not in catalog_entries(root) and insert_entry(root, block):
-        changes.append("tools/apps_upstream.py")
-    if req.acg and insert_acg(root, req.name):
-        changes.append("tools/split_sources.py")
+    known = catalog_entries(root)
+    if (req.repo.casefold(), None) not in known and req.bundle.casefold() not in catalog_bundles(known):
+        if insert_entry(root, block):
+            changes.append("tools/apps_upstream.py")
     return block, changes
 
 
@@ -915,25 +902,25 @@ def run(issue_number, body, *, root=ROOT, dry_run=False, do_push=False, api=None
         check_assets=False) -> int:
     # 只有真的对应一个 issue 时才往 GitHub 写评论/标签，本地 --apply 绝不动远端
     notify = api if (api and issue_number) else None
-    acg = acg_names(root)
     fields = parse_fields(body)
-    req = build_request(fields, body, acg_names=acg)
+    req = build_request(fields, body)
 
-    print("解析结果：name=%r repo=%r bundle=%r asset=%r category=%s acg=%s"
-          % (req.name, req.repo, req.bundle, req.asset_pattern, req.category, req.acg))
+    print("解析结果：name=%r repo=%r bundle=%r asset=%r category=%s sourceGroup=%s"
+          % (req.name, req.repo, req.bundle, req.asset_pattern, req.category, req.source_group))
     for note in req.notes:
         print("  注：%s" % note)
 
     known = catalog_entries(root)
-    existing = None
-    if req.repo:
-        existing = known.get(req.repo.casefold())
+    force_new = force_new and dry_run
+    repo_key = req.repo.casefold()
+    existing = known.get((repo_key, req.bundle.casefold()))
     if existing and not force_new:
-        app, source_file = published_app(root, req.repo)
-        name = app.get("name") if app else existing[0]
+        name, path, repos = existing
+        app, source_file = published_app(root, repos[0], req.bundle, *repos[1:])
+        name = app.get("name") if app else name
         sub_file = source_file or requested_source(req)
         sub_url = SUBSCRIPTIONS[sub_file]
-        print("已在目录里：%s（%s，%s）" % (name, existing[1], sub_url))
+        print("已在目录里：%s（%s，%s）" % (name, path, sub_url))
         if dry_run:
             print("\n--- 计划：只评论「已收录」+ 关闭，不写任何文件 ---")
             if app:
@@ -947,6 +934,8 @@ def run(issue_number, body, *, root=ROOT, dry_run=False, do_push=False, api=None
             notify.close_completed(issue_number)
         return 0
 
+    if (repo_key, None) in known:
+        req.errors.append("该仓库已有条目但无法确认其 Bundle ID，请维护者确认后重试。")
     if not req.ok:
         print("信息不足：missing=%s errors=%s" % (req.missing, req.errors))
         if dry_run:
@@ -959,11 +948,10 @@ def run(issue_number, body, *, root=ROOT, dry_run=False, do_push=False, api=None
         return 0
 
     # 同一个 Bundle ID 只能有一个条目：配置里有（哪怕还没生成）就停下等人决定
-    clashes = catalog_bundles(root)
-    clash = clashes.get(req.bundle.casefold())
+    clash = catalog_bundles(known).get(req.bundle.casefold())
     if clash and not force_new:
-        name, clash_repo, clash_path = clash
-        app, clash_file = published_app(root, clash_repo) if clash_repo else (None, None)
+        name, clash_path, repos = clash
+        app, clash_file = published_app(root, repos[0], req.bundle, *repos[1:])
         app = app or {"name": name, "bundleIdentifier": req.bundle, "versions": []}
         clash_file = clash_file or clash_path
         print("Bundle ID 冲突：%s 属于 %s（%s）" % (req.bundle, name, clash_path))
@@ -977,10 +965,8 @@ def run(issue_number, body, *, root=ROOT, dry_run=False, do_push=False, api=None
         return 0
 
     # 联网核对资产：workflow 里一定做；本地 dry-run 加 --check-assets 才做
-    names = []
     if api and (not dry_run or check_assets):
         names = ipa_assets(api.releases(req.repo))
-    if api and (not dry_run or check_assets):
         try:
             req.asset_pattern = resolve_asset(req, names)
         except ValueError as exc:
@@ -988,8 +974,9 @@ def run(issue_number, body, *, root=ROOT, dry_run=False, do_push=False, api=None
             if dry_run:
                 print(missing_comment(_with_error(req, str(exc))))
                 return 0
-            notify.comment(issue_number, missing_comment(_with_error(req, str(exc))))
-            notify.add_labels(issue_number, [LABEL_NEEDS])
+            if notify:
+                notify.comment(issue_number, missing_comment(_with_error(req, str(exc))))
+                notify.add_labels(issue_number, [LABEL_NEEDS])
             return 0
 
     if dry_run:
@@ -1000,8 +987,7 @@ def run(issue_number, body, *, root=ROOT, dry_run=False, do_push=False, api=None
         print(FENCE)
         print("\n--- 计划改动 ---")
         print("tools/apps_upstream.py：追加到 UPSTREAM_APPS 末尾")
-        if req.acg:
-            print("tools/split_sources.py：把 %r 加进 ACG_AND_VIDEO" % req.name)
+        print("订阅文件：%s" % requested_source(req))
         print("然后依次跑：%s" % "、".join(label for label, _ in gates(root)))
         print("\n--- 与目录现有条目对照 ---")
         hard, soft = compare_with_catalog(root, block, req.repo)
@@ -1017,7 +1003,7 @@ def run(issue_number, body, *, root=ROOT, dry_run=False, do_push=False, api=None
     _, changes = plan_and_apply(req, root, issue_number, dry_run=False)
     print("已写入：%s" % "、".join(changes or ["（无文件变化，可能条目已存在）"]))
 
-    ok, step, output = run_gates(root)
+    ok, step, output = run_gates(root, req=req)
     if not ok:
         rollback(root, before)
         print("门禁失败：%s，已回滚" % step)
@@ -1038,7 +1024,7 @@ def run(issue_number, body, *, root=ROOT, dry_run=False, do_push=False, api=None
             git(root, "reset", "--hard", "--quiet", "origin/main")
             before = untracked(root)
             plan_and_apply(req, root, issue_number, dry_run=False)
-            ok, step, output = run_gates(root)
+            ok, step, output = run_gates(root, req=req)
             if not ok:
                 rollback(root, before)
                 if notify:
@@ -1055,10 +1041,7 @@ def run(issue_number, body, *, root=ROOT, dry_run=False, do_push=False, api=None
             return 1
         print("已推送 %s" % sha[:7])
 
-    app, source_file = published_app(root, req.repo)
-    if app is None:
-        app = {"name": req.name, "bundleIdentifier": req.bundle, "versions": []}
-        source_file = requested_source(req)
+    app, source_file = published_app(root, req.repo, req.bundle)
     sub = SUBSCRIPTIONS[source_file]
     if notify:
         notify.comment(issue_number, success_comment(req, app, source_file, sub, sha, repo_full,
@@ -1089,7 +1072,7 @@ def main(argv=None) -> int:
     parser.add_argument("--apply", action="store_true",
                         help="本地真正写盘并跑门禁（不动远端，不带 --push 就只提交到本地）")
     parser.add_argument("--force-new", action="store_true",
-                        help="即使目录里已有同 repo 也照样生成条目（用于对照 #7 这类已收录的 issue）")
+                        help="dry-run 时也生成已有条目（用于对照 #7 这类已收录的 issue）")
     parser.add_argument("--ensure-labels", action="store_true", help="创建四个 label 后退出")
     parser.add_argument("--offline", action="store_true", help="完全不联网")
     args = parser.parse_args(argv)

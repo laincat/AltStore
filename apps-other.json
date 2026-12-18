@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source.other",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "工具与其他",
-  "description": "收录 30 款 iOS 应用，涵盖实用工具、远程桌面、社交及其他应用。",
+  "description": "收录 41 款 iOS 应用，涵盖实用工具、开发、虚拟机、远程桌面与其他应用。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -167,14 +167,14 @@
       "installNotesSource": "https://github.com/altstoreio/AltStore#minimum-project-requirements"
     },
     {
-      "name": "Apollo Reborn",
-      "bundleIdentifier": "com.christianselig.Apollo",
-      "developerName": "Apollo-Reborn",
-      "subtitle": "影音娱乐 · 上游 Apollo-Reborn",
-      "localizedDescription": "iOS tweak for Apollo for Reddit app that lets you continue using Apollo with your own API keys after its shutdown in June 2023. The tweak also unlocks several Ultra features and includes several enhancements and fixes\n\n上游项目：https://github.com/Apollo-Reborn/Apollo-Reborn\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
-      "iconURL": "https://raw.githubusercontent.com/Apollo-Reborn/Apollo-Reborn/main/Resources/apollo-reborn-options-icon.png",
-      "tintColor": "#B655CE",
-      "category": "entertainment",
+      "name": "AppDB",
+      "bundleIdentifier": "it.ned.appdb-ios",
+      "developerName": "n3d1117",
+      "subtitle": "非官方 AppDB 客户端",
+      "localizedDescription": "用于浏览和管理 AppDB 软件目录；服务及目录内容由其各维护方提供。该客户端长期未发布新版，服务端变动可能影响连接。\n\n上游项目：https://github.com/n3d1117/appdb",
+      "iconURL": "https://github.com/n3d1117.png",
+      "tintColor": "#367C83",
+      "category": "utilities",
       "appPermissions": {
         "entitlements": [],
         "privacy": {}
@@ -184,59 +184,51 @@
           "track": "stable",
           "releases": [
             {
-              "version": "4.2.1",
-              "date": "2026-12-14",
-              "publishedAt": "2026-12-14T01:12:11Z",
-              "releasePublishedAt": "2026-12-14T01:12:11Z",
+              "version": "1.1.6",
+              "date": "2023-08-24",
+              "publishedAt": "2023-08-24T09:47:30Z",
+              "releasePublishedAt": "2023-08-24T09:47:30Z",
               "prerelease": false,
-              "buildVersion": "306",
-              "buildNumber": "306",
-              "localizedDescription": "Features\n\n- Ship two IPAs, Apollo Reborn and Apollo Reborn No Extensions, in place of six: they're the former GLASS builds under new names and install on the same iOS versions as before (#1878: @IllIIllIllIllII)\n  - Every source you already use, including Standard, No Extensions and GLASS Icons, now installs the matching build and updates it in place\n  - Updating from the Standard build on iOS 26 or 27 turns Liquid Glass on; switch back to the classic look under Settings → Apollo Reborn → Interface → Appearance. Below iOS 26 nothing changes, and the iPhone Duo always uses Liquid Glass\n- Add Holiday extras under Settings → Apollo Reborn → Interface → Special, all off by default: Snowfall acro…",
-              "downloadURL": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.1/Apollo-Reborn-4.2.1.ipa",
-              "size": 136008597,
-              "minOSVersion": "15.0",
-              "releaseTag": "v1.15.11_4.2.1",
-              "source": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/tag/v1.15.11_4.2.1",
-              "assetUploadedAt": "2026-12-14T01:10:37Z",
-              "assetID": "877190892",
-              "assetDigest": "sha256:f445b773a2341e0b3c36de5498e83f73373bde0dc8c68135fb0893dd3ad88c8e"
+              "buildVersion": "1",
+              "buildNumber": "1",
+              "localizedDescription": "Update to latest appdb API version, fix bugs, replace old PLUS options",
+              "downloadURL": "https://github.com/n3d1117/appdb/releases/download/v1.1.6/appdb-v1.1.6-stev3fvcks.ipa",
+              "size": 23229778,
+              "minOSVersion": "12.0",
+              "releaseTag": "v1.1.6",
+              "source": "https://github.com/n3d1117/appdb/releases/tag/v1.1.6",
+              "assetUploadedAt": "2023-08-24T09:47:21Z",
+              "assetID": "122903798"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "4.2.1",
-          "date": "2026-12-14",
-          "publishedAt": "2026-12-14T01:12:11Z",
-          "releasePublishedAt": "2026-12-14T01:12:11Z",
+          "version": "1.1.6",
+          "date": "2023-08-24",
+          "publishedAt": "2023-08-24T09:47:30Z",
+          "releasePublishedAt": "2023-08-24T09:47:30Z",
           "prerelease": false,
-          "buildVersion": "306",
-          "buildNumber": "306",
-          "localizedDescription": "Features\n\n- Ship two IPAs, Apollo Reborn and Apollo Reborn No Extensions, in place of six: they're the former GLASS builds under new names and install on the same iOS versions as before (#1878: @IllIIllIllIllII)\n  - Every source you already use, including Standard, No Extensions and GLASS Icons, now installs the matching build and updates it in place\n  - Updating from the Standard build on iOS 26 or 27 turns Liquid Glass on; switch back to the classic look under Settings → Apollo Reborn → Interface → Appearance. Below iOS 26 nothing changes, and the iPhone Duo always uses Liquid Glass\n- Add Holiday extras under Settings → Apollo Reborn → Interface → Special, all off by default: Snowfall acro…",
-          "downloadURL": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.1/Apollo-Reborn-4.2.1.ipa",
-          "size": 136008597,
-          "minOSVersion": "15.0",
-          "releaseTag": "v1.15.11_4.2.1",
-          "source": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/tag/v1.15.11_4.2.1",
-          "assetUploadedAt": "2026-12-14T01:10:37Z",
-          "assetID": "877190892",
-          "assetDigest": "sha256:f445b773a2341e0b3c36de5498e83f73373bde0dc8c68135fb0893dd3ad88c8e"
+          "buildVersion": "1",
+          "buildNumber": "1",
+          "localizedDescription": "Update to latest appdb API version, fix bugs, replace old PLUS options",
+          "downloadURL": "https://github.com/n3d1117/appdb/releases/download/v1.1.6/appdb-v1.1.6-stev3fvcks.ipa",
+          "size": 23229778,
+          "minOSVersion": "12.0",
+          "releaseTag": "v1.1.6",
+          "source": "https://github.com/n3d1117/appdb/releases/tag/v1.1.6",
+          "assetUploadedAt": "2023-08-24T09:47:21Z",
+          "assetID": "122903798"
         }
       ],
-      "version": "4.2.1",
-      "versionDate": "2026-12-14",
-      "versionDescription": "Features\n\n- Ship two IPAs, Apollo Reborn and Apollo Reborn No Extensions, in place of six: they're the former GLASS builds under new names and install on the same iOS versions as before (#1878: @IllIIllIllIllII)\n  - Every source you already use, including Standard, No Extensions and GLASS Icons, now installs the matching build and updates it in place\n  - Updating from the Standard build on iOS 26 or 27 turns Liquid Glass on; switch back to the classic look under Settings → Apollo Reborn → Interface → Appearance. Below iOS 26 nothing changes, and the iPhone Duo always uses Liquid Glass\n- Add Holiday extras under Settings → Apollo Reborn → Interface → Special, all off by default: Snowfall acro…",
-      "downloadURL": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.2.1/Apollo-Reborn-4.2.1.ipa",
-      "size": 136008597,
-      "minOSVersion": "15.0",
-      "screenshots": [
-        "https://raw.githubusercontent.com/Apollo-Reborn/Apollo-Reborn/main/Resources/ApolloRebornPreviewBanner.jpg",
-        "https://raw.githubusercontent.com/Apollo-Reborn/Apollo-Reborn/main/Resources/screenshots/banned-profile-ui/compact-card.png",
-        "https://raw.githubusercontent.com/Apollo-Reborn/Apollo-Reborn/main/Resources/screenshots/banned-profile-ui/long-press-peek.png"
-      ],
-      "installNotes": "本源提供含扩展的 Apollo Reborn，4.2.1 起原 GLASS 包沿用标准版文件名。主应用沿用 com.christianselig.Apollo。4.2.1 含 7 个扩展，全部保留时连同主应用共需 8 个 App ID。免费 Apple ID 每 7 天可注册 10 个 App ID，名额不足时可从上游另选只需 1 个 App ID 的 No Extensions 版。Reddit API Key 和推送权限要求见上游说明。",
-      "installNotesSource": "https://github.com/Apollo-Reborn/Apollo-Reborn#which-build-should-i-install"
+      "version": "1.1.6",
+      "versionDate": "2023-08-24",
+      "versionDescription": "Update to latest appdb API version, fix bugs, replace old PLUS options",
+      "downloadURL": "https://github.com/n3d1117/appdb/releases/download/v1.1.6/appdb-v1.1.6-stev3fvcks.ipa",
+      "size": 23229778,
+      "minOSVersion": "12.0",
+      "sourceGroup": "other"
     },
     {
       "name": "Asspp",
@@ -343,6 +335,70 @@
       ]
     },
     {
+      "name": "Azula",
+      "bundleIdentifier": "Lilliana.AzulaApp",
+      "developerName": "Paisseon",
+      "subtitle": "IPA 调整工具",
+      "localizedDescription": "面向开发和测试的本地 IPA 调整工具；改动会使原有签名失效。\n\n上游项目：https://github.com/Paisseon/Azula",
+      "iconURL": "https://github.com/Paisseon.png",
+      "tintColor": "#367C83",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.0",
+              "date": "2023-03-16",
+              "publishedAt": "2023-03-16T20:43:47Z",
+              "releasePublishedAt": "2023-03-16T20:43:47Z",
+              "prerelease": false,
+              "buildVersion": "1",
+              "buildNumber": "1",
+              "localizedDescription": "上游未填写本版更新说明，可到项目发布页查看。",
+              "downloadURL": "https://github.com/Paisseon/Azula/releases/download/v1.0.1/Azula.ipa",
+              "size": 1532047,
+              "minOSVersion": "14.0",
+              "releaseTag": "v1.0.1",
+              "source": "https://github.com/Paisseon/Azula/releases/tag/v1.0.1",
+              "assetUploadedAt": "2023-03-16T20:43:35Z",
+              "assetID": "99699540"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0",
+          "date": "2023-03-16",
+          "publishedAt": "2023-03-16T20:43:47Z",
+          "releasePublishedAt": "2023-03-16T20:43:47Z",
+          "prerelease": false,
+          "buildVersion": "1",
+          "buildNumber": "1",
+          "localizedDescription": "上游未填写本版更新说明，可到项目发布页查看。",
+          "downloadURL": "https://github.com/Paisseon/Azula/releases/download/v1.0.1/Azula.ipa",
+          "size": 1532047,
+          "minOSVersion": "14.0",
+          "releaseTag": "v1.0.1",
+          "source": "https://github.com/Paisseon/Azula/releases/tag/v1.0.1",
+          "assetUploadedAt": "2023-03-16T20:43:35Z",
+          "assetID": "99699540"
+        }
+      ],
+      "version": "1.0",
+      "versionDate": "2023-03-16",
+      "versionDescription": "上游未填写本版更新说明，可到项目发布页查看。",
+      "downloadURL": "https://github.com/Paisseon/Azula/releases/download/v1.0.1/Azula.ipa",
+      "size": 1532047,
+      "minOSVersion": "14.0",
+      "sourceGroup": "other"
+    },
+    {
       "name": "Camlo",
       "bundleIdentifier": "com.kianuni.Camlo",
       "developerName": "Kianuni",
@@ -406,6 +462,204 @@
       "downloadURL": "https://github.com/Kianuni/Camlo/releases/download/v1.3.5/Camlo_v1.3.5_Bilingual.ipa",
       "size": 9566762,
       "minOSVersion": "26.0"
+    },
+    {
+      "name": "Code App",
+      "bundleIdentifier": "thebaselab.VS-Code",
+      "developerName": "thebaselab",
+      "subtitle": "移动代码编辑器",
+      "localizedDescription": "提供代码编辑、终端和本地语言运行环境，适合 iPhone 和 iPad 上的开发工作。\n\n上游项目：https://github.com/thebaselab/codeapp",
+      "iconURL": "https://github.com/thebaselab.png",
+      "tintColor": "#367C83",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.12.4",
+              "date": "2026-11-23",
+              "publishedAt": "2026-11-23T10:06:46Z",
+              "releasePublishedAt": "2026-11-23T09:58:13Z",
+              "prerelease": false,
+              "buildVersion": "336",
+              "buildNumber": "336",
+              "localizedDescription": "- Persian language support\r\n- Various bug fixes\r\n- Special thanks to @YONN2222 for contribution\r\nWhat's Changed\r\n* Fix typos in README by @NabilMx99 in https://github.com/thebaselab/codeapp/pull/1336\r\n* Register Turkish localization in Settings and bump app version to 1.12.3 by @bummoblizard with @Copilot in https://github.com/thebaselab/codeapp/pull/1338\r\n* Fix malformed Turkish localization string causing Xcode plist parse failure by @bummoblizard with @Copilot in https://github.com/thebaselab/codeapp/pull/1339\r\n* feat(localization): add French language support by @NabilMx99 in https://github.com/thebaselab/codeapp/pull/1341\r\n* feat(localization): add Persian language support by @aliafshan…",
+              "downloadURL": "https://github.com/thebaselab/codeapp/releases/download/1.12.4/Code.ipa",
+              "size": 386723038,
+              "minOSVersion": "16.0",
+              "releaseTag": "1.12.4",
+              "source": "https://github.com/thebaselab/codeapp/releases/tag/1.12.4",
+              "assetUploadedAt": "2026-11-23T10:06:46Z",
+              "assetID": "782439016",
+              "assetDigest": "sha256:142ab0666af1db91ffbc0ea90d72153f1033a2172c7ad35c5e46698dfc4083bd"
+            },
+            {
+              "version": "1.4.6",
+              "date": "2023-08-24",
+              "publishedAt": "2023-08-24T06:58:04Z",
+              "releasePublishedAt": "2023-08-23T16:33:46Z",
+              "prerelease": false,
+              "buildVersion": "217",
+              "buildNumber": "217",
+              "localizedDescription": "1.4.6 (August 2023)\r\n- Version Control\r\n  - Authentication\r\n    - SSH key authentication\r\n    - Multiple credentials\r\n  - New features\r\n    - Pulling from remote\r\n    - Conflict resolution\r\n    - Create/delete branches and tags\r\n    - Pushing tags\r\n    - lg2 command\r\n- Other improvements\r\n  - Adjustable sidebar width\r\n  - bits/stdc++.h header in Clang\r\n  - Option to use remote C compiler instead of the local one\r\n  - Fixes a bug where key files cannot be imported\r\n  - iOS Lockdown mode support\r\nWhat's Changed\r\n* shell: lg2 (git) command by @bummoblizard in https://github.com/thebaselab/codeapp/pull/887\r\n* [WIP] pull with fast-forward merge by @bummoblizard in https://github.com/thebaselab/co…",
+              "downloadURL": "https://github.com/thebaselab/codeapp/releases/download/1.4.6/Code.ipa",
+              "size": 183322343,
+              "minOSVersion": "15.2",
+              "releaseTag": "1.4.6",
+              "source": "https://github.com/thebaselab/codeapp/releases/tag/1.4.6",
+              "assetUploadedAt": "2023-08-24T06:58:04Z",
+              "assetID": "122883600"
+            },
+            {
+              "version": "1.3.6",
+              "date": "2022-10-01",
+              "publishedAt": "2022-10-01T14:22:11Z",
+              "releasePublishedAt": "2022-10-01T06:10:02Z",
+              "prerelease": false,
+              "buildVersion": "118",
+              "buildNumber": "118",
+              "localizedDescription": "- Upgrade Node.js to v16.17.0\r\n- Syntax highlighting for svelte\r\n- New editor themes\r\n- Properly handle terminal terminate signals\r\n- Support opening directories with code command\r\n- Fix a bug that prevents emmet from working\r\nWhat's Changed\r\n* Node.js 16.17.0 and yarn support by @bummoblizard in https://github.com/thebaselab/codeapp/pull/566\r\n* terminal: Properly handle Ctrl-C / Ctrl-D signals #564 by @bummoblizard in https://github.com/thebaselab/codeapp/pull/574\r\n\r\n\r\nFull Changelog: https://github.com/thebaselab/codeapp/compare/1.3.5...1.3.6",
+              "downloadURL": "https://github.com/thebaselab/codeapp/releases/download/1.3.6/Code.ipa",
+              "size": 185409148,
+              "minOSVersion": "15.0",
+              "releaseTag": "1.3.6",
+              "source": "https://github.com/thebaselab/codeapp/releases/tag/1.3.6",
+              "assetUploadedAt": "2022-10-01T14:22:11Z",
+              "assetID": "79642749"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.12.4",
+          "date": "2026-11-23",
+          "publishedAt": "2026-11-23T10:06:46Z",
+          "releasePublishedAt": "2026-11-23T09:58:13Z",
+          "prerelease": false,
+          "buildVersion": "336",
+          "buildNumber": "336",
+          "localizedDescription": "- Persian language support\r\n- Various bug fixes\r\n- Special thanks to @YONN2222 for contribution\r\nWhat's Changed\r\n* Fix typos in README by @NabilMx99 in https://github.com/thebaselab/codeapp/pull/1336\r\n* Register Turkish localization in Settings and bump app version to 1.12.3 by @bummoblizard with @Copilot in https://github.com/thebaselab/codeapp/pull/1338\r\n* Fix malformed Turkish localization string causing Xcode plist parse failure by @bummoblizard with @Copilot in https://github.com/thebaselab/codeapp/pull/1339\r\n* feat(localization): add French language support by @NabilMx99 in https://github.com/thebaselab/codeapp/pull/1341\r\n* feat(localization): add Persian language support by @aliafshan…",
+          "downloadURL": "https://github.com/thebaselab/codeapp/releases/download/1.12.4/Code.ipa",
+          "size": 386723038,
+          "minOSVersion": "16.0",
+          "releaseTag": "1.12.4",
+          "source": "https://github.com/thebaselab/codeapp/releases/tag/1.12.4",
+          "assetUploadedAt": "2026-11-23T10:06:46Z",
+          "assetID": "782439016",
+          "assetDigest": "sha256:142ab0666af1db91ffbc0ea90d72153f1033a2172c7ad35c5e46698dfc4083bd"
+        },
+        {
+          "version": "1.4.6",
+          "date": "2023-08-24",
+          "publishedAt": "2023-08-24T06:58:04Z",
+          "releasePublishedAt": "2023-08-23T16:33:46Z",
+          "prerelease": false,
+          "buildVersion": "217",
+          "buildNumber": "217",
+          "localizedDescription": "1.4.6 (August 2023)\r\n- Version Control\r\n  - Authentication\r\n    - SSH key authentication\r\n    - Multiple credentials\r\n  - New features\r\n    - Pulling from remote\r\n    - Conflict resolution\r\n    - Create/delete branches and tags\r\n    - Pushing tags\r\n    - lg2 command\r\n- Other improvements\r\n  - Adjustable sidebar width\r\n  - bits/stdc++.h header in Clang\r\n  - Option to use remote C compiler instead of the local one\r\n  - Fixes a bug where key files cannot be imported\r\n  - iOS Lockdown mode support\r\nWhat's Changed\r\n* shell: lg2 (git) command by @bummoblizard in https://github.com/thebaselab/codeapp/pull/887\r\n* [WIP] pull with fast-forward merge by @bummoblizard in https://github.com/thebaselab/co…",
+          "downloadURL": "https://github.com/thebaselab/codeapp/releases/download/1.4.6/Code.ipa",
+          "size": 183322343,
+          "minOSVersion": "15.2",
+          "releaseTag": "1.4.6",
+          "source": "https://github.com/thebaselab/codeapp/releases/tag/1.4.6",
+          "assetUploadedAt": "2023-08-24T06:58:04Z",
+          "assetID": "122883600"
+        },
+        {
+          "version": "1.3.6",
+          "date": "2022-10-01",
+          "publishedAt": "2022-10-01T14:22:11Z",
+          "releasePublishedAt": "2022-10-01T06:10:02Z",
+          "prerelease": false,
+          "buildVersion": "118",
+          "buildNumber": "118",
+          "localizedDescription": "- Upgrade Node.js to v16.17.0\r\n- Syntax highlighting for svelte\r\n- New editor themes\r\n- Properly handle terminal terminate signals\r\n- Support opening directories with code command\r\n- Fix a bug that prevents emmet from working\r\nWhat's Changed\r\n* Node.js 16.17.0 and yarn support by @bummoblizard in https://github.com/thebaselab/codeapp/pull/566\r\n* terminal: Properly handle Ctrl-C / Ctrl-D signals #564 by @bummoblizard in https://github.com/thebaselab/codeapp/pull/574\r\n\r\n\r\nFull Changelog: https://github.com/thebaselab/codeapp/compare/1.3.5...1.3.6",
+          "downloadURL": "https://github.com/thebaselab/codeapp/releases/download/1.3.6/Code.ipa",
+          "size": 185409148,
+          "minOSVersion": "15.0",
+          "releaseTag": "1.3.6",
+          "source": "https://github.com/thebaselab/codeapp/releases/tag/1.3.6",
+          "assetUploadedAt": "2022-10-01T14:22:11Z",
+          "assetID": "79642749"
+        }
+      ],
+      "version": "1.12.4",
+      "versionDate": "2026-11-23",
+      "versionDescription": "- Persian language support\r\n- Various bug fixes\r\n- Special thanks to @YONN2222 for contribution\r\nWhat's Changed\r\n* Fix typos in README by @NabilMx99 in https://github.com/thebaselab/codeapp/pull/1336\r\n* Register Turkish localization in Settings and bump app version to 1.12.3 by @bummoblizard with @Copilot in https://github.com/thebaselab/codeapp/pull/1338\r\n* Fix malformed Turkish localization string causing Xcode plist parse failure by @bummoblizard with @Copilot in https://github.com/thebaselab/codeapp/pull/1339\r\n* feat(localization): add French language support by @NabilMx99 in https://github.com/thebaselab/codeapp/pull/1341\r\n* feat(localization): add Persian language support by @aliafshan…",
+      "downloadURL": "https://github.com/thebaselab/codeapp/releases/download/1.12.4/Code.ipa",
+      "size": 386723038,
+      "minOSVersion": "16.0",
+      "sourceGroup": "other"
+    },
+    {
+      "name": "DebToIPA",
+      "bundleIdentifier": "net.sourceloc.DebToIPA",
+      "developerName": "sourcelocation",
+      "subtitle": "安装包格式转换",
+      "localizedDescription": "将兼容的 Debian 软件包转换为 IPA，供检查和整理软件包使用。\n\n上游项目：https://github.com/sourcelocation/DebToIPA",
+      "iconURL": "https://github.com/sourcelocation.png",
+      "tintColor": "#367C83",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.0.2",
+              "date": "2022-10-18",
+              "publishedAt": "2022-10-18T21:37:30Z",
+              "releasePublishedAt": "2022-10-18T21:37:30Z",
+              "prerelease": false,
+              "buildVersion": "1",
+              "buildNumber": "1",
+              "localizedDescription": "- Parallel conversion support (#10)\r\n- .ipa files are now saved to app storage. They will be stored and ready to be shared until manually removed.",
+              "downloadURL": "https://github.com/sourcelocation/DebToIPA/releases/download/1.1.1/DebToIPA-1.1.1.ipa",
+              "size": 1238055,
+              "minOSVersion": "15.0",
+              "releaseTag": "1.1.1",
+              "source": "https://github.com/sourcelocation/DebToIPA/releases/tag/1.1.1",
+              "assetUploadedAt": "2022-10-18T19:06:08Z",
+              "assetID": "81449680"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0.2",
+          "date": "2022-10-18",
+          "publishedAt": "2022-10-18T21:37:30Z",
+          "releasePublishedAt": "2022-10-18T21:37:30Z",
+          "prerelease": false,
+          "buildVersion": "1",
+          "buildNumber": "1",
+          "localizedDescription": "- Parallel conversion support (#10)\r\n- .ipa files are now saved to app storage. They will be stored and ready to be shared until manually removed.",
+          "downloadURL": "https://github.com/sourcelocation/DebToIPA/releases/download/1.1.1/DebToIPA-1.1.1.ipa",
+          "size": 1238055,
+          "minOSVersion": "15.0",
+          "releaseTag": "1.1.1",
+          "source": "https://github.com/sourcelocation/DebToIPA/releases/tag/1.1.1",
+          "assetUploadedAt": "2022-10-18T19:06:08Z",
+          "assetID": "81449680"
+        }
+      ],
+      "version": "1.0.2",
+      "versionDate": "2022-10-18",
+      "versionDescription": "- Parallel conversion support (#10)\r\n- .ipa files are now saved to app storage. They will be stored and ready to be shared until manually removed.",
+      "downloadURL": "https://github.com/sourcelocation/DebToIPA/releases/download/1.1.1/DebToIPA-1.1.1.ipa",
+      "size": 1238055,
+      "minOSVersion": "15.0",
+      "sourceGroup": "other"
     },
     {
       "name": "DLiPA",
@@ -677,6 +931,73 @@
       "minOSVersion": "16.0"
     },
     {
+      "name": "Flectar Mail",
+      "bundleIdentifier": "com.flectar.mail",
+      "developerName": "Flectar",
+      "subtitle": "邮件客户端测试版",
+      "localizedDescription": "Flectar 的 iOS 邮件客户端预览版。用于实际邮箱前请核对上游支持和隐私说明。\n\n上游项目：https://github.com/flectar/mail",
+      "iconURL": "https://github.com/flectar.png",
+      "tintColor": "#367C83",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.1.0",
+              "date": "2026-12-03",
+              "publishedAt": "2026-12-03T22:38:06Z",
+              "releasePublishedAt": "2026-12-03T22:38:06Z",
+              "prerelease": true,
+              "buildVersion": "1001001",
+              "buildNumber": "1001001",
+              "localizedDescription": "🧪 预发布 0.1.0-beta.1（2026-12-03）\n\nBeta 1 is the first beta of Flectar Mail. It brings Flectar Mail Sync to keep your setup the same on every device, tabs and windows for everything you have open, a far more capable composer, rules, search, translation and opt-in AI, new platforms, and fixes for the security issues described below.\n\nThis release includes 2,173 commits since alpha 7. Here are the changes you'll notice most.\nYour setup on every device\n\n- Flectar Mail Sync. Keep your accounts, preferences, templates, snoozes and reply reminders the same on all your devices. Everything is end-to-end encrypted, so not even Flectar Mail can read it, and your mail, contacts and calendars keep syncing with your mail provider.\n- Add a…",
+              "downloadURL": "https://github.com/flectar/mail/releases/download/v0.1.0-beta.1/flectar-mail-0.1.0-beta.1-ios-arm64.ipa",
+              "size": 50212147,
+              "minOSVersion": "17.0",
+              "releaseTag": "v0.1.0-beta.1",
+              "source": "https://github.com/flectar/mail/releases/tag/v0.1.0-beta.1",
+              "assetUploadedAt": "2026-12-03T22:37:26Z",
+              "assetID": "829384616",
+              "assetDigest": "sha256:cb4047263a31945da21940a75d48a16ee1dd8cc97200b24f338c2f658fa1f929"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-03",
+          "publishedAt": "2026-12-03T22:38:06Z",
+          "releasePublishedAt": "2026-12-03T22:38:06Z",
+          "prerelease": true,
+          "buildVersion": "1001001",
+          "buildNumber": "1001001",
+          "localizedDescription": "🧪 预发布 0.1.0-beta.1（2026-12-03）\n\nBeta 1 is the first beta of Flectar Mail. It brings Flectar Mail Sync to keep your setup the same on every device, tabs and windows for everything you have open, a far more capable composer, rules, search, translation and opt-in AI, new platforms, and fixes for the security issues described below.\n\nThis release includes 2,173 commits since alpha 7. Here are the changes you'll notice most.\nYour setup on every device\n\n- Flectar Mail Sync. Keep your accounts, preferences, templates, snoozes and reply reminders the same on all your devices. Everything is end-to-end encrypted, so not even Flectar Mail can read it, and your mail, contacts and calendars keep syncing with your mail provider.\n- Add a…",
+          "downloadURL": "https://github.com/flectar/mail/releases/download/v0.1.0-beta.1/flectar-mail-0.1.0-beta.1-ios-arm64.ipa",
+          "size": 50212147,
+          "minOSVersion": "17.0",
+          "releaseTag": "v0.1.0-beta.1",
+          "source": "https://github.com/flectar/mail/releases/tag/v0.1.0-beta.1",
+          "assetUploadedAt": "2026-12-03T22:37:26Z",
+          "assetID": "829384616",
+          "assetDigest": "sha256:cb4047263a31945da21940a75d48a16ee1dd8cc97200b24f338c2f658fa1f929"
+        }
+      ],
+      "version": "0.1.0",
+      "versionDate": "2026-12-03",
+      "versionDescription": "🧪 预发布 0.1.0-beta.1（2026-12-03）\n\nBeta 1 is the first beta of Flectar Mail. It brings Flectar Mail Sync to keep your setup the same on every device, tabs and windows for everything you have open, a far more capable composer, rules, search, translation and opt-in AI, new platforms, and fixes for the security issues described below.\n\nThis release includes 2,173 commits since alpha 7. Here are the changes you'll notice most.\nYour setup on every device\n\n- Flectar Mail Sync. Keep your accounts, preferences, templates, snoozes and reply reminders the same on all your devices. Everything is end-to-end encrypted, so not even Flectar Mail can read it, and your mail, contacts and calendars keep syncing with your mail provider.\n- Add a…",
+      "downloadURL": "https://github.com/flectar/mail/releases/download/v0.1.0-beta.1/flectar-mail-0.1.0-beta.1-ios-arm64.ipa",
+      "size": 50212147,
+      "minOSVersion": "17.0",
+      "sourceGroup": "other",
+      "beta": true
+    },
+    {
       "name": "GestaltEdit",
       "bundleIdentifier": "me.ssus.gestaltedit",
       "developerName": "frs0n",
@@ -805,6 +1126,72 @@
       "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.1.1/GestaltX_1.1.1.ipa",
       "size": 6774794,
       "minOSVersion": "26.0"
+    },
+    {
+      "name": "Henge",
+      "bundleIdentifier": "com.henge.app",
+      "developerName": "Leviidev",
+      "subtitle": "macOS 虚拟机",
+      "localizedDescription": "在 iPhone 或 iPad 上运行 macOS 虚拟环境；资源占用较高。\n\n上游项目：https://github.com/Leviidev/Henge",
+      "iconURL": "https://github.com/Leviidev.png",
+      "tintColor": "#367C83",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.3.0",
+              "date": "2026-11-10",
+              "publishedAt": "2026-11-10T23:53:38Z",
+              "releasePublishedAt": "2026-11-10T23:53:38Z",
+              "prerelease": false,
+              "buildVersion": "101",
+              "buildNumber": "101",
+              "localizedDescription": "What's new?\n- macOS Sonoma 14.6.1 and Ventura 13.6 in the Install tab: smaller downloads (14.1 and 12.3 GB) for devices short on storage\n- Sonoma's and Ventura's graphics drivers work with Henge, including Sonoma's moving wallpaper and video, without green bands\n- A light theme: Settings › Appearance picks System, Light or Dark (the session stays dark while a Mac runs)\n- The screen is a Magic Trackpad 2 to the Mac: macOS's own gestures, tap and hold clicks, and optional volume-button clicks (#54)\n- macOS downloads go on after Henge is closed or killed, and a trash button deletes a downloaded or partial one\n- macOS shuts down and restarts properly, and a Mac can start again without reopening…",
+              "downloadURL": "https://github.com/Leviidev/Henge/releases/download/0.3/Henge.ipa",
+              "size": 9036911,
+              "minOSVersion": "17.0",
+              "releaseTag": "0.3",
+              "source": "https://github.com/Leviidev/Henge/releases/tag/0.3",
+              "assetUploadedAt": "2026-11-10T23:53:25Z",
+              "assetID": "733420926",
+              "assetDigest": "sha256:b86afa682d98cea0a628dd3ef81a5532c1635ca8c0b654d6749bc4e7dd40cd0c"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.3.0",
+          "date": "2026-11-10",
+          "publishedAt": "2026-11-10T23:53:38Z",
+          "releasePublishedAt": "2026-11-10T23:53:38Z",
+          "prerelease": false,
+          "buildVersion": "101",
+          "buildNumber": "101",
+          "localizedDescription": "What's new?\n- macOS Sonoma 14.6.1 and Ventura 13.6 in the Install tab: smaller downloads (14.1 and 12.3 GB) for devices short on storage\n- Sonoma's and Ventura's graphics drivers work with Henge, including Sonoma's moving wallpaper and video, without green bands\n- A light theme: Settings › Appearance picks System, Light or Dark (the session stays dark while a Mac runs)\n- The screen is a Magic Trackpad 2 to the Mac: macOS's own gestures, tap and hold clicks, and optional volume-button clicks (#54)\n- macOS downloads go on after Henge is closed or killed, and a trash button deletes a downloaded or partial one\n- macOS shuts down and restarts properly, and a Mac can start again without reopening…",
+          "downloadURL": "https://github.com/Leviidev/Henge/releases/download/0.3/Henge.ipa",
+          "size": 9036911,
+          "minOSVersion": "17.0",
+          "releaseTag": "0.3",
+          "source": "https://github.com/Leviidev/Henge/releases/tag/0.3",
+          "assetUploadedAt": "2026-11-10T23:53:25Z",
+          "assetID": "733420926",
+          "assetDigest": "sha256:b86afa682d98cea0a628dd3ef81a5532c1635ca8c0b654d6749bc4e7dd40cd0c"
+        }
+      ],
+      "version": "0.3.0",
+      "versionDate": "2026-11-10",
+      "versionDescription": "What's new?\n- macOS Sonoma 14.6.1 and Ventura 13.6 in the Install tab: smaller downloads (14.1 and 12.3 GB) for devices short on storage\n- Sonoma's and Ventura's graphics drivers work with Henge, including Sonoma's moving wallpaper and video, without green bands\n- A light theme: Settings › Appearance picks System, Light or Dark (the session stays dark while a Mac runs)\n- The screen is a Magic Trackpad 2 to the Mac: macOS's own gestures, tap and hold clicks, and optional volume-button clicks (#54)\n- macOS downloads go on after Henge is closed or killed, and a trash button deletes a downloaded or partial one\n- macOS shuts down and restarts properly, and a Mac can start again without reopening…",
+      "downloadURL": "https://github.com/Leviidev/Henge/releases/download/0.3/Henge.ipa",
+      "size": 9036911,
+      "minOSVersion": "17.0",
+      "sourceGroup": "other"
     },
     {
       "name": "HermesEnabler",
@@ -947,6 +1334,72 @@
       "installNotesSource": "https://github.com/Leviidev/Husk"
     },
     {
+      "name": "IPA Watch",
+      "bundleIdentifier": "org.ipawatch.app",
+      "developerName": "Amer Alotaibi",
+      "subtitle": "IPA 发布跟踪",
+      "localizedDescription": "订阅 GitHub Releases，跟踪所选 iOS 应用的 IPA 发布。\n\n上游项目：https://github.com/ahalotaibi/IPA-Watch",
+      "iconURL": "https://raw.githubusercontent.com/ahalotaibi/IPA-Watch/v1.3.1/ios/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "tintColor": "#367C83",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.3.6",
+              "date": "2026-12-16",
+              "publishedAt": "2026-12-16T12:15:59Z",
+              "releasePublishedAt": "2026-12-16T12:15:59Z",
+              "prerelease": false,
+              "buildVersion": "1",
+              "buildNumber": "1",
+              "localizedDescription": "What's New\nGeneral fixes and improvements.\nالجديد\nإصلاحات عامة وتحسينات.",
+              "downloadURL": "https://github.com/ahalotaibi/IPA-Watch/releases/download/v1.3.6/IPA-Watch-1.3.6-unsigned.ipa",
+              "size": 6921220,
+              "minOSVersion": "16.0",
+              "releaseTag": "v1.3.6",
+              "source": "https://github.com/ahalotaibi/IPA-Watch/releases/tag/v1.3.6",
+              "assetUploadedAt": "2026-12-16T12:15:57Z",
+              "assetID": "890325996",
+              "assetDigest": "sha256:454313c79addb7a8236c3734863b10a402e1148301c8ba05d42e8b2ca2d38fd1"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.3.6",
+          "date": "2026-12-16",
+          "publishedAt": "2026-12-16T12:15:59Z",
+          "releasePublishedAt": "2026-12-16T12:15:59Z",
+          "prerelease": false,
+          "buildVersion": "1",
+          "buildNumber": "1",
+          "localizedDescription": "What's New\nGeneral fixes and improvements.\nالجديد\nإصلاحات عامة وتحسينات.",
+          "downloadURL": "https://github.com/ahalotaibi/IPA-Watch/releases/download/v1.3.6/IPA-Watch-1.3.6-unsigned.ipa",
+          "size": 6921220,
+          "minOSVersion": "16.0",
+          "releaseTag": "v1.3.6",
+          "source": "https://github.com/ahalotaibi/IPA-Watch/releases/tag/v1.3.6",
+          "assetUploadedAt": "2026-12-16T12:15:57Z",
+          "assetID": "890325996",
+          "assetDigest": "sha256:454313c79addb7a8236c3734863b10a402e1148301c8ba05d42e8b2ca2d38fd1"
+        }
+      ],
+      "version": "1.3.6",
+      "versionDate": "2026-12-16",
+      "versionDescription": "What's New\nGeneral fixes and improvements.\nالجديد\nإصلاحات عامة وتحسينات.",
+      "downloadURL": "https://github.com/ahalotaibi/IPA-Watch/releases/download/v1.3.6/IPA-Watch-1.3.6-unsigned.ipa",
+      "size": 6921220,
+      "minOSVersion": "16.0",
+      "sourceGroup": "other"
+    },
+    {
       "name": "iPadn",
       "bundleIdentifier": "app.local.iPadn",
       "developerName": "mengangs",
@@ -1012,6 +1465,73 @@
       "minOSVersion": "16.0"
     },
     {
+      "name": "iSH",
+      "bundleIdentifier": "app.ish.iSH",
+      "developerName": "iSH contributors",
+      "subtitle": "Alpine Linux 终端",
+      "localizedDescription": "通过用户态 x86 模拟提供 Alpine Linux 命令行。\n\n上游项目：https://github.com/ish-app/ish",
+      "iconURL": "https://github.com/ish-app.png",
+      "tintColor": "#367C83",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.3.3",
+              "date": "2026-08-22",
+              "publishedAt": "2026-08-22T06:20:15Z",
+              "releasePublishedAt": "2026-08-22T06:20:14Z",
+              "prerelease": true,
+              "buildVersion": "813",
+              "buildNumber": "813",
+              "localizedDescription": "🧪 预发布 builds/813（2026-08-22）\n\nAutomated daily build",
+              "downloadURL": "https://github.com/ish-app/ish/releases/download/builds/813/iSH.ipa",
+              "size": 4602446,
+              "minOSVersion": "11.0",
+              "releaseTag": "builds/813",
+              "source": "https://github.com/ish-app/ish/releases/tag/builds/813",
+              "assetUploadedAt": "2026-08-22T06:20:15Z",
+              "assetID": "524742635",
+              "assetDigest": "sha256:f2d389ca859d380e2f53259a245340e22c64dba68db73f5977f75a3464e1ee3d"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.3.3",
+          "date": "2026-08-22",
+          "publishedAt": "2026-08-22T06:20:15Z",
+          "releasePublishedAt": "2026-08-22T06:20:14Z",
+          "prerelease": true,
+          "buildVersion": "813",
+          "buildNumber": "813",
+          "localizedDescription": "🧪 预发布 builds/813（2026-08-22）\n\nAutomated daily build",
+          "downloadURL": "https://github.com/ish-app/ish/releases/download/builds/813/iSH.ipa",
+          "size": 4602446,
+          "minOSVersion": "11.0",
+          "releaseTag": "builds/813",
+          "source": "https://github.com/ish-app/ish/releases/tag/builds/813",
+          "assetUploadedAt": "2026-08-22T06:20:15Z",
+          "assetID": "524742635",
+          "assetDigest": "sha256:f2d389ca859d380e2f53259a245340e22c64dba68db73f5977f75a3464e1ee3d"
+        }
+      ],
+      "version": "1.3.3",
+      "versionDate": "2026-08-22",
+      "versionDescription": "🧪 预发布 builds/813（2026-08-22）\n\nAutomated daily build",
+      "downloadURL": "https://github.com/ish-app/ish/releases/download/builds/813/iSH.ipa",
+      "size": 4602446,
+      "minOSVersion": "11.0",
+      "sourceGroup": "other",
+      "beta": true
+    },
+    {
       "name": "iTorrent",
       "bundleIdentifier": "com.xitrix.iTorrent2",
       "developerName": "XITRIX",
@@ -1075,6 +1595,72 @@
       "downloadURL": "https://github.com/XITRIX/iTorrent/releases/download/v2.3.0-1/iTorrent.ipa",
       "size": 25073464,
       "minOSVersion": "16.0"
+    },
+    {
+      "name": "LBox",
+      "bundleIdentifier": "Lolendor.LBox",
+      "developerName": "Lolendor",
+      "subtitle": "LiveContainer 源管理",
+      "localizedDescription": "管理 LiveContainer 的应用源和订阅，需要搭配 LiveContainer 使用。\n\n上游项目：https://github.com/Lolendor/LBox",
+      "iconURL": "https://github.com/Lolendor.png",
+      "tintColor": "#367C83",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.2",
+              "date": "2025-12-08",
+              "publishedAt": "2025-12-08T02:44:03Z",
+              "releasePublishedAt": "2025-12-08T02:13:43Z",
+              "prerelease": false,
+              "buildVersion": "1",
+              "buildNumber": "1",
+              "localizedDescription": "📥 Installation\r\n\r\n> Recommendation: Please install this IPA using LiveContainer.\r\n\r\n_Automated build #5_\r\n🚀 What's New in This Update\r\n\r\nThis update focuses on stability, data persistence, and refining the user experience within the app.\r\n🔔 In-App Notifications\r\nExperience a smoother interface.\r\n*   Custom UI Alerts: added a new notification system. When you are active inside the app, you will now see custom interface notifications instead of standard system banners.\r\n💾 Comprehensive Data Saving\r\nYour configuration is safe.\r\n*   Full Parameter Persistence: Previously, only some settings were saved. Fixed this behavior so that ALL application parameters and preferences are now fully saved and…",
+              "downloadURL": "https://github.com/Lolendor/LBox/releases/download/v1.2/LBox.ipa",
+              "size": 614768,
+              "minOSVersion": "17.6",
+              "releaseTag": "v1.2",
+              "source": "https://github.com/Lolendor/LBox/releases/tag/v1.2",
+              "assetUploadedAt": "2025-12-08T02:44:03Z",
+              "assetID": "325713989",
+              "assetDigest": "sha256:e1e8e280ee6c0e510ccdbb6d75ce13fe841396b1a832ede50e73da5a343031d2"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.2",
+          "date": "2025-12-08",
+          "publishedAt": "2025-12-08T02:44:03Z",
+          "releasePublishedAt": "2025-12-08T02:13:43Z",
+          "prerelease": false,
+          "buildVersion": "1",
+          "buildNumber": "1",
+          "localizedDescription": "📥 Installation\r\n\r\n> Recommendation: Please install this IPA using LiveContainer.\r\n\r\n_Automated build #5_\r\n🚀 What's New in This Update\r\n\r\nThis update focuses on stability, data persistence, and refining the user experience within the app.\r\n🔔 In-App Notifications\r\nExperience a smoother interface.\r\n*   Custom UI Alerts: added a new notification system. When you are active inside the app, you will now see custom interface notifications instead of standard system banners.\r\n💾 Comprehensive Data Saving\r\nYour configuration is safe.\r\n*   Full Parameter Persistence: Previously, only some settings were saved. Fixed this behavior so that ALL application parameters and preferences are now fully saved and…",
+          "downloadURL": "https://github.com/Lolendor/LBox/releases/download/v1.2/LBox.ipa",
+          "size": 614768,
+          "minOSVersion": "17.6",
+          "releaseTag": "v1.2",
+          "source": "https://github.com/Lolendor/LBox/releases/tag/v1.2",
+          "assetUploadedAt": "2025-12-08T02:44:03Z",
+          "assetID": "325713989",
+          "assetDigest": "sha256:e1e8e280ee6c0e510ccdbb6d75ce13fe841396b1a832ede50e73da5a343031d2"
+        }
+      ],
+      "version": "1.2",
+      "versionDate": "2025-12-08",
+      "versionDescription": "📥 Installation\r\n\r\n> Recommendation: Please install this IPA using LiveContainer.\r\n\r\n_Automated build #5_\r\n🚀 What's New in This Update\r\n\r\nThis update focuses on stability, data persistence, and refining the user experience within the app.\r\n🔔 In-App Notifications\r\nExperience a smoother interface.\r\n*   Custom UI Alerts: added a new notification system. When you are active inside the app, you will now see custom interface notifications instead of standard system banners.\r\n💾 Comprehensive Data Saving\r\nYour configuration is safe.\r\n*   Full Parameter Persistence: Previously, only some settings were saved. Fixed this behavior so that ALL application parameters and preferences are now fully saved and…",
+      "downloadURL": "https://github.com/Lolendor/LBox/releases/download/v1.2/LBox.ipa",
+      "size": 614768,
+      "minOSVersion": "17.6",
+      "sourceGroup": "other"
     },
     {
       "name": "LinuxRunner",
@@ -1291,6 +1877,70 @@
       ],
       "installNotes": "使用私有 API，只能侧载、无法上架；免费 Apple ID 可用。放进 LiveContainer 时无法运行 App Extension，widget 会消失。",
       "installNotesSource": "https://github.com/ResistanceTo/MiniWatts"
+    },
+    {
+      "name": "ModMyIPA",
+      "bundleIdentifier": "com.powen.ModMyIPA",
+      "developerName": "powenn",
+      "subtitle": "IPA 包管理工具",
+      "localizedDescription": "可调整 IPA 的应用标识等信息，修改后可能影响登录、扩展和数据共享。\n\n上游项目：https://github.com/powenn/ModMyIPA",
+      "iconURL": "https://github.com/powenn.png",
+      "tintColor": "#367C83",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.0",
+              "date": "2022-10-26",
+              "publishedAt": "2022-10-26T07:34:08Z",
+              "releasePublishedAt": "2022-10-26T07:34:08Z",
+              "prerelease": false,
+              "buildVersion": "2",
+              "buildNumber": "2",
+              "localizedDescription": "上游未填写本版更新说明，可到项目发布页查看。",
+              "downloadURL": "https://github.com/powenn/ModMyIPA/releases/download/1.0.2/ModMyIPA-1.0.2.ipa",
+              "size": 2447058,
+              "minOSVersion": "14.0",
+              "releaseTag": "1.0.2",
+              "source": "https://github.com/powenn/ModMyIPA/releases/tag/1.0.2",
+              "assetUploadedAt": "2022-10-26T07:17:58Z",
+              "assetID": "82299189"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0",
+          "date": "2022-10-26",
+          "publishedAt": "2022-10-26T07:34:08Z",
+          "releasePublishedAt": "2022-10-26T07:34:08Z",
+          "prerelease": false,
+          "buildVersion": "2",
+          "buildNumber": "2",
+          "localizedDescription": "上游未填写本版更新说明，可到项目发布页查看。",
+          "downloadURL": "https://github.com/powenn/ModMyIPA/releases/download/1.0.2/ModMyIPA-1.0.2.ipa",
+          "size": 2447058,
+          "minOSVersion": "14.0",
+          "releaseTag": "1.0.2",
+          "source": "https://github.com/powenn/ModMyIPA/releases/tag/1.0.2",
+          "assetUploadedAt": "2022-10-26T07:17:58Z",
+          "assetID": "82299189"
+        }
+      ],
+      "version": "1.0",
+      "versionDate": "2022-10-26",
+      "versionDescription": "上游未填写本版更新说明，可到项目发布页查看。",
+      "downloadURL": "https://github.com/powenn/ModMyIPA/releases/download/1.0.2/ModMyIPA-1.0.2.ipa",
+      "size": 2447058,
+      "minOSVersion": "14.0",
+      "sourceGroup": "other"
     },
     {
       "name": "OpenParsec",
@@ -1592,6 +2242,72 @@
       "minOSVersion": "16.0",
       "installNotes": "小组件版占用 2 个 App ID；无小组件版占 1 个，可从上游发布页手动下载。两版主应用 Bundle ID 相同，切换可能覆盖当前安装。最低系统以 IPA 内 Info.plist 为准。",
       "installNotesSource": "https://github.com/TMaume/Recon-Bolt-Revived"
+    },
+    {
+      "name": "Reynard Browser",
+      "bundleIdentifier": "com.minh-ton.Reynard",
+      "developerName": "minh-ton",
+      "subtitle": "Gecko 浏览器",
+      "localizedDescription": "基于 Gecko 的 iOS 浏览器，部分站点或系统集成功能可能受限。\n\n上游项目：https://github.com/minh-ton/reynard-browser",
+      "iconURL": "https://github.com/minh-ton.png",
+      "tintColor": "#367C83",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.25.1",
+              "date": "2026-12-15",
+              "publishedAt": "2026-12-15T15:21:21Z",
+              "releasePublishedAt": "2026-12-15T15:21:21Z",
+              "prerelease": false,
+              "buildVersion": "b23e5be",
+              "buildNumber": "b23e5be",
+              "localizedDescription": "Changes\r\n\r\nFull Changelog: https://github.com/minh-ton/reynard-browser/compare/0.25.0...0.25.1\r\n\r\nThis is a minor release that fixes issues found in 0.25.0. For the complete list of changes, see the 0.25.0 release notes.\r\nBug Fixes\r\n\r\n- Fixed an issue where some iOS built-in fonts would appear blank or use the wrong glyphs on webpages.\r\n- Fixed an issue where iCloud Passwords autofill would enter the password twice on iOS 18 and earlier.",
+              "downloadURL": "https://github.com/minh-ton/reynard-browser/releases/download/0.25.1/Reynard.ipa",
+              "size": 111138226,
+              "minOSVersion": "13.0",
+              "releaseTag": "0.25.1",
+              "source": "https://github.com/minh-ton/reynard-browser/releases/tag/0.25.1",
+              "assetUploadedAt": "2026-12-15T15:13:16Z",
+              "assetID": "885705109",
+              "assetDigest": "sha256:6af598282788379a7fe49dabdfee2e9b98b9a4212566fe69a7b4a32d6c7bc4da"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.25.1",
+          "date": "2026-12-15",
+          "publishedAt": "2026-12-15T15:21:21Z",
+          "releasePublishedAt": "2026-12-15T15:21:21Z",
+          "prerelease": false,
+          "buildVersion": "b23e5be",
+          "buildNumber": "b23e5be",
+          "localizedDescription": "Changes\r\n\r\nFull Changelog: https://github.com/minh-ton/reynard-browser/compare/0.25.0...0.25.1\r\n\r\nThis is a minor release that fixes issues found in 0.25.0. For the complete list of changes, see the 0.25.0 release notes.\r\nBug Fixes\r\n\r\n- Fixed an issue where some iOS built-in fonts would appear blank or use the wrong glyphs on webpages.\r\n- Fixed an issue where iCloud Passwords autofill would enter the password twice on iOS 18 and earlier.",
+          "downloadURL": "https://github.com/minh-ton/reynard-browser/releases/download/0.25.1/Reynard.ipa",
+          "size": 111138226,
+          "minOSVersion": "13.0",
+          "releaseTag": "0.25.1",
+          "source": "https://github.com/minh-ton/reynard-browser/releases/tag/0.25.1",
+          "assetUploadedAt": "2026-12-15T15:13:16Z",
+          "assetID": "885705109",
+          "assetDigest": "sha256:6af598282788379a7fe49dabdfee2e9b98b9a4212566fe69a7b4a32d6c7bc4da"
+        }
+      ],
+      "version": "0.25.1",
+      "versionDate": "2026-12-15",
+      "versionDescription": "Changes\r\n\r\nFull Changelog: https://github.com/minh-ton/reynard-browser/compare/0.25.0...0.25.1\r\n\r\nThis is a minor release that fixes issues found in 0.25.0. For the complete list of changes, see the 0.25.0 release notes.\r\nBug Fixes\r\n\r\n- Fixed an issue where some iOS built-in fonts would appear blank or use the wrong glyphs on webpages.\r\n- Fixed an issue where iCloud Passwords autofill would enter the password twice on iOS 18 and earlier.",
+      "downloadURL": "https://github.com/minh-ton/reynard-browser/releases/download/0.25.1/Reynard.ipa",
+      "size": 111138226,
+      "minOSVersion": "13.0",
+      "sourceGroup": "other"
     },
     {
       "name": "Roam Control",
@@ -1972,14 +2688,14 @@
       "beta": true
     },
     {
-      "name": "TiebaPure",
-      "bundleIdentifier": "dev.infinityf4p.tiebapure",
-      "developerName": "infinityf4p",
-      "subtitle": "影音娱乐 · 上游 infinityf4p",
-      "localizedDescription": "基于 SwiftUI 的第三方百度贴吧客户端，支持 iOS 16.4 及更高版本。\n\n上游项目：https://github.com/infinityf4p/TiebaPure-iOS\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
-      "iconURL": "https://github.com/infinityf4p.png?size=460",
-      "tintColor": "#4757D1",
-      "category": "entertainment",
+      "name": "TwinDesk",
+      "bundleIdentifier": "com.twindesk.ios",
+      "developerName": "InukaAsith",
+      "subtitle": "跨设备桌面协作",
+      "localizedDescription": "连接 iPhone 与自己的电脑，以便在设备间协作；请只连接可信设备。\n\n上游项目：https://github.com/InukaAsith/TwinDesk",
+      "iconURL": "https://github.com/InukaAsith.png",
+      "tintColor": "#367C83",
+      "category": "utilities",
       "appPermissions": {
         "entitlements": [],
         "privacy": {}
@@ -1989,102 +2705,62 @@
           "track": "stable",
           "releases": [
             {
-              "version": "1.4.15",
-              "date": "2026-10-10",
-              "publishedAt": "2026-10-10T06:07:37Z",
-              "releasePublishedAt": "2026-10-10T06:07:37Z",
+              "version": "3.3.5",
+              "date": "2026-12-15",
+              "publishedAt": "2026-12-15T04:14:39Z",
+              "releasePublishedAt": "2026-12-15T04:14:39Z",
               "prerelease": false,
-              "buildVersion": "59",
-              "buildNumber": "59",
-              "localizedDescription": "What's included\n\n- Stabilizes Home tab reselection and refresh behavior after scrolling.\n- Returning from a thread or search now closes that screen first; the next Home tap refreshes the feed.\n- A Home tap during an in-flight refresh returns to the top without creating a duplicate request.\n- Bumps the app and Open In extension to version 1.4.15 (build 59).\nDownload\n\nTiebaPure-v1.4.15-unsigned.ipa is an intentionally unsigned arm64 IPA for local installation/signing.\n\n- Minimum iOS: 16.4\n- Commit: 5a87225190d6a79b1e3ad3b7d846edd407d416c7\n- SHA-256: 28fbe31e673b1f2769043456324521afd87d04ade8d92d33832e967c19c31123\n\nCI ci-ok passed on PR #86, including unit tests, iOS compatibility checks, UI sm…",
-              "downloadURL": "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.4.15/TiebaPure-v1.4.15-unsigned.ipa",
-              "size": 9347637,
-              "minOSVersion": "16.4",
-              "releaseTag": "v1.4.15",
-              "source": "https://github.com/infinityf4p/TiebaPure-iOS/releases/tag/v1.4.15",
-              "assetUploadedAt": "2026-10-10T06:07:31Z",
-              "assetID": "627163585",
-              "assetDigest": "sha256:28fbe31e673b1f2769043456324521afd87d04ade8d92d33832e967c19c31123"
-            },
-            {
-              "version": "1.0.2",
-              "date": "2026-07-14",
-              "publishedAt": "2026-07-14T16:15:03Z",
-              "releasePublishedAt": "2026-07-14T16:15:03Z",
-              "prerelease": false,
-              "buildVersion": "6",
-              "buildNumber": "6",
-              "localizedDescription": "主要修复\n\n- 修复 iOS 验证码登录：兼容百度在 WebKit 中实际下发的 Cookie 属性，在精确 HTTPS 成功回调后安全提取并保存账号。\n- 登录成功回调不再渲染，避免其 Universal Link 调起官方贴吧 App；同时拦截 window.open、外部 App scheme 和应用商店跳转。\n- 修复首页和帖子页下拉刷新距离、非顶部误触发、搜索框错位与刷新动画问题。\n- 搜索改为独立页面，支持搜索历史、一次返回和中间右滑返回。\n- 恢复帖子、搜索及楼中楼的交互式返回动画，并修复图片区域右滑误打开预览。\n- 帖子主贴、楼层回复和楼中楼内容不再被单行或省略号截断；优化回复布局、分隔线和“查看全部回复”高度。\n- 图片查看器支持再次点击返回来源页及保存原图，并加强下载大小、MIME、像素和 URL 安全校验。\n- 统一公开作者信息为 infinityf4p，并保留 TiebaLite 来源、GPL 和第三方资源说明。\n安全与隐私\n\n- 登录账号使用 Keychain，登录 WebView 使用非持久数据仓库，API 使用独立 ephemeral URLSession。\n- Release 版本不输出登录诊断，不包含 DEBUG 登录夹具、签名或描述文件。\n- 隐私清单与 PRIVACY.md 已同步更新。\n验证\n\n- iPhone 17 / iOS 26.1 模拟器完整测试：171 通过、4 项按条件跳过、0 失败（共 175 项）。\n- xcodebuild analyze：通过。\n- unsigned IPA 结构、隐私清单、作者信息和私钥/令牌扫描：通…",
-              "downloadURL": "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.0.2/TiebaPure-v1.0.2-unsigned.ipa",
-              "size": 2061440,
+              "buildVersion": "132",
+              "buildNumber": "132",
+              "localizedDescription": "TwinDesk 3.3.5: Mesh mode reimagined, a reworked File Shelf, TwinDesk TV and more\n\nTwinDesk 3.3 rebuilds Multi-device around what each device can do: drag any screen onto any monitor, jump the pointer to a monitor with a shortcut, let one computer manage the others, and unlock them with your phone's fingerprint. The File Shelf holds files on their way somewhere, the Deck turns into a desk dashboard with coding agents, usage and build status, and controllers, photos and the phone's internet can now be shared too. iPhones connect over a USB cable, and TwinDesk TV brings your phone and computers to an Android TV. 3.3.5 makes an expired TwinDesk on the iPhone easy to bring back from the computer…",
+              "downloadURL": "https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.5/TwinDesk.ipa",
+              "size": 4517062,
               "minOSVersion": "16.0",
-              "releaseTag": "v1.0.2",
-              "source": "https://github.com/infinityf4p/TiebaPure-iOS/releases/tag/v1.0.2",
-              "assetUploadedAt": "2026-07-14T16:15:01Z",
-              "assetID": "476894641",
-              "assetDigest": "sha256:1aac980cf97a77b57af27b79508e966c71fe3981f52c859a8a3e567bb5237031"
+              "releaseTag": "v3.3.5",
+              "source": "https://github.com/InukaAsith/TwinDesk/releases/tag/v3.3.5",
+              "assetUploadedAt": "2026-12-15T03:20:44Z",
+              "assetID": "883048481",
+              "assetDigest": "sha256:7d65403c7529bd1ceac6c7db5d92696d9a0351109ba390cf3066b37b5f615abb"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "1.4.15",
-          "date": "2026-10-10",
-          "publishedAt": "2026-10-10T06:07:37Z",
-          "releasePublishedAt": "2026-10-10T06:07:37Z",
+          "version": "3.3.5",
+          "date": "2026-12-15",
+          "publishedAt": "2026-12-15T04:14:39Z",
+          "releasePublishedAt": "2026-12-15T04:14:39Z",
           "prerelease": false,
-          "buildVersion": "59",
-          "buildNumber": "59",
-          "localizedDescription": "What's included\n\n- Stabilizes Home tab reselection and refresh behavior after scrolling.\n- Returning from a thread or search now closes that screen first; the next Home tap refreshes the feed.\n- A Home tap during an in-flight refresh returns to the top without creating a duplicate request.\n- Bumps the app and Open In extension to version 1.4.15 (build 59).\nDownload\n\nTiebaPure-v1.4.15-unsigned.ipa is an intentionally unsigned arm64 IPA for local installation/signing.\n\n- Minimum iOS: 16.4\n- Commit: 5a87225190d6a79b1e3ad3b7d846edd407d416c7\n- SHA-256: 28fbe31e673b1f2769043456324521afd87d04ade8d92d33832e967c19c31123\n\nCI ci-ok passed on PR #86, including unit tests, iOS compatibility checks, UI sm…",
-          "downloadURL": "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.4.15/TiebaPure-v1.4.15-unsigned.ipa",
-          "size": 9347637,
-          "minOSVersion": "16.4",
-          "releaseTag": "v1.4.15",
-          "source": "https://github.com/infinityf4p/TiebaPure-iOS/releases/tag/v1.4.15",
-          "assetUploadedAt": "2026-10-10T06:07:31Z",
-          "assetID": "627163585",
-          "assetDigest": "sha256:28fbe31e673b1f2769043456324521afd87d04ade8d92d33832e967c19c31123"
-        },
-        {
-          "version": "1.0.2",
-          "date": "2026-07-14",
-          "publishedAt": "2026-07-14T16:15:03Z",
-          "releasePublishedAt": "2026-07-14T16:15:03Z",
-          "prerelease": false,
-          "buildVersion": "6",
-          "buildNumber": "6",
-          "localizedDescription": "主要修复\n\n- 修复 iOS 验证码登录：兼容百度在 WebKit 中实际下发的 Cookie 属性，在精确 HTTPS 成功回调后安全提取并保存账号。\n- 登录成功回调不再渲染，避免其 Universal Link 调起官方贴吧 App；同时拦截 window.open、外部 App scheme 和应用商店跳转。\n- 修复首页和帖子页下拉刷新距离、非顶部误触发、搜索框错位与刷新动画问题。\n- 搜索改为独立页面，支持搜索历史、一次返回和中间右滑返回。\n- 恢复帖子、搜索及楼中楼的交互式返回动画，并修复图片区域右滑误打开预览。\n- 帖子主贴、楼层回复和楼中楼内容不再被单行或省略号截断；优化回复布局、分隔线和“查看全部回复”高度。\n- 图片查看器支持再次点击返回来源页及保存原图，并加强下载大小、MIME、像素和 URL 安全校验。\n- 统一公开作者信息为 infinityf4p，并保留 TiebaLite 来源、GPL 和第三方资源说明。\n安全与隐私\n\n- 登录账号使用 Keychain，登录 WebView 使用非持久数据仓库，API 使用独立 ephemeral URLSession。\n- Release 版本不输出登录诊断，不包含 DEBUG 登录夹具、签名或描述文件。\n- 隐私清单与 PRIVACY.md 已同步更新。\n验证\n\n- iPhone 17 / iOS 26.1 模拟器完整测试：171 通过、4 项按条件跳过、0 失败（共 175 项）。\n- xcodebuild analyze：通过。\n- unsigned IPA 结构、隐私清单、作者信息和私钥/令牌扫描：通…",
-          "downloadURL": "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.0.2/TiebaPure-v1.0.2-unsigned.ipa",
-          "size": 2061440,
+          "buildVersion": "132",
+          "buildNumber": "132",
+          "localizedDescription": "TwinDesk 3.3.5: Mesh mode reimagined, a reworked File Shelf, TwinDesk TV and more\n\nTwinDesk 3.3 rebuilds Multi-device around what each device can do: drag any screen onto any monitor, jump the pointer to a monitor with a shortcut, let one computer manage the others, and unlock them with your phone's fingerprint. The File Shelf holds files on their way somewhere, the Deck turns into a desk dashboard with coding agents, usage and build status, and controllers, photos and the phone's internet can now be shared too. iPhones connect over a USB cable, and TwinDesk TV brings your phone and computers to an Android TV. 3.3.5 makes an expired TwinDesk on the iPhone easy to bring back from the computer…",
+          "downloadURL": "https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.5/TwinDesk.ipa",
+          "size": 4517062,
           "minOSVersion": "16.0",
-          "releaseTag": "v1.0.2",
-          "source": "https://github.com/infinityf4p/TiebaPure-iOS/releases/tag/v1.0.2",
-          "assetUploadedAt": "2026-07-14T16:15:01Z",
-          "assetID": "476894641",
-          "assetDigest": "sha256:1aac980cf97a77b57af27b79508e966c71fe3981f52c859a8a3e567bb5237031"
+          "releaseTag": "v3.3.5",
+          "source": "https://github.com/InukaAsith/TwinDesk/releases/tag/v3.3.5",
+          "assetUploadedAt": "2026-12-15T03:20:44Z",
+          "assetID": "883048481",
+          "assetDigest": "sha256:7d65403c7529bd1ceac6c7db5d92696d9a0351109ba390cf3066b37b5f615abb"
         }
       ],
-      "version": "1.4.15",
-      "versionDate": "2026-10-10",
-      "versionDescription": "What's included\n\n- Stabilizes Home tab reselection and refresh behavior after scrolling.\n- Returning from a thread or search now closes that screen first; the next Home tap refreshes the feed.\n- A Home tap during an in-flight refresh returns to the top without creating a duplicate request.\n- Bumps the app and Open In extension to version 1.4.15 (build 59).\nDownload\n\nTiebaPure-v1.4.15-unsigned.ipa is an intentionally unsigned arm64 IPA for local installation/signing.\n\n- Minimum iOS: 16.4\n- Commit: 5a87225190d6a79b1e3ad3b7d846edd407d416c7\n- SHA-256: 28fbe31e673b1f2769043456324521afd87d04ade8d92d33832e967c19c31123\n\nCI ci-ok passed on PR #86, including unit tests, iOS compatibility checks, UI sm…",
-      "downloadURL": "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.4.15/TiebaPure-v1.4.15-unsigned.ipa",
-      "size": 9347637,
-      "minOSVersion": "16.4",
-      "screenshots": [
-        "https://raw.githubusercontent.com/infinityf4p/TiebaPure-iOS/main/docs/images/home-light.png",
-        "https://raw.githubusercontent.com/infinityf4p/TiebaPure-iOS/main/docs/images/search-light.png",
-        "https://raw.githubusercontent.com/infinityf4p/TiebaPure-iOS/main/docs/images/thread-guest-light.png"
-      ]
+      "version": "3.3.5",
+      "versionDate": "2026-12-15",
+      "versionDescription": "TwinDesk 3.3.5: Mesh mode reimagined, a reworked File Shelf, TwinDesk TV and more\n\nTwinDesk 3.3 rebuilds Multi-device around what each device can do: drag any screen onto any monitor, jump the pointer to a monitor with a shortcut, let one computer manage the others, and unlock them with your phone's fingerprint. The File Shelf holds files on their way somewhere, the Deck turns into a desk dashboard with coding agents, usage and build status, and controllers, photos and the phone's internet can now be shared too. iPhones connect over a USB cable, and TwinDesk TV brings your phone and computers to an Android TV. 3.3.5 makes an expired TwinDesk on the iPhone easy to bring back from the computer…",
+      "downloadURL": "https://github.com/InukaAsith/TwinDesk/releases/download/v3.3.5/TwinDesk.ipa",
+      "size": 4517062,
+      "minOSVersion": "16.0",
+      "sourceGroup": "other"
     },
     {
-      "name": "ZhihuMinusMinus",
-      "bundleIdentifier": "com.huamurui.ZhihuMinusMinus",
-      "developerName": "huamurui",
-      "subtitle": "影音娱乐 · 上游 huamurui",
-      "localizedDescription": "一款轻量、无广告的第三方知乎客户端，支持 Android 与 iOS。\n\n上游项目：https://github.com/huamurui/zhihu-minus-minus\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
-      "iconURL": "https://github.com/huamurui.png?size=460",
-      "tintColor": "#42D142",
+      "name": "UTM",
+      "bundleIdentifier": "com.utmapp.UTM",
+      "developerName": "utmapp",
+      "subtitle": "影音娱乐 · 上游 utmapp",
+      "localizedDescription": "UTM is a full featured system emulator and virtual machine host for iOS, macOS, and visionOS. It is based off of QEMU. In short, it allows you to run Windows, Linux, and more on your Mac, iPhone, and iPad.…\n\n上游项目：https://github.com/utmapp/UTM\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/utmapp.png?size=460",
+      "tintColor": "#B3D256",
       "category": "entertainment",
       "appPermissions": {
         "entitlements": [],
@@ -2095,57 +2771,231 @@
           "track": "stable",
           "releases": [
             {
-              "version": "0.10.3",
-              "date": "2026-12-16",
-              "publishedAt": "2026-12-16T15:01:43Z",
-              "releasePublishedAt": "2026-12-16T15:01:43Z",
+              "version": "5.0.9",
+              "date": "2026-11-18",
+              "publishedAt": "2026-11-18T10:09:36Z",
+              "releasePublishedAt": "2026-11-18T09:03:04Z",
               "prerelease": false,
-              "buildVersion": "1",
-              "buildNumber": "1",
-              "localizedDescription": "✨ 新增\r\n\r\n- 设置中新增「知乎网页版」，支持在应用内浏览知乎，并拦截外部应用跳转。\r\n\r\n🔧 优化与修复\r\n\r\n- 优化 iOS 底部导航栏交互，回滚时自动展开，避免横向翻页误触发。\r\n- 补充 iOS 点击首页标签刷新时的触感反馈。\r\n- 优化回答预览加载失败时的错误提示，方便排查代理及去广告规则导致的问题。\r\n- 修复话题「精华」和「等待回答」列表加载异常。\r\n- 修复 Android 打开知乎网页版时可能出现的闪退。\r\n- 更新部分依赖及 README，补充更多界面截图。\r\n- 正文图片加载失败后自动重试一次，仍然失败时可点击占位图重新加载。\r\n\r\n❤️ 感谢贡献\r\n\r\n感谢 @hhh2210、@NobetaSena 的贡献！\r\n\r\n完整更新记录：v0.10.2...v0.10.3\r\n\r\n\r\nFull Changelog: https://github.com/huamurui/zhihu-minus-minus/compare/v0.10.2...v0.10.3",
-              "downloadURL": "https://github.com/huamurui/zhihu-minus-minus/releases/download/v0.10.3/zhihu-minus-minus-v0.10.3-unsigned.ipa",
-              "size": 15361147,
-              "minOSVersion": "16.4",
-              "releaseTag": "v0.10.3",
-              "source": "https://github.com/huamurui/zhihu-minus-minus/releases/tag/v0.10.3",
-              "assetUploadedAt": "2026-12-16T13:35:16Z",
-              "assetID": "890635290",
-              "assetDigest": "sha256:8315aa449f9412fc38cfc49851e5d87963dfca7787908301a031b2eb9ca73160"
+              "buildVersion": "132",
+              "buildNumber": "132",
+              "localizedDescription": "Highlights\n* (macOS) DirectX graphics support for Windows: Modern accelerated graphics for Windows 11 is now available on UTM for the first time. The driver is still experimental and games compatibility is currently limited.\n* Vulkan 1.3 graphics support for Linux: Vulkan 1.3 is now supported on Linux guests with VirtIO Venus drivers in Mesa. Additionally, OpenGL 4.1 is supported with the new Apple Core OpenGL backend (macOS only).\n* Snapshots: Save your VM at any point and go back to it later from the new Snapshots tab. Works with QEMU VMs on macOS and iOS 26, and with Apple Virtualization VMs on macOS 27.\n* (macOS) Apple Virtualization on macOS 27: Pass USB devices through to your VM, turn…",
+              "downloadURL": "https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM.ipa",
+              "size": 150730029,
+              "minOSVersion": "15.0",
+              "releaseTag": "v5.0.9-2",
+              "source": "https://github.com/utmapp/UTM/releases/tag/v5.0.9-2",
+              "assetUploadedAt": "2026-11-18T10:09:36Z",
+              "assetID": "762886493",
+              "assetDigest": "sha256:81a01267b5785e10e868e6ad8a471efa66e267fb8f189fd971c6511a48bcc0c5"
+            },
+            {
+              "version": "5.0.5",
+              "date": "2026-09-02",
+              "publishedAt": "2026-09-02T05:57:49Z",
+              "releasePublishedAt": "2026-09-02T05:14:37Z",
+              "prerelease": true,
+              "buildVersion": "124",
+              "buildNumber": "124",
+              "localizedDescription": "🧪 预发布 5.0.5（2026-09-02）\n\nHighlights\r\n* (macOS) DirectX graphics support for Windows: Modern accelerated graphics for Windows 11 is now available on UTM for the first time. The driver is still experimental and games compatibility is currently limited.\r\n* Vulkan 1.3 graphics support for Linux: Vulkan 1.3 is now supported on Linux guests with VirtIO Venus drivers in Mesa. Additionally, OpenGL 4.1 is supported with the new Apple Core OpenGL backend (macOS only).\r\nNotes\r\n* We now have a development blog! Follow us for in-depth technical deep dives such as how we brought DirectX to QEMU.\r\n* (macOS) To use the new graphics driver for Windows 11, we recommend a fresh install because the driver is still experimental and its…",
+              "downloadURL": "https://github.com/utmapp/UTM/releases/download/v5.0.5/UTM.ipa",
+              "size": 144463010,
+              "minOSVersion": "14.0",
+              "releaseTag": "v5.0.5",
+              "source": "https://github.com/utmapp/UTM/releases/tag/v5.0.5",
+              "assetUploadedAt": "2026-09-02T05:57:49Z",
+              "assetID": "540704196",
+              "assetDigest": "sha256:b232378f5ab3caea5ebf5a3f30b0c6aac7b0c77136be6af4e607df5bd5b16ef4"
+            },
+            {
+              "version": "3.2.4",
+              "date": "2022-05-21",
+              "publishedAt": "2022-05-21T19:42:14Z",
+              "releasePublishedAt": "2022-05-20T22:22:00Z",
+              "prerelease": false,
+              "buildVersion": "58",
+              "buildNumber": "58",
+              "localizedDescription": "Installation\r\niOS: Visit [https://getutm.app/install/][1] for the most up to date installation instructions.\r\nmacOS: Download \"UTM.dmg\" below and copy the contents to your /Applications directory.\r\nHighlights\r\n* QEMU 7.0.0: The backend has been updated to the latest release. Check out https://www.qemu.org/2022/04/19/qemu-7-0-0/ for more details. Additionally, other backend components such as SPICE GTK, libusbredir, and more have also been updated.\r\n* Reclaiming space: the host will attempt to TRIM any page of all zeros when committed to the QCOW2 disk image. Additionally, a new button in disk settings will allow you to re-convert a disk image to reclaim space (of all-zero pages) as well as c…",
+              "downloadURL": "https://github.com/utmapp/UTM/releases/download/v3.2.4/UTM.ipa",
+              "size": 155169818,
+              "minOSVersion": "11.0",
+              "releaseTag": "v3.2.4",
+              "source": "https://github.com/utmapp/UTM/releases/tag/v3.2.4",
+              "assetUploadedAt": "2022-05-21T19:42:14Z",
+              "assetID": "66215978"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "0.10.3",
-          "date": "2026-12-16",
-          "publishedAt": "2026-12-16T15:01:43Z",
-          "releasePublishedAt": "2026-12-16T15:01:43Z",
+          "version": "5.0.9",
+          "date": "2026-11-18",
+          "publishedAt": "2026-11-18T10:09:36Z",
+          "releasePublishedAt": "2026-11-18T09:03:04Z",
           "prerelease": false,
-          "buildVersion": "1",
-          "buildNumber": "1",
-          "localizedDescription": "✨ 新增\r\n\r\n- 设置中新增「知乎网页版」，支持在应用内浏览知乎，并拦截外部应用跳转。\r\n\r\n🔧 优化与修复\r\n\r\n- 优化 iOS 底部导航栏交互，回滚时自动展开，避免横向翻页误触发。\r\n- 补充 iOS 点击首页标签刷新时的触感反馈。\r\n- 优化回答预览加载失败时的错误提示，方便排查代理及去广告规则导致的问题。\r\n- 修复话题「精华」和「等待回答」列表加载异常。\r\n- 修复 Android 打开知乎网页版时可能出现的闪退。\r\n- 更新部分依赖及 README，补充更多界面截图。\r\n- 正文图片加载失败后自动重试一次，仍然失败时可点击占位图重新加载。\r\n\r\n❤️ 感谢贡献\r\n\r\n感谢 @hhh2210、@NobetaSena 的贡献！\r\n\r\n完整更新记录：v0.10.2...v0.10.3\r\n\r\n\r\nFull Changelog: https://github.com/huamurui/zhihu-minus-minus/compare/v0.10.2...v0.10.3",
-          "downloadURL": "https://github.com/huamurui/zhihu-minus-minus/releases/download/v0.10.3/zhihu-minus-minus-v0.10.3-unsigned.ipa",
-          "size": 15361147,
-          "minOSVersion": "16.4",
-          "releaseTag": "v0.10.3",
-          "source": "https://github.com/huamurui/zhihu-minus-minus/releases/tag/v0.10.3",
-          "assetUploadedAt": "2026-12-16T13:35:16Z",
-          "assetID": "890635290",
-          "assetDigest": "sha256:8315aa449f9412fc38cfc49851e5d87963dfca7787908301a031b2eb9ca73160"
+          "buildVersion": "132",
+          "buildNumber": "132",
+          "localizedDescription": "Highlights\n* (macOS) DirectX graphics support for Windows: Modern accelerated graphics for Windows 11 is now available on UTM for the first time. The driver is still experimental and games compatibility is currently limited.\n* Vulkan 1.3 graphics support for Linux: Vulkan 1.3 is now supported on Linux guests with VirtIO Venus drivers in Mesa. Additionally, OpenGL 4.1 is supported with the new Apple Core OpenGL backend (macOS only).\n* Snapshots: Save your VM at any point and go back to it later from the new Snapshots tab. Works with QEMU VMs on macOS and iOS 26, and with Apple Virtualization VMs on macOS 27.\n* (macOS) Apple Virtualization on macOS 27: Pass USB devices through to your VM, turn…",
+          "downloadURL": "https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM.ipa",
+          "size": 150730029,
+          "minOSVersion": "15.0",
+          "releaseTag": "v5.0.9-2",
+          "source": "https://github.com/utmapp/UTM/releases/tag/v5.0.9-2",
+          "assetUploadedAt": "2026-11-18T10:09:36Z",
+          "assetID": "762886493",
+          "assetDigest": "sha256:81a01267b5785e10e868e6ad8a471efa66e267fb8f189fd971c6511a48bcc0c5"
+        },
+        {
+          "version": "5.0.5",
+          "date": "2026-09-02",
+          "publishedAt": "2026-09-02T05:57:49Z",
+          "releasePublishedAt": "2026-09-02T05:14:37Z",
+          "prerelease": true,
+          "buildVersion": "124",
+          "buildNumber": "124",
+          "localizedDescription": "🧪 预发布 5.0.5（2026-09-02）\n\nHighlights\r\n* (macOS) DirectX graphics support for Windows: Modern accelerated graphics for Windows 11 is now available on UTM for the first time. The driver is still experimental and games compatibility is currently limited.\r\n* Vulkan 1.3 graphics support for Linux: Vulkan 1.3 is now supported on Linux guests with VirtIO Venus drivers in Mesa. Additionally, OpenGL 4.1 is supported with the new Apple Core OpenGL backend (macOS only).\r\nNotes\r\n* We now have a development blog! Follow us for in-depth technical deep dives such as how we brought DirectX to QEMU.\r\n* (macOS) To use the new graphics driver for Windows 11, we recommend a fresh install because the driver is still experimental and its…",
+          "downloadURL": "https://github.com/utmapp/UTM/releases/download/v5.0.5/UTM.ipa",
+          "size": 144463010,
+          "minOSVersion": "14.0",
+          "releaseTag": "v5.0.5",
+          "source": "https://github.com/utmapp/UTM/releases/tag/v5.0.5",
+          "assetUploadedAt": "2026-09-02T05:57:49Z",
+          "assetID": "540704196",
+          "assetDigest": "sha256:b232378f5ab3caea5ebf5a3f30b0c6aac7b0c77136be6af4e607df5bd5b16ef4"
+        },
+        {
+          "version": "3.2.4",
+          "date": "2022-05-21",
+          "publishedAt": "2022-05-21T19:42:14Z",
+          "releasePublishedAt": "2022-05-20T22:22:00Z",
+          "prerelease": false,
+          "buildVersion": "58",
+          "buildNumber": "58",
+          "localizedDescription": "Installation\r\niOS: Visit [https://getutm.app/install/][1] for the most up to date installation instructions.\r\nmacOS: Download \"UTM.dmg\" below and copy the contents to your /Applications directory.\r\nHighlights\r\n* QEMU 7.0.0: The backend has been updated to the latest release. Check out https://www.qemu.org/2022/04/19/qemu-7-0-0/ for more details. Additionally, other backend components such as SPICE GTK, libusbredir, and more have also been updated.\r\n* Reclaiming space: the host will attempt to TRIM any page of all zeros when committed to the QCOW2 disk image. Additionally, a new button in disk settings will allow you to re-convert a disk image to reclaim space (of all-zero pages) as well as c…",
+          "downloadURL": "https://github.com/utmapp/UTM/releases/download/v3.2.4/UTM.ipa",
+          "size": 155169818,
+          "minOSVersion": "11.0",
+          "releaseTag": "v3.2.4",
+          "source": "https://github.com/utmapp/UTM/releases/tag/v3.2.4",
+          "assetUploadedAt": "2022-05-21T19:42:14Z",
+          "assetID": "66215978"
         }
       ],
-      "version": "0.10.3",
-      "versionDate": "2026-12-16",
-      "versionDescription": "✨ 新增\r\n\r\n- 设置中新增「知乎网页版」，支持在应用内浏览知乎，并拦截外部应用跳转。\r\n\r\n🔧 优化与修复\r\n\r\n- 优化 iOS 底部导航栏交互，回滚时自动展开，避免横向翻页误触发。\r\n- 补充 iOS 点击首页标签刷新时的触感反馈。\r\n- 优化回答预览加载失败时的错误提示，方便排查代理及去广告规则导致的问题。\r\n- 修复话题「精华」和「等待回答」列表加载异常。\r\n- 修复 Android 打开知乎网页版时可能出现的闪退。\r\n- 更新部分依赖及 README，补充更多界面截图。\r\n- 正文图片加载失败后自动重试一次，仍然失败时可点击占位图重新加载。\r\n\r\n❤️ 感谢贡献\r\n\r\n感谢 @hhh2210、@NobetaSena 的贡献！\r\n\r\n完整更新记录：v0.10.2...v0.10.3\r\n\r\n\r\nFull Changelog: https://github.com/huamurui/zhihu-minus-minus/compare/v0.10.2...v0.10.3",
-      "downloadURL": "https://github.com/huamurui/zhihu-minus-minus/releases/download/v0.10.3/zhihu-minus-minus-v0.10.3-unsigned.ipa",
-      "size": 15361147,
-      "minOSVersion": "16.4",
+      "version": "5.0.9",
+      "versionDate": "2026-11-18",
+      "versionDescription": "Highlights\n* (macOS) DirectX graphics support for Windows: Modern accelerated graphics for Windows 11 is now available on UTM for the first time. The driver is still experimental and games compatibility is currently limited.\n* Vulkan 1.3 graphics support for Linux: Vulkan 1.3 is now supported on Linux guests with VirtIO Venus drivers in Mesa. Additionally, OpenGL 4.1 is supported with the new Apple Core OpenGL backend (macOS only).\n* Snapshots: Save your VM at any point and go back to it later from the new Snapshots tab. Works with QEMU VMs on macOS and iOS 26, and with Apple Virtualization VMs on macOS 27.\n* (macOS) Apple Virtualization on macOS 27: Pass USB devices through to your VM, turn…",
+      "downloadURL": "https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM.ipa",
+      "size": 150730029,
+      "minOSVersion": "15.0",
       "screenshots": [
-        "https://raw.githubusercontent.com/huamurui/zhihu-minus-minus/main/docs/screenshot/v0.0.2/photo_10_2026-03-09_01-45-47.jpg",
-        "https://raw.githubusercontent.com/huamurui/zhihu-minus-minus/main/docs/screenshot/v0.0.2/photo_11_2026-03-09_01-45-47.jpg",
-        "https://raw.githubusercontent.com/huamurui/zhihu-minus-minus/main/docs/screenshot/v0.0.2/photo_12_2026-03-09_01-45-47.jpg"
-      ]
+        "https://raw.githubusercontent.com/utmapp/UTM/main/Icons/AIX.png",
+        "https://raw.githubusercontent.com/utmapp/UTM/main/Icons/IOS.png",
+        "https://raw.githubusercontent.com/utmapp/UTM/main/Icons/amigaos.png"
+      ],
+      "installNotes": "UTM/QEMU 依赖动态代码生成（JIT）达到可用性能；上游说明 iOS 上的 JIT 需要越狱或针对特定 iOS 版本的 workaround。UTM SE（slow edition）用线程解释器，不需要 JIT。",
+      "installNotesSource": "https://github.com/utmapp/UTM#install"
+    },
+    {
+      "name": "UTM SE",
+      "bundleIdentifier": "com.utmapp.UTM-SE",
+      "developerName": "UTM Team",
+      "subtitle": "无需 JIT 的虚拟机",
+      "localizedDescription": "通过解释执行运行虚拟机，适合无法使用 JIT 的设备；运行速度低于标准 UTM。\n\n上游项目：https://github.com/utmapp/UTM",
+      "iconURL": "https://github.com/utmapp.png",
+      "tintColor": "#367C83",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "5.0.9",
+              "date": "2026-11-18",
+              "publishedAt": "2026-11-18T10:11:35Z",
+              "releasePublishedAt": "2026-11-18T09:03:04Z",
+              "prerelease": false,
+              "buildVersion": "132",
+              "buildNumber": "132",
+              "localizedDescription": "Highlights\n* (macOS) DirectX graphics support for Windows: Modern accelerated graphics for Windows 11 is now available on UTM for the first time. The driver is still experimental and games compatibility is currently limited.\n* Vulkan 1.3 graphics support for Linux: Vulkan 1.3 is now supported on Linux guests with VirtIO Venus drivers in Mesa. Additionally, OpenGL 4.1 is supported with the new Apple Core OpenGL backend (macOS only).\n* Snapshots: Save your VM at any point and go back to it later from the new Snapshots tab. Works with QEMU VMs on macOS and iOS 26, and with Apple Virtualization VMs on macOS 27.\n* (macOS) Apple Virtualization on macOS 27: Pass USB devices through to your VM, turn…",
+              "downloadURL": "https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM-SE.ipa",
+              "size": 237418770,
+              "minOSVersion": "15.0",
+              "releaseTag": "v5.0.9-2",
+              "source": "https://github.com/utmapp/UTM/releases/tag/v5.0.9-2",
+              "assetUploadedAt": "2026-11-18T10:11:35Z",
+              "assetID": "762893604",
+              "assetDigest": "sha256:cb640d26b6edf710ef2469c05d88b3a19225ff3a3169fa7a966bd2031fe10330"
+            },
+            {
+              "version": "5.0.5",
+              "date": "2026-09-02",
+              "publishedAt": "2026-09-02T06:00:52Z",
+              "releasePublishedAt": "2026-09-02T05:14:37Z",
+              "prerelease": true,
+              "buildVersion": "124",
+              "buildNumber": "124",
+              "localizedDescription": "🧪 预发布 5.0.5（2026-09-02）\n\nHighlights\r\n* (macOS) DirectX graphics support for Windows: Modern accelerated graphics for Windows 11 is now available on UTM for the first time. The driver is still experimental and games compatibility is currently limited.\r\n* Vulkan 1.3 graphics support for Linux: Vulkan 1.3 is now supported on Linux guests with VirtIO Venus drivers in Mesa. Additionally, OpenGL 4.1 is supported with the new Apple Core OpenGL backend (macOS only).\r\nNotes\r\n* We now have a development blog! Follow us for in-depth technical deep dives such as how we brought DirectX to QEMU.\r\n* (macOS) To use the new graphics driver for Windows 11, we recommend a fresh install because the driver is still experimental and its…",
+              "downloadURL": "https://github.com/utmapp/UTM/releases/download/v5.0.5/UTM-SE.ipa",
+              "size": 228620815,
+              "minOSVersion": "14.0",
+              "releaseTag": "v5.0.5",
+              "source": "https://github.com/utmapp/UTM/releases/tag/v5.0.5",
+              "assetUploadedAt": "2026-09-02T06:00:52Z",
+              "assetID": "540707726",
+              "assetDigest": "sha256:a2496c8435cedfb7373ba6f53884cca1aff54e030628258e91d7bb5685aa1334"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "5.0.9",
+          "date": "2026-11-18",
+          "publishedAt": "2026-11-18T10:11:35Z",
+          "releasePublishedAt": "2026-11-18T09:03:04Z",
+          "prerelease": false,
+          "buildVersion": "132",
+          "buildNumber": "132",
+          "localizedDescription": "Highlights\n* (macOS) DirectX graphics support for Windows: Modern accelerated graphics for Windows 11 is now available on UTM for the first time. The driver is still experimental and games compatibility is currently limited.\n* Vulkan 1.3 graphics support for Linux: Vulkan 1.3 is now supported on Linux guests with VirtIO Venus drivers in Mesa. Additionally, OpenGL 4.1 is supported with the new Apple Core OpenGL backend (macOS only).\n* Snapshots: Save your VM at any point and go back to it later from the new Snapshots tab. Works with QEMU VMs on macOS and iOS 26, and with Apple Virtualization VMs on macOS 27.\n* (macOS) Apple Virtualization on macOS 27: Pass USB devices through to your VM, turn…",
+          "downloadURL": "https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM-SE.ipa",
+          "size": 237418770,
+          "minOSVersion": "15.0",
+          "releaseTag": "v5.0.9-2",
+          "source": "https://github.com/utmapp/UTM/releases/tag/v5.0.9-2",
+          "assetUploadedAt": "2026-11-18T10:11:35Z",
+          "assetID": "762893604",
+          "assetDigest": "sha256:cb640d26b6edf710ef2469c05d88b3a19225ff3a3169fa7a966bd2031fe10330"
+        },
+        {
+          "version": "5.0.5",
+          "date": "2026-09-02",
+          "publishedAt": "2026-09-02T06:00:52Z",
+          "releasePublishedAt": "2026-09-02T05:14:37Z",
+          "prerelease": true,
+          "buildVersion": "124",
+          "buildNumber": "124",
+          "localizedDescription": "🧪 预发布 5.0.5（2026-09-02）\n\nHighlights\r\n* (macOS) DirectX graphics support for Windows: Modern accelerated graphics for Windows 11 is now available on UTM for the first time. The driver is still experimental and games compatibility is currently limited.\r\n* Vulkan 1.3 graphics support for Linux: Vulkan 1.3 is now supported on Linux guests with VirtIO Venus drivers in Mesa. Additionally, OpenGL 4.1 is supported with the new Apple Core OpenGL backend (macOS only).\r\nNotes\r\n* We now have a development blog! Follow us for in-depth technical deep dives such as how we brought DirectX to QEMU.\r\n* (macOS) To use the new graphics driver for Windows 11, we recommend a fresh install because the driver is still experimental and its…",
+          "downloadURL": "https://github.com/utmapp/UTM/releases/download/v5.0.5/UTM-SE.ipa",
+          "size": 228620815,
+          "minOSVersion": "14.0",
+          "releaseTag": "v5.0.5",
+          "source": "https://github.com/utmapp/UTM/releases/tag/v5.0.5",
+          "assetUploadedAt": "2026-09-02T06:00:52Z",
+          "assetID": "540707726",
+          "assetDigest": "sha256:a2496c8435cedfb7373ba6f53884cca1aff54e030628258e91d7bb5685aa1334"
+        }
+      ],
+      "version": "5.0.9",
+      "versionDate": "2026-11-18",
+      "versionDescription": "Highlights\n* (macOS) DirectX graphics support for Windows: Modern accelerated graphics for Windows 11 is now available on UTM for the first time. The driver is still experimental and games compatibility is currently limited.\n* Vulkan 1.3 graphics support for Linux: Vulkan 1.3 is now supported on Linux guests with VirtIO Venus drivers in Mesa. Additionally, OpenGL 4.1 is supported with the new Apple Core OpenGL backend (macOS only).\n* Snapshots: Save your VM at any point and go back to it later from the new Snapshots tab. Works with QEMU VMs on macOS and iOS 26, and with Apple Virtualization VMs on macOS 27.\n* (macOS) Apple Virtualization on macOS 27: Pass USB devices through to your VM, turn…",
+      "downloadURL": "https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM-SE.ipa",
+      "size": 237418770,
+      "minOSVersion": "15.0",
+      "sourceGroup": "other"
     },
     {
       "name": "微信实验室",
@@ -2220,7 +3070,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-other",
-      "caption": "工具与其他源收录 30 款 iOS 应用。",
+      "caption": "工具与其他源收录 41 款 iOS 应用。",
       "date": "2026-12-17",
       "tintColor": "#7C5CFF",
       "notify": false

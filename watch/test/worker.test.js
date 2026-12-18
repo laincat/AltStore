@@ -5,6 +5,7 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 import { check, checkTarget, runState } from "../src/index.js";
 
@@ -67,7 +68,7 @@ const run = (status, conclusion, createdMinutesAgo, updatedMinutesAgo = createdM
 });
 
 // Serves the fixed set of endpoints a catalog check touches and records every call.
-function serve({ upstreamTag = "1.0.0", runs = [], commitMinutesAgo, assetMinutesAgo, files = {}, assets, extraReleases = [] } = {}) {
+function serve({ upstreamTag = "1.0.0", runs = [], commitMinutesAgo, assetMinutesAgo, releaseAssets, files = {}, assets, extraReleases = [], extraHeads = {} } = {}) {
   const calls = [];
   globalThis.fetch = async (url, init = {}) => {
     const href = String(url);
@@ -80,6 +81,7 @@ function serve({ upstreamTag = "1.0.0", runs = [], commitMinutesAgo, assetMinute
       return response({
         data: {
           r0: {
+            ...extraHeads,
             releases: {
               nodes: [...extraReleases, {
                 tagName: upstreamTag,
@@ -97,11 +99,9 @@ function serve({ upstreamTag = "1.0.0", runs = [], commitMinutesAgo, assetMinute
     }
     if (href.includes("/releases/tags/latest")) {
       return response({
-        assets: assetMinutesAgo == null
+        assets: releaseAssets ?? (assetMinutesAgo == null
           ? []
-          : ["apps.json", "apps-acg.json", "apps-games.json", "apps-other.json"].map((name) => ({
-            name, updated_at: ago(assetMinutesAgo),
-          })),
+          : [{ name: "apps.json", updated_at: ago(assetMinutesAgo) }]),
       });
     }
     if (href.endsWith("/dispatches")) return response({});
@@ -232,6 +232,61 @@ test("watches the AltStore Classic feed even before switching its published URL"
   assert.equal(calls.find(c => c.href === "https://apps.altstore.io/").headers.authorization, undefined);
 });
 
+test("detects a digestless Delta update without mixing the official applications", async () => {
+  const feed = "https://apps.altstore.io/";
+  const asset = (app, version, age) => ({
+    downloadURL: `https://cdn.altstore.io/file/altstore/apps/${app}/${version}.ipa`, date: ago(age),
+  });
+  const altstore = asset("altstore", "2_3_4", 5);
+  const delta = asset("delta", "2_0_1", 120);
+  const historical = asset("delta", "1_6_3", 240);
+  const deltaNext = asset("delta", "2_0_2", 30);
+  const altstoreID = "com.rileytestut.AltStore";
+  const deltaID = "com.rileytestut.Delta";
+  const app = (bundleIdentifier, versions) => ({ bundleIdentifier, versions });
+  const catalog = { apps: [app(altstoreID, [altstore]), app(deltaID, [delta])] };
+  const probe = (state, deltaVersions) => {
+    const altstoreFeed = { apps: [app(altstoreID, [altstore]), app(deltaID, deltaVersions),
+      app(`${deltaID}.Beta`, [asset("delta", "9_0_0", 1)])] };
+    const calls = serve({ files: { catalog, altstore: altstoreFeed }, runs: [run("completed", "success", 5)] });
+    return { calls, result: checkTarget(target, env(state), quiet) };
+  };
+  const state = kv();
+  const initial = probe(state, [delta]);
+  assert.equal((await initial.result).dispatched, false);
+  const malformed = probe(state, [delta, historical, asset("delta", "1_7_1", 10), asset("altstore", "9_0_0", 1),
+    { ...deltaNext, downloadURL: deltaNext.downloadURL.replace("cdn.altstore.io", "cdn-altstore.io") }]);
+  assert.equal((await malformed.result).dispatched, false);
+  const changed = probe(state, [deltaNext, delta, historical]);
+  assert.equal((await changed.result).reason, "changed");
+  assert.equal(dispatches(changed.calls).length, 1);
+  assert.equal(changed.calls.filter(({ href }) => href === feed).length, 1);
+  assert.equal(changed.calls.find(({ href }) => href === feed).headers.authorization, undefined);
+  assert.equal((await probe(state, [deltaNext, delta]).result).dispatched, false);
+  assert.equal((await probe(kv(), [deltaNext, delta]).result).dispatched, true);
+});
+
+test("queries both current tags for same-repository apps in one request", async () => {
+  const prefix = "https://github.com/acme/example/releases/";
+  const version = (releaseTag, digest, age) => ({ releaseTag, assetDigest: digest,
+    source: `${prefix}tag/${releaseTag}`, downloadURL: `${prefix}download/${releaseTag}/Example.ipa`, date: ago(age) });
+  const alpha = version("alpha", "sha256:old-alpha", 180);
+  const stable = version("3.3.1", "sha256:stable", 60);
+  const stableCompat = version("3.0.0", "sha256:compat", 300);
+  const release = (version, digest, age) => ({ tagName: version.releaseTag, releaseAssets: { nodes: [
+    { name: "Example.ipa", downloadUrl: version.downloadURL, digest, createdAt: ago(age) },
+  ] } });
+  const calls = serve({ files: { catalog: { apps: [{ versions: [stable, stableCompat] }, { versions: [alpha] }] } },
+    assets: [], extraHeads: { head0: release(stable, stable.assetDigest, 60), head1: release(alpha, "sha256:new-alpha", 90) } });
+  assert.equal((await checkTarget(target, env(kv()), quiet)).dispatched, true);
+  const queries = calls.filter(({ href }) => href.includes("/graphql"));
+  assert.equal(queries.length, 1);
+  const { query } = JSON.parse(queries[0].body);
+  assert.match(query, /head0: release\(tagName: "3\.3\.1"\)/);
+  assert.match(query, /head1: release\(tagName: "alpha"\)/);
+  assert.doesNotMatch(query, /3\.0\.0/);
+});
+
 test("does not dispatch while a run is genuinely in progress", async () => {
   const state = kv();
   const calls = serve({ upstreamTag: "1.1.0", runs: [run("in_progress", null, 2)] });
@@ -295,6 +350,69 @@ test("leaves a freshly refreshed source alone", async () => {
   assert.equal(result.dispatched, false);
   assert.equal(dispatches(calls).length, 0);
   assert.equal(state.store.get("nudge:altstore"), undefined);
+});
+
+test("a fresh attachment from any of the six splits counts toward catalog freshness", async () => {
+  const names = ["apps.json", ...["acg", "games", "other", "video", "music", "social"].map((group) => `apps-${group}.json`)];
+  const calls = serve({
+    runs: [run("completed", "success", 300)],
+    commitMinutesAgo: 300,
+    releaseAssets: names.map((name) => ({ name, updated_at: ago(name === "apps-social.json" ? 3 : 300) })),
+  });
+  const result = await checkTarget(target, env(kv({ "seen:altstore": "{}" })), quiet);
+
+  assert.equal(result.stale, 3);
+  assert.equal(result.dispatched, false);
+  assert.equal(calls.filter(({ href }) => href.includes("/releases/tags/latest")).length, 1);
+  assert.deepEqual(calls.filter(({ href }) => href.includes("/download/apps")).map(({ href }) => href), [target.catalog]);
+  assert.equal(dispatches(calls).length, 0);
+});
+
+for (const geoIPCount of [10, 12]) test(`three stale targets fit the budget with ${geoIPCount} + 12 probes`, async (t) => {
+  const catalog = JSON.parse(readFileSync(new URL("../../apps.json", import.meta.url), "utf8"));
+  const probeURLs = Array.from({ length: 12 }, (_, index) => `https://feeds.example/${index}`);
+  const avplayIPA = "https://dl.javrocket.top/v2.3.3/AvPlay-2.3.3.ipa";
+  const calls = [];
+  globalThis.fetch = async (url, init) => {
+    const href = String(url);
+    calls.push({ href, method: init.method });
+    if (href === target.catalog) return response(catalog);
+    if (href === "https://api.github.com/graphql") {
+      const aliases = [...JSON.parse(init.body).query.matchAll(/(r\d+): repository\(/g)];
+      assert.ok(aliases.length > 0 && aliases.length <= 12);
+      return response({ data: Object.fromEntries(aliases.map(([, alias]) => [alias, { releases: { nodes: [] } }])) });
+    }
+    if (["https://apps.altstore.io/", "https://yu9191.pages.dev/altsource.json"].includes(href)) return response({ apps: [] });
+    if (href === "https://javrocket.top") return response(`当前版本：2.3.3 <a href="${avplayIPA}">AvPlay</a>`);
+    if (href === avplayIPA || probeURLs.includes(href)) {
+      assert.equal(init.method, "HEAD");
+      return response("");
+    }
+    if (href.startsWith("https://raw.githubusercontent.com/laincat/GeoIP/")) return response(probeURLs.slice(0, geoIPCount));
+    if (href.startsWith("https://raw.githubusercontent.com/laincat/Rules/")) return response(probeURLs);
+    if (href.includes("/actions/workflows/")) return response({ workflow_runs: [run("completed", "success", 300)] });
+    if (href.includes("/commits?path=apps.json")) return response([]);
+    if (href.endsWith("/releases/tags/latest")) return response({ assets: [] });
+    if (href.endsWith("/dispatches")) return response({});
+    throw new Error(`unexpected request ${href}`);
+  };
+  const state = kv({
+    "seen:altstore": JSON.stringify({ "https://javrocket.top": [avplayIPA] }),
+    "seen:geoip": "{}",
+    "seen:rules": "{}",
+  });
+  const result = await check(env(state), quiet);
+
+  assert.deepEqual(result.results.map(({ target, reason }) => [target, reason]),
+    [["altstore", "stale"], ["geoip", "stale"], ["rules", "stale"]]);
+  assert.equal(dispatches(calls).length, 3);
+  assert.ok(calls.filter(({ href }) => href === "https://api.github.com/graphql").length > 1);
+  assert.equal(calls.filter(({ method }) => method === "HEAD").length, 13 + geoIPCount);
+  assert.equal(result.total, calls.length);
+  assert.ok(result.total <= 50, `${result.total} HTTP requests exceed the free-tier limit`);
+  assert.equal(calls.filter(({ href }) => href === "https://apps.altstore.io/").length, 1);
+  assert.equal(result.total, 37 + geoIPCount);
+  t.diagnostic(`${result.total}/50 HTTP requests before redirects with ${geoIPCount} + 12 probes`);
 });
 
 test("backs off repeated nudges", async () => {

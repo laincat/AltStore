@@ -2,11 +2,15 @@
 import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
+import urllib.error
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import build_source as builder  # noqa: E402
+import render_docs  # noqa: E402
 import verify_source as verifier  # noqa: E402
 
 
@@ -92,6 +96,68 @@ class UpstreamAppsTests(unittest.TestCase):
         self.assertEqual(cached, "Build Date: 2026-12-16")
         self.assertEqual(builder.explicit_build_date(dict(release, body=cached), asset),
                          builder.explicit_build_date(release, asset))
+
+    def test_shared_repo_fetches_and_caches_all_configured_rolling_tags(self):
+        stable = {'repo': 'Owner/Repo', 'name': 'Stable', 'bundleIdentifier': 'test.stable',
+                  'asset': lambda _: True, 'developerName': 'Test', 'subtitle': 'Test',
+                  'description': 'Test', 'tintColor': '#123456', 'category': 'utilities'}
+        alpha = dict(stable, repo='owner/repo', name='Alpha', bundleIdentifier='test.alpha', rollingTag='alpha')
+        preview = dict(stable, name='Preview', bundleIdentifier='test.preview', rollingTag='preview/ios')
+        missing = dict(alpha, rollingTag='missing')
+        configs = [stable, alpha, preview, missing]
+        release = {'published_at': '2026-12-16T00:00:00Z', 'prerelease': False, 'draft': False}
+        def record(tag, bundle):
+            return dict(release, tag_name=tag, assets=[{'name': bundle + '.ipa', 'size': 100,
+                        'browser_download_url': f'https://example.com/{bundle}.ipa'}])
+
+        def github(url):
+            if '?' in url:
+                return [record('stable', 'test.stable')]
+            tag = url.rsplit('/', 1)[-1]
+            if tag == 'missing':
+                raise urllib.error.HTTPError(url, 404, 'not found', {}, None)
+            return {'alpha': record('alpha', 'test.alpha'), 'preview%2Fios': record('preview/ios', 'test.preview')}[tag]
+
+        def probe(url, *_args, **_kwargs):
+            return {'bundleIdentifier': url.rsplit('/', 1)[-1].removesuffix('.ipa'), 'version': '1.0',
+                    'buildVersion': '1', 'minOSVersion': '15.0', 'size': 100}
+
+        with (tempfile.TemporaryDirectory() as cache_dir, patch.object(builder, 'CACHE_DIR', cache_dir),
+              patch.object(builder, 'APPS', configs), patch.object(builder, 'UPSTREAM_APPS', configs),
+              patch.object(builder, 'gh_json', side_effect=github) as fetch,
+              patch.object(builder, 'probe_cached', side_effect=probe)):
+            source, _ = builder.build(refresh=True)
+            self.assertEqual([call.args[0].rsplit('/', 1)[-1] for call in fetch.call_args_list],
+                             ['releases?per_page=100', 'alpha', 'missing', 'preview%2Fios'])
+            cache = builder._load('releases.json', {})
+            self.assertEqual(list(cache), ['Owner/Repo'])
+            self.assertEqual([r['tag'] for r in cache['Owner/Repo']], ['stable', 'alpha', 'preview/ios'])
+            cache['Owner/Repo'].pop()
+            builder._save('releases.json', cache)
+            fetch.reset_mock()
+            warm, _ = builder.build()
+            self.assertEqual([call.args[0].rsplit('/', 1)[-1] for call in fetch.call_args_list],
+                             ['missing', 'preview%2Fios'])
+        expected = {'test.stable': 'stable', 'test.alpha': 'alpha', 'test.preview': 'preview/ios'}
+        self.assertEqual({a['bundleIdentifier']: a['versions'][0]['releaseTag'] for a in source['apps']}, expected)
+        self.assertEqual(warm, source)
+
+    def test_tag_pattern_separates_same_filename_in_builder_and_nightly_table(self):
+        stable = {'repo': 'Owner/Repo', 'name': 'Unbound', 'bundleIdentifier': 'test.stable',
+                  'releaseTagPattern': r'v\d+(?:\.\d+)+', 'asset': lambda name: name == 'Unbound.ipa'}
+        preview = dict(stable, name='Unbound TestFlight', bundleIdentifier='test.preview',
+                       releaseTagPattern='loader-latest')
+        asset = {'name': 'Unbound.ipa', 'browser_download_url': 'https://example.com/Unbound.ipa'}
+        tags = ['v1.2.3', 'v1.2.3-test', 'loader-latest']
+        records = [{'tag_name': tag, 'published_at': '2026-12-17T00:00:00Z', 'assets': [asset]}
+                   for tag in tags]
+        self.assertEqual([r['tag_name'] for r, _ in builder.collect(records, stable)], tags[:1])
+        self.assertEqual([r['tag_name'] for r, _ in builder.collect(records, preview)], tags[2:])
+        cached = [{'tag': tag, 'pre': tag != 'v1.2.3', 'ipas': [asset]} for tag in tags]
+        table = render_docs.render_nightly_table([stable, preview], {'owner/repo': cached}, [stable, preview])
+        self.assertIn('| Unbound | — (—) | — |', table)
+        self.assertIn('| Unbound TestFlight | — (—) | loader-latest |', table)
+        self.assertNotIn('v1.2.3-test', table)
 
     def test_scenebox_ios_selector_ignores_tvos(self):
         cfg = next(c for c in builder.APPS if c["repo"] == "donbytyqi/scenebox")

@@ -33,6 +33,8 @@ UA = {"User-Agent": "Mozilla/5.0"}
 MAX_RESPONSE = 8 * 1024 * 1024
 MAX_PLIST = 2 * 1024 * 1024
 MAX_IPA = 8 * 1024 * 1024 * 1024
+DELTA_MAX_IPA = 256 * 1024 * 1024
+DELTA_CDN = "https://cdn.altstore.io/file/altstore/apps/delta/"
 
 SOURCE = {
     "name": "Laincat 工具箱",
@@ -651,6 +653,8 @@ class SafeRedirect(urllib.request.HTTPRedirectHandler):
         # API credentials must never enter redirect processing, even same-host.
         if req.has_header("Authorization"):
             raise ValueError("Authenticated redirects are not allowed")
+        if req.full_url.startswith(DELTA_CDN) and newurl != req.full_url:
+            raise InvalidIPA("Unexpected redirect for official Delta IPA")
         redirected = super().redirect_request(req, fp, code, msg, headers, newurl)
         if redirected is not None:
             for key in ("Authorization", "Cookie", "Proxy-authorization"):
@@ -859,12 +863,11 @@ def probe_ipa_metadata(total, ranged):
         raise InvalidIPA("Invalid central directory bounds")
     cd = ranged(cd_off, cd_off + cd_size - 1)
 
-    p, n, info = 0, len(cd), None
+    p, n, info, parsed_entries = 0, len(cd), None, 0
     while p + 46 <= n and cd[p:p + 4] == b"PK\x01\x02":
         flags = struct.unpack_from("<H", cd, p + 8)[0]
         crc, csize, usize = struct.unpack_from("<III", cd, p + 16)
         method = struct.unpack_from("<H", cd, p + 10)[0]
-        csize = struct.unpack_from("<I", cd, p + 20)[0]
         fnl = struct.unpack_from("<H", cd, p + 28)[0]
         exl = struct.unpack_from("<H", cd, p + 30)[0]
         cml = struct.unpack_from("<H", cd, p + 32)[0]
@@ -872,9 +875,9 @@ def probe_ipa_metadata(total, ranged):
         if p + 46 + fnl + exl + cml > n:
             raise InvalidIPA("Truncated ZIP directory entry")
         name = cd[p + 46:p + 46 + fnl].decode("utf-8", "replace")
-        is_main = (name.startswith("Payload/") and name.endswith(".app/Info.plist")
-                   and name.count("/") == 2 and "Watch" not in name)
-        if is_main:
+        if re.fullmatch(r"Payload/[^/\\]+\.app/Info\.plist", name):
+            if info is not None:
+                raise InvalidIPA("IPA contains multiple top-level apps")
             if flags & 1 or not (0 < csize <= MAX_PLIST and 0 < usize <= MAX_PLIST) or lofs + 30 > cd_off:
                 raise InvalidIPA("Invalid Info.plist ZIP entry")
             lh = ranged(lofs, lofs + 29)
@@ -907,8 +910,10 @@ def probe_ipa_metadata(total, ranged):
                 "minOSVersion": pl.get("MinimumOSVersion"),
                 "size": total,
             }
-            break
         p += 46 + fnl + exl + cml
+        parsed_entries += 1
+    if parsed_entries != entries:
+        raise InvalidIPA("ZIP directory entry count mismatch")
     if not info:
         raise InvalidIPA("IPA 内未找到主 App 的 Info.plist")
     return info
@@ -977,6 +982,7 @@ def _save(name, data):
 def normalize_cached(r):
     return {
         "tag_name": r["tag"],
+        "name": r.get("name"),
         "prerelease": r["pre"],
         "draft": r["draft"],
         "published_at": r.get("published_at") or r["date"] + "T00:00:00Z",
@@ -1050,13 +1056,13 @@ def one_releases(cfg, failures=None):
 
 
 
-def verify_catalog_ipa(url, expected_size, digest, reprobe):
+def verify_catalog_ipa(url, expected_size, digest, reprobe, *, max_size=128 * 1024 * 1024):
     identity = {"size": expected_size, "digest": digest}
     cache = _load("probes.json", {})
     cached = cache.get(url, {})
     if not reprobe and cached.get("externalIdentity") == identity:
         return {key: value for key, value in cached.items() if key != "externalIdentity"}
-    if type(expected_size) is not int or not (0 < expected_size <= 128 * 1024 * 1024):
+    if type(expected_size) is not int or not (0 < expected_size <= max_size):
         raise InvalidIPA("Unreasonable size for AltStore IPA")
     with tempfile.TemporaryFile() as archive:
         with open_url(urllib.request.Request(url, headers=UA)) as response:
@@ -1083,6 +1089,10 @@ def verify_catalog_ipa(url, expected_size, digest, reprobe):
 
 def altstore_releases(cfg, per_app, reprobe, failures=None):
     source = cfg["altSourceURL"]
+    asset_path = cfg.get("altStoreAssetPath", "altstore")
+    if asset_path not in ("altstore", "delta"):
+        raise ValueError(f"Unsupported AltStore asset path: {asset_path!r}")
+    is_delta = asset_path == "delta"
     data = json.loads(fetch(source)[0])
     app, = (a for a in data["apps"] if a.get("bundleIdentifier") == cfg["bundleIdentifier"])
     releases = []
@@ -1090,19 +1100,33 @@ def altstore_releases(cfg, per_app, reprobe, failures=None):
     for version in sorted(app["versions"], key=lambda v: version_key(v.get("version")) or (), reverse=True):
         label = version.get("version", "")
         minimum = version.get("minOSVersion", "")
-        digest = version.get("sha256", "")
-        if not (re.fullmatch(r"[0-9]+(?:\.[0-9]+){1,2}", label)
-                and re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,2}", minimum)
-                and re.fullmatch(r"[a-f0-9]{64}", digest)):
+        digest = version.get("sha256")
+        build = version.get("buildVersion")
+        size = version.get("size")
+        has_digest = isinstance(digest, str) and re.fullmatch(r"[a-f0-9]{64}", digest)
+        range_only = is_delta and digest in (None, "")
+        if not (isinstance(label, str) and re.fullmatch(r"[0-9]+(?:\.[0-9]+){1,2}", label)
+                and isinstance(minimum, str) and re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,2}", minimum)
+                and (has_digest or range_only)):
+            continue
+        if range_only and (not isinstance(build, str) or not build.strip() or type(size) is not int
+                           or not 0 < size <= DELTA_MAX_IPA):
             continue
         if floor is not None and len(releases) >= per_app and numeric_key(minimum) >= floor:
             continue
-        url = f"https://cdn.altstore.io/file/altstore/apps/altstore/{label.replace('.', '_')}.ipa"
+        url = f"https://cdn.altstore.io/file/altstore/apps/{asset_path}/{label.replace('.', '_')}.ipa"
         if version.get("downloadURL") != url:
             continue
         try:
-            info = verify_catalog_ipa(url, version.get("size"), digest, reprobe)
-            if (info["bundleIdentifier"], info["version"], info["minOSVersion"]) != (cfg["bundleIdentifier"], label, minimum):
+            if range_only:
+                info = probe_ipa(url)
+            elif is_delta:
+                info = verify_catalog_ipa(url, size, digest, reprobe, max_size=DELTA_MAX_IPA)
+            else:
+                info = verify_catalog_ipa(url, size, digest, reprobe)
+            if ((info["bundleIdentifier"], info["version"], info["minOSVersion"])
+                    != (cfg["bundleIdentifier"], label, minimum)
+                    or (is_delta and (info["size"] != size or (build is not None and info["buildVersion"] != build)))):
                 raise InvalidIPA("AltStore public feed does not match the IPA")
         except Exception as exc:  # noqa: BLE001
             if failures is not None:
@@ -1113,28 +1137,41 @@ def altstore_releases(cfg, per_app, reprobe, failures=None):
         releases.append({"tag_name": f"v{label}", "published_at": version["date"], "source": source,
                          "body": version.get("localizedDescription"),
                          "assets": [{"name": url.rsplit("/", 1)[-1], "browser_download_url": url,
-                                     "digest": f"sha256:{digest}", "verifiedMetadata": info}]})
+                                     **({"digest": f"sha256:{digest}"} if has_digest else {}),
+                                     "verifiedMetadata": info}]})
     return releases
 
 def get_releases(repo, refresh=False):
     cache = _load("releases.json", {})
-    if not refresh and repo in cache and cache[repo]:
-        return [normalize_cached(x) for x in cache[repo]]
-    upstream = next((cfg for cfg in UPSTREAM_APPS if cfg["repo"] == repo), {})
-    page_size = 100 if upstream else 30
-    rels = gh_json(f"https://api.github.com/repos/{repo}/releases?per_page={page_size}")
-    rolling_tag = next((cfg.get("rollingTag") for cfg in APPS if cfg["repo"] == repo), None)
-    if rolling_tag and not any(r["tag_name"] == rolling_tag for r in rels):
+    repo_key = repo.casefold()
+    cache_key = next((key for key in cache if key.casefold() == repo_key), repo)
+    configs = [cfg for cfg in APPS if cfg["repo"].casefold() == repo_key]
+    rolling_tags = {cfg["rollingTag"] for cfg in configs if cfg.get("rollingTag")}
+    cached = cache.get(cache_key) if not refresh else None
+    if cached:
+        rels = [normalize_cached(x) for x in cached]
+    else:
+        page_size = 100 if any(cfg["repo"].casefold() == repo_key for cfg in UPSTREAM_APPS) else 30
+        rels = gh_json(f"https://api.github.com/repos/{repo}/releases?per_page={page_size}")
+    original_count = len(rels)
+    for tag in sorted(rolling_tags - {r["tag_name"] for r in rels}):
         try:
-            rels.append(gh_json(f"https://api.github.com/repos/{repo}/releases/tags/{rolling_tag}"))
-        except urllib.error.HTTPError as exc:
-            if not unavailable(exc):
+            encoded = urllib.parse.quote(tag, safe="")
+            rels.append(gh_json(f"https://api.github.com/repos/{repo}/releases/tags/{encoded}"))
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
+            if unavailable(exc):
+                continue
+            if len(configs) == 1 or not is_transient(exc):
                 raise
-    cache[repo] = [{
+            print(f"   ! {repo} {tag} 滚动发行暂不可读：{exc!r}", file=sys.stderr)
+    if cached and len(rels) == original_count:
+        return rels
+    notes_config = configs[0] if configs and all("releaseNotes" in cfg for cfg in configs) else {}
+    cache[cache_key] = [{
         "tag": x["tag_name"], "name": x.get("name"), "pre": x.get("prerelease"),
         "draft": x.get("draft"), "date": (x.get("published_at") or "")[:10],
         "published_at": x.get("published_at"),
-        "body": cached_release_body(x, upstream),
+        "body": cached_release_body(x, notes_config),
         "ipas": [{"name": a["name"], "size": a["size"],
                   "url": a["browser_download_url"],
                   **{k: a.get(k) for k in ("id", "created_at", "updated_at", "digest", "state")}} for a in x.get("assets", [])
@@ -1176,6 +1213,8 @@ def repo_of(app):
         if src == 'https://javrocket.top':
             return 'anonymousjav/AvPlayRelease'
         if src == "https://apps.altstore.io/":
+            if app.get("bundleIdentifier", "").casefold() == "com.rileytestut.delta":
+                return "rileytestut/Delta"
             return "altstoreio/AltStore"
         if src == 'https://yu9191.pages.dev/altsource.json':
             return 'ios151/One-releases'
@@ -1187,7 +1226,7 @@ def repo_of(app):
 
 
 def load_previous(path):
-    """读入上一次生成的 apps.json，按仓库名索引，供网络失败时兜底。"""
+    """读入上一次生成的 apps.json，按仓库和 Bundle ID 索引。"""
     try:
         with open(path, encoding="utf-8") as f:
             prev = json.load(f)
@@ -1195,10 +1234,30 @@ def load_previous(path):
         return {}
     out = {}
     for a in prev.get("apps", []):
-        r = repo_of(a)
-        if r:
-            out[r] = a
+        repo = repo_of(a)
+        bundle = a.get("bundleIdentifier")
+        if repo and isinstance(bundle, str) and bundle:
+            out[repo.casefold(), bundle.casefold()] = a
     return out
+
+
+def previous_for(cfg, previous, claimed_bundles):
+    repos = [cfg["repo"].casefold()]
+    if cfg.get("previousRepo"):
+        repos.append(cfg["previousRepo"].casefold())
+    bundle = cfg.get("bundleIdentifier")
+    for repo in repos:
+        if bundle:
+            if app := previous.get((repo, bundle.casefold())):
+                return app
+        else:
+            candidates = [app for (prior_repo, prior_bundle), app in previous.items()
+                          if prior_repo == repo and prior_bundle not in claimed_bundles.get(repo, ())]
+            if len(candidates) > 1:
+                candidates = [app for app in candidates if app.get("name") in (cfg["name"], cfg.get("previousName"))]
+            if len(candidates) == 1:
+                return candidates[0]
+    return {}
 
 
 # ---------- 组装 ----------
@@ -1229,7 +1288,7 @@ def notes_for(r):
     return head + ("\n\n" + notes if notes else "")
 
 
-def make_versions(picks, repo, bundle_id=None, reprobe=False, release_notes=None):
+def make_versions(picks, repo, bundle_id=None, reprobe=False, release_notes=None, excluded_bundles=()):
     """Probe all matching assets before selecting versions from the expected bundle."""
     def probe(pick):
         release, asset = pick
@@ -1261,6 +1320,8 @@ def make_versions(picks, repo, bundle_id=None, reprobe=False, release_notes=None
             print("   ! %s %s 包内版本或构建号与官方下载地址不一致" % (repo, a["name"]), file=sys.stderr)
             continue
         if bundle_id is None:
+            if m["bundleIdentifier"].casefold() in excluded_bundles:
+                continue
             bundle_id = m["bundleIdentifier"]
         elif m["bundleIdentifier"] != bundle_id:
             failed[a["browser_download_url"]] = InvalidIPA("Bundle ID mismatch")
@@ -1455,12 +1516,17 @@ def prefer_previous(versions, previous):
     return sorted(versions, key=lambda v: indexes.get(release_identity(v), len(indexes)))
 
 
+def release_tag_matches(cfg, tag):
+    pattern = cfg.get("releaseTagPattern")
+    return pattern is None or re.fullmatch(pattern, tag or "") is not None
+
+
 def collect(rels, cfg):
     """Gather eligible IPA assets without applying the output's history limit."""
     beta_tags = cfg.get("prereleaseTags", ())
     return [(dict(r, prerelease=True) if r.get("tag_name") in beta_tags else r, a)
             for r in sorted(rels, key=lambda r: r.get("published_at") or "", reverse=True)
-            if not r.get("draft") and r.get("published_at")
+            if not r.get("draft") and r.get("published_at") and release_tag_matches(cfg, r.get("tag_name", ""))
             for a in r.get("assets", [])
             if a.get("state") in (None, "uploaded") and a.get("browser_download_url")
             and a["name"].lower().endswith(".ipa") and cfg["asset"](a["name"])]
@@ -1505,8 +1571,10 @@ def unavailable(error):
 
 
 
-def restore_previous(previous, current, failed, bundle_id):
+def restore_previous(previous, current, failed, bundle_id, cfg=None):
     """Carry a verified incumbent/compatibility package only if still plausible."""
+    if not bundle_id or previous.get("bundleIdentifier", "").casefold() != bundle_id.casefold():
+        return []
     urls = {v["downloadURL"] for v in current}
     digests = {v["assetDigest"] for v in current if v.get("assetDigest")}
     preview_ids = {release_identity(v) for c in previous.get("releaseChannels", [])
@@ -1514,7 +1582,8 @@ def restore_previous(previous, current, failed, bundle_id):
     restored = []
     for prior in previous.get("versions", []):
         url = prior["downloadURL"]
-        if url in urls or prior.get("assetDigest") in digests or unavailable(failed.get(url)):
+        if (url in urls or prior.get("assetDigest") in digests or unavailable(failed.get(url))
+                or not release_tag_matches(cfg or {}, prior.get("releaseTag"))):
             continue
         if not re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,2}", prior["minOSVersion"]):
             continue
@@ -1525,9 +1594,15 @@ def restore_previous(previous, current, failed, bundle_id):
             continue
         if url not in failed:
             try:
-                info = probe_cached(url)
-                if (info["bundleIdentifier"], info["version"], info["buildVersion"], info["minOSVersion"]) != (
-                        bundle_id, prior["version"], prior["buildVersion"], prior["minOSVersion"]):
+                delta_official = url.startswith(DELTA_CDN)
+                digest = prior.get("assetDigest", "")
+                if delta_official and re.fullmatch(r"sha256:[a-f0-9]{64}", digest):
+                    info = verify_catalog_ipa(url, prior["size"], digest[7:], False, max_size=DELTA_MAX_IPA)
+                else:
+                    info = probe_cached(url)
+                if ((info["bundleIdentifier"], info["version"], info["buildVersion"], info["minOSVersion"]) != (
+                        bundle_id, prior["version"], prior["buildVersion"], prior["minOSVersion"])
+                        or (delta_official and info["size"] != prior["size"])):
                     failed[url] = InvalidIPA("Previously published URL now serves a different package")
                     continue
             except Exception as exc:  # noqa: BLE001
@@ -1540,9 +1615,36 @@ def restore_previous(previous, current, failed, bundle_id):
 def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
     apps, carried = [], []
     prev = load_previous(prev_path) if prev_path else {}
+    claimed_bundles = {}
     for cfg in APPS:
+        if bundle := cfg.get("bundleIdentifier"):
+            for repo in (cfg["repo"], cfg.get("previousRepo")):
+                if repo:
+                    claimed_bundles.setdefault(repo.casefold(), set()).add(bundle.casefold())
+    histories = [previous_for(cfg, prev, claimed_bundles) for cfg in APPS]
+    refresh_repos = {cfg["repo"].casefold() for cfg, previous in zip(APPS, histories)
+                     if previous.get("downloadUnavailable") or cfg.get("downloadUnavailable")}
+    release_lists = {}
+
+    def discover(repo):
+        key = repo.casefold()
+        if key not in release_lists:
+            try:
+                release_lists[key] = get_releases(repo, refresh or key in refresh_repos)
+            except Exception as exc:  # noqa: BLE001
+                release_lists[key] = exc
+        result = release_lists[key]
+        if isinstance(result, Exception):
+            raise result
+        return result
+
+    for cfg, previous in zip(APPS, histories):
         repo = cfg["repo"]
-        previous = prev.get(repo) or prev.get(cfg.get("previousRepo")) or {}
+        if previous and ("sourceGroup" in cfg or "sourceGroup" in previous):
+            previous = dict(previous)
+            previous.pop("sourceGroup", None)
+            if "sourceGroup" in cfg:
+                previous["sourceGroup"] = cfg["sourceGroup"]
         known_unavailable = previous.get("downloadUnavailable") or cfg.get("downloadUnavailable")
         official_failures = {}
         try:
@@ -1553,13 +1655,13 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
                     print(f"   ! AltStore 官方订阅暂不可读：{exc!r}", file=sys.stderr)
                     rels = []
                 if not rels:
-                    rels = get_releases(repo, refresh)
+                    rels = discover(repo)
             elif cfg.get('altSourceURL'):
                 rels = one_releases(cfg, official_failures)
             elif cfg.get('homepage'):
                 rels = avplay_releases(cfg['homepage'])
             else:
-                rels = get_releases(repo, refresh or bool(known_unavailable))
+                rels = discover(repo)
         except Exception as e:  # noqa: BLE001
             # 抓不到 Release（限流/断网）时绝不丢应用：沿用上一次生成的条目
             if previous:
@@ -1580,9 +1682,11 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
         prior = previous.get("versions", [])
         picks = [(r, a) for r, a in collect(rels, cfg)
                  if not unavailable(official_failures.get(a["browser_download_url"]))]
+        excluded_bundles = claimed_bundles.get(repo.casefold(), ())
         versions, bundle_id, failed = make_versions(
             picks, repo, bundle_id=cfg.get("bundleIdentifier") or previous.get("bundleIdentifier"),
             reprobe=reprobe or bool(known_unavailable), release_notes=cfg.get("releaseNotes"),
+            excluded_bundles=excluded_bundles,
         )
         failed.update(official_failures)
         compat_tag = cfg.get("compatTag")
@@ -1594,18 +1698,21 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
                              if v.get("source", "").casefold().startswith(history_prefix)
                              and v.get("releaseTag") and numeric_key(v["minOSVersion"]) < head_floor)
         for tag in sorted(keep_tags - {v["releaseTag"] for v in versions}):
+            if not release_tag_matches(cfg, tag):
+                continue
             try:
                 encoded = urllib.parse.quote(tag, safe="")
                 release = gh_json(f"https://api.github.com/repos/{repo}/releases/tags/{encoded}")
-                compat, _, compat_failed = make_versions(
-                    collect([release], cfg), repo, bundle_id, reprobe, release_notes=cfg.get("releaseNotes"),
+                compat, bundle_id, compat_failed = make_versions(
+                    collect([release], cfg), repo, bundle_id, reprobe or bool(known_unavailable),
+                    release_notes=cfg.get("releaseNotes"), excluded_bundles=excluded_bundles,
                 )
-                failed.update(compat_failed)
+                failed.update({url: exc for url, exc in compat_failed.items() if not unavailable(failed.get(url))})
                 versions.extend(compat)
             except Exception as exc:  # noqa: BLE001
                 print("   ! %s %s 兼容版本抓取失败：%r" % (repo, tag, exc), file=sys.stderr)
         restored = ([] if known_unavailable
-                    else restore_previous(previous, versions, failed, bundle_id))
+                    else restore_previous(previous, versions, failed, bundle_id, cfg))
         if restored:
             carried.append(cfg["name"])
             print("  ↺ %s 保留已核验版本：%s" % (cfg["name"], [v["buildVersion"] for v in restored]))
@@ -1665,6 +1772,8 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
             "size": latest["size"],
             "minOSVersion": latest["minOSVersion"],
         }
+        if "sourceGroup" in cfg:
+            app["sourceGroup"] = cfg["sourceGroup"]
         if is_beta_head:
             # 纯展示用的角标（LiveContainer 会渲染成橙色 BETA）。
             # SideStore 只在「既无 releaseChannels 又无扁平 versions」的兜底分支读这个键，

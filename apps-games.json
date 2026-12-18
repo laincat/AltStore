@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source.games",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "游戏与模拟器",
-  "description": "收录 17 款 iOS 应用，涵盖游戏、模拟器与游戏启动器。",
+  "description": "收录 22 款 iOS 应用，涵盖游戏、游戏机模拟器与游戏启动器。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -212,6 +212,96 @@
       ],
       "installNotes": "需 JIT。免费 Apple ID 同时只能保持 3 个侧载 App；上游给出的组合是 LiveContainer + StikDebug 提供 JIT + GetMoreRam 提供 Increased Memory Limit entitlement，再把 BCD 放进 LiveContainer 运行。",
       "installNotesSource": "https://github.com/thebcd69/bcd-games"
+    },
+    {
+      "name": "Delta",
+      "bundleIdentifier": "com.rileytestut.Delta",
+      "developerName": "Riley Testut",
+      "subtitle": "复古游戏模拟器",
+      "localizedDescription": "模拟多款任天堂掌机与主机，支持存档同步；需自行准备有权使用的游戏文件。安装包来自 AltStore 官方订阅。\n\n上游项目：https://github.com/rileytestut/Delta",
+      "iconURL": "https://cdn.altstore.io/file/altstore/images/delta/Delta4.png",
+      "tintColor": "#8458BB",
+      "category": "games",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2.0.1",
+              "date": "2026-10-22",
+              "publishedAt": "2026-10-22T09:00:00-04:00",
+              "releasePublishedAt": "2026-10-22T09:00:00-04:00",
+              "prerelease": false,
+              "buildVersion": "178",
+              "buildNumber": "178",
+              "localizedDescription": "iPhone Duo\n• Delta unfolds in all new ways to take full advantage of iPhone Duo\n• Optimized controller skins for every pose in both portrait and landscape\n• Supports Split View multitasking with other apps\n• Folding Duo puts DS games to sleep, just like closing the lid of a real DS\n\nSega Genesis\n• Delta does what Nintendon’t!\n• Sega Genesis games are now playable in Delta\n• New controller skins for iPhone and iPad recreate the classic Genesis controller look\n• Built-in support for Action Replay and GameGenie cheats\n\nLiquid Glass UI\n• Fresh new UI designed from the ground up for Liquid Glass\n• Fully adapts to all screen sizes from Duo to iPad\n• System icons mark every page in your Game Librar…",
+              "downloadURL": "https://cdn.altstore.io/file/altstore/apps/delta/2_0_1.ipa",
+              "size": 207457043,
+              "minOSVersion": "17.4",
+              "releaseTag": "v2.0.1",
+              "source": "https://apps.altstore.io/"
+            },
+            {
+              "version": "1.7.1",
+              "date": "2025-04-08",
+              "publishedAt": "2025-04-08T14:00:00-05:00",
+              "releasePublishedAt": "2025-04-08T14:00:00-05:00",
+              "prerelease": false,
+              "buildVersion": "139",
+              "buildNumber": "139",
+              "localizedDescription": "This update fixes compatibility with certain N64 games.\n\nPREVIOUS UPDATE\n\nNEW\n\nOnline Multiplayer\n• Play online-compatible Nintendo DS games with friends around the world!\n• Connect via community Nintendo WFC servers\n• Choose one of the default servers (Wiimmfi, WiiLink WFC, or AltWFC), or provide a custom DNS\n\nUpdated N64 Core\n• Uses OpenGL ES 3.0 to render games\n• Fixes many graphical issues (e.g. black textures)\n• Optionally switch back to OpenGL ES 2.0 on per-game basis\n• Custom resolutions by editing mupen64plus.cfg file\n• Custom texture packs via Mupen64Plus hires_texture directory\n\nGame Screenshots (thanks Chris Rittenhouse!)\n• New pause menu option to take game screenshots\n• Map game…",
+              "downloadURL": "https://cdn.altstore.io/file/altstore/apps/delta/1_7_1.ipa",
+              "size": 196023694,
+              "minOSVersion": "14.0",
+              "releaseTag": "v1.7.1",
+              "source": "https://apps.altstore.io/"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "2.0.1",
+          "date": "2026-10-22",
+          "publishedAt": "2026-10-22T09:00:00-04:00",
+          "releasePublishedAt": "2026-10-22T09:00:00-04:00",
+          "prerelease": false,
+          "buildVersion": "178",
+          "buildNumber": "178",
+          "localizedDescription": "iPhone Duo\n• Delta unfolds in all new ways to take full advantage of iPhone Duo\n• Optimized controller skins for every pose in both portrait and landscape\n• Supports Split View multitasking with other apps\n• Folding Duo puts DS games to sleep, just like closing the lid of a real DS\n\nSega Genesis\n• Delta does what Nintendon’t!\n• Sega Genesis games are now playable in Delta\n• New controller skins for iPhone and iPad recreate the classic Genesis controller look\n• Built-in support for Action Replay and GameGenie cheats\n\nLiquid Glass UI\n• Fresh new UI designed from the ground up for Liquid Glass\n• Fully adapts to all screen sizes from Duo to iPad\n• System icons mark every page in your Game Librar…",
+          "downloadURL": "https://cdn.altstore.io/file/altstore/apps/delta/2_0_1.ipa",
+          "size": 207457043,
+          "minOSVersion": "17.4",
+          "releaseTag": "v2.0.1",
+          "source": "https://apps.altstore.io/"
+        },
+        {
+          "version": "1.7.1",
+          "date": "2025-04-08",
+          "publishedAt": "2025-04-08T14:00:00-05:00",
+          "releasePublishedAt": "2025-04-08T14:00:00-05:00",
+          "prerelease": false,
+          "buildVersion": "139",
+          "buildNumber": "139",
+          "localizedDescription": "This update fixes compatibility with certain N64 games.\n\nPREVIOUS UPDATE\n\nNEW\n\nOnline Multiplayer\n• Play online-compatible Nintendo DS games with friends around the world!\n• Connect via community Nintendo WFC servers\n• Choose one of the default servers (Wiimmfi, WiiLink WFC, or AltWFC), or provide a custom DNS\n\nUpdated N64 Core\n• Uses OpenGL ES 3.0 to render games\n• Fixes many graphical issues (e.g. black textures)\n• Optionally switch back to OpenGL ES 2.0 on per-game basis\n• Custom resolutions by editing mupen64plus.cfg file\n• Custom texture packs via Mupen64Plus hires_texture directory\n\nGame Screenshots (thanks Chris Rittenhouse!)\n• New pause menu option to take game screenshots\n• Map game…",
+          "downloadURL": "https://cdn.altstore.io/file/altstore/apps/delta/1_7_1.ipa",
+          "size": 196023694,
+          "minOSVersion": "14.0",
+          "releaseTag": "v1.7.1",
+          "source": "https://apps.altstore.io/"
+        }
+      ],
+      "version": "2.0.1",
+      "versionDate": "2026-10-22",
+      "versionDescription": "iPhone Duo\n• Delta unfolds in all new ways to take full advantage of iPhone Duo\n• Optimized controller skins for every pose in both portrait and landscape\n• Supports Split View multitasking with other apps\n• Folding Duo puts DS games to sleep, just like closing the lid of a real DS\n\nSega Genesis\n• Delta does what Nintendon’t!\n• Sega Genesis games are now playable in Delta\n• New controller skins for iPhone and iPad recreate the classic Genesis controller look\n• Built-in support for Action Replay and GameGenie cheats\n\nLiquid Glass UI\n• Fresh new UI designed from the ground up for Liquid Glass\n• Fully adapts to all screen sizes from Duo to iPad\n• System icons mark every page in your Game Librar…",
+      "downloadURL": "https://cdn.altstore.io/file/altstore/apps/delta/2_0_1.ipa",
+      "size": 207457043,
+      "minOSVersion": "17.4",
+      "sourceGroup": "games"
     },
     {
       "name": "DolphiniOS",
@@ -800,6 +890,238 @@
       "installNotesSource": "https://github.com/playportdev/playport"
     },
     {
+      "name": "Pocket8",
+      "bundleIdentifier": "com.jevon.pocket8",
+      "developerName": "Jevon Lipsey",
+      "subtitle": "PICO-8 卡带播放器",
+      "localizedDescription": "在 iOS 上浏览和运行 PICO-8 虚拟主机卡带。\n\n上游项目：https://github.com/jevonlipsey/pico-ios",
+      "iconURL": "https://github.com/jevonlipsey.png",
+      "tintColor": "#8458BB",
+      "category": "games",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.6.2",
+              "date": "2026-01-22",
+              "publishedAt": "2026-01-22T23:33:34Z",
+              "releasePublishedAt": "2026-01-22T23:33:34Z",
+              "prerelease": false,
+              "buildVersion": "11",
+              "buildNumber": "11",
+              "localizedDescription": "- fixed BBS button not opening on iOS\r\n- fixed scopedstorage for BBS games on Android",
+              "downloadURL": "https://github.com/jevonlipsey/pico-ios/releases/download/v1.6.2/pocket8.ipa",
+              "size": 19479747,
+              "minOSVersion": "15.0",
+              "releaseTag": "v1.6.2",
+              "source": "https://github.com/jevonlipsey/pico-ios/releases/tag/v1.6.2",
+              "assetUploadedAt": "2026-01-22T23:32:30Z",
+              "assetID": "344512422",
+              "assetDigest": "sha256:b6c1003801ac5368a45dc3e10a7a752e08fc24da13b57bbe7a275ae5432a0504"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.6.2",
+          "date": "2026-01-22",
+          "publishedAt": "2026-01-22T23:33:34Z",
+          "releasePublishedAt": "2026-01-22T23:33:34Z",
+          "prerelease": false,
+          "buildVersion": "11",
+          "buildNumber": "11",
+          "localizedDescription": "- fixed BBS button not opening on iOS\r\n- fixed scopedstorage for BBS games on Android",
+          "downloadURL": "https://github.com/jevonlipsey/pico-ios/releases/download/v1.6.2/pocket8.ipa",
+          "size": 19479747,
+          "minOSVersion": "15.0",
+          "releaseTag": "v1.6.2",
+          "source": "https://github.com/jevonlipsey/pico-ios/releases/tag/v1.6.2",
+          "assetUploadedAt": "2026-01-22T23:32:30Z",
+          "assetID": "344512422",
+          "assetDigest": "sha256:b6c1003801ac5368a45dc3e10a7a752e08fc24da13b57bbe7a275ae5432a0504"
+        }
+      ],
+      "version": "1.6.2",
+      "versionDate": "2026-01-22",
+      "versionDescription": "- fixed BBS button not opening on iOS\r\n- fixed scopedstorage for BBS games on Android",
+      "downloadURL": "https://github.com/jevonlipsey/pico-ios/releases/download/v1.6.2/pocket8.ipa",
+      "size": 19479747,
+      "minOSVersion": "15.0",
+      "sourceGroup": "games"
+    },
+    {
+      "name": "PojavLauncher",
+      "bundleIdentifier": "net.kdt.pojavlauncher",
+      "developerName": "PojavLauncherTeam",
+      "subtitle": "Java 版 Minecraft 启动器",
+      "localizedDescription": "启动 Minecraft Java 版，需要有权使用的游戏账号；性能与设备和 JIT 条件有关。原项目已进入维护尾声，继任 Amethyst 的 iOS 开发包另由其团队发布。\n\n上游项目：https://github.com/PojavLauncherTeam/PojavLauncher_iOS",
+      "iconURL": "https://github.com/PojavLauncherTeam.png",
+      "tintColor": "#8458BB",
+      "category": "games",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2.2",
+              "date": "2023-05-06",
+              "publishedAt": "2023-05-06T20:56:25Z",
+              "releasePublishedAt": "2023-05-06T20:56:25Z",
+              "prerelease": false,
+              "buildVersion": "2.2",
+              "buildNumber": "2.2",
+              "localizedDescription": "_Added in Minecraft 1.17, Deepslate makes up the foundation of a Minecraft world, just above bedrock. We chose this name because of the majority of changes in this version targeting core changes._\r\n\r\n----\r\nWith this release of PojavLauncher, we refined features, fixed bugs, and implemented small additions to existing ones to buff user experience. While there are not many notable changes to discuss here, there are some we can show:\r\n- Implemented a controller configurator\r\n- Increased reliability in various places\r\n- Added haptics to the on-screen controls\r\n- Switched to new input methods to speed up control times\r\n- Secured demo mode\r\n- Added new preferences to control more of the app\r\n- Res…",
+              "downloadURL": "https://github.com/PojavLauncherTeam/PojavLauncher_iOS/releases/download/v2.2/net.kdt.pojavlauncher-2.2-ios.ipa",
+              "size": 108175347,
+              "minOSVersion": "12.2",
+              "releaseTag": "v2.2",
+              "source": "https://github.com/PojavLauncherTeam/PojavLauncher_iOS/releases/tag/v2.2",
+              "assetUploadedAt": "2023-05-06T20:46:38Z",
+              "assetID": "107024469"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "2.2",
+          "date": "2023-05-06",
+          "publishedAt": "2023-05-06T20:56:25Z",
+          "releasePublishedAt": "2023-05-06T20:56:25Z",
+          "prerelease": false,
+          "buildVersion": "2.2",
+          "buildNumber": "2.2",
+          "localizedDescription": "_Added in Minecraft 1.17, Deepslate makes up the foundation of a Minecraft world, just above bedrock. We chose this name because of the majority of changes in this version targeting core changes._\r\n\r\n----\r\nWith this release of PojavLauncher, we refined features, fixed bugs, and implemented small additions to existing ones to buff user experience. While there are not many notable changes to discuss here, there are some we can show:\r\n- Implemented a controller configurator\r\n- Increased reliability in various places\r\n- Added haptics to the on-screen controls\r\n- Switched to new input methods to speed up control times\r\n- Secured demo mode\r\n- Added new preferences to control more of the app\r\n- Res…",
+          "downloadURL": "https://github.com/PojavLauncherTeam/PojavLauncher_iOS/releases/download/v2.2/net.kdt.pojavlauncher-2.2-ios.ipa",
+          "size": 108175347,
+          "minOSVersion": "12.2",
+          "releaseTag": "v2.2",
+          "source": "https://github.com/PojavLauncherTeam/PojavLauncher_iOS/releases/tag/v2.2",
+          "assetUploadedAt": "2023-05-06T20:46:38Z",
+          "assetID": "107024469"
+        }
+      ],
+      "version": "2.2",
+      "versionDate": "2023-05-06",
+      "versionDescription": "_Added in Minecraft 1.17, Deepslate makes up the foundation of a Minecraft world, just above bedrock. We chose this name because of the majority of changes in this version targeting core changes._\r\n\r\n----\r\nWith this release of PojavLauncher, we refined features, fixed bugs, and implemented small additions to existing ones to buff user experience. While there are not many notable changes to discuss here, there are some we can show:\r\n- Implemented a controller configurator\r\n- Increased reliability in various places\r\n- Added haptics to the on-screen controls\r\n- Switched to new input methods to speed up control times\r\n- Secured demo mode\r\n- Added new preferences to control more of the app\r\n- Res…",
+      "downloadURL": "https://github.com/PojavLauncherTeam/PojavLauncher_iOS/releases/download/v2.2/net.kdt.pojavlauncher-2.2-ios.ipa",
+      "size": 108175347,
+      "minOSVersion": "12.2",
+      "sourceGroup": "games"
+    },
+    {
+      "name": "PPSSPP",
+      "bundleIdentifier": "org.ppsspp.ppsspp",
+      "developerName": "Henrik Rydgård",
+      "subtitle": "PSP 模拟器",
+      "localizedDescription": "运行自备的 PSP 游戏，支持分辨率增强、外接手柄和即时存档。\n\n上游项目：https://github.com/hrydgard/ppsspp",
+      "iconURL": "https://github.com/hrydgard.png",
+      "tintColor": "#8458BB",
+      "category": "games",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "20000.1.0",
+              "date": "2026-12-16",
+              "publishedAt": "2026-12-16T21:12:12Z",
+              "releasePublishedAt": "2026-12-16T20:55:29Z",
+              "prerelease": false,
+              "buildVersion": "20000.1.0",
+              "buildNumber": "20000.1.0",
+              "localizedDescription": "PPSSPP is a cross-platform PSP emulator. See the release announcement for what's new, and the downloads page for all platforms.",
+              "downloadURL": "https://github.com/hrydgard/ppsspp/releases/download/v2.0.1/PPSSPP-iOS-v2.0.1.ipa",
+              "size": 20507061,
+              "minOSVersion": "15.0",
+              "releaseTag": "v2.0.1",
+              "source": "https://github.com/hrydgard/ppsspp/releases/tag/v2.0.1",
+              "assetUploadedAt": "2026-12-16T21:12:12Z",
+              "assetID": "892480313",
+              "assetDigest": "sha256:3cec72b35df2833e43ec3ca657dad85cccdc17dfe6d0820b2d5bb27270255489"
+            },
+            {
+              "version": "1.20.4",
+              "date": "2026-05-16",
+              "publishedAt": "2026-05-16T12:42:57Z",
+              "releasePublishedAt": "2026-05-16T12:35:08Z",
+              "prerelease": false,
+              "buildVersion": "1.20.4",
+              "buildNumber": "1.20.4",
+              "localizedDescription": "PPSSPP is a cross-platform PSP emulator. Visit PPSSPP official website for a full changelog as well as the downloads section for other platforms.",
+              "downloadURL": "https://github.com/hrydgard/ppsspp/releases/download/v1.20.4/PPSSPP-iOS-v1.20.4.ipa",
+              "size": 31124277,
+              "minOSVersion": "11.0",
+              "releaseTag": "v1.20.4",
+              "source": "https://github.com/hrydgard/ppsspp/releases/tag/v1.20.4",
+              "assetUploadedAt": "2026-05-16T12:42:57Z",
+              "assetID": "421815711",
+              "assetDigest": "sha256:822c7042311ff47710c9148c8edb5aab649cf85ce6ba96b9e8190feb91f45a51"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "20000.1.0",
+          "date": "2026-12-16",
+          "publishedAt": "2026-12-16T21:12:12Z",
+          "releasePublishedAt": "2026-12-16T20:55:29Z",
+          "prerelease": false,
+          "buildVersion": "20000.1.0",
+          "buildNumber": "20000.1.0",
+          "localizedDescription": "PPSSPP is a cross-platform PSP emulator. See the release announcement for what's new, and the downloads page for all platforms.",
+          "downloadURL": "https://github.com/hrydgard/ppsspp/releases/download/v2.0.1/PPSSPP-iOS-v2.0.1.ipa",
+          "size": 20507061,
+          "minOSVersion": "15.0",
+          "releaseTag": "v2.0.1",
+          "source": "https://github.com/hrydgard/ppsspp/releases/tag/v2.0.1",
+          "assetUploadedAt": "2026-12-16T21:12:12Z",
+          "assetID": "892480313",
+          "assetDigest": "sha256:3cec72b35df2833e43ec3ca657dad85cccdc17dfe6d0820b2d5bb27270255489"
+        },
+        {
+          "version": "1.20.4",
+          "date": "2026-05-16",
+          "publishedAt": "2026-05-16T12:42:57Z",
+          "releasePublishedAt": "2026-05-16T12:35:08Z",
+          "prerelease": false,
+          "buildVersion": "1.20.4",
+          "buildNumber": "1.20.4",
+          "localizedDescription": "PPSSPP is a cross-platform PSP emulator. Visit PPSSPP official website for a full changelog as well as the downloads section for other platforms.",
+          "downloadURL": "https://github.com/hrydgard/ppsspp/releases/download/v1.20.4/PPSSPP-iOS-v1.20.4.ipa",
+          "size": 31124277,
+          "minOSVersion": "11.0",
+          "releaseTag": "v1.20.4",
+          "source": "https://github.com/hrydgard/ppsspp/releases/tag/v1.20.4",
+          "assetUploadedAt": "2026-05-16T12:42:57Z",
+          "assetID": "421815711",
+          "assetDigest": "sha256:822c7042311ff47710c9148c8edb5aab649cf85ce6ba96b9e8190feb91f45a51"
+        }
+      ],
+      "version": "20000.1.0",
+      "versionDate": "2026-12-16",
+      "versionDescription": "PPSSPP is a cross-platform PSP emulator. See the release announcement for what's new, and the downloads page for all platforms.",
+      "downloadURL": "https://github.com/hrydgard/ppsspp/releases/download/v2.0.1/PPSSPP-iOS-v2.0.1.ipa",
+      "size": 20507061,
+      "minOSVersion": "15.0",
+      "sourceGroup": "games"
+    },
+    {
       "name": "Provenance",
       "bundleIdentifier": "org.provenance-emu.provenance",
       "developerName": "Provenance-Emu",
@@ -970,6 +1292,73 @@
       "beta": true,
       "installNotes": "由收录请求 #8 自动添加。Bundle ID org.provenance-emu.provenance 与上游一致，设备上已装同 ID 应用会互相覆盖。",
       "installNotesSource": "https://github.com/Provenance-Emu/Provenance"
+    },
+    {
+      "name": "Provenance Alpha",
+      "bundleIdentifier": "org.provenance-emu.provenance.alpha",
+      "developerName": "Provenance Emu",
+      "subtitle": "多系统模拟器预览版",
+      "localizedDescription": "Provenance 的 Alpha 构建，采用独立 Bundle ID 的无扩展 iOS 包；预览版可能出现回归。\n\n上游项目：https://github.com/Provenance-Emu/Provenance",
+      "iconURL": "https://github.com/Provenance-Emu.png",
+      "tintColor": "#8458BB",
+      "category": "games",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "3.4.0",
+              "date": "2026-12-17",
+              "publishedAt": "2026-12-17T00:06:04Z",
+              "releasePublishedAt": "2026-12-17T00:06:04Z",
+              "prerelease": true,
+              "buildVersion": "11673",
+              "buildNumber": "11673",
+              "localizedDescription": "🧪 预发布 alpha（2026-12-17）\n\nAlpha Build 7434f3a\n\nAutomated alpha build from develop branch\n\n| | |\n|---|---|\n| Commit | 7434f3a |\n| Built | 2026-12-17 00:05 UTC |\n| CI Run | View build log |\n| Bundle ID | org.provenance-emu.provenance.alpha |\n\n> Note: This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\nCommits since last alpha\n\n7434f3af9 [Agent] test: verify Dolphin CachedInterpreter CPU exceptions are dropped (ICUBE-12R) (#4043)\n94246f182 docs: give the 4031 changelog entry its number and correct the plan's store path (#4042)\n\nMerged PRs\n- #4042: docs: give the 4031 changelog entry its number and correct the plan's store path\n- #4043: [Agent] test: verify Dolphin CachedInterp…",
+              "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
+              "size": 798042704,
+              "minOSVersion": "17.0",
+              "releaseTag": "alpha",
+              "source": "https://github.com/Provenance-Emu/Provenance/releases/tag/alpha",
+              "assetUploadedAt": "2026-12-17T00:05:10Z",
+              "assetID": "893097069",
+              "assetDigest": "sha256:33e58bedcd4d7a2426c0a17f4ab446bb78937c304b17d1253fb0065e8b617a7d"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "3.4.0",
+          "date": "2026-12-17",
+          "publishedAt": "2026-12-17T00:06:04Z",
+          "releasePublishedAt": "2026-12-17T00:06:04Z",
+          "prerelease": true,
+          "buildVersion": "11673",
+          "buildNumber": "11673",
+          "localizedDescription": "🧪 预发布 alpha（2026-12-17）\n\nAlpha Build 7434f3a\n\nAutomated alpha build from develop branch\n\n| | |\n|---|---|\n| Commit | 7434f3a |\n| Built | 2026-12-17 00:05 UTC |\n| CI Run | View build log |\n| Bundle ID | org.provenance-emu.provenance.alpha |\n\n> Note: This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\nCommits since last alpha\n\n7434f3af9 [Agent] test: verify Dolphin CachedInterpreter CPU exceptions are dropped (ICUBE-12R) (#4043)\n94246f182 docs: give the 4031 changelog entry its number and correct the plan's store path (#4042)\n\nMerged PRs\n- #4042: docs: give the 4031 changelog entry its number and correct the plan's store path\n- #4043: [Agent] test: verify Dolphin CachedInterp…",
+          "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
+          "size": 798042704,
+          "minOSVersion": "17.0",
+          "releaseTag": "alpha",
+          "source": "https://github.com/Provenance-Emu/Provenance/releases/tag/alpha",
+          "assetUploadedAt": "2026-12-17T00:05:10Z",
+          "assetID": "893097069",
+          "assetDigest": "sha256:33e58bedcd4d7a2426c0a17f4ab446bb78937c304b17d1253fb0065e8b617a7d"
+        }
+      ],
+      "version": "3.4.0",
+      "versionDate": "2026-12-17",
+      "versionDescription": "🧪 预发布 alpha（2026-12-17）\n\nAlpha Build 7434f3a\n\nAutomated alpha build from develop branch\n\n| | |\n|---|---|\n| Commit | 7434f3a |\n| Built | 2026-12-17 00:05 UTC |\n| CI Run | View build log |\n| Bundle ID | org.provenance-emu.provenance.alpha |\n\n> Note: This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\nCommits since last alpha\n\n7434f3af9 [Agent] test: verify Dolphin CachedInterpreter CPU exceptions are dropped (ICUBE-12R) (#4043)\n94246f182 docs: give the 4031 changelog entry its number and correct the plan's store path (#4042)\n\nMerged PRs\n- #4042: docs: give the 4031 changelog entry its number and correct the plan's store path\n- #4043: [Agent] test: verify Dolphin CachedInterp…",
+      "downloadURL": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
+      "size": 798042704,
+      "minOSVersion": "17.0",
+      "sourceGroup": "games",
+      "beta": true
     },
     {
       "name": "PSX3IOS",
@@ -1182,14 +1571,14 @@
       "installNotesSource": "https://github.com/ekomlenovic/rush_hour_ios_android"
     },
     {
-      "name": "UTM",
-      "bundleIdentifier": "com.utmapp.UTM",
-      "developerName": "utmapp",
-      "subtitle": "影音娱乐 · 上游 utmapp",
-      "localizedDescription": "UTM is a full featured system emulator and virtual machine host for iOS, macOS, and visionOS. It is based off of QEMU. In short, it allows you to run Windows, Linux, and more on your Mac, iPhone, and iPad.…\n\n上游项目：https://github.com/utmapp/UTM\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
-      "iconURL": "https://github.com/utmapp.png?size=460",
-      "tintColor": "#B3D256",
-      "category": "entertainment",
+      "name": "S2Arm",
+      "bundleIdentifier": "io.s2arm.games",
+      "developerName": "jhaizhou-ops",
+      "subtitle": "Switch 模拟器测试版",
+      "localizedDescription": "用于运行自备的 Switch 游戏；兼容性因游戏和设备而异。\n\n上游项目：https://github.com/jhaizhou-ops/S2Arm",
+      "iconURL": "https://github.com/jhaizhou-ops.png",
+      "tintColor": "#8458BB",
+      "category": "games",
       "appPermissions": {
         "entitlements": [],
         "privacy": {}
@@ -1199,129 +1588,54 @@
           "track": "stable",
           "releases": [
             {
-              "version": "5.0.9",
-              "date": "2026-11-18",
-              "publishedAt": "2026-11-18T10:09:36Z",
-              "releasePublishedAt": "2026-11-18T09:03:04Z",
-              "prerelease": false,
-              "buildVersion": "132",
-              "buildNumber": "132",
-              "localizedDescription": "Highlights\n* (macOS) DirectX graphics support for Windows: Modern accelerated graphics for Windows 11 is now available on UTM for the first time. The driver is still experimental and games compatibility is currently limited.\n* Vulkan 1.3 graphics support for Linux: Vulkan 1.3 is now supported on Linux guests with VirtIO Venus drivers in Mesa. Additionally, OpenGL 4.1 is supported with the new Apple Core OpenGL backend (macOS only).\n* Snapshots: Save your VM at any point and go back to it later from the new Snapshots tab. Works with QEMU VMs on macOS and iOS 26, and with Apple Virtualization VMs on macOS 27.\n* (macOS) Apple Virtualization on macOS 27: Pass USB devices through to your VM, turn…",
-              "downloadURL": "https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM.ipa",
-              "size": 150730029,
-              "minOSVersion": "15.0",
-              "releaseTag": "v5.0.9-2",
-              "source": "https://github.com/utmapp/UTM/releases/tag/v5.0.9-2",
-              "assetUploadedAt": "2026-11-18T10:09:36Z",
-              "assetID": "762886493",
-              "assetDigest": "sha256:81a01267b5785e10e868e6ad8a471efa66e267fb8f189fd971c6511a48bcc0c5"
-            },
-            {
-              "version": "5.0.5",
-              "date": "2026-09-02",
-              "publishedAt": "2026-09-02T05:57:49Z",
-              "releasePublishedAt": "2026-09-02T05:14:37Z",
+              "version": "0.8.3",
+              "date": "2026-12-14",
+              "publishedAt": "2026-12-14T04:29:05Z",
+              "releasePublishedAt": "2026-12-14T04:29:05Z",
               "prerelease": true,
-              "buildVersion": "124",
-              "buildNumber": "124",
-              "localizedDescription": "🧪 预发布 5.0.5（2026-09-02）\n\nHighlights\r\n* (macOS) DirectX graphics support for Windows: Modern accelerated graphics for Windows 11 is now available on UTM for the first time. The driver is still experimental and games compatibility is currently limited.\r\n* Vulkan 1.3 graphics support for Linux: Vulkan 1.3 is now supported on Linux guests with VirtIO Venus drivers in Mesa. Additionally, OpenGL 4.1 is supported with the new Apple Core OpenGL backend (macOS only).\r\nNotes\r\n* We now have a development blog! Follow us for in-depth technical deep dives such as how we brought DirectX to QEMU.\r\n* (macOS) To use the new graphics driver for Windows 11, we recommend a fresh install because the driver is still experimental and its…",
-              "downloadURL": "https://github.com/utmapp/UTM/releases/download/v5.0.5/UTM.ipa",
-              "size": 144463010,
-              "minOSVersion": "14.0",
-              "releaseTag": "v5.0.5",
-              "source": "https://github.com/utmapp/UTM/releases/tag/v5.0.5",
-              "assetUploadedAt": "2026-09-02T05:57:49Z",
-              "assetID": "540704196",
-              "assetDigest": "sha256:b232378f5ab3caea5ebf5a3f30b0c6aac7b0c77136be6af4e607df5bd5b16ef4"
-            },
-            {
-              "version": "3.2.4",
-              "date": "2022-05-21",
-              "publishedAt": "2022-05-21T19:42:14Z",
-              "releasePublishedAt": "2022-05-20T22:22:00Z",
-              "prerelease": false,
-              "buildVersion": "58",
-              "buildNumber": "58",
-              "localizedDescription": "Installation\r\niOS: Visit [https://getutm.app/install/][1] for the most up to date installation instructions.\r\nmacOS: Download \"UTM.dmg\" below and copy the contents to your /Applications directory.\r\nHighlights\r\n* QEMU 7.0.0: The backend has been updated to the latest release. Check out https://www.qemu.org/2022/04/19/qemu-7-0-0/ for more details. Additionally, other backend components such as SPICE GTK, libusbredir, and more have also been updated.\r\n* Reclaiming space: the host will attempt to TRIM any page of all zeros when committed to the QCOW2 disk image. Additionally, a new button in disk settings will allow you to re-convert a disk image to reclaim space (of all-zero pages) as well as c…",
-              "downloadURL": "https://github.com/utmapp/UTM/releases/download/v3.2.4/UTM.ipa",
-              "size": 155169818,
-              "minOSVersion": "11.0",
-              "releaseTag": "v3.2.4",
-              "source": "https://github.com/utmapp/UTM/releases/tag/v3.2.4",
-              "assetUploadedAt": "2022-05-21T19:42:14Z",
-              "assetID": "66215978"
+              "buildVersion": "1",
+              "buildNumber": "1",
+              "localizedDescription": "🧪 预发布 0.8.3（2026-12-14）\n\nS2Arm v0.8.3\n\n热修版：修复 0.8.0–0.8.2 在 Windows 上出包时，部分游戏缺少提前编好的着色器的问题。\n*Hotfix: some games built on Windows with 0.8.0–0.8.2 were missing most of their precompiled shaders.*\n升级须知\n\n- 用 0.8.0、0.8.1 或 0.8.2 在 Windows 上出过包的，升级后请看一下要不要更新。 那几版在 Windows 上出包时，部分游戏会漏掉大部分提前准备的着色器，却照样显示成功；缺的要在游戏里现编，玩的时候会更卡。也有游戏不受影响。只更新 App 补不上。iPhone / iPad 包：电脑版会在「建议更新」里列出来，照着点「更新这款」即可。更新会补上缺的着色器；个别画面第一次出现时仍可能卡一下，想连这步也补上，就重新出一次包。安卓包不会自动提示，请重新出一次包。 在 Mac、Linux 和 iPhone 上出的包，没有这个问题。\n  *If you built games on Windows with 0.8.0, 0.8.1 or 0.8.2, please check whether they need an update. On Windows, those versions left out most of the prepared shaders for some games while still reporting success, so the missing ones are compile…",
+              "downloadURL": "https://github.com/jhaizhou-ops/S2Arm/releases/download/v0.8.3/S2Arm.ipa",
+              "size": 75903170,
+              "minOSVersion": "18.0",
+              "releaseTag": "v0.8.3",
+              "source": "https://github.com/jhaizhou-ops/S2Arm/releases/tag/v0.8.3",
+              "assetUploadedAt": "2026-12-14T04:00:36Z",
+              "assetID": "877720295",
+              "assetDigest": "sha256:edb00ef47a9ec1eb209715f782ac84d139181d113437bd8e0091d1d90677e0b9"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "5.0.9",
-          "date": "2026-11-18",
-          "publishedAt": "2026-11-18T10:09:36Z",
-          "releasePublishedAt": "2026-11-18T09:03:04Z",
-          "prerelease": false,
-          "buildVersion": "132",
-          "buildNumber": "132",
-          "localizedDescription": "Highlights\n* (macOS) DirectX graphics support for Windows: Modern accelerated graphics for Windows 11 is now available on UTM for the first time. The driver is still experimental and games compatibility is currently limited.\n* Vulkan 1.3 graphics support for Linux: Vulkan 1.3 is now supported on Linux guests with VirtIO Venus drivers in Mesa. Additionally, OpenGL 4.1 is supported with the new Apple Core OpenGL backend (macOS only).\n* Snapshots: Save your VM at any point and go back to it later from the new Snapshots tab. Works with QEMU VMs on macOS and iOS 26, and with Apple Virtualization VMs on macOS 27.\n* (macOS) Apple Virtualization on macOS 27: Pass USB devices through to your VM, turn…",
-          "downloadURL": "https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM.ipa",
-          "size": 150730029,
-          "minOSVersion": "15.0",
-          "releaseTag": "v5.0.9-2",
-          "source": "https://github.com/utmapp/UTM/releases/tag/v5.0.9-2",
-          "assetUploadedAt": "2026-11-18T10:09:36Z",
-          "assetID": "762886493",
-          "assetDigest": "sha256:81a01267b5785e10e868e6ad8a471efa66e267fb8f189fd971c6511a48bcc0c5"
-        },
-        {
-          "version": "5.0.5",
-          "date": "2026-09-02",
-          "publishedAt": "2026-09-02T05:57:49Z",
-          "releasePublishedAt": "2026-09-02T05:14:37Z",
+          "version": "0.8.3",
+          "date": "2026-12-14",
+          "publishedAt": "2026-12-14T04:29:05Z",
+          "releasePublishedAt": "2026-12-14T04:29:05Z",
           "prerelease": true,
-          "buildVersion": "124",
-          "buildNumber": "124",
-          "localizedDescription": "🧪 预发布 5.0.5（2026-09-02）\n\nHighlights\r\n* (macOS) DirectX graphics support for Windows: Modern accelerated graphics for Windows 11 is now available on UTM for the first time. The driver is still experimental and games compatibility is currently limited.\r\n* Vulkan 1.3 graphics support for Linux: Vulkan 1.3 is now supported on Linux guests with VirtIO Venus drivers in Mesa. Additionally, OpenGL 4.1 is supported with the new Apple Core OpenGL backend (macOS only).\r\nNotes\r\n* We now have a development blog! Follow us for in-depth technical deep dives such as how we brought DirectX to QEMU.\r\n* (macOS) To use the new graphics driver for Windows 11, we recommend a fresh install because the driver is still experimental and its…",
-          "downloadURL": "https://github.com/utmapp/UTM/releases/download/v5.0.5/UTM.ipa",
-          "size": 144463010,
-          "minOSVersion": "14.0",
-          "releaseTag": "v5.0.5",
-          "source": "https://github.com/utmapp/UTM/releases/tag/v5.0.5",
-          "assetUploadedAt": "2026-09-02T05:57:49Z",
-          "assetID": "540704196",
-          "assetDigest": "sha256:b232378f5ab3caea5ebf5a3f30b0c6aac7b0c77136be6af4e607df5bd5b16ef4"
-        },
-        {
-          "version": "3.2.4",
-          "date": "2022-05-21",
-          "publishedAt": "2022-05-21T19:42:14Z",
-          "releasePublishedAt": "2022-05-20T22:22:00Z",
-          "prerelease": false,
-          "buildVersion": "58",
-          "buildNumber": "58",
-          "localizedDescription": "Installation\r\niOS: Visit [https://getutm.app/install/][1] for the most up to date installation instructions.\r\nmacOS: Download \"UTM.dmg\" below and copy the contents to your /Applications directory.\r\nHighlights\r\n* QEMU 7.0.0: The backend has been updated to the latest release. Check out https://www.qemu.org/2022/04/19/qemu-7-0-0/ for more details. Additionally, other backend components such as SPICE GTK, libusbredir, and more have also been updated.\r\n* Reclaiming space: the host will attempt to TRIM any page of all zeros when committed to the QCOW2 disk image. Additionally, a new button in disk settings will allow you to re-convert a disk image to reclaim space (of all-zero pages) as well as c…",
-          "downloadURL": "https://github.com/utmapp/UTM/releases/download/v3.2.4/UTM.ipa",
-          "size": 155169818,
-          "minOSVersion": "11.0",
-          "releaseTag": "v3.2.4",
-          "source": "https://github.com/utmapp/UTM/releases/tag/v3.2.4",
-          "assetUploadedAt": "2022-05-21T19:42:14Z",
-          "assetID": "66215978"
+          "buildVersion": "1",
+          "buildNumber": "1",
+          "localizedDescription": "🧪 预发布 0.8.3（2026-12-14）\n\nS2Arm v0.8.3\n\n热修版：修复 0.8.0–0.8.2 在 Windows 上出包时，部分游戏缺少提前编好的着色器的问题。\n*Hotfix: some games built on Windows with 0.8.0–0.8.2 were missing most of their precompiled shaders.*\n升级须知\n\n- 用 0.8.0、0.8.1 或 0.8.2 在 Windows 上出过包的，升级后请看一下要不要更新。 那几版在 Windows 上出包时，部分游戏会漏掉大部分提前准备的着色器，却照样显示成功；缺的要在游戏里现编，玩的时候会更卡。也有游戏不受影响。只更新 App 补不上。iPhone / iPad 包：电脑版会在「建议更新」里列出来，照着点「更新这款」即可。更新会补上缺的着色器；个别画面第一次出现时仍可能卡一下，想连这步也补上，就重新出一次包。安卓包不会自动提示，请重新出一次包。 在 Mac、Linux 和 iPhone 上出的包，没有这个问题。\n  *If you built games on Windows with 0.8.0, 0.8.1 or 0.8.2, please check whether they need an update. On Windows, those versions left out most of the prepared shaders for some games while still reporting success, so the missing ones are compile…",
+          "downloadURL": "https://github.com/jhaizhou-ops/S2Arm/releases/download/v0.8.3/S2Arm.ipa",
+          "size": 75903170,
+          "minOSVersion": "18.0",
+          "releaseTag": "v0.8.3",
+          "source": "https://github.com/jhaizhou-ops/S2Arm/releases/tag/v0.8.3",
+          "assetUploadedAt": "2026-12-14T04:00:36Z",
+          "assetID": "877720295",
+          "assetDigest": "sha256:edb00ef47a9ec1eb209715f782ac84d139181d113437bd8e0091d1d90677e0b9"
         }
       ],
-      "version": "5.0.9",
-      "versionDate": "2026-11-18",
-      "versionDescription": "Highlights\n* (macOS) DirectX graphics support for Windows: Modern accelerated graphics for Windows 11 is now available on UTM for the first time. The driver is still experimental and games compatibility is currently limited.\n* Vulkan 1.3 graphics support for Linux: Vulkan 1.3 is now supported on Linux guests with VirtIO Venus drivers in Mesa. Additionally, OpenGL 4.1 is supported with the new Apple Core OpenGL backend (macOS only).\n* Snapshots: Save your VM at any point and go back to it later from the new Snapshots tab. Works with QEMU VMs on macOS and iOS 26, and with Apple Virtualization VMs on macOS 27.\n* (macOS) Apple Virtualization on macOS 27: Pass USB devices through to your VM, turn…",
-      "downloadURL": "https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM.ipa",
-      "size": 150730029,
-      "minOSVersion": "15.0",
-      "screenshots": [
-        "https://raw.githubusercontent.com/utmapp/UTM/main/Icons/AIX.png",
-        "https://raw.githubusercontent.com/utmapp/UTM/main/Icons/IOS.png",
-        "https://raw.githubusercontent.com/utmapp/UTM/main/Icons/amigaos.png"
-      ],
-      "installNotes": "UTM/QEMU 依赖动态代码生成（JIT）达到可用性能；上游说明 iOS 上的 JIT 需要越狱或针对特定 iOS 版本的 workaround。UTM SE（slow edition）用线程解释器，不需要 JIT。",
-      "installNotesSource": "https://github.com/utmapp/UTM#install"
+      "version": "0.8.3",
+      "versionDate": "2026-12-14",
+      "versionDescription": "🧪 预发布 0.8.3（2026-12-14）\n\nS2Arm v0.8.3\n\n热修版：修复 0.8.0–0.8.2 在 Windows 上出包时，部分游戏缺少提前编好的着色器的问题。\n*Hotfix: some games built on Windows with 0.8.0–0.8.2 were missing most of their precompiled shaders.*\n升级须知\n\n- 用 0.8.0、0.8.1 或 0.8.2 在 Windows 上出过包的，升级后请看一下要不要更新。 那几版在 Windows 上出包时，部分游戏会漏掉大部分提前准备的着色器，却照样显示成功；缺的要在游戏里现编，玩的时候会更卡。也有游戏不受影响。只更新 App 补不上。iPhone / iPad 包：电脑版会在「建议更新」里列出来，照着点「更新这款」即可。更新会补上缺的着色器；个别画面第一次出现时仍可能卡一下，想连这步也补上，就重新出一次包。安卓包不会自动提示，请重新出一次包。 在 Mac、Linux 和 iPhone 上出的包，没有这个问题。\n  *If you built games on Windows with 0.8.0, 0.8.1 or 0.8.2, please check whether they need an update. On Windows, those versions left out most of the prepared shaders for some games while still reporting success, so the missing ones are compile…",
+      "downloadURL": "https://github.com/jhaizhou-ops/S2Arm/releases/download/v0.8.3/S2Arm.ipa",
+      "size": 75903170,
+      "minOSVersion": "18.0",
+      "sourceGroup": "games",
+      "beta": true
     },
     {
       "name": "大富翁4重制版",
@@ -1394,7 +1708,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-games",
-      "caption": "游戏与模拟器源收录 17 款 iOS 应用。",
+      "caption": "游戏与模拟器源收录 22 款 iOS 应用。",
       "date": "2026-12-17",
       "tintColor": "#7C5CFF",
       "notify": false

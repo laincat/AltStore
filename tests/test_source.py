@@ -12,7 +12,7 @@ import struct
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch, Mock
+from unittest.mock import call, patch, Mock
 import urllib.error
 import urllib.request
 import zipfile
@@ -201,6 +201,23 @@ class ArchiveTests(unittest.TestCase):
         for method in [zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED]:
             self.assertEqual(self.probe(self.archive(method))['bundleIdentifier'], 'test.app')
 
+    def test_watch_in_main_app_name_and_nested_watch_plist(self):
+        plist = {'CFBundleIdentifier': 'test.app', 'CFBundleShortVersionString': '1.0',
+                 'CFBundleVersion': '1', 'MinimumOSVersion': '15.0'}
+        paths = ['Payload/IPA Watch.app/Watch/Companion.app/Info.plist', 'Payload/IPA Watch.app/Info.plist']
+        for extra in ([], ['Payload/Second.app/Info.plist']):
+            with self.subTest(extra=extra):
+                out = io.BytesIO()
+                with zipfile.ZipFile(out, 'w') as archive:
+                    archive.writestr(paths[0], plistlib.dumps(dict(plist, DTPlatformName='watchos')))
+                    for path in paths[1:] + extra:
+                        archive.writestr(path, plistlib.dumps(dict(plist, DTPlatformName='iphoneos')))
+                if extra:
+                    with self.assertRaisesRegex(b.InvalidIPA, 'multiple top-level apps'):
+                        self.probe(out.getvalue())
+                else:
+                    self.assertEqual(self.probe(out.getvalue())['bundleIdentifier'], 'test.app')
+
     def test_one_uses_verified_archive_when_origin_ignores_ranges(self):
         cfg = next(app for app in b.APPS if app['name'] == 'One')
         ipa = self.archive(value={'CFBundleIdentifier': cfg['bundleIdentifier'],
@@ -372,6 +389,73 @@ class CacheAndOrderingTests(unittest.TestCase):
         self.assertEqual(bundle, cfg['bundleIdentifier'])
         self.assertEqual([(v['version'], v['buildVersion']) for v in versions], [('2.3.4', '76'), ('2.2.2', '58')])
 
+    def test_delta_feed_verifies_digestless_packages_with_bounded_probes(self):
+        cfg = {'name': 'Delta', 'repo': 'RILEYTESTUT/Delta', 'bundleIdentifier': 'com.rileytestut.Delta',
+               'asset': lambda _: True, 'developerName': 'Riley', 'subtitle': 'Emulator',
+               'description': 'Delta', 'tintColor': '#123456', 'category': 'games',
+               'altSourceURL': 'https://apps.altstore.io/', 'altStoreAssetPath': 'delta'}
+        def row(label, build, floor, size):
+            url = f'https://cdn.altstore.io/file/altstore/apps/delta/{label.replace(".", "_")}.ipa'
+            return {'version': label, 'buildVersion': build, 'minOSVersion': floor, 'size': size,
+                    'date': '2026-12-11T01:00:00+08:00', 'downloadURL': url}
+        latest = row('2.0.1', '201', '17.0', 200 * 1024 * 1024)
+        legacy = row('1.7.1', '171', '14.0', 100)
+        unsafe = dict(row('9.0', '9', '17.0', 100), downloadURL='https://example.com/9_0.ipa')
+        bad_digest = dict(row('8.0', '8', '17.0', 100), sha256='invalid')
+        feed = {'apps': [{'bundleIdentifier': cfg['bundleIdentifier'], 'versions': [unsafe, bad_digest, latest, legacy]}]}
+        metadata = [dict(BuildSelectionTests.metadata(item['version'], item['buildVersion'], cfg['bundleIdentifier'],
+                                                       item['minOSVersion']), size=item['size'])
+                    for item in (latest, legacy)]
+        with (patch.object(b, 'APPS', [cfg]), patch.object(b, 'fetch', return_value=(json.dumps(feed).encode(), {})),
+              patch.object(b, 'probe_ipa', side_effect=metadata) as ranged,
+              patch.object(b, 'verify_catalog_ipa') as download,
+              patch.object(b, 'get_releases') as github):
+            source, _ = b.build()
+        ranged.assert_has_calls([call(latest['downloadURL']), call(legacy['downloadURL'])])
+        self.assertEqual(ranged.call_count, 2)
+        download.assert_not_called()
+        github.assert_not_called()
+        app, = source['apps']
+        self.assertEqual(b.repo_of(app).casefold(), cfg['repo'].casefold())
+        self.assertEqual([v['version'] for v in app['versions']], ['2.0.1', '1.7.1'])
+        self.assertTrue(all('assetDigest' not in v for v in app['versions']))
+
+        for field, incorrect in [('bundleIdentifier', cfg['bundleIdentifier'].lower()), ('version', '2.0.2'),
+                                 ('buildVersion', '202'), ('minOSVersion', '18.0'), ('size', 99)]:
+            with (self.subTest(field=field), patch.object(b, 'fetch', return_value=(json.dumps(feed).encode(), {})),
+                  patch.object(b, 'probe_ipa', side_effect=[dict(metadata[0], **{field: incorrect}), metadata[1]])):
+                releases = b.altstore_releases(cfg, 1, False)
+                self.assertEqual([r['tag_name'] for r in releases], ['v1.7.1'])
+
+        digest = 'a' * 64
+        signed = dict(feed['apps'][0], versions=[dict(latest, sha256=digest)])
+        with (patch.object(b, 'fetch', return_value=(json.dumps({'apps': [signed]}).encode(), {})),
+              patch.object(b, 'probe_ipa') as ranged,
+              patch.object(b, 'verify_catalog_ipa', return_value=metadata[0]) as download):
+            release, = b.altstore_releases(cfg, 1, True)
+        ranged.assert_not_called()
+        download.assert_called_once_with(latest['downloadURL'], latest['size'], digest, True,
+                                         max_size=b.DELTA_MAX_IPA)
+        self.assertEqual(release['assets'][0]['digest'], 'sha256:' + digest)
+
+        request = urllib.request.Request(latest['downloadURL'])
+        with self.assertRaisesRegex(b.InvalidIPA, 'Unexpected redirect'):
+            b.SafeRedirect().redirect_request(request, None, 302, '', {}, 'https://example.com/2_0_1.ipa')
+
+        github_release = BuildSelectionTests.release('v1.6', '2026-12-01', ['Delta', 'different-package'])
+        def github_probe(url, *_args, **_kwargs):
+            bundle = cfg['bundleIdentifier'] if url.endswith('/Delta.ipa') else 'unrelated.app'
+            return BuildSelectionTests.metadata('1.6', '160', bundle, '14.0')
+
+        with (patch.object(b, 'APPS', [cfg]), patch.object(b, 'fetch', side_effect=TimeoutError('feed offline')),
+              patch.object(b, 'get_releases', return_value=[github_release]) as github,
+              patch.object(b, 'probe_cached', side_effect=github_probe)):
+            source, _ = b.build()
+        github.assert_called_once_with(cfg['repo'], False)
+        app, = source['apps']
+        self.assertEqual(app['bundleIdentifier'], cfg['bundleIdentifier'])
+        self.assertTrue(app['downloadURL'].endswith('/Delta.ipa'))
+
     def test_release_cache_preserves_identity_timestamp(self):
         r = {'tag': 'v1', 'pre': False, 'draft': False, 'date': '2026-10-01',
              'published_at': '2026-10-01T12:34:56Z', 'ipas': [{'name': 'a.ipa', 'size': 100, 'url': 'https://github.com/a',
@@ -405,7 +489,7 @@ class BuildSelectionTests(unittest.TestCase):
             return result
 
         with (patch.object(b, 'APPS', [cfg]), patch.object(b, 'get_releases', return_value=records),
-              patch.object(b, 'load_previous', return_value={'test/app': previous} if previous else {}),
+              patch.object(b, 'load_previous', return_value={('test/app', 'test.app'): previous} if previous else {}),
               patch.object(b, 'probe_cached', side_effect=probe)):
             source, carried = b.build(prev_path='previous.json', per_app=per_app)
         self.assertEqual(v.validate(source), [])
@@ -538,7 +622,7 @@ class BuildSelectionTests(unittest.TestCase):
         mock_error = urllib.error.HTTPError(old['downloadURL'], 404, 'not found', {}, None)
         cfg = {'repo': 'test/app', 'name': 'Test', 'description': 'App', 'downloadUnavailable': 'HTTP 404 history'}
         with (patch.object(b, 'APPS', [cfg]), patch.object(b, 'get_releases', side_effect=mock_error) as discover,
-              patch.object(b, 'load_previous', return_value={'test/app': old})):
+              patch.object(b, 'load_previous', return_value={('test/app', 'test.app'): old})):
             source, _ = b.build(prev_path='previous.json')
         discover.assert_called_once_with('test/app', True)
         self.assertEqual(source['apps'][0]['downloadUnavailable'], 'HTTP 404 history')
@@ -566,7 +650,8 @@ class BuildSelectionTests(unittest.TestCase):
         with patch.object(b, 'APPS', [cfg]), patch.object(b, 'fetch', return_value=(json.dumps(feed).encode(), {})):
             with patch.object(b, 'verify_catalog_ipa', side_effect=metadata):
                 original = b.build()[0]['apps'][0]
-            with (patch.object(b, 'load_previous', return_value={cfg['repo']: original}),
+            key = (cfg['repo'].casefold(), cfg['bundleIdentifier'].casefold())
+            with (patch.object(b, 'load_previous', return_value={key: original}),
                   patch.object(b, 'verify_catalog_ipa', side_effect=[b.InvalidIPA('checksum mismatch'), metadata[1]]),
                   patch.object(b, 'probe_cached', return_value=metadata[0]) as unverified):
                 new = b.build(prev_path='previous.json')[0]['apps'][0]
@@ -582,10 +667,70 @@ class BuildSelectionTests(unittest.TestCase):
         prior = {'downloadURL': url, 'versions': [dict(version, minOSVersion='15.0')],
                  'bundleIdentifier': cfg['bundleIdentifier']}
         with (patch.object(b, 'APPS', [cfg]),
-              patch.object(b, 'load_previous', return_value={cfg['repo']: prior}),
+              patch.object(b, 'load_previous', return_value={(cfg['repo'].casefold(), cfg['bundleIdentifier']): prior}),
               patch.object(b, 'fetch', side_effect=[(json.dumps(feed).encode(), {}), (b'junk', {})]),
               self.assertRaisesRegex(ValueError, 'checksum or size; no verified replacement')):
             b.build(prev_path='previous.json')
+
+    def test_shared_repo_history_is_isolated_across_build_outcomes(self):
+        common = dict(repo='TeSt/App', asset=lambda _: True, developerName='Test', subtitle='Test',
+                      description='Test', tintColor='#123456', category='books')
+        first = dict(common, name='First', bundleIdentifier='test.first')
+        second = dict(common, repo='test/APP', name='Second', bundleIdentifier='test.second', sourceGroup='music')
+        first_record = self.release('stable', '2026-12-15', ['first'])
+        second_record = self.release('alpha', '2026-12-16', ['second'])
+        records = [first_record, second_record]
+        metadata = {'first.ipa': self.metadata('1.0', '1', 'test.first'),
+                    'second.ipa': self.metadata('2.0', '2', 'test.second')}
+
+        def probe(url, *_args, **_kwargs):
+            outcome = metadata[url.rsplit('/', 1)[-1]]
+            if isinstance(outcome, Exception):
+                raise outcome
+            return outcome
+
+        with (tempfile.TemporaryDirectory() as tmp, patch.object(b, 'APPS', [first, second]),
+              patch.object(b, 'get_releases', return_value=records) as discover,
+              patch.object(b, 'probe_cached', side_effect=probe)):
+            path = Path(tmp) / 'apps.json'
+            fresh, carried = b.build(refresh=True)
+            self.assertEqual(carried, [])
+            discover.assert_called_once_with(first['repo'], True)
+            stable, alpha = fresh['apps']
+            self.assertEqual((stable['bundleIdentifier'], alpha['bundleIdentifier']), ('test.first', 'test.second'))
+            self.assertNotIn('sourceGroup', stable)
+            self.assertEqual(alpha['sourceGroup'], 'music')
+            stable['bundleIdentifier'] = 'TEST.FIRST'
+            path.write_text(json.dumps(fresh), encoding='utf-8')
+            self.assertEqual(set(b.load_previous(path)), {('test/app', 'test.first'), ('test/app', 'test.second')})
+
+            metadata['first.ipa'] = TimeoutError('IPA probe')
+            timed_out, carried = b.build(prev_path=path)
+            self.assertEqual(carried, ['First'])
+            self.assertEqual([a['downloadURL'] for a in timed_out['apps']], [stable['downloadURL'], alpha['downloadURL']])
+            self.assertEqual(timed_out['apps'][0]['bundleIdentifier'], 'test.first')
+
+            discover.reset_mock(side_effect=True)
+            discover.side_effect = TimeoutError('release discovery')
+            offline, carried = b.build(prev_path=path)
+            discover.assert_called_once_with(first['repo'], False)
+            self.assertEqual(offline['apps'], fresh['apps'])
+            self.assertEqual(carried, ['First', 'Second'])
+
+            path.write_text(json.dumps({'apps': [stable]}), encoding='utf-8')
+            discover.side_effect = None
+            discover.return_value = [first_record]
+            only_first, carried = b.build(prev_path=path)
+            self.assertEqual(only_first['apps'], timed_out['apps'][:1])
+            self.assertEqual(carried, ['First'])
+
+            first.pop('bundleIdentifier')
+            discover.return_value = records
+            discover.side_effect = TimeoutError('release discovery')
+            path.write_text(json.dumps({'apps': [alpha]}), encoding='utf-8')
+            only_second, carried = b.build(prev_path=path)
+            self.assertEqual(only_second['apps'], [alpha])
+            self.assertEqual(carried, ['Second'])
 
     def test_transient_loss_of_current_asset_does_not_roll_back(self):
         current = self.release('current', '2026-11-29', ['current'])

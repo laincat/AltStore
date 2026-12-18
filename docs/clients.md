@@ -1,4 +1,16 @@
-# 客户端如何选版本
+# 客户端如何浏览及选版本
+
+## 浏览上限
+
+分类源最多收录 **50 项**。允许第 50 项，达到 51 项时生成器会报错并提示按用途细分。`apps.json` 保留全部应用，可继续用于检索和原有订阅。原 `apps-acg.json`、`apps-games.json`、`apps-other.json` 及标识继续有效，分类迁移和订阅地址见 [README](../README.md)。
+
+| 客户端 | 完整列表 | 源码依据 |
+|---|---|---|
+| LiveContainer | 先搜索完整源，再渲染匹配结果的前 50 项。无搜索条件时直接显示前 50 项。 | [源列表](https://github.com/LiveContainer/LiveContainer/blob/5c4900e1f20d802c043646f55c93c66dcd131db0/LiveContainerSwiftUI/Views/LCAltStoreSourcesView.swift#L655-L661) · [渲染上限](https://github.com/LiveContainer/LiveContainer/blob/5c4900e1f20d802c043646f55c93c66dcd131db0/LiveContainerSwiftUI/Views/LCAltStoreSourcesView.swift#L930-L944) |
+| SideStore | 源详情精选至多 5 项。「View All Apps」按源和可见性筛选，读取全部匹配结果。 | [精选](https://github.com/SideStore/SideStore/blob/cd260851ae99bf1fc946b123db24e89c8cd21dc6/AltStore/Sources/SourceDetailContentViewController.swift#L213-L216) · [View All 跳转](https://github.com/SideStore/SideStore/blob/cd260851ae99bf1fc946b123db24e89c8cd21dc6/AltStore/Sources/SourceDetailContentViewController.swift#L279-L295) · [完整列表](https://github.com/SideStore/SideStore/blob/452e5f97796e8feae1725e7b15f4b1b0923c8a08/AltStore/Browse/BrowseViewController.swift#L191-L247) · [默认无抓取上限](https://github.com/SideStore/SideStore/blob/452e5f97796e8feae1725e7b15f4b1b0923c8a08/AltStore/Core/DataSources/FetchedResultsDataSource.swift#L154-L165) |
+| AltStore Classic 2.3 | 源详情精选至多 5 项。「View All Apps」按源和可见性筛选，读取全部匹配结果。 | [精选](https://github.com/altstoreio/AltStore/blob/04311c072d3f587a93335235d324a9fafca8ecf9/AltStore/Sources/SourceDetailContentViewController.swift#L214-L217) · [View All 跳转](https://github.com/altstoreio/AltStore/blob/04311c072d3f587a93335235d324a9fafca8ecf9/AltStore/Sources/SourceDetailContentViewController.swift#L296-L312) · [完整列表](https://github.com/altstoreio/AltStore/blob/04311c072d3f587a93335235d324a9fafca8ecf9/AltStore/Browse/BrowseViewController.swift#L188-L244) · [Roxas 数据源](https://github.com/rileytestut/Roxas/blob/0c7d89f6314b7e3a5de9dd5a75457818f11b8f33/Roxas/RSTFetchedResultsDataSource.m#L134-L140) |
+
+上表依据对应版本的公开源码。仓库的 Python 模拟检查订阅和版本选择。
 
 - **SideStore** 从 `releaseChannels` 的 `stable` 轨道读取默认版本。该轨道表示默认安装入口，可以包含已核验的预发布，Beta 开关不会把用户切回旧包。客户端可从版本列表中选择低系统兼容项。
 - **AltStore Classic 2.3** 从 `versions` 按顺序选择首个支持设备系统的版本。
@@ -38,12 +50,13 @@ if version != appBundle.version {
 ## 本地就能验证，不用装到手机上
 
 ```bash
-python tools/simulate_client.py                        # 两个客户端都算
+python tools/simulate_client.py --client all
 python tools/simulate_client.py --client livecontainer
 python tools/simulate_client.py --client sidestore
+python tools/simulate_client.py --client altstore
 ```
 
-这个脚本把两家客户端的解析逻辑都照抄成了 Python，直接告诉你「谁会看到、会安装哪个版本」。示例输出（2026-09 的 Animeko / EhPanda）：
+脚本用 Python 模拟三端读取安装项和版本的逻辑。以下是早期 Animeko 的版本诊断示例。
 
 ```
 Animeko   (org.animeko.animeko)

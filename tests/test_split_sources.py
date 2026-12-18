@@ -5,7 +5,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from split_sources import split_sources  # noqa: E402
+from split_sources import BROWSE_LIMIT, GROUPS, SOURCE_FILES, split_sources  # noqa: E402
 from verify_source import validate  # noqa: E402
 
 
@@ -13,22 +13,53 @@ class SplitSourcesTests(unittest.TestCase):
     def test_partition_preserves_apps_and_uses_distinct_source_identifiers(self):
         source = json.loads((ROOT / "apps.json").read_text(encoding="utf-8"))
         parts = split_sources(source)
-        acg, games, other = (parts[f"apps-{group}.json"] for group in ("acg", "games", "other"))
+        self.assertEqual(tuple(parts), SOURCE_FILES[1:])
         self.assertEqual({part["identifier"] for part in parts.values()},
-                         {f"{source['identifier']}.{group}" for group in ("acg", "games", "other")})
-        merged = acg["apps"] + games["apps"] + other["apps"]
+                         {f"{source['identifier']}.{group}" for group in GROUPS})
+        merged = [app for part in parts.values() for app in part["apps"]]
         self.assertCountEqual(merged, source["apps"])
-        self.assertTrue({"VeneraX", "Kazumi-Swift"} <= {a["name"] for a in acg["apps"]})
-        self.assertIn("com.yingshib.xg", {a["bundleIdentifier"] for a in acg["apps"]})
-        self.assertTrue({"KMusic", "Kumone", "MeloX", "Musly", "Mornye"} <= {a["name"] for a in acg["apps"]})
-        self.assertTrue({"Provenance", "Fathom", "UTM"} <= {a["name"] for a in games["apps"]})
-        self.assertTrue({"AltStore", "MiniWatts", "LinuxRunner", "Orchard", "Husk", "OpenParsec",
-                         "Recon Bolt Revived", "Silverphase"} <= {a["name"] for a in other["apps"]})
-        for part in parts.values():
-            self.assertLess(len(part["apps"]), 50)
-            self.assertEqual(validate(part), [])
-            ids = {app["bundleIdentifier"] for app in part["apps"]}
-            self.assertTrue(set(part["featuredApps"]) <= ids)
+        ids = [app["bundleIdentifier"].casefold() for app in merged]
+        self.assertEqual(len(ids), len(set(ids)))
+        expected = {
+            "acg": {"VeneraX", "Kazumi-Swift", "PixAP"},
+            "video": {"小果影视", "YouProEXTRA", "i短剧"},
+            "music": {"KMusic", "Kumone", "MeloX", "Musly", "Mornye"},
+            "games": {"Provenance", "Fathom"},
+            "other": {"AltStore", "UTM", "MiniWatts", "LinuxRunner", "Orchard", "Husk", "OpenParsec",
+                      "Recon Bolt Revived", "Silverphase", "微信实验室"},
+            "social": {"Apollo Reborn", "TiebaPure", "ZhihuMinusMinus"},
+        }
+        for group, names in expected.items():
+            self.assertTrue(names <= {app["name"] for app in parts[f"apps-{group}.json"]["apps"]})
+        for filename, part in parts.items():
+            with self.subTest(filename=filename):
+                self.assertLessEqual(len(part["apps"]), BROWSE_LIMIT)
+                self.assertEqual(validate(part), [])
+                self.assertEqual(json.loads((ROOT / filename).read_text(encoding="utf-8")), part)
+                ids = {app["bundleIdentifier"] for app in part["apps"]}
+                self.assertEqual(part["featuredApps"], [app_id for app_id in source["featuredApps"] if app_id in ids])
+
+    def test_browse_limit_allows_49_and_50_but_requires_splitting_51(self):
+        self.assertEqual(BROWSE_LIMIT, 50)
+        for group in GROUPS:
+            with self.subTest(group=group):
+                apps = [{"name": f"App {i}", "sourceGroup": group, "category": "utilities",
+                         "bundleIdentifier": f"com.example.app{i}"} for i in range(BROWSE_LIMIT + 1)]
+                source = {"name": "Test", "identifier": "com.example.source"}
+                for count in (BROWSE_LIMIT - 1, BROWSE_LIMIT):
+                    self.assertEqual(split_sources(dict(source, apps=apps[:count]))[f"apps-{group}.json"]["apps"],
+                                     apps[:count])
+                with self.assertRaisesRegex(ValueError, "51.*50"):
+                    split_sources(dict(source, apps=apps))
+
+    def test_total_larger_than_a_browse_source_is_kept_exactly(self):
+        app_list = [{"name": f"{group} {i}", "sourceGroup": group, "category": "utilities",
+                     "bundleIdentifier": f"com.example.{group}{i}"}
+                    for group in GROUPS for i in range(BROWSE_LIMIT)]
+        source = {"name": "Test", "identifier": "com.example.source", "apps": app_list}
+        parts = split_sources(source)
+        self.assertCountEqual([app for part in parts.values() for app in part["apps"]], app_list)
+        self.assertIs(source["apps"], app_list)
 
     def test_app_news_stays_with_its_app(self):
         source = {

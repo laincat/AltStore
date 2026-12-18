@@ -191,11 +191,20 @@ def repo_of(app: dict, configs: list[dict]) -> str | None:
 
 
 def render_nightly_table(apps: list[dict], releases: dict, configs: list[dict]) -> str:
+    from build_source import release_tag_matches
+
     rows = ["| 应用 | 默认版本（构建） | 最近含匹配 IPA 的预发布标签 | 状态 |", "|---|---|---|---|"]
+    by_repo = {repo.casefold(): records for repo, records in releases.items()}
+    by_bundle = {cfg["bundleIdentifier"].casefold(): cfg for cfg in configs if cfg.get("bundleIdentifier")}
     for app in sorted(apps, key=lambda a: a["name"].lower()):
-        cfg = next((c for c in configs if c.get("name") == app["name"] or c.get("previousName") == app["name"]), {})
+        cfg = by_bundle.get(app.get("bundleIdentifier", "").casefold())
+        if cfg is None:
+            cfg = next((c for c in configs if not c.get("bundleIdentifier")
+                        and app["name"] in (c.get("name"), c.get("previousName"))), {})
         current = stable(app) or {}
-        pres = [r for r in releases.get(cfg.get("repo"), []) if r.get("pre") and not r.get("draft")
+        pres = [r for r in by_repo.get(cfg.get("repo", "").casefold(), [])
+                if (r.get("pre") or r.get("tag") in cfg.get("prereleaseTags", ())) and not r.get("draft")
+                and release_tag_matches(cfg, r.get("tag", ""))
                 and any(cfg["asset"](asset["name"]) for asset in r.get("ipas", []))]
         newest = max(pres, key=lambda r: max([r.get("published_at") or ""] +
                      [a.get("updated_at") or "" for a in r["ipas"]]), default={})
