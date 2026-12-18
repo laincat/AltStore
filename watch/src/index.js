@@ -351,7 +351,7 @@ function urlsFrom(text) {
   return urls.slice(0, 12);
 }
 
-async function probe(url, env) {
+async function probe(url, env, rules = false) {
   if (env.requests) env.requests.count += 1;
   const response = await fetch(url, {
     method: "HEAD",
@@ -359,8 +359,9 @@ async function probe(url, env) {
     redirect: "follow",
   });
   if (!response.ok) throw new Error(String(response.status));
-  const validator = [response.headers.get("etag"), response.headers.get("last-modified"),
-    response.headers.get("content-length")].filter(Boolean).join("|");
+  const encoding = response.headers.get("content-encoding")?.trim().toLowerCase();
+  const length = !rules || !encoding || encoding === "identity" ? response.headers.get("content-length") : null;
+  const validator = [response.headers.get("etag"), response.headers.get("last-modified"), length].filter(Boolean).join("|");
   return validator || null;
 }
 
@@ -369,7 +370,7 @@ async function probeSignature(target, env) {
   const urls = urlsFrom(listing);
   const state = await mapLimit(urls, CONCURRENCY, async (url) => {
     try {
-      return await probe(url, env);
+      return await probe(url, env, target.id === "rules");
     } catch (error) {
       return null;
     }
@@ -381,6 +382,39 @@ async function probeSignature(target, env) {
 function diffProbe(previous, current, urls) {
   if (!previous) return [];
   return urls.filter((url) => current[url] && previous[url] && current[url] !== previous[url]);
+}
+
+// Read existing pipe-delimited KV values without rewriting them. A quoted ETag
+// may itself contain a pipe. The weak prefix does not change the opaque value.
+function ruleValidator(value) {
+  const raw = typeof value === "string" ? value : "";
+  const match = /^(?:W\/)?("[\x21\x23-\x7e\x80-\xff]*")(?=\||$)/.exec(raw);
+  const fields = raw.slice(match?.[0].length || 0).split("|");
+  const lm = fields.find(field => /^[a-z]{3}, \d{2} [a-z]{3} \d{4} \d{2}:\d{2}:\d{2} GMT$/i.test(field));
+  return { tag: match?.[1], modified: parseTime(lm), length: fields.find(field => /^\d+$/.test(field)) };
+}
+
+function compareRules(previous, current, urls) {
+  const pending = [];
+  let seeded = false;
+  for (const url of urls) {
+    const before = ruleValidator(previous[url]);
+    const after = ruleValidator(current[url]);
+    const changed = before.tag && after.tag ? before.tag !== after.tag :
+      (before.modified != null && after.modified != null && before.modified !== after.modified) ||
+      (!before.tag && !after.tag && before.length != null && after.length != null && before.length !== after.length);
+    if (changed) {
+      pending.push(url);
+    } else if (!before.tag && (after.tag ||
+      (before.modified == null && before.length == null && (after.modified != null || after.length != null)))) {
+      // Establish a comparable baseline when this URL supplies a usable validator.
+      seeded = true;
+    } else {
+      // Keep the last good observation across failed or equivalent responses.
+      current[url] = previous[url];
+    }
+  }
+  return { pending, seeded };
 }
 
 async function workflowRuns(target, env) {
@@ -455,6 +489,7 @@ export async function checkTarget(target, env, log = console) {
   let current;
   let pending;
   let freshness = null;
+  let seeded = false;
   if (target.kind === "catalog") {
     const result = await catalogSignature(target, env, previous);
     current = result.state;
@@ -463,7 +498,11 @@ export async function checkTarget(target, env, log = console) {
   } else {
     const result = await probeSignature(target, env);
     current = result.state;
-    pending = diffProbe(previous, current, result.urls);
+    if (target.id === "rules" && previous) {
+      ({ pending, seeded } = compareRules(previous, current, result.urls));
+    } else {
+      pending = diffProbe(previous, current, result.urls);
+    }
   }
 
   const runs = await workflowRuns(target, env);
@@ -498,7 +537,7 @@ export async function checkTarget(target, env, log = console) {
     return { target: target.id, dispatched: true, pending, reason: health.stuck ? "stuck-run" : "changed" };
   }
 
-  if (target.kind === "catalog" && previous && JSON.stringify(previous) !== JSON.stringify(current)) {
+  if (seeded || (target.kind === "catalog" && previous && JSON.stringify(previous) !== JSON.stringify(current))) {
     await env.STATE.put(key, JSON.stringify(current));
   }
 
