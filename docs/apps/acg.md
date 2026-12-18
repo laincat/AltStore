@@ -93,8 +93,8 @@
 
 `com.hentaipark.hentaiPark` · [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park)
 
-- 默认 `0.17.3`（构建 `94`） · iOS 15.0+ · 预发布 · [发行记录](https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.17.3)
-- 最近匹配的预发布资产标签 `v0.17.3`
+- 默认 `0.17.4`（构建 `95`） · iOS 15.0+ · 预发布 · [发行记录](https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.17.4)
+- 最近匹配的预发布资产标签 `v0.17.4`
 
 [回到本分类](#应用)
 

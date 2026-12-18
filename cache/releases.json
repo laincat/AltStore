@@ -13151,6 +13151,27 @@
   ],
   "twobirdsfly/Hentai-Park": [
     {
+      "tag": "v0.17.4",
+      "name": "HentaiPark v0.17.4",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-18",
+      "published_at": "2026-12-18T10:06:04Z",
+      "body": "## 中文\n\n### 新功能\n\n- 反向搜图支持在隔离浏览器中完成上传和验证，并可继续加载更多候选结果。\n- Web、Windows、Linux 和 Apple 客户端完善站点浏览、动态筛选与反向搜图流程。\n\n### 改进\n\n- 支持按应用版本范围安装和运行站点插件，超出范围的插件会暂停运行并保留用户数据。\n- 应用更新检查可查看另一个候选版本，并在正式版低于当前版本时提示版本回退。\n- 改进站点验证、资源访问、翻译响应和 Web 文本处理，减少验证卡住及内容读取失败。\n- 动态筛选支持多选、选项搜索，并保留旧版本保存的筛选值。\n\n### 修复\n\n- 修复反向搜图上传后结果地址校验不严格、重复加载和分页续载异常。\n- 修复 E-Hentai 切换站点设置后列表项目可能打开错误画廊的问题。\n- 修复 PixiBB 标签请求重复和标签较多时加载缓慢的问题。\n- 修复百度验证码结果未被明确提示，以及 Google Lens 结果模式失效的问题。\n\n### 插件更新\n\n- 谷歌智能镜头 0.0.13 修复当前结果页参数。\n- 百度 0.0.9 增加验证码提示。\n- E-Hentai 0.0.26 保留原站画廊地址。\n- PixiBB 0.0.10 改进标签解析和并发加载。\n\n### 注意事项\n\n- 站点验证、反向搜图和部分翻译功能仍取决于第三方站点的可用性。\n- 超出当前应用版本范围的已安装插件会暂停运行，不会删除设置、Cookie 或其他站点数据。\n\n## English\n\n### New\n\n- Reverse image search can complete uploads and verification in an isolated browser, then load more candidates.\n- Web, Windows, Linux and Apple clients improve site browsing, dynamic filters and reverse image search.\n\n### Improvements\n\n- Plugins can declare an application version range. Out-of-range plugins are paused while their user data is kept.\n- App update checks can show an alternate candidate and warn when the stable release would be a downgrade.\n- Site verification, resource loading, translation responses and Web text handling are more reliable.\n- Dynamic filters support multiple selections and option search while preserving values saved by older versions.\n\n### Fixes\n\n- Fixed loose result URL checks, duplicate loads and continuation errors after reverse image uploads.\n- Fixed E-Hentai list items opening the wrong gallery after changing the site setting.\n- Fixed duplicate PixiBB tag requests and slow loading with many tags.\n- Fixed unclear Baidu verification results and Google Lens result mode handling.\n\n### Plugin updates\n\n- Google Lens 0.0.13 fixes current result page parameters.\n- Baidu 0.0.9 adds a verification message.\n- E-Hentai 0.0.26 keeps the gallery origin in list items.\n- PixiBB 0.0.10 improves tag parsing and concurrent loading.\n\n### Notes\n\n- Site verification, reverse image search and some translation fea",
+      "ipas": [
+        {
+          "name": "HentaiPark-0.17.4-95-ios-arm64-unsigned.ipa",
+          "size": 19921064,
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.17.4/HentaiPark-0.17.4-95-ios-arm64-unsigned.ipa",
+          "id": 900480888,
+          "created_at": "2026-12-18T10:05:48Z",
+          "updated_at": "2026-12-18T10:05:50Z",
+          "digest": "sha256:3fb5c4a9f6adcee90bdfd22cafcb2762e322a47cdca7add111c2e667add6679c",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.17.3",
       "name": "HentaiPark v0.17.3",
       "pre": true,
@@ -13581,16 +13602,6 @@
       "date": "2026-11-10",
       "published_at": "2026-11-10T09:27:30Z",
       "body": "## 中文\n\n### 改进\n- 移除互动立绘内容域及其相关插件与入口。\n\n### 修复\n- 修复已安装误发高版本后无法发现官方最新版本更新的问题；官方最新版本号较低时允许更新，并在安装前明确提示版本号回退。\n- 修复音声与在线游戏插件的最低应用版本要求错误，恢复在 0.13.0 及以上版本中的安装与使用。\n\n### 插件更新\n- Hentai ASMR 0.0.2、ASMRHoney 0.0.2、Literotica Audio 0.0.2、JASMR 0.0.2、ASMR Gay 0.0.2、ASMR Moon 0.0.2、EroASMR 0.0.2：修正最低应用版本要求。\n- itch.io 0.0.2、Gamcore 0.0.2：修正最低应用版本要求。\n\n## English\n\n### Improvements\n- Removed the interactive artwork domain and its related plugins and entry points.\n\n### Fixes\n- Fixed update detection after installing an accidentally published higher version; updates to the latest official release are now available even when its version number is lower, with an explicit rollback notice before installation.\n- Corrected the minimum app version requirements for audio and online game plugins, restoring installation and use on 0.13.0 and later.\n\n### Plugin updates\n- Hentai ASMR 0.0.2, ASMRHoney 0.0.2, Literotica Audio 0.0.2, JASMR 0.0.2, ASMR Gay 0.0.2, ASMR Moon 0.0.2, EroASMR 0.0.2: Corrected the minimum app version requirements.\n- itch.io 0.0.2, Gamcore 0.0.2: Corrected the minimum app version requirements.\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.13.0",
-      "name": "HentaiPark v0.13.0",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-10",
-      "published_at": "2026-11-10T07:20:19Z",
-      "body": "## 中文\n\n### 新功能\n- 新增音声内容域，支持目录筛选、连续播放、同步字幕与可选后台播放。\n- 新增在线游戏内容域，支持网页游戏、全屏与虚拟按键。\n- 新增互动立绘内容域，支持动态立绘浏览与原站交互。\n\n### 改进\n- 排行榜与作品资料统一使用资料插件更新频道。\n\n### 修复\n- 移除已停用的排行榜频道请求，避免影响官方插件更新与撤回检查。\n- 修复备份恢复、书库写入失败重试及阅读状态同步问题。\n- 修复离线导出遗漏、更换目录后旧导出不可见和录制内容离线读取问题。\n- 修复订阅分页、帖子定位与错误标记已读的问题。\n- 修复直播初始化、浏览器超时、朗读语言及筛选联动问题。\n- 登录凭据默认隐藏，支持显隐切换与正确的自动填充类型。\n\n### 插件更新\n- Telegram 0.0.12：修复服务消息导致分页提前结束的问题。\n\n## English\n\n### New\n- Added the audio domain with directory filters, continuous playback, synchronized subtitles and optional background playback.\n- Added online games with fullscreen and virtual controls.\n- Added interactive artwork with animated artwork and original-site interactions.\n\n### Improvements\n- Rankings and work information now share the metadata plugin update channel.\n\n### Fixes\n- Removed requests to the retired rankings channel so it no longer affects official plugin updates and withdrawal checks.\n- Fixed backup restoration, library write retries and reading-state synchronization.\n- Fixed incomplete exports, missing previous exports after directory changes and offline access to recordings.\n- Fixed subscription pagination, post navigation and premature read marking.\n- Fixed live playback initialization, browser timeouts, speech languages and dependent filters.\n- Login credentials are hidden by default with visibility controls and appropriate autofill types.\n\n### Plugin updates\n- Telegram 0.0.12: Fixed pagination stopping early on service messages.\n",
       "ipas": []
     }
   ],
