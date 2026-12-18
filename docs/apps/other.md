@@ -237,7 +237,7 @@
 
 `com.kdt.livecontainer` · [LiveContainer/LiveContainer](https://github.com/LiveContainer/LiveContainer)
 
-- 默认 `3.8.15`（构建 `3.8.15`） · iOS 15.0+ · 预发布 · [发行记录](https://github.com/LiveContainer/LiveContainer/releases/tag/nightly)
+- 默认 `3.8.16`（构建 `3.8.16`） · iOS 15.0+ · 预发布 · [发行记录](https://github.com/LiveContainer/LiveContainer/releases/tag/nightly)
 - 最近匹配的预发布资产标签 `nightly`
 
 [回到本分类](#应用)
