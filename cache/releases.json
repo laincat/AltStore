@@ -59839,6 +59839,37 @@
   ],
   "gunnerkidBT/TwitchAdBlock": [
     {
+      "tag": "v32.5-0.1.36",
+      "name": "TwitchMods 0.1.36 for Twitch 32.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-18",
+      "published_at": "2026-12-18T16:38:04Z",
+      "body": "## What's New\r\n\r\n**Works with Twitch 32.5.** This update is built for the newest Twitch app. Everything from 0.1.35 was checked on it: ad blocking, emotes, chat, Stream Rewind, sub-only, recovered and unmuted VODs.\r\n\r\n**7TV name paints and badges.** Names in chat show the colours and patterns people pick on 7TV, and their 7TV badge sits in front of their name. Someone's very first message may still show Twitch's colour; the next ones get their paint. Off by default (it asks 7TV about the people chatting); turn it on in Chat â†’ 7TV Name Paints.\r\n\r\n**Pick your own timeout lengths.** For moderators: the three quick lengths under Timeout (10 sec, 1 min, 5 min) can be any lengths you like, up to 2 weeks, so a longer timeout no longer means going through Other... every time. Works in every language Twitch offers. Mod View's one-tap Timeout button (10 min) can have its own length too. Set them in Chat â†’ Timeout Buttons.\r\n\r\n**Your own wide emotes keep their size.** Sending a wide 7TV emote on its own (like widepeepoHappy) right after a narrower one could draw it small. Fixed.\r\n\r\n**Fixed a crash during playback.** The app could close while watching, most often a few seconds into a sub-only VOD. Fixed.\r\n\r\n**Recovered VODs play after a sub-only VOD.** If you had just watched a sub-only VOD, a recovered (unlisted or deleted) VOD could say it wasn't available in your region. Fixed.\r\n\r\n**No ads on stream previews on Twitch 32.5.** Previews on the home feed and in channel lists now ask for the stream the same way the Twitch app normally does, which keeps them ad-free.\r\n\r\n**VoiceOver reads emote cards correctly.** On a 7TV, BTTV or FFZ emote's card, VoiceOver said \"Twitch Global Emote\". It now reads what the emote is, like \"7TV channel emote\".\r\n\r\n**Albania server added.** The servers are now Portugal, Belarus and Albania (all up to 1080p), with Serbia as the backup. Russia was removed. This already reached your app through the server list.\r\n\r\n## Downloads\r\n\r\n| File | Description",
+      "ipas": [
+        {
+          "name": "tv.twitch-32.5-TwitchAdBlock-0.1.36-no-plugins.ipa",
+          "size": 189338926,
+          "url": "https://github.com/gunnerkidBT/TwitchAdBlock/releases/download/v32.5-0.1.36/tv.twitch-32.5-TwitchAdBlock-0.1.36-no-plugins.ipa",
+          "id": 902007165,
+          "created_at": "2026-12-18T16:37:53Z",
+          "updated_at": "2026-12-18T16:38:03Z",
+          "digest": "sha256:7825348f7f97cc33be93f76c11847c4ac5a2653854f63bb63748e585b2d30a57",
+          "state": "uploaded"
+        },
+        {
+          "name": "tv.twitch-32.5-TwitchAdBlock-0.1.36.ipa",
+          "size": 200763471,
+          "url": "https://github.com/gunnerkidBT/TwitchAdBlock/releases/download/v32.5-0.1.36/tv.twitch-32.5-TwitchAdBlock-0.1.36.ipa",
+          "id": 902007173,
+          "created_at": "2026-12-18T16:37:53Z",
+          "updated_at": "2026-12-18T16:38:01Z",
+          "digest": "sha256:9410e6a316ce15daeba4f9be6ffcb8845f7c52e32058a72a27d790f5bd97cd4e",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v32.4-0.1.35",
       "name": "TwitchMods 0.1.35 for Twitch 32.4",
       "pre": false,

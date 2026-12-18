@@ -154,7 +154,7 @@
 
 `tv.twitch` · [gunnerkidBT/TwitchAdBlock](https://github.com/gunnerkidBT/TwitchAdBlock)
 
-- 默认 `32.4`（构建 `263380538299241802`） · iOS 16.4+ · [发行记录](https://github.com/gunnerkidBT/TwitchAdBlock/releases/tag/v32.4-0.1.35)
+- 默认 `32.5`（构建 `263450423512954212`） · iOS 16.4+ · [发行记录](https://github.com/gunnerkidBT/TwitchAdBlock/releases/tag/v32.5-0.1.36)
 
 [回到本分类](#应用)
 
