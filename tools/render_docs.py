@@ -170,14 +170,19 @@ def compatible_packages(app: dict) -> list[tuple]:
             for version in app.get("versions", [])[1:]]
 
 
-def append_changelog(lines: list[str], stamp: str, identity: str) -> bool:
+def append_changelog(lines: list[str], stamp: str, identity: str, outputs: list[Path] | None = None) -> bool:
     if not lines:
         return False
     marker = f"<!-- catalog-change:{identity} -->"
-    paths = list(HISTORY.glob("????-??.md"))
-    known = any(marker in path.read_text(encoding="utf-8") for path in paths)
+    index = CHANGELOG.read_text(encoding="utf-8")
+    listed = set(re.findall(r"^- \[\d{4}-\d{2}\]\((\d{4}-\d{2}\.md)\)$", index, re.M))
     month = stamp[:7]
-    path = HISTORY / f"{month}.md"
+    current = HISTORY / f"{month}.md"
+    paths = {HISTORY / filename for filename in listed}
+    if current.exists():
+        paths.add(current)
+    known = next((path for path in sorted(paths) if marker in path.read_text(encoding="utf-8")), None)
+    path = known or current
     text = (path.read_text(encoding="utf-8") if path.exists() else
             f"# {month} 更新记录\n\n[更新记录索引](README.md) · [首页](../../README.md)\n\n{LOG_BEGIN}\n\n{LOG_END}\n")
     if not known:
@@ -185,11 +190,12 @@ def append_changelog(lines: list[str], stamp: str, identity: str) -> bool:
             raise SystemExit(f"更新记录缺少标记块：{path}")
         entry = f"\n{marker}\n## {stamp}\n\n" + "\n".join(lines) + "\n"
         write_changed(path, text.replace(LOG_BEGIN + "\n", LOG_BEGIN + "\n" + entry, 1))
-    paths = sorted(HISTORY.glob("????-??.md"), reverse=True)
-    index = CHANGELOG.read_text(encoding="utf-8")
+    months = sorted({*paths, path}, reverse=True)
     write_changed(CHANGELOG, replace_block(index, HISTORY_BEGIN, HISTORY_END,
-                                          "\n".join(f"- [{p.stem}]({p.name})" for p in paths)))
-    return not known
+                                          "\n".join(f"- [{p.stem}]({p.name})" for p in months)))
+    if outputs is not None:
+        outputs.extend([CHANGELOG, path])
+    return known is None
 
 
 def preview_tags(apps: list[dict], releases: dict, configs: list[dict]) -> dict:
@@ -212,7 +218,7 @@ def preview_tags(apps: list[dict], releases: dict, configs: list[dict]) -> dict:
     return result
 
 
-def refresh_catalog(apps: list[dict]) -> None:
+def refresh_catalog(apps: list[dict]) -> list[Path]:
     releases = json.loads(RELEASES.read_text(encoding="utf-8")) if RELEASES.exists() else {}
     previews = preview_tags(apps, releases, CONFIGS)
     grouped = {key: [] for key in GROUPS}
@@ -220,6 +226,7 @@ def refresh_catalog(apps: list[dict]) -> None:
         grouped[source_group(app)].append(app)
     index = ["# 应用索引", "", "[首页](../../README.md) · [选版与预发布](../usage/versions.md)", "",
              "用页面查找定位应用，点名称查看版本、最低系统、兼容包和上游。", ""]
+    outputs = [CATALOG / "README.md"]
     for key, (title, summary) in GROUPS.items():
         group = grouped[key]
         filename = f"{key}.md"
@@ -227,13 +234,17 @@ def refresh_catalog(apps: list[dict]) -> None:
                       " · ".join(app_link(app, filename) for app in group), ""])
         page = (f"# {title}\n\n[应用索引](README.md) · [订阅入口](../../README.md#添加订阅)\n\n"
                 f"{summary}，共 {len(group)} 项。\n\n## 应用\n\n{render_apps(group, previews)}\n")
-        write_changed(CATALOG / filename, page)
-    write_changed(CATALOG / "README.md", "\n".join(index))
+        path = CATALOG / filename
+        write_changed(path, page)
+        outputs.append(path)
+    write_changed(outputs[0], "\n".join(index))
+    return outputs
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--date", default=None, help="记录用时间（默认取当前 UTC+8）")
     parser.add_argument("--no-changelog", action="store_true", help="只刷新应用目录")
+    parser.add_argument("--manifest", type=Path, help="列出本轮生成的具体相对路径，供提交时使用")
     args = parser.parse_args(argv)
     if args.date and not re.fullmatch(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2} \(UTC\+8\)", args.date):
         parser.error("--date 需要 YYYY-MM-DD HH:MM (UTC+8) 格式")
@@ -242,19 +253,21 @@ def main(argv: list[str] | None = None) -> int:
     readme = README.read_text(encoding="utf-8")
     write_changed(README, replace_block(readme, BEGIN, END,
                                        f"[按名称查找全部 {len(apps)} 个应用](docs/apps/README.md)"))
-    refresh_catalog(apps)
+    outputs = [README, *refresh_catalog(apps)]
     print(f"应用目录已刷新（{len(apps)} 项）")
 
-    if args.no_changelog:
-        return 0
-    stamp = args.date or datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M (UTC+8)")
-    previous = head_apps()
-    lines = diff_lines(previous, apps)
-    identity = sha256(json.dumps([previous, apps], sort_keys=True).encode()).hexdigest() if lines else ""
-    if append_changelog(lines, stamp, identity):
-        print("Changelog 已追加 %d 条变化" % len(lines))
-    else:
-        print("无版本变化，Changelog 未改动")
+    if not args.no_changelog:
+        stamp = args.date or datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M (UTC+8)")
+        previous = head_apps()
+        lines = diff_lines(previous, apps)
+        identity = sha256(json.dumps([previous, apps], sort_keys=True).encode()).hexdigest() if lines else ""
+        if append_changelog(lines, stamp, identity, outputs):
+            print("Changelog 已追加 %d 条变化" % len(lines))
+        else:
+            print("无版本变化，Changelog 未改动")
+    if args.manifest:
+        args.manifest.write_text("".join(path.relative_to(ROOT).as_posix() + "\n" for path in outputs),
+                                 encoding="utf-8")
     return 0
 
 

@@ -87,7 +87,7 @@ jobs:
           python tools/split_sources.py
 
       - name: 更新应用目录与更新记录
-        run: python tools/render_docs.py
+        run: python tools/render_docs.py --manifest "$RUNNER_TEMP/catalog-docs.txt"
 
       - name: 核对三个客户端的解析结果
         run: |
@@ -118,7 +118,9 @@ jobs:
           fi
 
           mapfile -t files < "$RUNNER_TEMP/catalog-files.txt"
-          git add -- "${files[@]}" cache/*.json README.md docs/apps docs/history
+          mapfile -t docs < "$RUNNER_TEMP/catalog-docs.txt"
+          [[ ${#docs[@]} -gt 0 ]]
+          git add -- "${files[@]}" "${docs[@]}" cache/releases.json cache/probes.json cache/icons.json
           if git diff --cached --quiet; then
             age=$(( ( $(date -u +%s) - $(git log -1 --format=%ct -- apps.json) ) / 60 ))
             echo "apps.json 本次未变；源最后更新于 ${age} 分钟前"
@@ -136,64 +138,7 @@ jobs:
         if: steps.commit.outputs.skipped != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -e
-          TAG="latest"
-
-          # 固定标签保留订阅地址，只替换变动或缺失的附件。
-          metadata="$RUNNER_TEMP/github-release.json"
-          exists=true
-          if ! gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" > "$metadata"; then
-            jq -e '(.status | tostring) == "404"' "$metadata" >/dev/null
-            exists=false
-          fi
-
-          # 同一份 API 响应提供附件摘要和发行说明。
-          mapfile -t files < "$RUNNER_TEMP/catalog-files.txt"
-          {
-            printf '固定 tag `%s` 提供总源和分类订阅：\n\n' "$TAG"
-            for file in "${files[@]:1}"; do
-              label=$(jq -r --arg file "$file" '.subtitle // $file' "$file")
-              printf -- '- [%s](https://github.com/%s/releases/download/%s/%s)\n' "$label" "$GITHUB_REPOSITORY" "$TAG" "$file"
-            done
-            printf -- '- [全部应用](https://github.com/%s/releases/download/%s/apps.json)\n' "$GITHUB_REPOSITORY" "$TAG"
-          } > "$RUNNER_TEMP/release-notes.md"
-
-          sync_release_notes() {
-            current=$(jq -r '.body // ""' "$metadata" | tr -d '\r')
-            if [ "$current" != "$(<"$RUNNER_TEMP/release-notes.md")" ]; then
-              gh release edit "$TAG" --notes-file "$RUNNER_TEMP/release-notes.md"
-            fi
-          }
-          changed=()
-          if [ "$exists" = "true" ]; then
-            for file in "${files[@]}"; do
-              want=$(sha256sum "$file" | awk '{print $1}')
-              have=$(jq -r --arg name "$file" '.assets[] | select(.name == $name) | .digest // ""' "$metadata")
-              if [ "$have" != "sha256:$want" ]; then changed+=("$file"); fi
-            done
-            if [ "${#changed[@]}" -eq 0 ]; then
-              sync_release_notes
-              echo "附件与当前源文件一致，跳过上传"
-              echo "url=https://github.com/${GITHUB_REPOSITORY}/releases/tag/$TAG" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-          fi
-
-          if [ "$exists" = "true" ]; then
-            gh release upload "$TAG" "${changed[@]}" --clobber
-            sync_release_notes
-            echo "已滚动更新：${changed[*]}"
-          else
-            gh release create "$TAG" "${files[@]}" \
-              --target "$(git rev-parse HEAD)" \
-              --title "最新源文件（滚动更新）" \
-              --notes-file "$RUNNER_TEMP/release-notes.md" \
-              --latest
-            echo "已创建 release：$TAG"
-          fi
-
-          echo "url=https://github.com/${GITHUB_REPOSITORY}/releases/tag/$TAG" >> "$GITHUB_OUTPUT"
+        run: python tools/publish_github_release.py
 
       - name: 同步到 cnb.cool（没配 secret 就跳过）
         if: steps.commit.outputs.skipped != 'true'
@@ -201,9 +146,9 @@ jobs:
           CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
           CNB_USER: ${{ secrets.CNB_USER }}
         run: |
-          set -e
+          set -euo pipefail
 
-          if [ -z "$CNB_TOKEN" ]; then echo "CNB mirror not configured"; exit 0; fi
+          if [ -z "${CNB_TOKEN:-}" ]; then echo "CNB mirror not configured"; exit 0; fi
 
           # 凭据只在这条命令里临时注入：不写进 .git/config，不落盘。
           # 前面那个空的 -c credential.helper= 用来清掉系统级 helper。
@@ -219,12 +164,7 @@ jobs:
               clone -q "https://cnb.cool/${CNB_REPO}.git" /tmp/cnb-mirror
 
           mapfile -t files < "$RUNNER_TEMP/catalog-files.txt"
-          cp -- "${files[@]}" /tmp/cnb-mirror/
-          mkdir -p /tmp/cnb-mirror/cache /tmp/cnb-mirror/tools /tmp/cnb-mirror/docs
-          cp cache/*.json  /tmp/cnb-mirror/cache/
-          cp tools/*.py    /tmp/cnb-mirror/tools/
-          cp -R docs/.     /tmp/cnb-mirror/docs/
-          cp README.md     /tmp/cnb-mirror/README.md
+          git archive HEAD -- "${files[@]}" README.md docs tools cache | tar -xf - -C /tmp/cnb-mirror
 
           cd /tmp/cnb-mirror
           git config user.name  "github-actions[bot]"

@@ -5,7 +5,9 @@ import io
 import json
 import re
 import shutil
+import subprocess
 import sys
+import tarfile
 import tempfile
 import unittest
 from pathlib import Path
@@ -14,6 +16,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import auto_intake as intake  # noqa: E402
+import render_docs
 
 # #7 的真实正文，一字不改。#7 当时没写分类/简介，现在这两项必填，所以需要
 # 「补齐后的版本」来跑通生成路径（差异由 test_issue7_needs_category_and_summary 覆盖）。
@@ -317,6 +320,51 @@ class SafetyTests(unittest.TestCase):
         self.assertEqual(intake.parse_repo("https://github.com/Duke486/PixAP.git"), "Duke486/PixAP")
         for bad in ("../etc", "a/b/c", "https://gitlab.com/a/b", "-bad/repo"):
             self.assertIsNone(intake.parse_repo(bad), bad)
+
+
+class GeneratedOutputTests(unittest.TestCase):
+    def test_new_month_is_committed_and_unrelated_docs_stay_local(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            intake.git(root, "init", "-q", check=True)
+            for name in intake.TRACKED_OUTPUTS:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("fixture\n", encoding="utf-8")
+            history = root / "docs/history"
+            history.mkdir()
+            index = history / "README.md"
+            index.write_text(f"{render_docs.HISTORY_BEGIN}\n{render_docs.HISTORY_END}\n", encoding="utf-8")
+            intake.git(root, "add", ".", check=True)
+            intake.git(root, "-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid",
+                       "commit", "-qm", "Fixture", check=True)
+            staged = "docs/apps/review-unrelated.txt"
+            unstaged = "docs/history/review-unrelated.txt"
+            for filename in (staged, unstaged, "docs/history/2027-02.md"):
+                (root / filename).write_text("unrelated draft\n", encoding="utf-8")
+            intake.git(root, "add", "--", staged, check=True)
+            outputs = []
+            with patch.multiple(render_docs, HISTORY=history, CHANGELOG=index):
+                self.assertTrue(render_docs.append_changelog(["- 新增 Example"], "2027-01-01 01:00 (UTC+8)",
+                                                            "fixture", outputs))
+            paths = [path.relative_to(root).as_posix() for path in outputs]
+            self.assertEqual(paths, ["docs/history/README.md", "docs/history/2027-01.md"])
+            self.assertNotIn("2027-02.md", index.read_text(encoding="utf-8"))
+            req = intake.build_request(intake.parse_fields(MINIMAL), MINIMAL)
+            old = intake.git(root, "rev-parse", "HEAD", check=True).stdout.strip()
+            with self.assertRaisesRegex(ValueError, "git add 失败"):
+                intake.commit(root, req, 8, [*paths, "docs/history/2027-03.md"])
+            self.assertEqual(intake.git(root, "rev-parse", "HEAD", check=True).stdout.strip(), old)
+            candidate = intake.commit(root, req, 8, paths)
+            result = intake.git(root, "diff", "--name-only", old, candidate, check=True).stdout.splitlines()
+            self.assertEqual(sorted(result), sorted(paths))
+            self.assertEqual(intake.git(root, "diff", "--cached", "--name-only", check=True).stdout.strip(), staged)
+            payload = subprocess.check_output(["git", "-C", str(root), "archive", "HEAD", "docs"])
+            with tarfile.open(fileobj=io.BytesIO(payload)) as archive:
+                self.assertIn(paths[1], archive.getnames())
+                self.assertNotIn(staged, archive.getnames())
+                self.assertNotIn(unstaged, archive.getnames())
+            self.assertEqual((root / unstaged).read_text(encoding="utf-8"), "unrelated draft\n")
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@ GitHub Actions 每小时安排 :07、:27、:47 三个 UTC 槽位，也接受手�
 
 `altstore-upstream-watch` 每五分钟检查三路上游。AltStore 按仓库批查发行与资产，并用官方订阅跟踪 AltStore、Delta、One，用作者站点跟踪 AvPlay。GeoIP 和 Rules 检查各自公开列表中的 URL 与 HTTP 校验头。出现候选变化时派发，真正的 IPA 选择和验证由生成器完成。对无上游变化且陈旧的目标，按 90、120、180、240 分钟退避补发。超过 20 分钟未启动的排队运行允许补发，进行中的运行继续等待。
 
-Actions 在同一检出上跑离线回归、生成七份订阅、校验结构并模拟三个客户端。`main` 前进时跳过旧结果。校验通过后按内容更新滚动 `latest` Release，并通过 `CNB_USER`、`CNB_TOKEN` 同步 CNB 分支和 Release。发布用固定订阅地址。GitHub Actions 日志和 job summary 会报告 `apps.json` 的年龄，达到 90 分钟时提示维护者检查。
+Actions 在同一检出上跑离线回归、生成七份订阅、校验结构并模拟三个客户端。`main` 前进时停止发布旧结果。订阅变化时，GitHub 的固定 `latest` 标签只从预期的祖先提交推进到产物提交，Release 仅覆盖内容变化的附件。CNB 通过 `CNB_USER`、`CNB_TOKEN` 同步已提交的文件和 Release。GitHub Actions 日志和 job summary 会报告 `apps.json` 的年龄，达到 90 分钟时提示维护者检查。
 
 ## Worker 部署
 
