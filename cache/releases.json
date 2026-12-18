@@ -59870,6 +59870,37 @@
   ],
   "gunnerkidBT/TwitchAdBlock": [
     {
+      "tag": "v32.5-0.1.37",
+      "name": "TwitchMods 0.1.37 for Twitch 32.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-18",
+      "published_at": "2026-12-18T18:03:18Z",
+      "body": "## What's New\r\n\r\n**7TV Name Paints setting shows up.** In 0.1.36 the setting was missing from Chat settings, so paints couldn't be turned on. It's now in Chat → Emotes.\r\n\r\n**7TV, BTTV and FFZ emotes in chat history.** The messages already in chat when you open it showed emote names as plain words. They now show as emotes, including wide and combined ones.\r\n\r\n## Downloads\r\n\r\n| File | Description |\r\n|------|-------------|\r\n| `tv.twitch-32.5-TwitchAdBlock-0.1.37.ipa` | Sideload IPA (AltStore / SideStore / Feather), includes the Safari extension |\r\n| `tv.twitch-32.5-TwitchAdBlock-0.1.37-no-plugins.ipa` | Sideload IPA without app extensions (TrollStore, or if you're out of app IDs) |\r\n| `com.level3tjg.twitchadblock_0.1.37_iphoneos-arm.deb` | Rootful deb (unc0ver / checkra1n) |\r\n| `com.level3tjg.twitchadblock_0.1.37_iphoneos-arm64.deb` | Rootless deb (Dopamine / palera1n) |\r\n",
+      "ipas": [
+        {
+          "name": "tv.twitch-32.5-TwitchAdBlock-0.1.37-no-plugins.ipa",
+          "size": 189341884,
+          "url": "https://github.com/gunnerkidBT/TwitchAdBlock/releases/download/v32.5-0.1.37/tv.twitch-32.5-TwitchAdBlock-0.1.37-no-plugins.ipa",
+          "id": 902350490,
+          "created_at": "2026-12-18T18:02:35Z",
+          "updated_at": "2026-12-18T18:03:15Z",
+          "digest": "sha256:4dab9f319bb43c401e803de4bfd07ecb643356a8bb1fd5f895e8fdb4fd201f66",
+          "state": "uploaded"
+        },
+        {
+          "name": "tv.twitch-32.5-TwitchAdBlock-0.1.37.ipa",
+          "size": 200766430,
+          "url": "https://github.com/gunnerkidBT/TwitchAdBlock/releases/download/v32.5-0.1.37/tv.twitch-32.5-TwitchAdBlock-0.1.37.ipa",
+          "id": 902350512,
+          "created_at": "2026-12-18T18:02:36Z",
+          "updated_at": "2026-12-18T18:03:16Z",
+          "digest": "sha256:9aeea33b7a2105a246753ac61f1e7ac12891a4ef105ed3c4ed170efc6bcea8f4",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v32.5-0.1.36",
       "name": "TwitchMods 0.1.36 for Twitch 32.5",
       "pre": false,
