@@ -172,7 +172,7 @@
 
 `moye.PicaX` · [youshen2/PicaX](https://github.com/youshen2/PicaX)
 
-- 默认 `1.4.1`（构建 `2612191`） · iOS 15.2+ · [发行记录](https://github.com/youshen2/PicaX/releases/tag/v1.4.1)
+- 默认 `1.4.2`（构建 `2612192`） · iOS 15.2+ · [发行记录](https://github.com/youshen2/PicaX/releases/tag/v1.4.2)
 - 兼容 `1.1.6`（构建 `2607211`） · iOS 15.0+ · [发行记录](https://github.com/youshen2/PicaX/releases/tag/v1.1.6)
 
 [回到本分类](#应用)
