@@ -1,0 +1,82 @@
+# 音乐
+
+[应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
+
+音乐播放器、客户端与曲库工具，共 8 项。
+
+## 应用
+
+[KMusic](#app-com.macxk.kmusic) · [Kumone](#app-sb.moe.kumone-ios) · [MeloX](#app-moye.melox) · [Mornye](#app-com.zarz.mornye) · [MusicDL](#app-com.guohuiyuan.musicdl) · [Musly](#app-com.dddevid.musly) · [Spotube 5 (Legacy)](#app-oss.krtirtho.spotube.stable) · [Spotube 6](#app-org.spotube.spotube.spotube)
+
+<a name="app-com.macxk.kmusic"></a>
+### KMusic
+
+`com.macxk.KMusic` · [Mac-XK/KMusic](https://github.com/Mac-XK/KMusic)
+
+- 默认 `2.3.0`（构建 `22.2`） · iOS 14.0+ · [发行记录](https://github.com/Mac-XK/KMusic/releases/tag/歌一刀2.3.0)
+
+[回到本分类](#应用)
+
+<a name="app-sb.moe.kumone-ios"></a>
+### Kumone
+
+`sb.moe.kumone-ios` · [missuo/kumone](https://github.com/missuo/kumone)
+
+- 默认 `0.4.2`（构建 `501`） · iOS 16.0+ · [发行记录](https://github.com/missuo/kumone/releases/tag/v0.4.2)
+
+[回到本分类](#应用)
+
+<a name="app-moye.melox"></a>
+### MeloX
+
+`moye.MeloX` · [youshen2/MeloX](https://github.com/youshen2/MeloX)
+
+- 默认 `2.0`（构建 `9110601`） · iOS 26.0+ · [发行记录](https://github.com/youshen2/MeloX/releases/tag/v1.6.1)
+
+[回到本分类](#应用)
+
+<a name="app-com.zarz.mornye"></a>
+### Mornye
+
+`com.zarz.mornye` · [mornyeapp/Mornye](https://github.com/mornyeapp/Mornye)
+
+- 默认 `5.5.1`（构建 `182`） · iOS 15.0+ · [发行记录](https://github.com/mornyeapp/Mornye/releases/tag/v5.5.1)
+
+[回到本分类](#应用)
+
+<a name="app-com.guohuiyuan.musicdl"></a>
+### MusicDL
+
+`com.guohuiyuan.musicdl` · [guohuiyuan/go-music-dl](https://github.com/guohuiyuan/go-music-dl)
+
+- 默认 `1.1.10`（构建 `496`） · iOS 13.0+ · [发行记录](https://github.com/guohuiyuan/go-music-dl/releases/tag/v1.1.10)
+
+[回到本分类](#应用)
+
+<a name="app-com.dddevid.musly"></a>
+### Musly
+
+`com.dddevid.musly` · [dddevid/Musly](https://github.com/dddevid/Musly)
+
+- 默认 `2.1.0`（构建 `9`） · iOS 15.0+ · [发行记录](https://github.com/dddevid/Musly/releases/tag/v2.1.0)
+
+[回到本分类](#应用)
+
+<a name="app-oss.krtirtho.spotube.stable"></a>
+### Spotube 5 (Legacy)
+
+`oss.krtirtho.spotube.stable` · [team-spotube/spotube](https://github.com/team-spotube/spotube)
+
+- 默认 `5.1.2`（构建 `45`） · iOS 14.0+ · [发行记录](https://github.com/team-spotube/spotube/releases/tag/v5.1.2)
+
+[回到本分类](#应用)
+
+<a name="app-org.spotube.spotube.spotube"></a>
+### Spotube 6
+
+`org.spotube.spotube.Spotube` · [team-spotube/spotube](https://github.com/team-spotube/spotube)
+
+- 默认 `1.0`（构建 `1`） · iOS 15.0+ · 预发布 · [发行记录](https://github.com/team-spotube/spotube/releases/tag/nightly)
+- 最近匹配的预发布资产标签 `nightly`
+
+[回到本分类](#应用)

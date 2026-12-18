@@ -1,0 +1,225 @@
+# 游戏与模拟器
+
+[应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
+
+游戏、游戏机模拟器与游戏启动器，共 22 项。
+
+## 应用
+
+[ARMSX2 Nightly](#app-com.armsx2.ios.nightly) · [ARMSX3](#app-com.armsx3.armsx3) · [BCD](#app-com.thebcd69.bcd) · [Delta](#app-com.rileytestut.delta) · [DolphiniOS](#app-me.oatmealdome.dolphinios-njb-patreon-beta) · [DukeX](#app-com.mafty.dukex) · [Fathom](#app-app.fathom.emulator) · [iDeck](#app-com.kuschqin.madeira.steamui) · [Iridium](#app-software.iridium) · [Madeira](#app-com.willfaust.madeora) · [ManicEMU](#app-com.aoshuang.manicemu) · [Playport](#app-dev.playport.app) · [Pocket8](#app-com.jevon.pocket8) · [PojavLauncher](#app-net.kdt.pojavlauncher) · [PPSSPP](#app-org.ppsspp.ppsspp) · [Provenance](#app-org.provenance-emu.provenance) · [Provenance Alpha](#app-org.provenance-emu.provenance.alpha) · [PSX3IOS](#app-com.miguel.psx3ios) · [RewindBox](#app-com.neogamelab.neostation) · [Rush Hours](#app-com.rushhours.app) · [S2Arm](#app-io.s2arm.games) · [大富翁4重制版](#app-pro.areu.rich4)
+
+<a name="app-com.armsx2.ios.nightly"></a>
+### ARMSX2 Nightly
+
+`com.armsx2.ios.nightly` · [ARMSX2/ARMSX2](https://github.com/ARMSX2/ARMSX2)
+
+- 默认 `2.6.1-nightly.20261214.0451`（构建 `261`） · iOS 17.4+ · 预发布 · [发行记录](https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261214)
+- 最近匹配的预发布资产标签 `nightly-20261214`
+
+[回到本分类](#应用)
+
+<a name="app-com.armsx3.armsx3"></a>
+### ARMSX3
+
+`com.armsx3.ARMSX3` · [ARMSX2/ARMSX3](https://github.com/ARMSX2/ARMSX3)
+
+- 默认 `0.0.5`（构建 `13`） · iOS 17.4+ · 预发布 · [发行记录](https://github.com/ARMSX2/ARMSX3/releases/tag/ios-0.0.5)
+- 最近匹配的预发布资产标签 `ios-0.0.5`
+
+[回到本分类](#应用)
+
+<a name="app-com.thebcd69.bcd"></a>
+### BCD
+
+`com.thebcd69.bcd` · [thebcd69/bcd-games](https://github.com/thebcd69/bcd-games)
+
+- 默认 `0.1.1014`（构建 `1014`） · iOS 18.0+ · 预发布 · [发行记录](https://github.com/thebcd69/bcd-games/releases/tag/v0.1.1014)
+- 最近匹配的预发布资产标签 `v0.1.1014`
+
+[回到本分类](#应用)
+
+<a name="app-com.rileytestut.delta"></a>
+### Delta
+
+`com.rileytestut.Delta` · [AltStore 官方源](https://apps.altstore.io/)
+
+- 默认 `2.0.1`（构建 `178`） · iOS 17.4+ · [发行记录](https://apps.altstore.io/)
+- 兼容 `1.7.1`（构建 `139`） · iOS 14.0+ · [发行记录](https://apps.altstore.io/)
+- 最近匹配的预发布资产标签 `v1.5`
+
+[回到本分类](#应用)
+
+<a name="app-me.oatmealdome.dolphinios-njb-patreon-beta"></a>
+### DolphiniOS
+
+`me.oatmealdome.DolphiniOS-njb-patreon-beta` · [OatmealDome/dolphin-ios](https://github.com/OatmealDome/dolphin-ios)
+
+- 默认 `5.0.0b6`（构建 `26`） · iOS 14.0+ · 预发布 · [发行记录](https://github.com/OatmealDome/dolphin-ios/releases/tag/v5.0.0b6)
+- 最近匹配的预发布资产标签 `v5.0.0b6`
+
+[回到本分类](#应用)
+
+<a name="app-com.mafty.dukex"></a>
+### DukeX
+
+`com.mafty.dukex` · [MaftyManicEMU/DukeX](https://github.com/MaftyManicEMU/DukeX)
+
+- 默认 `1.0.2`（构建 `102`） · iOS 16.0+ · [发行记录](https://github.com/MaftyManicEMU/DukeX/releases/tag/v1.0.2)
+
+[回到本分类](#应用)
+
+<a name="app-app.fathom.emulator"></a>
+### Fathom
+
+`app.fathom.emulator` · [Leviidev/Fathom](https://github.com/Leviidev/Fathom)
+
+- 默认 `1.0.0`（构建 `1`） · iOS 18.0+ · [发行记录](https://github.com/Leviidev/Fathom/releases/tag/v1.0.0)
+
+[回到本分类](#应用)
+
+<a name="app-com.kuschqin.madeira.steamui"></a>
+### iDeck
+
+`com.kuschqin.madeira.steamui` · [kuscholar/iDeck](https://github.com/kuscholar/iDeck)
+
+- 默认 `0.1.3`（构建 `145`） · iOS 26.0+ · 预发布 · [发行记录](https://github.com/kuscholar/iDeck/releases/tag/v0.1.3-alpha.6)
+- 最近匹配的预发布资产标签 `v0.1.3-alpha.6`
+
+[回到本分类](#应用)
+
+<a name="app-software.iridium"></a>
+### Iridium
+
+`software.iridium` · [intraducine/iridium](https://github.com/intraducine/iridium)
+
+- 默认 `0.2.0`（构建 `115.1`） · iOS 18.0+ · [发行记录](https://github.com/intraducine/iridium/releases/tag/v0.2.0)
+
+[回到本分类](#应用)
+
+<a name="app-com.willfaust.madeora"></a>
+### Madeira
+
+`com.willfaust.madeora` · [willfaust/Madeira](https://github.com/willfaust/Madeira)
+
+- 默认 `0.2.0`（构建 `5`） · iOS 18.0+ · [发行记录](https://github.com/willfaust/Madeira/releases/tag/v0.2.0)
+- 兼容 `0.1.3`（构建 `4`） · iOS 17.0+ · [发行记录](https://github.com/willfaust/Madeira/releases/tag/v0.1.3)
+
+[回到本分类](#应用)
+
+<a name="app-com.aoshuang.manicemu"></a>
+### ManicEMU
+
+`com.aoshuang.manicemu` · [Manic-EMU/ManicEMU](https://github.com/Manic-EMU/ManicEMU)
+
+- 默认 `2.1.0`（构建 `9`） · iOS 15.0+ · [发行记录](https://github.com/Manic-EMU/ManicEMU/releases/tag/v2.1.0)
+
+[回到本分类](#应用)
+
+<a name="app-dev.playport.app"></a>
+### Playport
+
+`dev.playport.app` · [playportdev/playport](https://github.com/playportdev/playport)
+
+- 默认 `0.5.0`（构建 `1`） · iOS 26.0+ · [发行记录](https://github.com/playportdev/playport/releases/tag/v0.5.0)
+
+[回到本分类](#应用)
+
+<a name="app-com.jevon.pocket8"></a>
+### Pocket8
+
+`com.jevon.pocket8` · [jevonlipsey/pico-ios](https://github.com/jevonlipsey/pico-ios)
+
+- 默认 `1.6.2`（构建 `11`） · iOS 15.0+ · [发行记录](https://github.com/jevonlipsey/pico-ios/releases/tag/v1.6.2)
+- 最近匹配的预发布资产标签 `v1.6`
+
+[回到本分类](#应用)
+
+<a name="app-net.kdt.pojavlauncher"></a>
+### PojavLauncher
+
+`net.kdt.pojavlauncher` · [PojavLauncherTeam/PojavLauncher_iOS](https://github.com/PojavLauncherTeam/PojavLauncher_iOS)
+
+- 默认 `2.2`（构建 `2.2`） · iOS 12.2+ · [发行记录](https://github.com/PojavLauncherTeam/PojavLauncher_iOS/releases/tag/v2.2)
+- 最近匹配的预发布资产标签 `v2.2rc1`
+
+[回到本分类](#应用)
+
+<a name="app-org.ppsspp.ppsspp"></a>
+### PPSSPP
+
+`org.ppsspp.ppsspp` · [hrydgard/ppsspp](https://github.com/hrydgard/ppsspp)
+
+- 默认 `20000.1.0`（构建 `20000.1.0`） · iOS 15.0+ · [发行记录](https://github.com/hrydgard/ppsspp/releases/tag/v2.0.1)
+- 兼容 `1.20.4`（构建 `1.20.4`） · iOS 11.0+ · [发行记录](https://github.com/hrydgard/ppsspp/releases/tag/v1.20.4)
+
+[回到本分类](#应用)
+
+<a name="app-org.provenance-emu.provenance"></a>
+### Provenance
+
+`org.provenance-emu.provenance` · [Provenance-Emu/Provenance](https://github.com/Provenance-Emu/Provenance)
+
+- 默认 `3.3.1`（构建 `2853`） · iOS 17.0+ · 预发布 · [发行记录](https://github.com/Provenance-Emu/Provenance/releases/tag/3.3.1)
+- 兼容 `3.3.0`（构建 `2852`） · iOS 16.0+ · [发行记录](https://github.com/Provenance-Emu/Provenance/releases/tag/3.3.0)
+- 兼容 `2.2.0`（构建 `2795`） · iOS 13.0+ · [发行记录](https://github.com/Provenance-Emu/Provenance/releases/tag/2.2.0)
+- 兼容 `2.1.0`（构建 `2780`） · iOS 11.0+ · [发行记录](https://github.com/Provenance-Emu/Provenance/releases/tag/2.1.0)
+- 最近匹配的预发布资产标签 `3.3.1`
+
+[回到本分类](#应用)
+
+<a name="app-org.provenance-emu.provenance.alpha"></a>
+### Provenance Alpha
+
+`org.provenance-emu.provenance.alpha` · [Provenance-Emu/Provenance](https://github.com/Provenance-Emu/Provenance)
+
+- 默认 `3.4.0`（构建 `11673`） · iOS 17.0+ · 预发布 · [发行记录](https://github.com/Provenance-Emu/Provenance/releases/tag/alpha)
+- 最近匹配的预发布资产标签 `alpha`
+
+[回到本分类](#应用)
+
+<a name="app-com.miguel.psx3ios"></a>
+### PSX3IOS
+
+`com.miguel.psx3ios` · [xmiguel911x/PSX3IOS](https://github.com/xmiguel911x/PSX3IOS)
+
+- 默认 `beta.0.2.7`（构建 `202609022211`） · iOS 15.0+ · 预发布 · [发行记录](https://github.com/xmiguel911x/PSX3IOS/releases/tag/v0.2.7-beta)
+- 最近匹配的预发布资产标签 `v0.2.7-beta`
+
+[回到本分类](#应用)
+
+<a name="app-com.neogamelab.neostation"></a>
+### RewindBox
+
+`com.neogamelab.neostation` · [TarbleFR/RewindBox](https://github.com/TarbleFR/RewindBox)
+
+- 默认 `0.0.8`（构建 `721`） · iOS 18.0+ · [发行记录](https://github.com/TarbleFR/RewindBox/releases/tag/0.0.11)
+
+[回到本分类](#应用)
+
+<a name="app-com.rushhours.app"></a>
+### Rush Hours
+
+`com.rushhours.app` · [ekomlenovic/rush_hour_ios_android](https://github.com/ekomlenovic/rush_hour_ios_android)
+
+- 默认 `2.2.2`（构建 `70`） · iOS 16.4+ · [发行记录](https://github.com/ekomlenovic/rush_hour_ios_android/releases/tag/v2.2.2-b70)
+
+[回到本分类](#应用)
+
+<a name="app-io.s2arm.games"></a>
+### S2Arm
+
+`io.s2arm.games` · [jhaizhou-ops/S2Arm](https://github.com/jhaizhou-ops/S2Arm)
+
+- 默认 `0.8.3`（构建 `1`） · iOS 18.0+ · 预发布 · [发行记录](https://github.com/jhaizhou-ops/S2Arm/releases/tag/v0.8.3)
+- 最近匹配的预发布资产标签 `v0.8.3`
+
+[回到本分类](#应用)
+
+<a name="app-pro.areu.rich4"></a>
+### 大富翁4重制版
+
+`pro.areu.rich4` · [iam567/rich4-renew-app](https://github.com/iam567/rich4-renew-app)
+
+- 默认 `1.4.2`（构建 `66`） · iOS 15.0+ · [发行记录](https://github.com/iam567/rich4-renew-app/releases/tag/v1.4.2)
+
+[回到本分类](#应用)

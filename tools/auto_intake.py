@@ -549,7 +549,7 @@ def rollback(root: Path, before_untracked: set) -> None:
 # 只提交这几条流水线产物与配置，别的未跟踪文件一律不碰
 TRACKED_OUTPUTS = (
     *SUBSCRIPTIONS, "README.md",
-    "docs/Changelog.md", "docs/nightly.md",
+    "docs/apps", "docs/history",
     "tools/apps_upstream.py",
     "cache/releases.json", "cache/probes.json", "cache/icons.json",
 )

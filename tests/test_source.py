@@ -241,6 +241,27 @@ class ArchiveTests(unittest.TestCase):
                 self.assertRaisesRegex(ValueError, 'checksum'):
             b.one_releases(cfg)
 
+    def test_one_revalidates_a_strong_etag_and_rechecks_changed_bytes(self):
+        cfg = next(app for app in b.APPS if app['name'] == 'One')
+        bundle = cfg['bundleIdentifier']
+        ipa = self.archive(value={'CFBundleIdentifier': bundle, 'CFBundleShortVersionString': '2.2.0',
+                                  'CFBundleVersion': '30', 'MinimumOSVersion': '15.0'})
+        url = 'https://yu9191.pages.dev/releases/2.2.0-30/One-unsigned.ipa'
+        version = {'version': '2.2.0', 'buildVersion': '30', 'size': len(ipa),
+                   'sha256': hashlib.sha256(ipa).hexdigest()}
+        tag = '"verified"'
+        not_modified = urllib.error.HTTPError(url, 304, 'Not Modified', {'ETag': tag}, io.BytesIO())
+        responses = [(ipa, {'ETag': tag}), not_modified, (b'changed', {'ETag': '"new"'}), (ipa, {'ETag': tag})]
+        with (tempfile.TemporaryDirectory() as directory, patch.object(b, 'CACHE_DIR', directory),
+              patch.object(b, 'fetch', side_effect=responses) as download):
+            checked = b.verify_one_ipa(url, version, bundle, False)
+            self.assertEqual(b.verify_one_ipa(url, version, bundle, False), checked)
+            with self.assertRaisesRegex(b.InvalidIPA, 'checksum or size'):
+                b.verify_one_ipa(url, version, bundle, False)
+            self.assertEqual(b.verify_one_ipa(url, version, bundle, True), checked)
+        self.assertEqual(download.call_args_list, [call(url), call(url, if_none_match=tag),
+                                                   call(url, if_none_match=tag), call(url)])
+
     def test_required_plist_values(self):
         with self.assertRaises(ValueError):
             self.probe(self.archive(value={'CFBundleIdentifier': ''}))
@@ -279,6 +300,21 @@ class ArchiveTests(unittest.TestCase):
 
 
 class CacheAndOrderingTests(unittest.TestCase):
+    def test_cache_reads_once_and_notices_an_atomic_replacement(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(b, 'CACHE_DIR', directory):
+            path = Path(directory) / 'releases.json'
+            path.write_text('{"old": []}', encoding='utf-8')
+            with patch.object(b.json, 'load', wraps=b.json.load) as load:
+                snapshot = b._load('releases.json', {})
+                snapshot['local'] = []
+                self.assertEqual(b._load('releases.json', {}), {'old': []})
+                self.assertEqual(load.call_count, 1)
+                temporary = path.with_suffix('.tmp')
+                temporary.write_text('{"new": []}', encoding='utf-8')
+                temporary.replace(path)
+                self.assertEqual(b._load('releases.json', {}), {'new': []})
+                self.assertEqual(load.call_count, 2)
+
     def test_asset_identity_invalidation(self):
         info = {'bundleIdentifier': 'test.app', 'size': 100}
         asset = {'id': 1, 'updated_at': '2026-10-01T01:00:00Z', 'size': 100, 'digest': 'sha256:abc'}

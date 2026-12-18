@@ -9,6 +9,7 @@ import { readFileSync } from "node:fs";
 
 import { check, checkTarget, runState } from "../src/index.js";
 
+const ALTSTORE_FEED_CDN = "https://cdn.altstore.io/file/altstore/apps.json";
 const CATALOG = {
   apps: [{
     name: "Example",
@@ -56,7 +57,7 @@ const target = {
   repo: "laincat/AltStore",
   workflow: "update-source.yml",
   kind: "catalog",
-  catalog: "https://github.com/laincat/AltStore/releases/latest/download/apps.json",
+  catalog: "https://github.com/laincat/AltStore/releases/download/latest/apps.json",
   freshness: { path: "apps.json", release: "latest" },
 };
 
@@ -74,9 +75,9 @@ function serve({ upstreamTag = "1.0.0", runs = [], commitMinutesAgo, assetMinute
     const href = String(url);
     const method = init.method || "GET";
     calls.push({ href, method, body: init.body, headers: init.headers });
-    if (href.includes("releases/latest/download/apps.json")) return response(files.catalog || CATALOG);
+    if (href === target.catalog) return response(files.catalog || CATALOG);
     if (href === "https://yu9191.pages.dev/altsource.json") return response(files.one);
-    if (href === "https://apps.altstore.io/") return response(files.altstore);
+    if (href === ALTSTORE_FEED_CDN) return response(files.altstore);
     if (href.includes("/graphql")) {
       return response({
         data: {
@@ -229,11 +230,10 @@ test("watches the AltStore Classic feed even before switching its published URL"
   assert.equal((await checkTarget(target, env(state), quiet)).reason, "changed");
   assert.equal((await checkTarget(target, env(state), quiet)).dispatched, false);
   assert.equal(dispatches(calls).length, 1);
-  assert.equal(calls.find(c => c.href === "https://apps.altstore.io/").headers.authorization, undefined);
+  assert.equal(calls.find(c => c.href === ALTSTORE_FEED_CDN).headers.authorization, undefined);
 });
 
 test("detects a digestless Delta update without mixing the official applications", async () => {
-  const feed = "https://apps.altstore.io/";
   const asset = (app, version, age) => ({
     downloadURL: `https://cdn.altstore.io/file/altstore/apps/${app}/${version}.ipa`, date: ago(age),
   });
@@ -260,8 +260,8 @@ test("detects a digestless Delta update without mixing the official applications
   const changed = probe(state, [deltaNext, delta, historical]);
   assert.equal((await changed.result).reason, "changed");
   assert.equal(dispatches(changed.calls).length, 1);
-  assert.equal(changed.calls.filter(({ href }) => href === feed).length, 1);
-  assert.equal(changed.calls.find(({ href }) => href === feed).headers.authorization, undefined);
+  assert.equal(changed.calls.filter(({ href }) => href === ALTSTORE_FEED_CDN).length, 1);
+  assert.equal(changed.calls.find(({ href }) => href === ALTSTORE_FEED_CDN).headers.authorization, undefined);
   assert.equal((await probe(state, [deltaNext, delta]).result).dispatched, false);
   assert.equal((await probe(kv(), [deltaNext, delta]).result).dispatched, true);
 });
@@ -364,11 +364,13 @@ test("a fresh attachment from any of the six splits counts toward catalog freshn
   assert.equal(result.stale, 3);
   assert.equal(result.dispatched, false);
   assert.equal(calls.filter(({ href }) => href.includes("/releases/tags/latest")).length, 1);
-  assert.deepEqual(calls.filter(({ href }) => href.includes("/download/apps")).map(({ href }) => href), [target.catalog]);
+  assert.deepEqual(calls.filter(({ href }) => href.startsWith("https://github.com/")).map(({ href }) => href), [target.catalog]);
   assert.equal(dispatches(calls).length, 0);
 });
 
-for (const geoIPCount of [10, 12]) test(`three stale targets fit the budget with ${geoIPCount} + 12 probes`, async (t) => {
+const staleCases = [[10, false], [12, false], [10, true], [12, true]];
+for (const [geoIPCount, fallback] of staleCases) test(
+  `three stale targets fit the budget with ${geoIPCount} + 12 probes${fallback ? " and freshness fallback" : ""}`, async (t) => {
   const catalog = JSON.parse(readFileSync(new URL("../../apps.json", import.meta.url), "utf8"));
   const probeURLs = Array.from({ length: 12 }, (_, index) => `https://feeds.example/${index}`);
   const avplayIPA = "https://dl.javrocket.top/v2.3.3/AvPlay-2.3.3.ipa";
@@ -378,11 +380,22 @@ for (const geoIPCount of [10, 12]) test(`three stale targets fit the budget with
     calls.push({ href, method: init.method });
     if (href === target.catalog) return response(catalog);
     if (href === "https://api.github.com/graphql") {
-      const aliases = [...JSON.parse(init.body).query.matchAll(/(r\d+): repository\(/g)];
+      const query = JSON.parse(init.body).query;
+      const aliases = [...query.matchAll(/(r\d+): repository\(/g)];
       assert.ok(aliases.length > 0 && aliases.length <= 12);
-      return response({ data: Object.fromEntries(aliases.map(([, alias]) => [alias, { releases: { nodes: [] } }])) });
+      const data = Object.fromEntries(aliases.map(([, alias]) => [alias, { releases: { nodes: [] } }]));
+      if (query.includes("catalogFreshness:")) {
+        assert.ok(query.includes('history(first: 1, path: "apps.json")'));
+        assert.ok(query.includes('release(tagName: "latest")'));
+        if (fallback) return response({ data, errors: [{ path: ["catalogFreshness", "release"] }] });
+        data.catalogFreshness = {
+          defaultBranchRef: { target: { history: { nodes: [{ committedDate: ago(150) }] } } },
+          release: { releaseAssets: { nodes: [{ updatedAt: ago(149) }], pageInfo: { hasNextPage: false } } },
+        };
+      }
+      return response({ data });
     }
-    if (["https://apps.altstore.io/", "https://yu9191.pages.dev/altsource.json"].includes(href)) return response({ apps: [] });
+    if ([ALTSTORE_FEED_CDN, "https://yu9191.pages.dev/altsource.json"].includes(href)) return response({ apps: [] });
     if (href === "https://javrocket.top") return response(`当前版本：2.3.3 <a href="${avplayIPA}">AvPlay</a>`);
     if (href === avplayIPA || probeURLs.includes(href)) {
       assert.equal(init.method, "HEAD");
@@ -410,9 +423,31 @@ for (const geoIPCount of [10, 12]) test(`three stale targets fit the budget with
   assert.equal(calls.filter(({ method }) => method === "HEAD").length, 13 + geoIPCount);
   assert.equal(result.total, calls.length);
   assert.ok(result.total <= 50, `${result.total} HTTP requests exceed the free-tier limit`);
-  assert.equal(calls.filter(({ href }) => href === "https://apps.altstore.io/").length, 1);
-  assert.equal(result.total, 37 + geoIPCount);
-  t.diagnostic(`${result.total}/50 HTTP requests before redirects with ${geoIPCount} + 12 probes`);
+  assert.equal(calls.filter(({ href }) => href === ALTSTORE_FEED_CDN).length, 1);
+  assert.equal(result.total, 35 + geoIPCount + (fallback ? 2 : 0));
+  assert.equal(result.results[0].stale, fallback ? 300 : 149);
+  assert.equal(calls.filter(({ href }) => href === target.catalog).length, 1);
+  assert.equal(calls.filter(({ href }) => href.includes("/releases/tags/latest")).length, fallback ? 1 : 0);
+  // Public readback found one remaining hop to GitHub's catalog asset.
+  const actual = result.total + 1;
+  assert.ok(actual <= 50);
+  t.diagnostic(`${actual}/50 including the measured redirect with ${geoIPCount} + 12 probes`);
+});
+
+test("overlapping Worker invocations count only their own requests", async () => {
+  globalThis.fetch = async (url) => {
+    await new Promise(resolve => setImmediate(resolve));
+    if (url === target.catalog) return response({ apps: [] });
+    if (url.startsWith("https://raw.githubusercontent.com/")) return response("{}");
+    if (url.includes("/actions/workflows/")) return response({ workflow_runs: [] });
+    throw new Error(`unexpected request ${url}`);
+  };
+  const parallel = await Promise.all([check(env(kv()), quiet), check(env(kv()), quiet)]);
+  for (const result of parallel) {
+    assert.deepEqual(result.results.map(item => [item.subrequests, item.error]),
+      [[2, undefined], [2, undefined], [2, undefined]]);
+    assert.equal(result.total, 6);
+  }
 });
 
 test("backs off repeated nudges", async () => {

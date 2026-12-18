@@ -13,14 +13,13 @@
 //     pipeline is not hammered.
 
 const GITHUB = "https://api.github.com";
-let SUBREQUESTS = 0;
 const CONCURRENCY = 8;
 
 // Minutes. STALE_MINUTES is how old the published source may get before we prod the
 // pipeline; BACKOFF_MINUTES is the spacing of repeated nudges (index = consecutive
 // nudges), so a permanently broken pipeline is retried at 1.5h / 2h / 3h / 4h.
 const STALE_MINUTES = 90;
-const BACKOFF_MINUTES = [90, 120, 180, 240];
+const BACKOFF_MINUTES = [STALE_MINUTES, 120, 180, 240];
 // A run may legitimately wait in the concurrency queue, but not for hours.
 const STUCK_MINUTES = 20;
 const ACTIVE_STATUSES = ["in_progress", "queued", "requested", "waiting", "pending"];
@@ -32,7 +31,8 @@ const TARGETS = [
     repo: "laincat/AltStore",
     workflow: "update-source.yml",
     kind: "catalog",
-    catalog: "https://github.com/laincat/AltStore/releases/latest/download/apps.json",
+    // The fixed tag reaches the same asset without the extra latest-alias redirect.
+    catalog: "https://github.com/laincat/AltStore/releases/download/latest/apps.json",
     // The sources this workflow publishes; their age is the "is the subscription fresh" clock.
     freshness: { path: "apps.json", release: "latest" },
   },
@@ -63,7 +63,7 @@ function headers(env) {
 }
 
 async function get(url, env, init = {}) {
-  SUBREQUESTS += 1;
+  if (env.requests) env.requests.count += 1;
   const api = new URL(url).origin === GITHUB;
   const response = await fetch(url, {
     ...init, redirect: api ? "manual" : "follow",
@@ -127,6 +127,8 @@ const RELEASE_FIELDS = `tagName isDraft publishedAt releaseAssets(first: 50) {
   nodes { id name size digest createdAt downloadUrl }
 }`;
 const ALTSTORE_FEED = "https://apps.altstore.io/";
+// The publisher's public feed redirects permanently here. Keep existing KV keys.
+const ALTSTORE_FEED_CDN = "https://cdn.altstore.io/file/altstore/apps.json";
 const DELTA_FEED_KEY = `${ALTSTORE_FEED}#delta`;
 const OFFICIAL_APPS = new Map([
   ["com.rileytestut.AltStore", {
@@ -142,12 +144,15 @@ const ONE_FEED = "https://yu9191.pages.dev/altsource.json";
 const AVPLAY = "https://javrocket.top";
 
 function ipaAsset(repo, asset) {
-  if (repo.toLowerCase() === "mrdrvt99/youproextra") return /^YouProExtra_[0-9A-Za-z._+-]+\.ipa$/.test(asset.name);
-  if (repo.toLowerCase() === "livecontainer/livecontainer") return asset.name === "LiveContainer+SideStore.ipa";
+  const project = repo.toLowerCase();
+  if (project === "mrdrvt99/youproextra") return /^YouProExtra_[0-9A-Za-z._+-]+\.ipa$/.test(asset.name);
+  if (project === "livecontainer/livecontainer") return asset.name === "LiveContainer+SideStore.ipa";
+  if (project === "mengangs/ipadn") return /^iPadn-[0-9A-Za-z._+-]+-lite-unsigned\.ipa$/.test(asset.name);
+  if (project === "gunnerkidbt/twitchadblock") return /^tv\.twitch-.*-TwitchAdBlock-.*-no-?plugins\.ipa$/.test(asset.name);
   return /\.ipa$/i.test(asset.name) && !/(?:^|[-_.+])(?:tvos|appletv|simulator|macos)(?:[-_.+]|$)/i.test(asset.name);
 }
 
-async function batchReleases(repos, heads, env) {
+async function batchReleases(repos, heads, env, freshnessTarget) {
   const fields = repos.map((repo, index) => {
     const [owner, name] = repo.split("/");
     const tag = repo.toLowerCase() === "xanerix/guoapp" ? "app-pre-release" : "nightly";
@@ -158,6 +163,18 @@ async function batchReleases(repos, heads, env) {
       ` { releases(first: 12, orderBy: {field: CREATED_AT, direction: DESC}) { nodes { ${RELEASE_FIELDS} } }
           rolling: release(tagName: ${JSON.stringify(tag)}) { ${RELEASE_FIELDS} } ${head} }`;
   });
+  if (freshnessTarget) {
+    const [owner, name] = freshnessTarget.repo.split("/").map(value => JSON.stringify(value));
+    const { path, release } = freshnessTarget.freshness;
+    fields.push(`catalogFreshness: repository(owner: ${owner}, name: ${name}) {
+      defaultBranchRef { target { ... on Commit { history(first: 1, path: ${JSON.stringify(path)}) {
+        nodes { committedDate }
+      } } } }
+      release(tagName: ${JSON.stringify(release)}) {
+        releaseAssets(first: 50) { nodes { updatedAt } pageInfo { hasNextPage } }
+      }
+    }`);
+  }
   const response = await json(GRAPHQL, env, {
     method: "POST",
     body: JSON.stringify({ query: `query { ${fields.join(" ")} }` }),
@@ -179,7 +196,15 @@ async function batchReleases(repos, heads, env) {
         url: asset.downloadUrl, tag: release.tagName, time: asset.createdAt || release.publishedAt,
       })));
   });
-  return out;
+  const catalog = response.data.catalogFreshness;
+  const attachment = catalog?.release?.releaseAssets;
+  const freshness = catalog && Object.hasOwn(catalog, "defaultBranchRef") &&
+    (catalog.release === null || attachment?.pageInfo?.hasNextPage === false) &&
+    !errors.some(error => error.path[0] === "catalogFreshness")
+    ? [catalog.defaultBranchRef?.target?.history?.nodes?.[0]?.committedDate,
+       ...(attachment?.nodes || []).map(asset => asset.updatedAt)].map(parseTime).filter(Boolean)
+    : null;
+  return { releases: out, freshness };
 }
 
 const normalizedUrl = (url) => {
@@ -212,7 +237,7 @@ async function externalCandidates(catalog, env) {
   }
   const official = [...OFFICIAL_APPS].filter(([, app]) => catalog.has(app.origin));
   if (official.length) {
-    const feed = await optional(ALTSTORE_FEED, env);
+    const feed = await optional(ALTSTORE_FEED_CDN, env);
     for (const [bundleIdentifier, { origin, asset }] of official) {
       const app = feed?.apps?.find(entry => entry.bundleIdentifier === bundleIdentifier);
       if (!app) continue;
@@ -235,7 +260,7 @@ async function externalCandidates(catalog, env) {
           .sort((a, b) => (BigInt(a[3] || 0) < BigInt(b[3] || 0) ? 1 : -1));
         if (urls.length) {
           const url = urls[0][1];
-          const validator = await probe(url);
+          const validator = await probe(url, env);
           out[AVPLAY] = [{ key: validator ? `${url}|${validator}` : url, url }];
         }
       }
@@ -265,8 +290,12 @@ async function catalogSignature(target, env, previous) {
   }
   const repos = [...known.keys()].filter(key => !key.startsWith("https://"));
   const upstream = await externalCandidates(known, env);
+  let freshness = null;
   for (let index = 0; index < repos.length; index += BATCH) {
-    Object.assign(upstream, await batchReleases(repos.slice(index, index + BATCH), heads, env));
+    const result = await batchReleases(repos.slice(index, index + BATCH), heads, env,
+      index === 0 && previous && target.freshness ? target : null);
+    Object.assign(upstream, result.releases);
+    if (index === 0) freshness = result.freshness;
   }
   const state = Object.fromEntries([...known.keys()].map(origin => [origin, previous?.[origin]]));
   const pending = [];
@@ -312,18 +341,18 @@ async function catalogSignature(target, env, previous) {
     // Keep a bounded union so a temporarily absent asset cannot trigger again on reappearance.
     state[origin] = [...new Set([...moves, ...candidates.keys(), ...seen])].slice(0, 768);
   }
-  return { state, pending: [...new Set(pending)] };
+  return { state, pending: [...new Set(pending)], freshness };
 }
 
-function urlsFrom(target, text) {
+function urlsFrom(text) {
   // Extensionless feeds (cloudflare/ips-v4, telegram CIDR) matter as much as the
   // .txt/.json ones, so keep any https URL and only bound the count.
   const urls = [...new Set(text.match(/https:\/\/[^"'\s\\]+/g) || [])];
   return urls.slice(0, 12);
 }
 
-async function probe(url) {
-  SUBREQUESTS += 1;
+async function probe(url, env) {
+  if (env.requests) env.requests.count += 1;
   const response = await fetch(url, {
     method: "HEAD",
     headers: { "user-agent": "altstore-upstream-watch", "accept-encoding": "identity" },
@@ -337,10 +366,10 @@ async function probe(url) {
 
 async function probeSignature(target, env) {
   const listing = await get(target.listing, env).then((response) => response.text());
-  const urls = urlsFrom(target, listing);
+  const urls = urlsFrom(listing);
   const state = await mapLimit(urls, CONCURRENCY, async (url) => {
     try {
-      return await probe(url);
+      return await probe(url, env);
     } catch (error) {
       return null;
     }
@@ -349,7 +378,7 @@ async function probeSignature(target, env) {
   return { state, pending, urls };
 }
 
-function diffProbe(target, previous, current, urls) {
+function diffProbe(previous, current, urls) {
   if (!previous) return [];
   return urls.filter((url) => current[url] && previous[url] && current[url] !== previous[url]);
 }
@@ -384,9 +413,9 @@ export function runState(runs) {
 // How long the published source has gone without moving. Two signals, newest wins:
 // the workflow's last successful run (it re-reads upstream every time) and the published
 // apps.json itself (last commit on that path, plus the Release attachment upload time).
-export async function staleness(target, env, lastSuccess) {
-  const stamps = [lastSuccess].filter(Boolean);
-  if (target.freshness) {
+export async function staleness(target, env, lastSuccess, freshness = null) {
+  const stamps = [lastSuccess, ...(freshness || [])].filter(Boolean);
+  if (target.freshness && freshness === null) {
     const commits = await optional(
       `${GITHUB}/repos/${target.repo}/commits?path=${encodeURIComponent(target.freshness.path)}&per_page=1`, env);
     const modified = parseTime(commits?.[0]?.commit?.committer?.date);
@@ -425,14 +454,16 @@ export async function checkTarget(target, env, log = console) {
 
   let current;
   let pending;
+  let freshness = null;
   if (target.kind === "catalog") {
     const result = await catalogSignature(target, env, previous);
     current = result.state;
     pending = result.pending;
+    freshness = result.freshness;
   } else {
     const result = await probeSignature(target, env);
     current = result.state;
-    pending = diffProbe(target, previous, current, result.urls);
+    pending = diffProbe(previous, current, result.urls);
   }
 
   const runs = await workflowRuns(target, env);
@@ -476,7 +507,7 @@ export async function checkTarget(target, env, log = console) {
     return { target: target.id, dispatched: false, pending: [] };
   }
 
-  const age = await staleness(target, env, health.lastSuccess);
+  const age = await staleness(target, env, health.lastSuccess, freshness);
   const streak = nudge?.streak || 0;
   const interval = BACKOFF_MINUTES[Math.min(streak, BACKOFF_MINUTES.length - 1)];
   const sinceNudge = minutesSince(parseTime(nudge?.at));
@@ -500,12 +531,13 @@ export async function checkTarget(target, env, log = console) {
 export async function check(env, log = console) {
   const results = [];
   for (const target of TARGETS) {
-    const before = SUBREQUESTS;
+    const requests = { count: 0 };
+    const context = { STATE: env.STATE, GITHUB_TOKEN: env.GITHUB_TOKEN, requests };
     try {
-      const result = await checkTarget(target, env, log);
-      results.push({ ...result, subrequests: SUBREQUESTS - before });
+      const result = await checkTarget(target, context, log);
+      results.push({ ...result, subrequests: requests.count });
     } catch (error) {
-      results.push({ target: target.id, error: error.message, subrequests: SUBREQUESTS - before });
+      results.push({ target: target.id, error: error.message, subrequests: requests.count });
     }
   }
   return { total: results.reduce((total, result) => total + result.subrequests, 0), results };

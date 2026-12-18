@@ -1,14 +1,9 @@
 #!/usr/bin/env python3
-"""按 apps.json 刷新 README 的应用清单，并把本轮变化写入 docs/Changelog.md。
-
-设计要点：
-  * README 里的表格由 apps.json 生成，避免「说 20 个应用其实有 26 个」这种漂移；
-  * Changelog 只在确实有变化时追加（与 git HEAD 的 apps.json 对比），
-    没有变化就完全不写文件，避免产生空提交。
-"""
+"""从订阅生成分类目录、应用版本说明及每月更新记录。"""
 from __future__ import annotations
 
 import argparse
+from hashlib import sha256
 import json
 import re
 import subprocess
@@ -16,18 +11,23 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from build_source import APPS as CONFIGS, release_tag_matches
+from split_sources import GROUPS, source_group
+
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
-CHANGELOG = ROOT / "docs" / "Changelog.md"
-NIGHTLY = ROOT / "docs" / "nightly.md"
+CATALOG = ROOT / "docs" / "apps"
+HISTORY = ROOT / "docs" / "history"
+CHANGELOG = HISTORY / "README.md"
 RELEASES = ROOT / "cache" / "releases.json"
 APPS = ROOT / "apps.json"
 
 BEGIN = "<!-- apps:begin -->"
 END = "<!-- apps:end -->"
 LOG_BEGIN = "<!-- changelog:begin -->"
-NIGHTLY_BEGIN = "<!-- nightly:begin -->"
-NIGHTLY_END = "<!-- nightly:end -->"
+LOG_END = "<!-- changelog:end -->"
+HISTORY_BEGIN = "<!-- history:begin -->"
+HISTORY_END = "<!-- history:end -->"
 
 REPO_RE = re.compile(r"https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
 
@@ -60,13 +60,6 @@ def stable(app: dict) -> dict | None:
     return versions[0] if versions else None
 
 
-def beta(app: dict) -> dict | None:
-    for channel in app.get("releaseChannels") or []:
-        if channel.get("track") != "stable" and channel.get("releases"):
-            return channel["releases"][0]
-    return None
-
-
 def upstream(app: dict) -> str:
     source = (stable(app) or {}).get('source')
     if source == 'https://apps.altstore.io/':
@@ -75,46 +68,62 @@ def upstream(app: dict) -> str:
         return '[javrocket.top](https://javrocket.top)'
     if source == 'https://yu9191.pages.dev/altsource.json':
         return '[One](https://yu9191.pages.dev/)'
-    match = REPO_RE.search(app.get("localizedDescription") or "")
+    match = REPO_RE.match(source or "") or REPO_RE.match((stable(app) or {}).get("downloadURL") or "")
     if not match:
-        match = REPO_RE.search((stable(app) or {}).get("downloadURL") or "")
+        match = REPO_RE.search(app.get("localizedDescription") or "")
     if not match:
         return "—"
     owner, name = match.group(0).rstrip("/").rsplit("/", 2)[-2:]
     return "[%s/%s](%s)" % (owner, name, match.group(0))
 
 
-def cell(value: str) -> str:
-    return value.replace("|", "\\|")
+def anchor(app: dict) -> str:
+    bundle = re.sub(r"[^a-z0-9.-]+", "-", app["bundleIdentifier"].lower())
+    return f"app-{bundle}"
 
 
-def render_table(apps: list[dict]) -> str:
-    rows = [
-        "| 应用 | Bundle ID | 默认版本 | 最低系统 | 发行状态 | 上游 |",
-        "|---|---|---|---|---|---|",
-    ]
-    for app in sorted(apps, key=lambda a: a["name"].lower()):
-        cur = stable(app) or {}
-        status = "下载失效" if app.get("downloadUnavailable") else ("预发布" if cur.get("prerelease") else "正式")
-        rows.append(
-            "| %s | `%s` | %s | iOS %s+ | %s | %s |"
-            % (
-                cell(app["name"]),
-                app["bundleIdentifier"],
-                cur.get("version", "—"),
-                cur.get("minOSVersion", "?"),
-                status,
-                upstream(app),
-            )
-        )
-    return "\n".join(rows)
+def label(app: dict) -> str:
+    return re.sub(r"([\\\[\]*_`])", r"\\\1", app["name"])
+
+
+def app_link(app: dict, page: str = "") -> str:
+    return f"[{label(app)}]({page}#{anchor(app)})"
+
+
+def render_apps(apps: list[dict], previews: dict) -> str:
+    lines = [" · ".join(app_link(app) for app in apps), ""]
+    for app in apps:
+        bundle = app["bundleIdentifier"]
+        lines.extend([f'<a name="{anchor(app)}"></a>', f"### {label(app)}", "",
+                      f"`{bundle}` · {upstream(app)}", ""])
+        if app.get("downloadUnavailable"):
+            lines.extend([f"**下载失效**。{app['downloadUnavailable']}", ""])
+        for index, version in enumerate(app["versions"]):
+            kind = "默认" if index == 0 else "兼容"
+            state = " · 预发布" if version.get("prerelease") else ""
+            entry = version.get("source")
+            release = f" · [发行记录]({entry})" if entry else ""
+            lines.append(f"- {kind} `{version['version']}`（构建 `{version['buildVersion']}`）"
+                         f" · iOS {version['minOSVersion']}+{state}{release}")
+        if preview := previews.get(bundle):
+            lines.append(f"- 最近匹配的预发布资产标签 `{preview}`")
+        lines.extend(["", "[回到本分类](#应用)", ""])
+    return "\n".join(lines).rstrip()
 
 
 def replace_block(text: str, begin: str, end: str, body: str) -> str:
     pattern = re.compile(re.escape(begin) + r".*?" + re.escape(end), re.S)
     if not pattern.search(text):
-        raise SystemExit("README 缺少标记块：%s / %s" % (begin, end))
-    return pattern.sub(begin + "\n" + body + "\n" + end, text, count=1)
+        raise SystemExit("文档缺少标记块：%s / %s" % (begin, end))
+    return pattern.sub(lambda _: begin + "\n" + body + "\n" + end, text, count=1)
+
+
+def write_changed(path: Path, text: str) -> bool:
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    return True
 
 
 def diff_lines(prev: list[dict], cur: list[dict]) -> list[str]:
@@ -145,6 +154,8 @@ def diff_lines(prev: list[dict], cur: list[dict]) -> list[str]:
             lines.append("- **%s** 原官方下载失效，保留发行记录" % app["name"])
         if old.get("name") != app.get("name"):
             lines.append("- **%s** 更名为 **%s**" % (old["name"], app["name"]))
+        if compatible_packages(old) != compatible_packages(app):
+            lines.append("- **%s** 更新低系统兼容包" % app["name"])
 
     for bundle, app in before.items():
         if bundle not in after:
@@ -153,93 +164,94 @@ def diff_lines(prev: list[dict], cur: list[dict]) -> list[str]:
     return lines
 
 
-def append_changelog(lines: list[str], stamp: str) -> bool:
+def compatible_packages(app: dict) -> list[tuple]:
+    return [tuple(version.get(key) for key in ("downloadURL", "version", "buildVersion",
+                                              "minOSVersion", "size", "assetDigest"))
+            for version in app.get("versions", [])[1:]]
+
+
+def append_changelog(lines: list[str], stamp: str, identity: str) -> bool:
     if not lines:
         return False
-    CHANGELOG.parent.mkdir(parents=True, exist_ok=True)
-    header = (
-        "# 更新记录\n\n"
-        "由自动化维护：每轮检测到上游版本变化时追加，最新的在最上面；"
-        "没有变化时不写。更早的历史见 git 提交记录。\n\n"
-    )
-    if CHANGELOG.exists():
-        text = CHANGELOG.read_text(encoding="utf-8")
-    else:
-        text = header + LOG_BEGIN + "\n\n<!-- changelog:end -->\n"
-    if LOG_BEGIN not in text:
-        raise SystemExit("Changelog 缺少标记：%s" % LOG_BEGIN)
-    entry = "## %s\n\n%s\n\n" % (stamp, "\n".join(lines))
-    text = text.replace(LOG_BEGIN + "\n", LOG_BEGIN + "\n\n" + entry, 1)
-    CHANGELOG.write_text(text, encoding="utf-8")
-    return True
+    marker = f"<!-- catalog-change:{identity} -->"
+    paths = list(HISTORY.glob("????-??.md"))
+    known = any(marker in path.read_text(encoding="utf-8") for path in paths)
+    month = stamp[:7]
+    path = HISTORY / f"{month}.md"
+    text = (path.read_text(encoding="utf-8") if path.exists() else
+            f"# {month} 更新记录\n\n[更新记录索引](README.md) · [首页](../../README.md)\n\n{LOG_BEGIN}\n\n{LOG_END}\n")
+    if not known:
+        if LOG_BEGIN not in text or LOG_END not in text:
+            raise SystemExit(f"更新记录缺少标记块：{path}")
+        entry = f"\n{marker}\n## {stamp}\n\n" + "\n".join(lines) + "\n"
+        write_changed(path, text.replace(LOG_BEGIN + "\n", LOG_BEGIN + "\n" + entry, 1))
+    paths = sorted(HISTORY.glob("????-??.md"), reverse=True)
+    index = CHANGELOG.read_text(encoding="utf-8")
+    write_changed(CHANGELOG, replace_block(index, HISTORY_BEGIN, HISTORY_END,
+                                          "\n".join(f"- [{p.stem}]({p.name})" for p in paths)))
+    return not known
 
 
-def app_configs() -> list[dict]:
-    """读取应用和发行资产配置。"""
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    import build_source
-
-    return build_source.APPS
-
-
-def repo_of(app: dict, configs: list[dict]) -> str | None:
-    desc = app.get("localizedDescription") or ""
-    for cfg in configs:
-        if cfg["repo"] in desc:
-            return cfg["repo"]
-    return None
-
-
-def render_nightly_table(apps: list[dict], releases: dict, configs: list[dict]) -> str:
-    from build_source import release_tag_matches
-
-    rows = ["| 应用 | 默认版本（构建） | 最近含匹配 IPA 的预发布标签 | 状态 |", "|---|---|---|---|"]
+def preview_tags(apps: list[dict], releases: dict, configs: list[dict]) -> dict:
     by_repo = {repo.casefold(): records for repo, records in releases.items()}
     by_bundle = {cfg["bundleIdentifier"].casefold(): cfg for cfg in configs if cfg.get("bundleIdentifier")}
-    for app in sorted(apps, key=lambda a: a["name"].lower()):
-        cfg = by_bundle.get(app.get("bundleIdentifier", "").casefold())
-        if cfg is None:
-            cfg = next((c for c in configs if not c.get("bundleIdentifier")
-                        and app["name"] in (c.get("name"), c.get("previousName"))), {})
-        current = stable(app) or {}
-        pres = [r for r in by_repo.get(cfg.get("repo", "").casefold(), [])
+    by_name = {name: cfg for cfg in configs if not cfg.get("bundleIdentifier")
+               for name in (cfg.get("name"), cfg.get("previousName")) if name}
+    result = {}
+    for app in apps:
+        bundle = app["bundleIdentifier"]
+        cfg = by_bundle.get(bundle.casefold()) or by_name.get(app["name"], {})
+        tags = [r for r in by_repo.get(cfg.get("repo", "").casefold(), [])
                 if (r.get("pre") or r.get("tag") in cfg.get("prereleaseTags", ())) and not r.get("draft")
                 and release_tag_matches(cfg, r.get("tag", ""))
                 and any(cfg["asset"](asset["name"]) for asset in r.get("ipas", []))]
-        newest = max(pres, key=lambda r: max([r.get("published_at") or ""] +
-                     [a.get("updated_at") or "" for a in r["ipas"]]), default={})
-        status = "下载失效" if app.get("downloadUnavailable") else ("默认预发布" if current.get("prerelease") else "默认正式版")
-        rows.append("| %s | %s (%s) | %s | %s |" % (cell(app["name"]), current.get("version", "—"),
-                    current.get("buildVersion", "—"), cell(newest.get("tag", "—")), status))
-    return chr(10).join(rows)
+        if tags:
+            newest = max(tags, key=lambda r: max([r.get("published_at") or ""] +
+                         [a.get("updated_at") or "" for a in r["ipas"] if cfg["asset"](a["name"])]))
+            result[bundle] = newest["tag"]
+    return result
 
 
-def refresh_nightly(apps: list[dict]) -> int:
+def refresh_catalog(apps: list[dict]) -> None:
     releases = json.loads(RELEASES.read_text(encoding="utf-8")) if RELEASES.exists() else {}
-    text = NIGHTLY.read_text(encoding="utf-8")
-    table = render_nightly_table(apps, releases, app_configs())
-    NIGHTLY.write_text(replace_block(text, NIGHTLY_BEGIN, NIGHTLY_END, table), encoding="utf-8")
-    return len(table.splitlines()) - 2
+    previews = preview_tags(apps, releases, CONFIGS)
+    grouped = {key: [] for key in GROUPS}
+    for app in sorted(apps, key=lambda item: item["name"].casefold()):
+        grouped[source_group(app)].append(app)
+    index = ["# 应用索引", "", "[首页](../../README.md) · [选版与预发布](../usage/versions.md)", "",
+             "用页面查找定位应用，点名称查看版本、最低系统、兼容包和上游。", ""]
+    for key, (title, summary) in GROUPS.items():
+        group = grouped[key]
+        filename = f"{key}.md"
+        index.extend([f"## [{title}]({filename})（{len(group)} 项）", "",
+                      " · ".join(app_link(app, filename) for app in group), ""])
+        page = (f"# {title}\n\n[应用索引](README.md) · [订阅入口](../../README.md#添加订阅)\n\n"
+                f"{summary}，共 {len(group)} 项。\n\n## 应用\n\n{render_apps(group, previews)}\n")
+        write_changed(CATALOG / filename, page)
+    write_changed(CATALOG / "README.md", "\n".join(index))
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--date", default=None, help="记录用时间（默认取当前 UTC+8）")
-    parser.add_argument("--no-changelog", action="store_true", help="只刷新 README 表格")
+    parser.add_argument("--no-changelog", action="store_true", help="只刷新应用目录")
     args = parser.parse_args(argv)
+    if args.date and not re.fullmatch(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2} \(UTC\+8\)", args.date):
+        parser.error("--date 需要 YYYY-MM-DD HH:MM (UTC+8) 格式")
 
     apps = load(APPS)
     readme = README.read_text(encoding="utf-8")
-    readme = replace_block(readme, BEGIN, END, render_table(apps))
-    readme = re.sub(r"收录 \d+ 个 iOS 应用", "收录 %d 个 iOS 应用" % len(apps), readme, count=1)
-    README.write_text(readme, encoding="utf-8")
-    print("README 应用清单已更新（%d 个应用）" % len(apps))
-    print("docs/nightly.md 预发布复核已更新（%d 个应用）" % refresh_nightly(apps))
+    write_changed(README, replace_block(readme, BEGIN, END,
+                                       f"[按名称查找全部 {len(apps)} 个应用](docs/apps/README.md)"))
+    refresh_catalog(apps)
+    print(f"应用目录已刷新（{len(apps)} 项）")
 
     if args.no_changelog:
         return 0
     stamp = args.date or datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M (UTC+8)")
-    lines = diff_lines(head_apps(), apps)
-    if append_changelog(lines, stamp):
+    previous = head_apps()
+    lines = diff_lines(previous, apps)
+    identity = sha256(json.dumps([previous, apps], sort_keys=True).encode()).hexdigest() if lines else ""
+    if append_changelog(lines, stamp, identity):
         print("Changelog 已追加 %d 条变化" % len(lines))
     else:
         print("无版本变化，Changelog 未改动")

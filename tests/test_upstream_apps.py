@@ -154,10 +154,13 @@ class UpstreamAppsTests(unittest.TestCase):
         self.assertEqual([r['tag_name'] for r, _ in builder.collect(records, stable)], tags[:1])
         self.assertEqual([r['tag_name'] for r, _ in builder.collect(records, preview)], tags[2:])
         cached = [{'tag': tag, 'pre': tag != 'v1.2.3', 'ipas': [asset]} for tag in tags]
-        table = render_docs.render_nightly_table([stable, preview], {'owner/repo': cached}, [stable, preview])
-        self.assertIn('| Unbound | — (—) | — |', table)
-        self.assertIn('| Unbound TestFlight | — (—) | loader-latest |', table)
-        self.assertNotIn('v1.2.3-test', table)
+        previews = render_docs.preview_tags([stable, preview], {'owner/repo': cached}, [stable, preview])
+        self.assertEqual(previews, {'test.preview': 'loader-latest'})
+
+    def test_ipadn_follows_the_lite_package_when_both_have_the_same_bundle(self):
+        cfg = next(c for c in builder.APPS if c['name'] == 'iPadn')
+        self.assertTrue(cfg['asset']('iPadn-2.3.5-lite-unsigned.ipa'))
+        self.assertFalse(cfg['asset']('iPadn-2.3.5-unsigned.ipa'))
 
     def test_scenebox_ios_selector_ignores_tvos(self):
         cfg = next(c for c in builder.APPS if c["repo"] == "donbytyqi/scenebox")

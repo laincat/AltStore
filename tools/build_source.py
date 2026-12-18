@@ -12,6 +12,7 @@ SideStore 使用 stable 轨道作为默认安装入口，AltStore Classic 从扁
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from contextvars import ContextVar
 import hashlib
 import json
 import os
@@ -472,7 +473,7 @@ BASE_APPS = [
         "subtitle": "成人内容聚合客户端（18+）",
         "category": "entertainment",
         "tintColor": "#C96442",
-        "icon": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+        "icon": "clients/apple/App/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
         "description": (
             "本子、里番、JAV、写真、视频、小说与游戏的聚合客户端，跨站检索，阅读、观看与收藏统一管理。"
             "仅限成年人在当地法律允许的范围内使用；内容来自第三方站点，本应用不托管原站内容。"
@@ -554,7 +555,7 @@ BASE_APPS = [
         "subtitle": "PlayStation 2 模拟器（每日构建）",
         "category": "games",
         "tintColor": "#D95F59",
-        "icon": "platforms/ios/app/src/main/assets/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+        "icon": "platforms/ios/assets/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
         "description": (
             "PlayStation 2 模拟器的 iOS 每日构建版。上游仅发布预览构建，版本可能变化或不稳定；"
             "未签名安装包来自上游 GitHub Release。\n\n"
@@ -657,7 +658,7 @@ class SafeRedirect(urllib.request.HTTPRedirectHandler):
             raise InvalidIPA("Unexpected redirect for official Delta IPA")
         redirected = super().redirect_request(req, fp, code, msg, headers, newurl)
         if redirected is not None:
-            for key in ("Authorization", "Cookie", "Proxy-authorization"):
+            for key in ("Authorization", "Cookie", "Proxy-authorization", "If-none-match"):
                 redirected.remove_header(key)
         return redirected
 
@@ -674,8 +675,10 @@ def read_bounded(response, limit):
     return data
 
 
-def fetch(url, start=None, end=None, timeout=60):
+def fetch(url, start=None, end=None, timeout=60, *, if_none_match=None):
     headers = dict(UA, **{"Accept-Encoding": "identity"})
+    if if_none_match:
+        headers["If-None-Match"] = if_none_match
     limit = MAX_RESPONSE
     if start is not None:
         if not (0 <= start <= end < MAX_IPA and end - start + 1 <= MAX_RESPONSE):
@@ -958,25 +961,50 @@ def icon_url_ok(url, tries=2):
 
 # ---------- 缓存 ----------
 CACHE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cache")
+CACHE_LOCK = threading.Lock()
+CACHE_SNAPSHOTS = {}
+RELEASE_UPDATES = ContextVar("release_cache_updates", default=None)
+
+
+def cache_identity(stat):
+    return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns
 
 
 def _load(name, default):
-    p = os.path.join(CACHE_DIR, name)
-    if os.path.exists(p):
+    path = os.path.abspath(os.path.join(CACHE_DIR, name))
+    with CACHE_LOCK:
         try:
-            with open(p, encoding="utf-8") as stream:
-                return json.load(stream)
-        except Exception:  # noqa: BLE001
+            identity = cache_identity(os.stat(path))
+            snapshot = CACHE_SNAPSHOTS.get(name)
+            if snapshot is None or snapshot[:2] != (path, identity):
+                with open(path, encoding="utf-8") as stream:
+                    data = json.load(stream)
+                    identity = cache_identity(os.fstat(stream.fileno()))
+                if not isinstance(data, dict):
+                    return default
+                snapshot = CACHE_SNAPSHOTS[name] = (path, identity, data)
+            # Writers replace whole entries. Keep key updates private until _save().
+            return snapshot[2].copy()
+        except (OSError, ValueError):
             return default
-    return default
 
 
 def _save(name, data):
     os.makedirs(CACHE_DIR, exist_ok=True)
-    path = os.path.join(CACHE_DIR, name)
-    with open(path + ".tmp", "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-    os.replace(path + ".tmp", path)
+    path = os.path.abspath(os.path.join(CACHE_DIR, name))
+    with CACHE_LOCK:
+        temporary = None
+        try:
+            with tempfile.NamedTemporaryFile(mode="w", dir=CACHE_DIR, encoding="utf-8", delete=False) as stream:
+                temporary = stream.name
+                stream.write(json.dumps(data, ensure_ascii=False, indent=2))
+                stream.flush()
+                identity = cache_identity(os.fstat(stream.fileno()))
+            os.replace(temporary, path)
+            CACHE_SNAPSHOTS[name] = (path, identity, data.copy())
+        finally:
+            if temporary is not None and os.path.exists(temporary):
+                os.unlink(temporary)
 
 
 def normalize_cached(r):
@@ -1017,7 +1045,49 @@ def avplay_releases(homepage):
              'assets': [asset]}]
 
 
-def one_releases(cfg, failures=None):
+def strong_etag(value):
+    return isinstance(value, str) and re.fullmatch(r'"[\x21\x23-\x7e]+"', value) is not None
+
+
+def verify_one_ipa(url, version, bundle, reprobe):
+    # Revalidate a previously hashed archive without trusting the feed alone.
+    size, digest = version['size'], version['sha256']
+    if (type(size) is not int or not 0 < size <= MAX_RESPONSE or not isinstance(digest, str)
+            or not re.fullmatch(r'[a-f0-9]{64}', digest)):
+        raise InvalidIPA('Invalid published One checksum or size')
+    identity = {'size': size, 'digest': digest, 'bundleIdentifier': bundle,
+                'version': version['version'], 'buildVersion': version['buildVersion']}
+    cache = _load('probes.json', {})
+    cached = cache.get(url, {})
+    validator = cached.get('etag')
+    if not reprobe and cached.get('externalIdentity') == identity and strong_etag(validator):
+        try:
+            ipa, headers = fetch(url, if_none_match=validator)
+        except urllib.error.HTTPError as exc:
+            if exc.code != 304:
+                raise
+            with exc:
+                if exc.headers.get('ETag') == validator:
+                    return {key: value for key, value in cached.items() if key not in ('etag', 'externalIdentity')}
+            ipa, headers = fetch(url)
+    else:
+        ipa, headers = fetch(url)
+    if len(ipa) != size or hashlib.sha256(ipa).hexdigest() != digest:
+        raise InvalidIPA('One IPA does not match the published checksum or size')
+    info = probe_ipa_metadata(size, lambda start, end: ipa[start:end + 1])
+    if (info['bundleIdentifier'], info['version'], info['buildVersion']) != (
+            bundle, version['version'], version['buildVersion']):
+        raise InvalidIPA('One IPA metadata does not match the published version')
+    validator = headers.get('ETag')
+    if strong_etag(validator):
+        observed = dict(info, externalIdentity=identity, etag=validator)
+        if cached != observed:
+            cache[url] = observed
+            _save('probes.json', cache)
+    return info
+
+
+def one_releases(cfg, failures=None, *, reprobe=False):
     source_url = cfg['altSourceURL']
     origin = source_url.rsplit('/', 1)[0]
     source = json.loads(fetch(source_url)[0])
@@ -1034,14 +1104,7 @@ def one_releases(cfg, failures=None):
         if version['downloadURL'] != url:
             raise ValueError('One download must use the versioned first-party URL')
         try:
-            ipa = fetch(url)[0]
-            size = len(ipa)
-            if size != version['size'] or hashlib.sha256(ipa).hexdigest() != version['sha256']:
-                raise InvalidIPA('One IPA does not match the published checksum or size')
-            info = probe_ipa_metadata(size, lambda start, end: ipa[start:end + 1])
-            if (info['bundleIdentifier'], info['version'], info['buildVersion']) != (
-                    cfg['bundleIdentifier'], release, build):
-                raise InvalidIPA('One IPA metadata does not match the published version')
+            info = verify_one_ipa(url, version, cfg['bundleIdentifier'], reprobe)
         except Exception as exc:  # noqa: BLE001
             if failures is None:
                 raise
@@ -1050,7 +1113,7 @@ def one_releases(cfg, failures=None):
             continue
         releases.append({'tag_name': f'v{tag}', 'published_at': version['date'],
                          'body': version.get('localizedDescription'), 'source': source_url,
-                         'assets': [{'name': name, 'browser_download_url': url, 'size': size,
+                         'assets': [{'name': name, 'browser_download_url': url, 'size': info['size'],
                                      'verifiedMetadata': info, 'digest': 'sha256:' + version['sha256']}]})
     return releases
 
@@ -1087,14 +1150,15 @@ def verify_catalog_ipa(url, expected_size, digest, reprobe, *, max_size=128 * 10
     return metadata
 
 
-def altstore_releases(cfg, per_app, reprobe, failures=None):
+def altstore_releases(cfg, per_app, reprobe, failures=None, *, feed=None):
     source = cfg["altSourceURL"]
     asset_path = cfg.get("altStoreAssetPath", "altstore")
     if asset_path not in ("altstore", "delta"):
         raise ValueError(f"Unsupported AltStore asset path: {asset_path!r}")
     is_delta = asset_path == "delta"
-    data = json.loads(fetch(source)[0])
-    app, = (a for a in data["apps"] if a.get("bundleIdentifier") == cfg["bundleIdentifier"])
+    if feed is None:
+        feed = json.loads(fetch(source)[0])
+    app, = (a for a in feed["apps"] if a.get("bundleIdentifier") == cfg["bundleIdentifier"])
     releases = []
     floor = None
     for version in sorted(app["versions"], key=lambda v: version_key(v.get("version")) or (), reverse=True):
@@ -1143,6 +1207,7 @@ def altstore_releases(cfg, per_app, reprobe, failures=None):
 
 def get_releases(repo, refresh=False):
     cache = _load("releases.json", {})
+    updates = RELEASE_UPDATES.get()
     repo_key = repo.casefold()
     cache_key = next((key for key in cache if key.casefold() == repo_key), repo)
     configs = [cfg for cfg in APPS if cfg["repo"].casefold() == repo_key]
@@ -1167,7 +1232,7 @@ def get_releases(repo, refresh=False):
     if cached and len(rels) == original_count:
         return rels
     notes_config = configs[0] if configs and all("releaseNotes" in cfg for cfg in configs) else {}
-    cache[cache_key] = [{
+    records = [{
         "tag": x["tag_name"], "name": x.get("name"), "pre": x.get("prerelease"),
         "draft": x.get("draft"), "date": (x.get("published_at") or "")[:10],
         "published_at": x.get("published_at"),
@@ -1177,7 +1242,12 @@ def get_releases(repo, refresh=False):
                   **{k: a.get(k) for k in ("id", "created_at", "updated_at", "digest", "state")}} for a in x.get("assets", [])
                  if a["name"].lower().endswith(".ipa")],
     } for x in rels]
-    _save("releases.json", cache)
+    if records != cache.get(cache_key):
+        if updates is None:
+            cache[cache_key] = records
+            _save("releases.json", cache)
+        else:
+            updates[cache_key] = records
     return rels
 
 
@@ -1613,6 +1683,20 @@ def restore_previous(previous, current, failed, bundle_id, cfg=None):
     return restored
 
 def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
+    updates = {}
+    token = RELEASE_UPDATES.set(updates)
+    try:
+        result = build_catalog(per_app, refresh, reprobe, prev_path)
+        if updates:
+            cache = _load("releases.json", {})
+            cache.update(updates)
+            _save("releases.json", cache)
+        return result
+    finally:
+        RELEASE_UPDATES.reset(token)
+
+
+def build_catalog(per_app, refresh, reprobe, prev_path):
     apps, carried = [], []
     prev = load_previous(prev_path) if prev_path else {}
     claimed_bundles = {}
@@ -1625,6 +1709,7 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
     refresh_repos = {cfg["repo"].casefold() for cfg, previous in zip(APPS, histories)
                      if previous.get("downloadUnavailable") or cfg.get("downloadUnavailable")}
     release_lists = {}
+    official_feeds = {}
 
     def discover(repo):
         key = repo.casefold()
@@ -1648,16 +1733,19 @@ def build(per_app=1, refresh=False, reprobe=False, prev_path=None):
         known_unavailable = previous.get("downloadUnavailable") or cfg.get("downloadUnavailable")
         official_failures = {}
         try:
-            if cfg.get("altSourceURL") == "https://apps.altstore.io/":
+            if (official_url := cfg.get("altSourceURL")) == "https://apps.altstore.io/":
                 try:
-                    rels = altstore_releases(cfg, per_app, reprobe, official_failures)
+                    if official_url not in official_feeds:
+                        official_feeds[official_url] = json.loads(fetch(official_url)[0])
+                    rels = altstore_releases(cfg, per_app, reprobe, official_failures,
+                                             feed=official_feeds[official_url])
                 except Exception as exc:  # noqa: BLE001
                     print(f"   ! AltStore 官方订阅暂不可读：{exc!r}", file=sys.stderr)
                     rels = []
                 if not rels:
                     rels = discover(repo)
             elif cfg.get('altSourceURL'):
-                rels = one_releases(cfg, official_failures)
+                rels = one_releases(cfg, official_failures, reprobe=reprobe)
             elif cfg.get('homepage'):
                 rels = avplay_releases(cfg['homepage'])
             else:

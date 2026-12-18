@@ -1,135 +1,110 @@
-"""render_docs 的离线测试：只查文本处理，不联网。"""
-import sys
-import unittest
+"""Offline checks for generated app navigation and update history."""
 from pathlib import Path
+import re
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / 'tools'))
 
-import render_docs  # noqa: E402
+import render_docs
+from split_sources import GROUPS, source_group
 
 
-def app(name, bundle, version, min_os="15.0", repo="laincat/Rules", beta=None):
-    channels = [{
-        "track": "stable",
-        "releases": [{"version": version, "minOSVersion": min_os}],
-    }]
-    if beta:
-        channels.append({"track": "nightly", "releases": [{"version": beta}]})
+def app(name, bundle, version, min_os='15.0', repo='laincat/Rules'):
+    release = {'version': version, 'buildVersion': '1', 'minOSVersion': min_os}
     return {
-        "name": name,
-        "bundleIdentifier": bundle,
-        "localizedDescription": "说明。项目主页：https://github.com/%s" % repo,
-        "releaseChannels": channels,
-        "versions": [{"version": version}],
+        'name': name,
+        'bundleIdentifier': bundle,
+        'localizedDescription': f'项目主页：https://github.com/{repo}',
+        'releaseChannels': [{'track': 'stable', 'releases': [release]}],
+        'versions': [release],
     }
 
 
-class RenderTableTests(unittest.TestCase):
-    def test_table_has_one_row_per_app_and_columns(self):
-        apps = [app("B", "b.b", "1.0"), app("A", "a.a", "2.0", "16.0", beta="2.1")]
-        lines = render_docs.render_table(apps).splitlines()
-        self.assertEqual(len(lines), 2 + 2)
-        self.assertTrue(lines[0].startswith("| 应用 | Bundle ID |"))
-        self.assertIn("| A | `a.a` | 2.0 | iOS 16.0+ | 正式 |".replace("`", chr(96)), lines[2])
-        self.assertEqual(lines[2].split("|")[1].strip(), "A")
+class CatalogTests(unittest.TestCase):
+    def test_app_link_uses_bundle_and_marks_previews_and_compatibility(self):
+        item = app('Demo', 'com.demo.A', '2.0', '16.0')
+        item['versions'][0]['prerelease'] = True
+        item['versions'].append({'version': '1.0', 'buildVersion': '0', 'minOSVersion': '15.0'})
+        text = render_docs.render_apps([item], {'com.demo.A': 'nightly'})
+        self.assertIn('[Demo](#app-com.demo.a)', text)
+        self.assertIn('<a name="app-com.demo.a"></a>', text)
+        self.assertIn('默认 `2.0`（构建 `1`） · iOS 16.0+ · 预发布', text)
+        self.assertIn('兼容 `1.0`（构建 `0`） · iOS 15.0+', text)
+        self.assertIn('预发布资产标签 `nightly`', text)
 
-    def test_upstream_link_from_description(self):
-        self.assertEqual(
-            render_docs.upstream(app("X", "x.x", "1.0", repo="foo/bar")),
-            "[foo/bar](https://github.com/foo/bar)",
-        )
+    def test_upstream_prefers_the_selected_package_origin(self):
+        item = app('X', 'x.x', '1.0', repo='old/mirror')
+        item['versions'][0]['source'] = 'https://github.com/new/author/releases/tag/v1.0'
+        self.assertEqual(render_docs.upstream(item), '[new/author](https://github.com/new/author)')
 
-    def test_replace_block_is_idempotent(self):
-        text = "a\n<!-- apps:begin -->\nold\n<!-- apps:end -->\nb"
-        once = render_docs.replace_block(text, render_docs.BEGIN, render_docs.END, "new")
-        twice = render_docs.replace_block(once, render_docs.BEGIN, render_docs.END, "new")
+    def test_replace_block_does_not_interpret_backslashes(self):
+        text = 'a\n<!-- apps:begin -->\nold\n<!-- apps:end -->\nb'
+        once = render_docs.replace_block(text, render_docs.BEGIN, render_docs.END, r'new \1')
+        twice = render_docs.replace_block(once, render_docs.BEGIN, render_docs.END, r'new \1')
         self.assertEqual(once, twice)
-        self.assertIn("new", once)
-        self.assertNotIn("old", once)
-
-    def test_missing_markers_raise(self):
+        self.assertIn(r'new \1', once)
         with self.assertRaises(SystemExit):
-            render_docs.replace_block("no markers", render_docs.BEGIN, render_docs.END, "x")
+            render_docs.replace_block('no markers', render_docs.BEGIN, render_docs.END, 'x')
 
+    def test_tracked_catalog_links_every_bundle_in_the_correct_category(self):
+        apps = render_docs.load(ROOT / 'apps.json')
+        pages = {key: (render_docs.CATALOG / f'{key}.md').read_text(encoding='utf-8') for key in GROUPS}
+        home = (ROOT / 'README.md').read_text(encoding='utf-8')
+        index = (render_docs.CATALOG / 'README.md').read_text(encoding='utf-8')
+        self.assertIn(f'全部 {len(apps)} 个应用', home)
+        self.assertEqual(sum(len(re.findall(r'<a name="app-', text)) for text in pages.values()), len(apps))
+        for item in apps:
+            key = source_group(item)
+            fragment = render_docs.anchor(item)
+            self.assertIn(f']({key}.md#{fragment})', index)
+            self.assertEqual(pages[key].count(f'<a name="{fragment}">'), 1)
 
-class DiffTests(unittest.TestCase):
-    def test_detects_update_add_remove_rename(self):
-        prev = [app("A", "a.a", "1.0"), app("B", "b.b", "1.0"), app("C", "c.c", "1.0")]
-        cur = [app("A", "a.a", "1.1"), app("D", "d.d", "0.1"), app("B2", "b.b", "1.0")]
-        lines = render_docs.diff_lines(prev, cur)
-        self.assertIn("- **A** 1.0 → 1.1", lines)
-        self.assertIn("- 新增 **D** 0.1", lines)
-        self.assertIn("- 移除 **C**", lines)
-        self.assertIn("- **B** 更名为 **B2**", lines)
-
-    def test_no_change_is_empty(self):
-        apps = [app("A", "a.a", "1.0")]
-        self.assertEqual(render_docs.diff_lines(apps, apps), [])
+    def test_preview_ignores_unmatched_assets_even_if_newer(self):
+        item = app('App', 'com.test.A', '2.0')
+        cfg = {'repo': 'own/app', 'bundleIdentifier': 'com.test.A', 'asset': lambda name: name == 'App.ipa'}
+        releases = {'own/app': [
+            {'tag': 'new-linux', 'pre': True, 'ipas': [{'name': 'Linux.tar.gz'}]},
+            {'tag': 'older', 'pre': True, 'published_at': '2026-01-01',
+             'ipas': [{'name': 'App.ipa'}, {'name': 'Linux.tar.gz', 'updated_at': '2026-12-01'}]},
+            {'tag': 'newer', 'pre': True, 'published_at': '2026-01-02', 'ipas': [{'name': 'App.ipa'}]},
+        ]}
+        self.assertEqual(render_docs.preview_tags([item], releases, [cfg]), {'com.test.A': 'newer'})
 
 
 class ChangelogTests(unittest.TestCase):
-    def setUp(self):
-        self.tmp = Path(self.id().replace(".", "_") + ".md")
-        self._orig = render_docs.CHANGELOG
-        render_docs.CHANGELOG = self.tmp
-        if self.tmp.exists():
-            self.tmp.unlink()
+    def test_repeat_and_month_rollover(self):
+        with tempfile.TemporaryDirectory() as directory:
+            history = Path(directory)
+            index = history / 'README.md'
+            index.write_text(f'{render_docs.HISTORY_BEGIN}\n{render_docs.HISTORY_END}\n', encoding='utf-8')
+            with patch.multiple(render_docs, HISTORY=history, CHANGELOG=index):
+                self.assertFalse(render_docs.append_changelog([], '2026-11-17 10:00 (UTC+8)', 'same'))
+                self.assertTrue(render_docs.append_changelog(['- 第一条'], '2026-11-17 10:00 (UTC+8)', 'first'))
+                self.assertFalse(render_docs.append_changelog(['- 第一条'], '2026-12-01 09:00 (UTC+8)', 'first'))
+                self.assertTrue(render_docs.append_changelog(['- 第二条'], '2026-12-01 09:00 (UTC+8)', 'second'))
+                self.assertTrue(render_docs.append_changelog(['- 第三条'], '2026-12-02 09:00 (UTC+8)', 'third'))
+                text = (history / '2026-12.md').read_text(encoding='utf-8')
+                self.assertLess(text.index('第三条'), text.index('第二条'))
+                self.assertNotIn('第一条', text)
+                text = index.read_text(encoding='utf-8')
+                self.assertLess(text.index('2026-12.md'), text.index('2026-11.md'))
 
-    def tearDown(self):
-        render_docs.CHANGELOG = self._orig
-        if self.tmp.exists():
-            self.tmp.unlink()
-
-    def test_newest_entry_first(self):
-        self.assertTrue(render_docs.append_changelog(["- 第一条"], "2026-11-17 10:00 (UTC+8)"))
-        self.assertTrue(render_docs.append_changelog(["- 第二条"], "2026-11-18 09:00 (UTC+8)"))
-        text = self.tmp.read_text(encoding="utf-8")
-        self.assertLess(text.index("第二条"), text.index("第一条"))
-        self.assertIn(render_docs.LOG_BEGIN, text)
-
-    def test_empty_lines_write_nothing(self):
-        self.assertFalse(render_docs.append_changelog([], "2026-11-18 09:00 (UTC+8)"))
-        self.assertFalse(self.tmp.exists())
-
-
-class RepoReadmeTests(unittest.TestCase):
-    def test_readme_markers_and_rows(self):
-        text = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn(render_docs.BEGIN, text)
-        self.assertIn(render_docs.END, text)
-        apps = render_docs.load(ROOT / "apps.json")
-        block = text.split(render_docs.BEGIN)[1].split(render_docs.END)[0]
-        rows = [line for line in block.splitlines() if line.startswith("| ") and "---" not in line]
-        self.assertEqual(len(rows), len(apps) + 1)
-        bundles = {a["bundleIdentifier"] for a in apps}
-        for bundle in bundles:
-            self.assertIn(bundle, block)
+    def test_detects_update_add_remove_rename_and_compatibility(self):
+        prev = [app('A', 'a.a', '1.0'), app('B', 'b.b', '1.0'), app('C', 'c.c', '1.0')]
+        cur = [app('A', 'a.a', '1.1'), app('D', 'd.d', '0.1'), app('B2', 'b.b', '1.0')]
+        cur[0]['versions'].append({'version': '0.9', 'minOSVersion': '12.0'})
+        self.assertEqual(render_docs.diff_lines(prev, prev), [])
+        lines = render_docs.diff_lines(prev, cur)
+        self.assertIn('- **A** 1.0 → 1.1', lines)
+        self.assertIn('- **A** 更新低系统兼容包', lines)
+        self.assertIn('- 新增 **D** 0.1', lines)
+        self.assertIn('- **B** 更名为 **B2**', lines)
+        self.assertIn('- 移除 **C**', lines)
 
 
-
-
-class NightlyTableTests(unittest.TestCase):
-    def test_reports_the_verified_head_without_treating_metadata_as_an_ipa(self):
-        apps = [app("A", "a.a", "2.0"), app("B", "b.b", "3.0")]
-        apps[0]["releaseChannels"][0]["releases"][0].update(prerelease=True, buildVersion="30")
-        apps[1]["downloadUnavailable"] = "404"
-        cfg = {"repo": "a/a", "name": "A", "asset": lambda name: name.endswith(".ipa")}
-        releases = {"a/a": [{"tag": "linux-native-deps", "pre": True, "ipas": []},
-                            {"tag": "app-pre-release", "pre": True, "ipas": [{"name": "x.ipa"}]}]}
-        table = render_docs.render_nightly_table(apps, releases, [cfg])
-        self.assertIn("| A | 2.0 (30) | app-pre-release | 默认预发布 |", table)
-        self.assertIn("| B | 3.0 (—) | — | 下载失效 |", table)
-        self.assertNotIn("linux-native-deps", table)
-
-    def test_nightly_doc_markers_and_rows(self):
-        text = (render_docs.NIGHTLY).read_text(encoding="utf-8")
-        self.assertIn(render_docs.NIGHTLY_BEGIN, text)
-        self.assertIn(render_docs.NIGHTLY_END, text)
-        block = text.split(render_docs.NIGHTLY_BEGIN)[1].split(render_docs.NIGHTLY_END)[0]
-        rows = [line for line in block.splitlines() if line.startswith("| ") and "---" not in line]
-        apps = render_docs.load(render_docs.APPS)
-        self.assertEqual(len(rows), len(apps) + 1)
-
-if __name__ == "__main__":
+if __name__ == '__main__':
     unittest.main()
