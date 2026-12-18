@@ -43090,6 +43090,47 @@
   ],
   "Pilipala9919/MarcoMovie": [
     {
+      "tag": "ios-v0.8.16",
+      "name": "Marco Movie iOS / iPadOS 0.8.16",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-18",
+      "published_at": "2026-12-18T09:15:16Z",
+      "body": "# Marco Movie iOS / iPadOS 0.8.16（构建号 123）\n\n发布日期：2026-12-18。\n\n## 主要优化与修复\n\n- **全新原生灵动丸底栏与沉浸式顶栏**：\n  - 新增原生 UIKit 灵动丸底栏，支持与经典四键悬浮底栏双向自由切换（长按「设置」菜单或前往「设置 → 外观与定制」即可一键切换），并保留完整的长按设置多按钮快捷菜单。\n  - 灵动丸内置 6 张纯净无边框卡片，支持 360° 全向轻滑切卡并自然堆叠回卡堆底部；长按卡片可从底栏下方轻快斜向依次展开 5 张高呼吸感大间距快捷卡片，支持滑动直接选中。\n  - 日间模式在首页深色 Hero 上方自动融合背景主色调呈现协调熏黑质感，滚动至浅色画布或切换至「直播 / 我的」无缝回归高对比浅色陶瓷态并强化搜索、设置图标清晰度；首页下滑时自动退隐为底部边缘柔和模糊带与无框官方 Logo，停止滑动后由 Logo 向上渐显还原完整灵动丸。\n  - 灵动丸模式下顶部导航栏采用直达屏幕顶缘的柔顺渐变模糊（无硬分界线），并在空白区域支持左右滑动切换「发现 / 直播 / 我的」。\n- **全屏播放页 HUD、5.0x 滑轨倍速与画面适配升级**：\n  - 全屏 HUD 重构为低遮挡通透影院布局，采用清晰 3 层可拖动进度条与无边框片源参数徽章（4K / Dolby Vision / Atmos / HDR / 帧率 / 解码方式）。\n  - 倍速选择升级为无固定档位的连续滑轨（最高支持 5.0x）；隐藏 HUD 全屏播放时长按空白处默认 2.0x 加速播放、松手恢复原速，按住左右滑动可实时调速，按住上滑可锁定当前倍速，并同步优化锁速提示胶囊与动效。\n  - 修复全屏播放「适应屏幕」模式四周出现异常黑边的问题。\n- **离线下载链路修复与角标同步**：\n  - 修复多协议剧集下载提示「无效的下载地址」导致无法下载的问题；修复在下载管理中删除缓存后返回「我的」页数量角标未实时刷新的问题。\n- **详情页、隐私空间、AI 实验室与「我的」页细节焕新**：\n  - 详情页选集与底部操作栏重构为原生 iOS 视觉质感，并将下载按钮统一收纳至底部操作区；隐私空间进入密码页重设计为原生 iOS 锁屏数字键盘质感。\n  - AI 实验室重新归类排版并展示订阅账号实时额度；「我的」页新增 8 套内置朋克小怪物头像预设与按早中晚不同时段自动切换的欢迎语。\n\n## 下载\n\n- iOS 15.0 及以上（含 iPhone Duo / iPad）选择 `MarcoMovie-0.8.16-ios-iphone-ipad-unsigned.ipa`。\n- iOS 14 选择 `MarcoMovie-0.8.16-ios14-unsigned.ipa`。\n\n## 验证范围\n\n- CI 构建提交：[`727c7819`](https://github.com/Pilipala9919/MarcoMovie/commit/727c7819ae8c2748af37aa180a47b6a84d2199f6)\n- CI 全量验证记录：[Run #50258809664](https://github.com/Pilipala9919/MarcoMovie/actions/runs/50258809664)（4/4 全部通过：离线护栏与 43 项 iOS Python 护栏、iPhone/iPad 横竖屏模拟器验证与全套 `MarcoIOSCore` Swift 单测、Xcode 27 主包与 Duo 姿态旋转测试、Xcode 16 iOS 14.0+ 兼容包构建验包）\n\n## 安装包 SHA-256\n\n| 文件 | 大小 / 说明 | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.8.16-ios-iphone-ipad-unsigned.ipa` | 65462419（iOS 15.0+ 主包，推荐） | `ae2c41e270c6a20bfe14f64fc3cadbf0da6f458608bfaf391220a41650990cb5` |\n| `MarcoMovie-0.8.16-ios-unsigned.ipa` | 65462419（iOS 15.0+ 主包，同字节兼容文件名） | `ae2c41e270c6a20bfe14f64fc3cadbf0da6f458608bfaf391220a41650990cb5` |\n| `MarcoMovie-0.8.16-ios14-unsigned.ipa` | 68039363（iOS 14.0+ 兼容包） | `a6e6f40beeb98adda58e87e72e8dc4242a536a5ef3f0be094",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.8.16-ios-iphone-ipad-unsigned.ipa",
+          "size": 65462419,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.16/MarcoMovie-0.8.16-ios-iphone-ipad-unsigned.ipa",
+          "id": 900296207,
+          "created_at": "2026-12-18T09:15:09Z",
+          "updated_at": "2026-12-18T09:15:15Z",
+          "digest": "sha256:ae2c41e270c6a20bfe14f64fc3cadbf0da6f458608bfaf391220a41650990cb5",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.8.16-ios-unsigned.ipa",
+          "size": 65462419,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.16/MarcoMovie-0.8.16-ios-unsigned.ipa",
+          "id": 900296219,
+          "created_at": "2026-12-18T09:15:09Z",
+          "updated_at": "2026-12-18T09:15:14Z",
+          "digest": "sha256:ae2c41e270c6a20bfe14f64fc3cadbf0da6f458608bfaf391220a41650990cb5",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.8.16-ios14-unsigned.ipa",
+          "size": 68039363,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.16/MarcoMovie-0.8.16-ios14-unsigned.ipa",
+          "id": 900296222,
+          "created_at": "2026-12-18T09:15:09Z",
+          "updated_at": "2026-12-18T09:15:15Z",
+          "digest": "sha256:a6e6f40beeb98adda58e87e72e8dc4242a536a5ef3f0be094f06b6322a851937",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "android-mobile-v0.7.31",
       "name": "Marco Movie Android 手机 / 平板 0.7.31",
       "pre": false,
@@ -44668,16 +44709,6 @@
           "state": "uploaded"
         }
       ]
-    },
-    {
-      "tag": "harmonyos-v0.1.2",
-      "name": "Marco Movie HarmonyOS NEXT 0.1.2",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-24",
-      "published_at": "2026-11-24T04:32:01Z",
-      "body": "# Marco Movie HarmonyOS NEXT 0.1.2\n\n发布日期：2026-11-24。应用版本：`0.1.2`（构建号 `1000003`），最低系统要求：HarmonyOS NEXT API 12（5.0+）。本次更新全面恢复 API 12 最低系统兼容，修复凭据安全存储、独立更新通道、直播同台换源与暂停防误重开、带请求头首播与倍速回显，并统一本地文件导入、备份往返和全站搜索体验。\n\n## 更新内容\n\n- **恢复 API 12 最低系统兼容**：修复 CI 模板重建导致包内 `minAPIVersion` / `targetAPIVersion` 被抬升至 `5.0.5(17)` 的问题，锁定 OpenHarmony Flutter 引擎并在打包后自动校验 `minAPIVersion = 50000012`、`arm64-v8a` 与 `37` 项 CatPaw 资产。\n- **凭据安全存储与无损迁移注销**：WebDAV 密码与长网盘 Cookie 写入系统 Asset Store（支持分片存储）且异常不再静默回落明文 Preferences；从 `0.1.1` 升级保留两处异值保护，注销中断后由墓碑记录防止冷启动迁回已删凭据。\n- **鸿蒙独立更新通道与版本比较**：显式识别 HarmonyOS 并读取 `/movie/updates/harmonyos.json` 与对应 GitHub Release，校验平台、版本、文件名、大小与 SHA-256；手机与智慧屏均区分远端较新、同版与远端较旧，提供未签名包签名安装指引。\n- **智慧屏直播同台换源与首帧检测**：将“手动换频道”与“自动换同台备用信号”分离，同台信号耗尽后停留在当前频道提示重试不再误跳台；仅在拿到真实渲染首帧或有效播放进度后解除首播超时计时，兼顾无进度回报的健康直播。\n- **修复直播暂停后迟到状态导致自动重开**：直播主动暂停后收到迟到 `playing=true` 与断流 `error` 时保持暂停意图并压制原生回播，等待期间持续显示“已暂停”提示，仅在用户主动点击继续后重新连接原频道。\n- **修复带请求头首播与倍速回显**：原生 `AVPlayer` 在 `setMediaSource` 失败时不再剥离 `Referer` 等请求头回退裸 URL，改为上报可重试错误；界面倍速仅提供当前引擎可执行的档位，切集后显示值与实际速率一致。\n- **统一触屏与智慧屏本地导入、备份往返及换仓搜索**：手机、平板与智慧屏的订阅、直播与配置备份导入导出统一接入鸿蒙原生文档选择器，统一鸿蒙本地备份 `32 MiB` 限制（WebDAV 保持 `8 MiB`）且损坏文件恢复失败保留原配置；智慧屏搜索突破 16 站上限，切仓或换词立即失效并取消旧请求。\n\n## 包信息与构建记录\n\n- **未签名通用 HAP（手机 / 平板 / 2in1 / 智慧屏）**：`MarcoMovie-0.1.2-harmonyos-universal.hap`（`52194925` B，更新兼容别名 `MarcoMovie-0.1.2-harmonyos.hap`），SHA-256：`22fcc43e12a912b994309da06c4ab17726246ca1d3dfd14ea23dc3d51ddf3979`。\n- **对应源码包**：`MarcoMovie-harmonyos-v0.1.2-source.zip`（`16564672` B），SHA-256：`6e49d63845afa5fa8344a6825d0eb56f73575cf810134aaaa890033e7e63a2a8`。\n- **构建提交与 CI 记录**：`0a1e07d53c5ea91defd7e6b9a3eaad6451443e74`。[HarmonyOS NEXT Release 构建与校验（Job 138167806675 · Run 45310961797）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45310961797/job/138167806675) · [公共守卫与离线校验（Job 138166288101）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45310961797/job/138166288101)。\n\n## 验证范围与已知限制\n\n- **自动化与云端构建校验**：已通过 `scripts/check_public_content.py`（`2164` 文件）、`scripts/sync_readme_versions.",
-      "ipas": []
     }
   ],
   "TMaume/Recon-Bolt-Revived": [
