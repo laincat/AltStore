@@ -501,6 +501,27 @@
   ],
   "openAnimeFlow/AnimeFlow": [
     {
+      "tag": "v2.8.1",
+      "name": "AnimeFlow 2.8.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-18",
+      "published_at": "2026-12-18T04:09:18Z",
+      "body": "## 更新内容\n\n# 2.8.1 更新\n\n## 新增\n\n- Mpv、ExoPlayer(android)、AVPlayer(ios/macos)播放器新增更多挡位的超分辨率选择\n- 播放页数据源弹窗站点列表支持鼠标滚轮滑动 #148 #68\n- 弹幕显示区域调节支持更细挡位 #145\n- 优化数据源获取成功率 #145\n- 播放器添加屏幕锁定按钮 #145\n- 支持导入本地字体 #143\n- 新增制作人列表页面 #140\n- 播放页数据源弹窗支持别名搜索 #140\n\n## 优化\n\n- 播放页数据源弹窗支持鼠标滚轮横向滚动网站列表\n- 优化主页底部导航栏样式并支持拖动切换\n- 重新设计播放页剧集列表布局样式\n\n## 修复\n\n- 修复播放页简介区域部分设备滑动ui时的动画异常问题\n\n---\n\n## 下载\n- 每个设备的安装包后缀: ``苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip或.exe)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)``\n- android分多个包: ``v7a(32位架构旧手机或TV)、arm64(新手机,推荐用这个)、x86(模拟器) ``\n- windows分多个包: ``.zip(解压直接使用)、.exe(安装后使用，推荐用这个) ``\n",
+      "ipas": [
+        {
+          "name": "AnimeFlow-ios-2.8.1.ipa",
+          "size": 40083240,
+          "url": "https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.8.1/AnimeFlow-ios-2.8.1.ipa",
+          "id": 899272253,
+          "created_at": "2026-12-18T04:09:12Z",
+          "updated_at": "2026-12-18T04:09:16Z",
+          "digest": "sha256:c23e37a5c658deae276a6272668218164d8531849b909aecd0120849fd17adac",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v2.8.0",
       "name": "AnimeFlow 2.8.0",
       "pre": false,
@@ -1105,27 +1126,6 @@
           "created_at": "2026-05-11T12:31:42Z",
           "updated_at": "2026-05-11T12:31:43Z",
           "digest": "sha256:5b2c621b6ee3d30629b2b6a10b64d127786d3a1cc3e29b762817facc240ce723",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v1.9.4",
-      "name": "AnimeFlow 1.9.4",
-      "pre": false,
-      "draft": false,
-      "date": "2026-05-11",
-      "published_at": "2026-05-11T06:01:07Z",
-      "body": "### 🔄 更新内容\n\n- 重新上线弹幕弹幕功能\n- 优化网络请求\n- 优化播放页剧集列表ui在部分设备上内容溢出问题\n- 修复数据源通过验证后下次加载还需要重新验证问题\n\n---\n\n### 📦 下载\n- 每个设备的安装包后缀: ``苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)``\n- android分多个包: ``v7a(旧手机)、arm64(新手机,推荐用这个)、x86(模拟器) ``\n- windows分多个包: ``.zip(解压直接使用)、.exe(安装后使用) ``\n",
-      "ipas": [
-        {
-          "name": "AnimeFlow-ios-1.9.4.ipa",
-          "size": 22340429,
-          "url": "https://github.com/openAnimeFlow/AnimeFlow/releases/download/v1.9.4/AnimeFlow-ios-1.9.4.ipa",
-          "id": 417190042,
-          "created_at": "2026-05-11T06:01:07Z",
-          "updated_at": "2026-05-11T06:01:09Z",
-          "digest": "sha256:9a19b10f019c1a5e1ac49069ebd630cc0f22437825364698302332b1e1a72b52",
           "state": "uploaded"
         }
       ]
@@ -3789,6 +3789,16 @@
   ],
   "ARMSX2/ARMSX2": [
     {
+      "tag": "3.0.4",
+      "name": "ARMSX2 3.0.4 ",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-18",
+      "published_at": "2026-12-18T03:38:11Z",
+      "body": "# ARMSX2 3.0.4\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/5ac34f24-7faa-4020-b247-8ff80d1af684\" />\r\n\r\nWhat's new:\r\n\r\nARMSX2 now has a TV mode that adapts to your TV. AYN and Retroid handhelds can underclock themselves to stay cool. Games that adapt their frame rate get Dynamic Pacing, the texture cache and the Vulkan renderer are faster, and moving your data folder takes your saves with it.\r\n\r\n## Pacing and speed\r\n\r\n**Dynamic Pacing.** Games that adapt their frame rate can draw fewer frames when the device falls behind, instead of slowing down. It's on for games that do well with it, such as Jak 3, Virtua Fighter 4, OutRun 2006, Enter the Matrix, Tony Hawk's Pro Skater 3 and the Sega Sports releases, and it can be set per game while you play. done by @bmdhacks\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/7b552002-2a6c-40b6-a3c0-ce117d46794c\" />\r\n\r\n**Smoother frame timing.** ARMSX2 asks the display for a refresh rate that matches the game's 50 or 60 fields a second, lines its frame limiter up with the panel's measured timing, and manages the Vulkan present queue for you, so the VSync switch is no longer needed. Finished pictures are shown at the game's own buffer flip. done by @bmdhacks\r\n\r\n<img width=\"1280\" height=\"960\" alt=\"image\" src=\"https://github.com/user-attachments/assets/ec84a1fd-2552-4c42-82bf-232b9e48a68f\" />\r\n\r\n(Captured on a MediaTek Dimensity 8300)\r\n\r\n**Less time in the texture cache.** The hardware renderer remembers each draw's texture lookup and skips repeated searches that would find nothing. Randomized tests check it against the full search. done by @bmdhacks\r\n\r\n**Faster readbacks on Vulkan.** Frames that read back from the GPU keep it busy in steady steps: The Getaway runs 5.5 to 7.3 ms faster a frame on an RG 476H. done by @bmdhacks\r\n\r\n**More frames shown when the GPU is the slow part.** Frames now wait their turn rather than being replaced unseen",
+      "ipas": []
+    },
+    {
       "tag": "nightly-20261217",
       "name": "ARMSX2 nightly 20261217 (fcd30105de)",
       "pre": true,
@@ -4175,16 +4185,6 @@
       "date": "2026-09-25",
       "published_at": "2026-09-25T18:39:10Z",
       "body": "# ARMSX2 2.7.1\r\n\r\nWhat's new: \r\n\r\n## ARMSX2 Turnip: our own GPU driver\r\n\r\n**We now build our own Adreno driver.** ARMSX2 Turnip is our build of Turnip, the open-source Vulkan\r\ndriver for Adreno GPUs, with a change of our own made for PS2 emulation. Pick it from the driver\r\nlist: it is recommended on Adreno 650 to 699 (Snapdragon 865, 870 and 888). The source is public at\r\ngithub.com/bmdhacks/armsx2-turnip. done by @bmdhacks \r\n\r\n**Games that read back the frame they are drawing run much faster on Adreno.** PS2 games do this\r\nconstantly, and on Adreno it meant copying the frame before each such draw. The renderer now asks\r\nthe driver database how each GPU and driver handle it. With ARMSX2's own Turnip build on Adreno 650\r\nto 699, the driver orders those reads itself: 2 to 3 times faster where they are what the frame\r\ncosts, as in Splashdown at native resolution on a Snapdragon 865, which went from 54.7 ms to 22.4 ms\r\na frame. On Adreno 730 and up with any Turnip, Stuntman and WRC 3 run 17 to 21% faster, Every\r\nother GPU and driver keeps what it had. done by @bmdhacks \r\n\r\n**ARMSX2's Turnip driver is in the driver list**, and recommended on Adreno 650 to 699. It is Mesa\r\n26.1.2 plus one Turnip change for those GPUs. done by @bmdhacks \r\n\r\n## Emulation\r\n\r\n**Faster recompilers.** By implementing a host of optimization concepts dreamed up by @pstef, the EE, VU and IOP recompilers and VIF unpacks now generate tighter ARM64 code and run about 10% faster, with every change checked by new instruction-level tests. On lower-end devices most games are held back by GS, so expect this mostly as real battery and heat savings. VU LQD and SQD addressing from vi00 and ILW's lane selection also match the console now. \r\n\r\n**Analog trigger pressure for L2 and R2.** On pads and handhelds with analog triggers, Pad -> Button\r\nmapping now offers Analog pressure on L2 and R2, so the game gets how far the trigger is pulled\r\ninstead of on or off, with a response curve for short handheld triggers ",
-      "ipas": []
-    },
-    {
-      "tag": "2.7",
-      "name": "ARMSX2 2.7",
-      "pre": false,
-      "draft": false,
-      "date": "2026-09-19",
-      "published_at": "2026-09-19T15:24:50Z",
-      "body": "ARMSX2 2.7\r\n\r\nWhat's new: \r\n\r\n**Texture packs, rebuilt by @bmdhacks** \r\n\r\nThe online texture pack catalog now comes from ARMSX2's own repository, and the packs are far\r\nsmaller and faster. All 490 packs in the catalog have been converted to ASTC, the compressed\r\ntexture format that mobile GPUs read directly, with their mipmaps included. The God of War II pack\r\nwent from 4.5 GB to 538 MB. ASTC textures stay compressed in GPU memory instead of being unpacked\r\non the way in, so packs take a fraction of the storage, use far less memory, load faster and run\r\nbetter, which matters most on phones and handhelds where HD packs used to struggle. \r\n\r\nTexture packs are now also easier to find. They now sit right under the resolution setting, both in the renderer settings and on the in-game menu's Graphics page. The catalog's submit link now points pack authors to our Discord. Coalesce Render Passes moved out of the in-game menu into the full settings. done by @jpolo1224 \r\n\r\n**Touch controls:** \r\n\r\nOn-screen controls have a new Always option that never hides the buttons, for playing with a controller and touch buttons together. A new \"Touch controls play as\" setting puts the touch screen on Player 2, so one person can use a\r\ncontroller while another plays on the screen, restart the game after changing it. done by @jpolo1224 \r\n\r\nGlide modes for multi-touch. Choose what a finger sliding across buttons does: Follow presses whatever is under it, Hold first keeps the first button held, and Hold all holds every button it crosses. done by @jpolo1224 \r\n\r\nHalf-Screen Sticks can now keep the on-screen left stick now with a new option in the touch layout editor: Left Stick: Half Screen/Onscreen, so only the right half of the screen becomes a stick. done by @jpolo1224 \r\n\r\n**With Half-Screen Sticks on, the face, shoulder and Start/Select buttons stopped responding.** Only\r\nthe D-pad kept working. They work again, and a stick thumb sliding across a button no longer\r\npresses it. done by @jpolo",
       "ipas": []
     }
   ],

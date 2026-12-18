@@ -50,7 +50,7 @@
 
 `com.ligg.animeflow` · [openAnimeFlow/AnimeFlow](https://github.com/openAnimeFlow/AnimeFlow)
 
-- 默认 `2.8.0`（构建 `2.8.0`） · iOS 15.0+ · [发行记录](https://github.com/openAnimeFlow/AnimeFlow/releases/tag/v2.8.0)
+- 默认 `2.8.1`（构建 `2.8.1`） · iOS 15.0+ · [发行记录](https://github.com/openAnimeFlow/AnimeFlow/releases/tag/v2.8.1)
 
 [回到本分类](#应用)
 
