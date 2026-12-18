@@ -67284,5 +67284,469 @@
       "body": "- 播放时不再熄屏：抖音视频、直播与红果短剧播放期间保持屏幕常亮，不必再去调电源与显示设置；「听抖音」时只防止电脑睡眠、允许熄屏；暂停、播放出错或离开播放页后恢复系统原有的休眠设置。\n- 修复清晰度按钮显示与实际不符：选了 4K 后滑到没有 4K 的视频，按钮会显示实际播放的档位（如 1080P），不再一直显示 4K；你的清晰度偏好保持不变，遇到有 4K 的视频仍按 4K 播放。\n- 红果短剧切集加上滑动动画：滚轮、方向键、「上一集 / 下一集」以及播完自动进入下一集时，与抖音一样上一集上滑离开、下一集从下方滑入，不再硬切。\n- 设置页重新设计：改为左侧导航分页（播放、弹幕、红果短剧、账号、更新），弹窗加宽到 720×520，按组放进圆角卡片，行距加大、说明精简，不再需要滚动；在红果模式打开设置时直接定位到「红果短剧」页；签名服务地址与 Token 在输入框失去焦点、切换页面或关闭设置时自动生效，去掉了重复的「应用配置」按钮。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
       "ipas": []
     }
+  ],
+  "81199000/GuoDuo": [
+    {
+      "tag": "v1.3.2",
+      "name": "GuoDuo 1.3.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-18",
+      "published_at": "2026-12-18T06:19:07Z",
+      "body": "# 果多 1.3.2 · 发现页切换更快 · 锁屏卡片可关\n\n## 发现\n- 切回刚看过的频道或分类，直接显示上次的列表，不再转圈重新加载（下拉可刷新）。\n\n## 播放\n- 设置里新增「锁屏播放卡片」开关：关掉后播放时不再弹出灵动岛和锁屏 / 通知中心的播放卡片。\n\n## 关注不走失\n项目在 GitHub [81199000/GuoDuo](https://github.com/81199000/GuoDuo)，作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。\n",
+      "ipas": [
+        {
+          "name": "GuoDuo-1.3.2-unsigned.ipa",
+          "size": 11228658,
+          "url": "https://github.com/81199000/GuoDuo/releases/download/v1.3.2/GuoDuo-1.3.2-unsigned.ipa",
+          "id": 899683115,
+          "created_at": "2026-12-18T06:19:19Z",
+          "updated_at": "2026-12-18T06:21:20Z",
+          "digest": "sha256:3585c2526e80400eb1488bee28de4a56ccd43e3a1a2dba2065f1b255976c67d0",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.3.1",
+      "name": "GuoDuo 1.3.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-17",
+      "published_at": "2026-12-17T12:13:42Z",
+      "body": "# 果多 1.3.1 · 灵动岛适配 · 投屏更稳 · 核心 1.4.1\n\n## 首页\n- 直板机首页的海报放大了，一屏能看到两张半。\n\n## 播放\n- 横屏播放页的菜单栏和剧名会自动避开灵动岛，不再被挡住。\n- 沉浸式播放的进度圈会围着灵动岛 / 外屏前摄显示。\n- 播放核心升级到绿果 1.4.1，取片更稳。\n\n## 详情\n- 选季更稳了，选不出季的情况大幅减少，失败时会自动再试一次。\n- 修复部分剧的点赞数、评论数不显示的问题。\n\n## 投屏\n- 投屏连接被电视中途关闭时，会自动换一条新连接继续投，不再提示「Socket is not connected」。\n- 投屏后跳转进度失败，不再被当成投屏失败。\n\n## 修复\n- 下载速度明显提升，电视安装包的下载也更快。\n- 更新后会优先使用新版本自带的播放核心，不再被旧的在线更新盖住。\n\n## 关注不走失\n项目在 GitHub [81199000/GuoDuo](https://github.com/81199000/GuoDuo)，作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。\n",
+      "ipas": [
+        {
+          "name": "GuoDuo-1.3.1-unsigned.ipa",
+          "size": 11224717,
+          "url": "https://github.com/81199000/GuoDuo/releases/download/v1.3.1/GuoDuo-1.3.1-unsigned.ipa",
+          "id": 895681551,
+          "created_at": "2026-12-17T12:13:45Z",
+          "updated_at": "2026-12-17T12:13:47Z",
+          "digest": "sha256:d39446c160e98b14ebb5440cdf8d80d49f87446b4b8165abcd5ed401adca4759",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.3.0",
+      "name": "GuoDuo 1.3.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T19:03:26Z",
+      "body": "# 果多 1.3.0 · 画中画连播 · 横屏按钮 · 缓存上限\n\n## 播放\n- 画中画小窗里切集不再弹出播放键，整季放完自己停。\n- 播放页「更多」里新增横屏 / 竖屏切换按钮，iPhone Duo 上点横屏会锁定，点竖屏恢复。\n- 边下边播缓冲见底后自动接着放，并提示「缓冲中」。\n- 从后台切回来不再整屏黑。\n- 只剩 ByteVC2 清晰度的剧，自动换官网片源，能正常播放。\n- 播放核心升级到绿果 1.2.4。\n\n## 追剧与设置\n- 首页「我的追剧」海报显示已看到第几集。\n- 缓存管理新增播放缓存上限，可以限制大小或关闭。\n- 我的页打开更快，缓存扫描不再卡。\n\n## 通知\n- 新增「通知」：新功能、使用教程会推送到 App 里，打开时弹一次；设置 →「反馈与通知」→「通知」可以随时看历史。\n\n## 关于\n- 「关注我们」「我们的其他 App」改从官网拉取，内容以后随时更新。\n\n## 验证\n作者在 iPhone Duo 上真机验证过：画中画连播切集、横屏锁定与恢复、绿果核心 1.2.4 起播。\n\n## 关注不走失\n项目在 GitHub [81199000/GuoDuo](https://github.com/81199000/GuoDuo)，作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。\n",
+      "ipas": [
+        {
+          "name": "GuoDuo-1.3.0-unsigned.ipa",
+          "size": 11056223,
+          "url": "https://github.com/81199000/GuoDuo/releases/download/v1.3.0/GuoDuo-1.3.0-unsigned.ipa",
+          "id": 861854008,
+          "created_at": "2026-12-10T19:03:28Z",
+          "updated_at": "2026-12-10T19:03:30Z",
+          "digest": "sha256:00ae4c37fd092eeb4c5ae1ecdfcd5aadeb66d7dadcc4053897c84d1ac42782a7",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.2.0",
+      "name": "GuoDuo 1.2.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T07:42:45Z",
+      "body": "# 果多 1.2.0 · 弹幕行数与位置 · 关于页关注我们 · 音多上线\n\n## 新 App：音多 YinDuo · 音乐本无门户\n我们做了一个多平台音乐聚合播放器「音多」，歌词逐字落进鱼池，半折叠时上半屏封面歌词、下半屏鱼池。目前支持汽水 · 网易云 · QQ · 酷狗 · 波点，还会继续增加。已在 GitHub 开源：[81199000/YinDuo](https://github.com/81199000/YinDuo)。\n- [▶ 看演示视频：【無為的作品】音多 YinDuo 音乐本无门户](https://v.douyin.com/f5C47rVQCFo/)\n\n## 播放\n- 弹幕设置新增显示行数限制和显示位置（顶部 / 中部 / 底部）。\n- 触控板锁定后界面方向固定，不再随握持姿态旋转。\n- 播放核心升级到绿果 1.2.0。\n\n## 账号\n- 短信二次验证不再重复发请求，验证失效后会停下并提示。\n\n## 关于\n- 新增「关注我们」抖音卡和「我们的其他 App」：音多、抖多、果多 TV。\n- 关于页图标换成果多自己的图标。\n",
+      "ipas": [
+        {
+          "name": "GuoDuo-1.2.0-unsigned.ipa",
+          "size": 10929187,
+          "url": "https://github.com/81199000/GuoDuo/releases/download/v1.2.0/GuoDuo-1.2.0-unsigned.ipa",
+          "id": 849345424,
+          "created_at": "2026-12-08T07:42:52Z",
+          "updated_at": "2026-12-08T07:54:34Z",
+          "digest": "sha256:e63a8858c9543a87e4a068aa559bde9774e0b8aa7b5b6535025e21697d7d8a30",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.1.8",
+      "name": "GuoDuo 1.1.8",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T20:24:48Z",
+      "body": "# 果多 1.1.8 · 正式更名果多 · 图标跟随深色模式 · 手势提示只提醒一次\n\n## 更名\n- GuoDuo 现在叫「果多」：桌面名称、设置、关于页和各类提示里的名字都已更新，电视版同步叫「果多 TV」。\n- 包名和更新地址不变，直接覆盖安装即可，登录状态、观看记录和设置都保留。\n\n## 图标\n- 桌面图标新增深色版本：手机切到深色外观时自动换成深色底、橙绿渐变的图标，浅色外观时保持原来的样子。\n\n## 播放\n- 双指手势提示改为只要你用双指触发过一次（左滑进详情、右滑返回、双指双击铺满），以后就不再提醒；没用过的话仍会在每次启动后第一次看视频时提醒。这个记录保存在你的手机上，更新版本不会清掉。\n- 整集弹幕拿到 0 条时，会换一批设备身份自动重试一次。\n\n## 详情与类别\n- 详情页选季改为页内原地切换，不再一层层压栈，返回更直接。\n- 切换真人剧 / 漫剧 / AI 剧时，保留你已选的题材。\n",
+      "ipas": [
+        {
+          "name": "GuoDuo-1.1.8-unsigned.ipa",
+          "size": 10461903,
+          "url": "https://github.com/81199000/GuoDuo/releases/download/v1.1.8/GuoDuo-1.1.8-unsigned.ipa",
+          "id": 838121853,
+          "created_at": "2026-12-05T20:24:50Z",
+          "updated_at": "2026-12-05T20:24:52Z",
+          "digest": "sha256:1132c3c34a7c3a87f58307222c59caaf66f4a74f8a34cf98e49b5c15a769ac59",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.1.7",
+      "name": "GuoDuo 1.1.7",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-05",
+      "published_at": "2026-12-05T16:42:50Z",
+      "body": "# GuoDuo 1.1.7 · 播放更稳 + 设置焕新\n\n## 播放\n- **播放时屏幕不再自动熄灭**，重新开始播放后也会保持常亮。\n- **本季播完自动接下一季**；如果下一季还没上线，会给出提示。\n\n## 详情\n- 还没有分集的季显示「待上线」，不能再点进去。\n\n## 设置\n- **设置页换成苹果设置的风格**：分组底色、灰色图标，开关用绿色。\n- 菜单里当前选中的值改为中性灰，只有开关保留强调色，界面更清爽。\n\n## 修复\n- 切到微信等其他 App 再切回来，看剧不会再黑屏。\n",
+      "ipas": [
+        {
+          "name": "GuoDuo-1.1.7-unsigned.ipa",
+          "size": 8258168,
+          "url": "https://github.com/81199000/GuoDuo/releases/download/v1.1.7/GuoDuo-1.1.7-unsigned.ipa",
+          "id": 837422681,
+          "created_at": "2026-12-05T16:43:16Z",
+          "updated_at": "2026-12-05T16:44:04Z",
+          "digest": "sha256:df4fefc0e3c3fe1c208e26a6eef0f30a55bf6ad16e294c726ab2d525aae0ea46",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.1.6",
+      "name": "GuoDuo 1.1.6",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T17:16:31Z",
+      "body": "# GuoDuo 1.1.6 · 半折叠触控板 + 双指手势\n\n## 半折叠（iPhone Duo / 折叠屏桌面模式）\n- **下半屏改成触控板**：双指上下滑切集，双指左滑进剧集详情，双指右滑返回；单指左右滑快进快退，左半边上下调亮度、右半边调音量。\n- 常用按钮常驻在触控板上，不用再点「更多」。播放时按钮几秒后自动淡出，暂停时回来。\n\n## 手势\n- **双指右滑 = 返回上一层**：推荐页回首页，从别处进的播放页回原处，详情页里回视频。\n- **沉浸式默认打开**，只留一个开关按钮；沉浸式下也显示弹幕。\n- 每次打开 App 第一次看视频时，会弹一张手势提示卡，几秒后自动消失。\n\n## 修复\n- 白天模式下「更多」面板不再是浅字浅底，看得清了。\n- 静音保活只在连着蓝牙耳机时启用，用扬声器 / 有线耳机时不再多耗电。\n",
+      "ipas": [
+        {
+          "name": "GuoDuo-1.1.6-unsigned.ipa",
+          "size": 8225246,
+          "url": "https://github.com/81199000/GuoDuo/releases/download/v1.1.6/GuoDuo-1.1.6-unsigned.ipa",
+          "id": 823276765,
+          "created_at": "2026-12-02T17:16:34Z",
+          "updated_at": "2026-12-02T17:16:35Z",
+          "digest": "sha256:f41520e99110fc95b6d75350e614c349b748706c704bef9457b6a609416cb842",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.1.5",
+      "name": "GuoDuo 1.1.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T08:33:40Z",
+      "body": "# GuoDuo 1.1.5 · 跟进红果播放接口 + 同步官方账号\n\n## 播放\n- **修复又播不了**：红果再次收紧播放接口，跟进绿果 1.1.8 的新取片路线（video_tab 优先，旧路线兜底），各集恢复 1080p。\n- 备用取源核心同步跟进；以后红果再改接口，修复会在后台自动下发，不用等新版本。\n\n## 官方账号同步（登录红果账号后生效）\n- **收藏**：在 GuoDuo 里收藏 / 取消，会同步到红果官方「追剧」书架。\n- **点赞**：单集点赞 / 取消同步到官方账号。\n- **观看进度**：边看边上报，官方 App 的「继续看 / 观看历史」能接着看。\n- 没登录时照旧只存本机；同步失败不影响本机记录。\n",
+      "ipas": [
+        {
+          "name": "GuoDuo-1.1.5-unsigned.ipa",
+          "size": 8141152,
+          "url": "https://github.com/81199000/GuoDuo/releases/download/v1.1.5/GuoDuo-1.1.5-unsigned.ipa",
+          "id": 821342159,
+          "created_at": "2026-12-02T08:33:53Z",
+          "updated_at": "2026-12-02T08:37:29Z",
+          "digest": "sha256:85906a68ed0669a9d30f4fc609a00a24d3bd7e9a5f7eaeaa0b08db8e9214f7da",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.1.4",
+      "name": "GuoDuo 1.1.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-02",
+      "published_at": "2026-12-02T07:16:46Z",
+      "body": "# GuoDuo 1.1.4 · 修复播放 + 取源核心自动更新\n\n## 播放\n- **修复视频播放不了**：红果改了播放校验，换上新的取片源方式，各集恢复 1080p。\n- **取源核心自动更新**：以后红果再改接口，修复会在后台自动下发到 App，不用等新版本、不用重装。下发内容带签名校验，校验不过就继续用 App 自带的。\n- **沉浸式**：右侧栏加了沉浸式按钮，可开自动沉浸式。\n- **手势**：双指左滑进剧集详情，详情里双指左滑回视频；全集收进「更多」。\n- **画中画连播**：小窗里切集不换播放器，播完自动接下一集。\n- 横竖屏 / 内外屏菜单栏高度对齐，图标更紧凑。\n\n## 外观\n- 新增白天 / 夜晚模式，首页配色跟随外观。\n\n## 验证\n- 作者在 iPhone Duo 和 iPhone Air 上真机验证过。\n",
+      "ipas": [
+        {
+          "name": "GuoDuo-1.1.4-unsigned.ipa",
+          "size": 8129073,
+          "url": "https://github.com/81199000/GuoDuo/releases/download/v1.1.4/GuoDuo-1.1.4-unsigned.ipa",
+          "id": 821092864,
+          "created_at": "2026-12-02T07:16:48Z",
+          "updated_at": "2026-12-02T07:16:53Z",
+          "digest": "sha256:259d32a3ecab5bda1ad19bc1580331729806d90f98ef418203292de834383164",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.1.3",
+      "name": "GuoDuo 1.1.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-01",
+      "published_at": "2026-12-01T13:00:47Z",
+      "body": "# GuoDuo 1.1.3 · 选集分页对齐\n\n## 播放\n- **选集列表按页对齐**：翻页停稳后只显示当前这一页，选集铺满时不再露出半截下一集。\n\n## 验证\n- 作者在 iPhone Duo 和 iPhone Air 上真机验证过。\n",
+      "ipas": [
+        {
+          "name": "GuoDuo-1.1.3-unsigned.ipa",
+          "size": 8024292,
+          "url": "https://github.com/81199000/GuoDuo/releases/download/v1.1.3/GuoDuo-1.1.3-unsigned.ipa",
+          "id": 817452661,
+          "created_at": "2026-12-01T13:00:49Z",
+          "updated_at": "2026-12-01T13:00:51Z",
+          "digest": "sha256:327091d9f6712e68c7309f69b95812683e298280a1548f37f5e4717af6d3c9c6",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.1.2",
+      "name": "GuoDuo 1.1.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-30",
+      "published_at": "2026-11-30T14:54:03Z",
+      "body": "# GuoDuo 1.1.2 · 换上绿果播放核心，选集和起播更快\n\n## 播放\n- **全集列表和取流换成绿果核心**：几百集的剧也能很快列出全集，点开一集通常不到 1 秒就能拿到片源，清晰度最高到 1080p。核心出问题时会自动退回原来的方式，不会因此放不了。\n- **切到后台再回来也能接着放**：修复了切出 App 一会儿再回来，后面的剧集一直加载失败的问题。\n- **个别剧集只有声音没有画面**：已修复。之前缓存下来的有问题的剧集，第一次打开新版时会自动清掉重新下载。\n\n## 账号\n- 设备身份在重启 App 后继续沿用，减少重复注册设备和登录状态丢失。\n\n## 验证\n- 作者在 iPhone 真机上验证过：选集、起播、切后台回来继续播放，之前只有声音的剧集现在画面正常。\n",
+      "ipas": [
+        {
+          "name": "GuoDuo-1.1.2-unsigned.ipa",
+          "size": 8011626,
+          "url": "https://github.com/81199000/GuoDuo/releases/download/v1.1.2/GuoDuo-1.1.2-unsigned.ipa",
+          "id": 813128723,
+          "created_at": "2026-11-30T14:54:06Z",
+          "updated_at": "2026-11-30T14:54:09Z",
+          "digest": "sha256:7e4d345c2b644b89d09ba61525d182058bf148a55b464ef95e62279baf6d8e06",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.1.1",
+      "name": "GuoDuo 1.1.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-29",
+      "published_at": "2026-11-29T11:04:30Z",
+      "body": "# GuoDuo 1.1.1 · 播放更稳 · 收藏显示看到第几集 · 问题反馈看进度\n\n## 播放\n- **部分剧集放不了**：有些剧集的片源只有 iPhone 解不了的编码，现在会先换一条能放的片源再播，不再直接报错。\n- **「匿名播放设备注册失败」**：注册服务器连不上时自动换备用地址重试，不用再手动重进。\n\n## 收藏与点赞\n- 收藏页和点赞列表显示「看到第 N 集 · 共 M 集」，接着看更方便。\n\n## 剧集详情\n- 分集列表两个来源都读不到时，显示明确提示，不再是一片空白。\n\n## 问题反馈\n- 「我的反馈」里能看到每条问题的处理进度：待审查 → 调查中 → 待合并 → 已合并 → 已发布。\n\n## 验证与仍需确认的边界\n- 以上修复均按问题日志定位，编译通过；片源切换和备用注册地址依赖服务器当时的状态，未覆盖所有剧集。\n",
+      "ipas": [
+        {
+          "name": "GuoDuo-1.1.1-unsigned.ipa",
+          "size": 5873716,
+          "url": "https://github.com/81199000/GuoDuo/releases/download/v1.1.1/GuoDuo-1.1.1-unsigned.ipa",
+          "id": 808077544,
+          "created_at": "2026-11-29T11:04:32Z",
+          "updated_at": "2026-11-29T11:04:46Z",
+          "digest": "sha256:1188755e1ac38dda66076a6ba2afaf3710272782f84feee05f738c702f868044",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.1.0",
+      "name": "GuoDuo 1.1.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-29",
+      "published_at": "2026-11-29T03:59:05Z",
+      "body": "# GuoDuo 1.1.0 · 清晰度调节 · 问题反馈 · 普通投屏\n\n## 新增：清晰度调节\n- 播放页「更多」里可以选清晰度：自动（按网速）/ 1080P / 720P / 480P / 360P，选一次全局记住，预下载和推荐也按它取。\n- 这一集没有你选的档位时，自动用最接近的更高一档。\n\n## 新增：问题反馈\n- 「我的 → 设置 → 问题反馈」可以直接把问题发给开发者：机型和系统版本自动填好，可以附截图和一段录屏（超过 10MB 自动压缩），可选附带播放日志。\n- 「我的反馈」里能看到处理进度和开发者回复，有新进度会提示；开发者没能复现时，可以补充说明或补一段录屏。\n- 只有点「提交」时才会发送，新增隐私说明（PRIVACY.md）写明会发送哪些内容。\n\n## 投到电视\n- 没有绑定 GuoDuo TV 时也能投屏：支持 AirPlay 和 DLNA 电视，投出去后手机可以继续看别的剧。\n\n## 播放\n- 播放时屏幕常亮，暂停或离开播放页后恢复自动锁屏。\n- 极简模式：播放时隐藏顶部频道，暂停时显示；沉浸式：隐藏顶部频道，退出键只在暂停时出现。\n\n## 适配\n- 直板 iPhone：推荐页顶部频道不再被灵动岛和状态栏挡住。\n",
+      "ipas": [
+        {
+          "name": "GuoDuo-1.1.0-unsigned.ipa",
+          "size": 5847328,
+          "url": "https://github.com/81199000/GuoDuo/releases/download/v1.1.0/GuoDuo-1.1.0-unsigned.ipa",
+          "id": 807021164,
+          "created_at": "2026-11-29T03:59:07Z",
+          "updated_at": "2026-11-29T03:59:14Z",
+          "digest": "sha256:b42b9c51f06b9d4d24a36c2477bfe3620e3f6c2c77b6496a014ee0b66ec70d71",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.1",
+      "name": "GuoDuo 1.0.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-26",
+      "published_at": "2026-11-26T16:49:45Z",
+      "body": "# GuoDuo 1.0.1\n\n## 修复\n- 修复每部剧只显示前 3 集的问题：红果官网收紧了分集列表，现在改从红果 App 接口取完整分集，所有集数都能看到、都能播。\n\n## 播放\n- 边下边播：点开一集，文件头一到就开始播，不用等整集下完；往后拖到还没下到的地方也能接着播。\n- 上滑下一集更顺：下一集提前准备好，滑过去直接接上，不再闪黑、不再先铺满再缩回。\n- 滑动切集时不再闪出暂停键和标题（极简模式同样）。\n- 折叠屏外屏：横竖屏切换不再从头播放，竖屏转横屏不再黑一下。\n",
+      "ipas": [
+        {
+          "name": "GuoDuo-1.0.1-unsigned.ipa",
+          "size": 5439351,
+          "url": "https://github.com/81199000/GuoDuo/releases/download/v1.0.1/GuoDuo-1.0.1-unsigned.ipa",
+          "id": 796827286,
+          "created_at": "2026-11-26T16:49:48Z",
+          "updated_at": "2026-11-26T16:49:50Z",
+          "digest": "sha256:3c5a11c135aa16c9fb932878e3ae8aa195ffc020e1192252c4ace87a2d4ead0a",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.0",
+      "name": "GuoDuo 1.0.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-26",
+      "published_at": "2026-11-26T06:35:28Z",
+      "body": "# GuoDuo 1.0.0\n\n## 全新首页\n- 奈飞主题首页（默认）：大海报，整页底色跟着封面主色变；继续观看、我的追剧、今日热播 Top 10、各榜单一行一行横着滑。\n- 顶部分区：全部 / 真人剧 / 漫剧 / AI 剧 / 系列剧 / 西饭 / 河马，按屏幕宽度自动排，放不下的收进「类别」。\n- 往下滑分区栏收起，往上滑弹回。也可以在「设置 → 首页主题」切回红果主题（两列大卡）。\n\n## 搜索\n- 没输入时有「热门搜索」和「为你推荐」，推荐的剧点播放键直接开播。\n- 打字联想带封面和热度；搜索结果都有封面；粘贴红果分享链接直接打开。\n\n## 电视联动（GuoDuo TV）\n- 「我的 → 设置 → 安装到电视」：手机自动找到家里的安卓电视，把 GuoDuo TV 装上。\n- 「连接遥控器」：扫码或局域网自动发现电视，手机当遥控器用。\n- 手机扫电视登录页上的二维码，用手机的红果账号确认，电视直接登录。\n- 手机看到一半点「更多 → 投到电视」，电视从同一秒接着播；遥控器里点「接到手机继续看」再接回手机。\n- 「我的」右上角加了扫一扫；长按 App 图标也能直接扫一扫、连接遥控器。\n\n## 播放\n- 黑边环境光：画面两侧透出画面颜色的光，设置里可调强弱或关掉。\n- 「更多」面板改成液态玻璃；「铺满全屏」挪进「更多」里。\n- 推荐页右侧按钮栏和首页菜单一样宽，进出推荐时有过渡动画。\n- 分集评论显示真实昵称和头像，滑到底自动加载更多。\n\n## 账号与设置\n- 手机号 + 验证码登录；登录后同步推荐、云端观看记录、收藏、预约，观看记录按账号分开存。\n- 设置页重新分组排版；新增「缓存管理」，封面和头像缓存到本地，不再每次重新加载。\n- 关于页：版本、检查更新、开源致谢。\n",
+      "ipas": [
+        {
+          "name": "GuoDuo-1.0.0-unsigned.ipa",
+          "size": 5340141,
+          "url": "https://github.com/81199000/GuoDuo/releases/download/v1.0.0/GuoDuo-1.0.0-unsigned.ipa",
+          "id": 794631813,
+          "created_at": "2026-11-26T06:38:03Z",
+          "updated_at": "2026-11-26T06:38:15Z",
+          "digest": "sha256:55c0e02d02bd07bd62b6a9d004c18c628849ab20376ba60d9d3721de885d2863",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v0.7.0",
+      "name": "GuoDuo 0.7.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-23",
+      "published_at": "2026-11-23T18:43:13Z",
+      "body": "# GuoDuo 0.7.0\n\n## 优化\n- 滑到下一集 / 推荐里滑到下一部，起播从 1.7 秒左右缩到 0.5 秒左右，戴蓝牙耳机也不再先暂停一下才开始放。\n- 修复切集后画面先顿住、再快进掉开头一段的问题。\n- 后台预下改为后面 2 集，连续往后滑不用等下载；滑动途中直接显示下一集的第一帧画面。\n",
+      "ipas": [
+        {
+          "name": "GuoDuo-0.7.0-unsigned.ipa",
+          "size": 4131672,
+          "url": "https://github.com/81199000/GuoDuo/releases/download/v0.7.0/GuoDuo-0.7.0-unsigned.ipa",
+          "id": 784118323,
+          "created_at": "2026-11-23T18:43:15Z",
+          "updated_at": "2026-11-23T18:43:17Z",
+          "digest": "sha256:a365b685ffa8bd2532361d5202cc7c85c2d296babad4157fb33b9dfae941ed7e",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v0.6.9",
+      "name": "GuoDuo 0.6.9",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-23",
+      "published_at": "2026-11-23T14:25:46Z",
+      "body": "# GuoDuo 0.6.9\n\n## 修复\n- 红果 App 高清片源恢复：所有集数（不再只有前 5 集）都能取到原画质片源，最高 1080P，取源约 1 秒。\n- 0.6.8 的官网 360P 兜底保留为备用线路，App 接口再出问题时自动顶上。\n- 同步上游 hongguo-drama 8.1。\n",
+      "ipas": [
+        {
+          "name": "GuoDuo-0.6.9-unsigned.ipa",
+          "size": 4110515,
+          "url": "https://github.com/81199000/GuoDuo/releases/download/v0.6.9/GuoDuo-0.6.9-unsigned.ipa",
+          "id": 783251803,
+          "created_at": "2026-11-23T14:25:48Z",
+          "updated_at": "2026-11-23T14:25:49Z",
+          "digest": "sha256:6a42367f459284579bd598e12dcd048679445df3946939e8e3f8847e1a2ab9df",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v0.6.8",
+      "name": "GuoDuo 0.6.8",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-23",
+      "published_at": "2026-11-23T10:03:08Z",
+      "body": "# GuoDuo 0.6.8\n\n## 修复\n- 红果 App 播放接口今天起整体失效（所有剧集都取不到片源、播放不了）：改走红果官网网页播放器的公开片源兜底，又能正常播放和下载了。\n- 兜底片源是完整一集、360P 清晰度；等红果 App 接口恢复，会自动切回原来的高清片源，不用手动操作。\n- 同步上游 hongguo-drama 8.0 的取源修复。\n",
+      "ipas": [
+        {
+          "name": "GuoDuo-0.6.8-unsigned.ipa",
+          "size": 4109995,
+          "url": "https://github.com/81199000/GuoDuo/releases/download/v0.6.8/GuoDuo-0.6.8-unsigned.ipa",
+          "id": 782428912,
+          "created_at": "2026-11-23T10:03:10Z",
+          "updated_at": "2026-11-23T10:03:11Z",
+          "digest": "sha256:e66f4ea58892fdccbda3e583ce11c2937b35a0d87859ef6e8ae923dd67520e69",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v0.6.7",
+      "name": "GuoDuo 0.6.7",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-23",
+      "published_at": "2026-11-23T08:42:06Z",
+      "body": "# GuoDuo 0.6.7\n\n## 修复\n- 看剧时点到屏幕顶部（状态栏）会突然跳回第 1 集：竖滑选集和推荐流不再响应系统的「点状态栏回到顶部」，误触不会再把进度甩回开头。\n\n## 其他\n- 发版脚本、仓库地址等维护性调整，不影响使用。\n",
+      "ipas": [
+        {
+          "name": "GuoDuo-0.6.7-unsigned.ipa",
+          "size": 4109211,
+          "url": "https://github.com/81199000/GuoDuo/releases/download/v0.6.7/GuoDuo-0.6.7-unsigned.ipa",
+          "id": 782190745,
+          "created_at": "2026-11-23T08:42:09Z",
+          "updated_at": "2026-11-23T08:42:10Z",
+          "digest": "sha256:3271a85f3510ce1456e6004b1be25e940ca0fe0793b7c53a7c63633d69589407",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v0.6.6",
+      "name": "GuoDuo 0.6.6",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-21",
+      "published_at": "2026-11-21T11:29:25Z",
+      "body": "# GuoDuo 0.6.6\n\n## 修复\n- 很多剧打开就提示「App 接口返回空响应（HTTP 200）」、点重试也放不了：红果最近改了播放接口，原来两条取片源的接口都开始返回空内容。现在同步了上游（hongguo-drama 7.7）的修复，多了一条备用播放接口，前两条取不到会自动换它，并换新的匿名身份最多重试 3 轮。\n",
+      "ipas": [
+        {
+          "name": "GuoDuo-0.6.6-unsigned.ipa",
+          "size": 4099381,
+          "url": "https://github.com/81199000/GuoDuo/releases/download/v0.6.6/GuoDuo-0.6.6-unsigned.ipa",
+          "id": 775382105,
+          "created_at": "2026-11-21T11:38:20Z",
+          "updated_at": "2026-11-21T11:38:21Z",
+          "digest": "sha256:5bb0391ac2413edb8dab02ab328f11b30b78d0748beec23129c254fb8619cc99",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v0.6.5",
+      "name": "GuoDuo 0.6.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-21",
+      "published_at": "2026-11-21T11:28:47Z",
+      "body": "# GuoDuo 0.6.5\n\n## 调整\n- 去掉「离线下载」：详情页不再有「下载」按钮，「我的」里不再有「离线下载」，也不再支持存相册、导出和合并。\n- 升级后会自动删掉以前离线下载的视频，释放空间；正常在线观看、推荐预加载不受影响。\n- 不再申请相册写入权限。\n\n## 修复\n- 偶尔提示「App 接口返回空响应」、剧放不了：红果接口偶尔回空包时，重试走到了一个已经失效的旧接口，等于白试。现在改用当前接口并换新设备重试，接口抖一下也能取到片源。\n\n## 更新\n- 检查更新改到 oneduo.app：GitHub 旧仓库已停用，「去更新」打开 oneduo.app，用一键签装新版。\n",
+      "ipas": [
+        {
+          "name": "GuoDuo-0.6.5-unsigned.ipa",
+          "size": 4099092,
+          "url": "https://github.com/81199000/GuoDuo/releases/download/v0.6.5/GuoDuo-0.6.5-unsigned.ipa",
+          "id": 775377557,
+          "created_at": "2026-11-21T11:36:34Z",
+          "updated_at": "2026-11-21T11:36:35Z",
+          "digest": "sha256:86c80ec8fb2f1b86fd6c2a0d49cb1bde2ec84343c346a7a417fd84fe0be946f0",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v0.6.4",
+      "name": "GuoDuo 0.6.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-11-19",
+      "published_at": "2026-11-19T08:23:43Z",
+      "body": "## GuoDuo 0.6.4\n\n**推荐**\n- 打开 App 后台先备好几部推荐，点进推荐直接放本地文件；滑动更顺，不再跳回开头\n- 看过的会记住，下次不再推荐同一集；第 1 集都看完了改从第 2 集推荐\n- 缓存跨启动保留，下次打开不用重新下载\n\n**我的**\n- 继续观看、收藏、红果 App 观看记录改成一排横滑，点「全部」看完整列表\n- 页面最底下加了 logo、名字、简介和仓库链接\n\n**其他**\n- 打开 App 默认进「发现」\n- 最低系统改为 iOS / iPadOS 18.4\n",
+      "ipas": [
+        {
+          "name": "GuoDuo-0.6.4-unsigned.ipa",
+          "size": 4158618,
+          "url": "https://github.com/81199000/GuoDuo/releases/download/v0.6.4/GuoDuo-0.6.4-unsigned.ipa",
+          "id": 766876133,
+          "created_at": "2026-11-19T08:31:07Z",
+          "updated_at": "2026-11-19T08:31:15Z",
+          "digest": "sha256:c7fb58856a5ecccfbe0b85f7de6ca2a15929783400834211c2e3acacbf9c9184",
+          "state": "uploaded"
+        }
+      ]
+    }
   ]
 }

@@ -2,11 +2,11 @@
 
 [应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
 
-电影、剧集、短视频与视频播放器，共 19 项。
+电影、剧集、短视频与视频播放器，共 20 项。
 
 ## 应用
 
-[AerioTV](#app-app.molinete.aerio) · [AvPlay](#app-com.javdb.avplay2) · [CupO-X](#app-com.cupo.x) · [HGhubX](#app-com.hghubx.app) · [INSAV](#app-com.ios151.insav) · [i短剧](#app-com.local.stv) · [MarcoMovie](#app-com.pilipala.marcomovie) · [Mirarr](#app-com.example.mirarr) · [MoviePilot](#app-com.moviepilot.app) · [MoviePilotLite](#app-com.altman.moviepilot) · [MyDouyin](#app-dev.margbug.mydouyin.ios) · [Opaline](#app-com.verback.ytlite) · [PiliPlus](#app-com.example.piliplus) · [ReelFlow](#app-com.reelflow.app) · [SceneBox](#app-app.scenebox.scenebox) · [TwitchAdBlock](#app-tv.twitch) · [Yattee](#app-stream.yattee.app) · [YouProEXTRA](#app-com.google.ios.youtube) · [小果影视](#app-com.yingshib.xg)
+[AerioTV](#app-app.molinete.aerio) · [AvPlay](#app-com.javdb.avplay2) · [CupO-X](#app-com.cupo.x) · [HGhubX](#app-com.hghubx.app) · [INSAV](#app-com.ios151.insav) · [i短剧](#app-com.local.stv) · [MarcoMovie](#app-com.pilipala.marcomovie) · [Mirarr](#app-com.example.mirarr) · [MoviePilot](#app-com.moviepilot.app) · [MoviePilotLite](#app-com.altman.moviepilot) · [MyDouyin](#app-dev.margbug.mydouyin.ios) · [Opaline](#app-com.verback.ytlite) · [PiliPlus](#app-com.example.piliplus) · [ReelFlow](#app-com.reelflow.app) · [SceneBox](#app-app.scenebox.scenebox) · [TwitchAdBlock](#app-tv.twitch) · [Yattee](#app-stream.yattee.app) · [YouProEXTRA](#app-com.google.ios.youtube) · [小果影视](#app-com.yingshib.xg) · [果多](#app-me.rrmm.hongguo)
 
 <a name="app-app.molinete.aerio"></a>
 ### AerioTV
@@ -187,5 +187,14 @@
 - 默认 `2.0.7`（构建 `119352`） · iOS 15.5+ · 预发布 · [发行记录](https://github.com/Xanerix/guoapp/releases/tag/app-pre-release)
 - 兼容 `2.0.5`（构建 `117`） · iOS 15.1+ · [发行记录](https://github.com/Xanerix/guoapp/releases/tag/app-v2.0.5-117)
 - 最近匹配的预发布资产标签 `app-pre-release`
+
+[回到本分类](#应用)
+
+<a name="app-me.rrmm.hongguo"></a>
+### 果多
+
+`me.rrmm.hongguo` · [81199000/GuoDuo](https://github.com/81199000/GuoDuo)
+
+- 默认 `1.3.2`（构建 `57`） · iOS 18.4+ · [发行记录](https://github.com/81199000/GuoDuo/releases/tag/v1.3.2)
 
 [回到本分类](#应用)

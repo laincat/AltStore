@@ -515,6 +515,31 @@ UPSTREAM_APPS = [
         ),
     },
     {
+        "bundleIdentifier": 'me.rrmm.hongguo',
+        "repo": '81199000/GuoDuo',
+        "asset": lambda n: re.fullmatch(r'GuoDuo-[0-9][0-9A-Za-z._+-]*-unsigned\.ipa', n) is not None,
+        "name": '果多',
+        "developerName": '81199000',
+        "subtitle": '红果短剧第三方 iOS 客户端',
+        "category": 'entertainment',
+        "sourceGroup": 'video',
+        "tintColor": '#EE3B45',
+        "icon": 'docs/brand/app-icon.png',
+        "appPermissions": {
+            "entitlements": [],
+            "privacy": {
+                "NSCameraUsageDescription": '扫电视上的二维码，连接果多 TV 遥控。',
+                "NSLocalNetworkUsageDescription": '果多需要访问本地网络，才能找到你家里的电视、安装果多 TV 和用手机遥控。',
+            },
+        },
+        "description": (
+            '果多是使用 SwiftUI 开发的非官方红果短剧客户端，适配 iPhone 和 iPad，支持竖滑追剧、弹幕和投屏。'
+            '\n\n上游项目：https://github.com/81199000/GuoDuo'
+            '\n官网：https://oneduo.app'
+            '\nIPA 直连项目的 GitHub Release，需自行签名安装。'
+        ),
+    },
+    {
         "bundleIdentifier": 'com.moviepilot.app',
         "repo": 'jxxghp/MoviePilot-App',
         "asset": lambda n: re.match('^MoviePilot\\-[0-9A-Za-z._+-]+\\-unsigned\\.ipa$', n) is not None,
