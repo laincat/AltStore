@@ -386,12 +386,18 @@ function diffProbe(previous, current, urls) {
 
 // Read existing pipe-delimited KV values without rewriting them. A quoted ETag
 // may itself contain a pipe. The weak prefix does not change the opaque value.
-function ruleValidator(value) {
+function ruleValidator(value, observed = false) {
   const raw = typeof value === "string" ? value : "";
   const match = /^(?:W\/)?("[\x21\x23-\x7e\x80-\xff]*")(?=\||$)/.exec(raw);
-  const fields = raw.slice(match?.[0].length || 0).split("|");
-  const lm = fields.find(field => /^[a-z]{3}, \d{2} [a-z]{3} \d{4} \d{2}:\d{2}:\d{2} GMT$/i.test(field));
-  return { tag: match?.[1], modified: parseTime(lm), length: fields.find(field => /^\d+$/.test(field)) };
+  const rest = raw.slice(match?.[0].length || 0);
+  const fields = rest.split("|");
+  const modified = fields.find(field => /^[a-z]{3}, \d{2} [a-z]{3} \d{4} \d{2}:\d{2}:\d{2} GMT$/i.test(field)
+    && parseTime(field) != null);
+  // A length stored alongside a legacy ETag may describe compressed bytes.
+  // Mark lengths learned from a HEAD without an ETag as safe for future fallback.
+  const length = match && !observed ? /(?:^|\|)identity-length=(\d+)(?:\||$)/.exec(rest)?.[1] :
+    fields.find(field => /^\d+$/.test(field));
+  return { tag: match?.[1], modified, length };
 }
 
 function compareRules(previous, current, urls) {
@@ -399,20 +405,28 @@ function compareRules(previous, current, urls) {
   let seeded = false;
   for (const url of urls) {
     const before = ruleValidator(previous[url]);
-    const after = ruleValidator(current[url]);
-    const changed = before.tag && after.tag ? before.tag !== after.tag :
-      (before.modified != null && after.modified != null && before.modified !== after.modified) ||
-      (!before.tag && !after.tag && before.length != null && after.length != null && before.length !== after.length);
-    if (changed) {
-      pending.push(url);
-    } else if (!before.tag && (after.tag ||
-      (before.modified == null && before.length == null && (after.modified != null || after.length != null)))) {
-      // Establish a comparable baseline when this URL supplies a usable validator.
-      seeded = true;
-    } else {
-      // Keep the last good observation across failed or equivalent responses.
-      current[url] = previous[url];
+    const after = ruleValidator(current[url], true);
+    if (before.tag && after.tag) {
+      if (before.tag !== after.tag) pending.push(url);
+      else current[url] = previous[url];
+      continue;
     }
+    const changed = (before.modified && after.modified && parseTime(before.modified) !== parseTime(after.modified)) ||
+      (before.length && after.length && before.length !== after.length);
+    const learned = (!before.tag && after.tag) || (!before.modified && after.modified) || (!before.length && after.length);
+    if (!changed && !learned) {
+      current[url] = previous[url];
+      continue;
+    }
+    if (changed) pending.push(url);
+    else seeded = true;
+
+    // Keep the last ETag while advancing fallback signals from a successful HEAD.
+    // If an ETag just returned, leave its representation length out of that baseline.
+    const tag = after.tag || before.tag;
+    const length = after.tag ? undefined : after.length || before.length;
+    current[url] = [tag, after.modified || before.modified,
+      tag && length ? `identity-length=${length}` : length].filter(Boolean).join("|");
   }
   return { pending, seeded };
 }

@@ -452,6 +452,47 @@ test("Rules can establish its first good observation and use comparable fallback
   assert.equal((await checkRules(lengthOnly, { "content-length": "120" })).dispatches, 0);
 });
 
+test("Rules learns fallback validators after the set of response headers changes", async () => {
+  const dateA = "Thu, 17 Dec 2026 10:00:00 GMT";
+  const dateB = "Fri, 18 Dec 2026 10:00:00 GMT";
+  const dated = (date) => ({ "last-modified": date, "content-length": "31282" });
+  const short = { "content-length": "209" };
+  const long = { "content-length": "215" };
+  const variants = [
+    { previous: measuredGzip.etag, heads: [dated(dateA), dated(dateA), dated(dateB), dated(dateB)], want: [0, 0, 1, 0] },
+    { previous: "31282", heads: [dated(dateA), dated(dateB), dated(dateB)], want: [0, 1, 0] },
+    { previous: dateA, heads: [short, long, long], want: [0, 1, 0] },
+    // Do not use the length from a legacy ETag as an identity fallback.
+    { previous: `${measuredGzip.etag}|123`, heads: [short, long, long], want: [0, 1, 0] },
+  ];
+  const results = [];
+  for (const { previous, heads } of variants) {
+    const state = seenRule(previous);
+    const sent = [];
+    for (const headers of heads) sent.push((await checkRules(state, headers)).dispatches);
+    results.push(sent);
+  }
+  assert.deepEqual(results, variants.map(({ want }) => want));
+});
+
+test("Rules keeps the old ETag across fallback, mixed URLs and a busy retry", async () => {
+  const state = kv({ "seen:rules": JSON.stringify({ [RULE_URL]: measuredGzip.etag, [ANOTHER_RULE]: '"old"' }) });
+  const fallback = { "last-modified": "Thu, 17 Dec 2026 10:00:00 GMT", "content-length": "31282" };
+  const first = await checkRules(state, fallback, { extra: { etag: '"new"' } });
+  assert.deepEqual(first.pending, [ANOTHER_RULE]);
+  assert.equal(first.dispatches, 1);
+  const known = JSON.parse(state.store.get("seen:rules"))[RULE_URL];
+  assert.ok(known.startsWith(`${measuredTag}|`));
+  assert.equal((await checkRules(state, measuredIdentity, { extra: { etag: '"new"' } })).dispatches, 0);
+  const changed = { ...fallback, etag: '"replacement"' };
+  const busy = await checkRules(state, changed, { busy: true, extra: { etag: '"new"' } });
+  assert.deepEqual(busy.pending, [RULE_URL]);
+  assert.equal(busy.dispatches, 0);
+  assert.equal(JSON.parse(state.store.get("seen:rules"))[RULE_URL], known);
+  assert.equal((await checkRules(state, changed, { extra: { etag: '"new"' } })).dispatches, 1);
+  assert.equal((await checkRules(state, changed, { extra: { etag: '"new"' } })).dispatches, 0);
+});
+
 test("GeoIP keeps legacy validator comparison and request counts", async () => {
   const geoip = { ...ruleTarget, id: "geoip", repo: "laincat/GeoIP", workflow: "build.yml" };
   const state = kv({ "seen:geoip": JSON.stringify({ [RULE_URL]: measuredGzip.etag }) });
