@@ -43131,6 +43131,16 @@
       ]
     },
     {
+      "tag": "android-mobile-v0.7.32",
+      "name": "Marco Movie Android 手机 / 平板 0.7.32",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-18",
+      "published_at": "2026-12-18T09:29:31Z",
+      "body": "# Marco Movie Android 手机 / 平板 0.7.32\n\n适用于 Android 6 及以上，版本代码 132。沿用正式签名，可覆盖升级此前的手机版并保留本地配置与收藏；本次更新仅面向 Android 手机和平板，不更改电视端或其他平台。\n\n- **Android 16/17 底层稳定与防崩溃加固**：修复 Mali / Immortalis GPU（玄戒 O1、天玑、Exynos、Tensor 等）在 Android 16/17 上使用 MPV `vo=gpu-next` 时由 `libplacebo` 触发的 `glGetQueryObjectuiv` Native `SIGSEGV` 闪退，自动切换安全 `vo=gpu` 并保留 HDR10 色调映射；系统性排查并修复文件描述符（FD）与内存泄漏、输入法通道及窗口生命周期异常，消除 Android 16 偶发 `InputChannel` `SIGABRT` 闪退。\n- **MPV B 站「真彩 HDR」暗沉与画质切换修复**：自动识别 `.mpd` / 查询参数 DASH 流直连 Media3 硬件 HDR10 `SurfaceView` 并跳过磁盘单文件缓存，彻底解决内置 `libmpv` 不支持 DASH 导致回退后画面锁死在 8-bit SDR `TextureView` 发暗的问题；同步完善内嵌小窗与全屏画质切换时的请求头保留、缓存块完整性校验及并发淘汰防护。\n- **设置页弹窗关闭闪烁与状态栏抖动修复**：分离底部弹窗遮罩层与卡片容器，消除关闭时整卡半透与重绘闪烁；全系统版本统一浅色/深色状态栏图标极性；设置页弹窗关闭改为原地刷新并用 `OnPreDrawListener` 锁定滚动位置，彻底消除 1 帧回顶闪跳与抽搐；同步补充「播放页状态信息与位置」随控件隐藏说明与搜索词。\n- **夸克网盘 404 恢复与转码 HLS 兼容**：增强夸克原盘异常重开后的 HTTP 404 / 21001 重试与自动重存新 `fid` 恢复，将夸克转码 `.m3u8` 移交 `HlsStreamProxy` 避免单文件代理 502/403，并补全账号切换或隐私模式下的撤销守卫。\n- **应用内更新检测体验升级**：版本检测支持打开即自动复查、真实切换源站后立即重检、安装后自动清理陈旧缓存与角标联动刷新，消除“已有新版却误提示已是最新”或重复提示已安装的问题。\n- **多项手机端已确认 Issue 集中修复**：修复浅色模式下目录/云盘/磁力页画布与壁纸遮罩对比度及重复 TV 大标题；修正全屏左上角艺术水印挖孔避让与 180° 旋转实时刷新；实现自动连播/切集/跨 50 集分页/自动切线后的详情页选集高亮、主播放钮与下载按钮同步联动；修复切换或合并多仓子仓库及自动刷新后「切换子仓库」入口消失；打通 WebDAV 多端同步跨设备重复历史折叠与时钟偏差安全墓碑，杜绝电视/手机重复观影记录。\n",
+      "ipas": []
+    },
+    {
       "tag": "android-mobile-v0.7.31",
       "name": "Marco Movie Android 手机 / 平板 0.7.31",
       "pre": false,
@@ -44668,47 +44678,6 @@
       "published_at": "2026-11-25T14:52:19Z",
       "body": "# Marco Movie Android Lite 0.5.10\r\n\r\n发布日期：2026-11-25。应用版本 `0.5.10`（versionCode `60`）。专为 Android 4.0+（API 14+）老旧电视、机顶盒与老手机打造的超轻量单 DEX 独立版本（包名 `com.pilipala.marcomovie.lite`，可与标准版共存）。\r\n\r\n## 更新内容\r\n\r\n- **安装后首次启动官方渠道与安全提示弹窗**：安装或升级至本版本后首次启动时自动弹出提示，清晰展示作者各社媒账号名 **PILIPALA来信（小红书、B站、抖音、公众号、视频号）**、**Marco官网：marcotv.wlj9919.top**，并提醒 **下载软件请认准官网地址，以防不明渠道软件添加病毒等不良内容**；点击“我知道了”、“查看官网与交流群”或按返回键确认后持久化记录，后续启动不再重复弹出。\r\n- **新增「设置与联系反馈」页面**：顶部导航栏新增「设置」入口，首页快捷栏与扫码配置页亦提供直达入口；页面集中展示作者各社媒账号名（`PILIPALA来信（小红书、B站、抖音、公众号、视频号）`）、Marco 官网及官网交流群链接（`https://marcotv.wlj9919.top/movie/#group`），并提供带二维码的弹窗（支持无浏览器老电视/机顶盒手机扫码访问，及有浏览器设备一键打开）与随时重看首次启动官方声明入口，同时整合 HTTPS 代理模式、扫码配置、多端网络同步、无线投屏、管理线路与重置观看历史等常用设置项。\r\n\r\n## 包信息与构建记录\r\n\r\n- **安装包**：`MarcoMovie-0.5.10-android-lite.apk`（`1320096` B，兼容别名 `MarcoMovie-0.5.10-lite.apk`），包名 `com.pilipala.marcomovie.lite`，`compile_api: 14` / `min_api: 14`，`armeabi-v7a` 单 DEX。\r\n- **APK SHA-256**：`01492f7b046fdace312ace17e3c8ea145fbc577a522a72f58103798e2d242694`。\r\n- **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`（支持 `v1/v2/v3` 签名，可直接保留数据覆盖既有 Lite 版本）。\r\n- **对应源码包 SHA-256**：`MarcoMovie-android-lite-v0.5.10-source.zip`（`17322951` B）— `1176e2011f57ab50742d180bfab8b48b435f65ddd0136c4eeccc0c7daea0bb68`（附构建报告 `build-report.json`）。\r\n- **构建提交**：`8409afc7fe1158fee2e976f1c9bb766955a778b1`（标签 `android-lite-v0.5.10`）。\r\n\r\n## 验证范围与已知限制\r\n\r\n- **已完成自动化构建与模拟器验收**：API 14 `bootclasspath` 与 `D8 --min-api 14` 单 DEX 编译、`280` 项 JVM 回归、`8` 项 TLS 校验、`20` 项三端源一致性校验、公开内容与 README 版本守卫，以及隔离 Android 4.0.2（API 14）ARM 模拟器 `244` 项端到端回归（含首次启动弹窗、持久化与二次启动免弹窗、设置页社媒/官网交流群与二维码弹窗）及官方 `0.5.9`（`78991a42...9f8d`）保留数据覆盖升级（`6 + 16` 项检查）。\r\n- **已知限制**：本轮设备验收基于 Android 4.0.2 模拟器、回环服务与合成媒体；物理 Android 4.x 老旧电视/机顶盒硬件解码与第三方线上片源未在本轮实机验证（`physical_tv_tested: false`）。\r\n",
       "ipas": []
-    },
-    {
-      "tag": "ios-v0.7.6",
-      "name": "Marco Movie iOS / iPadOS 0.7.6",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-24",
-      "published_at": "2026-11-24T02:56:24Z",
-      "body": "# Marco Movie iOS / iPadOS 0.7.6\n\n发布日期：2026-11-24。应用版本 `0.7.6`（构建号 `99`），继续提供**双包并行构建与 App 内自动分流更新**：主包基于 Xcode `26.6`（`iphoneos26.5` SDK，支持原生 iOS 26 / 27 Liquid Glass，`MinimumOSVersion = 15.0`），同步产出面向 iOS / iPadOS `14.0+` 设备的独立兼容包（Xcode `16.4` / `iphoneos18.5` SDK，`MinimumOSVersion = 14.0`）。本次重点修复 iOS / iPadOS 14–18 底部 Dock 空白毛玻璃条、图标不可见、播放页悬浮条不自动隐藏以及首次安装冷启动白屏问题。\n\n## 更新内容\n\n- **根治 iOS 14–25 幽灵原生 Dock 遮挡与播放页不消失问题（双包同步生效）**：\n  - 修复 `MarcoFlutterViewController.viewDidLayoutSubviews()` 在非 iOS 26 设备上调用 `bringRootChromeToFront()` 时误初始化 `MarcoIos27RootTabChromeController.shared`，导致未配置的空白原生胶囊（`zPosition = 1000`）覆盖 Flutter 底部 Dock、图标不可见且在播放页始终无法自动消失的问题；\n  - 将原生根 Dock 控制器改为 `existingInstance` 延迟实例并增加 `isConfigured` 与 `isAvailable` 双重门禁，iOS 14–25 彻底不再创建或挂载原生根 Dock；\n  - 修复 `< iOS 15` 圆形搜索/Logo 按钮写死 `cornerRadius = 31.0` 在宽屏顶部布局下被裁成菱形的问题，改为随 `dockSize * 0.5` 动态更新；修正 `isEffectiveDark(for:)` 在 `.unspecified` 状态下的深浅色判定。\n- **全路由与播放页全局 Dock 自动隐藏保护**：\n  - 新增 `IosRootTabNavigatorObserver` 与引用计数 `IosLiquidGlassBridge.acquireRootTabSuppression()`，在全屏 `PlayerScreen` 与任意二级路由推入时强制隐藏原生根 Dock，返回主界面后自动恢复，避免任何入口进入播放页后漏出悬浮栏。\n- **iOS 14 首次安装冷启动白屏加固与启动页深浅色自适应**：\n  - 引入 `MarcoBootstrapApp` 在启动瞬间立即绘制首帧并解除白屏 `LaunchScreen`，按系统深浅色显示自适应底色与品牌 Logo，初始化异常时提供“重新加载”恢复页而非静默停留在空白界面；\n  - iOS 端延迟加载 `Mpv.framework`（仅在 `VideoKernel.create()` 实际使用 MPV 时初始化），避免首帧前同步 `dlopen` 阻塞；\n  - 为 `StorageService.init()` 增加 `SharedPreferences` 冷启动竞态退避重试、`getApplicationSupportDirectory()` 2s 超时回退、Keychain 读写 2s 超时保护与 iOS 非阻塞 Keychain 水合（WebDAV 启动同步异步等待 `waitForCredentialsReady()`）；`IosLiquidGlassBridge.ensureInitialized()` 遇到冷启动 `MissingPluginException` 不再永久锁死失败状态；\n  - `LaunchScreen.storyboard`、`Main.storyboard`、`MarcoFlutterViewController.viewDidLoad()` 与 `AppDelegate` 统一适配 iOS 13+ `systemBackgroundColor`，消除深色模式冷启动白闪。\n\n## 包信息与构建记录\n\n- **未签名主包（iOS / iPadOS 15.0+，原生 iOS 26 / 27 Liquid Glass SDK）**：`MarcoMovie-0.7.6-ios-iphone-ipad-unsigned.ipa`（`63909247` B，兼容别名 `MarcoMovie-0.7.6-ios-unsigned.ipa`），SHA-256：`e143423f039780f85d40514a",
-      "ipas": [
-        {
-          "name": "MarcoMovie-0.7.6-ios-iphone-ipad-unsigned.ipa",
-          "size": 63909247,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.6/MarcoMovie-0.7.6-ios-iphone-ipad-unsigned.ipa",
-          "id": 785337432,
-          "created_at": "2026-11-24T02:08:52Z",
-          "updated_at": "2026-11-24T02:55:51Z",
-          "digest": "sha256:e143423f039780f85d40514a590b7a1304c9ce76dace4b8e29be9928a79a341a",
-          "state": "uploaded"
-        },
-        {
-          "name": "MarcoMovie-0.7.6-ios-unsigned.ipa",
-          "size": 63909247,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.6/MarcoMovie-0.7.6-ios-unsigned.ipa",
-          "id": 785337415,
-          "created_at": "2026-11-24T02:08:52Z",
-          "updated_at": "2026-11-24T02:56:22Z",
-          "digest": "sha256:e143423f039780f85d40514a590b7a1304c9ce76dace4b8e29be9928a79a341a",
-          "state": "uploaded"
-        },
-        {
-          "name": "MarcoMovie-0.7.6-ios14-unsigned.ipa",
-          "size": 63904663,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.6/MarcoMovie-0.7.6-ios14-unsigned.ipa",
-          "id": 785337437,
-          "created_at": "2026-11-24T02:08:52Z",
-          "updated_at": "2026-11-24T02:56:22Z",
-          "digest": "sha256:2e73155cb32176a632afeb715a6c483b526ccda7c4dce5def0791c468e357e4a",
-          "state": "uploaded"
-        }
-      ]
     }
   ],
   "TMaume/Recon-Bolt-Revived": [
