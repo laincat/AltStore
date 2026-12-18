@@ -41,6 +41,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from build_source import repo_of
+from render_docs import history_stamp
 from split_sources import GROUPS, SOURCE_FILES, source_group
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,7 +55,7 @@ LABELS = {
     LABEL_REQUEST: ("0E8A16", "自动收录的触发门禁，维护者手动加上"),
     LABEL_NEEDS: ("FBCA04", "自动收录缺少必要信息，补齐后重新加 收录请求"),
     LABEL_DONE: ("1D76DB", "自动收录已合并进目录"),
-    LABEL_FAILED: ("B60205", "自动收录门禁失败，已回滚，可重试"),
+    LABEL_FAILED: ("B60205", "自动收录未完成，可重试"),
 }
 
 SUBSCRIPTIONS = {name: f"https://github.com/laincat/AltStore/releases/download/latest/{name}"
@@ -480,9 +481,10 @@ def insert_entry(root: Path, block: str) -> bool:
 
 
 # ---------------------------------------------------------------- 门禁
-def gates(root: Path, manifest: Path | None = None) -> list:
+def gates(root: Path, manifest: Path | None = None, stamp: str | None = None) -> list:
     py = sys.executable
-    render = [py, "tools/render_docs.py"]
+    stamp = stamp or history_stamp()
+    render = [py, "tools/render_docs.py", "--date", stamp]
     if manifest is not None:
         render.extend(["--manifest", str(manifest)])
     steps = [
@@ -498,16 +500,17 @@ def gates(root: Path, manifest: Path | None = None) -> list:
         ("unittest tests", [py, "-m", "unittest", "discover", "-s", "tests"]),
         ("unittest .github/scripts", [py, "-m", "unittest", "discover", "-s", ".github/scripts"]),
         ("compileall", [py, "-m", "compileall", "-q", "tools", "tests", ".github/scripts"]),
-        ("git diff --check", ["git", "diff", "--check"]),
+        ("git diff --check", ["git", "diff", "--check", "--", *attempt_paths(stamp)]),
     ]
     return steps
 
 
-def run_gates(root: Path, *, req: Request | None = None, doc_outputs: list | None = None) -> tuple:
+def run_gates(root: Path, *, req: Request | None = None, doc_outputs: list | None = None,
+              stamp: str | None = None) -> tuple:
     """跑完整门禁；返回 (是否全绿, 失败步骤名, 输出)。"""
     with tempfile.TemporaryDirectory() as directory:
         manifest = Path(directory) / "generated-docs.txt"
-        result = run_steps(root, gates(root, manifest), req)
+        result = run_steps(root, gates(root, manifest, stamp), req)
         if doc_outputs is not None and manifest.exists():
             doc_outputs.extend(manifest.read_text(encoding="utf-8").splitlines())
         return result
@@ -543,11 +546,6 @@ def git(root: Path, *args: str, check: bool = False) -> subprocess.CompletedProc
                           check=check)
 
 
-def untracked(root: Path) -> set:
-    done = git(root, "ls-files", "--others", "--exclude-standard")
-    return {line for line in done.stdout.splitlines() if line}
-
-
 # 回滚和提交都使用具体产物路径，目录里可以有用户自己的文件。
 TRACKED_OUTPUTS = (
     *SUBSCRIPTIONS, "README.md", "docs/apps/README.md", *(f"docs/apps/{key}.md" for key in GROUPS),
@@ -559,13 +557,22 @@ def output_paths(doc_outputs):
     return tuple(dict.fromkeys((*TRACKED_OUTPUTS, *doc_outputs)))
 
 
-def rollback(root: Path, before_untracked: set, doc_outputs=()) -> None:
-    """恢复生成的已跟踪文件，只删除本轮新增的生成物。"""
-    outputs = output_paths(doc_outputs)
+def attempt_paths(stamp: str) -> tuple[str, ...]:
+    return (*TRACKED_OUTPUTS, "docs/history/README.md", f"docs/history/{stamp[:7]}.md",
+            *(f"{name}.tmp" for name in SUBSCRIPTIONS))
+
+
+def conflicting_outputs(root: Path, paths: tuple[str, ...]) -> str:
+    return git(root, "status", "--porcelain=v1", "--no-renames", "--untracked-files=all",
+               "--ignored=matching", "--", *paths, check=True).stdout.rstrip()
+
+
+def rollback(root: Path, outputs: tuple[str, ...]) -> None:
+    """恢复本轮开始前已确认干净的路径，也清理未完成的生成物。"""
     tracked = git(root, "ls-tree", "-r", "--name-only", "HEAD", "--", *outputs, check=True).stdout.splitlines()
     if tracked:
         git(root, "restore", "--source=HEAD", "--staged", "--worktree", "--", *tracked, check=True)
-    for name in sorted(set(outputs) - set(tracked) - before_untracked):
+    for name in sorted(set(outputs) - set(tracked)):
         target = root / name
         if target.is_file():
             git(root, "rm", "--cached", "--ignore-unmatch", "--", name, check=True)
@@ -776,7 +783,7 @@ def missing_comment(req: Request) -> str:
 
 def failure_comment(step: str, output: str, secrets=()) -> str:
     return "\n".join([
-        "### 自动收录失败，工作树已回滚",
+        "### 自动收录未完成",
         "",
         "门禁步骤 `%s` 没有通过，本次没有写入任何内容，`main` 也没被改动。" % step,
         "",
@@ -1019,24 +1026,39 @@ def run(issue_number, body, *, root=ROOT, dry_run=False, do_push=False, api=None
             print("  ✓ 关键字段与 asset 行为一致")
         return 0
 
-    before = untracked(root)
-    _, changes = plan_and_apply(req, root, issue_number, dry_run=False)
-    print("已写入：%s" % "、".join(changes or ["（无文件变化，可能条目已存在）"]))
+    # Pin the month for the collision check, renderer and any retry across midnight.
+    stamp = history_stamp()
+    paths = attempt_paths(stamp)
 
-    doc_outputs = []
-    ok, step, output = run_gates(root, req=req, doc_outputs=doc_outputs)
-    if ok:
-        try:
-            sha = commit(root, req, issue_number, doc_outputs)
-        except ValueError as exc:
-            ok, step, output = False, "提交收录产物", str(exc)
-    if not ok:
-        rollback(root, before, doc_outputs)
-        print("门禁失败：%s，已回滚" % step)
+    def fail(step, output):
+        print("收录停止：%s" % step)
         print(tail(output, 1200))
         if notify:
             notify.comment(issue_number, failure_comment(step, output, secrets))
             notify.add_labels(issue_number, [LABEL_FAILED])
+
+    def attempt():
+        conflicts = conflicting_outputs(root, paths)
+        if conflicts:
+            fail("产物路径有现有改动，已保留", conflicts)
+            return None
+        _, changes = plan_and_apply(req, root, issue_number, dry_run=False)
+        print("已写入：%s" % "、".join(changes or ["（无文件变化，可能条目已存在）"]))
+        doc_outputs = []
+        ok, step, output = run_gates(root, req=req, doc_outputs=doc_outputs, stamp=stamp)
+        if ok:
+            try:
+                if set(doc_outputs) - set(paths):
+                    raise ValueError("文档清单包含本轮未检查的路径")
+                return commit(root, req, issue_number, doc_outputs)
+            except ValueError as exc:
+                step, output = "提交收录产物", str(exc)
+        rollback(root, paths)
+        fail(f"{step}，已回滚本轮产物", output)
+        return None
+
+    sha = attempt()
+    if sha is None:
         return 1
 
     print("已提交 %s" % sha[:7])
@@ -1045,6 +1067,10 @@ def run(issue_number, body, *, root=ROOT, dry_run=False, do_push=False, api=None
         pushed, message = push(root)
         if not pushed:
             print("推送被拒，按远端 main 重新生成一次：%s" % message.splitlines()[-1:])
+            conflicts = conflicting_outputs(root, paths)
+            if conflicts:
+                fail("重试前发现产物路径有现有改动，已保留", conflicts)
+                return 1
             fetched = git(root, "fetch", "--quiet", "origin", "main")
             checkout = fetched if fetched.returncode else git(root, "switch", "--detach", "--quiet", "origin/main")
             if checkout.returncode:
@@ -1053,20 +1079,8 @@ def run(issue_number, body, *, root=ROOT, dry_run=False, do_push=False, api=None
                     notify.comment(issue_number, failure_comment("检出远端 main", checkout.stderr, secrets))
                     notify.add_labels(issue_number, [LABEL_FAILED])
                 return 1
-            before = untracked(root)
-            plan_and_apply(req, root, issue_number, dry_run=False)
-            doc_outputs = []
-            ok, step, output = run_gates(root, req=req, doc_outputs=doc_outputs)
-            if ok:
-                try:
-                    sha = commit(root, req, issue_number, doc_outputs)
-                except ValueError as exc:
-                    ok, step, output = False, "提交收录产物", str(exc)
-            if not ok:
-                rollback(root, before, doc_outputs)
-                if notify:
-                    notify.comment(issue_number, failure_comment(step, output, secrets))
-                    notify.add_labels(issue_number, [LABEL_FAILED])
+            sha = attempt()
+            if sha is None:
                 return 1
             pushed, message = push(root)
         if not pushed:

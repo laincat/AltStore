@@ -194,7 +194,9 @@ def append_changelog(lines: list[str], stamp: str, identity: str, outputs: list[
     write_changed(CHANGELOG, replace_block(index, HISTORY_BEGIN, HISTORY_END,
                                           "\n".join(f"- [{p.stem}]({p.name})" for p in months)))
     if outputs is not None:
-        outputs.extend([CHANGELOG, path])
+        outputs.append(CHANGELOG)
+        if path == current:
+            outputs.append(path)
     return known is None
 
 
@@ -240,6 +242,10 @@ def refresh_catalog(apps: list[dict]) -> list[Path]:
     write_changed(outputs[0], "\n".join(index))
     return outputs
 
+def history_stamp() -> str:
+    return datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M (UTC+8)")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--date", default=None, help="记录用时间（默认取当前 UTC+8）")
@@ -257,7 +263,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"应用目录已刷新（{len(apps)} 项）")
 
     if not args.no_changelog:
-        stamp = args.date or datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M (UTC+8)")
+        stamp = args.date or history_stamp()
         previous = head_apps()
         lines = diff_lines(previous, apps)
         identity = sha256(json.dumps([previous, apps], sort_keys=True).encode()).hexdigest() if lines else ""

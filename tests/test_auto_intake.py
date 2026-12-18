@@ -323,6 +323,98 @@ class SafetyTests(unittest.TestCase):
 
 
 class GeneratedOutputTests(unittest.TestCase):
+    def test_intake_preserves_the_index_and_worktree_when_outputs_conflict(self):
+        stamp = "2027-01-01 01:00 (UTC+8)"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            intake.git(root, "init", "-q", check=True)
+            intake.git(root, "config", "core.autocrlf", "false", check=True)
+            readme = root / "README.md"
+            readme.write_bytes(b"baseline\n")
+            history = root / "docs/history"
+            history.mkdir(parents=True)
+            index = history / "README.md"
+            index.write_bytes(b"history baseline\n")
+            intake.git(root, "add", ".", check=True)
+            intake.git(root, "-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid",
+                       "commit", "-qm", "Fixture", check=True)
+            unrelated = history / "review-unrelated.txt"
+            unrelated.write_bytes(b"unrelated staged draft\n")
+            intake.git(root, "add", "--", unrelated.relative_to(root).as_posix(), check=True)
+            readme.write_bytes(b"baseline\nstaged edit\n")
+            intake.git(root, "add", "--", "README.md", check=True)
+            readme.write_bytes(b"baseline\nstaged edit\nunstaged edit\n")
+            before = intake.git(root, "status", "--porcelain", check=True).stdout
+            month = history / "2027-01.md"
+            index_object = intake.git(root, "rev-parse", ":README.md", check=True).stdout.strip()
+            with (patch.object(intake, "history_stamp", return_value=stamp),
+                  patch.object(intake, "plan_and_apply", return_value=("", [])) as apply,
+                  patch.object(intake, "run_gates", return_value=(False, "fixture", "offline failure")) as gate):
+                code, output = quiet(intake.run, 0, MINIMAL, root=root)
+                self.assertEqual(code, 1)
+                self.assertIn("MM README.md", output)
+                apply.assert_not_called()
+                gate.assert_not_called()
+                self.assertEqual(intake.git(root, "status", "--porcelain", check=True).stdout, before)
+                self.assertEqual(intake.git(root, "rev-parse", ":README.md", check=True).stdout.strip(), index_object)
+                self.assertEqual(intake.git(root, "show", ":README.md", check=True).stdout, "baseline\nstaged edit\n")
+                self.assertEqual(readme.read_bytes(), b"baseline\nstaged edit\nunstaged edit\n")
+
+                intake.git(root, "restore", "--staged", "--worktree", "--", "README.md", check=True)
+                month.write_bytes(b"existing month draft\n")
+                code, output = quiet(intake.run, 0, MINIMAL, root=root)
+                self.assertEqual(code, 1)
+                self.assertIn("?? docs/history/2027-01.md", output)
+                self.assertEqual(month.read_bytes(), b"existing month draft\n")
+                apply.assert_not_called()
+                gate.assert_not_called()
+
+                month.unlink()
+
+                def partial_gate(*args, **kwargs):
+                    self.assertEqual(kwargs["stamp"], stamp)
+                    readme.write_bytes(b"generated README\n")
+                    index.write_bytes(b"generated history index\n")
+                    month.write_bytes(b"generated month before manifest\n")
+                    return False, "fixture", "offline failure"
+
+                gate.side_effect = partial_gate
+                code, output = quiet(intake.run, 0, MINIMAL, root=root)
+                self.assertEqual(code, 1)
+                self.assertIn("已回滚本轮产物", output)
+                apply.assert_called_once()
+                self.assertEqual(readme.read_bytes(), b"baseline\n")
+                self.assertEqual(index.read_bytes(), b"history baseline\n")
+                self.assertFalse(month.exists())
+                self.assertEqual(intake.git(root, "status", "--porcelain", check=True).stdout,
+                                 "A  docs/history/review-unrelated.txt\n")
+
+                def passes_gate(*args, **kwargs):
+                    partial_gate(*args, **kwargs)
+                    return True, "", ""
+
+                gate.side_effect = passes_gate
+                code, output = quiet(intake.run, 0, MINIMAL, root=root)
+                self.assertEqual(code, 1)
+                self.assertIn("git add 失败", output)
+                self.assertEqual(readme.read_bytes(), b"baseline\n")
+                self.assertFalse(month.exists())
+                self.assertEqual(intake.git(root, "diff", "--cached", "--name-only", check=True).stdout,
+                                 "docs/history/review-unrelated.txt\n")
+
+                def rejected_push(*args):
+                    month.write_bytes(b"new user draft before retry\n")
+                    return False, "rejected"
+
+                gate.side_effect = None
+                gate.return_value = (True, "", "")
+                with (patch.object(intake, "commit", return_value="fixture-head"),
+                      patch.object(intake, "push", side_effect=rejected_push)):
+                    code, output = quiet(intake.run, 0, MINIMAL, root=root, do_push=True)
+                self.assertEqual(code, 1)
+                self.assertIn("重试前发现产物路径有现有改动", output)
+                self.assertEqual(month.read_bytes(), b"new user draft before retry\n")
+
     def test_new_month_is_committed_and_unrelated_docs_stay_local(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
