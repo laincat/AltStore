@@ -2,12 +2,14 @@
 """收录请求的解析、判定与写盘：用 #7 的真实正文做基准。"""
 import contextlib
 import io
+import json
 import re
 import shutil
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -49,7 +51,7 @@ class ParseTests(unittest.TestCase):
         # 「官方源参考」不是收录字段，不能被误读成上游仓库
         request = intake.build_request(fields, ISSUE7)
         self.assertEqual(request.repo, "Duke486/PixAP")
-        self.assertTrue(request.acg)  # 正文提到 apps-acg.json
+        self.assertEqual(request.source_group, "acg")  # 正文提到 apps-acg.json
 
     def test_issue7_needs_category_and_summary(self):
         # #7 这类旧正文没写分类/简介：只要求补，不猜默认值
@@ -139,15 +141,17 @@ class AssetTests(unittest.TestCase):
 class CatalogTests(unittest.TestCase):
     def test_pixap_is_already_catalogued(self):
         entries = intake.catalog_entries(ROOT)
-        self.assertIn("duke486/pixap", entries)
-        app, filename = intake.published_app(ROOT, "Duke486/PixAP")
+        self.assertIn(("duke486/pixap", "com.duke486.pixez.ipad"), entries)
+        app, filename = intake.published_app(ROOT, "Duke486/PixAP", "com.duke486.pixez.ipad")
         self.assertEqual(app["bundleIdentifier"], "com.duke486.pixez.ipad")
         self.assertEqual(filename, "apps-acg.json")
         self.assertEqual(intake.SUBSCRIPTIONS[filename], intake.SUB_ACG)
 
     def test_intake_routes_by_use(self):
         for category, expected in (
-            ("影音", "apps-acg.json"), ("音乐", "apps-acg.json"), ("漫画", "apps-acg.json"),
+            ("影音", "apps-video.json"), ("影视", "apps-video.json"), ("视频", "apps-video.json"),
+            ("音乐", "apps-music.json"), ("社交", "apps-social.json"), ("漫画", "apps-acg.json"),
+            ("小说", "apps-acg.json"), ("ACG", "apps-acg.json"),
             ("游戏", "apps-games.json"), ("模拟器", "apps-games.json"),
             ("游戏启动器", "apps-games.json"), ("工具", "apps-other.json"),
         ):
@@ -156,9 +160,15 @@ class CatalogTests(unittest.TestCase):
                 request = intake.build_request(fields, MINIMAL)
                 self.assertTrue(request.ok, request)
                 self.assertEqual(intake.requested_source(request), expected)
-        fields = dict(intake.parse_fields(MINIMAL), category="游戏")
-        request = intake.build_request(fields, MINIMAL + "\napps-acg.json")
-        self.assertEqual(intake.requested_source(request), "apps-games.json")
+                cfg = intake.eval_entry(intake.render_entry(request))
+                self.assertEqual(intake.source_group(cfg), request.source_group)
+        for category, group in (("游戏", "games"), ("音乐", "music"), ("entertainment", "acg")):
+            fields = dict(intake.parse_fields(MINIMAL), category=category)
+            request = intake.build_request(fields, MINIMAL + "\napps-acg.json")
+            self.assertEqual(request.source_group, group)
+        self.assertEqual(set(intake.SUBSCRIPTIONS), set(intake.SOURCE_FILES))
+        simulated = [args[2] for _, args in intake.gates(ROOT) if args[1] == "tools/simulate_client.py"]
+        self.assertEqual(tuple(simulated), intake.SOURCE_FILES)
 
     def test_generated_entry_is_equivalent_to_the_hand_made_one(self):
         request = intake.build_request(intake.parse_fields(ISSUE7_RICH), ISSUE7_RICH)
@@ -195,26 +205,55 @@ class WriteTests(unittest.TestCase):
 
     def test_insert_is_valid_python_and_idempotent(self):
         request = intake.build_request(intake.parse_fields(MINIMAL), MINIMAL)
-        block = intake.render_entry(request, issue=7)
-        intake.insert_entry(self.tmp, block)
-        intake.insert_acg(self.tmp, request.name)
+        split_path = self.tmp / "tools" / "split_sources.py"
+        original_split = split_path.read_bytes()
+        _, changes = intake.plan_and_apply(request, self.tmp, issue=7, dry_run=False)
+        self.assertEqual(changes, ["tools/apps_upstream.py"])
         compiled = (self.tmp / "tools" / "apps_upstream.py").read_text(encoding="utf-8")
         compile(compiled, "apps_upstream.py", "exec")
-        split = (self.tmp / "tools" / "split_sources.py").read_text(encoding="utf-8")
-        compile(split, "split_sources.py", "exec")
-        self.assertIn("    'Example',", split)
-        # 第二次写入必须是空操作，不能把条目重复塞进去
-        self.assertFalse(intake.insert_acg(self.tmp, request.name))
+        _, repeat = intake.plan_and_apply(request, self.tmp, issue=7, dry_run=False)
+        self.assertEqual(repeat, [])
+        self.assertEqual(split_path.read_bytes(), original_split)
         self.assertEqual(compiled.count('"repo": %r' % request.repo), 1)
 
-    def test_duplicate_repo_is_detected_before_writing(self):
+    def test_duplicate_pair_is_detected_before_writing(self):
         preseeded = (self.tmp / "tools" / "apps_upstream.py").read_text(encoding="utf-8")
-        request = intake.build_request(intake.parse_fields(ISSUE7_RICH), ISSUE7_RICH)
-        self.assertIn("duke486/pixap", intake.catalog_entries(self.tmp))
-        _exit, output = quiet(intake.run, 7, ISSUE7, root=self.tmp, dry_run=True)
+        self.assertIn(("duke486/pixap", "com.duke486.pixez.ipad"), intake.catalog_entries(self.tmp))
+        body = ISSUE7.replace("Duke486/PixAP", "DUKE486/pixap").replace("com.duke486.pixez.ipad", "COM.duke486.Pixez.iPad")
+        _exit, output = quiet(intake.run, 7, body, root=self.tmp, dry_run=True)
         self.assertIn("已在目录里", output)
         self.assertEqual((self.tmp / "tools" / "apps_upstream.py").read_text(encoding="utf-8"),
                          preseeded)
+
+    def test_same_repo_accepts_distinct_bundle_and_routes_its_own_publication(self):
+        body = (MINIMAL.replace("example-org/example", "duke486/PIXAP")
+                .replace("com.example.app", "com.duke486.pixez.music")
+                .replace("分类：工具", "分类：音乐"))
+        req = intake.build_request(intake.parse_fields(body), body)
+        _, output = quiet(intake.run, 8, body, root=self.tmp, dry_run=True)
+        self.assertIn("生成的条目", output)
+        self.assertIn("apps-music.json", output)
+        _, changes = intake.plan_and_apply(req, self.tmp, issue=8, dry_run=False)
+        self.assertEqual(changes, ["tools/apps_upstream.py"])
+        entries = intake.catalog_entries(self.tmp)
+        self.assertIn(("duke486/pixap", "com.duke486.pixez.music"), entries)
+        self.assertIn(("duke486/pixap", "com.duke486.pixez.ipad"), entries)
+
+        for bundle, group in (("com.duke486.pixez.ipad", "acg"), (req.bundle, "music")):
+            app = {"name": group, "bundleIdentifier": bundle, "sourceGroup": group,
+                   "versions": [{"source": "https://github.com/Duke486/PixAP/releases/tag/v1"}]}
+            (self.tmp / f"apps-{group}.json").write_text(json.dumps({"apps": [app]}), encoding="utf-8")
+        app, filename = intake.published_app(self.tmp, req.repo, req.bundle.upper())
+        self.assertEqual((app["bundleIdentifier"], filename), (req.bundle, "apps-music.json"))
+        _, output = quiet(intake.run, 8, body, root=self.tmp, dry_run=True)
+        self.assertIn("已在目录里", output)
+        self.assertIn(intake.SUBSCRIPTIONS["apps-music.json"], output)
+        with patch.object(intake, "gates", return_value=[]):
+            self.assertTrue(intake.run_gates(self.tmp, req=req)[0])
+            req.bundle = req.bundle.upper()
+            self.assertFalse(intake.run_gates(self.tmp, req=req)[0])
+            (self.tmp / "apps-music.json").unlink()
+            self.assertFalse(intake.run_gates(self.tmp, req=req)[0])
 
     def test_dry_run_for_new_app_does_not_touch_the_tree(self):
         before = (self.tmp / "tools" / "apps_upstream.py").read_text(encoding="utf-8")

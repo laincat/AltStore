@@ -12,7 +12,7 @@
 
 ```
 检查上游 Release（--refresh） → 重新生成 apps.json → verify_source.py 结构校验
-  → split_sources.py 生成并校验 ACG、游戏、其他三个分类源
+  → split_sources.py 按用途生成并校验分类源，每份最多 50 项
   → 总源与分类源跑 SideStore / LiveContainer 解析模拟
   → 有变更才提交 → 更新 GitHub Release 附件 → 同步 CNB 分支与 Release
 ```
@@ -102,9 +102,9 @@ issue（opened / labeled，且带 收录请求）
   → 严校验：owner/repo 正则、地址必须 https、Bundle ID 形态、正则必须能编译且只指向 .ipa
   → 缺必填项、分类无法识别、或没有可用 .ipa 资产：只评论 + 待补充信息，issue 保持 open
   → 核对上游 Release 里真的有匹配的 .ipa 资产
-  → 写进 tools/apps_upstream.py（游戏、模拟器和游戏启动器进 apps-games.json；漫画、影音、音乐或正文指定 apps-acg.json 的非游戏条目写入 ACG_AND_VIDEO；工具和其他应用进 apps-other.json）
+  → 按 Bundle ID 去重，把应用及分源分类写入 tools/apps_upstream.py
   → 完整门禁：build_source --refresh → verify_source --min-apps auto → split_sources → render_docs
-                → 总源和三个分类源各跑 simulate_client --client all → tests → .github/scripts → compileall → git diff --check
+                → 总源和所有分类源各跑 simulate_client --client all → tests → .github/scripts → compileall → git diff --check
   → 全绿：提交并 push main → 评论致谢（应用名 / Bundle ID / 版本 / 最低系统 / 归类 / 订阅链接）→ 加 已收录 → 关闭
   → 任何一步失败：git checkout -- . 回滚 → 评论错误摘要（凭据已抹掉）→ 加 自动收录失败 → issue 保持 open
 ```

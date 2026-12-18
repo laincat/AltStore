@@ -5,6 +5,42 @@
 
 <!-- changelog:begin -->
 
+## 2026-12-18 09:29 (UTC+8)
+
+- 新增 **AerioTV** 1.8.45
+- 新增 **AppDB** 1.1.6
+- 新增 **Azula** 1.0
+- 新增 **BHInstagram** 380.0.0
+- 新增 **Code App** 1.12.4
+- 新增 **DebToIPA** 1.0.2
+- 新增 **Delta** 2.0.1
+- 新增 **Flectar Mail** 0.1.0
+- 新增 **FullGram** 13.3
+- 新增 **Henge** 0.3.0
+- 新增 **IPA Watch** 1.3.6
+- 新增 **iSH** 1.3.3
+- 新增 **LBox** 1.2
+- 新增 **Mirarr** 3.3.6
+- 新增 **ModMyIPA** 1.0
+- 新增 **MusicDL** 1.1.10
+- 新增 **MyDouyin** 0.4.2
+- 新增 **NeoFreeBird** 12.53
+- 新增 **Paperback** 0.8.11
+- 新增 **Pocket8** 1.6.2
+- 新增 **PojavLauncher** 2.2
+- 新增 **PPSSPP** 20000.1.0
+- 新增 **Provenance Alpha** 3.4.0
+- 新增 **Reynard Browser** 0.25.1
+- 新增 **S2Arm** 0.8.3
+- 新增 **Spotube 5 (Legacy)** 5.1.2
+- 新增 **Spotube 6** 1.0
+- 新增 **TwinDesk** 3.3.5
+- 新增 **TwitchAdBlock** 32.4
+- 新增 **Unbound** 355.0_1.13.2
+- 新增 **UTM SE** 5.0.9
+- 新增 **Yattee** 2.0.0
+
+
 ## 2026-12-18 04:12 (UTC+8)
 
 - **小果影视** 2.0.7 构建 119351 → 119352

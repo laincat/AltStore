@@ -5,6 +5,7 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 import { check, checkTarget, runState } from "../src/index.js";
 
@@ -67,7 +68,7 @@ const run = (status, conclusion, createdMinutesAgo, updatedMinutesAgo = createdM
 });
 
 // Serves the fixed set of endpoints a catalog check touches and records every call.
-function serve({ upstreamTag = "1.0.0", runs = [], commitMinutesAgo, assetMinutesAgo, files = {}, assets, extraReleases = [] } = {}) {
+function serve({ upstreamTag = "1.0.0", runs = [], commitMinutesAgo, assetMinutesAgo, releaseAssets, files = {}, assets, extraReleases = [] } = {}) {
   const calls = [];
   globalThis.fetch = async (url, init = {}) => {
     const href = String(url);
@@ -97,11 +98,9 @@ function serve({ upstreamTag = "1.0.0", runs = [], commitMinutesAgo, assetMinute
     }
     if (href.includes("/releases/tags/latest")) {
       return response({
-        assets: assetMinutesAgo == null
+        assets: releaseAssets ?? (assetMinutesAgo == null
           ? []
-          : ["apps.json", "apps-acg.json", "apps-games.json", "apps-other.json"].map((name) => ({
-            name, updated_at: ago(assetMinutesAgo),
-          })),
+          : [{ name: "apps.json", updated_at: ago(assetMinutesAgo) }]),
       });
     }
     if (href.endsWith("/dispatches")) return response({});
@@ -295,6 +294,66 @@ test("leaves a freshly refreshed source alone", async () => {
   assert.equal(result.dispatched, false);
   assert.equal(dispatches(calls).length, 0);
   assert.equal(state.store.get("nudge:altstore"), undefined);
+});
+
+test("a fresh attachment from any of the six splits counts toward catalog freshness", async () => {
+  const names = ["apps.json", ...["acg", "games", "other", "video", "music", "social"].map((group) => `apps-${group}.json`)];
+  const calls = serve({
+    runs: [run("completed", "success", 300)],
+    commitMinutesAgo: 300,
+    releaseAssets: names.map((name) => ({ name, updated_at: ago(name === "apps-social.json" ? 3 : 300) })),
+  });
+  const result = await checkTarget(target, env(kv({ "seen:altstore": "{}" })), quiet);
+
+  assert.equal(result.stale, 3);
+  assert.equal(result.dispatched, false);
+  assert.equal(calls.filter(({ href }) => href.includes("/releases/tags/latest")).length, 1);
+  assert.deepEqual(calls.filter(({ href }) => href.includes("/download/apps")).map(({ href }) => href), [target.catalog]);
+  assert.equal(dispatches(calls).length, 0);
+});
+
+test("a stale run for all targets stays within the HTTP subrequest budget", async (t) => {
+  const catalog = JSON.parse(readFileSync(new URL("../../apps.json", import.meta.url), "utf8"));
+  const probeURLs = Array.from({ length: 12 }, (_, index) => `https://feeds.example/${index}`);
+  const avplayIPA = "https://dl.javrocket.top/v2.3.3/AvPlay-2.3.3.ipa";
+  const calls = [];
+  globalThis.fetch = async (url, init) => {
+    const href = String(url);
+    calls.push({ href, method: init.method });
+    if (href === target.catalog) return response(catalog);
+    if (href === "https://api.github.com/graphql") {
+      const aliases = [...JSON.parse(init.body).query.matchAll(/(r\d+): repository\(/g)];
+      assert.ok(aliases.length > 0 && aliases.length <= 12);
+      return response({ data: Object.fromEntries(aliases.map(([, alias]) => [alias, { releases: { nodes: [] } }])) });
+    }
+    if (["https://apps.altstore.io/", "https://yu9191.pages.dev/altsource.json"].includes(href)) return response({ apps: [] });
+    if (href === "https://javrocket.top") return response(`当前版本：2.3.3 <a href="${avplayIPA}">AvPlay</a>`);
+    if (href === avplayIPA || probeURLs.includes(href)) {
+      assert.equal(init.method, "HEAD");
+      return response("");
+    }
+    if (href.startsWith("https://raw.githubusercontent.com/laincat/")) return response(probeURLs);
+    if (href.includes("/actions/workflows/")) return response({ workflow_runs: [run("completed", "success", 300)] });
+    if (href.includes("/commits?path=apps.json")) return response([]);
+    if (href.endsWith("/releases/tags/latest")) return response({ assets: [] });
+    if (href.endsWith("/dispatches")) return response({});
+    throw new Error(`unexpected request ${href}`);
+  };
+  const state = kv({
+    "seen:altstore": JSON.stringify({ "https://javrocket.top": [avplayIPA] }),
+    "seen:geoip": "{}",
+    "seen:rules": "{}",
+  });
+  const result = await check(env(state), quiet);
+
+  assert.deepEqual(result.results.map(({ target, reason }) => [target, reason]),
+    [["altstore", "stale"], ["geoip", "stale"], ["rules", "stale"]]);
+  assert.equal(dispatches(calls).length, 3);
+  assert.ok(calls.filter(({ href }) => href === "https://api.github.com/graphql").length > 1);
+  assert.equal(calls.filter(({ method }) => method === "HEAD").length, 25);
+  assert.equal(result.total, calls.length);
+  assert.ok(result.total <= 50, `${result.total} HTTP requests exceed the free-tier limit`);
+  t.diagnostic(`${result.total}/50 HTTP requests before redirects`);
 });
 
 test("backs off repeated nudges", async () => {

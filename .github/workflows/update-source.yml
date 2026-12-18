@@ -149,6 +149,15 @@ jobs:
           #
           # 应用数低于生成器配置时，保留上一次发布的订阅。
           python tools/verify_source.py --min-apps auto
+          manifest="$RUNNER_TEMP/catalog-files.txt"
+          python tools/split_sources.py --list-files > "$manifest"
+          mapfile -t files < "$manifest"
+          [[ ${#files[@]} -gt 1 && ${files[0]} == apps.json ]]
+          # 清除本轮应生成的分类文件，避免误用 checkout 里的旧副本。
+          for source in "${files[@]:1}"; do
+            [[ $source =~ ^apps-[a-z0-9_-]+\.json$ ]]
+            rm -f -- "$source"
+          done
           python tools/split_sources.py
 
       - name: 更新 README 应用清单与更新记录
@@ -165,7 +174,8 @@ jobs:
           # 同一份 apps.json，两边读的字段完全不同：
           #   SideStore → releaseChannels 默认轨道；AltStore Classic → 首个兼容的 versions 条目
           #   LiveContainer        → 只读扁平 versions，且只取 [0]，没有开关也没有版本选择器
-          for source in apps.json apps-acg.json apps-games.json apps-other.json; do
+          mapfile -t files < "$RUNNER_TEMP/catalog-files.txt"
+          for source in "${files[@]}"; do
             python tools/simulate_client.py "$source" --client all
           done
 
@@ -178,11 +188,20 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add apps.json apps-acg.json apps-games.json apps-other.json cache/*.json README.md docs/Changelog.md docs/nightly.md
+          # 同一 SHA 的排队运行可能还停在旧提交。发布前也要检查没有变更的运行。
+          git fetch --quiet origin main
+          if [ "$(git rev-parse origin/main)" != "$(git rev-parse HEAD)" ]; then
+            echo "远端 main 已前进，本轮结果基于旧提交，跳过提交和发布"
+            echo "skipped=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          mapfile -t files < "$RUNNER_TEMP/catalog-files.txt"
+          git add -- "${files[@]}" cache/*.json README.md docs/Changelog.md docs/nightly.md
           if git diff --cached --quiet; then
             # 显式记一行「源有多陈旧」：本轮生成结果与上次发布一致时，唯一还能
             # 说明健康度的就是时间。2026-12-07 那次事故里，源一直停在 19:10 的
-            # 状态，日志里却只有一句「上游无新版本」，看不出是三份更新没进源。
+            # 状态，日志里却只有一句「上游无新版本」，看不出有更新没进源。
             age=$(( ( $(date -u +%s) - $(git log -1 --format=%ct -- apps.json) ) / 60 ))
             echo "apps.json 本次未变；源最后更新于 ${age} 分钟前"
             # 陈旧告警只留末尾那个「源新鲜度自检」一条（唯一权威点）：同一条件打两条
@@ -195,23 +214,13 @@ jobs:
             exit 0
           fi
 
-          # 同一 SHA 上的两次运行（例如 push 与手动触发）会串行排队，但后者的 checkout
-          # 仍停在旧提交；直接推送会被 non-fast-forward 拒绝。这里先确认远端没前进，
-          # 前进了就跳过本轮 —— 生成的源下一轮会重新算，不会丢数据。
-          git fetch --quiet origin main
-          if [ "$(git rev-parse origin/main)" != "$(git rev-parse HEAD)" ]; then
-            echo "远端 main 已前进，本轮结果基于旧提交，跳过推送（下一轮重新生成）"
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            git reset --hard --quiet
-            exit 0
-          fi
-
           git commit -m "chore(source): 自动更新 $(date -u '+%Y-%m-%d')"
           git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: 发布/滚动更新 Release（固定 tag，永远只留一个）
         id: release
+        if: steps.commit.outputs.skipped != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -239,14 +248,15 @@ jobs:
           # 拿不到 digest 时 have 为空 → 判定为「需要上传」，失败方向是安全的。
           #
           # 首次（release 还不存在）即使内容一致也要建一次，否则用户会以为没生效。
-          cat > /tmp/release-notes.md <<'EOF'
-          固定 tag `latest` 提供总源和三份分类订阅：
-
-          - [ACG、影视与音乐](https://github.com/laincat/AltStore/releases/download/latest/apps-acg.json)
-          - [游戏与模拟器](https://github.com/laincat/AltStore/releases/download/latest/apps-games.json)
-          - [工具与其他](https://github.com/laincat/AltStore/releases/download/latest/apps-other.json)
-          - [全部应用](https://github.com/laincat/AltStore/releases/download/latest/apps.json)
-          EOF
+          mapfile -t files < "$RUNNER_TEMP/catalog-files.txt"
+          {
+            printf '固定 tag `%s` 提供总源和分类订阅：\n\n' "$TAG"
+            for file in "${files[@]:1}"; do
+              label=$(jq -r --arg file "$file" '.subtitle // $file' "$file")
+              printf -- '- [%s](https://github.com/%s/releases/download/%s/%s)\n' "$label" "$GITHUB_REPOSITORY" "$TAG" "$file"
+            done
+            printf -- '- [全部应用](https://github.com/%s/releases/download/%s/apps.json)\n' "$GITHUB_REPOSITORY" "$TAG"
+          } > /tmp/release-notes.md
 
           sync_release_notes() {
             current=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" --jq '.body // ""' | tr -d '\r')
@@ -254,7 +264,6 @@ jobs:
               gh release edit "$TAG" --notes-file /tmp/release-notes.md
             fi
           }
-          files=(apps.json apps-acg.json apps-games.json apps-other.json)
           changed=()
           if [ "$exists" = "true" ]; then
             assets=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" --jq '.assets')
@@ -265,7 +274,7 @@ jobs:
             done
             if [ "${#changed[@]}" -eq 0 ]; then
               sync_release_notes
-              echo "三份附件与当前源文件一致，跳过上传"
+              echo "附件与当前源文件一致，跳过上传"
               echo "url=https://github.com/${GITHUB_REPOSITORY}/releases/tag/$TAG" >> "$GITHUB_OUTPUT"
               exit 0
             fi
@@ -294,6 +303,7 @@ jobs:
           echo "url=https://github.com/${GITHUB_REPOSITORY}/releases/tag/$TAG" >> "$GITHUB_OUTPUT"
 
       - name: 同步到 cnb.cool（没配 secret 就跳过）
+        if: steps.commit.outputs.skipped != 'true'
         env:
           CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
           CNB_USER: ${{ secrets.CNB_USER }}
@@ -315,7 +325,8 @@ jobs:
           git -c credential.helper= -c credential.helper="$CRED" \
               clone -q "https://cnb.cool/${CNB_REPO}.git" /tmp/cnb-mirror
 
-          cp apps.json apps-acg.json apps-games.json apps-other.json /tmp/cnb-mirror/
+          mapfile -t files < "$RUNNER_TEMP/catalog-files.txt"
+          cp -- "${files[@]}" /tmp/cnb-mirror/
           mkdir -p /tmp/cnb-mirror/cache /tmp/cnb-mirror/tools
           cp cache/*.json  /tmp/cnb-mirror/cache/
           cp tools/*.py    /tmp/cnb-mirror/tools/
@@ -333,18 +344,20 @@ jobs:
           git -c credential.helper= -c credential.helper="$CRED" push -q origin HEAD:main
           echo "已同步到 cnb.cool/${CNB_REPO}"
 
-      # 把 apps.json 镜像到 CNB Release：那边 releases 页面此前一直是空的
+      # 把总源和分类源镜像到 CNB Release：那边 releases 页面此前一直是空的
       # （同步只推分支历史，从不建 Release）。CNB 没有 releases/latest 别名，
       # 所以固定 tag `latest`，靠覆盖同名附件换稳定直链：
       #   https://cnb.cool/laincat/AltStore/-/releases/download/latest/apps.json
       - name: 镜像源文件到 cnb.cool Release
+        if: steps.commit.outputs.skipped != 'true'
         env:
           CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
           CNB_REPO_SLUG: ${{ env.CNB_REPO }}
         run: |
           set -euo pipefail
           if [ -z "$CNB_TOKEN" ]; then echo "CNB release mirror not configured"; exit 0; fi
-          python tools/publish_cnb_release.py --files apps.json apps-acg.json apps-games.json apps-other.json --tag latest --ttl 0
+          mapfile -t files < "$RUNNER_TEMP/catalog-files.txt"
+          python tools/publish_cnb_release.py --files "${files[@]}" --tag latest --ttl 0
 
       # 只看「上游有没有新版」是看不出停摆的：cron 是抽奖（2026-12-08 实测 24 小时
       # 只跑出 4 次 schedule，最长空档 14.4 小时），真正每 5 分钟推一轮的是 Worker，
@@ -372,6 +385,8 @@ jobs:
             echo ""
             if [ "${{ steps.commit.outputs.changed }}" = "true" ]; then
               echo "- ✅ 有更新，已提交"
+            elif [ "${{ steps.commit.outputs.skipped }}" = "true" ]; then
+              echo "- ⏭ 远端 main 已前进，本轮跳过提交与发布"
             else
               echo "- ⏸ 本轮未产生提交；apps.json 最后更新于 ${{ steps.commit.outputs.stale_minutes }} 分钟前"
             fi

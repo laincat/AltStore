@@ -33,7 +33,7 @@ body:
     id: bundle-id
     attributes:
       label: Bundle ID
-      description: IPA 里真实的 CFBundleIdentifier，写错会被门禁挡住
+      description: IPA 里真实的 CFBundleIdentifier。同仓库可分别收录 Bundle ID 不同的应用，请填写对应的 IPA 匹配规则。
       placeholder: com.duke486.pixez.ipad
     validations:
       required: true
@@ -69,11 +69,13 @@ body:
     id: category
     attributes:
       label: 分类
-      description: 必填。漫画、影音和音乐进 ACG 源；游戏、模拟器和游戏启动器进游戏源；工具进其他源。
+      description: 漫画和小说进 ACG 源，影音进影视与视频源，音乐进音乐源，社交进社交与通讯源。游戏、模拟器和游戏启动器进游戏源，工具进其他源。
       options:
         - 漫画
+        - 小说
         - 影音
         - 音乐
+        - 社交
         - 游戏
         - 模拟器
         - 游戏启动器

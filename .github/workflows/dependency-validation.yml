@@ -28,8 +28,16 @@ jobs:
     - run: python tools/verify_source.py --min-apps 20
     - name: Generate and check all subscriptions
       run: |
+        manifest="$RUNNER_TEMP/catalog-files.txt"
+        python tools/split_sources.py --list-files > "$manifest"
+        mapfile -t files < "$manifest"
+        [[ ${#files[@]} -gt 1 && ${files[0]} == apps.json ]]
+        for source in "${files[@]:1}"; do
+          [[ $source =~ ^apps-[a-z0-9_-]+\.json$ ]]
+          rm -f -- "$source"
+        done
         python tools/split_sources.py
-        for source in apps.json apps-acg.json apps-games.json apps-other.json; do
+        for source in "${files[@]}"; do
           python tools/simulate_client.py "$source" --client all
         done
 
