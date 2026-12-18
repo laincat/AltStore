@@ -368,6 +368,140 @@ test("a fresh attachment from any of the six splits counts toward catalog freshn
   assert.equal(dispatches(calls).length, 0);
 });
 
+const RULE_URL = "https://ruleset.skk.moe/List/ip/ai.conf";
+const ANOTHER_RULE = "https://example.com/another.conf";
+const measuredTag = '"c995e6f45b82f3025a770b24e2b636c7"';
+const measuredIdentity = { etag: measuredTag, "content-length": "31282", vary: "accept-encoding" };
+const measuredGzip = { etag: `W/${measuredTag}`, "content-encoding": "gzip", vary: "accept-encoding" };
+const ruleTarget = {
+  id: "rules", kind: "probe", repo: "laincat/Rules", workflow: "gen-rulesets.yml",
+  listing: "https://raw.githubusercontent.com/laincat/Rules/main/source-status.json",
+};
+
+async function checkRules(state, measured, { busy = false, extra, target = ruleTarget } = {}) {
+  const calls = [];
+  globalThis.fetch = async (href, init = {}) => {
+    calls.push({ href, method: init.method });
+    if (href === target.listing) return response(extra ? [RULE_URL, ANOTHER_RULE] : [RULE_URL]);
+    if ([RULE_URL, ANOTHER_RULE].includes(href)) {
+      assert.equal(init.method, "HEAD");
+      assert.equal(init.headers["accept-encoding"], "identity");
+      const observed = href === RULE_URL ? measured : extra;
+      if (observed instanceof Error) throw observed;
+      return { ok: true, headers: new Headers(observed) };
+    }
+    if (href.includes(`/repos/${target.repo}/actions/workflows/`)) {
+      return response({ workflow_runs: [busy ? run("in_progress", null, 1) : run("completed", "success", 1)] });
+    }
+    assert.equal(href, `https://api.github.com/repos/${target.repo}/dispatches`);
+    assert.equal(init.method, "POST");
+    return response({});
+  };
+  const result = await checkTarget(target, env(state), quiet);
+  assert.equal(calls.length, (extra ? 4 : 3) + dispatches(calls).length);
+  return { ...result, dispatches: dispatches(calls).length };
+}
+
+const seenRule = (value) => kv({ "seen:rules": JSON.stringify({ [RULE_URL]: value }) });
+
+test("Rules ignores measured gzip and identity variants of the same entity in old KV", async () => {
+  for (const legacy of [measuredGzip.etag, `${measuredTag}|31282`]) {
+    const state = seenRule(legacy);
+    const observed = [];
+    for (const headers of [measuredGzip, measuredIdentity, measuredGzip, measuredGzip,
+      { ...measuredIdentity, "content-length": "31800" }]) {
+      observed.push((await checkRules(state, headers)).dispatches);
+    }
+    assert.deepEqual(observed, [0, 0, 0, 0, 0]);
+    assert.equal(JSON.parse(state.store.get("seen:rules"))[RULE_URL], legacy);
+  }
+});
+
+test("Rules retries a genuinely changed ETag after busy and dispatches it once", async () => {
+  const state = seenRule(`${measuredTag}|31282`);
+  const changed = { ...measuredGzip, etag: 'W/"changed|opaque"' };
+  const busy = await checkRules(state, changed, { busy: true });
+  assert.deepEqual(busy.pending, [RULE_URL]);
+  assert.equal(busy.busy, true);
+  assert.equal(busy.dispatches, 0);
+  assert.equal(JSON.parse(state.store.get("seen:rules"))[RULE_URL], `${measuredTag}|31282`);
+  assert.equal((await checkRules(state, changed)).dispatches, 1);
+  assert.equal((await checkRules(state, { etag: '"changed|opaque"', "content-length": "31282" })).dispatches, 0);
+});
+
+test("Rules preserves a good validator across invalid headers and failures on another dispatch", async () => {
+  const state = kv({ "seen:rules": JSON.stringify({ [RULE_URL]: measuredGzip.etag, [ANOTHER_RULE]: '"previous"' }) });
+  assert.equal((await checkRules(state, { etag: "invalid" }, { extra: { etag: '"previous"' } })).dispatches, 0);
+  assert.equal((await checkRules(state, new Error("HEAD timeout"), { extra: { etag: '"new"' } })).dispatches, 1);
+  assert.equal(JSON.parse(state.store.get("seen:rules"))[RULE_URL], measuredGzip.etag);
+  assert.equal((await checkRules(state, measuredIdentity, { extra: { etag: '"new"' } })).dispatches, 0);
+  assert.equal((await checkRules(state, { etag: '"later"' }, { extra: { etag: '"new"' } })).dispatches, 1);
+});
+
+test("Rules can establish its first good observation and use comparable fallback validators", async () => {
+  const state = seenRule(null);
+  const lm = "Thu, 17 Dec 2026 12:00:00 GMT";
+  const newer = "Fri, 18 Dec 2026 12:00:00 GMT";
+  assert.equal((await checkRules(state, { "content-encoding": "gzip", "content-length": "100" })).dispatches, 0);
+  assert.equal((await checkRules(state, { "last-modified": lm, "content-length": "100" })).dispatches, 0);
+  assert.equal((await checkRules(state, { "last-modified": newer })).dispatches, 1);
+  assert.equal((await checkRules(state, { "last-modified": newer })).dispatches, 0);
+  const lengthOnly = seenRule("100");
+  assert.equal((await checkRules(lengthOnly, { "content-encoding": "gzip", "content-length": "80" })).dispatches, 0);
+  assert.equal((await checkRules(lengthOnly, { "content-length": "120" })).dispatches, 1);
+  assert.equal((await checkRules(lengthOnly, { "content-length": "120" })).dispatches, 0);
+});
+
+test("Rules learns fallback validators after the set of response headers changes", async () => {
+  const dateA = "Thu, 17 Dec 2026 10:00:00 GMT";
+  const dateB = "Fri, 18 Dec 2026 10:00:00 GMT";
+  const dated = (date) => ({ "last-modified": date, "content-length": "31282" });
+  const short = { "content-length": "209" };
+  const long = { "content-length": "215" };
+  const variants = [
+    { previous: measuredGzip.etag, heads: [dated(dateA), dated(dateA), dated(dateB), dated(dateB)], want: [0, 0, 1, 0] },
+    { previous: "31282", heads: [dated(dateA), dated(dateB), dated(dateB)], want: [0, 1, 0] },
+    { previous: dateA, heads: [short, long, long], want: [0, 1, 0] },
+    // Do not use the length from a legacy ETag as an identity fallback.
+    { previous: `${measuredGzip.etag}|123`, heads: [short, long, long], want: [0, 1, 0] },
+  ];
+  const results = [];
+  for (const { previous, heads } of variants) {
+    const state = seenRule(previous);
+    const sent = [];
+    for (const headers of heads) sent.push((await checkRules(state, headers)).dispatches);
+    results.push(sent);
+  }
+  assert.deepEqual(results, variants.map(({ want }) => want));
+});
+
+test("Rules keeps the old ETag across fallback, mixed URLs and a busy retry", async () => {
+  const state = kv({ "seen:rules": JSON.stringify({ [RULE_URL]: measuredGzip.etag, [ANOTHER_RULE]: '"old"' }) });
+  const fallback = { "last-modified": "Thu, 17 Dec 2026 10:00:00 GMT", "content-length": "31282" };
+  const first = await checkRules(state, fallback, { extra: { etag: '"new"' } });
+  assert.deepEqual(first.pending, [ANOTHER_RULE]);
+  assert.equal(first.dispatches, 1);
+  const known = JSON.parse(state.store.get("seen:rules"))[RULE_URL];
+  assert.ok(known.startsWith(`${measuredTag}|`));
+  assert.equal((await checkRules(state, measuredIdentity, { extra: { etag: '"new"' } })).dispatches, 0);
+  const changed = { ...fallback, etag: '"replacement"' };
+  const busy = await checkRules(state, changed, { busy: true, extra: { etag: '"new"' } });
+  assert.deepEqual(busy.pending, [RULE_URL]);
+  assert.equal(busy.dispatches, 0);
+  assert.equal(JSON.parse(state.store.get("seen:rules"))[RULE_URL], known);
+  assert.equal((await checkRules(state, changed, { extra: { etag: '"new"' } })).dispatches, 1);
+  assert.equal((await checkRules(state, changed, { extra: { etag: '"new"' } })).dispatches, 0);
+});
+
+test("GeoIP keeps legacy validator comparison and request counts", async () => {
+  const geoip = { ...ruleTarget, id: "geoip", repo: "laincat/GeoIP", workflow: "build.yml" };
+  const state = kv({ "seen:geoip": JSON.stringify({ [RULE_URL]: measuredGzip.etag }) });
+  const options = { target: geoip };
+  assert.equal((await checkRules(state, measuredGzip, options)).dispatches, 0);
+  assert.equal((await checkRules(state, measuredIdentity, options)).dispatches, 1);
+  assert.equal((await checkRules(state, measuredIdentity, options)).dispatches, 0);
+});
+
 const staleCases = [[10, false], [12, false], [10, true], [12, true]];
 for (const [geoIPCount, fallback] of staleCases) test(
   `three stale targets fit the budget with ${geoIPCount} + 12 probes${fallback ? " and freshness fallback" : ""}`, async (t) => {
