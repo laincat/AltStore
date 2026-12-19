@@ -2,11 +2,11 @@
 
 [应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
 
-电影、剧集、短视频与视频播放器，共 20 项。
+电影、剧集、短视频与视频播放器，共 21 项。
 
 ## 应用
 
-[AerioTV](#app-app.molinete.aerio) · [AvPlay](#app-com.javdb.avplay2) · [CupO-X](#app-com.cupo.x) · [HGhubX](#app-com.hghubx.app) · [INSAV](#app-com.ios151.insav) · [i短剧](#app-com.local.stv) · [MarcoMovie](#app-com.pilipala.marcomovie) · [Mirarr](#app-com.example.mirarr) · [MoviePilot](#app-com.moviepilot.app) · [MoviePilotLite](#app-com.altman.moviepilot) · [MyDouyin](#app-dev.margbug.mydouyin.ios) · [Opaline](#app-com.verback.ytlite) · [PiliPlus](#app-com.example.piliplus) · [ReelFlow](#app-com.reelflow.app) · [SceneBox](#app-app.scenebox.scenebox) · [TwitchAdBlock](#app-tv.twitch) · [Yattee](#app-stream.yattee.app) · [YouProEXTRA](#app-com.google.ios.youtube) · [小果影视](#app-com.yingshib.xg) · [果多](#app-me.rrmm.hongguo)
+[AerioTV](#app-app.molinete.aerio) · [AvPlay](#app-com.javdb.avplay2) · [CupO-X](#app-com.cupo.x) · [HGhubX](#app-com.hghubx.app) · [INSAV](#app-com.ios151.insav) · [i短剧](#app-com.local.stv) · [MarcoMovie](#app-com.pilipala.marcomovie) · [Mirarr](#app-com.example.mirarr) · [MoviePilot](#app-com.moviepilot.app) · [MoviePilotLite](#app-com.altman.moviepilot) · [MyDouyin](#app-dev.margbug.mydouyin.ios) · [Opaline](#app-com.verback.ytlite) · [PiliPlus](#app-com.example.piliplus) · [ReelFlow](#app-com.reelflow.app) · [SceneBox](#app-app.scenebox.scenebox) · [TwitchAdBlock](#app-tv.twitch) · [Vesper](#app-app.vesper) · [Yattee](#app-stream.yattee.app) · [YouProEXTRA](#app-com.google.ios.youtube) · [小果影视](#app-com.yingshib.xg) · [果多](#app-me.rrmm.hongguo)
 
 <a name="app-app.molinete.aerio"></a>
 ### AerioTV
@@ -155,6 +155,15 @@
 `tv.twitch` · [gunnerkidBT/TwitchAdBlock](https://github.com/gunnerkidBT/TwitchAdBlock)
 
 - 默认 `32.5`（构建 `263450423512954213`） · iOS 16.4+ · [发行记录](https://github.com/gunnerkidBT/TwitchAdBlock/releases/tag/v32.5-0.1.37)
+
+[回到本分类](#应用)
+
+<a name="app-app.vesper"></a>
+### Vesper
+
+`app.vesper` · [DjangoCustard225/Vesper](https://github.com/DjangoCustard225/Vesper)
+
+- 默认 `0.6`（构建 `60`） · iOS 27.0+ · [发行记录](https://github.com/DjangoCustard225/Vesper/releases/tag/v0.6)
 
 [回到本分类](#应用)
 
