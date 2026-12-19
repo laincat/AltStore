@@ -41593,41 +41593,41 @@
   "Provenance-Emu/Provenance": [
     {
       "tag": "alpha",
-      "name": "Provenance Alpha (a6edee2)",
+      "name": "Provenance Alpha (483a38a)",
       "pre": true,
       "draft": false,
-      "date": "2026-12-18",
-      "published_at": "2026-12-18T06:53:17Z",
-      "body": "## Alpha Build `a6edee2`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`a6edee2`](https://github.com/Provenance-Emu/Provenance/commit/a6edee287cbec509059ff0eeee290383317cf68c) |\n| **Built** | 2026-12-18 06:52 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/50236918138) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\na6edee287 feat(mac): menu-bar item, ask on first close, Open Recent (#4050)\nba1b1bfec chore(changelog): absorb 1 pending fragment(s) (#4053)\n```\n\n### Merged PRs\n- #4050: feat(mac): menu-bar item, ask on first close, Open Recent\n- #4053: chore(changelog): absorb 1 pending fragment(s)\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid developer account or want the extensions.\n\n> This release is automatically updated on every successful develop push.\n\n<details><summary><b>Embedded cores</b> (per-IPA sizes)</summary>\n\n\nCores found in",
+      "date": "2026-12-19",
+      "published_at": "2026-12-19T03:33:36Z",
+      "body": "## Alpha Build `483a38a`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`483a38a`](https://github.com/Provenance-Emu/Provenance/commit/483a38a2c5ef9f23ecf6a7e39fc61fdbd632a623) |\n| **Built** | 2026-12-19 03:32 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/50432235169) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\n483a38a2c Use MacDesktopKit from its own repo (#4056)\n04144ffa3 feat: Catalyst libretro cores, runtime JIT, window resizing and keyboard controls (#4061)\n92690dc66 [Agent] build(deps): update shared packages (#4060)\n3945b9fa0 [Agent] chore: pin Unrar.swift to 0.5.5 (#4059)\nd6303d2c6 [Agent] build(deps): update Sentry Cocoa to 9.37.1 (#4058)\neb47f919c chore(changelog): absorb 1 pending fragment(s) (#4057)\n74f810c4e feat(mac): keyboard shortcuts in the library (⌘F, Page Up/Down, Home/End, Esc) (#4052)\n9fe3c75cf [Agent] build: add Mac Catalyst internal TestFlight lane (#4054)\n7757b7f06 [Agent] build(deps): update shared packages (#4055)\n```\n\n### Merged PRs\n- #4052: feat(mac): keyboard shortcuts in the library (⌘F, Page Up/Down, Home/End, Esc)\n- #4054: [Agent] build: add Mac Catalyst internal TestFlight lane\n- #4055: [Agent] build(deps): update shared packages\n- #4056: Use MacDesktopKit from its own repo\n- #4057: chore(changelog): absorb 1 pending fragment(s)\n- #4058: [Agent] build(deps): update Sentry Cocoa to 9.37.1\n- #4059: [Agent] chore: pin Unrar.swift to 0.5.5\n- #4060: [Agent] build(deps): update shared packages\n- #4061: feat: Catalyst libretro cores, runtime JIT, window resizing and keyboard controls\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or ta",
       "ipas": [
         {
           "name": "Provenance-iOS-NoExtensions.ipa",
-          "size": 798120722,
+          "size": 798918314,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "id": 899789093,
-          "created_at": "2026-12-18T06:52:37Z",
-          "updated_at": "2026-12-18T06:53:01Z",
-          "digest": "sha256:b6df70bebccda919fc7a5b90390cfeb600204cb6fd74631ac3ee0f402937c2e2",
+          "id": 904242074,
+          "created_at": "2026-12-19T03:32:33Z",
+          "updated_at": "2026-12-19T03:33:19Z",
+          "digest": "sha256:13044751c8851734dccabd5709a1526cac51e8ad6303d7921d09daed372538f0",
           "state": "uploaded"
         },
         {
           "name": "Provenance-iOS.ipa",
-          "size": 1210199078,
+          "size": 1210998987,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS.ipa",
-          "id": 899789095,
-          "created_at": "2026-12-18T06:52:37Z",
-          "updated_at": "2026-12-18T06:53:16Z",
-          "digest": "sha256:b3741f04b27b1acb8766b03995aac42e5bcb2bff7516729f7a9cbde55eee85e1",
+          "id": 904242067,
+          "created_at": "2026-12-19T03:32:33Z",
+          "updated_at": "2026-12-19T03:33:35Z",
+          "digest": "sha256:8d0088ba985c5676256c353c83c524341ef8b9fe73c6f4c362c0986e378f6f1f",
           "state": "uploaded"
         },
         {
           "name": "Provenance-tvOS.ipa",
-          "size": 725226393,
+          "size": 725983053,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-tvOS.ipa",
-          "id": 899789100,
-          "created_at": "2026-12-18T06:52:37Z",
-          "updated_at": "2026-12-18T06:53:00Z",
-          "digest": "sha256:5ab6d5de381d16b6f0699c9b22ad704b3cde3e8e863372e6bd6f12968b6be2a4",
+          "id": 904242071,
+          "created_at": "2026-12-19T03:32:33Z",
+          "updated_at": "2026-12-19T03:33:15Z",
+          "digest": "sha256:45488f2e4c7b6429eafa341549af90e5ffd28a58b5b0a7c67b6b80a0bf97db6b",
           "state": "uploaded"
         }
       ]
@@ -65079,13 +65079,23 @@
   ],
   "jhaizhou-ops/S2Arm": [
     {
+      "tag": "harmony-test-1218b",
+      "name": "鸿蒙测试包 663239efb6（测试版，非正式）",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-19",
+      "published_at": "2026-12-19T03:06:13Z",
+      "body": "**测试版，非正式。** 只给帮忙在鸿蒙手机上测试的玩家用，不是正式发布。\n\n这一版在上一个测试包（harmony-test-1218）的基础上：\n- 修了在鸿蒙手机上出包停在「code.widen-scan」、日志末行 `PermissionError: [Errno 13]` 的问题：手机上的 App 不允许建系统共享信号量，出包时的多进程锁改成了不需要它的实现，各步仍是多进程并行；\n- 启动器的文字和底色一律跟随系统深色 / 浅色模式取色，修了浅色下几处看不清（游戏设置页的标题、新功能介绍的正文、确认框透字）。\n\n- 文件：`S2Arm-HarmonyOS-test-663239efb6-unsigned.hap`（未签名，用轻启安装器安装）\n- sha256：`56f05e8bf46de7cc380a8ec078db224baaa081b8a856bf19875780487a8670f6`\n- 需要你自己的 prod.keys 和你自己的游戏文件（XCI 或 NSP），本包不带任何游戏内容。\n\n测试步骤见对应的 Issue 帖。\n",
+      "ipas": []
+    },
+    {
       "tag": "harmony-test-1218",
       "name": "鸿蒙测试包 0bab877403（测试版，非正式）",
       "pre": true,
       "draft": false,
       "date": "2026-12-18",
       "published_at": "2026-12-18T08:30:09Z",
-      "body": "**测试版，非正式。** 只给帮忙在鸿蒙手机上测试的玩家用，不是正式发布。\n\n这一版在上一个测试包的基础上：\n- 修了部分较老游戏起局报「平台地址布局失败」的问题：这类游戏要求 36 位地址空间，现在支持了；\n- 修了需要「游戏自带着色器编译器」的游戏在部分鸿蒙机型上出包到着色器那一步崩溃的问题（JIT 生成了这类处理器不认的指令）；\n- 游戏页「游戏数据」里新增「导出游戏包」：把出好的一款存成一个 .s2arm 文件，另一台鸿蒙设备用「添加 → 导入现成的游戏包」选它就能玩（存档不在里面）；\n- 浅色主题下启动器的文字看不清的问题修好了。\n\n- 文件：`S2Arm-HarmonyOS-test-0bab877403-unsigned.hap`（未签名，用轻启安装器安装）\n- sha256：`a5fcd4dfa9f4e7da9cdda712c4f0560369d642f364a41a51dd7794356c34aefc`\n- 需要你自己的 prod.keys 和你自己的游戏文件（XCI 或 NSP），本包不带任何游戏内容。\n\n测试步骤见对应的 Issue 帖。\n",
+      "body": "> **已被新版取代：** 请改用 [鸿蒙测试包 663239efb6（harmony-test-1218b）](https://github.com/jhaizhou-ops/S2Arm/releases/tag/harmony-test-1218b)，本页保留只作记录。\n\n**测试版，非正式。** 只给帮忙在鸿蒙手机上测试的玩家用，不是正式发布。\n\n这一版在上一个测试包的基础上：\n- 修了部分较老游戏起局报「平台地址布局失败」的问题：这类游戏要求 36 位地址空间，现在支持了；\n- 修了需要「游戏自带着色器编译器」的游戏在部分鸿蒙机型上出包到着色器那一步崩溃的问题（JIT 生成了这类处理器不认的指令）；\n- 游戏页「游戏数据」里新增「导出游戏包」：把出好的一款存成一个 .s2arm 文件，另一台鸿蒙设备用「添加 → 导入现成的游戏包」选它就能玩（存档不在里面）；\n- 浅色主题下启动器的文字看不清的问题修好了。\n\n- 文件：`S2Arm-HarmonyOS-test-0bab877403-unsigned.hap`（未签名，用轻启安装器安装）\n- sha256：`a5fcd4dfa9f4e7da9cdda712c4f0560369d642f364a41a51dd7794356c34aefc`\n- 需要你自己的 prod.keys 和你自己的游戏文件（XCI 或 NSP），本包不带任何游戏内容。\n\n测试步骤见对应的 Issue 帖。\n",
       "ipas": []
     },
     {
