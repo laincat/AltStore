@@ -41593,41 +41593,41 @@
   "Provenance-Emu/Provenance": [
     {
       "tag": "alpha",
-      "name": "Provenance Alpha (483a38a)",
+      "name": "Provenance Alpha (4c56e2f)",
       "pre": true,
       "draft": false,
       "date": "2026-12-19",
-      "published_at": "2026-12-19T03:33:36Z",
-      "body": "## Alpha Build `483a38a`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`483a38a`](https://github.com/Provenance-Emu/Provenance/commit/483a38a2c5ef9f23ecf6a7e39fc61fdbd632a623) |\n| **Built** | 2026-12-19 03:32 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/50432235169) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\n483a38a2c Use MacDesktopKit from its own repo (#4056)\n04144ffa3 feat: Catalyst libretro cores, runtime JIT, window resizing and keyboard controls (#4061)\n92690dc66 [Agent] build(deps): update shared packages (#4060)\n3945b9fa0 [Agent] chore: pin Unrar.swift to 0.5.5 (#4059)\nd6303d2c6 [Agent] build(deps): update Sentry Cocoa to 9.37.1 (#4058)\neb47f919c chore(changelog): absorb 1 pending fragment(s) (#4057)\n74f810c4e feat(mac): keyboard shortcuts in the library (⌘F, Page Up/Down, Home/End, Esc) (#4052)\n9fe3c75cf [Agent] build: add Mac Catalyst internal TestFlight lane (#4054)\n7757b7f06 [Agent] build(deps): update shared packages (#4055)\n```\n\n### Merged PRs\n- #4052: feat(mac): keyboard shortcuts in the library (⌘F, Page Up/Down, Home/End, Esc)\n- #4054: [Agent] build: add Mac Catalyst internal TestFlight lane\n- #4055: [Agent] build(deps): update shared packages\n- #4056: Use MacDesktopKit from its own repo\n- #4057: chore(changelog): absorb 1 pending fragment(s)\n- #4058: [Agent] build(deps): update Sentry Cocoa to 9.37.1\n- #4059: [Agent] chore: pin Unrar.swift to 0.5.5\n- #4060: [Agent] build(deps): update shared packages\n- #4061: feat: Catalyst libretro cores, runtime JIT, window resizing and keyboard controls\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or ta",
+      "published_at": "2026-12-19T10:32:22Z",
+      "body": "## Alpha Build `4c56e2f`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`4c56e2f`](https://github.com/Provenance-Emu/Provenance/commit/4c56e2fcd377cef06153fc873cedb121129b6bd3) |\n| **Built** | 2026-12-19 10:31 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/50472328545) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\n4c56e2fcd bump dolphin\n```\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid developer account or want the extensions.\n\n> This release is automatically updated on every successful develop push.\n\n<details><summary><b>Embedded cores</b> (per-IPA sizes)</summary>\n\n\nCores found inside each built IPA, with their installed size. A core that failed to build usually still ships a framework, so a size far below its siblings is the signal to look for.\n\n## Provenance-iOS-NoExtensions.ipa\n\n| | |\n|---|---|\n| **App** | `Provenance-iOS.app` |\n|",
       "ipas": [
         {
           "name": "Provenance-iOS-NoExtensions.ipa",
-          "size": 798918314,
+          "size": 798273687,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "id": 904242074,
-          "created_at": "2026-12-19T03:32:33Z",
-          "updated_at": "2026-12-19T03:33:19Z",
-          "digest": "sha256:13044751c8851734dccabd5709a1526cac51e8ad6303d7921d09daed372538f0",
+          "id": 905504443,
+          "created_at": "2026-12-19T10:31:40Z",
+          "updated_at": "2026-12-19T10:32:09Z",
+          "digest": "sha256:4bf9eecb902682fcf794ada92ff7ba79cac702fa127fcad00ff59230fc8f30e3",
           "state": "uploaded"
         },
         {
           "name": "Provenance-iOS.ipa",
-          "size": 1210998987,
+          "size": 1210354492,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS.ipa",
-          "id": 904242067,
-          "created_at": "2026-12-19T03:32:33Z",
-          "updated_at": "2026-12-19T03:33:35Z",
-          "digest": "sha256:8d0088ba985c5676256c353c83c524341ef8b9fe73c6f4c362c0986e378f6f1f",
+          "id": 905504436,
+          "created_at": "2026-12-19T10:31:40Z",
+          "updated_at": "2026-12-19T10:32:22Z",
+          "digest": "sha256:62cfef48181ee96181366f3ee33ff6c42b749d9cd1e2fad7a46e99c0c87dfec5",
           "state": "uploaded"
         },
         {
           "name": "Provenance-tvOS.ipa",
-          "size": 725983053,
+          "size": 723446945,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-tvOS.ipa",
-          "id": 904242071,
-          "created_at": "2026-12-19T03:32:33Z",
-          "updated_at": "2026-12-19T03:33:15Z",
-          "digest": "sha256:45488f2e4c7b6429eafa341549af90e5ffd28a58b5b0a7c67b6b80a0bf97db6b",
+          "id": 905504440,
+          "created_at": "2026-12-19T10:31:40Z",
+          "updated_at": "2026-12-19T10:32:08Z",
+          "digest": "sha256:1e16b569739c43d8ea2cf1389c57bdbd79666472210feaa8d9642dd3a4cead23",
           "state": "uploaded"
         }
       ]
@@ -62081,6 +62081,27 @@
     }
   ],
   "guohuiyuan/go-music-dl": [
+    {
+      "tag": "v1.1.11",
+      "name": "v1.1.11",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-19",
+      "published_at": "2026-12-19T10:28:54Z",
+      "body": "## Changelog\n* 497a44677c599a5b8b7ca4128c1d6c5e5e7b1b02 chore: update application version to 1.1.11\n* dcf6f62d7ca1e4e1e324498e31aef7cdf45e0977 fix(bilibili): 修复收藏夹 lint 报错并验证响应体关闭\n* e050fbe4154e7d9c7530b30538311db0fccd20e0 fix(test): 检查下载迁移测试和基准测试的 SQLite 连接关闭错误\n* 026ed65c65a8d066ba7a45d9049dc02e4e536cae 功能：增强本地音乐功能并优化界面\n* b2bb46e2cc8bc585ffbc736e2f9f51e1b41d95ec 重构本地音乐索引逻辑，优化搜索功能\n\n",
+      "ipas": [
+        {
+          "name": "music-dl-ios-unsigned.ipa",
+          "size": 15677617,
+          "url": "https://github.com/guohuiyuan/go-music-dl/releases/download/v1.1.11/music-dl-ios-unsigned.ipa",
+          "id": 905498310,
+          "created_at": "2026-12-19T10:30:02Z",
+          "updated_at": "2026-12-19T10:30:03Z",
+          "digest": "sha256:c46497c4bc00d41375875b27a81abc5c0fb7d02820b90edf8502b4e3ea8754e7",
+          "state": "uploaded"
+        }
+      ]
+    },
     {
       "tag": "v1.1.10",
       "name": "v1.1.10",
