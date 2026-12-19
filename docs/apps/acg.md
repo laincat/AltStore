@@ -41,7 +41,7 @@
 
 `app.anich` · [Sle2p/AniCh](https://github.com/Sle2p/AniCh)
 
-- 默认 `1.5.31`（构建 `1`） · iOS 12.0+ · [发行记录](https://github.com/Sle2p/AniCh/releases/tag/1.5.31)
+- 默认 `1.5.32`（构建 `1`） · iOS 12.0+ · [发行记录](https://github.com/Sle2p/AniCh/releases/tag/1.5.32)
 
 [回到本分类](#应用)
 
