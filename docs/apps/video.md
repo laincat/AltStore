@@ -136,7 +136,7 @@
 
 `com.reelflow.app` · [Darklessing/ReelFlow](https://github.com/Darklessing/ReelFlow)
 
-- 默认 `5.2.3`（构建 `261218`） · iOS 16.0+ · [发行记录](https://github.com/Darklessing/ReelFlow/releases/tag/v5.2.3+261218)
+- 默认 `5.2.4`（构建 `261219`） · iOS 16.0+ · [发行记录](https://github.com/Darklessing/ReelFlow/releases/tag/v5.2.4+261219)
 
 [回到本分类](#应用)
 
