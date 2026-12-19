@@ -540,6 +540,32 @@ UPSTREAM_APPS = [
         ),
     },
     {
+        "bundleIdentifier": 'app.vesper',
+        "repo": 'DjangoCustard225/Vesper',
+        "asset": lambda n: n == 'Vesper.ipa',
+        # Build 51 used 0.51 for 0.5.1 and was superseded by build 52.
+        "releaseTagPattern": r'(?!v0\.51$).+',
+        "name": 'Vesper',
+        "developerName": 'DjangoCustard225',
+        "subtitle": '支持扩展的 iPhone 与 iPad 媒体播放器',
+        "category": 'entertainment',
+        "sourceGroup": 'video',
+        "tintColor": '#7C8494',
+        "iconURL": 'https://raw.githubusercontent.com/DjangoCustard225/Vesper/main/docs/app-icon.png',
+        "appPermissions": {
+            "entitlements": ['com.apple.security.application-groups'],
+            "privacy": {
+                "NSLocalNetworkUsageDescription": 'Vesper connects to add-ons and video sources on your local network.',
+            },
+        },
+        "description": (
+            'Vesper 是用 Swift 开发的 iPhone 与 iPad 媒体播放器，支持通过 Stremio 扩展或自备 Usenet 服务播放和离线下载，'
+            '并可用 Trakt 或 SIMKL 同步观看记录。应用本身不提供片源。'
+            '\n\n上游项目：https://github.com/DjangoCustard225/Vesper'
+            '\nIPA 直连项目的 GitHub Release，需自行签名安装。'
+        ),
+    },
+    {
         "bundleIdentifier": 'com.moviepilot.app',
         "repo": 'jxxghp/MoviePilot-App',
         "asset": lambda n: re.match('^MoviePilot\\-[0-9A-Za-z._+-]+\\-unsigned\\.ipa$', n) is not None,

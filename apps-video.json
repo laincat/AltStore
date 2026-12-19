@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source.video",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "影视与视频",
-  "description": "收录 20 款 iOS 应用，涵盖电影、剧集、短视频与视频播放器。",
+  "description": "收录 21 款 iOS 应用，涵盖电影、剧集、短视频与视频播放器。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -1164,6 +1164,76 @@
       "sourceGroup": "video"
     },
     {
+      "name": "Vesper",
+      "bundleIdentifier": "app.vesper",
+      "developerName": "DjangoCustard225",
+      "subtitle": "支持扩展的 iPhone 与 iPad 媒体播放器",
+      "localizedDescription": "Vesper 是用 Swift 开发的 iPhone 与 iPad 媒体播放器，支持通过 Stremio 扩展或自备 Usenet 服务播放和离线下载，并可用 Trakt 或 SIMKL 同步观看记录。应用本身不提供片源。\n\n上游项目：https://github.com/DjangoCustard225/Vesper\nIPA 直连项目的 GitHub Release，需自行签名安装。",
+      "iconURL": "https://raw.githubusercontent.com/DjangoCustard225/Vesper/main/docs/app-icon.png",
+      "tintColor": "#7C8494",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Vesper connects to add-ons and video sources on your local network."
+        }
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.6",
+              "date": "2026-12-18",
+              "publishedAt": "2026-12-18T10:36:14Z",
+              "releasePublishedAt": "2026-12-18T10:36:14Z",
+              "prerelease": false,
+              "buildVersion": "60",
+              "buildNumber": "60",
+              "localizedDescription": "- iPad support, including landscape.\n- AirPlay and external display support.\n- fanart.tv is now the primary source for posters.\n- New setup flow.\n- Export and import your library, add-ons and API keys from Settings → Data.\n- Trakt and Simkl now show \"Sign in again\" when your login is no longer valid, and sign-in is more reliable.\n- Try again in the player now resumes where playback stopped.\n- Folder sync has been removed. Use Export Backup and Import Backup instead.\n- Updated playback engine and decoders.\n- Various UI refinements and reliability improvements.",
+              "downloadURL": "https://github.com/DjangoCustard225/Vesper/releases/download/v0.6/Vesper.ipa",
+              "size": 17891615,
+              "minOSVersion": "27.0",
+              "releaseTag": "v0.6",
+              "source": "https://github.com/DjangoCustard225/Vesper/releases/tag/v0.6",
+              "assetUploadedAt": "2026-12-18T10:36:05Z",
+              "assetID": "900589533",
+              "assetDigest": "sha256:7d625754f8bd165cb0ddf3850ac59e5c20ed69dacce62bd79179ff2d109d9a03"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.6",
+          "date": "2026-12-18",
+          "publishedAt": "2026-12-18T10:36:14Z",
+          "releasePublishedAt": "2026-12-18T10:36:14Z",
+          "prerelease": false,
+          "buildVersion": "60",
+          "buildNumber": "60",
+          "localizedDescription": "- iPad support, including landscape.\n- AirPlay and external display support.\n- fanart.tv is now the primary source for posters.\n- New setup flow.\n- Export and import your library, add-ons and API keys from Settings → Data.\n- Trakt and Simkl now show \"Sign in again\" when your login is no longer valid, and sign-in is more reliable.\n- Try again in the player now resumes where playback stopped.\n- Folder sync has been removed. Use Export Backup and Import Backup instead.\n- Updated playback engine and decoders.\n- Various UI refinements and reliability improvements.",
+          "downloadURL": "https://github.com/DjangoCustard225/Vesper/releases/download/v0.6/Vesper.ipa",
+          "size": 17891615,
+          "minOSVersion": "27.0",
+          "releaseTag": "v0.6",
+          "source": "https://github.com/DjangoCustard225/Vesper/releases/tag/v0.6",
+          "assetUploadedAt": "2026-12-18T10:36:05Z",
+          "assetID": "900589533",
+          "assetDigest": "sha256:7d625754f8bd165cb0ddf3850ac59e5c20ed69dacce62bd79179ff2d109d9a03"
+        }
+      ],
+      "version": "0.6",
+      "versionDate": "2026-12-18",
+      "versionDescription": "- iPad support, including landscape.\n- AirPlay and external display support.\n- fanart.tv is now the primary source for posters.\n- New setup flow.\n- Export and import your library, add-ons and API keys from Settings → Data.\n- Trakt and Simkl now show \"Sign in again\" when your login is no longer valid, and sign-in is more reliable.\n- Try again in the player now resumes where playback stopped.\n- Folder sync has been removed. Use Export Backup and Import Backup instead.\n- Updated playback engine and decoders.\n- Various UI refinements and reliability improvements.",
+      "downloadURL": "https://github.com/DjangoCustard225/Vesper/releases/download/v0.6/Vesper.ipa",
+      "size": 17891615,
+      "minOSVersion": "27.0",
+      "sourceGroup": "video"
+    },
+    {
       "name": "Yattee",
       "bundleIdentifier": "stream.yattee.app",
       "developerName": "Yattee contributors",
@@ -1548,7 +1618,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-video",
-      "caption": "影视与视频源收录 20 款 iOS 应用。",
+      "caption": "影视与视频源收录 21 款 iOS 应用。",
       "date": "2026-12-19",
       "tintColor": "#7C5CFF",
       "notify": false
