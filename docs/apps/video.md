@@ -107,7 +107,7 @@
 
 `dev.margbug.mydouyin.ios` · [margbug01/MyDouyin](https://github.com/margbug01/MyDouyin)
 
-- 默认 `0.4.5`（构建 `1`） · iOS 17.0+ · [发行记录](https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.5)
+- 默认 `0.4.6`（构建 `1`） · iOS 17.0+ · [发行记录](https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.6)
 
 [回到本分类](#应用)
 
