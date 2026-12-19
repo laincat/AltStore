@@ -265,7 +265,7 @@
 
 `com.aigch.OpenParsec` · [NearFrame/OpenParsec](https://github.com/NearFrame/OpenParsec)
 
-- 默认 `2.0.0`（构建 `320`） · iOS 15.0+ · 预发布 · [发行记录](https://github.com/NearFrame/OpenParsec/releases/tag/nightly)
+- 默认 `2.0.0`（构建 `330`） · iOS 15.0+ · 预发布 · [发行记录](https://github.com/NearFrame/OpenParsec/releases/tag/nightly)
 - 兼容 `2.0.0`（构建 `262`） · iOS 14.0+ · [发行记录](https://github.com/NearFrame/OpenParsec/releases/tag/2.0.0)
 - 最近匹配的预发布资产标签 `nightly`
 
