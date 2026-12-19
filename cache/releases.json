@@ -15986,6 +15986,27 @@
   ],
   "thebcd69/bcd-games": [
     {
+      "tag": "v0.1.1023",
+      "name": "BCD 0.1.1023 (Beta)",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-19",
+      "published_at": "2026-12-19T12:40:38Z",
+      "body": "# BCD 0.1.1023 (Beta)\n\n> **Updating from an earlier build:** Your installed games (local, Steam, Epic, GOG, itch.io, EA), `Documents`, saves, and per-game settings carry over automatically—no reinstall or prefix reset is required. If you previously added manual tweaks for a game that failed on an older build, try **Reset to Recommended** with **Auto-tune** enabled. **LocalDevVPN** remains the primary JIT method; WireGuard stays available if you do not have LocalDevVPN.\n\nThis update covers the changes since **0.1.1014**. It upgrades BCD's runtime to **Wine 12.0-rc2**, **FEX 2612.1**, and **Metal Shader Converter 4.0 beta 4** as a single unified engine, adds Direct3D 12 and ARM64EC stability fixes, and improves Steam local network transfers.\n\n## Runtime upgrade (Wine 12.0-rc2, FEX 2612.1, Metal Shader Converter 4.0 beta 4)\n\n- **Wine 12.0-rc2** replaces Wine 11.4 as BCD's sole runtime, bringing updated Windows system libraries, networking/TLS (`winhttp` / `schannel` / `crypt32`), and broader API coverage. Online services that previously failed TLS handshakes, such as **Fallout 4** Creation Club, can now connect normally.\n- **FEX 2612.1** replaces FEX 2607 across ARM64EC and WoW64 (`xtajit64` / `xtajit`), adding JIT generation race guards, accurate iOS host core count reporting, and translation/locking improvements that improve frame rates in CPU-heavy titles.\n- **Metal Shader Converter 4.0 beta 4** replaces 4.0 beta 2 for Direct3D 12 shader translation on iOS ARM64.\n- **Automatic prefix upgrade.** On first launch after updating from Wine 11.4, BCD refreshes the Windows system files and registry automatically while keeping your existing games, saves, `Documents`, and per-game settings intact.\n\n## Direct3D 12, Metal, and graphics\n\n- **Cross-queue Direct3D 12 fence ordering.** Fixed a race where a queue waiting on another queue and signaling a fence without its own command buffer could advance the fence early. This resolved a Metal argument-validation crash (`0x80000101`)",
+      "ipas": [
+        {
+          "name": "BCD.ipa",
+          "size": 266956739,
+          "url": "https://github.com/thebcd69/bcd-games/releases/download/v0.1.1023/BCD.ipa",
+          "id": 905916053,
+          "created_at": "2026-12-19T12:35:32Z",
+          "updated_at": "2026-12-19T12:38:39Z",
+          "digest": "sha256:1526944023f800c0ab8663c8cb4bfab2bc77e097cddb430fcb8793fc1f0cf9e2",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.1.1014",
       "name": "BCD 0.1.1014 (Beta)",
       "pre": false,
@@ -18329,6 +18350,27 @@
     }
   ],
   "pookjw/HermesEnabler": [
+    {
+      "tag": "1.7",
+      "name": "1.7",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-19",
+      "published_at": "2026-12-19T12:41:28Z",
+      "body": "",
+      "ipas": [
+        {
+          "name": "HermesEnabler.ipa",
+          "size": 1054007,
+          "url": "https://github.com/pookjw/HermesEnabler/releases/download/1.7/HermesEnabler.ipa",
+          "id": 905935268,
+          "created_at": "2026-12-19T12:41:19Z",
+          "updated_at": "2026-12-19T12:41:23Z",
+          "digest": "sha256:5123c69cb638aabd78a721904cf958ab13ab6335c0d980636ae3851a269c790a",
+          "state": "uploaded"
+        }
+      ]
+    },
     {
       "tag": "1.6.6",
       "name": "1.6.6",

@@ -33,7 +33,7 @@
 
 `com.thebcd69.bcd` · [thebcd69/bcd-games](https://github.com/thebcd69/bcd-games)
 
-- 默认 `0.1.1014`（构建 `1014`） · iOS 18.0+ · 预发布 · [发行记录](https://github.com/thebcd69/bcd-games/releases/tag/v0.1.1014)
+- 默认 `0.1.1023`（构建 `1023`） · iOS 18.0+ · [发行记录](https://github.com/thebcd69/bcd-games/releases/tag/v0.1.1023)
 - 最近匹配的预发布资产标签 `v0.1.1014`
 
 [回到本分类](#应用)
