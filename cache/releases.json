@@ -41485,6 +41485,27 @@
   ],
   "Duke486/PixAP": [
     {
+      "tag": "v2.4.4",
+      "name": "PixAP 2.4.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-20",
+      "published_at": "2026-12-20T17:30:08Z",
+      "body": "## 简体中文\n\n- 优化水平滑动切换分栏时的手势隔离，避免误触底层卡片与按钮\n- 改进大屏与折叠屏展开态的自适应排版与页面切换体验\n- 优化特辑文章阅读排版，自动过滤页脚推广区块\n- 升级多端检查更新逻辑，按设备类型精准匹配对应安装包与更新记录\n\n### macOS（有限支持）\n- 正式发布 Mac 版（`PixAP-macOS.dmg`），目前处于实验性测试阶段，仅提供有限支持\n- 适配桌面端窗口缩放、菜单栏、键鼠看图/小说翻页与访达目录保存，后续将持续完善体验\n\n## English\n\n- Improved horizontal sub-tab swipe gesture isolation to prevent accidental touches on underlying cards and buttons\n- Refined adaptive layouts and transitions for wide screens and unfolded foldable displays\n- Improved Pixivision article formatting and automatically filtered promotional footer blocks\n- Upgraded multi-platform update checking to match device-specific packages and release history cleanly\n\n### macOS (Limited Support)\n- Officially introducing the Mac edition (`PixAP-macOS.dmg`), currently experimental in beta with limited support\n- Includes desktop window resizing, menu bar integration, keyboard/mouse viewing and novel paging, and Finder folder saving, with ongoing improvements ahead\n",
+      "ipas": [
+        {
+          "name": "PixAP-iOS.ipa",
+          "size": 17240268,
+          "url": "https://github.com/Duke486/PixAP/releases/download/v2.4.4/PixAP-iOS.ipa",
+          "id": 911749659,
+          "created_at": "2026-12-20T17:26:00Z",
+          "updated_at": "2026-12-20T17:26:01Z",
+          "digest": "sha256:1cc09187749a3f7571c9af94e1cca2db5df090059fbb0f96a065026e028716fb",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v2.4.3",
       "name": "PixAP 2.4.3",
       "pre": false,
