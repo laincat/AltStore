@@ -181,7 +181,7 @@
 
 `org.ipawatch.app` · [ahalotaibi/IPA-Watch](https://github.com/ahalotaibi/IPA-Watch)
 
-- 默认 `1.3.6`（构建 `1`） · iOS 16.0+ · [发行记录](https://github.com/ahalotaibi/IPA-Watch/releases/tag/v1.3.6)
+- 默认 `1.3.7`（构建 `1`） · iOS 16.0+ · [发行记录](https://github.com/ahalotaibi/IPA-Watch/releases/tag/v1.3.7)
 
 [回到本分类](#应用)
 
