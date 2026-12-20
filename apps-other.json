@@ -75,9 +75,9 @@
       "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.4/3uFPSync-iOS-1.0.4-unsigned.ipa",
       "size": 5957882,
       "minOSVersion": "17.0",
-      "sourceGroup": "other",
       "installNotes": "上游发布的是未签名 IPA。重签名时主 App 需要注入 FPSync.entitlements，PlugIns/FPSyncTunnel.appex 需要注入 FPSyncTunnel.entitlements；两个文件只用于签名配置，不作为应用资产收录。应用包含 Network Extension packet-tunnel 回环，可读取用户导入的配对文件和 IPA，并按上游流程处理 3u/c1f2 加密包及 Apple ID/FairPlay credential。请仅使用自己有权处理的文件和凭据。",
-      "installNotesSource": "https://github.com/soci-art/3uFPSync-iOS#ipa-安装与签名"
+      "installNotesSource": "https://github.com/soci-art/3uFPSync-iOS#ipa-安装与签名",
+      "sourceGroup": "other"
     },
     {
       "name": "AirCard",
