@@ -13213,6 +13213,27 @@
   ],
   "twobirdsfly/Hentai-Park": [
     {
+      "tag": "v0.17.5",
+      "name": "HentaiPark v0.17.5",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-20",
+      "published_at": "2026-12-20T03:45:34Z",
+      "body": "## 中文\n\n### 新功能\n\n- Android 可在谷歌翻译和自定义翻译 API 之间切换，并设置接口地址、模型和密钥。\n- Android 详情页可选择自动排列预览图，或固定每行显示 2 至 6 张。\n- Android 点播播放器支持快进或快退 5 秒、还原画面缩放与旋转，以及查看视频编码和缓冲信息。\n\n### 改进\n\n- 添加站点时可查看分类、类型和简介。Android 可在当前页面勾选多个站点，再逐个确认安装。\n- Apple 客户端恢复图文书架和站点网格，聚合搜索优先展示有作品预览的结果。\n- Android 切换剧集时保留播放倍速，播放失败后仍可切换线路。\n- 改进分段视频的播放和离线定位。无法合并为单个视频时，下载会保留可播放的本地清单和分片。\n- 改进部分站点的图片加载，翻译为简体中文时会转换译文中残留的繁体字。\n\n### 修复\n\n- 修复 Android 部分站点登录时验证码无法加载的问题，系统 WebView 不支持站点隔离时会提示更新。\n- 修复空编号规则干扰作品识别的问题，搜索时会按所选站点识别作品编号。\n- 修复使用代理时本地 DNS 结果可能导致连接失败或域名分流规则失效的问题。\n\n## English\n\n### New\n\n- On Android, switch between Google Translate and a custom translation API with your own endpoint, model and API key.\n- Android detail pages can arrange previews automatically or show 2 to 6 images per row.\n- The Android video player now lets you skip 5 seconds in either direction, reset zoom and rotation, and view codec and buffering details.\n\n### Improvements\n\n- Review each site's category, media type and description before adding it. On Android, select multiple sites on the current page and confirm each installation separately.\n- Apple devices regain illustrated bookshelves and site grids. Cross-site search now shows results with previews first.\n- Android keeps your playback speed between episodes and lets you switch streams after a playback error.\n- Segmented videos play and seek more reliably offline. If segments cannot be combined into one video, downloads retain a playable local playlist and its segments.\n- Images load more reliably on some sites. Simplified Chinese translations now convert remaining Traditional Chinese characters.\n\n### Fixes\n\n- Fixed missing login challenges on some Android sites. Android now prompts you to update WebView if it lacks site isolation support.\n- Empty matching rules no longer interfere with work ID recognition. Search uses the rules of the selected sites.\n- Fixed proxy connection failures and domain routing issues caused by local DNS responses.\n",
+      "ipas": [
+        {
+          "name": "HentaiPark-0.17.5-96-ios-arm64-unsigned.ipa",
+          "size": 20459956,
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.17.5/HentaiPark-0.17.5-96-ios-arm64-unsigned.ipa",
+          "id": 908907261,
+          "created_at": "2026-12-20T03:45:27Z",
+          "updated_at": "2026-12-20T03:45:28Z",
+          "digest": "sha256:404da6afc8fc5a6eaef3e14f31d64397ee96eaf597f0a18530d8fc6af183a714",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.17.4",
       "name": "HentaiPark v0.17.4",
       "pre": true,
@@ -13654,16 +13675,6 @@
       "date": "2026-11-12",
       "published_at": "2026-11-12T10:02:03Z",
       "body": "## 中文\n\n### 新功能\n- 多集音声支持可选拼接播放，统一音频进度与字幕时间轴。\n- ASMR Gay、ASMR Moon 支持树状目录浏览，搜索结果也可展开目录。\n\n### 修复\n- 修复图片反搜结果未复用图片缓存、吃瓜历史封面缺失的问题。\n- 修复重叠页和空页导致列表或音声目录提前停止加载的问题。\n- 修复 ASMRHoney 合集无法打开的问题，支持嵌套合集及图集。\n- 修复音声字幕高亮越界、目录展开状态恢复异常及快速切曲定位错误。\n- 恢复黄豆、黄果和 91 短剧播放。\n- 修复部分在线游戏跳转失败及重启应用后重复下载大型资源的问题。\n\n### 插件更新\n- ASMRHoney 0.0.3、ASMR Gay 0.0.3、ASMR Moon 0.0.3。\n- 黄豆短剧 0.0.10、黄果短剧 0.0.13、91短剧 0.0.10。\n- itch.io 0.0.3。\n\n### 注意事项\n- 拼接播放在切换曲目时可能短暂缓冲；在线游戏复用资源后仍可能需要解压和初始化。\n\n## English\n\n### New\n- Added optional joined playback for multi-track audio works, with a unified playback and subtitle timeline.\n- Added expandable directory browsing for ASMR Gay and ASMR Moon, including search results.\n\n### Fixes\n- Fixed image cache reuse in reverse image search and missing covers in article history.\n- Fixed overlapping or empty pages prematurely stopping lists and audio directories.\n- Fixed ASMRHoney collections, including nested collections and photo galleries.\n- Fixed overflowing subtitle highlights, restored directory expansion states, and seeking during rapid track changes.\n- Restored playback for Huangdou, Huangguo, and 91 short dramas.\n- Fixed redirects for some online games and repeated downloads of large resources after restarting the app.\n\n### Plugin updates\n- ASMRHoney 0.0.3, ASMR Gay 0.0.3, ASMR Moon 0.0.3.\n- Huangdou 0.0.10, Huangguo 0.0.13, 91 short dramas 0.0.10.\n- itch.io 0.0.3.\n\n### Notes\n- Joined playback may briefly buffer between tracks; online games may still unpack and initialize cached resources.\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.13.1",
-      "name": "HentaiPark v0.13.1",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-10",
-      "published_at": "2026-11-10T09:27:30Z",
-      "body": "## 中文\n\n### 改进\n- 移除互动立绘内容域及其相关插件与入口。\n\n### 修复\n- 修复已安装误发高版本后无法发现官方最新版本更新的问题；官方最新版本号较低时允许更新，并在安装前明确提示版本号回退。\n- 修复音声与在线游戏插件的最低应用版本要求错误，恢复在 0.13.0 及以上版本中的安装与使用。\n\n### 插件更新\n- Hentai ASMR 0.0.2、ASMRHoney 0.0.2、Literotica Audio 0.0.2、JASMR 0.0.2、ASMR Gay 0.0.2、ASMR Moon 0.0.2、EroASMR 0.0.2：修正最低应用版本要求。\n- itch.io 0.0.2、Gamcore 0.0.2：修正最低应用版本要求。\n\n## English\n\n### Improvements\n- Removed the interactive artwork domain and its related plugins and entry points.\n\n### Fixes\n- Fixed update detection after installing an accidentally published higher version; updates to the latest official release are now available even when its version number is lower, with an explicit rollback notice before installation.\n- Corrected the minimum app version requirements for audio and online game plugins, restoring installation and use on 0.13.0 and later.\n\n### Plugin updates\n- Hentai ASMR 0.0.2, ASMRHoney 0.0.2, Literotica Audio 0.0.2, JASMR 0.0.2, ASMR Gay 0.0.2, ASMR Moon 0.0.2, EroASMR 0.0.2: Corrected the minimum app version requirements.\n- itch.io 0.0.2, Gamcore 0.0.2: Corrected the minimum app version requirements.\n",
       "ipas": []
     }
   ],
