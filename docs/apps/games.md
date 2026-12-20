@@ -82,7 +82,7 @@
 
 `com.E5N97.helix` · [E5N97/helix](https://github.com/E5N97/helix)
 
-- 默认 `3.0.2`（构建 `1162`） · iOS 27.0+ · [发行记录](https://github.com/E5N97/helix/releases/tag/v3.0.2)
+- 默认 `3.0.3`（构建 `1166`） · iOS 27.0+ · [发行记录](https://github.com/E5N97/helix/releases/tag/v3.0.3)
 
 [回到本分类](#应用)
 
