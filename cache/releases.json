@@ -68585,7 +68585,7 @@
       "draft": false,
       "date": "2026-12-20",
       "published_at": "2026-12-20T10:29:43Z",
-      "body": "新增本地化文案与 Live Activity 支持，补全 6 种语言。\n\n安装前需自行重签名并注入主 App 与 packet tunnel 扩展的 entitlements。",
+      "body": "## 新增\n\n- 补全日志、状态/错误信息、隧道名称与 Live Activity（灵动岛/锁屏）的本地化文案，覆盖 6 种语言（含阿拉伯语）\n- 本地化文案扩展到 473 个 key × 6 种语言（zh-Hant / en / ja / ko / es / ar），全部通过占位符一致性检查\n- Live Activity 标题跟随 App 内当前语言（由主 App 传入）\n- 配对类型显示名称本地化（`PairingKind.displayName`，内部 rawValue 不变）\n- `L10n.swift` 移到 `Shared/`，主 App、小组件与回环扩展共用同一份语言表\n\n## 改进\n\n- CI 的 L10n 检查扩展到全部 473 个 key；IPA 测试改为用 `L()` key 断言\n- 合并贡献者 hfip 的 PR #4，并已在 iOS 27.0.1 实机验证阿拉伯语布局与文案\n- 中文（zh-Hans）显示保持原样\n\n## Added\n\n- Localized the remaining log lines, status/error messages, tunnel name and Live Activity (Dynamic Island / Lock Screen) strings into all 6 supported languages (including Arabic)\n- Expanded the localization table to 473 keys × 6 languages (zh-Hant / en / ja / ko / es / ar), with placeholder parity checked\n- The Live Activity title now follows the in-app language (passed from the main app)\n- Localized pairing type display names (`PairingKind.displayName`; raw values unchanged)\n- Moved `L10n.swift` into `Shared/` so the app, widgets and tunnel extension share one language table\n\n## Changed\n\n- CI L10n check now covers all 473 keys; IPA tests assert via `L()` keys\n- Merged contributor hfip's PR #4, verified on a real iPhone running iOS 27.0.1 (Arabic layout and strings)\n- Simplified Chinese (zh-Hans) display is unchanged\n\n## 安装说明\n\n- 附件 `3uFPSync-iOS-1.0.4-unsigned.ipa` 是未签名 IPA，安装前需自行重签名并注入：\n  - 主 App：`FPSync.entitlements`\n  - `PlugIns/FPSyncTunnel.appex`：`FPSyncTunnel.entitlements`\n- IPA SHA-256：`4529316a5920129df45d3d4ea7620e5fe3fe06ef9282207ea4014ac9a8ccd5af`\n",
       "ipas": [
         {
           "name": "3uFPSync-iOS-1.0.4-unsigned.ipa",
@@ -68595,6 +68595,90 @@
           "created_at": "2026-12-20T10:29:44Z",
           "updated_at": "2026-12-20T10:29:57Z",
           "digest": "sha256:4529316a5920129df45d3d4ea7620e5fe3fe06ef9282207ea4014ac9a8ccd5af",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.3",
+      "name": "v1.0.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-20",
+      "published_at": "2026-12-20T08:33:12Z",
+      "body": "## 新增\n\n- 设置 → 源凭证：对于非 c1f2 加密的 App Store 原始加密 IPA，可填入原账号的 32 位十六进制 FairPlay 凭证（保存在本机），用源凭证解开 SINF 后再用 c1f2 重新包装\n- 配对端口自动发现：解析本机 `_remotepairing._tcp` 的 Bonjour 广播获取真实 RemotePairing 端口；端口不是 49152 时自动切换并记住实际端口\n- 日志增加配置端口 / 实际端口 / 端口来源 / Wi-Fi 状态 / 端口可达性\n\n## 修复\n\n- 修复阶段 0 连接失败 `code=16 device socket io failed`：RemotePairing 端口不可达时自动通过 Bonjour 发现真实端口，并自动重试 3 次\n- 修复内置回环显示「已连接」但配对端口实际不可达的误报：隧道状态改为以实际端口探测结果为准\n- 未连接 Wi-Fi 或端口不可达时会给出明确提示（仅蜂窝数据时 iOS 会关闭远程配对监听端口）\n- 修复 1.0.3 审计发现的问题：凭据存储、ATC 连接、3u 协议、ZIP/ImportedIPAStore 稳定性与安全加固\n- 清理已废弃的 FPSyncShare 分享扩展残留\n\n## Added\n\n- Settings → Source Credential: for original App Store encrypted IPAs not encrypted with c1f2, enter the original account's 32-hex FairPlay credential (stored locally); the app unwraps the SINF with it and re-wraps it with c1f2\n- Automatic pairing port discovery: resolves this iPhone's `_remotepairing._tcp` Bonjour advertisement to get the actual RemotePairing port; switches automatically and remembers it when the port is not 49152\n- Logs now include configured/effective port, port source, Wi-Fi state and port reachability\n\n## Fixed\n\n- Fixed stage 0 `code=16 device socket io failed`: when the RemotePairing port is unreachable, the app now discovers the real port via Bonjour and retries up to 3 times automatically\n- Fixed the built-in loopback falsely showing \"connected\" while the pairing port was unreachable: tunnel status now follows the actual port probe\n- Clear error messages when Wi-Fi is not connected or the port is unreachable (iOS closes the remote pairing listener on mobile data only)\n- Fixed issues found in the 1.0.3 audit: hardened credential storage, ATC connection, 3u protocol, ZIP/ImportedIPAStore stability and safety\n- Removed leftover files from the deprecated FPSyncShare share extension\n\n## 安装说明\n\n- 附件 `3uFPSync-iOS-1.0.3-unsigned.ipa` 是未签名 IPA，安装前需自行重签名并注入：\n  - 主 App：`FPSync.entitlements`\n  - `PlugIns/FPSyncTunnel.appex`：`FPSyncTunnel.entitlements`\n- IPA SHA-256：`8dde3e6d0c55864892702923b6c2b2db350b",
+      "ipas": [
+        {
+          "name": "3uFPSync-iOS-1.0.3-unsigned.ipa",
+          "size": 5770887,
+          "url": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.3/3uFPSync-iOS-1.0.3-unsigned.ipa",
+          "id": 909744724,
+          "created_at": "2026-12-20T08:33:13Z",
+          "updated_at": "2026-12-20T08:33:15Z",
+          "digest": "sha256:8dde3e6d0c55864892702923b6c2b2db350befb99c9bb858998d54513a658772",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.2",
+      "name": "v1.0.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-20",
+      "published_at": "2026-12-20T06:40:19Z",
+      "body": "## 修复\n\n- 修复从其它 App（文件 App、QQ、网盘等）分享或用「其他应用打开」IPA 时无法跳转 3uFPSync-iOS 的问题\n\n## 调整\n\n- 重签名现在只需要主 App 的 `FPSync.entitlements` 和回环扩展的 `FPSyncTunnel.entitlements`\n- README 记录从其它 App 打开 IPA 的正确方式（系统文档类型 `com.apple.itunes.ipa`）\n\n## Fixed\n\n- Fixed sharing / \"Open with\" an IPA from other apps (Files, QQ, cloud drives, etc.) not opening 3uFPSync-iOS\n\n## Changed\n\n- Re-signing now only needs `FPSync.entitlements` for the main app and `FPSyncTunnel.entitlements` for the loopback extension\n- README documents the correct IPA open-in route (document type `com.apple.itunes.ipa`)\n\n## 安装说明\n\n- 附件 `3uFPSync-iOS-1.0.2-unsigned.ipa` 是未签名 IPA，安装前需要自行重签名并注入：\n  - 主 App：`FPSync.entitlements`\n  - `PlugIns/FPSyncTunnel.appex`：`FPSyncTunnel.entitlements`\n- IPA SHA-256：`a2433b33357f36676c8aee95f416f2e209710220ee8338101dfffd02476592d9`",
+      "ipas": [
+        {
+          "name": "3uFPSync-iOS-1.0.2-unsigned.ipa",
+          "size": 5746684,
+          "url": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.2/3uFPSync-iOS-1.0.2-unsigned.ipa",
+          "id": 909405851,
+          "created_at": "2026-12-20T06:40:20Z",
+          "updated_at": "2026-12-20T06:40:22Z",
+          "digest": "sha256:a2433b33357f36676c8aee95f416f2e209710220ee8338101dfffd02476592d9",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.1",
+      "name": "v1.0.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-20",
+      "published_at": "2026-12-20T05:48:51Z",
+      "body": "## 新增\n\n- 多语言支持：跟随系统，或手动选择 简体中文 / 繁體中文 / English / 日本語 / 한국어 / Español / العربية（阿拉伯语自动 RTL 布局）\n- 配对码显示：配对时 App 内显示大号配对码，同时通过灵动岛 / 锁屏实时活动展示（不发送本地消息通知）\n- 隧道状态检测：安装页顶部显示隧道是否可用，内置回环和 LocalDevVPN 等外部回环都识别\n- 已授权时跳过 step2 / ATC / step3 在线认证，直接本地安装；keybag 失效时自动回退完整授权并重试\n- IPA 多选导入：记住已导入列表、显示勾选状态、支持移除，多选后可批量安装并显示结果汇总\n- 设置 → 回环：移除「状态」行；安装页移除「回环尚未连接」提示面板\n- 设置 → 关于：显示作者、项目仓库、上游项目（仓库和上游可点击跳转）\n\n## 修复\n\n- 修复阶段完成后仍显示「正在…」文案\n- 修复安装进度逐阶段重置/回退，改为全程连续 0–100%\n- 修复 IPA 文件选择器无法选择 IPA（改用 UIKit 文档选择器）\n- 修复「清除配对记录」确认弹窗样式，改为系统原生 alert\n- 修复阶段进度、完成状态文案与部分界面显示问题\n\n## Added\n\n- Multi-language support: follow system, or manually choose 简体中文 / 繁體中文 / English / 日本語 / 한국어 / Español / العربية (Arabic with automatic RTL layout)\n- Pairing code: large code shown inside the app while pairing and on the Dynamic Island / Lock Screen Live Activity (no local notification)\n- Tunnel status detection: the top of the install page shows whether the tunnel is reachable, covering both built-in loopback and external loopback such as LocalDevVPN\n- When already authorized, skip step2 / ATC / step3 online authorization and install locally; if the keybag entry is stale, automatically fall back to full re-authorization and retry\n- Multi-select IPA import: persistent imported list, selection state, remove support, batch install of selected IPAs with a result summary\n- Settings → Loopback: removed the Status row; install page: removed the \"loopback not connected\" notice panel\n- Settings → About: shows author, project repository and upstream project (repository and upstream are tappable links)\n\n## Fixed\n\n- Fixed completed stages still showing \"in progress…\" text\n- Fixed the progress bar resetting/going backwards per stage; it now runs continuously from 0–100%\n- Fixed the IPA file picker being unable to select IPAs (switched to UIKit document picker)\n- Fixed the \"Clear Pairing Record\" confirmation style; now uses a native system alert\n- Fixed stage progress, completion text and several UI display issues\n",
+      "ipas": [
+        {
+          "name": "3uFPSync-iOS-1.0.1-unsigned.ipa",
+          "size": 5786037,
+          "url": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.1/3uFPSync-iOS-1.0.1-unsigned.ipa",
+          "id": 909255915,
+          "created_at": "2026-12-20T05:48:52Z",
+          "updated_at": "2026-12-20T05:48:55Z",
+          "digest": "sha256:694e752fa376280e733790c60b6929b0e2e2ed4c5f12ca4c134448f460fc0dca",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.0",
+      "name": "v1.0.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-19",
+      "published_at": "2026-12-19T22:37:35Z",
+      "body": "## 功能\n\n- 无线自配对（iOS 27，配对码显示在 App 与灵动岛），或导入远程配对文件（RPPairing）\n- 内置回环：App 自带 packet tunnel 扩展，把 `10.7.0.1` 反射到本机 `10.7.1.1`，不依赖外部回环 App\n- 3u AirFair 授权同步：设备信息 → step2 → ATC RequestingSync/ReadyForSync → afsync.rq(.sig) → step3 → 写回 afsync.rs(.sig) → FinishedSyncingMetadata\n- 一键安装内置 LocalDevVPN（已安装时自动跳过）\n- 安装 3u/c1f2 凭证加密的 App Store 下架加密 IPA（仅限 c1f2 SINF 的包，不是任意 App Store 原始包）：自动重写 `SC_Info/*.sinf`（e3cfae50 / 00000002 / Anonymous），上传 `/PublicStaging` 并通过 InstallationProxy 安装；同 Bundle ID 已安装时自动使用 Upgrade；未加密或已解密的 IPA 不提供安装\n- 设备授权状态与上次授权时间显示，支持「重新授权」\n- 全程连续的 0–100% 安装进度与各阶段状态展示\n- 从文件 App 选择 IPA 与配对文件\n- 安装日志查看、复制与导出 txt\n\n## Features\n\n- Wireless self-pairing (iOS 27; pairing code shown in the App and in the Dynamic Island), or import a remote pairing file (RPPairing)\n- Built-in loopback: the App ships its own packet tunnel extension that reflects `10.7.0.1` to local `10.7.1.1`, with no dependency on an external loopback App\n- 3u AirFair authorization sync: device info → step2 → ATC RequestingSync/ReadyForSync → afsync.rq(.sig) → step3 → write back afsync.rs(.sig) → FinishedSyncingMetadata (skips when already authorized, with automatic re-authorization fallback)\n- One-tap installation of the built-in LocalDevVPN (automatically skipped if already installed)\n- Install App Store delisted/encrypted IPAs encrypted with 3u/c1f2 credentials (only packages with c1f2 SINF, not arbitrary original App Store packages): automatically rewrites `SC_Info/*.sinf` (e3cfae50 / 00000002 / Anonymous), uploads to `/PublicStaging` and installs via InstallationProxy; automatically uses Upgrade when the same Bundle ID is already installed; installation is not offered for unencrypted or already-decrypted IPAs\n- Device authorization status and last authorization time display, with \"Reauthorize\" support\n- Continuous 0–100% installation progress throughout, with per-stage status display\n- Pick IPAs and pairing files from the Files app\n- View, copy, and export installation logs as txt\n",
+      "ipas": [
+        {
+          "name": "3uFPSync-iOS-1.0.0-unsigned.ipa",
+          "size": 5609147,
+          "url": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.0/3uFPSync-iOS-1.0.0-unsigned.ipa",
+          "id": 908000121,
+          "created_at": "2026-12-19T22:37:36Z",
+          "updated_at": "2026-12-19T22:37:38Z",
+          "digest": "sha256:07721da623b9b4c7d21eb18e1e52b2a2a86c7dfb2a78e902287da02f49d4e54b",
           "state": "uploaded"
         }
       ]
