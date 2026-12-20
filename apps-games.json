@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source.games",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "游戏与模拟器",
-  "description": "收录 22 款 iOS 应用，涵盖游戏、游戏机模拟器与游戏启动器。",
+  "description": "收录 23 款 iOS 应用，涵盖游戏、游戏机模拟器与游戏启动器。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -505,6 +505,117 @@
       "minOSVersion": "18.0",
       "installNotes": "x86-64 PC 模拟器，上游明确需要 get-task-allow 与 dynamic-codesigning 等 entitlements 才能让 JIT 写可执行内存；签名工具不给这些权限时无法运行。",
       "installNotesSource": "https://github.com/Leviidev/Fathom"
+    },
+    {
+      "name": "Helix",
+      "bundleIdentifier": "com.E5N97.helix",
+      "developerName": "E5N97",
+      "subtitle": "游戏库与 iOS 应用运行器",
+      "localizedDescription": "Helix 是面向 iPhone 与 iPad 的游戏库和 iOS 应用运行器，支持游戏卡带式管理、横屏界面、窗口、控制器、备份、内置 JIT 以及局域网或 Tailscale 联机。应用基于 LiveContainer，开源协议为 AGPL-3.0。需要用户自行提供并信任要运行的 IPA。\n\n上游项目：https://github.com/E5N97/helix\nIPA 直连上游 GitHub Release 正式资产，需自行签名安装。",
+      "iconURL": "https://raw.githubusercontent.com/E5N97/helix/main/docs/source-icon.png",
+      "tintColor": "#F2C46D",
+      "category": "games",
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups",
+          "keychain-access-groups",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSBluetoothAlwaysUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NFCReaderUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSSensorKitUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSSiriUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSCameraUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSNearbyInteractionAllowOnceUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSFallDetectionUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSIdentityUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSGKFriendListUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSHealthClinicalHealthRecordsShareUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSHealthUpdateUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSUserTrackingUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSMotionUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSBluetoothPeripheralUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSPhotoLibraryAddUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSLocalNetworkUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSHealthShareUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSRemindersFullAccessUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSAppleMusicUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSAlarmKitUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSSpeechRecognitionUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSLocationUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSMicrophoneUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSLocationWhenInUseUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSCalendarsWriteOnlyAccessUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSFaceIDUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSHomeKitUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSCalendarsFullAccessUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSContactsUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSNearbyInteractionUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSPhotoLibraryUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it."
+        }
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "3.0.3",
+              "date": "2026-12-20",
+              "publishedAt": "2026-12-20T12:41:52Z",
+              "releasePublishedAt": "2026-12-20T12:41:52Z",
+              "prerelease": false,
+              "buildVersion": "1166",
+              "buildNumber": "1166",
+              "localizedDescription": "Helix 3.0.3\n\nThe file picker's Recents and Shared tabs work.\nFixed\n\n- Recents and Shared load in the file picker. They used to spin forever, both in Helix (installing or updating\n  an IPA, imports) and in games. They take a few seconds to fill in, as they do in the Files app. There's nothing to\n  set up, and Fix file picker is no longer needed for this.\nUpdating\n\nWith the Helix source added, update in SideStore. Otherwise install the new IPA over the old one and choose Keep App\nExtensions (Use Main Profile). Your games, saves and settings stay.",
+              "downloadURL": "https://github.com/E5N97/helix/releases/download/v3.0.3/Helix.ipa",
+              "size": 16230552,
+              "minOSVersion": "27.0",
+              "releaseTag": "v3.0.3",
+              "source": "https://github.com/E5N97/helix/releases/tag/v3.0.3",
+              "assetUploadedAt": "2026-12-20T12:41:52Z",
+              "assetID": "910626454",
+              "assetDigest": "sha256:8e242a27d9e6a1a8296fc1c4b878006bcb85bb0c463766722c387be76af6bfe4"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "3.0.3",
+          "date": "2026-12-20",
+          "publishedAt": "2026-12-20T12:41:52Z",
+          "releasePublishedAt": "2026-12-20T12:41:52Z",
+          "prerelease": false,
+          "buildVersion": "1166",
+          "buildNumber": "1166",
+          "localizedDescription": "Helix 3.0.3\n\nThe file picker's Recents and Shared tabs work.\nFixed\n\n- Recents and Shared load in the file picker. They used to spin forever, both in Helix (installing or updating\n  an IPA, imports) and in games. They take a few seconds to fill in, as they do in the Files app. There's nothing to\n  set up, and Fix file picker is no longer needed for this.\nUpdating\n\nWith the Helix source added, update in SideStore. Otherwise install the new IPA over the old one and choose Keep App\nExtensions (Use Main Profile). Your games, saves and settings stay.",
+          "downloadURL": "https://github.com/E5N97/helix/releases/download/v3.0.3/Helix.ipa",
+          "size": 16230552,
+          "minOSVersion": "27.0",
+          "releaseTag": "v3.0.3",
+          "source": "https://github.com/E5N97/helix/releases/tag/v3.0.3",
+          "assetUploadedAt": "2026-12-20T12:41:52Z",
+          "assetID": "910626454",
+          "assetDigest": "sha256:8e242a27d9e6a1a8296fc1c4b878006bcb85bb0c463766722c387be76af6bfe4"
+        }
+      ],
+      "version": "3.0.3",
+      "versionDate": "2026-12-20",
+      "versionDescription": "Helix 3.0.3\n\nThe file picker's Recents and Shared tabs work.\nFixed\n\n- Recents and Shared load in the file picker. They used to spin forever, both in Helix (installing or updating\n  an IPA, imports) and in games. They take a few seconds to fill in, as they do in the Files app. There's nothing to\n  set up, and Fix file picker is no longer needed for this.\nUpdating\n\nWith the Helix source added, update in SideStore. Otherwise install the new IPA over the old one and choose Keep App\nExtensions (Use Main Profile). Your games, saves and settings stay.",
+      "downloadURL": "https://github.com/E5N97/helix/releases/download/v3.0.3/Helix.ipa",
+      "size": 16230552,
+      "minOSVersion": "27.0",
+      "sourceGroup": "games",
+      "screenshots": [
+        "https://raw.githubusercontent.com/E5N97/helix/main/docs/screenshots/ipad-console.jpg",
+        "https://raw.githubusercontent.com/E5N97/helix/main/docs/screenshots/ipad-cartridges.jpg",
+        "https://raw.githubusercontent.com/E5N97/helix/main/docs/screenshots/iphone-cartridges.jpg"
+      ],
+      "installNotes": "正式包最低要求 iOS / iPadOS 27.0，需保留 App Extensions（Use Main Profile）才能使用完整功能。内置 JIT 需要开发者模式以及 WireGuard 或 LocalDevVPN；权限声明来自作者官方 SideStore 源。上游另有 ios26-experimental 测试包，虽包内最低系统为 26.0，但作者明确要求测试者手动安装且官方源不收录，本源遵循正式版优先规则排除该预发布包。",
+      "installNotesSource": "https://raw.githubusercontent.com/E5N97/helix/main/source.json"
     },
     {
       "name": "iDeck",
@@ -1707,7 +1818,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-games",
-      "caption": "游戏与模拟器源收录 22 款 iOS 应用。",
+      "caption": "游戏与模拟器源收录 23 款 iOS 应用。",
       "date": "2026-12-20",
       "tintColor": "#7C5CFF",
       "notify": false

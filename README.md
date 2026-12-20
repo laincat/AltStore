@@ -18,7 +18,7 @@ SideStore、AltStore Classic 和 LiveContainer 共用的 iOS 侧载源，由 [@l
 ## 应用清单
 
 <!-- apps:begin -->
-[按名称查找全部 124 个应用](docs/apps/README.md)
+[按名称查找全部 125 个应用](docs/apps/README.md)
 <!-- apps:end -->
 
 ## 文档

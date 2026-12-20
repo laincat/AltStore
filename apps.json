@@ -2861,6 +2861,117 @@
       "minOSVersion": "26.0"
     },
     {
+      "name": "Helix",
+      "bundleIdentifier": "com.E5N97.helix",
+      "developerName": "E5N97",
+      "subtitle": "游戏库与 iOS 应用运行器",
+      "localizedDescription": "Helix 是面向 iPhone 与 iPad 的游戏库和 iOS 应用运行器，支持游戏卡带式管理、横屏界面、窗口、控制器、备份、内置 JIT 以及局域网或 Tailscale 联机。应用基于 LiveContainer，开源协议为 AGPL-3.0。需要用户自行提供并信任要运行的 IPA。\n\n上游项目：https://github.com/E5N97/helix\nIPA 直连上游 GitHub Release 正式资产，需自行签名安装。",
+      "iconURL": "https://raw.githubusercontent.com/E5N97/helix/main/docs/source-icon.png",
+      "tintColor": "#F2C46D",
+      "category": "games",
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups",
+          "keychain-access-groups",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSBluetoothAlwaysUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NFCReaderUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSSensorKitUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSSiriUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSCameraUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSNearbyInteractionAllowOnceUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSFallDetectionUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSIdentityUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSGKFriendListUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSHealthClinicalHealthRecordsShareUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSHealthUpdateUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSUserTrackingUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSMotionUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSBluetoothPeripheralUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSPhotoLibraryAddUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSLocalNetworkUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSHealthShareUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSRemindersFullAccessUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSAppleMusicUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSAlarmKitUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSSpeechRecognitionUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSLocationUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSMicrophoneUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSLocationWhenInUseUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSCalendarsWriteOnlyAccessUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSFaceIDUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSHomeKitUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSCalendarsFullAccessUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSContactsUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSNearbyInteractionUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+          "NSPhotoLibraryUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it."
+        }
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "3.0.3",
+              "date": "2026-12-20",
+              "publishedAt": "2026-12-20T12:41:52Z",
+              "releasePublishedAt": "2026-12-20T12:41:52Z",
+              "prerelease": false,
+              "buildVersion": "1166",
+              "buildNumber": "1166",
+              "localizedDescription": "Helix 3.0.3\n\nThe file picker's Recents and Shared tabs work.\nFixed\n\n- Recents and Shared load in the file picker. They used to spin forever, both in Helix (installing or updating\n  an IPA, imports) and in games. They take a few seconds to fill in, as they do in the Files app. There's nothing to\n  set up, and Fix file picker is no longer needed for this.\nUpdating\n\nWith the Helix source added, update in SideStore. Otherwise install the new IPA over the old one and choose Keep App\nExtensions (Use Main Profile). Your games, saves and settings stay.",
+              "downloadURL": "https://github.com/E5N97/helix/releases/download/v3.0.3/Helix.ipa",
+              "size": 16230552,
+              "minOSVersion": "27.0",
+              "releaseTag": "v3.0.3",
+              "source": "https://github.com/E5N97/helix/releases/tag/v3.0.3",
+              "assetUploadedAt": "2026-12-20T12:41:52Z",
+              "assetID": "910626454",
+              "assetDigest": "sha256:8e242a27d9e6a1a8296fc1c4b878006bcb85bb0c463766722c387be76af6bfe4"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "3.0.3",
+          "date": "2026-12-20",
+          "publishedAt": "2026-12-20T12:41:52Z",
+          "releasePublishedAt": "2026-12-20T12:41:52Z",
+          "prerelease": false,
+          "buildVersion": "1166",
+          "buildNumber": "1166",
+          "localizedDescription": "Helix 3.0.3\n\nThe file picker's Recents and Shared tabs work.\nFixed\n\n- Recents and Shared load in the file picker. They used to spin forever, both in Helix (installing or updating\n  an IPA, imports) and in games. They take a few seconds to fill in, as they do in the Files app. There's nothing to\n  set up, and Fix file picker is no longer needed for this.\nUpdating\n\nWith the Helix source added, update in SideStore. Otherwise install the new IPA over the old one and choose Keep App\nExtensions (Use Main Profile). Your games, saves and settings stay.",
+          "downloadURL": "https://github.com/E5N97/helix/releases/download/v3.0.3/Helix.ipa",
+          "size": 16230552,
+          "minOSVersion": "27.0",
+          "releaseTag": "v3.0.3",
+          "source": "https://github.com/E5N97/helix/releases/tag/v3.0.3",
+          "assetUploadedAt": "2026-12-20T12:41:52Z",
+          "assetID": "910626454",
+          "assetDigest": "sha256:8e242a27d9e6a1a8296fc1c4b878006bcb85bb0c463766722c387be76af6bfe4"
+        }
+      ],
+      "version": "3.0.3",
+      "versionDate": "2026-12-20",
+      "versionDescription": "Helix 3.0.3\n\nThe file picker's Recents and Shared tabs work.\nFixed\n\n- Recents and Shared load in the file picker. They used to spin forever, both in Helix (installing or updating\n  an IPA, imports) and in games. They take a few seconds to fill in, as they do in the Files app. There's nothing to\n  set up, and Fix file picker is no longer needed for this.\nUpdating\n\nWith the Helix source added, update in SideStore. Otherwise install the new IPA over the old one and choose Keep App\nExtensions (Use Main Profile). Your games, saves and settings stay.",
+      "downloadURL": "https://github.com/E5N97/helix/releases/download/v3.0.3/Helix.ipa",
+      "size": 16230552,
+      "minOSVersion": "27.0",
+      "sourceGroup": "games",
+      "screenshots": [
+        "https://raw.githubusercontent.com/E5N97/helix/main/docs/screenshots/ipad-console.jpg",
+        "https://raw.githubusercontent.com/E5N97/helix/main/docs/screenshots/ipad-cartridges.jpg",
+        "https://raw.githubusercontent.com/E5N97/helix/main/docs/screenshots/iphone-cartridges.jpg"
+      ],
+      "installNotes": "正式包最低要求 iOS / iPadOS 27.0，需保留 App Extensions（Use Main Profile）才能使用完整功能。内置 JIT 需要开发者模式以及 WireGuard 或 LocalDevVPN；权限声明来自作者官方 SideStore 源。上游另有 ios26-experimental 测试包，虽包内最低系统为 26.0，但作者明确要求测试者手动安装且官方源不收录，本源遵循正式版优先规则排除该预发布包。",
+      "installNotesSource": "https://raw.githubusercontent.com/E5N97/helix/main/source.json"
+    },
+    {
       "name": "Henge",
       "bundleIdentifier": "com.henge.app",
       "developerName": "Leviidev",
@@ -5238,51 +5349,51 @@
           "track": "stable",
           "releases": [
             {
-              "version": "0.4.6",
-              "date": "2026-12-19",
-              "publishedAt": "2026-12-19T17:53:46Z",
-              "releasePublishedAt": "2026-12-19T17:53:46Z",
+              "version": "0.4.7",
+              "date": "2026-12-20",
+              "publishedAt": "2026-12-20T12:33:54Z",
+              "releasePublishedAt": "2026-12-20T12:33:54Z",
               "prerelease": false,
               "buildVersion": "1",
               "buildNumber": "1",
-              "localizedDescription": "> [!TIP]\n> 选包速查：Android 手机 / 平板 / TV 不确定位数请直接下载 mydouyin-tv-0.4.6-universal.apk（Android 6.0+）；确认架构可选更小的 arm64-v8a（64 位）或 armeabi-v7a（32 位）；Android 5.1 老电视选 api22；iOS 侧载选 mydouyin-ios-0.4.6-unsigned.ipa。\n> 找 macOS / Windows / Linux 桌面端？点此前往桌面端最新版 · 官网全平台加速下载\n\n- Android 0.4.5 紧急修复与红果 / 抖音播放体验大升级 紧急修复 Android 0.4.5「检查更新 / 内核桥接状态 / 重置内核连接」漏带本机内核 token 导致报错异常的问题（#1103 #1123）。红果短剧 自动连播、选集切换与按键切集恢复原地无缝切换（仅手动上下拖动触发跟手滑页动画，不再闪封面，#1121）；「设置 → 界面显隐与防烧屏」新增播放页隐藏系统状态栏、按钮/时间/进度条透明度调节与进度条配色自定义（#1120）；新增红果控制栏 2.5 秒无操作自动隐藏开关（#1118）；抬高短视频/红果进度条与时间同行避开系统底部手势区、隐藏控制栏时收窄为细进度条（#1124）；短视频流、喜马拉雅音频页及长视频播放页新增触屏「锁屏防误触」（含返回键拦截，#1119）；平板红果刷剧新增 第 N/M 季 / 评分 / 追剧胶囊，详情页并行提速并降低已看短剧推荐权重（#1122）。抖音 在「暂停手势」下独立拆出「双击点赞」开关，关闭后恢复「双击暂停…",
-              "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.6/mydouyin-ios-0.4.6-unsigned.ipa",
-              "size": 19490253,
+              "localizedDescription": "> [!TIP]\n> 选包速查：Android 手机 / 平板 / TV 不确定位数请直接下载 mydouyin-tv-0.4.7-universal.apk（Android 6.0+）；确认架构可选更小的 arm64-v8a（64 位）或 armeabi-v7a（32 位）；Android 5.1 老电视选 api22；iOS 侧载选 mydouyin-ios-0.4.7-unsigned.ipa。\n> 找 macOS / Windows / Linux 桌面端？点此前往桌面端最新版 · 官网全平台加速下载\n\n- Android TV 搜索中文输入法、空降助手、老电视图标与夸克源断流修复 TV 版搜索 升级为支持系统输入法（IME）的真实输入框，可直接使用电视输入法、语音或蓝牙键盘输入中文（方向键聚焦不自动弹软键盘遮挡页面，按确认键、飞鼠点击或键盘直输进入编辑态，返回键先收起输入法，兼容原有 T9 / 全键盘 / 手机推送及 API 22 老电视，#1203）。B 站空降助手（SponsorBlock） 正式登陆 Android TV 与手机端（#1140）。修复 Android TV 夸克等网盘源 快进快退报 ERROR_CODE_IO_NETWORK_CONNECTION_FAILED（ProtocolException: unexpected end of stream）：Go 代理断流自动按断点续发 Range（最多 3 次），TV 播放器对已起播中途断流自动按当前进度重解析续播（每 2 分钟最多 3 次防循环，#1198）。全面排查 Android 6.0 老电视字…",
+              "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.7/mydouyin-ios-0.4.7-unsigned.ipa",
+              "size": 19513768,
               "minOSVersion": "17.0",
-              "releaseTag": "mobile-v0.4.6",
-              "source": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.6",
-              "assetUploadedAt": "2026-12-19T17:53:39Z",
-              "assetID": "907052589",
-              "assetDigest": "sha256:b2be30e96287f07618ba2ab2cf816a7e7c809a4fa16f345b617c4e103fe44391"
+              "releaseTag": "mobile-v0.4.7",
+              "source": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.7",
+              "assetUploadedAt": "2026-12-20T12:33:46Z",
+              "assetID": "910594682",
+              "assetDigest": "sha256:041bee78b3e861d44e74d1d7054143908b2d6c935c12af7ae2e4e99804b32127"
             }
           ]
         }
       ],
       "versions": [
         {
-          "version": "0.4.6",
-          "date": "2026-12-19",
-          "publishedAt": "2026-12-19T17:53:46Z",
-          "releasePublishedAt": "2026-12-19T17:53:46Z",
+          "version": "0.4.7",
+          "date": "2026-12-20",
+          "publishedAt": "2026-12-20T12:33:54Z",
+          "releasePublishedAt": "2026-12-20T12:33:54Z",
           "prerelease": false,
           "buildVersion": "1",
           "buildNumber": "1",
-          "localizedDescription": "> [!TIP]\n> 选包速查：Android 手机 / 平板 / TV 不确定位数请直接下载 mydouyin-tv-0.4.6-universal.apk（Android 6.0+）；确认架构可选更小的 arm64-v8a（64 位）或 armeabi-v7a（32 位）；Android 5.1 老电视选 api22；iOS 侧载选 mydouyin-ios-0.4.6-unsigned.ipa。\n> 找 macOS / Windows / Linux 桌面端？点此前往桌面端最新版 · 官网全平台加速下载\n\n- Android 0.4.5 紧急修复与红果 / 抖音播放体验大升级 紧急修复 Android 0.4.5「检查更新 / 内核桥接状态 / 重置内核连接」漏带本机内核 token 导致报错异常的问题（#1103 #1123）。红果短剧 自动连播、选集切换与按键切集恢复原地无缝切换（仅手动上下拖动触发跟手滑页动画，不再闪封面，#1121）；「设置 → 界面显隐与防烧屏」新增播放页隐藏系统状态栏、按钮/时间/进度条透明度调节与进度条配色自定义（#1120）；新增红果控制栏 2.5 秒无操作自动隐藏开关（#1118）；抬高短视频/红果进度条与时间同行避开系统底部手势区、隐藏控制栏时收窄为细进度条（#1124）；短视频流、喜马拉雅音频页及长视频播放页新增触屏「锁屏防误触」（含返回键拦截，#1119）；平板红果刷剧新增 第 N/M 季 / 评分 / 追剧胶囊，详情页并行提速并降低已看短剧推荐权重（#1122）。抖音 在「暂停手势」下独立拆出「双击点赞」开关，关闭后恢复「双击暂停…",
-          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.6/mydouyin-ios-0.4.6-unsigned.ipa",
-          "size": 19490253,
+          "localizedDescription": "> [!TIP]\n> 选包速查：Android 手机 / 平板 / TV 不确定位数请直接下载 mydouyin-tv-0.4.7-universal.apk（Android 6.0+）；确认架构可选更小的 arm64-v8a（64 位）或 armeabi-v7a（32 位）；Android 5.1 老电视选 api22；iOS 侧载选 mydouyin-ios-0.4.7-unsigned.ipa。\n> 找 macOS / Windows / Linux 桌面端？点此前往桌面端最新版 · 官网全平台加速下载\n\n- Android TV 搜索中文输入法、空降助手、老电视图标与夸克源断流修复 TV 版搜索 升级为支持系统输入法（IME）的真实输入框，可直接使用电视输入法、语音或蓝牙键盘输入中文（方向键聚焦不自动弹软键盘遮挡页面，按确认键、飞鼠点击或键盘直输进入编辑态，返回键先收起输入法，兼容原有 T9 / 全键盘 / 手机推送及 API 22 老电视，#1203）。B 站空降助手（SponsorBlock） 正式登陆 Android TV 与手机端（#1140）。修复 Android TV 夸克等网盘源 快进快退报 ERROR_CODE_IO_NETWORK_CONNECTION_FAILED（ProtocolException: unexpected end of stream）：Go 代理断流自动按断点续发 Range（最多 3 次），TV 播放器对已起播中途断流自动按当前进度重解析续播（每 2 分钟最多 3 次防循环，#1198）。全面排查 Android 6.0 老电视字…",
+          "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.7/mydouyin-ios-0.4.7-unsigned.ipa",
+          "size": 19513768,
           "minOSVersion": "17.0",
-          "releaseTag": "mobile-v0.4.6",
-          "source": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.6",
-          "assetUploadedAt": "2026-12-19T17:53:39Z",
-          "assetID": "907052589",
-          "assetDigest": "sha256:b2be30e96287f07618ba2ab2cf816a7e7c809a4fa16f345b617c4e103fe44391"
+          "releaseTag": "mobile-v0.4.7",
+          "source": "https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.7",
+          "assetUploadedAt": "2026-12-20T12:33:46Z",
+          "assetID": "910594682",
+          "assetDigest": "sha256:041bee78b3e861d44e74d1d7054143908b2d6c935c12af7ae2e4e99804b32127"
         }
       ],
-      "version": "0.4.6",
-      "versionDate": "2026-12-19",
-      "versionDescription": "> [!TIP]\n> 选包速查：Android 手机 / 平板 / TV 不确定位数请直接下载 mydouyin-tv-0.4.6-universal.apk（Android 6.0+）；确认架构可选更小的 arm64-v8a（64 位）或 armeabi-v7a（32 位）；Android 5.1 老电视选 api22；iOS 侧载选 mydouyin-ios-0.4.6-unsigned.ipa。\n> 找 macOS / Windows / Linux 桌面端？点此前往桌面端最新版 · 官网全平台加速下载\n\n- Android 0.4.5 紧急修复与红果 / 抖音播放体验大升级 紧急修复 Android 0.4.5「检查更新 / 内核桥接状态 / 重置内核连接」漏带本机内核 token 导致报错异常的问题（#1103 #1123）。红果短剧 自动连播、选集切换与按键切集恢复原地无缝切换（仅手动上下拖动触发跟手滑页动画，不再闪封面，#1121）；「设置 → 界面显隐与防烧屏」新增播放页隐藏系统状态栏、按钮/时间/进度条透明度调节与进度条配色自定义（#1120）；新增红果控制栏 2.5 秒无操作自动隐藏开关（#1118）；抬高短视频/红果进度条与时间同行避开系统底部手势区、隐藏控制栏时收窄为细进度条（#1124）；短视频流、喜马拉雅音频页及长视频播放页新增触屏「锁屏防误触」（含返回键拦截，#1119）；平板红果刷剧新增 第 N/M 季 / 评分 / 追剧胶囊，详情页并行提速并降低已看短剧推荐权重（#1122）。抖音 在「暂停手势」下独立拆出「双击点赞」开关，关闭后恢复「双击暂停…",
-      "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.6/mydouyin-ios-0.4.6-unsigned.ipa",
-      "size": 19490253,
+      "version": "0.4.7",
+      "versionDate": "2026-12-20",
+      "versionDescription": "> [!TIP]\n> 选包速查：Android 手机 / 平板 / TV 不确定位数请直接下载 mydouyin-tv-0.4.7-universal.apk（Android 6.0+）；确认架构可选更小的 arm64-v8a（64 位）或 armeabi-v7a（32 位）；Android 5.1 老电视选 api22；iOS 侧载选 mydouyin-ios-0.4.7-unsigned.ipa。\n> 找 macOS / Windows / Linux 桌面端？点此前往桌面端最新版 · 官网全平台加速下载\n\n- Android TV 搜索中文输入法、空降助手、老电视图标与夸克源断流修复 TV 版搜索 升级为支持系统输入法（IME）的真实输入框，可直接使用电视输入法、语音或蓝牙键盘输入中文（方向键聚焦不自动弹软键盘遮挡页面，按确认键、飞鼠点击或键盘直输进入编辑态，返回键先收起输入法，兼容原有 T9 / 全键盘 / 手机推送及 API 22 老电视，#1203）。B 站空降助手（SponsorBlock） 正式登陆 Android TV 与手机端（#1140）。修复 Android TV 夸克等网盘源 快进快退报 ERROR_CODE_IO_NETWORK_CONNECTION_FAILED（ProtocolException: unexpected end of stream）：Go 代理断流自动按断点续发 Range（最多 3 次），TV 播放器对已起播中途断流自动按当前进度重解析续播（每 2 分钟最多 3 次防循环，#1198）。全面排查 Android 6.0 老电视字…",
+      "downloadURL": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.7/mydouyin-ios-0.4.7-unsigned.ipa",
+      "size": 19513768,
       "minOSVersion": "17.0",
       "sourceGroup": "video"
     },
@@ -9634,7 +9745,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created",
-      "caption": "收录 123 款应用，IPA 直连各项目发布地址。",
+      "caption": "收录 124 款应用，IPA 直连各项目发布地址。",
       "date": "2026-12-20",
       "tintColor": "#7C5CFF",
       "notify": false

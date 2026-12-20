@@ -1512,6 +1512,80 @@ UPSTREAM_APPS = [
         "description": '连接兼容的视频前端服务观看影片；功能取决于配置的服务实例。\n\n上游项目：https://github.com/yattee/yattee',
     },
     {
+        "bundleIdentifier": "com.E5N97.helix",
+        "repo": "E5N97/helix",
+        "asset": lambda n: n == "Helix.ipa",
+        "name": "Helix",
+        "developerName": "E5N97",
+        "subtitle": "游戏库与 iOS 应用运行器",
+        "category": "games",
+        "sourceGroup": "games",
+        "tintColor": "#F2C46D",
+        "iconURL": "https://raw.githubusercontent.com/E5N97/helix/main/docs/source-icon.png",
+        "screenshots": [
+            "https://raw.githubusercontent.com/E5N97/helix/main/docs/screenshots/ipad-console.jpg",
+            "https://raw.githubusercontent.com/E5N97/helix/main/docs/screenshots/ipad-cartridges.jpg",
+            "https://raw.githubusercontent.com/E5N97/helix/main/docs/screenshots/iphone-cartridges.jpg",
+        ],
+        "appPermissions": {
+            "entitlements": [
+                "com.apple.security.application-groups",
+                "keychain-access-groups",
+                "com.apple.developer.kernel.increased-memory-limit",
+                "get-task-allow",
+            ],
+            "privacy": {
+                "NSBluetoothAlwaysUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NFCReaderUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSSensorKitUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSSiriUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSCameraUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSNearbyInteractionAllowOnceUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSFallDetectionUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSIdentityUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSGKFriendListUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSHealthClinicalHealthRecordsShareUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSHealthUpdateUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSUserTrackingUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSMotionUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSBluetoothPeripheralUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSPhotoLibraryAddUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSLocalNetworkUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSHealthShareUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSRemindersFullAccessUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSAppleMusicUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSAlarmKitUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSSpeechRecognitionUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSLocationUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSMicrophoneUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSLocationWhenInUseUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSCalendarsWriteOnlyAccessUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSFaceIDUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSLocationAlwaysAndWhenInUseUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSHomeKitUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSCalendarsFullAccessUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSContactsUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSNearbyInteractionUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+                "NSPhotoLibraryUsageDescription": "Only asked when a game or app you run inside Helix needs it. Helix itself doesn't use it.",
+            },
+        },
+        "installNotes": (
+            "正式包最低要求 iOS / iPadOS 27.0，需保留 App Extensions（Use Main Profile）才能使用完整功能。"
+            "内置 JIT 需要开发者模式以及 WireGuard 或 LocalDevVPN；权限声明来自作者官方 SideStore 源。"
+            "上游另有 ios26-experimental 测试包，虽包内最低系统为 26.0，但作者明确要求测试者手动安装且官方源不收录，"
+            "本源遵循正式版优先规则排除该预发布包。"
+        ),
+        "installNotesSource": "https://raw.githubusercontent.com/E5N97/helix/main/source.json",
+        "description": (
+            "Helix 是面向 iPhone 与 iPad 的游戏库和 iOS 应用运行器，支持游戏卡带式管理、横屏界面、窗口、控制器、"
+            "备份、内置 JIT 以及局域网或 Tailscale 联机。应用基于 LiveContainer，开源协议为 AGPL-3.0。"
+            "需要用户自行提供并信任要运行的 IPA。"
+            "\n\n上游项目：https://github.com/E5N97/helix"
+            "\nIPA 直连上游 GitHub Release 正式资产，需自行签名安装。"
+        ),
+    },
+
+    {
         "bundleIdentifier": 'com.sociart.fpsync',
         "repo": 'soci-art/3uFPSync-iOS',
         "asset": lambda name: re.fullmatch(r'^3uFPSync-iOS-[0-9A-Za-z._+-]+-unsigned\.ipa$', name) is not None,
