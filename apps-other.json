@@ -3,9 +3,82 @@
   "identifier": "com.acgtoolbox.source.other",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "工具与其他",
-  "description": "收录 41 款 iOS 应用，涵盖实用工具、开发、虚拟机、远程桌面与其他应用。",
+  "description": "收录 42 款 iOS 应用，涵盖实用工具、开发、虚拟机、远程桌面与其他应用。",
   "tintColor": "#7C5CFF",
   "apps": [
+    {
+      "name": "3uFPSync-iOS",
+      "bundleIdentifier": "com.sociart.fpsync",
+      "developerName": "soci-art",
+      "subtitle": "3u 设备授权与 IPA 安装工具",
+      "localizedDescription": "iOS 上的 3uFPSync 客户端，提供无线或配对文件配对、内置 packet-tunnel 回环、3u AirFair 授权同步和 3u/c1f2 加密 IPA 安装。功能涉及本地网络、Network Extension、钥匙串中的本地源凭证以及用户导入的配对文件和 IPA。无线自配对等能力按上游说明依赖 iOS 27，安装包本身最低系统以包内元数据为准。\n\n上游项目：https://github.com/soci-art/3uFPSync-iOS\nIPA 直连该项目 GitHub Release 官方未签名资产，需自行签名安装。",
+      "iconURL": "https://raw.githubusercontent.com/soci-art/3uFPSync-iOS/main/docs/icon.png",
+      "tintColor": "#367C83",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.developer.networking.networkextension",
+          "com.apple.developer.networking.vpn.api"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "用于无线配对、连接本机设备服务，并完成应用授权同步与安装。"
+        }
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.0.4",
+              "date": "2026-12-20",
+              "publishedAt": "2026-12-20T10:29:44Z",
+              "releasePublishedAt": "2026-12-20T10:29:43Z",
+              "prerelease": false,
+              "buildVersion": "1",
+              "buildNumber": "1",
+              "localizedDescription": "新增本地化文案与 Live Activity 支持，补全 6 种语言。\n\n安装前需自行重签名并注入主 App 与 packet tunnel 扩展的 entitlements。",
+              "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.4/3uFPSync-iOS-1.0.4-unsigned.ipa",
+              "size": 5957882,
+              "minOSVersion": "17.0",
+              "releaseTag": "v1.0.4",
+              "source": "https://github.com/soci-art/3uFPSync-iOS/releases/tag/v1.0.4",
+              "assetUploadedAt": "2026-12-20T10:29:44Z",
+              "assetID": "910145387",
+              "assetDigest": "sha256:4529316a5920129df45d3d4ea7620e5fe3fe06ef9282207ea4014ac9a8ccd5af"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0.4",
+          "date": "2026-12-20",
+          "publishedAt": "2026-12-20T10:29:44Z",
+          "releasePublishedAt": "2026-12-20T10:29:43Z",
+          "prerelease": false,
+          "buildVersion": "1",
+          "buildNumber": "1",
+          "localizedDescription": "新增本地化文案与 Live Activity 支持，补全 6 种语言。\n\n安装前需自行重签名并注入主 App 与 packet tunnel 扩展的 entitlements。",
+          "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.4/3uFPSync-iOS-1.0.4-unsigned.ipa",
+          "size": 5957882,
+          "minOSVersion": "17.0",
+          "releaseTag": "v1.0.4",
+          "source": "https://github.com/soci-art/3uFPSync-iOS/releases/tag/v1.0.4",
+          "assetUploadedAt": "2026-12-20T10:29:44Z",
+          "assetID": "910145387",
+          "assetDigest": "sha256:4529316a5920129df45d3d4ea7620e5fe3fe06ef9282207ea4014ac9a8ccd5af"
+        }
+      ],
+      "version": "1.0.4",
+      "versionDate": "2026-12-20",
+      "versionDescription": "新增本地化文案与 Live Activity 支持，补全 6 种语言。\n\n安装前需自行重签名并注入主 App 与 packet tunnel 扩展的 entitlements。",
+      "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.4/3uFPSync-iOS-1.0.4-unsigned.ipa",
+      "size": 5957882,
+      "minOSVersion": "17.0",
+      "sourceGroup": "other",
+      "installNotes": "上游发布的是未签名 IPA。重签名时主 App 需要注入 FPSync.entitlements，PlugIns/FPSyncTunnel.appex 需要注入 FPSyncTunnel.entitlements；两个文件只用于签名配置，不作为应用资产收录。应用包含 Network Extension packet-tunnel 回环，可读取用户导入的配对文件和 IPA，并按上游流程处理 3u/c1f2 加密包及 Apple ID/FairPlay credential。请仅使用自己有权处理的文件和凭据。",
+      "installNotesSource": "https://github.com/soci-art/3uFPSync-iOS#ipa-安装与签名"
+    },
     {
       "name": "AirCard",
       "bundleIdentifier": "com.mak5er.aircard",
@@ -3071,7 +3144,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-other",
-      "caption": "工具与其他源收录 41 款 iOS 应用。",
+      "caption": "工具与其他源收录 42 款 iOS 应用。",
       "date": "2026-12-20",
       "tintColor": "#7C5CFF",
       "notify": false

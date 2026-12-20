@@ -2,11 +2,20 @@
 
 [应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
 
-实用工具、开发、虚拟机、远程桌面与其他应用，共 41 项。
+实用工具、开发、虚拟机、远程桌面与其他应用，共 42 项。
 
 ## 应用
 
-[AirCard](#app-com.mak5er.aircard) · [AltStore](#app-com.rileytestut.altstore) · [AppDB](#app-it.ned.appdb-ios) · [Asspp](#app-wiki.qaq.asspp) · [Azula](#app-lilliana.azulaapp) · [Camlo](#app-com.kianuni.camlo) · [Code App](#app-thebaselab.vs-code) · [DebToIPA](#app-net.sourceloc.debtoipa) · [DLiPA](#app-com.ahmedbafkir.dlipa) · [Doer](#app-com.naine.doer) · [Erosion-CN](#app-com.jbdotparty.erosion) · [Feather](#app-thewonderofyou.feather) · [Flectar Mail](#app-com.flectar.mail) · [GestaltEdit](#app-me.ssus.gestaltedit) · [GestaltX](#app-com.huami.gestultx) · [Henge](#app-com.henge.app) · [HermesEnabler](#app-com.example.hermesenabler) · [Husk](#app-com.husk.app) · [IPA Watch](#app-org.ipawatch.app) · [iPadn](#app-app.local.ipadn) · [iSH](#app-app.ish.ish) · [iTorrent](#app-com.xitrix.itorrent2) · [LBox](#app-lolendor.lbox) · [LinuxRunner](#app-dev.linuxrunner.app) · [LiveContainer+SideStore](#app-com.kdt.livecontainer) · [MiniWatts](#app-org.zhaohe.miniwatts) · [ModMyIPA](#app-com.powen.modmyipa) · [OpenParsec](#app-com.aigch.openparsec) · [Orchard](#app-com.makr.orchard) · [Placard](#app-me.ssus.placard) · [Recon Bolt Revived](#app-com.dtl21.recon-bolt) · [Reynard Browser](#app-com.minh-ton.reynard) · [Roam Control](#app-com.roamcontrol) · [SideStore](#app-com.sidestore.sidestore) · [Silverphase](#app-com.silverphase.editor) · [StikDebug](#app-com.stik.stikdebug) · [Swipt](#app-io.nekohasekai.swipt) · [TwinDesk](#app-com.twindesk.ios) · [UTM](#app-com.utmapp.utm) · [UTM SE](#app-com.utmapp.utm-se) · [微信实验室](#app-com.huami.wclab)
+[3uFPSync-iOS](#app-com.sociart.fpsync) · [AirCard](#app-com.mak5er.aircard) · [AltStore](#app-com.rileytestut.altstore) · [AppDB](#app-it.ned.appdb-ios) · [Asspp](#app-wiki.qaq.asspp) · [Azula](#app-lilliana.azulaapp) · [Camlo](#app-com.kianuni.camlo) · [Code App](#app-thebaselab.vs-code) · [DebToIPA](#app-net.sourceloc.debtoipa) · [DLiPA](#app-com.ahmedbafkir.dlipa) · [Doer](#app-com.naine.doer) · [Erosion-CN](#app-com.jbdotparty.erosion) · [Feather](#app-thewonderofyou.feather) · [Flectar Mail](#app-com.flectar.mail) · [GestaltEdit](#app-me.ssus.gestaltedit) · [GestaltX](#app-com.huami.gestultx) · [Henge](#app-com.henge.app) · [HermesEnabler](#app-com.example.hermesenabler) · [Husk](#app-com.husk.app) · [IPA Watch](#app-org.ipawatch.app) · [iPadn](#app-app.local.ipadn) · [iSH](#app-app.ish.ish) · [iTorrent](#app-com.xitrix.itorrent2) · [LBox](#app-lolendor.lbox) · [LinuxRunner](#app-dev.linuxrunner.app) · [LiveContainer+SideStore](#app-com.kdt.livecontainer) · [MiniWatts](#app-org.zhaohe.miniwatts) · [ModMyIPA](#app-com.powen.modmyipa) · [OpenParsec](#app-com.aigch.openparsec) · [Orchard](#app-com.makr.orchard) · [Placard](#app-me.ssus.placard) · [Recon Bolt Revived](#app-com.dtl21.recon-bolt) · [Reynard Browser](#app-com.minh-ton.reynard) · [Roam Control](#app-com.roamcontrol) · [SideStore](#app-com.sidestore.sidestore) · [Silverphase](#app-com.silverphase.editor) · [StikDebug](#app-com.stik.stikdebug) · [Swipt](#app-io.nekohasekai.swipt) · [TwinDesk](#app-com.twindesk.ios) · [UTM](#app-com.utmapp.utm) · [UTM SE](#app-com.utmapp.utm-se) · [微信实验室](#app-com.huami.wclab)
+
+<a name="app-com.sociart.fpsync"></a>
+### 3uFPSync-iOS
+
+`com.sociart.fpsync` · [soci-art/3uFPSync-iOS](https://github.com/soci-art/3uFPSync-iOS)
+
+- 默认 `1.0.4`（构建 `1`） · iOS 17.0+ · [发行记录](https://github.com/soci-art/3uFPSync-iOS/releases/tag/v1.0.4)
+
+[回到本分类](#应用)
 
 <a name="app-com.mak5er.aircard"></a>
 ### AirCard
