@@ -68532,5 +68532,49 @@
         }
       ]
     }
+  ],
+  "E5N97/helix": [
+    {
+      "tag": "v3.0.2",
+      "name": "Helix 3.0.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-20",
+      "published_at": "2026-12-20T12:20:06Z",
+      "body": "## Helix 3.0.2\n\nExternal drives for games.\n\n### Added\n\n- **Folders on an external SSD or USB drive.** Games that let you choose a folder, like BCD's External SSD option,\n  can now use one on a drive plugged into your iPhone or iPad. The folder is used where it is, not copied, and the\n  game remembers it after you close Helix. There's nothing to set up. Tested with BCD: adding the drive, installing\n  a game to it and playing from it. Thanks to the BCD developer for tracking down the cause.\n\n### Fixed\n\n- **Choosing a folder in a game opens the proper folder picker again**, and the folder is no longer copied to a\n  temporary place iOS empties.\n\n### Good to know\n\n- If a game loses a drive after you unplug it or restart your device, choose the folder again. That's an iOS\n  limit.\n\n### Updating\n\nWith the Helix source added, update in SideStore. Otherwise install the new IPA over the old one and choose **Keep App\nExtensions (Use Main Profile)**. Your games, saves and settings stay.",
+      "ipas": [
+        {
+          "name": "Helix.ipa",
+          "size": 16232049,
+          "url": "https://github.com/E5N97/helix/releases/download/v3.0.2/Helix.ipa",
+          "id": 910542469,
+          "created_at": "2026-12-20T12:20:07Z",
+          "updated_at": "2026-12-20T12:20:08Z",
+          "digest": "sha256:c484f9dbd51fa5c563fd1d683cc049fff20bcbb3591b2a8503935ddd1724c44b",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "ios26-experimental",
+      "name": "Helix 3.0.2 (iOS 26 experimental)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-04",
+      "published_at": "2026-12-04T09:28:50Z",
+      "body": "## Helix 3.0.2 (iOS 26 experimental)\n\n⚠️ **Experimental, for testers.** This is Helix 3.0.2 built to install on **iOS and iPadOS 26**. Helix is made and tested on iOS 27, so expect rough edges on 26. If you're on iOS 27, use the [normal release](https://github.com/E5N97/helix/releases/latest) instead.\n\nIt isn't in the Helix SideStore source: install it by hand.\n\n### New in 3.0.2\n\n- **Folders on an external SSD or USB drive.** Games that let you choose a folder, like BCD's External SSD option, can use one on a plugged-in drive, used in place and remembered. Nothing to set up.\n- **Choosing a folder in a game opens the proper folder picker again**, without copying it to a temporary place.\n\n### Fixed in 3.0.1\n\n- **Screenshots from the Helix bar are no longer black in Photos.**\n\n### What's new\n\nThe same as [Helix 3.0](https://github.com/E5N97/helix/releases/tag/v3.0.0): **Play Together (Beta)** to play games with friends nearby or over Tailscale, including stream mode where guests don't need the game; new **Landscape Library** styles (Console and Cartridges); **JIT over WireGuard**; and per-game **compatibility mode** and **always launch in safe mode**.\n\n> [!IMPORTANT]\n> **PPSSPP: JIT isn't supported.** PPSSPP's JIT (Dynarec) doesn't work on iOS 26 and later, and the PPSSPP\n> developer has confirmed they don't support it. It isn't something Helix can fix. Turn **Launch with JIT** off for\n> PPSSPP and use **Settings → System → CPU core → IR Interpreter** in PPSSPP, which runs well on recent iPhones\n> and iPads.\n\n### Installing\n\n1. Download `Helix-iOS26-experimental.ipa` below.\n2. In SideStore, go to **My Apps → +**, pick the IPA and choose **Keep App Extensions (Use Main Profile)**.\n3. Open Helix and follow the **Get started** guide.\n\nAlready have Helix? Installing over it keeps your apps, data and certificate. As always, deleting Helix deletes every game and save inside it.\n\n### Please test\n\n- Opening Helix, the Library, and installing an IPA\n- Launching a game, full scr",
+      "ipas": [
+        {
+          "name": "Helix-iOS26-experimental.ipa",
+          "size": 18501442,
+          "url": "https://github.com/E5N97/helix/releases/download/ios26-experimental/Helix-iOS26-experimental.ipa",
+          "id": 910533826,
+          "created_at": "2026-12-20T12:18:11Z",
+          "updated_at": "2026-12-20T12:18:13Z",
+          "digest": "sha256:03a166acd2e3b19bd038bd146aa95be569d312f974f21c8728a6f1916521ef56",
+          "state": "uploaded"
+        }
+      ]
+    }
   ]
 }
