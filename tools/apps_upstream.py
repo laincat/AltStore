@@ -1585,4 +1585,28 @@ UPSTREAM_APPS = [
         ),
     },
 
+    {
+        "bundleIdentifier": 'com.sociart.fpsync',
+        "repo": 'soci-art/3uFPSync-iOS',
+        "asset": lambda name: re.fullmatch(r'^3uFPSync-iOS-[0-9A-Za-z._+-]+-unsigned\.ipa$', name) is not None,
+        "name": '3uFPSync-iOS',
+        "developerName": 'soci-art',
+        "subtitle": '3u 设备授权与 IPA 安装工具',
+        "category": 'utilities',
+        "sourceGroup": 'other',
+        "tintColor": '#367C83',
+        "iconURL": 'https://raw.githubusercontent.com/soci-art/3uFPSync-iOS/main/docs/icon.png',
+        "appPermissions": {
+            "entitlements": [
+                'com.apple.developer.networking.networkextension',
+                'com.apple.developer.networking.vpn.api',
+            ],
+            "privacy": {
+                "NSLocalNetworkUsageDescription": '用于无线配对、连接本机设备服务，并完成应用授权同步与安装。',
+            },
+        },
+        "installNotes": '上游发布的是未签名 IPA。重签名时主 App 需要注入 FPSync.entitlements，PlugIns/FPSyncTunnel.appex 需要注入 FPSyncTunnel.entitlements；两个文件只用于签名配置，不作为应用资产收录。应用包含 Network Extension packet-tunnel 回环，可读取用户导入的配对文件和 IPA，并按上游流程处理 3u/c1f2 加密包及 Apple ID/FairPlay credential。请仅使用自己有权处理的文件和凭据。',
+        "installNotesSource": 'https://github.com/soci-art/3uFPSync-iOS#ipa-安装与签名',
+        "description": 'iOS 上的 3uFPSync 客户端，提供无线或配对文件配对、内置 packet-tunnel 回环、3u AirFair 授权同步和 3u/c1f2 加密 IPA 安装。功能涉及本地网络、Network Extension、钥匙串中的本地源凭证以及用户导入的配对文件和 IPA。无线自配对等能力按上游说明依赖 iOS 27，安装包本身最低系统以包内元数据为准。\n\n上游项目：https://github.com/soci-art/3uFPSync-iOS\nIPA 直连该项目 GitHub Release 官方未签名资产，需自行签名安装。',
+    },
 ]
