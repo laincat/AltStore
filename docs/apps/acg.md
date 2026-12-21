@@ -103,7 +103,7 @@
 
 `com.example.kazumi` · [Predidit/Kazumi](https://github.com/Predidit/Kazumi)
 
-- 默认 `2.5.0`（构建 `20500`） · iOS 15.0+ · [发行记录](https://github.com/Predidit/Kazumi/releases/tag/2.5.0)
+- 默认 `2.5.1`（构建 `20501`） · iOS 15.0+ · [发行记录](https://github.com/Predidit/Kazumi/releases/tag/2.5.1)
 - 兼容 `2.2.7`（构建 `20207`） · iOS 13.0+ · [发行记录](https://github.com/Predidit/Kazumi/releases/tag/2.2.7)
 - 兼容 `1.7.6`（构建 `10706`） · iOS 12.0+ · [发行记录](https://github.com/Predidit/Kazumi/releases/tag/1.7.6)
 
