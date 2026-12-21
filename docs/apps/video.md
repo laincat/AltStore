@@ -183,7 +183,7 @@
 
 `com.google.ios.youtube` · [mrdrvt99/YouProEXTRA](https://github.com/mrdrvt99/YouProEXTRA)
 
-- 默认 `21.50.4`（构建 `21.50.4`） · iOS 17.0+ · [发行记录](https://github.com/mrdrvt99/YouProEXTRA/releases/tag/youproextra-ipa3)
+- 默认 `21.51.1`（构建 `21.51.1`） · iOS 17.0+ · [发行记录](https://github.com/mrdrvt99/YouProEXTRA/releases/tag/youproextra-ipa3)
 - 兼容 `21.33.6`（构建 `21.33.6`） · iOS 16.0+ · [发行记录](https://github.com/mrdrvt99/YouProEXTRA/releases/tag/youproextra-ipa2)
 
 [回到本分类](#应用)
