@@ -1,6 +1,16 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "tv-v3.9.0",
+      "name": "HGhubX TV tv-v3.9.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-21",
+      "published_at": "2026-12-21T11:05:52Z",
+      "body": "# HGhubX TV tv-v3.9.0\n\n本次更新面向 Android TV 独立版，新增自定义弹幕与源原生弹幕、跨源合并收藏与多源聚合搜索/快切，修复首次启动使用协议遥控器勾选、老旧 WebView 52 兼容及切后台恢复缓冲卡顿问题（标准版同步发布 `v3.9.0`）。\n\n## 新增与优化\n1. **自定义弹幕服务器与源原生弹幕（#716、#717）**：播放页新增弹幕叠加层与遥控器弹幕设置弹窗，兼容主流弹幕协议与视频源原生弹幕，并优化首播弹幕加载速度。\n2. **跨源收藏合并与自动切源播放（#713）**：支持合并展示多视频源收藏，选定播放时自动切换至所属视频源。\n3. **视频源快切、归档与多源聚合搜索（#715）**：优化多源切换速度，支持视频源归档隐藏与跨源聚合搜索。\n\n## 修复\n1. **首次启动使用协议遥控器无法移到或勾选确认框（#706）**：改为整行可聚焦勾选控件并优化跨区域方向键评分，确保在 1080p 与矮视口下可顺利移动焦点并完成勾选。\n2. **Android 7.1 / WebView 52 补齐 `Event.composedPath` 前置垫片（#690）**：在 TV 经典入口前置内联脚本补齐事件路径垫片，改善老旧电视盒子的遥控与界面交互兼容性。\n3. **暂停切后台后恢复播放缓冲不动（#722）**：共享 Rust 连接池补齐 TCP/HTTP/2 keepalive、Android `tcp_user_timeout`、休眠/前台与断链驱逐，并补齐暂停恢复守卫与有上限卡顿唤醒看门狗。\n4. **HLS 分片断点续传与自定义代理账密支持（#700、#708）**：支持中断 HLS 分片按 Range 续传，并在代理设置中支持用户名与密码认证。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.9.0_arm64.apk`、`HGhubX-TV_3.9.0_arm.apk`、`HGhubX-TV_3.9.0_x86_64.apk`（`com.hghubx.tv`，`versionCode=3009000`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.8.1` 及更早版本直接覆盖升级，保留已导入视频源、站点 Cookie、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @mclhm8182、@makisekurisu-jp 与 @zxsos。\n\n## 验证\n- 主干最新代码（PR #722）已通过[TV CI #50783409641](https://github.com/zxsos/HGhubX/actions/runs/50783409641)与[标准版 CI #50783409575](https://github.com/zxsos/HGhubX/actions/runs/50783409575)。\n- 发布前已完成本地版本字段同步、i18n、文档链接、壳净度、体积预算与 Apple 工作流核验；三 ABI TV 正式安装包由 `tv-v3.9.0` TV Release workflow 构建签名发布。\n",
+      "ipas": []
+    },
+    {
       "tag": "v3.8.2",
       "name": "v3.8.2",
       "pre": false,
@@ -473,27 +483,6 @@
           "created_at": "2026-12-06T14:33:24Z",
           "updated_at": "2026-12-06T14:33:25Z",
           "digest": "sha256:13e56f217bfa6b18ac17a50970b555576ffb0f279d2cd8fd137e0b76399d85ce",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v3.5.4",
-      "name": "v3.5.4",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-06",
-      "published_at": "2026-12-06T08:24:15Z",
-      "body": "# HGhubX v3.5.4\n\n本版带来视频源插件同源 Cookie 会话框架、移动端「我的」页整页顶部下拉刷新、分类页频道胶囊单行横滑、GitHub API 限流自动回退、iOS 播放流切滑防卡死加固，以及 Apple WebKit「画面增强」门控与网络诊断错误码翻译修复；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 `tv-v3.5.0`）。\n\n## 新增与优化\n1. **视频源插件同源 Cookie 会话、手动重定向与业务错误透传（#481）**：`host.fetch()` 现支持在授权同源业务域收发结构化 `cookies`、`res.cookies`、`res.cookieHeader` 与 `redirect: \"manual\"`（跨 origin 重定向自动剥离 Cookie 与 `Authorization`，严格隔离发布页与一键检测），并支持插件通过 `APP_ERROR` / `userFacing` 透传单行可读错误文案，完整适配 Cookie 会话型视频源注册与登录。\n2. **频道分类胶囊改为单行横滑（#484）**：分类页频道标签切换为单行横向滚动条，右侧排序菜单固定不跟随横滑，溢出时右缘渐隐并在切换分类后自动居中当前项；保留内容区左右滑切分类手势。\n3. **移动端「我的」页整页顶部下拉刷新（#486）**：移动端在「我的」页顶部任意位置均可整体下拉刷新（同步云端账号、「继续观看」与当前列表，同时覆盖「我的收藏」与「观看历史」双页签），下拉时整页平滑下移并在顶部展开刷新指示条，松手平滑回弹且不干扰左右切页手势。\n4. **iOS / macOS WebKit 关闭「画面增强」（#483）**：鉴于 WebKit 硬件解码视频表面向 WebGL 纹理采样存在底层限制，在 iOS / iPadOS 与 macOS WKWebView 自动隐藏「画面增强」开关与搜索入口并跳过画布渲染；保留已保存偏好、「微光效果」及 macOS「平衡音量」。\n\n## 修复\n1. **iOS 播放页切滑偶发卡死与慢源 `host.fetch` 占槽超时（#485）**：iPhone 播放流上下切滑偶发停在半屏僵死、慢速源超期占满并发槽报 `SRC_TIMEOUT` -> Apple 端 `hg://` 异步协议响应切回主线程串行回包避免 `WKURLSchemeTask` 竞态，为平滑切滑增加停顿与超时自动收敛守卫，移除移动端非微光全屏模糊底图、延后 iOS 下一条预热并关闭 iOS 长列表 `content-visibility: auto`，同时让全部 QuickJS `host.fetch()` 受脚本总时限约束。\n2. **GitHub API 限流（403 / 429）导致检查更新与下载失败（#480）**：共享代理/VPN 出口 IP 耗尽未认证 `api.github.com` 配额报 HTTP 403 -> 检查更新及桌面/Android 应用内更新遇 `403`/`429` 自动回退至官方 `github.com` 静态链路（`releases/latest` 302、`SHA256SUMS.txt`、`releases.atom` 与目标资产 `HEAD` 探测），严格沿用 DNS 固定、仅官方 CDN 重定向、Ed25519 验签与 SHA-256 校验边界。\n3. **网络诊断摘要提示露出原始错误码（#479）**：网络诊断提示条直接显示内嵌结构化错误码（如 `NET_DNS_FAILED`、`SEC_POLICY_HTTPS_ONLY`）-> 统一经 `diagSummary` 解码为可读多语言说明。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包与便携包（`x64`）；macOS 提供 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3005004`），可从 `v3.5.x`/`v3.4.x` 直接覆盖升级，保留全部本地数据。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 见独立 `tv-v3.5.0`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos、@makisekurisu-jp。\n\n## 验证\n- [标准版 CI #47626301454](https://github.com/zxsos/HGhubX/actions/runs/47626301454)（`Frontend bu",
-      "ipas": [
-        {
-          "name": "HGhubX_3.5.4_ios.ipa",
-          "size": 6137346,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.5.4/HGhubX_3.5.4_ios.ipa",
-          "id": 840105141,
-          "created_at": "2026-12-06T08:24:14Z",
-          "updated_at": "2026-12-06T08:24:15Z",
-          "digest": "sha256:de52157dfe7a74d8e7579b6952f47352d998cfc6d6031a767f6ac68b67eed9ad",
           "state": "uploaded"
         }
       ]
@@ -41739,41 +41728,41 @@
   "Provenance-Emu/Provenance": [
     {
       "tag": "alpha",
-      "name": "Provenance Alpha (52bf76d)",
+      "name": "Provenance Alpha (d02ea3d)",
       "pre": true,
       "draft": false,
       "date": "2026-12-21",
-      "published_at": "2026-12-21T09:11:17Z",
-      "body": "## Alpha Build `52bf76d`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`52bf76d`](https://github.com/Provenance-Emu/Provenance/commit/52bf76da1b62d132743ab78cd74d1e30b360517e) |\n| **Built** | 2026-12-21 09:09 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/50762118811) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\n1c2232b90 docs: add Azahar shader interpreter changelog entry\nb4303b54b fix: use the Azahar shader interpreter when JIT is unavailable\n```\n\n### Merged PRs\n- #4090: fix: use the Azahar shader interpreter when JIT is unavailable\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid developer account or want the extensions.\n\n> This release is automatically updated on every successful develop push.\n\n<details><summary><b>Embedded cores</b> (per-IPA sizes)</summary>\n\n\nCores found inside each built IPA, with their installed size. A core th",
+      "published_at": "2026-12-21T11:07:12Z",
+      "body": "## Alpha Build `d02ea3d`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`d02ea3d`](https://github.com/Provenance-Emu/Provenance/commit/d02ea3dbc3678271d5a03eacadfad669e2e4d4b3) |\n| **Built** | 2026-12-21 11:05 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/50769463114) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\n756466e9b chore(changelog): absorb 1 fragment(s)\n```\n\n### Merged PRs\n- #4096: chore(changelog): absorb 1 pending fragment(s)\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid developer account or want the extensions.\n\n> This release is automatically updated on every successful develop push.\n\n<details><summary><b>Embedded cores</b> (per-IPA sizes)</summary>\n\n\nCores found inside each built IPA, with their installed size. A core that failed to build usually still ships a framework, so a size far below its siblings is the signal to ",
       "ipas": [
         {
           "name": "Provenance-iOS-NoExtensions.ipa",
-          "size": 827097960,
+          "size": 826952675,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "id": 914960832,
-          "created_at": "2026-12-21T09:09:56Z",
-          "updated_at": "2026-12-21T09:10:32Z",
-          "digest": "sha256:3684fa590977ecf37c8c801fe6ff547dc71d082b3abe0c5bbe4f82de9b3ea6e8",
+          "id": 915424950,
+          "created_at": "2026-12-21T11:06:05Z",
+          "updated_at": "2026-12-21T11:07:11Z",
+          "digest": "sha256:1e632400ef5fa1216d3df36955ec9628cab2b7b1711687d8e68766e4d4acaf49",
           "state": "uploaded"
         },
         {
           "name": "Provenance-iOS.ipa",
-          "size": 1239179336,
+          "size": 1239034049,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS.ipa",
-          "id": 914960828,
-          "created_at": "2026-12-21T09:09:56Z",
-          "updated_at": "2026-12-21T09:11:16Z",
-          "digest": "sha256:fa645bc2dade8eceb02c46d9747d2b697deb62a059b6e02245ccc0dbe6492bdf",
+          "id": 915424952,
+          "created_at": "2026-12-21T11:06:05Z",
+          "updated_at": "2026-12-21T11:06:39Z",
+          "digest": "sha256:505f317950a85f57826b97e23abe6c5ba74f88215756cbb635f4e5a1097e9984",
           "state": "uploaded"
         },
         {
           "name": "Provenance-tvOS.ipa",
-          "size": 754100277,
+          "size": 754098830,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-tvOS.ipa",
-          "id": 914960831,
-          "created_at": "2026-12-21T09:09:56Z",
-          "updated_at": "2026-12-21T09:10:47Z",
-          "digest": "sha256:ae378fd242b4d84d545aa212d445712e96a4ed47e4f10cf887ab64130f03242f",
+          "id": 915424958,
+          "created_at": "2026-12-21T11:06:05Z",
+          "updated_at": "2026-12-21T11:06:39Z",
+          "digest": "sha256:c2b8f63080958c485fb885bd4f8c0929ca27dca2009e20e54b69c55447cb45e3",
           "state": "uploaded"
         }
       ]
