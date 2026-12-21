@@ -191,7 +191,7 @@
 
 `org.eu.eslzzyl.Pixiv-SwiftUI` · [Eslzzyl/Pixiv-SwiftUI](https://github.com/Eslzzyl/Pixiv-SwiftUI)
 
-- 默认 `0.17.0`（构建 `1`） · iOS 17.0+ · [发行记录](https://github.com/Eslzzyl/Pixiv-SwiftUI/releases/tag/v0.17.0)
+- 默认 `0.17.1`（构建 `1`） · iOS 17.0+ · [发行记录](https://github.com/Eslzzyl/Pixiv-SwiftUI/releases/tag/v0.17.1)
 - 最近匹配的预发布资产标签 `v0.16.1`
 
 [回到本分类](#应用)
