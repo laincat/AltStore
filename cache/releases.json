@@ -20854,6 +20854,27 @@
   ],
   "LinkPass888/Kazumi-Swift": [
     {
+      "tag": "v3.2.1",
+      "name": "v3.2.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-21",
+      "published_at": "2026-12-21T16:04:47Z",
+      "body": "\n### 优化\n\n- 播放内核 MPVKit 升到 1.1.1（mpv 0.42 / FFmpeg n9.1）\n- 控制层隐藏时双击快进、横拖进度、长按倍速直接生效，不用先点一下唤出控制层\n- 详情页滚动、播放缓冲、搜索与热门列表、推荐轮播等多处性能优化，减少整页重算\n- 以图搜番请求改走标准数据通道，搜索时旧请求及时取消\n- 历史记录里「清空」与「选择」互换位置，清空确认弹窗锚定清空按钮\n\n### 修复\n\n- 修复冷启动闪退：动态强调色在后台线程解析时触发隔离断言\n- 时间表触感双触发、横幅关闭按钮命中区太小\n\n### 已知问题\n\n- 番剧详情页的侧滑退出无法打断。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n- 评论仍直连官方，官方域名不可达时评论加载不了\n\n",
+      "ipas": [
+        {
+          "name": "Kazumi_ios_v3.2.1_no_sign.ipa",
+          "size": 21056800,
+          "url": "https://github.com/LinkPass888/Kazumi-Swift/releases/download/v3.2.1/Kazumi_ios_v3.2.1_no_sign.ipa",
+          "id": 916669390,
+          "created_at": "2026-12-21T16:04:07Z",
+          "updated_at": "2026-12-21T16:04:09Z",
+          "digest": "sha256:d28307c0ad43339dfcfff815735e8f4979948b2a02e1eebb8664696f4fa75a56",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v3.2.0",
       "name": "v3.2.0",
       "pre": false,
@@ -65329,6 +65350,16 @@
       ]
     },
     {
+      "tag": "harmony-test-1221",
+      "name": "鸿蒙测试包 e5c25e14ea（测试版，非正式）",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-21",
+      "published_at": "2026-12-21T15:53:05Z",
+      "body": "**测试版，非正式。** 只给帮忙在鸿蒙手机上测试的玩家用，不是正式发布。\n\n这一版在上一个测试包（harmony-test-1219）的基础上：\n- 带 DLC 的游戏：新出的包 DLC 会生效；用上一版及更早出好的包不用重新出，进游戏 DLC 就在；\n- 出包对话框可以收起、可以取消；出包途中 App 被关掉，下次打开会补一条「中途中断：停在哪一步」的记录；\n- 出包时同时进行的重活按此刻可用内存封顶，减少大游戏出包时内存吃紧；\n- 出包时切到后台或最小化，出包接着进行（目前只在鸿蒙电脑上可用，平板 / 手机要等系统权限）；\n- 只选了更新 / DLC、没选本体，或者选的是 32 位游戏，出包前就说明原因；\n- 修了导入一款游戏时一瞬间出成另一款的问题；大游戏出包更快，进度按 MB 显示；\n- 局内横屏两个方向都跟着重力转；可以自定义封面和名字，按键编辑器有对齐线；\n- 删掉了打不开、选了也不生效的「画面」面板；\n- 诊断报告多带：上次没正常结束的那次出包记录、系统给的 App 上次退出原因。\n\n- 文件：`S2Arm-HarmonyOS-test-e5c25e14ea-unsigned.hap`（未签名，用轻启安装器安装）\n- sha256：`96584c9b6d3144507e117c3e4945c1685f890d1d48f3a045c0dc2554177e00e1`\n- 需要你自己的 prod.keys 和你自己的游戏文件（XCI 或 NSP），本包不带任何游戏内容。\n\n测试步骤见对应的 Issue 帖。\n",
+      "ipas": []
+    },
+    {
       "tag": "harmony-test-1219",
       "name": "鸿蒙测试包 498736b37d（测试版，非正式）",
       "pre": true,
@@ -68765,6 +68796,27 @@
     }
   ],
   "soci-art/3uFPSync-iOS": [
+    {
+      "tag": "v1.0.6",
+      "name": "3uFPSync-iOS v1.0.6",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-21",
+      "published_at": "2026-12-21T16:04:17Z",
+      "body": "## 重要说明：aid 通道只安装 aid 原生包\n\n本版按「设置 → 授权服务」把两条通道明确分开，并在安装前校验 IPA 的 SINF 类型：\n\n- **aid 模式**：只安装 **aid 原生包**——原始 App Store 加密 IPA（未解密、未重包，SINF selector 不是 c1f2 `e3cfae50 / 00000002`），且 `iTunesMetadata.plist` 里有 `DSPersonID` / `PurchaserID`（支持嵌套 `downloadInfo.accountInfo.DSPersonID`）。App 自动读取 DSID，走 aid 授权，**原样安装，不重包 SINF**。\n- **3uTools 模式**：只安装 c1f2 / 3uTools 包，继续走 c1f2 重包；3uTools 授权接口仍不可用，只保留给已授权设备。\n- 通道与包类型不匹配、混合 SINF、没有 SINF 的包会直接提示并拒绝。\n\n### 上游测试仓库和示例 IPA\n\n- aid 上游仓库：[aidserv/aid](https://github.com/aidserv/aid)\n- v2.6.1 发布包（含示例 IPA）：[aid_v2.6.1.zip](https://github.com/aidserv/aid/releases/download/v2.6.1/aid_v2.6.1.zip)\n- 示例原始加密包：\n  - `h1.0.25.ipa`（换机助手，DSID 18337962755）\n  - `tonbu11.1.0.ipa`（DSID 18337203647）\n  - `ChatGPT 1.2023.21 1.ipa`（DSID 18337203647）\n- 这些包直接导入 App，授权服务选 **aid**，DSID 留 0；App 会自动读取各自的 metadata DSID 并走 aid 授权。不要再用 3uTools 重包。\n\n### 怎么把自己的 IPA 处理成 aid 能用的包\n\n1. 在 Windows 安装 iTunes，用你的 Apple ID 登录并完成「授权此电脑」。\n2. 从 [aidserv/aid v2.7.1](https://github.com/aidserv/aid/releases/tag/v2.7.1)（或 v2.6.1 包）取出 `aid-cli.exe`，运行 `aid-cli push`，把该 Apple ID 的 SC Info 上传到 aid 服务器。\n3. 用同一个 Apple ID 在 iTunes 下载目标 App 的**原始加密 IPA**；不要解密、不要改 SINF。\n4. 导入 3uFPSync-iOS，授权服务选 **aid**，`aid DSID` 留 0，直接安装。App 会读取 IPA 的 DSID、走 aid 授权、原样安装。之后这个 IPA 就是 aid 原生包，别的设备也能装，不需要分享 Apple ID。\n\n### 哪些包不能走 aid\n\n- 3uTools 下载的 c1f2 包（SINF 是 `e3cfae50 / 00000002`）：aid 模式会提示并拒绝，请切到 3uTools 模式。\n- 已解密 / 没有 `SC_Info/*.sinf` 的 IPA。\n- 没有 `iTunesMetadata.plist` DSID、也不知道该账号 DSID 的 IPA。\n- 内置 LocalDevVPN 仍是 c1f2 包，aid 模式会拒绝；只能用于 3uTools 模式（或另外导入原始 LocalDevVPN aid 包）。\n\naid 不是通用破解：它只能让设备认得 **aid 服务端有 SC Info 的账号**对应的原始加密 IPA。3uFPSync 上游仓库：[khanhduytran0/3uFPSync](https://github.com/khanhduytran0/3uFPSync)，其 LocalDevVPN 样例属于 c1f2 路线。\n",
+      "ipas": [
+        {
+          "name": "3uFPSync-iOS-1.0.6-unsigned.ipa",
+          "size": 6028770,
+          "url": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.6/3uFPSync-iOS-1.0.6-unsigned.ipa",
+          "id": 916669315,
+          "created_at": "2026-12-21T16:04:06Z",
+          "updated_at": "2026-12-21T16:04:09Z",
+          "digest": "sha256:e91b963f389ea6579f0caed5898c5922cba96565f35ba5357c4e8daa3f0dc2e5",
+          "state": "uploaded"
+        }
+      ]
+    },
     {
       "tag": "v1.0.4",
       "name": "v1.0.4",
