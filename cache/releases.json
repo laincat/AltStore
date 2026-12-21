@@ -13203,9 +13203,9 @@
           "name": "HentaiPark-0.17.6-97-ios-arm64-unsigned.ipa",
           "size": 20532342,
           "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.17.6/HentaiPark-0.17.6-97-ios-arm64-unsigned.ipa",
-          "id": 917144105,
-          "created_at": "2026-12-21T17:54:07Z",
-          "updated_at": "2026-12-21T17:54:09Z",
+          "id": 917175907,
+          "created_at": "2026-12-21T18:02:05Z",
+          "updated_at": "2026-12-21T18:02:07Z",
           "digest": "sha256:5c63026d60878594cafd35a4ae84e81ce6aeb042c09718ded6fcaacc2b6917fc",
           "state": "uploaded"
         }
@@ -65361,6 +65361,16 @@
       ]
     },
     {
+      "tag": "impactor-v2.7.3-s2a10",
+      "name": "Impactor / plumesign v2.7.3-s2a10（S2Arm 打包用修改版）",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-21",
+      "published_at": "2026-12-21T18:02:46Z",
+      "body": "S2Arm 启动器随包使用的 **Impactor / plumesign 修改版**，不是 S2Arm 本身的发布版本。\n\n- 上游：[claration/impactor v2.7.3](https://github.com/claration/impactor/tree/v2.7.3)（MIT 许可，作者 Samara M / claration）\n- 修改：十个补丁（原文附在本页）。\n  - `0001-anisette-v3-server.patch`：默认 anisette 服务器被 Apple 以 SRP -23782 拒绝的账号，才换到备用服务器重试一次，并按数据目录记住（同 s2a1 起）。\n  - `0002-2fa-coherent-identity-no-loop.patch`：发给 Apple 的设备身份前后一致（系统名 `Mac OS X;`）；验证码被接受后最多重新登录一次，不再无限要码（同 s2a4）。\n  - `0003-srp-password-protocol-s2k-fo.patch`：按 Apple 给这个账号选的口令协议（`sp`）计算 SRP 口令钥匙（同 s2a3）。\n  - `0004-gui-log-file-and-login-outcome.patch`：窗口版 Impactor 的日志写进 `S2A_IMPACTOR_LOG` 指定的文件（同 s2a5）。\n  - `0005-provision-with-login-identity.patch`：开通 anisette 与登录用同一份本机身份，修验证码后的 `SRP error -22410`（同 s2a6）。\n  - `0006-reuse-cert-by-key.patch`：认「自己的」开发证书只比公钥，不再要求机器名是 `AltStore`：手里有私钥的证书（例如从 SideStore 导出的那张）就直接复用，不新建证书，也就不会在账号证书满了时让 Apple 撤掉别的工具正在用的证书。`--version` 输出带 `+s2a-keycert`（同 s2a7）。\n  - `0007-team-without-terminal.patch`：Apple ID 在多个团队里、又没有终端时不再弹选单（原先报 `IO error: not a terminal`、装机失败）：依次用点名的团队（`sign --team`）、账号存档里的团队、本机唯一有私钥的团队；都没有就报错并列出团队。有终端时照旧弹选单。只在一个团队里的账号行为不变。`--version` 输出带 `+s2a-team`（同 s2a8）。\n  - `0008-device-lookup-honors-usbmuxd-socket.patch`：`--udid` 查设备也认 `USBMUXD_SOCKET_ADDRESS`（Linux 启动器用，同 s2a8）。\n  - `0009-anisette-apple-reply-retry.patch`：开通 anisette 时苹果偶尔回错误页（不是 plist），原先整次登录直接中止、报 `Plist serialization error ExpectedEndOfEventStream`，状态码和原文都不记；现在日志记下状态码与正文开头，间隔 2 秒、4 秒重试，共 3 次（同 s2a9）。\n  - `0010-anisette-fallback-on-server-down.patch`：**本版新增**。登录时默认 anisette 服务器整个连不上 / 不可用（是服务器故障，不是账号被 Apple 拒绝，与 `0001` 的触发条件不同），自动回落到备用源重试，让服务器临时故障时也能登录。特性门控（`remote-anisette-v3`）、非平台门控；此前该回落只随 Linux 现编，本版一并编进 Windows 与 macOS 产物。\n- 本版 Windows（plumesign、Impactor）与 macOS（plumesign）已重编并随本页附校验；Linux（plumesign）由 AppImage 构建时从钉住的源码现编（`launchers/linux/build_portable.sh`），不在本页附二进制。\n- 内嵌的 apple-codesign 0.29.0 未修改，以 MPL-2.0 发布（`LICENSE-apple-codesign-MPL-2.0.txt`），源码见上游仓库 `3rdparty/apple-codesign-0.29.0`。\n- 编法：S2Arm 仓库 `tools/plumesign_build.py`（钉 Rust 版本与依赖校验值，编之前",
+      "ipas": []
+    },
+    {
       "tag": "harmony-test-1221",
       "name": "鸿蒙测试包 e5c25e14ea（测试版，非正式）",
       "pre": true,
@@ -66698,6 +66708,16 @@
   ],
   "margbug01/MyDouyin": [
     {
+      "tag": "v0.3.32",
+      "name": "MyDouyin v0.3.32",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-21",
+      "published_at": "2026-12-21T18:07:49Z",
+      "body": "> [!TIP]\n> **下载 Android（手机 / 平板 / TV `.apk`）或 iOS（侧载 `.ipa`）？**\n> 桌面端与移动端已拆分独立发版，本页仅包含桌面端（macOS / Windows / Linux）与 Linux 伴侣安装包。\n> **[点此直达移动端最新版（`mobile-latest`）下载 APK / IPA](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n>\n> **Looking for Android APKs or iOS IPA?** Mobile builds are published separately on **[`mobile-latest`](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)**.\n\n- **官方内置 Emby 插件系统（MyEmby `v0.1.0`）与插件宿主安全升级** 插件宿主新增声明式密码配置项（`SettingKindPassword`）、`0600` 本地独立密文存储（`host.secretGet / secretSet / secretDelete`）与用户显式授权的动态私网/Tailscale/公网 Origin 放行机制，从架构层杜绝未授权内网 SSRF 与日志/异常密文泄露；正式内置 **MyEmby（`emby v0.1.0`）** 插件，支持直连自建 Emby Server 动态加载媒体库、继续观看与最近添加栏目、剧集选季选集、原片直连硬解与 HLS 自动转码回退、内嵌及外挂 ASS/SRT/VTT 字幕与多音轨切换、弹弹play 弹幕匹配以及跨设备双向播放进度同步（#1002）。\n- **跨模式免登录本地收藏夹、抖音合集收藏追更、本地视频外部播放与 B 站视频总结** **本地收藏（#1195）**：跨模式时间线与各模式左侧栏新增无需登录任何平台账号的「本地收藏」，支持对网络电台/全球直播、影视（TVBox 点播与直播）、小红书笔记、插件内容与各平台视频一键本地星标收藏，不受观看历史容量淘汰、清空历史与无痕模式影响，支持按来源芯片筛选与关键词秒搜。**抖音合集与本地视频**：抖音合集面板新增「收藏合集」开关并在「我的收藏 → 合集收藏」及「短剧 → 我的收藏短剧」展示「还有 N 集未观看」与「更新 +K 集」提醒角标，未看与已看剧集标题采用高低亮对比区分（#1189）；「设置 → 播放与弹幕 → 外部播放器高级选项」新增「本地视频默认使用外部播放器打开」，开启后在本地页点卡片或点「开始刷播」直接以原生路径拉起 PotPlayer、mpv、IINA 或 VLC 并统计播放次数，缺失外部程序时自动回退内置播放（#1311）。**哔哩哔哩（MyBili）**：右侧栏新增「总结」页签，接入 B 站 WBI 签名的官方 AI 视频总结接口并在无官方总结时自动回退章节与 CC 字幕分段脉络，支持点击时间戳跳转与一键复制 Markdown 总结（#1297）；修复 B 站弹幕颜色与顶/底固定模式丢失、`mode 7/8/9` 高级脚本弹幕泄露原始 JSON 文本、WBI `seg.so` 风控回退与超 6 分钟视频后续分片漏载等弹幕显示异常（#1194）。\n- **知乎问答软硬广五层拦截（MyZhihu `v0.1.3`）、阅读排版打磨与内置插件细节** **MyZhihu (`v0.1.3`)** 内置五层问答推广与软广拦截器，自动过滤推荐流/热榜/搜索硬广（`feed_advert`、`ad_json`）以及伪装成高赞回答的 MCN 电商返佣带货软广与知学堂 0 元训练营卖课软广（插件设置支持切换整条屏蔽或仅剥离带货卖课卡片、可选屏蔽未购盐选付费故事、自定义屏蔽词及单页滤空自动续拉补齐）；桌面阅读器补齐回答所属问题的回答总数与问题简介展示，收敛中栏正文图片/画廊最大宽度防止高缩放越界，优化评论区「展开回复」随界面缩放左对齐排版并保持原版中栏阅读底栏布局。**MyIns (`v0.1.10`)** 修复「已关注」标签混入未关注账号内容的问题；**MyWXRead (`v0.2.7`)** 与番茄阅读器补齐教程书步骤段内大图、`data-src` 与 `<svg><image>` 插图识别；封面渐显动画改为仅在位图首次到达时触发并在瀑布流底部保持两页预取缓冲。\n\n---\nmacOS 需要 13 Ventura 及以上（Apple Silicon 选 `arm64.dm",
+      "ipas": []
+    },
+    {
       "tag": "v0.3.31",
       "name": "MyDouyin v0.3.31",
       "pre": false,
@@ -66775,6 +66795,27 @@
           "created_at": "2026-12-21T05:43:23Z",
           "updated_at": "2026-12-21T05:43:31Z",
           "digest": "sha256:11925732f58eba2db82bf5cc3ca84a290f507f76d71234ff999a9782c9b48dbd",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "mobile-v0.4.11",
+      "name": "MyDouyin Mobile v0.4.11",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-21",
+      "published_at": "2026-12-21T18:13:14Z",
+      "body": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.11-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.11-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **iOS / iPadOS 最低系统版本下探支持 15.0+（含 TrollStore 与 iPadOS 16）及全端冷启动提速** 将 iOS 端与 Go 核心静态库的最低部署目标从 iOS 17.0 全面下探至 **iOS / iPadOS 15.0+**，补齐 `UnfairLock`、动态深浅色特征监听与弹窗高度等系统兼容垫片并消除全部高版本硬符号依赖，解决 iOS 15.6 TrollStore 与 iPadOS 16.1 / 16.5 设备无法安装或打开即 `dyld` 秒退的问题（#1312 #1230 #1099）。消除沉浸模式冷启动闪白屏，并行化核心模式枚举、鉴权读取与本地快照首屏直出，大幅缩短启动与切模式等待；统一红果短剧在刷剧流与推荐网格下的左上角顶栏胶囊名称为「红果」；彻底移除移动端 10 张默认风景占位图，顶部切换面板与 iPad 侧栏将扩展插件独立拆分为与桌面端一致的「插件」四列图标网格。\n- **移动端知乎与 X（Twitter）官方像素级重制、全平台竖屏视频上滑收起舞台与 YouTube 加速** **知乎（MyZhihu `v0.1.3`）**：修正 `feed` 布局误入小说书架与翻页阅读器的问题，按知乎官方移动端重构白底单列问答流与回答详情页（补齐父问题回答总数、可展开问题描述与附图），并同步启用五层问答硬广与带货卖课软广屏蔽。**X（MyTwitter）与深色评论**：按官方移动端复刻推文时间线、四宫格媒体、引用推文与帖子详情回复流，合并转帖/喜欢统计行精简多余横线；修复深色模式下评论区黑底黑字不可读与顶栏重叠。**全平台竖屏长视频与 YouTube**：iOS 与 Android 手机端长视频播放器（B 站、YouTube、竖屏直播等）全面支持在竖屏/高比例画面下向上滑动「简介 / 评论」面板将视频舞台平滑收起至 `16:9` 以展开评论区阅读；修复 YouTube TVHTML5 首页与订阅流缺失频道真实头像的问题并扩大代理连接池提速封面加载。\n- **内置 Emby 四端闭环、微读书/番茄移动端插图修复与跨端高频遗留收口** **Emby（MyEmby `v0.1.0`）**：iOS、Android 手机与 Android TV 同步上线声明式插件设置面板、多音轨/外挂字幕切换与 Emby 自建媒体库直连播放（#1002）。**阅读器与 Android / TV 修复**：修复手机端微信读书（`v0.2.7`）长章节教程书翻页后半程插图被误判为行内小图丢弃的问题，修复番茄小说带图书籍因 `image/heic` 未向安卓 6–10 转码 JPEG 及图文混排剥图导致的无图问题（#1104）；Android TV 番茄阅读推荐页从正文返回不再自动刷走原列表，新增手动刷新按钮及发现/搜索页题材与评分筛选（#1308）；修复 Android 手机端 B 站图文动态点击打不开详情与评论（#1134）及左下角弹幕/横屏胶囊与右下角进度条未跟随叠加层透明度变暗的问题（#1032）。**iOS 细节收口**：补齐红果短剧单击显隐播控与底栏快捷操作（#1304）、聚合直播关注页真实开播/轮播/未开播状态与分组清理（#1111），以及红果多季追剧卡片折叠、观看状态与选集切季（#1110）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/mobile-latest.json`\n",
+      "ipas": [
+        {
+          "name": "mydouyin-ios-0.4.11-unsigned.ipa",
+          "size": 17107106,
+          "url": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.11/mydouyin-ios-0.4.11-unsigned.ipa",
+          "id": 917221905,
+          "created_at": "2026-12-21T18:13:08Z",
+          "updated_at": "2026-12-21T18:13:14Z",
+          "digest": "sha256:bf2466d0bc19a8df348a17bcec7b500a0d9106173898b11e7f641ec1e26c5450",
           "state": "uploaded"
         }
       ]
@@ -67060,12 +67101,12 @@
     },
     {
       "tag": "mobile-latest",
-      "name": "MyDouyin Mobile Latest (v0.4.10)",
+      "name": "MyDouyin Mobile Latest (v0.4.11)",
       "pre": false,
       "draft": false,
       "date": "2026-12-16",
       "published_at": "2026-12-16T15:08:39Z",
-      "body": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.10-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.10-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\nRolling mirror of latest MyDouyin Mobile release (`mobile-v0.4.10`).\n\n- **iOS / iPadOS 播放窗体快捷操作、抖音沉浸体验与聚合直播分组管理** **长视频与直播播放窗体**：单击画面改为仅显隐上下控制条不直接暂停，双击在全屏与左右分栏窗体（iPad 横屏左视频右弹幕互动）间切换，底栏播控同行补齐弹幕开关、弹幕设置、画质、多线路、倍速与全屏快捷按钮并适配窄屏（#1304）。**iOS 抖音**：修复从红果等模式切回抖音重置到首条视频的问题，锁屏或切后台立即同步停音消除 2 至 3 秒残留声（#1290）；顶部频道 Tab 支持双击当前标签直接刷新列表并回顶（#1291）。**iOS 聚合直播（MyLive）**：支持长按或菜单删除/隐藏内置默认分组与导入分组，并支持一键恢复（#1265）。\n- **Android 红果智能画质与跨端共享内核修复** **Android 红果短剧**：画质选单补齐「智能」档位并持久化偏好，选中「智能」时实时展示当前实际播放分辨率（如 `智能 · 1080P`，#1273）。**跨端共享内核（Android / iOS）**：同步获得斗鱼直播 Cookie `Set-Cookie` 续期落盘与 24 小时自动刷新（#1307）、YouTube / **MyTwitter (`v0.1.1`)** / **MyIns (`v0.1.9`)** 连续刷新防重复（#1295）、**小红书 (`v0.2.10`)** 收藏夹支持（#1270）、插件失效代理自动直连回退（#1305）、抖音直播搜索 `verifyFp` 重载重试（PR #1261）与漫画加载去重优化。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/mobile-latest.json`\n",
+      "body": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.11-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.11-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\nRolling mirror of latest MyDouyin Mobile release (`mobile-v0.4.11`).\n\n- **iOS / iPadOS 最低系统版本下探支持 15.0+（含 TrollStore 与 iPadOS 16）及全端冷启动提速** 将 iOS 端与 Go 核心静态库的最低部署目标从 iOS 17.0 全面下探至 **iOS / iPadOS 15.0+**，补齐 `UnfairLock`、动态深浅色特征监听与弹窗高度等系统兼容垫片并消除全部高版本硬符号依赖，解决 iOS 15.6 TrollStore 与 iPadOS 16.1 / 16.5 设备无法安装或打开即 `dyld` 秒退的问题（#1312 #1230 #1099）。消除沉浸模式冷启动闪白屏，并行化核心模式枚举、鉴权读取与本地快照首屏直出，大幅缩短启动与切模式等待；统一红果短剧在刷剧流与推荐网格下的左上角顶栏胶囊名称为「红果」；彻底移除移动端 10 张默认风景占位图，顶部切换面板与 iPad 侧栏将扩展插件独立拆分为与桌面端一致的「插件」四列图标网格。\n- **移动端知乎与 X（Twitter）官方像素级重制、全平台竖屏视频上滑收起舞台与 YouTube 加速** **知乎（MyZhihu `v0.1.3`）**：修正 `feed` 布局误入小说书架与翻页阅读器的问题，按知乎官方移动端重构白底单列问答流与回答详情页（补齐父问题回答总数、可展开问题描述与附图），并同步启用五层问答硬广与带货卖课软广屏蔽。**X（MyTwitter）与深色评论**：按官方移动端复刻推文时间线、四宫格媒体、引用推文与帖子详情回复流，合并转帖/喜欢统计行精简多余横线；修复深色模式下评论区黑底黑字不可读与顶栏重叠。**全平台竖屏长视频与 YouTube**：iOS 与 Android 手机端长视频播放器（B 站、YouTube、竖屏直播等）全面支持在竖屏/高比例画面下向上滑动「简介 / 评论」面板将视频舞台平滑收起至 `16:9` 以展开评论区阅读；修复 YouTube TVHTML5 首页与订阅流缺失频道真实头像的问题并扩大代理连接池提速封面加载。\n- **内置 Emby 四端闭环、微读书/番茄移动端插图修复与跨端高频遗留收口** **Emby（MyEmby `v0.1.0`）**：iOS、Android 手机与 Android TV 同步上线声明式插件设置面板、多音轨/外挂字幕切换与 Emby 自建媒体库直连播放（#1002）。**阅读器与 Android / TV 修复**：修复手机端微信读书（`v0.2.7`）长章节教程书翻页后半程插图被误判为行内小图丢弃的问题，修复番茄小说带图书籍因 `image/heic` 未向安卓 6–10 转码 JPEG 及图文混排剥图导致的无图问题（#1104）；Android TV 番茄阅读推荐页从正文返回不再自动刷走原列表，新增手动刷新按钮及发现/搜索页题材与评分筛选（#1308）；修复 Android 手机端 B 站图文动态点击打不开详情与评论（#1134）及左下角弹幕/横屏胶囊与右下角进度条未跟随叠加层透明度变暗的问题（#1032）。**iOS 细节收口**：补齐红果短剧单击显隐播控与底栏快捷操作（#1304）、聚合直播关注页真实开播/轮播/未开播状态与分组清理（#1111），以及红果多季追剧卡片折叠、观看状态与选集切季（#1110）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/mobile-latest.json`\n",
       "ipas": [
         {
           "name": "mydouyin-ios-0.4.1-unsigned.ipa",
@@ -67085,6 +67126,16 @@
           "created_at": "2026-12-21T15:19:34Z",
           "updated_at": "2026-12-21T15:19:41Z",
           "digest": "sha256:0ba5a0af3f6c8f9a91e7f2738528bbca7242148e411c23211654da22ee5b21c0",
+          "state": "uploaded"
+        },
+        {
+          "name": "mydouyin-ios-0.4.11-unsigned.ipa",
+          "size": 17107106,
+          "url": "https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-ios-0.4.11-unsigned.ipa",
+          "id": 917223445,
+          "created_at": "2026-12-21T18:13:31Z",
+          "updated_at": "2026-12-21T18:13:37Z",
+          "digest": "sha256:bf2466d0bc19a8df348a17bcec7b500a0d9106173898b11e7f641ec1e26c5450",
           "state": "uploaded"
         },
         {
@@ -67897,26 +67948,6 @@
       "date": "2026-11-30",
       "published_at": "2026-11-30T10:24:27Z",
       "body": "- 窗口可以缩得更小（感谢 @wjdsg0327，#16）：播视频时把窗口拖小，小到左侧导航和顶栏放不下时自动只留视频，拉大又自动回到原来的布局。自己按 Y 进的网页全屏不受影响；窗口很小时手动退出网页全屏，窗口会恢复到原来的大小。\n- 修复网页全屏时拖不动窗口（感谢 @wjdsg0327，#16）：抖音和红果在网页全屏下按住视频顶部一条就能拖动窗口，和 B 站、人人一样，下方画面照常点一下暂停。\n- 修复直播间里自己发的评论显示两次（#17）。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.2.45",
-      "name": "MyDouyin v0.2.45",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-30",
-      "published_at": "2026-11-30T07:28:44Z",
-      "body": "- 新增 MyRenren（人人视频）模式：左上角品牌菜单选「MyRenren」或按 ⌘6 / Ctrl+6 进入。首页有精选、电影、美剧、韩剧、短剧、日剧、英剧七个频道，翻到底接着「猜你喜欢」，还有多维度筛选、排行榜和搜索（联想词、热搜）。视频用原生硬解播放，支持多季切换、清晰度、弹幕、评论和相关推荐，会员自动跳过片头。登录支持手机验证码和人人视频 App 扫码，会话只存在本机。\n- 新增全局「历史」：每个模式左侧导航顶部多了「历史」，六个模式的观看记录合在一起，按今天、昨天、本周、更早分组，写明看到了哪里，可以按来源筛选，点开回到原来的模式接着看。\n- 新增「在所有来源中搜索」：在搜索框输入时可以一次搜遍所有来源，按站分组，谁先返回先显示；搜索框空着时显示最近搜索，可以删单条或清空。搜索框里的字在各模式之间共用。抖音没登录时搜索会提示登录。\n- 新增窗口透明度（感谢 @wjdsg0327，#15）：右键顶栏的图钉按钮选「不透明 / 20% / 40% / 60%」，或在「设置 → 播放 → 窗口」拖滑块，或按 ⌘⇧] / ⌘⇧[（Windows 为 Ctrl+Shift+] / [）每次调 10%，最高 70%，下次打开还记得。窗口没置顶时选透明档位会先置顶，取消置顶后恢复不透明；抖音的小窗也生效。配合网页全屏（Y）和「贴合视频」，就是一个能边看边干活的小窗。\n- YouTube 提示「确认你不是机器人」时，可以在应用内登录 Google 验证，登录后自动重试。\n- 拖动进度条或点章节跳转后，YouTube、B 站、红果在缓冲时显示转圈，不再像卡住了一样。\n- B 站侧栏显示 UP 主粉丝数，没登录也能看；红果搜索结果带上了封面。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.2.44",
-      "name": "MyDouyin v0.2.44",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-30",
-      "published_at": "2026-11-30T03:32:42Z",
-      "body": "- 修复 YouTube 视频只能看开头一分钟左右：以前播到约 1 分钟，或者把进度拖到后面，画面就停住不动，现在能完整播完，可以随意拖动。直播也不再每半分钟卡一下重连。偶尔点开视频提示「解析播放参数失败：solver missing」的问题也修好了。\n- YouTube 起播更快：点开到出画面快约 1 秒；刚打开 App 后点的第一个视频再快约 2 秒，因为进入 MyYouTube 时会提前做好播放准备。没有 YouTube Premium 时，YouTube 在起播前会让人等 4 到 17 秒（网页上这段时间在放广告），这段等待仍然存在。\n- YouTube 进度条可以点击和拖动了；碰上前贴片很长的视频不会再打不开；登录后首页卡片会显示创作者头像和频道名。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
       "ipas": []
     }
   ],
