@@ -65308,6 +65308,27 @@
   ],
   "jhaizhou-ops/S2Arm": [
     {
+      "tag": "v0.8.4",
+      "name": "v0.8.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-21",
+      "published_at": "2026-12-21T13:40:16Z",
+      "body": "# S2Arm v0.8.4\n\n这一版主要是修复和体验改进：安卓可以两只手柄分给两个玩家、导入金手指 zip 和其他工具的存档；iPhone / iPad 显存紧张时停住的情况减少；电脑端出包的报错更清楚，Windows 出 iPhone 包的几处缺漏补上了。\n*This release is mostly fixes and quality-of-life improvements: on Android you can give two controllers to two players and import cheat zips and saves from other tools; iPhone / iPad freezes when graphics memory runs low happen less often; build errors on desktop are clearer, and several gaps in iPhone builds made on Windows are fixed.*\n\n## 升级须知\n\n- **Windows 上出过 iPhone / iPad 包、而游戏文件夹名或 Windows 用户名里有空格、中文或全角字符的**：旧版出的包少编了一步随包画面管线，第一次遇到的画面会卡一下。用 0.8.4 重新出一次包就能补上；出包时间会相应变长，首次进游戏的卡顿会减少。只更新 App 补不上。\n  *If you built iPhone / iPad packages on Windows and the game's folder name or your Windows user name contains spaces, Chinese or full-width characters: earlier versions left out the bundled graphics pipelines, so scenes stutter briefly the first time they appear. Building the package again with 0.8.4 adds them; the build takes longer, and there is less stutter the first time you play. Updating the app alone doesn't add them.*\n- **更新里新加了子程序的游戏**：旧版出包时这类子程序没解出来，游戏要切过去时会找不到。用 0.8.4 重新出一次包。\n  *Games whose update adds an extra program: earlier versions didn't extract that program, so the game couldn't find it when switching to it. Build the package again with 0.8.4.*\n- **Mac / Linux：Apple ID 登录**：升级到 0.8.4 后，如果登录时提示「登录已过期 / 会话已过期」，请完整重新登录一次——点「登录 Apple ID / 换一个 Apple ID」，输入邮箱、密码并完成苹果设备上的双重认证验证码，不要只点「续签」。这是正常的：之前连不上服务器（503）挡住了重新登录，0.8.4 修好后这一步就能走通。\n  *Mac / Linux, Apple ID sign-in: after updating to 0.8.4, if you're told your login or session has expired when signing in, do a full re-login — tap \"Sign in with Apple ID\" / \"Switch Apple ID\", enter your email and password, and complete two-factor verification on your Apple device — rather than only tapping \"Renew\". This is expected: the server-connection error (503) that previously blocked re-login is fixed in 0.8.4, so this step will now go through.*\n- **Mac / Linux**：如果更新到 0.8.4 后登录还是不成，请不要连续快速重试（苹果会对",
+      "ipas": [
+        {
+          "name": "S2Arm.ipa",
+          "size": 76234273,
+          "url": "https://github.com/jhaizhou-ops/S2Arm/releases/download/v0.8.4/S2Arm.ipa",
+          "id": 915825330,
+          "created_at": "2026-12-21T12:45:12Z",
+          "updated_at": "2026-12-21T12:47:10Z",
+          "digest": "sha256:aecbb1d6a20a024337d2a0aee73e689dc41a3a2b70dd7cf53adca3d377cad792",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "harmony-test-1219",
       "name": "鸿蒙测试包 498736b37d（测试版，非正式）",
       "pre": true,
@@ -68730,7 +68751,7 @@
       "draft": false,
       "date": "2026-12-21",
       "published_at": "2026-12-21T12:57:07Z",
-      "body": "## 重要变化\n\n- 3uTools 授权接口（`a1-s` / `a2-s.3u.com`）目前已不可用\n- 新增 **aid 授权通道**（`aid.aidserv.cn`），并设为默认授权服务；已在真机验证：aid 授权后可安装 c1f2 的 3uTools 加密包\n- 原 3uTools 授权保留为「设置 → 授权服务 → 3uTools（备用）」\n\n## 操作步骤\n\n### 新安装\n1. 重签名时注入附件里的 `FPSync.entitlements`（主 App）和 `FPSyncTunnel.entitlements`（`PlugIns/FPSyncTunnel.appex`），安装并打开 App\n2. 在「设置」完成配对，打开内置回环（或使用外部 LocalDevVPN）\n3. 「设置 → 授权服务」保持默认 `aid（默认）`，`aid DSID` 保持 `0`\n4. 直接安装 IPA 或 LocalDevVPN；首次会自动用 aid 授权，后续安装跳过在线授权\n\n### 从 1.0.4 升级\n1. 直接覆盖安装 1.0.5（不要抹机/恢复备份，已有授权会保留）\n2. 已授权设备安装 IPA 仍会跳过在线授权，可继续安装 c1f2 加密包\n3. 如需切换到 aid 或刷新授权：在「设置 → 授权服务」选 `aid（默认）`，再到「设置 → 设备授权」点 **重新授权**；完成后日志会显示 `aid 授权同步完成`\n4. 如果之前手动选过 `3uTools`，记得切回 `aid（默认）` 再重新授权\n\n### 授权失效时（抹机/恢复备份后）\n- 到「设置 → 设备授权」点 **重新授权**，保持 Wi-Fi 和回环连接，使用 aid 完成授权；之后再安装 IPA\n\n## 其它修复与改进\n\n- aid 请求保留设备原始 UDID，修复 GenerateRS 被服务器拒绝（`ret=false`）的问题\n- 日志新增授权服务、aid 请求路径/长度、HTTP 状态、耗时、Content-Type、session、GUID 长度、响应 `ret`/`rs` 大小、错误原因、keybag 回退原因；导出日志头部显示授权服务与 DSID\n- 错误分类与本地化：aid 请求参数无效 / 服务器拒绝请求 / 响应无效\n- 新增 ATS 例外（`aid.aidserv.cn`）\n- 本地化扩展到 494 个 key × 6 种语言；L10n 检查现在覆盖 `%lld` 等格式占位符\n- README 中英文补充 aid 授权说明\n\n## Added\n\n- Added the **aid authorization channel** (`aid.aidserv.cn`) and made it the default authorization service because the 3uTools authorization endpoints are currently unavailable; verified on a real device that c1f2-encrypted 3uTools packages install after aid authorization\n- Kept the old 3uTools authorization as \"Settings → Authorization Service → 3uTools (fallback)\"\n\n## How to Use / Upgrade\n\n- **New install**: re-sign with the attached entitlements, complete pairing, keep \"Authorization Service\" on `aid (default)` and `aid DSID` at `0`; install the IPA or LocalDevVPN as usual. The first authorization uses aid; later installs skip online authorization.\n- **Upgrade from 1.0.4**: install 1.0.5 over the old build (do not erase/restore, so existing authorization stays). To switch to aid or refresh authorization, select `aid (default)` under Settings → Authorization Service and tap **Re-authorize**",
+      "body": "> [!WARNING]\n> **重要警示：通过 aid 授权安装的部分 IPA 可能安装成功但打开闪退。**\n> aid 授权当前仍处于验证阶段，只保证部分 c1f2 包可安装，**不保证所有 App 都能正常启动**。\n> 遇到闪退请先用内置 LocalDevVPN 验证；不要抹机、不要恢复系统备份，已授权设备和已安装过的 App 通常不受影响。\n> 建议先在备用设备/非主力设备测试，重要 App 请保留原来的安装方式。\n\n> [!WARNING]\n> **Important: some IPAs installed after aid authorization may install successfully but crash on launch.**\n> aid authorization is still in validation: it only guarantees that some c1f2 packages can be installed, **not that every app will launch**.\n> If an app crashes, test with the bundled LocalDevVPN first; do not erase the device or restore a system backup. Already-authorized devices and apps that were already installed are usually unaffected.\n> Test on a spare/non-primary device first, and keep the original installation method for important apps.\n\n## 重要变化\n\n- 3uTools 授权接口（`a1-s` / `a2-s.3u.com`）目前已不可用\n- 新增 **aid 授权通道**（`aid.aidserv.cn`），并设为默认授权服务；已在真机验证：aid 授权后可安装 c1f2 的 3uTools 加密包\n- 原 3uTools 授权保留为「设置 → 授权服务 → 3uTools（备用）」\n\n## 已知问题（重要）\n\n- **通过 aid 授权安装的部分 IPA 可能“安装成功但打开闪退”**。\n- 原因：aid 授权写入的 keybag 与部分 App 启动时的 FairPlay 校验可能不兼容；安装校验通过，但启动校验失败。当前仍处于验证阶段，无法保证所有 IPA 都能正常启动。\n- 判断方法：用同一套 aid 授权安装内置 LocalDevVPN 并打开：\n  - LocalDevVPN 也闪退 → 当前 aid 授权 keybag 与 c1f2 启动校验不兼容\n  - LocalDevVPN 正常、只有某个 App 闪退 → 是该 IPA 包本身的问题（SINF 格式、扩展、应用自身校验等）\n- 已授权/已安装过该 App 的设备通常不受影响；新装遇到闪退的 App 暂时无法保证可用，请关注后续版本或先保留原安装方式。\n\n## 操作步骤\n\n### 新安装\n1. 重签名时注入附件里的 `FPSync.entitlements`（主 App）和 `FPSyncTunnel.entitlements`（`PlugIns/FPSyncTunnel.appex`），安装并打开 App\n2. 在「设置」完成配对，打开内置回环（或使用外部 LocalDevVPN）\n3. 「设置 → 授权服务」保持默认 `aid（默认）`，`aid DSID` 保持 `0`\n4. 直接安装 IPA 或 LocalDevVPN；首次会自动用 aid 授权，后续安装跳过在线授权\n\n### 从 1.0.4 升级\n1. 直接覆盖安装 1.0.5（不要抹机/恢复备份，已有授权会保留）\n2. 已授权设备安装 IPA 仍会跳过在线授权，可继续安装 c1f2 加密包\n3. 如需切换到 aid 或刷新授权：在「设置 → 授权服务」选 `aid（默认）`，再到「设置 → 设备授权」点 **重新授权**；完成后日志会显示 `aid 授权同步完成`\n4. 如果之前手动选过 `3uTools`，记得切回 `aid（默认）` 再重新授权\n\n### 授权失效时（抹机/恢复备份后）\n- 到「设置 → 设备授权」点 **重新授权**，保持 Wi-Fi 和回环连接，使用 aid 完成授权；之后再安装 IPA\n\n## Known Issue (Important)\n\n- **Some IPAs installed after aid authorization may insta",
       "ipas": [
         {
           "name": "3uFPSync-iOS-1.0.5-unsigned.ipa",

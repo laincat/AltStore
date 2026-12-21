@@ -219,7 +219,7 @@
 
 `io.s2arm.games` · [jhaizhou-ops/S2Arm](https://github.com/jhaizhou-ops/S2Arm)
 
-- 默认 `0.8.3`（构建 `1`） · iOS 18.0+ · 预发布 · [发行记录](https://github.com/jhaizhou-ops/S2Arm/releases/tag/v0.8.3)
+- 默认 `0.8.4`（构建 `1`） · iOS 18.0+ · [发行记录](https://github.com/jhaizhou-ops/S2Arm/releases/tag/v0.8.4)
 - 最近匹配的预发布资产标签 `v0.8.3`
 
 [回到本分类](#应用)
