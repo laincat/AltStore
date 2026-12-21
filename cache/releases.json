@@ -1,6 +1,27 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "v3.9.0",
+      "name": "v3.9.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-21",
+      "published_at": "2026-12-21T11:22:04Z",
+      "body": "# HGhubX v3.9.0\n\n本次更新适用于标准版（Windows、macOS、Linux、Android、iOS 和 HarmonyOS），带来全端弹幕、全端小窗播放、跨源收藏合并、多源聚合搜索与快切等新能力，切换 macOS 为分架构安装包，并修复暂停切后台恢复播放卡顿及代理认证等问题。\n\n## 新增与优化\n1. **自定义弹幕服务器与源原生弹幕（#716、#717）**：播放页新增弹幕叠加层与快捷设置面板（透明度、字号、显示区域、时间偏移与屏蔽过滤），兼容弹弹play v2、B 站 XML、DPlayer JSON 与视频源原生弹幕，支持按源记忆自动加载并优化首播弹幕预铺。\n2. **全端小窗播放 / 画中画（#712）**：Windows / macOS / Linux 桌面三端新增原生无边框悬浮迷你小窗（置顶、悬停播控、位置尺寸记忆与 `P` 快捷键）；iOS 与 HarmonyOS 支持手动画中画；Android 保留原生自动与手动画中画。\n3. **跨源收藏合并与自动切源播放（#713）**：支持合并展示多视频源收藏，点击收藏项时自动切换至所属视频源并直达播放。\n4. **视频源快切、归档与多源聚合搜索（#715）**：优化多源切换响应，新增快速切源、源归档隐藏与多源聚合搜索。\n5. **合集置顶与作者目录排序优化（#693、#703、#714）**：支持合集置顶与本地筛选，服务端排序移至作者主页与专题页，并在源声明作者排序时保留源声明目录顺序。\n6. **界面按钮对齐与响应式排版优化（#718）**：统一优化桌面与移动端的按钮对齐、操作分组与抽屉网格布局。\n7. **macOS 分架构包与 iOS 侧载更新源（#689、#719）**：macOS 拆分为独立的 `arm64`（Apple 芯片）与 `x86_64`（Intel 芯片）安装包以减小体积；新增仓库根目录 `altstore.json` 供 AltStore / SideStore 侧载订阅。\n\n## 修复\n1. **暂停切后台后恢复播放缓冲不动（#722）**：为 Rust 连接池补齐 TCP/HTTP/2 keepalive、Android/Linux `tcp_user_timeout`、休眠/前台与断链驱逐；修复 Android `onStart()` 过早唤醒定时器触发 30 秒后台挂起竞态；收紧暂停态回前台加载并补齐有上限恢复卡顿看门狗。\n2. **中断 HLS 分片断点续传（#700）**：支持具备强 ETag 与可信总长度的 HLS 分片在下载截断时按 Range/If-Range 续传。\n3. **自定义代理用户名与密码支持（#708）**：代理设置支持独立填写用户名与密码（自动编解码并兼容整框粘贴），明确拦截 `socks4` 认证与 `407`/SOCKS5 认证失败提示。\n4. **HarmonyOS 原生扫码与 Android 画中画缩放修复（#702、#707）**：HarmonyOS 扫码改走原生 ScanKit 界面；Android 画中画退出重置 WebView 缩放漂移并禁用滚动双指缩放。\n5. **置顶标签按源隔离与横屏抽屉防挤压（#704、#717）**：置顶标签按视频源隔离，修复横屏抽屉分段控件与操作按钮被挤压吞掉的问题。\n6. **官方反馈渠道统一（#720、#721）**：应用内与仓库反馈链接统一指向官方 Telegram 频道。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包（支持覆盖升级保留数据）与便携包 `HGhubX_3.9.0_x64_portable.zip`；Linux 按发行版选择 `HGhubX_3.9.0_amd64.deb` 或 `HGhubX_3.9.0_x86_64.rpm`。\n- macOS 本版起拆分为按架构独立打包：`HGhubX_3.9.0_arm64.dmg`（Apple 芯片）与 `HGhubX_3.9.0_x86_64.dmg`（Intel 芯片）；旧版 macOS Universal 包切换至分架构更新包需手动下载对应架构的 `.dmg` 覆盖安装一次。\n- Android 请按处理器架构选择签名 APK（`versionCode=3009000`），以相同签名覆盖安装可保留应用数据；iOS IPA 与 HarmonyOS HAP 如有提供，均需自行签名安装。\n- Android TV 同步独立发布为 `tv-v3.9.0`，不与标准版混装。\n\n## 致谢\n- 感谢代码贡献者 @makisekurisu-jp 与 @zxsos。\n\n## 验证\n- 主干最新代码（PR #722）已通过[标准版 CI #50783409575](https:/",
+      "ipas": [
+        {
+          "name": "HGhubX_3.9.0_ios.ipa",
+          "size": 8199404,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.9.0/HGhubX_3.9.0_ios.ipa",
+          "id": 915490818,
+          "created_at": "2026-12-21T11:22:01Z",
+          "updated_at": "2026-12-21T11:22:03Z",
+          "digest": "sha256:ff187200fda64b994643206dbae837a528502de8eac3a36b22dd286c0ae926f3",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "tv-v3.9.0",
       "name": "HGhubX TV tv-v3.9.0",
       "pre": false,
@@ -462,27 +483,6 @@
           "created_at": "2026-12-06T17:36:11Z",
           "updated_at": "2026-12-06T17:36:12Z",
           "digest": "sha256:47004e54277fcc612d0d379681c1d2c7628506f6800ee33101377a0bc57a7f3c",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v3.5.5",
-      "name": "v3.5.5",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-06",
-      "published_at": "2026-12-06T14:33:25Z",
-      "body": "# HGhubX v3.5.5\n\n本版带来三端原生媒体控制中心与后台播放（Android / iOS 锁屏与灵动岛 / HarmonyOS AVSession）、Android 自动画中画与 Material You 动态取色、视频源短链分享与多选打包、源声明频道列表服务端排序、移动端丝滑手势切剧重构，以及精装 Windows NSIS 安装向导与 Retina macOS DMG 安装界面；覆盖 Windows、macOS、Linux、Android、iOS 与 HarmonyOS 标准版（Android TV 见独立 `tv-v3.5.1`）。\n\n## 新增与优化\n1. **三端原生媒体控制中心与后台音频播放（#491、#493、#494、#499、#504、#505、#507）**：Android 接入原生 `MediaSession` 播放通知卡片、后台播放服务与锁屏播控并修复重复申请 `AudioFocus`；iOS 接入 `AVAudioSession` 后台播放及锁屏/灵动岛媒体同步且静音不打断其他应用音频；HarmonyOS 接入原生 `AVSession` 播控卡片与后台播放。\n2. **Android 原生自动画中画（#495、#509）**：播放中返回桌面自动进入原生画中画小窗（默认开启），保持手势过渡与切回主界面时的播放状态连贯。\n3. **Android 原生 Material You 动态取色与系统栏主题同步（#490、#503）**：Android 12+ 自动跟随壁纸莫奈取色并同步状态栏/导航栏明暗主题，在深色模式下保持首页导航与播放器强调色清晰可读。\n4. **视频源短链分享、多选打包与体积上限提升（#496、#502、#510）**：以有时效的短链（`shz.al` 主传 + 多宿主回退）取代冗长口令，支持在「视频源」中多选批量打包分享与扫码/粘贴一键导入；单源体积上限提至 2 MiB，分享/导入上限提至 20 MiB。\n5. **视频源声明频道列表服务端排序（#506）**：源可在 `manifest.catalog.sorts` 声明列表排序选项，标准版频道页右上角漏斗菜单直接展示声明选项并通过独立可选 `order` 参数透传，与频道内二级 Tab（`sort`）互不冲突；未声明的源保持原有本地指标排序。\n6. **精装 Windows NSIS 安装向导与 macOS Retina DMG 界面（#513、#514）**：Windows 安装包升级为 2× HiDPI 品牌侧栏与纯白无缝顶栏、简中/繁中/英文自动匹配现代字体（`Microsoft YaHei UI` / `Microsoft JhengHei UI` / `Segoe UI`）及跟随系统深/浅色标题栏；macOS DMG 配备定制 Retina 背景图与图标布局。\n\n## 修复\n1. **移动端播放流手势切剧卡顿与停滞（#498）**：移动端播放流原生 `scroll-snap` 偶发吞滑或停滞 -> 改为确定性跟手拖动与 `rAF` 切页动画，提升上下划切剧流畅度。\n2. **直链视频时长未同步与本地回环代理整段缓冲（#492）**：部分 MP4/直链播放进度时长不同步且大文件缓冲慢 -> 实时同步动态视频时长，本地回环代理改为流式直传。\n3. **作者主页与标签结果页头部计数与失败态（#501）**：大目录源标签页头部显示总计与实际已加载数口径不一致且失败态误显计数 -> 统一改为已加载数口径、保留帖子源帖子计数，并显式区分「加载中」与「加载失败」。\n4. **频道标签胶囊横滑渐隐与旧版 WebView 兼容（#489）**：频道标签条滚至端头残留遮罩或桌面端缺少横滚交互 -> 按实时滚动位置切换左右渐隐、为桌面端补充滚轮横滚与步进按钮，并补齐旧版 WebView 兼容守卫。\n5. **移动端弹层安全区与视频源列表顶部裁切（#512）**：部分底部/侧边弹层贴边及视频源列表顶部环被裁切 -> 收紧弹层安全区内边距并补足视频源列表顶部留白。\n\n## 安装与兼容提示\n- Windows 提供全新精装 NSIS 安装包与便携包（`x64`），保留既有应用内自动更新与本机数据；macOS 提供定制背景的 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3005005`），可从 `v3.5.x`/`v3.4.x` 直接覆盖升级，保留全部本地数据。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 见独立 `tv-v3.5.1`",
-      "ipas": [
-        {
-          "name": "HGhubX_3.5.5_ios.ipa",
-          "size": 6202419,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.5.5/HGhubX_3.5.5_ios.ipa",
-          "id": 841264654,
-          "created_at": "2026-12-06T14:33:24Z",
-          "updated_at": "2026-12-06T14:33:25Z",
-          "digest": "sha256:13e56f217bfa6b18ac17a50970b555576ffb0f279d2cd8fd137e0b76399d85ce",
           "state": "uploaded"
         }
       ]
