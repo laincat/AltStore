@@ -204,6 +204,6 @@
 
 `me.rrmm.hongguo` · [81199000/GuoDuo](https://github.com/81199000/GuoDuo)
 
-- 默认 `1.3.2`（构建 `57`） · iOS 18.4+ · [发行记录](https://github.com/81199000/GuoDuo/releases/tag/v1.3.2)
+- 默认 `2.0`（构建 `58`） · iOS 18.4+ · [发行记录](https://github.com/81199000/GuoDuo/releases/tag/v2.0)
 
 [回到本分类](#应用)

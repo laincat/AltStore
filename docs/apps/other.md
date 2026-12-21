@@ -13,7 +13,7 @@
 
 `com.sociart.fpsync` · [soci-art/3uFPSync-iOS](https://github.com/soci-art/3uFPSync-iOS)
 
-- 默认 `1.0.6`（构建 `5`） · iOS 17.0+ · [发行记录](https://github.com/soci-art/3uFPSync-iOS/releases/tag/v1.0.6)
+- 默认 `1.0.6`（构建 `6`） · iOS 17.0+ · [发行记录](https://github.com/soci-art/3uFPSync-iOS/releases/tag/v1.0.6)
 
 [回到本分类](#应用)
 
