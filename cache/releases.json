@@ -45016,6 +45016,37 @@
   ],
   "TMaume/Recon-Bolt-Revived": [
     {
+      "tag": "v2.6.1",
+      "name": "Recon Bolt Revived v2.6.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-21",
+      "published_at": "2026-12-21T18:52:53Z",
+      "body": "> [!WARNING]\n> **Choose the right `.ipa` for your Apple ID / sideloading setup:**\n> - **`Recon_Bolt-v2.6.1-Widgets.ipa`** *(uses 2 App IDs)* — Includes the main app + Home & Lock Screen Widgets extension. Works with paid Apple Developer accounts, TrollStore, and **AltStore / SideStore / iloader** on free Apple IDs (`ALTAppGroups` remapping supported) if you have 2 App IDs available. **Sideloadly cannot remap `ALTAppGroups` on free Apple IDs, so widgets will not work with Sideloadly.**\n> - **`Recon_Bolt-v2.6.1-NoWidgets.ipa`** *(uses 1 App ID)* — Main app only without the Widgets extension. Recommended for **Sideloadly** on free Apple IDs or if you want to save App IDs within the 10-App-ID weekly limit.\n\nMajor polish, stability, and performance update introducing **pregame enemy loadouts**, **Night Market** in Multi-Account Store Radar, a **redesigned Hub**, smooth **OKLCH agent gradients**, loading skeletons, and full **FR/EN translation parity**.\n\n### Highlights\n\n* **Pregame Enemies & Incognito Badges:**\n  * Live Agent Select now displays enemy team loadouts directly during pregame.\n  * Added **Incognito** badges for players using hidden names.\n* **Hub Overhaul & OKLCH Agent Gradients:**\n  * Reorganized the **Hub** into clearer sections (Encyclopedia, Stats & Career, Store & Collection, Tools, and Archives) with sharper semantic contrast and clip-free gradients.\n  * Added perceptually smooth **OKLCH** gradient interpolation for agent backgrounds and cards.\n  * Moved the **Act Wrapped** tile to the end of Career and cleaned up the tile badge.\n* **Performance, Skeletons & Account Switching:**\n  * Added redacted **skeleton loading placeholders** across Live Match, Line-Ups, Crosshairs, Leaderboard, and Multi-Account Store Radar.\n  * Added search **debouncing** across heavy searchable lists and weapon skin search.\n  * Parallelized missing match detail fetches for widgets and isolated tab state to prevent stale reloads when switching accounts.\n* **Store, Widgets & Stabi",
+      "ipas": [
+        {
+          "name": "Recon_Bolt-v2.6.1-NoWidgets.ipa",
+          "size": 120458351,
+          "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.6.1/Recon_Bolt-v2.6.1-NoWidgets.ipa",
+          "id": 917377079,
+          "created_at": "2026-12-21T18:52:25Z",
+          "updated_at": "2026-12-21T18:52:42Z",
+          "digest": "sha256:6cd36076217ece51c48de42358e3c50e1af2ec556f46e738258f5fa9f25a363b",
+          "state": "uploaded"
+        },
+        {
+          "name": "Recon_Bolt-v2.6.1-Widgets.ipa",
+          "size": 245448702,
+          "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.6.1/Recon_Bolt-v2.6.1-Widgets.ipa",
+          "id": 917377085,
+          "created_at": "2026-12-21T18:52:25Z",
+          "updated_at": "2026-12-21T18:52:52Z",
+          "digest": "sha256:62706938953d0645664b7dda075ca809d44265e2160b6740ddb0cda7aa637596",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v2.6",
       "name": "Recon Bolt Revived v2.6",
       "pre": false,
