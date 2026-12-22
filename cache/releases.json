@@ -1,6 +1,16 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "tv-v3.9.3",
+      "name": "HGhubX TV tv-v3.9.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-22",
+      "published_at": "2026-12-22T18:30:50Z",
+      "body": "# HGhubX TV tv-v3.9.3\n\nAndroid TV 版支持用遥控器在作品详情页和播放页直接换季。\n\n## 新增与优化\n1. **遥控器选季（#730）**：在详情页或播放控制栏打开「选季」，用方向键选择同一视频源的其他季，按确认键切换。播放时换季，再按返回键会回到所选季的详情。\n2. **各季独立续播（#730）**：换季后读取目标季自己的观看进度。末集结束时，只有能确定下一季才会出现「播放下一季」，不会自动跳转。\n3. **关联没有编号的作品（#730）**：视频源支持搜索时，可在「选季」里找到不同名称的续作并确认关联。选错了也可以解除，选择保存在本机。\n\n## 安装与兼容提示\n- 按电视或盒子的处理器架构选择 arm64、arm 或 x86_64 版 APK（`com.hghubx.tv`，`versionCode=3009003`）。\n- 从同签名的 TV 版 3.9.2 直接覆盖升级，可保留视频源、片库和观看记录。标准版与 TV 版是独立应用。\n",
+      "ipas": []
+    },
+    {
       "tag": "v3.9.2",
       "name": "v3.9.2",
       "pre": false,
@@ -475,16 +485,6 @@
       "date": "2026-12-07",
       "published_at": "2026-12-07T19:44:42Z",
       "body": "# HGhubX TV tv-v3.6.2\n\n本版面向 Android TV 独立版，同步引入细分接口/播放报错编号与排查建议、按视频源自适应封面卡片比例与网格列数，并修复 TV 应用内更新缓存包文件名冲突、空列表健康检查误报以及浏览器模式后台静默取页稳定性问题。\n\n## 新增与优化\n1. **报错类型细化、专业编号与排查建议（#580）**：共享本地媒体代理与播放器同步透传脱敏结构化错误码，TV 端接口与播放失败时明确展示 `SEC_POLICY_*`、`HTTP_401`–`HTTP_504`、`MEDIA_PLAYLIST_HTML`/`MEDIA_PLAYLIST_INVALID`/`MEDIA_UNWRAP_FAILED`/`MEDIA_KEY_ERROR`/`MEDIA_SEG_NET`/`MEDIA_CODEC`/`MEDIA_DECRYPT`/`MEDIA_TIMEOUT` 与 `NET_*` 等专业编号及对应解决方式。\n2. **按视频源自适应封面比例与网格列数（#577）**：浏览页、片库页与详情封面按视频源自动识别并持久化横版 `16:9`、竖版 `3:4` 或方图 `1:1` 比例（支持源清单声明 `manifest.media.coverAspect`），并动态联动横滑卡宽与网格列数（横版 3 列、方图 4 列、竖版 5 列）。\n3. **复用统一 Release 加速镜像与直连回退管线（#576）**：TV 一键更新与标准版统一复用共享镜像前缀与官方 CDN 白名单直连回退逻辑，继续保持 SHA-256 完整性强校验。\n\n## 修复\n1. **TV 应用内一键更新缓存 APK 固定文件名冲突（#575）**：此前更新包固定写入 `hghubx-tv-update.apk`，跨版本连续升级在部分系统安装器上易命中旧 URI 缓存 -> 改用带版本号与短摘要的唯一文件名并在落盘前清理旧包，TV 原生壳动态定位最新缓存包并补齐文件名 `ClipData` 与显式 URI 授权。\n2. **视频源上游 404 返回空数组时「测试」误报正常（#578）**：此前失效源返回 `{ items: [] }` 时测试仍报正常 -> 默认列表探测拒绝空数组并返回本地化失败原因。\n3. **浏览器模式后台静默取页稳定性修复（#574）**：同步合入 Cloudflare 无感探测脚本误判修正、单源快路径并发限流与退避冷却，减少后台静默取页误触发挑战。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.6.2_arm64.apk`、`HGhubX-TV_3.6.2_arm.apk`、`HGhubX-TV_3.6.2_x86_64.apk`（`com.hghubx.tv`，`versionCode=3006002`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.6.1`/`tv-v3.6.0`/`tv-v3.5.x` 直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- [PR #580 TV CI #47895193623](https://github.com/zxsos/HGhubX/actions/runs/47895193623) 与 [标准版 CI #47895193639](https://github.com/zxsos/HGhubX/actions/runs/47895193639)：TV 构建、`test-tv-remote`、`test-tv-fixes` 及共享 Rust 核心全部通过。\n- [PR #579 TV CI #47892869210](https://github.com/zxsos/HGhubX/actions/runs/47892869210)、[PR #578 TV CI #47890682490](https://github.com/zxsos/HGhubX/actions/runs/47890682490) 与 [PR #575 TV 构建预演 #47861691506](https://github.com/zxsos/HGhubX/actions/runs/47861691506) 全部通过。\n",
-      "ipas": []
-    },
-    {
-      "tag": "tv-v3.6.1",
-      "name": "HGhubX TV tv-v3.6.1",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-07",
-      "published_at": "2026-12-07T12:53:36Z",
-      "body": "# HGhubX TV tv-v3.6.1\n\n本版面向 Android TV 独立版，重点修复 Android 11+ 电视盒子局域网互联误显 `127.0.0.1:17656` 与失效二维码的问题，补齐「设置 → 关于」完整发布说明滚动阅读，并同步合入多源切源防卡顿与视频源后台静默浏览器模式取页能力。\n\n## 新增与优化\n1. **视频源后台静默浏览器模式取页（#568）**：Android TV 端同步支持插件的 `manifest.network.mode: \"browser\"` 与 `host.browserFetch` 后台独立进程静默取页及同源 `window.fetch()` 快路径（因遥控器方向键无法可靠操作第三方网页人机验证框，按硬件限制不弹出交互窗口并给出明确提示）。\n2. **多源切源防卡顿提速（#569）**：切源时即时取消旧活动源排队与在途请求、按源去重冷编译字节码并复用事件快照，减少安装多个视频源时的切源等待。\n\n## 修复\n1. **Android TV 局域网互联显示 `127.0.0.1:17656` 与失效回环二维码（#571）**：此前在 Android 11+ 电视盒子上，旧逻辑因系统隐藏网卡标志位而误删物理 `wlan0`/`eth0` 并回退显示 `127.0.0.1:17656` 及失效二维码，且点击「刷新」不会重测本机 IP -> 新增 `SIOCGIFFLAGS`/`SIOCGIFCONF`/`RTM_GETADDR` 多层物理网卡枚举并屏蔽 `/30`–`/32` VPN TUN 与虚拟接口，彻底取消非测试态 `127.0.0.1` 回退；未检测到局域网 IP 时隐藏失效二维码、保留 4 位连接码与端口、提示检查 Wi-Fi / 有线网络或暂时关闭 VPN 并提供遥控器可聚焦「刷新」按钮，网络恢复或切回前台时自动重探。\n2. **TV 关于页更新日志截断且残留 Markdown 语法（#570）**：此前后端硬截断 800 字符且 TV 端仅保留前 5 条并残留链接语法 -> 放宽说明上限并在 TV 端完整清洗保留全部章节，提供遥控器上下滚动阅读区。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.6.1_arm64.apk`、`HGhubX-TV_3.6.1_arm.apk`、`HGhubX-TV_3.6.1_x86_64.apk`（`com.hghubx.tv`，`versionCode=3006001`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.6.0`/`tv-v3.5.x` 直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- [PR #572 TV CI #47822238488](https://github.com/zxsos/HGhubX/actions/runs/47822238488) 与 [标准版 CI #47822238643](https://github.com/zxsos/HGhubX/actions/runs/47822238643)：TV 构建、`test-tv-remote`、`test-tv-fixes` 及共享 Rust 核心全部通过。\n- [PR #571 TV CI #47814380032](https://github.com/zxsos/HGhubX/actions/runs/47814380032) 与 [标准版 CI #47814380035](https://github.com/zxsos/HGhubX/actions/runs/47814380035) 全量通过。\n",
       "ipas": []
     }
   ],
@@ -47402,7 +47402,18 @@
       "date": "2026-12-22",
       "published_at": "2026-12-22T18:07:30Z",
       "body": "PPSSPP is a cross-platform PSP emulator. See the [release announcement](https://www.ppsspp.org/news/release-2.0/) for what's new, and the [downloads page](https://www.ppsspp.org/download/) for all platforms.\n",
-      "ipas": []
+      "ipas": [
+        {
+          "name": "PPSSPP-iOS-v2.0.2.ipa",
+          "size": 20556282,
+          "url": "https://github.com/hrydgard/ppsspp/releases/download/v2.0.2/PPSSPP-iOS-v2.0.2.ipa",
+          "id": 923223351,
+          "created_at": "2026-12-22T18:26:08Z",
+          "updated_at": "2026-12-22T18:26:10Z",
+          "digest": "sha256:01e05af4df05fe720560fd1de9c3044daaac49a4dd2cb26a4556805d6e5d0c11",
+          "state": "uploaded"
+        }
+      ]
     },
     {
       "tag": "v2.0.1",

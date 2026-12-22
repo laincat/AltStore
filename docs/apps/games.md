@@ -158,7 +158,7 @@
 
 `org.ppsspp.ppsspp` · [hrydgard/ppsspp](https://github.com/hrydgard/ppsspp)
 
-- 默认 `20000.1.0`（构建 `20000.1.0`） · iOS 15.0+ · [发行记录](https://github.com/hrydgard/ppsspp/releases/tag/v2.0.1)
+- 默认 `20000.2.0`（构建 `20000.2.0`） · iOS 15.0+ · [发行记录](https://github.com/hrydgard/ppsspp/releases/tag/v2.0.2)
 - 兼容 `1.20.4`（构建 `1.20.4`） · iOS 11.0+ · [发行记录](https://github.com/hrydgard/ppsspp/releases/tag/v1.20.4)
 
 [回到本分类](#应用)
