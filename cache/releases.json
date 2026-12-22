@@ -13101,16 +13101,16 @@
       "draft": false,
       "date": "2026-12-22",
       "published_at": "2026-12-22T15:46:48Z",
-      "body": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.2.1/CHANGELOG_ZH-CN.md)\n\nBuild `12222343`.\n\n### Added\n\n- Device support extended to iOS 26.0 – 27.4 beta.\n- Sandbox Token (blobswap) support: import external tokens, or use the activation helper to grant and copy transferable tokens for other Bundle IDs.\n\n### Changed\n\n- MobileGestalt token route rebuilt on top of splork (a fork of hotd0g),\n  using an ordinary signed App Group — no private entitlements required.\n\n### Fixed\n\n- Fixed certificate and App Group data loss when GestaltX runs inside LiveContainer. Protected LiveContainer/App Group containers are now refused; use an extra unused App Group or install GestaltX standalone.\n- Made MG cache container-root swaps crash-recoverable and removed the destructive verify-miss container orphaning path.\n\n",
+      "body": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.2.1/CHANGELOG_ZH-CN.md)\n\nBuild `12222343`.\n\n### Added\n\n- Device support extended to iOS 26.0 – 27.4 beta.\n- Sandbox Token (blobswap) support: import external tokens, or use the activation helper to grant and copy transferable tokens for other Bundle IDs.\n\n### Changed\n\n- MobileGestalt token route rebuilt on top of splork (a fork of hotd0g),\n  using an ordinary signed App Group — no private entitlements required.\n\n### Fixed\n\n- Fixed certificate and App Group data loss when GestaltX runs inside LiveContainer. On iOS 27.3 and later protected LiveContainer/App Group containers are refused (use an extra unused App Group or install GestaltX standalone); iOS 27.2 and earlier may use the legacy `Library/Caches`-only route.\n- Made MG cache container-root swaps crash-recoverable and removed the destructive verify-miss container orphaning path.\n\n",
       "ipas": [
         {
           "name": "GestaltX_1.2.1.ipa",
-          "size": 7143454,
+          "size": 7140929,
           "url": "https://github.com/huami1314/GestaltX/releases/download/v1.2.1/GestaltX_1.2.1.ipa",
-          "id": 922459368,
-          "created_at": "2026-12-22T15:46:49Z",
-          "updated_at": "2026-12-22T15:46:50Z",
-          "digest": "sha256:bbccae70e3b06a282fb2237f37991ad0d4c09f1d42a59cc720633d07e9cf4b62",
+          "id": 922546925,
+          "created_at": "2026-12-22T16:04:58Z",
+          "updated_at": "2026-12-22T16:05:20Z",
+          "digest": "sha256:3eec2ebed21f71fd0260885694c8b4a21364fc775e9a3f1f85137fd99c8fd376",
           "state": "uploaded"
         }
       ]
@@ -13122,16 +13122,16 @@
       "draft": false,
       "date": "2026-12-22",
       "published_at": "2026-12-22T15:48:17Z",
-      "body": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.2.0/CHANGELOG_ZH-CN.md)\n\nBuild `12222343`.\n\n### Added\n\n- Device support extended to iOS 26.0 – 27.4 beta.\n- Sandbox Token (blobswap) support: import external tokens, or use the activation helper to grant and copy transferable tokens for other Bundle IDs.\n\n### Changed\n\n- MobileGestalt token route rebuilt on top of splork (a fork of hotd0g),\n  using an ordinary signed App Group — no private entitlements required.\n\n### Fixed\n\n- Fixed certificate and App Group data loss when GestaltX runs inside LiveContainer. Protected LiveContainer/App Group containers are now refused; use an extra unused App Group or install GestaltX standalone.\n- Made MG cache container-root swaps crash-recoverable and removed the destructive verify-miss container orphaning path.\n\n\n",
+      "body": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.2.0/CHANGELOG_ZH-CN.md)\n\nBuild `12222343`.\n\n### Added\n\n- Device support extended to iOS 26.0 – 27.4 beta.\n- Sandbox Token (blobswap) support: import external tokens, or use the activation helper to grant and copy transferable tokens for other Bundle IDs.\n\n### Changed\n\n- MobileGestalt token route rebuilt on top of splork (a fork of hotd0g),\n  using an ordinary signed App Group — no private entitlements required.\n\n### Fixed\n\n- Fixed certificate and App Group data loss when GestaltX runs inside LiveContainer. On iOS 27.3 and later protected LiveContainer/App Group containers are refused (use an extra unused App Group or install GestaltX standalone); iOS 27.2 and earlier may use the legacy `Library/Caches`-only route.\n- Made MG cache container-root swaps crash-recoverable and removed the destructive verify-miss container orphaning path.\n\n",
       "ipas": [
         {
           "name": "GestaltX_1.2.1.ipa",
-          "size": 7143453,
+          "size": 7140929,
           "url": "https://github.com/huami1314/GestaltX/releases/download/v1.2.0/GestaltX_1.2.1.ipa",
-          "id": 922480121,
-          "created_at": "2026-12-22T15:51:29Z",
-          "updated_at": "2026-12-22T15:51:29Z",
-          "digest": "sha256:373c43d410df138ceee225860409165608b2d4d6da3d5e30a63148e93f38dd75",
+          "id": 922546665,
+          "created_at": "2026-12-22T16:04:54Z",
+          "updated_at": "2026-12-22T16:04:56Z",
+          "digest": "sha256:3eec2ebed21f71fd0260885694c8b4a21364fc775e9a3f1f85137fd99c8fd376",
           "state": "uploaded"
         }
       ]
