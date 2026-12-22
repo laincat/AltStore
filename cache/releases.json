@@ -41736,6 +41736,27 @@
   ],
   "Duke486/PixAP": [
     {
+      "tag": "v3.0.0",
+      "name": "PixAP 3.0.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-22",
+      "published_at": "2026-12-22T17:13:12Z",
+      "body": "## 简体中文\n\n### 浏览体验的下一步\n\n- 全新导航结构，将插画、漫画、小说与画师整合至首页、榜单、动态、我的与搜索\n- 全站接入一镜到底缩放转场，支持左右边缘滑动与触顶下拉返回\n- 首页新增画师推荐，漫画与小说顶部新增「继续阅读」\n- 榜单支持按类型自定义显示项并拖拽排序\n- 动态整合关注新作与追更，顶部画师头像支持快速筛选\n- 收藏分为插画·漫画、小说与追更，支持本地标签筛选与排除，并可独立导入导出\n- 搜索页可直接切换作品类型，新增热搜标签与悬浮历史联想\n- 重整 AI 翻译设置，内置 20 个常见服务商，支持单独配置特定内容翻译\n- 统计页新增外置「显示特定内容」开关；原屏蔽评论功能暂时下线，后续重制回归\n\n### macOS 原生桌面端\n- 专为 macOS 26 原生重写，正式结束测试阶段\n- 支持瀑布流浏览、鼠标拖拽横滑、漫画气泡翻译与全屏看图\n- 新增桌面端小说阅读器，支持单栏、双栏、双语对照与自动翻译\n- 支持新窗口看图，两次点击侧边栏可回到对应首页\n\n## English\n\n### The Next Step in Browsing\n\n- Redesigned navigation uniting Illustrations, Manga, Novels, and Artists across Home, Rankings, Feed, Me, and Search\n- Added smooth zoom transitions across the app with edge-swipe and pull-down dismissal\n- Added Recommended Artists in Home and Continue Reading shelves for Manga and Novels\n- Added per-category Ranking customization with drag-to-reorder\n- Unified Feed across followed works and Watchlist with quick filtering via the top artist bar\n- Reorganized Bookmarks into Illustrations·Manga, Novels, and Watchlist with local tag filtering, exclusion, and standalone import/export\n- Added inline media-type switching, trending tags, and floating history/suggestions in Search\n- Streamlined AI translation settings with 20 built-in providers and optional separate routing for restricted content\n- Added a direct \"Show Restricted Content\" switch in Stats; legacy comment blocking is temporarily retired for a future redesign\n\n### macOS Native Desktop App\n- Rebuilt natively for macOS 26 as a full desktop release\n- Supports waterfall browsing, mouse drag-scrolling, comic bubble translation, and fullscreen viewing\n- Added a desktop novel reader with single-column, two-column, bilingual, and auto-translation modes\n- Supports opening artworks in new windows and double-clicking sidebar tabs to return home\n",
+      "ipas": [
+        {
+          "name": "PixAP-iOS.ipa",
+          "size": 18336024,
+          "url": "https://github.com/Duke486/PixAP/releases/download/v3.0.0/PixAP-iOS.ipa",
+          "id": 922869925,
+          "created_at": "2026-12-22T17:12:15Z",
+          "updated_at": "2026-12-22T17:12:19Z",
+          "digest": "sha256:9d40ee5de429d0871cc366df841c4e763cb3709c336966ce02512d7cbee1c38c",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v2.4.4",
       "name": "PixAP 2.4.4",
       "pre": false,
@@ -43582,6 +43603,26 @@
   ],
   "Pilipala9919/MarcoMovie": [
     {
+      "tag": "windows-v0.7.8",
+      "name": "Marco Movie Windows x64 0.7.8",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-22",
+      "published_at": "2026-12-22T17:21:07Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-22T16:47:31Z -->\n\n# Marco Movie Windows x64 0.7.8\n\n发布日期：2026-12-19。应用版本 `0.7.8`（构建号 `85`）；支持 Windows 10 / 11（64 位安装版与绿色便携版）。应用不内置任何影视资源。\n\n> **重要升级说明**：本次版本切换至全新在线更新通道（`windows-ota.json` + 官网代理直连），老版本（`≤ 0.7.7`）需前往官网通过夸克或百度网盘手动下载覆盖安装（保留全部本地配置与记录）；升级到 `0.7.8` 后，自下个版本起恢复应用内与官网网盘同步直连更新，GitHub Release 延迟 72 小时同步公开。\n\n## 核心更新\n\n- **全新双通道 OTA 升级架构**：\n  - 在线更新通道切换至 `windows-ota.json` 与 `/movie/ota/` 官网代理路线，兼容后续应用内与官网网盘同步发布。\n- **TMDB 代理 / DoH、脱敏与防黑边优化**：\n  - 新增 Windows 系统代理自动解析（`WindowsSystemProxy`）与 Clash TUN Fake-IP 保护，修复无边框窗口下 `window_manager` 导致的左/右/下边缘黑边问题，并对日志/错误信息中的凭据与密钥做严格脱敏。\n- **播放器艺术片名水印与自定义目录**：\n  - 播放器新增艺术片名水印叠加层与持久化偏好（常显 / 自动淡出 / 关闭、位置与缩放）。\n  - 支持在设置中自定义缓存目录与下载目录（同步覆盖磁盘分块缓存、海报缓存、Hero 艺术图与下载服务）。\n- **多仓库片源与网盘凭据兼容增强**：\n  - 扩展 `CspRuleEngines`、`CmsParser`、`WoggNetdiskAdapter` 与 CatPaw 宿主凭据同步（支持多仓库 `config_center.json` / `tokenm.json` / `peizhi.json` 及 `ali_token` 自动同步，且不改动 `shared/catpaw/host.cjs` 跨端公共层）。\n\n## 验证记录与安装包 SHA-256\n\n- CI 构建提交：[`47dab65b`](https://github.com/Pilipala9919/MarcoMovie/commit/47dab65baeb2c30f2a00a5fc82fa8f27c0c28e2b)\n- CI 全量验证记录：[Run #50510790474](https://github.com/Pilipala9919/MarcoMovie/actions/runs/50510790474)\n\n| 文件 | 大小（字节） | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.7.8-windows-setup.exe` | 73323511 | `2dfd4621e8ee567d9251731f93ef0c545f65795c2a9f68c92c1a2aadb6941510` |\n| `MarcoMovie-0.7.8-windows-x64-setup.exe` | 73323511 | `2dfd4621e8ee567d9251731f93ef0c545f65795c2a9f68c92c1a2aadb6941510` |\n| `MarcoMovie-0.7.8-windows-x64.zip` | 104937489 | `63c51490715e26ab0c14377010716e49b02dbf47bcb223fc5acf5022e1a7f284` |\n| `MarcoMovie-0.7.8-windows-x64-portable.zip` | 104937489 | `63c51490715e26ab0c14377010716e49b02dbf47bcb223fc5acf5022e1a7f284` |\n| `MarcoMovie-windows-v0.7.8-source.zip` | 66745195 | `90de4568cfa6b9f6c364c8e7d16cda69db85c8ba19d68cf6c050e08dbe27b5ac` |\n",
+      "ipas": []
+    },
+    {
+      "tag": "macos-v0.7.5",
+      "name": "Marco Movie macOS 0.7.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-22",
+      "published_at": "2026-12-22T17:21:08Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-22T17:05:00Z -->\n\n# Marco Movie macOS 0.7.5\n\n发布日期：2026-12-19。应用版本 `0.7.5`（构建号 `81`）；Apple Silicon（`arm64`）与 Intel（`x86_64`）通用纯原生桌面应用（`.app` ZIP，最低系统要求 macOS 14.0 Sonoma）。应用不内置任何影视资源。\n\n> **重要升级说明**：本次版本切换至全新在线更新通道（`macos-ota.json` + 官网代理直连），老版本（`≤ 0.7.4`）会收到升级提示但需前往官网通过夸克或百度网盘手动下载覆盖安装（保留全部配置、片源与观看记录）；升级到 `0.7.5` 后，自下个版本起恢复应用内与官网网盘同步直连更新，GitHub Release 延迟 72 小时同步公开。\n\n## 本次更新\n\n- **切换全新双通道 OTA 升级架构**：\n  - 应用内更新通道切换至 `macos-ota.json` 与 `/movie/ota/` 官网代理路线，兼容后续应用内与官网网盘同步发布、仅 GitHub Release 延迟 72 小时公开的发布节奏。\n- **工程与测试加固**：\n  - 对齐 `macos_headless_core_bridge_test` 更新检查链路至 `macos-ota.json`，同步提升全量原生 / Flutter 回归套件稳定性与运行可靠性。\n\n## 包信息与构建记录\n\n- **macOS 桌面应用包**：`MarcoMovie-0.7.5-macos-desktop.zip`（`147091926` B，兼容别名 `MarcoMovie-0.7.5-macos.zip`），SHA-256：`b00d818a736c4669c8141f5ca48cf9d3fed490b4af5e064fa8eee5b4257ea023`。\n- **对应源码包**：`MarcoMovie-macos-v0.7.5-source.zip`（精确体积与 SHA-256 见对应 GitHub Release 发布页）。\n- **构建提交与 CI 记录**：精确构建 `macos/` 提交 [`1c4b7fa9`](https://github.com/Pilipala9919/MarcoMovie/commit/1c4b7fa948c7a0d0e211f23f86564e8ea920a89d)（合并后 `macos/` 零差异）。[Build macOS Desktop (Run #50509966678)](https://github.com/Pilipala9919/MarcoMovie/actions/runs/50509966678)（公开合规守卫、14/14 macOS Runner 回归、全量 1600+ Flutter 单测、Universal `arm64 + x86_64` 与未修改 `.app` `Mpv.framework` / `codesign --verify --deep --strict` / Intel 启动冒烟全部通过，`CFBundleShortVersionString = 0.7.5` / `CFBundleVersion = 81`）。\n- **公证与已知限制**：应用采用 ad-hoc 签名未做 Apple 公证，首次运行如遇系统拦截请右键点击应用选择“打开”或核对官方 `.sha256` 校验和。\n",
+      "ipas": []
+    },
+    {
       "tag": "ios-v0.8.19",
       "name": "Marco Movie iOS / iPadOS 0.8.19",
       "pre": false,
@@ -45168,88 +45209,6 @@
           "created_at": "2026-11-26T13:05:02Z",
           "updated_at": "2026-11-26T13:15:58Z",
           "digest": "sha256:04a3893acc952da3bc9e69a440a24b0524c25bb73992d1744492a8f9eeadcee1",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "ios-v0.7.8",
-      "name": "Marco Movie iOS / iPadOS 0.7.8",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-26",
-      "published_at": "2026-11-26T10:35:05Z",
-      "body": "# Marco Movie iOS / iPadOS 0.7.8\n\n发布日期：2026-11-26。应用版本 `0.7.8`（构建号 `101`），继续提供**双包并行构建与 App 内自动分流更新**：主包基于 Xcode `26.6`（`iphoneos26.5` SDK，支持原生 iOS 26 / 27 Liquid Glass，`MinimumOSVersion = 15.0`），同步产出面向 iOS / iPadOS `14.0+` 设备的独立兼容包（Xcode `16.4` / `iphoneos18.5` SDK，`MinimumOSVersion = 14.0`）。本次为纯 iOS / iPadOS 专项修复，重点解决底部 Dock 长按误选整条与气泡偏移、资源库排版与图标统一性、片库筛选空/裸序号按钮，以及 iPad Pro 2020（iPadOS 15.4）异常发热问题。\n\n## 更新内容\n\n- **修复 iOS 底部 Dock 长按整条被选中且气泡固定靠左**：在 `MarcoNativeLiquidTabCapsuleView` 中为每个 Tab 槽位建立独立 `previewPillView`，触发长按前清理并复位滑块透镜动画，补齐 iOS 16+（`highlightPreviewForItemWithIdentifier` / `dismissalPreviewForItemWithIdentifier`）与 iOS 13–15（`previewForHighlightingMenuWithConfiguration` / `previewForDismissingMenuWithConfiguration`）定向预览代理，并在 `touchesBegan` 重置上下文菜单状态。长按单个按钮（如右侧「设置」）时仅抬起该按钮，并在其正上方就近弹出快捷菜单。\n- **重做「添加资源库」对称网格排版与统一风格图标**：将 4 组资源库调整为左右 `16pt` 对称外边距的等高圆角卡片网格（图标与 2 行标题居中，2 / 3 / 4 列下左右卡片与图标边距严格对称，一屏内排布更紧凑）；重绘全部 13 个资源库图标为统一圆角方圆（squircle）风格，同时赋予 13 套互不重复的配色与专属几何符号（Emby、Jellyfin、Plex、WebDAV、SMB、AList / OpenList、夸克、UC、百度、阿里、当前设备、手动输入、本地配置包）。\n- **修复「片库筛选」异常空白与裸序号按钮**：在 [ios_filter_sheet.dart](../../flutter/lib/ui/ios_filter_sheet.dart)、[adaptive_shell.dart](../../flutter/lib/ui/adaptive_shell.dart) 与原生 `MarcoNativeFilterSheetController` 双端同步过滤空白、零宽/控制字符、纯符号、空 ID、孤立序号及重复「全部」项；将上游片源中紧随分组出现的裸续页序号（如 `热门电影①` 后的 `②`、`③`，或 `好莱坞` 后的 `①`–`⑤`）自动补全前缀为完整标签，确保一级分类聚合与顶部已选摘要显示清晰准确。\n- **优化 iPad Pro 2020（iPadOS 15.4）及旧版 iOS 异常发热（仅 iOS 端）**：\n  - 停止 `AppleAmbientBackground` 在 iOS 120Hz ProMotion 屏幕上的常驻后台呼吸空转（并补充浅色模式、退后台、非当前路由及减弱动态效果自动暂停），海报氛围改用无 `ShaderMask` 且模糊半径上限 `24` 的轻量层；`AuroraBackground` 在 iOS 端限帧至约 30fps 并在热降频时立即停止。\n  - `GlassworkBackdrop` 在 iOS `< 26` 回退路径禁用 54-tap `glasswork.frag` 片元着色器、收紧模糊 `sigma <= 10` 并改用 `TileMode.clamp`；通过 `ProcessInfo.thermalStateDidChangeNotification` 实时桥接系统热状态，设备进入 `.serious` / `.critical` 热压时平滑关闭 `BackdropFilter` 降级为半透明面罩（不重建子组件树）。\n  - 去除 iOS 竖屏播放器背景的双重全屏模糊叠加（改为 `RepaintBoundary` 缓存单层 `sigma = 22` 海报模糊），并在详情页 iOS `< 26` / 热降频 / 滚动模糊期间避免嵌套 `ShaderMask + ",
-      "ipas": [
-        {
-          "name": "MarcoMovie-0.7.8-ios-iphone-ipad-unsigned.ipa",
-          "size": 69100959,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.8/MarcoMovie-0.7.8-ios-iphone-ipad-unsigned.ipa",
-          "id": 795390632,
-          "created_at": "2026-11-26T10:34:13Z",
-          "updated_at": "2026-11-26T10:35:04Z",
-          "digest": "sha256:13417aa1320839aaa8544f5aea6d4e4997efb3efa473c1893388e1c683854a79",
-          "state": "uploaded"
-        },
-        {
-          "name": "MarcoMovie-0.7.8-ios-unsigned.ipa",
-          "size": 69100959,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.8/MarcoMovie-0.7.8-ios-unsigned.ipa",
-          "id": 795390670,
-          "created_at": "2026-11-26T10:34:13Z",
-          "updated_at": "2026-11-26T10:35:03Z",
-          "digest": "sha256:13417aa1320839aaa8544f5aea6d4e4997efb3efa473c1893388e1c683854a79",
-          "state": "uploaded"
-        },
-        {
-          "name": "MarcoMovie-0.7.8-ios14-unsigned.ipa",
-          "size": 69100517,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.8/MarcoMovie-0.7.8-ios14-unsigned.ipa",
-          "id": 795390634,
-          "created_at": "2026-11-26T10:34:13Z",
-          "updated_at": "2026-11-26T10:35:04Z",
-          "digest": "sha256:3c5790b3ef537b9288c8ca43ee1da53883480afe81d13aea7316c5847385abbb",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "ios-v0.7.7",
-      "name": "Marco Movie iOS / iPadOS 0.7.7",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-26",
-      "published_at": "2026-11-26T08:19:03Z",
-      "body": "# Marco Movie iOS / iPadOS 0.7.7\n\n发布日期：2026-11-26。应用版本 `0.7.7`（构建号 `100`），继续提供**双包并行构建与 App 内自动分流更新**：主包基于 Xcode `26.6`（`iphoneos26.5` SDK，支持原生 iOS 26 / 27 Liquid Glass，`MinimumOSVersion = 15.0`），同步产出面向 iOS / iPadOS `14.0+` 设备的独立兼容包（Xcode `16.4` / `iphoneos18.5` SDK，`MinimumOSVersion = 14.0`）。本次重点新增首次启动官方渠道与安全防伪声明及设置页联系反馈入口、个人媒体库与 SMB2 / 个人网盘直连浏览，并针对 iPad 冷启动、全屏系统栏、播放器控件排版、多窗口方向监听迁移、画中画及片尾回看续播完成全面加固。\n\n## 更新内容\n\n- **安装 / 升级后首次启动官方渠道与安全防伪弹窗（iOS / iPadOS）**：安装或覆盖升级后首次启动居中弹出官方渠道防伪声明，展示作者各社媒统一账号名 **`PILIPALA来信`**（小红书、B站、抖音、公众号、视频号，支持一键复制）、Marco 官网 **`marcotv.wlj9919.top`**（支持直接访问与复制）及防伪提醒「下载软件请认准官网地址，以防不明渠道软件添加病毒等不良内容」；确认状态仅保存于本机，写入异常时仍支持一次点击继续进入应用，弹窗退场或关闭时立即失效在途剪贴板写入。\n- **设置页「联系与反馈作者」与「官网交流群」入口（iOS / iPadOS）**：设置页「关于」分组新增作者全平台社媒账号与官网交流群直达入口，明确区分打开浏览器成功、自动复制成功与两者均失败（双失败提供可手动选取的完整地址），绑定发起页面生命周期并对在途操作去重，防止过期外链请求覆盖用户主动复制的作者账号。\n- **个人媒体库与局域网 SMB2 / 个人网盘直连浏览**：新增原生 SMB2 客户端、媒体文件夹浏览器与个人网盘选片页，扩展夸克 / UC / 百度 / 阿里云盘与 WebDAV / Emby 个人资源库浏览及播放接入能力。\n- **iPad 冷启动、全屏系统栏与播放器控件排版修复**：增加启动诊断与恢复保护避免 iPad 冷启动白屏；修复 iPad / iPhone 全屏播放时状态栏与底部 Home Indicator 遮挡，以及播放控制按钮与时间文本重叠问题。\n- **多窗口方向监听宿主迁移、画中画、硬件音量与片尾回看续播加固**：完善同一引擎多窗口/分屏切换及重挂空档期的方向监听自动恢复、退出撤销与网盘授权弹窗宿主隔离（保留双栏独立引擎隔离）；优化原生 `AVPlayer` 画中画（PiP）进入与恢复、硬件音量与蓝牙音频路由、竖屏直播伴侣、片尾回看防误跳下一集及退出重开精确续播。\n- **iOS 液态玻璃交互、筛选、搜索与无障碍体验提升**：新增筛选面板与按压滑动菜单，优化底部 Dock、精选发现与全屏搜索体验，并同步完善 VoiceOver 无障碍与减弱动态效果适配。\n\n## 包信息与构建记录\n\n- **未签名主包（iOS / iPadOS 15.0+，原生 iOS 26 / 27 Liquid Glass SDK）**：`MarcoMovie-0.7.7-ios-iphone-ipad-unsigned.ipa`（`69083281` B，兼容别名 `MarcoMovie-0.7.7-ios-unsigned.ipa`），SHA-256：`948dd717c15c2b645243bdf71eb412e4832814bb171332f8c1f1e14d9c010005`。\n- **未签名兼容包（iOS / iPadOS 14.0+ 通用兼容版）**：`MarcoMovie-0.7.7-ios14-unsigned.ipa`（`69082785` B），SHA-256：`3e4eadc9a6a943dd616f163ecea13cc2e1e686366f847aa34c59df6b9e15ed76`。\n- **对应源码包**：`MarcoMovie-ios-v0.7.7-source.zip`（`21690001` B），SHA-256：`ded924efe9f527ef754b7e1e614e777a2d6cdc604ad7824cdcf2fd6902c24081`。\n- **构建提交与 CI 记录**：`e628c3ab0e66535646ac33c85782661e6908a15d`（已合入 `main`，同步完成 `macos/` 桌面工程独立拆分）。[iOS 15.0+ 主包构",
-      "ipas": [
-        {
-          "name": "MarcoMovie-0.7.7-ios-iphone-ipad-unsigned.ipa",
-          "size": 69083281,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.7/MarcoMovie-0.7.7-ios-iphone-ipad-unsigned.ipa",
-          "id": 794912070,
-          "created_at": "2026-11-26T08:16:07Z",
-          "updated_at": "2026-11-26T08:18:52Z",
-          "digest": "sha256:948dd717c15c2b645243bdf71eb412e4832814bb171332f8c1f1e14d9c010005",
-          "state": "uploaded"
-        },
-        {
-          "name": "MarcoMovie-0.7.7-ios-unsigned.ipa",
-          "size": 69083281,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.7/MarcoMovie-0.7.7-ios-unsigned.ipa",
-          "id": 794912069,
-          "created_at": "2026-11-26T08:16:07Z",
-          "updated_at": "2026-11-26T08:19:02Z",
-          "digest": "sha256:948dd717c15c2b645243bdf71eb412e4832814bb171332f8c1f1e14d9c010005",
-          "state": "uploaded"
-        },
-        {
-          "name": "MarcoMovie-0.7.7-ios14-unsigned.ipa",
-          "size": 69082785,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.7/MarcoMovie-0.7.7-ios14-unsigned.ipa",
-          "id": 794912085,
-          "created_at": "2026-11-26T08:16:08Z",
-          "updated_at": "2026-11-26T08:19:02Z",
-          "digest": "sha256:3e4eadc9a6a943dd616f163ecea13cc2e1e686366f847aa34c59df6b9e15ed76",
           "state": "uploaded"
         }
       ]
@@ -67001,6 +66960,37 @@
   ],
   "margbug01/MyDouyin": [
     {
+      "tag": "v0.3.33",
+      "name": "MyDouyin v0.3.33",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-22",
+      "published_at": "2026-12-22T17:10:03Z",
+      "body": "> [!TIP]\n> **下载 Android（手机 / 平板 / TV `.apk`）或 iOS（侧载 `.ipa`）？**\n> 桌面端与移动端已拆分独立发版，本页仅包含桌面端（macOS / Windows / Linux）与 Linux 伴侣安装包。\n> **[点此直达移动端最新版（`mobile-latest`）下载 APK / IPA](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n>\n> **Looking for Android APKs or iOS IPA?** Mobile builds are published separately on **[`mobile-latest`](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)**.\n\n- **更新更稳：不再依赖自建域名，下载会自动换线路** 检查更新和下载会在 GitHub 与多个国内镜像之间自动切换：连不上、太慢或中途断开时换下一条，并从断点接着下，文件都核对校验值。「设置」里可以自己选「更新线路」，失败时能直接打开下载页或复制镜像链接（#1200 #1317）。**0.3.32 及更早的版本**如果一直更新失败，请到官网下载页选国内线路手动装一次，登录和设置都会保留。\n- **抖音：App 推荐、开播提示与看视频的细节** **App 推荐**：新增抖音 App 自己的推荐流，和网页版推荐分开。**开播提示**：作者正在直播时头像有动态光圈和「直播」标签，点头像进直播间，点名字看主页（#1385）。**作者主页**：从视频进主页会直接停在这个视频并标出来，上下都能接着看（#1390）。**图集**：手动翻到哪张就停在哪张，按暂停再播放或划走再回来才继续自动翻（#1388）。**评论区**：关掉私信或通知会回到原来的评论区，展开的回复和草稿都还在（#1386）。本地视频卡片显示画面缩略图（#1368），关注作者旁显示备注（#1350），私信和直播弹幕能用滚轮往上翻（#1375）。\n- **MyEmby `v0.1.2`：图形字幕、清楚的集数和线路** 直连播放 MKV 时支持内封的 PGS 图形字幕，会按默认字幕语言自动选上（#1355）。集数统一写成「第1季 第1集」，卡片标明电视剧、动漫、纪录片等类型，线路按画质规格命名（#1351 #1352 #1353）。修复部分服务器无法直连播放、从单集卡片打开看不到全部剧集、默认字幕语言不生效的问题（#1356 #1358 #1362 #1363）。\n- **标签页、快捷键与播放** 右键「+」可以选频道在新标签页打开（#1346），「快速打开」快捷键支持所有已启用的插件（#1364），清屏时标签栏不再消失（#1374）。新增启动时静音（#1345）、B 站切换窗口时自动暂停（#1343）、播放时间固定在角落（#1365）、漫画用 Ctrl + 滚轮缩放（#1361）、插件单独设主题（#1326），支持的插件可以在进度条上预览画面（#1279）。Windows 滚轮跟随系统的滚动行数设置（#1359）。\n- **隐私、同步与修复** 无痕模式下看小说不再留下阅读进度，影视「我的」也会隐藏继续观看（#1151）。WebDAV 和伴侣同步会带上全部 YouTube、B 站账号（#758），Docker 伴侣能同步 X 等插件的登录（#1323）。修复小红书在 Windows 上扫码和 Cookie 登录失败（MyXHS `v0.2.11`，#1243）、虎牙登录和弹幕（#1309 #1310）、红果看完的多季剧重新出现（#1315）、番茄小说章节不更新（#1319），以及插件退出登录后又显示已登录。X 帖子详情可以复制链接（#1322）。\n\n---\nmacOS 需要 13 Ventura 及以上（Apple Silicon 选 `arm64.dmg`，Intel 选 `amd64.dmg`；macOS 12 Monterey 及更早版本暂不支持）。\nmacOS 13 Ventura or later is required (Apple Silicon: `arm64.dmg`, Intel: `amd64.dmg`; macOS 12 Monterey and earlier are not supported yet).\n\n国内非 CF 备用直连镜像（无代理时可用）：`https://wget.la/https://github.com",
+      "ipas": []
+    },
+    {
+      "tag": "mobile-v0.4.12",
+      "name": "MyDouyin Mobile v0.4.12",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-22",
+      "published_at": "2026-12-22T17:15:35Z",
+      "body": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.12-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.12-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **安卓更新更稳：连不上 GitHub 也能下** 安卓手机和 TV 检查更新、下载会在 GitHub 与多个国内镜像之间自动切换，太慢或断开就换线路并从断点接着下。设置里可以选「更新线路」，手机失败时能打开下载页，电视会显示下载页二维码（#1200 #1317）；修复小米手机下载后无法安装更新（#1320）。**0.4.11 及更早的版本**请到官网下载页选国内线路覆盖安装一次，登录和设置都会保留。\n- **安卓离线下载重做** 一部剧一张卡，点开看每一集，可以按状态筛选、按时间、占用空间或剧名排序（#1383）。支持多选后一起取消、重试、删除或导出（#1382）。影视和红果的详情页、播放器选集里都能多选下载，已下载的会自动跳过（#1380）；修复备用线路集数不够时下成别的一集。\n- **安卓与 TV：收藏、收听和备份** 不用登录的「本地收藏」来到手机和 TV，影视、直播、短剧、各平台视频和电台都能收藏（#1195）。网络电台新增收听历史和收藏（#1321），B 站可以只听声音（#1357），X 推荐改成双列瀑布流、点开上下滑动（#1344），「继续观看」支持多选删除（#1344）。设置可以导出、导入，和电脑通用；登录会话单独加密导出；WebDAV 支持只同步设置（#758）。抖音可以在 App 内分享给好友。TV 直播新增可开关的弹幕侧栏（#1339），播放时上下键的作用可以自己选（#1316）。知乎信息流和问答详情重新设计（#1318）。\n- **iOS：抖音合集、私信与发现页** 评论面板新增「合集」标签，直接选集并连续播放（#1389）。抖音页可以看私信、回复文字、打开图片和分享的视频，有未读提示（#1386）。从视频进作者主页会定位到正在看的视频（#1390）。分享面板可以直接选抖音好友（#1340），搜索页和发现页腾出了更多空间（#1341 #1342），评论的回复加载更稳定，遇到验证也能在 App 内完成（#1325 #1328）。\n- **推荐、无痕与共同修复** 抖音新增「App 推荐」频道，用的是抖音 App 自己的推荐流，网页版推荐总是重复时可以换着刷（#1373）。无痕模式会隐藏影视和各平台页面里的观看记录，看小说也不再留下进度（#1151）。修复 B 站收藏混入观看历史（#1366）、私信里的视频无法播放（#1324）、番茄小说章节不更新（#1319）、播放进度偶尔倒退，以及多账号同步遗漏（#758）。MyEmby `v0.1.2` 的集数、类型和线路名称更清楚（#1351 #1352 #1353）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.12-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）\n",
+      "ipas": [
+        {
+          "name": "mydouyin-ios-0.4.12-unsigned.ipa",
+          "size": 17582469,
+          "url": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.12/mydouyin-ios-0.4.12-unsigned.ipa",
+          "id": 922883841,
+          "created_at": "2026-12-22T17:15:23Z",
+          "updated_at": "2026-12-22T17:15:30Z",
+          "digest": "sha256:81c9efc8e920f073a4ebf84115f706478ed0fad18a376776b6262d9cfe42b068",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.3.32",
       "name": "MyDouyin v0.3.32",
       "pre": false,
@@ -67394,12 +67384,12 @@
     },
     {
       "tag": "mobile-latest",
-      "name": "MyDouyin Mobile Latest (v0.4.11)",
+      "name": "MyDouyin Mobile Latest (v0.4.12)",
       "pre": false,
       "draft": false,
       "date": "2026-12-16",
       "published_at": "2026-12-16T15:08:39Z",
-      "body": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.11-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.11-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\nRolling mirror of latest MyDouyin Mobile release (`mobile-v0.4.11`).\n\n- **iOS / iPadOS 最低系统版本下探支持 15.0+（含 TrollStore 与 iPadOS 16）及全端冷启动提速** 将 iOS 端与 Go 核心静态库的最低部署目标从 iOS 17.0 全面下探至 **iOS / iPadOS 15.0+**，补齐 `UnfairLock`、动态深浅色特征监听与弹窗高度等系统兼容垫片并消除全部高版本硬符号依赖，解决 iOS 15.6 TrollStore 与 iPadOS 16.1 / 16.5 设备无法安装或打开即 `dyld` 秒退的问题（#1312 #1230 #1099）。消除沉浸模式冷启动闪白屏，并行化核心模式枚举、鉴权读取与本地快照首屏直出，大幅缩短启动与切模式等待；统一红果短剧在刷剧流与推荐网格下的左上角顶栏胶囊名称为「红果」；彻底移除移动端 10 张默认风景占位图，顶部切换面板与 iPad 侧栏将扩展插件独立拆分为与桌面端一致的「插件」四列图标网格。\n- **移动端知乎与 X（Twitter）官方像素级重制、全平台竖屏视频上滑收起舞台与 YouTube 加速** **知乎（MyZhihu `v0.1.3`）**：修正 `feed` 布局误入小说书架与翻页阅读器的问题，按知乎官方移动端重构白底单列问答流与回答详情页（补齐父问题回答总数、可展开问题描述与附图），并同步启用五层问答硬广与带货卖课软广屏蔽。**X（MyTwitter）与深色评论**：按官方移动端复刻推文时间线、四宫格媒体、引用推文与帖子详情回复流，合并转帖/喜欢统计行精简多余横线；修复深色模式下评论区黑底黑字不可读与顶栏重叠。**全平台竖屏长视频与 YouTube**：iOS 与 Android 手机端长视频播放器（B 站、YouTube、竖屏直播等）全面支持在竖屏/高比例画面下向上滑动「简介 / 评论」面板将视频舞台平滑收起至 `16:9` 以展开评论区阅读；修复 YouTube TVHTML5 首页与订阅流缺失频道真实头像的问题并扩大代理连接池提速封面加载。\n- **内置 Emby 四端闭环、微读书/番茄移动端插图修复与跨端高频遗留收口** **Emby（MyEmby `v0.1.0`）**：iOS、Android 手机与 Android TV 同步上线声明式插件设置面板、多音轨/外挂字幕切换与 Emby 自建媒体库直连播放（#1002）。**阅读器与 Android / TV 修复**：修复手机端微信读书（`v0.2.7`）长章节教程书翻页后半程插图被误判为行内小图丢弃的问题，修复番茄小说带图书籍因 `image/heic` 未向安卓 6–10 转码 JPEG 及图文混排剥图导致的无图问题（#1104）；Android TV 番茄阅读推荐页从正文返回不再自动刷走原列表，新增手动刷新按钮及发现/搜索页题材与评分筛选（#1308）；修复 Android 手机端 B 站图文动态点击打不开详情与评论（#1134）及左下角弹幕/横屏胶囊与右下角进度条未跟随叠加层透明度变暗的问题（#1032）。**iOS 细节收口**：补齐红果短剧单击显隐播控与底栏快捷操作（#1304）、聚合直播关注页真实开播/轮播/未开播状态与分组清理（#1111），以及红果多季追剧卡片折叠、观看状态与选集切季（#1110）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/mobile-latest.json`\n",
+      "body": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.12-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.12-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\nRolling mirror of latest MyDouyin Mobile release (`mobile-v0.4.12`).\n\n- **安卓更新更稳：连不上 GitHub 也能下** 安卓手机和 TV 检查更新、下载会在 GitHub 与多个国内镜像之间自动切换，太慢或断开就换线路并从断点接着下。设置里可以选「更新线路」，手机失败时能打开下载页，电视会显示下载页二维码（#1200 #1317）；修复小米手机下载后无法安装更新（#1320）。**0.4.11 及更早的版本**请到官网下载页选国内线路覆盖安装一次，登录和设置都会保留。\n- **安卓离线下载重做** 一部剧一张卡，点开看每一集，可以按状态筛选、按时间、占用空间或剧名排序（#1383）。支持多选后一起取消、重试、删除或导出（#1382）。影视和红果的详情页、播放器选集里都能多选下载，已下载的会自动跳过（#1380）；修复备用线路集数不够时下成别的一集。\n- **安卓与 TV：收藏、收听和备份** 不用登录的「本地收藏」来到手机和 TV，影视、直播、短剧、各平台视频和电台都能收藏（#1195）。网络电台新增收听历史和收藏（#1321），B 站可以只听声音（#1357），X 推荐改成双列瀑布流、点开上下滑动（#1344），「继续观看」支持多选删除（#1344）。设置可以导出、导入，和电脑通用；登录会话单独加密导出；WebDAV 支持只同步设置（#758）。抖音可以在 App 内分享给好友。TV 直播新增可开关的弹幕侧栏（#1339），播放时上下键的作用可以自己选（#1316）。知乎信息流和问答详情重新设计（#1318）。\n- **iOS：抖音合集、私信与发现页** 评论面板新增「合集」标签，直接选集并连续播放（#1389）。抖音页可以看私信、回复文字、打开图片和分享的视频，有未读提示（#1386）。从视频进作者主页会定位到正在看的视频（#1390）。分享面板可以直接选抖音好友（#1340），搜索页和发现页腾出了更多空间（#1341 #1342），评论的回复加载更稳定，遇到验证也能在 App 内完成（#1325 #1328）。\n- **推荐、无痕与共同修复** 抖音新增「App 推荐」频道，用的是抖音 App 自己的推荐流，网页版推荐总是重复时可以换着刷（#1373）。无痕模式会隐藏影视和各平台页面里的观看记录，看小说也不再留下进度（#1151）。修复 B 站收藏混入观看历史（#1366）、私信里的视频无法播放（#1324）、番茄小说章节不更新（#1319）、播放进度偶尔倒退，以及多账号同步遗漏（#758）。MyEmby `v0.1.2` 的集数、类型和线路名称更清楚（#1351 #1352 #1353）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.12-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）\n",
       "ipas": [
         {
           "name": "mydouyin-ios-0.4.1-unsigned.ipa",
@@ -67429,6 +67419,16 @@
           "created_at": "2026-12-21T18:13:31Z",
           "updated_at": "2026-12-21T18:13:37Z",
           "digest": "sha256:bf2466d0bc19a8df348a17bcec7b500a0d9106173898b11e7f641ec1e26c5450",
+          "state": "uploaded"
+        },
+        {
+          "name": "mydouyin-ios-0.4.12-unsigned.ipa",
+          "size": 17582469,
+          "url": "https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-ios-0.4.12-unsigned.ipa",
+          "id": 922886090,
+          "created_at": "2026-12-22T17:15:51Z",
+          "updated_at": "2026-12-22T17:15:57Z",
+          "digest": "sha256:81c9efc8e920f073a4ebf84115f706478ed0fad18a376776b6262d9cfe42b068",
           "state": "uploaded"
         },
         {
@@ -68221,26 +68221,6 @@
       "date": "2026-12-01",
       "published_at": "2026-12-01T03:08:58Z",
       "body": "- MyTV 的安卓源引擎可以一键安装了：在「设置 → MyTV」点「一键安装」，或点片源提示条里的「安装安卓源引擎」，自动下载、校验并装好，自带 Java，不用再自己找安装包或装 Java（macOS 约 110 MB，Windows 约 210 MB）。原来的路径设置收进了「手动配置」。\n- 修复 MyTV 部分片源打不开、提示「播放失败：media: HTTP 403」：电影天堂等站的视频服务器会拒绝没有标明播放器身份的请求，现在会带上 TVBox 播放器的标识。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.2.47",
-      "name": "MyDouyin v0.2.47",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-01",
-      "published_at": "2026-12-01T01:50:01Z",
-      "body": "- 新增 MyTV 模式（感谢 @melody0709 的许愿，#18）：左上角品牌菜单选「MyTV」或按 ⌘7 / Ctrl+7 进入。MyTV 自己不带影片，在「片源管理」里添加片源后就能用：\n  - TVBox 订阅：粘贴订阅链接或整段配置，支持 T4 接口和 CMS（type 0 / 1）站点，可以一次搜遍所有片源，有发现页、收藏和观看历史。alist-tvbox 用户请填后台「系统配置 → T4 接口」里的 `/t4/{token}` 地址，阿里、夸克、115 网盘和插件源都能用；PG 订阅（`/sub/pg`）在电脑上用不了。\n  - 网盘：连接 OpenList（AList）或 WebDAV（群晖、坚果云等），直接浏览、搜索和播放里面的视频，自动加载同名 SRT / ASS 字幕。\n  - 直播：添加 M3U / TXT 直播源。\n  - 播放：原生硬解，支持倍速、跳过片头片尾、外挂和在线字幕、m3u8 插播广告过滤，可以投屏到局域网里的电视（DLNA），也可以交给本机的外部播放器。\n  - 订阅里的安卓 JAR / 脚本站点（type 3）需要另装「安卓源引擎」（Java 17+），在「设置 → MyTV」里安装，普通订阅和网盘用不到。\n  - 填了 TMDB 密钥后，发现页改用 TMDB 片单和高清海报，不填就用豆瓣热门。\n- YouTube 起播更快：鼠标停在视频卡片上会提前准备好播放信息，点开时少等一轮；播放器脚本缓存在本机，重开 App 后的第一个视频也更快。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.2.46",
-      "name": "MyDouyin v0.2.46",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-30",
-      "published_at": "2026-11-30T10:24:27Z",
-      "body": "- 窗口可以缩得更小（感谢 @wjdsg0327，#16）：播视频时把窗口拖小，小到左侧导航和顶栏放不下时自动只留视频，拉大又自动回到原来的布局。自己按 Y 进的网页全屏不受影响；窗口很小时手动退出网页全屏，窗口会恢复到原来的大小。\n- 修复网页全屏时拖不动窗口（感谢 @wjdsg0327，#16）：抖音和红果在网页全屏下按住视频顶部一条就能拖动窗口，和 B 站、人人一样，下方画面照常点一下暂停。\n- 修复直播间里自己发的评论显示两次（#17）。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
       "ipas": []
     }
   ],
