@@ -45,14 +45,14 @@ jobs:
 
     steps:
       - name: 取出仓库
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # main
         with:
           # 需要能 push 回去
           persist-credentials: false
           fetch-depth: 0
 
       - name: 准备 Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        uses: actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d # main
         with:
           python-version: "3.13"
 
