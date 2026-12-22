@@ -7956,6 +7956,27 @@
   ],
   "CyrilPeng/Venera-Next": [
     {
+      "tag": "v1.21.0",
+      "name": "v1.21.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-22",
+      "published_at": "2026-12-22T12:14:47Z",
+      "body": "## v1.21.0\n\n### 修复\n\n- 阅读时网络短暂中断，停在原页也能自动重试加载图片（#301）。\n- 浏览大型本地收藏夹时，后台更新封面不再让列表突然跳回顶部（#296）。\n- 修复切换封面或离开页面后，缩略图加载失败仍可能被误报为应用异常的问题。\n\n### 新增\n\n- 图片加载失败时，可点击单张图片重试，也可用阅读器顶栏的刷新按钮批量重试（#301）。\n- 漫画详情页新增「跨源搜索」，可以用书名在其他漫画源查找作品，也能修改关键词后再搜（#295）。\n- 单源搜索支持跨页多选，可把多页选中的漫画一起加入本地收藏夹。搜索结果和本地收藏都支持区间选择（#163、#283）。\n- WebDAV 漫画归档支持按文件名搜索和拖动滚动条快速定位，切换筛选时保留已勾选的文件（#279、#280）。\n- 漫画源可在自己的设置里提供工具页，展示账号、签到日历或线路测速结果（#222）。\n- 支持漫画源在评论中只遮住剧透文字。点击可逐处揭开，复制时未揭开的内容仍会被遮住（#300）。\n- 应用新增韩语，可跟随系统或在「设置 → 应用 → 语言」切换。官网和 README 也提供韩文版。\n\n### 改进\n\n- 优先加载正在阅读的图片，复用同一站点的连接，减少重复连接的等待。预加载默认 4 张、最多 20 张，可按漫画源或单本漫画调整（#301、#309）。\n- 「漫画源」页可直接管理排序，搜索首页、结果页和聚合搜索都沿用所选顺序（#297）。\n- 「上次阅读」按所在分组显示进度，不再把连载和单行本的章数加在一起（#285）。\n- 网络收藏可点击整行添加或移除漫画（#281）。\n- 从应用打开官网鸣谢名单时，页面跟随应用语言。官网可查看隐私政策和 Windows 代码签名政策。\n- Windows 安装程序和主程序显示一致的完整版本号。\n\n### Windows 安装提示\n\n本版 Windows 安装程序和主程序仍未签名。请从项目官网或 GitHub Releases 下载。\n\n## Windows\n\n[代码签名政策 / Code signing policy](https://cyrilpeng.github.io/Venera-Next/code-signing/)\n",
+      "ipas": [
+        {
+          "name": "VeneraNext-ios-1.21.0+260.ipa",
+          "size": 22276471,
+          "url": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.21.0/VeneraNext-ios-1.21.0%2B260.ipa",
+          "id": 921435810,
+          "created_at": "2026-12-22T12:13:36Z",
+          "updated_at": "2026-12-22T12:13:37Z",
+          "digest": "sha256:d4a51c0d8f45a74828362796a48b0c1a144bcadf04a744d15c8232c2c1805125",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.20.2",
       "name": "v1.20.2",
       "pre": false,
@@ -8560,27 +8581,6 @@
           "created_at": "2026-07-12T02:01:38Z",
           "updated_at": "2026-07-12T02:01:40Z",
           "digest": "sha256:f3e367df2f9cd33d46db0d65f7ab5f2bb38e480aeac080d720e209d5f34b85e1",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v1.11.0-rc.3",
-      "name": "v1.11.0-rc.3",
-      "pre": true,
-      "draft": false,
-      "date": "2026-07-10",
-      "published_at": "2026-07-10T09:22:16Z",
-      "body": "### 修复\n\n- 修复多个 toast 连续出现时位置重叠，导致下方提示被遮挡的问题。\n- 修复部分 CBZ/ZIP 使用非 UTF-8 文件名编码时，本地导入可能抛出 `FormatException: Missing extension byte` 的问题。\n- 修复部分 Windows 压缩得到的 CBZ/ZIP 在原生解压器和 7z 均失败时，导入提示 `Failed to open archive` 的问题。\n- 修复 WebDAV 漫画库读取中文目录或不可变目录列表时，可能显示 `unsupported operation: cannot remove from an unmodifiable list`，以及详情页章节长时间加载的问题。\n\n### 文档\n\n- 扩充 README 使用说明，细化本分支特色、本地漫画导入、CBZ 分发归档、WebDAV 在线漫画库和 WebDAV 数据同步/归档配置区别。\n",
-      "ipas": [
-        {
-          "name": "VeneraNext-ios-1.11.0-rc.3+209.ipa",
-          "size": 15952881,
-          "url": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.11.0-rc.3/VeneraNext-ios-1.11.0-rc.3%2B209.ipa",
-          "id": 472316207,
-          "created_at": "2026-07-10T09:22:17Z",
-          "updated_at": "2026-07-10T09:22:19Z",
-          "digest": "sha256:f8242afdd37e71dc68170772f40b1eed12d30ee35a3af8e898e13241920a7f72",
           "state": "uploaded"
         }
       ]
