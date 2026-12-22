@@ -171,8 +171,8 @@
 
 `com.example.HermesEnabler` · [pookjw/HermesEnabler](https://github.com/pookjw/HermesEnabler)
 
-- 默认 `1.0`（构建 `1`） · iOS 17.0+ · 预发布 · [发行记录](https://github.com/pookjw/HermesEnabler/releases/tag/1.7)
-- 最近匹配的预发布资产标签 `1.7`
+- 默认 `1.0`（构建 `1`） · iOS 17.0+ · 预发布 · [发行记录](https://github.com/pookjw/HermesEnabler/releases/tag/1.7.1)
+- 最近匹配的预发布资产标签 `1.7.1`
 
 [回到本分类](#应用)
 
