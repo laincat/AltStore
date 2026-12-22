@@ -153,7 +153,7 @@
 
 `com.huami.gestultx` · [huami1314/GestaltX](https://github.com/huami1314/GestaltX)
 
-- 默认 `1.2.4`（构建 `12230121`） · iOS 26.0+ · [发行记录](https://github.com/huami1314/GestaltX/releases/tag/v1.2.4)
+- 默认 `1.2.4`（构建 `12230121`） · iOS 26.0+ · [发行记录](https://github.com/huami1314/GestaltX/releases/tag/v1.2.0)
 
 [回到本分类](#应用)
 
