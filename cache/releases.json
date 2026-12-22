@@ -42791,6 +42791,27 @@
   ],
   "kbykb/CupO-X": [
     {
+      "tag": "v1.0.31",
+      "name": "CupO-X v1.0.31",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-22",
+      "published_at": "2026-12-22T20:43:47Z",
+      "body": "## 更新亮点\n\n- **彻底修复苹果 CMS 等直连 `.m3u8` 片源报错与 2–3 秒截断问题**：播放器 `libmpv` 补齐 `load-unsafe-playlists=yes` 与显式 `demuxer-lavf-o`（`allowed_extensions=ALL`、`http_persistent=0`、`seg_max_retry=5`、`max_reload=5` 及标准白名单含 `udp/rtp`），点播与直播全面兼容跨域嵌套播放列表、`.jpg/.png/.webp` 伪装切片及 `#EXT-X-DISCONTINUITY` 广告后切正片；\n- **修复本地 HLS 代理 3 项边界问题**：支持自动剥离 HLS 分片前置 PNG/JPEG/BMP 伪装图片头并修正 `Content-Type`，剥离片头广告时同步递增 `#EXT-X-MEDIA-SEQUENCE` 避免 AES-128 隐式 IV 错位，保留 `data:` 等非 HTTP 内联密钥 URI 不误重写。",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.31-ios-unsigned.ipa",
+          "size": 16890334,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.31/CupO-X-v1.0.31-ios-unsigned.ipa",
+          "id": 923843407,
+          "created_at": "2026-12-22T20:43:39Z",
+          "updated_at": "2026-12-22T20:43:44Z",
+          "digest": "sha256:fcfe53239e52f5fd6431fe857a3778005a448087e1c32175365aa44f6e378efc",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.0.30",
       "name": "CupO-X v1.0.30",
       "pre": false,
