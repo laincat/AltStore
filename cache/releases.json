@@ -13095,6 +13095,27 @@
   ],
   "huami1314/GestaltX": [
     {
+      "tag": "v1.2.4",
+      "name": "GestaltX v1.2.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-22",
+      "published_at": "2026-12-22T17:32:00Z",
+      "body": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.2.4/CHANGELOG_ZH-CN.md)\n\nBuild `12230121`.\n\n### Fixed\n\n- Fixed MobileGestalt token acquisition failing on iOS 27.3.1 after the App Group container path switches to another UUID.\n- Improved LiveContainer handling: safely supports an additional empty App Group on iOS 27.3+ while active and protected containers remain blocked.\n- Removed the ineffective legacy fallback after iOS 27.3+ race failures.\n",
+      "ipas": [
+        {
+          "name": "GestaltX_1.2.4.ipa",
+          "size": 7142403,
+          "url": "https://github.com/huami1314/GestaltX/releases/download/v1.2.4/GestaltX_1.2.4.ipa",
+          "id": 922966503,
+          "created_at": "2026-12-22T17:31:59Z",
+          "updated_at": "2026-12-22T17:32:00Z",
+          "digest": "sha256:2caf0bba9ecd9a8ae87b4b58f1f985398efcf00108b3e419da47bf7068d5128a",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.2.3",
       "name": "GestaltX v1.2.3",
       "pre": false,
@@ -13295,6 +13316,27 @@
     }
   ],
   "twobirdsfly/Hentai-Park": [
+    {
+      "tag": "v0.18.1",
+      "name": "HentaiPark v0.18.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-22",
+      "published_at": "2026-12-22T18:20:19Z",
+      "body": "## 中文\n\n### 新功能\n\n- 安装站点时可按名称或分类筛选，只勾选想安装的站点。站点管理也支持筛选和批量操作。\n- 内置翻译在 Google 翻译限流或连接失败时会将相应文字发给微软翻译。自定义翻译服务不受影响。\n\n### 改进\n\n- 作品详情按组展示同系列和相关推荐，支持调整每行预览图数量。Android 可长按标题查看和复制完整原文。\n- 主页书架更适合横屏浏览。没有封面的小说会显示带书名的书封，音声改用紧凑信息卡。\n- 设置按阅读、播放、收藏与下载等用途分组，常用选项可在设置和对应功能页调整。\n- Android 短视频可从标题和按钮区域上下滑动切换，重试失败条目时保留已加载的视频。\n\n### 修复\n\n- 修复 Android 条漫滚动到章节末尾时可能闪退的问题。\n- 改善 Android 在不支持多配置的 WebView 上加载站点的兼容性，站点会话仍保持隔离。\n- 修复旧版 WebView 中浏览列表和站点测速可能无法正常发起请求的问题。\n\n### 插件更新\n\n- 每日大赛 0.0.14 支持查看详情标签、评论和回复。黑料网 0.0.14、51吃瓜网 0.0.14 改进标签去重与链接识别。\n- Hanime1 0.0.14 适配新版列表、分页、播放列表和清晰度选项。\n- 肉视频 0.0.4、肉视频短剧 0.0.4 适配新版页面，短剧会检查分集编号是否重复或缺失。\n- Pixiv 0.0.16 改善漫画筛选下推荐作品过少的问题。\n- Rule34Video 0.0.13 新增最新和热门分区。\n- myfans.jp 0.0.14 修复请求未带上已有登录状态的问题。\n\n## English\n\n### New\n\n- Filter sites by name or category and choose which ones to install. Site management also supports filters and bulk actions.\n- If Google Translate rate-limits a request or the connection fails, the built-in translator sends the affected text to Microsoft Translator. Custom translation services are unaffected.\n\n### Improvements\n\n- Work details group series entries and recommendations. You can adjust the number of previews per row and long-press a title on Android to view and copy the full original text.\n- Home shelves fit landscape screens better. Novels without cover art show a book jacket with the title, and audio works use compact cards.\n- Settings are grouped by task, including reading, playback, favorites and downloads. Common options are available in settings and where you use them.\n- On Android, swipe over titles and buttons to switch short videos. Retrying a failed video keeps other videos ready to play.\n\n### Fixes\n\n- Fixed a possible crash when scrolling to the end of a comic chapter on Android.\n- Improved site loading on Android WebView versions without multiple profile support while keeping site sessions separate.\n- Fixed requests that could fail to start when browsing lists or testing site speeds in older WebViews.\n\n### Plugin updates\n\n- 每日大赛 0.0",
+      "ipas": [
+        {
+          "name": "HentaiPark-0.18.1-99-ios-arm64-unsigned.ipa",
+          "size": 20988932,
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.18.1/HentaiPark-0.18.1-99-ios-arm64-unsigned.ipa",
+          "id": 923192375,
+          "created_at": "2026-12-22T18:19:28Z",
+          "updated_at": "2026-12-22T18:19:29Z",
+          "digest": "sha256:3f523058d36058c36a3e17c1b565dc99116881f36d7f057a1d3655a1a1e11545",
+          "state": "uploaded"
+        }
+      ]
+    },
     {
       "tag": "v0.18.0",
       "name": "HentaiPark v0.18.0",
@@ -13770,16 +13812,6 @@
       "date": "2026-11-13",
       "published_at": "2026-11-13T01:01:31Z",
       "body": "## 中文\n\n### 修复\n- 修复部分站点退出登录后仍保留登录状态、刷新后重新显示已登录的问题。\n- 修复退出登录依赖原站联网验证，导致网络异常或网页验证时无法正常完成退出的问题。\n- 修复后台浏览器验证过早停止重试，导致次元茶馆等站点登录或内容读取失败的问题。\n\n## English\n\n### Fixes\n- Fixed some sites retaining their login session after signing out and showing the account as signed in again after refreshing.\n- Fixed sign-out depending on an online account check, which could prevent completion during network failures or browser verification.\n- Fixed background browser verification stopping retries too early, causing sign-in or content loading to fail on Cycg and other sites.\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.13.4",
-      "name": "HentaiPark v0.13.4",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-12",
-      "published_at": "2026-11-12T12:00:02Z",
-      "body": "## 中文\n\n### 修复\n- 修复在线游戏及网页播放中空白子框架被误拦截，导致部分短链接验证无法完成的问题。\n- 修复次元茶馆登录后默认游戏列表无法读取的问题，默认展示热门游戏，保留最新列表与分页。\n- 改善浏览器验证交互，避免验证框尚未就绪时的一次输入使后续验证永久停止。\n\n### 插件更新\n- 次元茶馆 0.0.13。\n\n## English\n\n### Fixes\n- Fixed blank subframes being blocked in online games and web playback, preventing some short-link verification flows from completing.\n- Fixed the default game list failing after signing in to Cycg. Browsing now defaults to popular games, with the latest list and pagination retained.\n- Improved browser verification so an input sent before a challenge is ready does not permanently stop further verification attempts.\n\n### Plugin updates\n- Cycg 0.0.13.\n",
       "ipas": []
     }
   ],
@@ -47362,6 +47394,16 @@
     }
   ],
   "hrydgard/ppsspp": [
+    {
+      "tag": "v2.0.2",
+      "name": "v2.0.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-22",
+      "published_at": "2026-12-22T18:07:30Z",
+      "body": "PPSSPP is a cross-platform PSP emulator. See the [release announcement](https://www.ppsspp.org/news/release-2.0/) for what's new, and the [downloads page](https://www.ppsspp.org/download/) for all platforms.\n",
+      "ipas": []
+    },
     {
       "tag": "v2.0.1",
       "name": "v2.0.1",
