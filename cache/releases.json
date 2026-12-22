@@ -13095,22 +13095,22 @@
   ],
   "huami1314/GestaltX": [
     {
-      "tag": "v1.2.1",
-      "name": "GestaltX v1.2.1",
+      "tag": "v1.2.3",
+      "name": "GestaltX v1.2.3",
       "pre": false,
       "draft": false,
       "date": "2026-12-22",
-      "published_at": "2026-12-22T15:46:48Z",
-      "body": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.2.1/CHANGELOG_ZH-CN.md)\n\nBuild `12222343`.\n\n### Added\n\n- Device support extended to iOS 26.0 – 27.4 beta.\n- Sandbox Token (blobswap) support: import external tokens, or use the activation helper to grant and copy transferable tokens for other Bundle IDs.\n\n### Changed\n\n- MobileGestalt token route rebuilt on top of splork (a fork of hotd0g),\n  using an ordinary signed App Group — no private entitlements required.\n\n### Fixed\n\n- Fixed certificate and App Group data loss when GestaltX runs inside LiveContainer. On iOS 27.3 and later protected LiveContainer/App Group containers are refused (use an extra unused App Group or install GestaltX standalone); iOS 27.2 and earlier may use the legacy `Library/Caches`-only route.\n- Made MG cache container-root swaps crash-recoverable and removed the destructive verify-miss container orphaning path.\n\n",
+      "published_at": "2026-12-22T16:22:43Z",
+      "body": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.2.3/CHANGELOG_ZH-CN.md)\n\nBuild `12230022`.\n\n### Fixed\n\n- Fixed several LiveContainer issues.\n",
       "ipas": [
         {
-          "name": "GestaltX_1.2.1.ipa",
-          "size": 7140929,
-          "url": "https://github.com/huami1314/GestaltX/releases/download/v1.2.1/GestaltX_1.2.1.ipa",
-          "id": 922546925,
-          "created_at": "2026-12-22T16:04:58Z",
-          "updated_at": "2026-12-22T16:05:20Z",
-          "digest": "sha256:3eec2ebed21f71fd0260885694c8b4a21364fc775e9a3f1f85137fd99c8fd376",
+          "name": "GestaltX_1.2.3.ipa",
+          "size": 7141652,
+          "url": "https://github.com/huami1314/GestaltX/releases/download/v1.2.3/GestaltX_1.2.3.ipa",
+          "id": 922644040,
+          "created_at": "2026-12-22T16:25:03Z",
+          "updated_at": "2026-12-22T16:25:05Z",
+          "digest": "sha256:620b65c0e5a2ab560d8c5530423444620e3bbeb05090b1dd9df895ec11bb4851",
           "state": "uploaded"
         }
       ]
@@ -13125,13 +13125,13 @@
       "body": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.2.0/CHANGELOG_ZH-CN.md)\n\nBuild `12222100`.\n\n### Added\n\n- Device support extended to iOS 26.0 – 27.4 beta.\n- Sandbox Token (blobswap) support: import external tokens, or use the activation helper to grant and copy transferable tokens for other Bundle IDs.\n\n### Changed\n\n- MobileGestalt token route rebuilt on top of splork (a fork of hotd0g),\n  using an ordinary signed App Group — no private entitlements required.\n",
       "ipas": [
         {
-          "name": "GestaltX_1.2.0.ipa",
-          "size": 7135513,
-          "url": "https://github.com/huami1314/GestaltX/releases/download/v1.2.0/GestaltX_1.2.0.ipa",
-          "id": 922601023,
-          "created_at": "2026-12-22T16:16:06Z",
-          "updated_at": "2026-12-22T16:16:07Z",
-          "digest": "sha256:0ead1786464229a8e629a16d4eec7cbb606a9b5b111f4017a277cbdcbdcf1863",
+          "name": "GestaltX_1.2.3.ipa",
+          "size": 7140803,
+          "url": "https://github.com/huami1314/GestaltX/releases/download/v1.2.0/GestaltX_1.2.3.ipa",
+          "id": 922636426,
+          "created_at": "2026-12-22T16:23:24Z",
+          "updated_at": "2026-12-22T16:23:26Z",
+          "digest": "sha256:5a7b4a9cd7701b98a5a79bda2d305e4fcf150cd09c5ab3f033a34ab6a052780a",
           "state": "uploaded"
         }
       ]
