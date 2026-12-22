@@ -41844,41 +41844,41 @@
   "Provenance-Emu/Provenance": [
     {
       "tag": "alpha",
-      "name": "Provenance Alpha (d02ea3d)",
+      "name": "Provenance Alpha (cbcdb13)",
       "pre": true,
       "draft": false,
-      "date": "2026-12-21",
-      "published_at": "2026-12-21T11:07:12Z",
-      "body": "## Alpha Build `d02ea3d`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`d02ea3d`](https://github.com/Provenance-Emu/Provenance/commit/d02ea3dbc3678271d5a03eacadfad669e2e4d4b3) |\n| **Built** | 2026-12-21 11:05 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/50769463114) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\n756466e9b chore(changelog): absorb 1 fragment(s)\n```\n\n### Merged PRs\n- #4096: chore(changelog): absorb 1 pending fragment(s)\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid developer account or want the extensions.\n\n> This release is automatically updated on every successful develop push.\n\n<details><summary><b>Embedded cores</b> (per-IPA sizes)</summary>\n\n\nCores found inside each built IPA, with their installed size. A core that failed to build usually still ships a framework, so a size far below its siblings is the signal to ",
+      "date": "2026-12-22",
+      "published_at": "2026-12-22T09:08:17Z",
+      "body": "## Alpha Build `cbcdb13`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`cbcdb13`](https://github.com/Provenance-Emu/Provenance/commit/cbcdb13e98a313c58636977517edcfdff689933f) |\n| **Built** | 2026-12-22 09:07 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/51009550371) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\ncbcdb13e9 [Agent] Fix controller-only skin alignment and DS stylus input (#4109)\n6d207d4e9 feat: fix DSP resampling and add live AUv3 effects, mixer output and spatial audio (#4110)\n57389ea7b [Agent] Fix Catalyst crash when displaying wheel pickers (#4107)\n014084b12 Share agent task rules and make the SwiftLint hook portable (#4108)\n8e7de24bb [Agent] Bundle patched Mupen64Plus-Next for iOS and tvOS (#4105)\nc095e8032 fix: use the MacDesktopKit menu bar width cap (#4106)\nddc51f709 fix: keep thin core serialization out of game startup (#4103)\n3a5d8fb97 fix: defer Realm sync when a background grant times out (#4102)\n30ed4eb29 feat(input): Wii Remote tilt from the phone, automatic for tilt games\nbbd474487 build(deps): align mtgto/unrar.swift to 0.6.0 (#4101)\n7c53f89b3 test(PVUI): distinguish iCube CPU warnings from fatal crashes (#4100)\n3dba7bf31 test: add regression test dropping paired-single Dolphin CPU reports (ICUBE-12K) (#4099)\ncbfe8e177 test(pvui): add regression test for Dolphin CachedInterpreterIR CPU exception (ICUBE-16Z) (#4098)\n5013b43e1 test(PVUI): assert dropping Core Animation MetricKit CPU exception (ICUBE-171) (#4097)\n0eba275c8 test: cover artwork retry budget reservation and rollback (#4095)\n9c2b3b2eb feat: use original artwork and selectable icon styles in the Mac menu bar (#4092)\n```\n\n### Merged PRs\n- #4092: feat: use original artwork and selectable icon styles in the Mac menu bar\n- #4095: test: cover art",
       "ipas": [
         {
           "name": "Provenance-iOS-NoExtensions.ipa",
-          "size": 826952675,
+          "size": 827131559,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "id": 915424950,
-          "created_at": "2026-12-21T11:06:05Z",
-          "updated_at": "2026-12-21T11:07:11Z",
-          "digest": "sha256:1e632400ef5fa1216d3df36955ec9628cab2b7b1711687d8e68766e4d4acaf49",
+          "id": 920627500,
+          "created_at": "2026-12-22T09:07:20Z",
+          "updated_at": "2026-12-22T09:08:10Z",
+          "digest": "sha256:983f3b4aca1d31b59072665470c2a0beb7e1477adf9d4b4d2538cde409ec15bf",
           "state": "uploaded"
         },
         {
           "name": "Provenance-iOS.ipa",
-          "size": 1239034049,
+          "size": 1239225861,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS.ipa",
-          "id": 915424952,
-          "created_at": "2026-12-21T11:06:05Z",
-          "updated_at": "2026-12-21T11:06:39Z",
-          "digest": "sha256:505f317950a85f57826b97e23abe6c5ba74f88215756cbb635f4e5a1097e9984",
+          "id": 920627495,
+          "created_at": "2026-12-22T09:07:20Z",
+          "updated_at": "2026-12-22T09:08:16Z",
+          "digest": "sha256:9b4ec0e3bfb379f33a8e72f5cf21bf6cd3442fdb33326d98d01b06fd906675c9",
           "state": "uploaded"
         },
         {
           "name": "Provenance-tvOS.ipa",
-          "size": 754098830,
+          "size": 754112591,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-tvOS.ipa",
-          "id": 915424958,
-          "created_at": "2026-12-21T11:06:05Z",
-          "updated_at": "2026-12-21T11:06:39Z",
-          "digest": "sha256:c2b8f63080958c485fb885bd4f8c0929ca27dca2009e20e54b69c55447cb45e3",
+          "id": 920627498,
+          "created_at": "2026-12-22T09:07:20Z",
+          "updated_at": "2026-12-22T09:07:57Z",
+          "digest": "sha256:b22a0b8fe44dd9dada91bd0d360f196a77dc01d4929e04ada76c95cb6320c24f",
           "state": "uploaded"
         }
       ]

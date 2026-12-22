@@ -181,7 +181,7 @@
 
 `org.provenance-emu.provenance.alpha` · [Provenance-Emu/Provenance](https://github.com/Provenance-Emu/Provenance)
 
-- 默认 `3.4.0`（构建 `11745`） · iOS 17.0+ · 预发布 · [发行记录](https://github.com/Provenance-Emu/Provenance/releases/tag/alpha)
+- 默认 `3.4.0`（构建 `11761`） · iOS 17.0+ · 预发布 · [发行记录](https://github.com/Provenance-Emu/Provenance/releases/tag/alpha)
 - 最近匹配的预发布资产标签 `alpha`
 
 [回到本分类](#应用)
