@@ -63733,6 +63733,37 @@
   ],
   "minh-ton/reynard-browser": [
     {
+      "tag": "0.26.0",
+      "name": "0.26.0 beta",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-23",
+      "published_at": "2026-12-23T00:21:01Z",
+      "body": "## Changes\r\n\r\n**Full Changelog**: https://github.com/minh-ton/reynard-browser/compare/0.25.0...0.26.0\r\n\r\n### New Features\r\n- You can now share any text to the browser from the share sheet, which opens it as a link or a search in a new tab.\r\n\r\n### Bug Fixes & Improvements\r\n- Significantly improved JIT performance on TXM-capable devices on iOS 26+ (by @maksym-chubatyuk).\r\n- The tab overview, tab bar, toolbar, and Homepage are now faster and smoother, with improved animations.\r\n- Swiping between pages and pulling to refresh are now easier.\r\n- Fixed an issue where pressing Enter or Backspace on a physical keyboard would sometimes register twice on some text editors.\r\n- Fixed an issue where saved passwords would sometimes not show up in autofill suggestions for email fields on login forms.\r\n- Fixed an issue where webpages would not fill the window when moved to a screen with a different scale (by @hcbarry).\r\n\r\n### Engine\r\nUpdated Gecko to [162.0.2](https://github.com/mozilla-firefox/firefox/commit/FIREFOX_162_0_2_RELEASE) (released Dec 21, 2026).",
+      "ipas": [
+        {
+          "name": "Reynard-Jailbroken.ipa",
+          "size": 111399222,
+          "url": "https://github.com/minh-ton/reynard-browser/releases/download/0.26.0/Reynard-Jailbroken.ipa",
+          "id": 923741326,
+          "created_at": "2026-12-22T20:21:18Z",
+          "updated_at": "2026-12-22T20:21:25Z",
+          "digest": "sha256:bcbf353344f60096579cb3bb21f41402910cecb25bcf9f09310b2bc1879c108b",
+          "state": "uploaded"
+        },
+        {
+          "name": "Reynard.ipa",
+          "size": 111340787,
+          "url": "https://github.com/minh-ton/reynard-browser/releases/download/0.26.0/Reynard.ipa",
+          "id": 923741316,
+          "created_at": "2026-12-22T20:21:18Z",
+          "updated_at": "2026-12-22T20:21:26Z",
+          "digest": "sha256:4c6ee2771c5e9d938fdd16da7588bf32a828578133b21b8cf91c1a7ad89e67ab",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "0.25.1",
       "name": "0.25.1 beta",
       "pre": false,

@@ -312,7 +312,7 @@
 
 `com.minh-ton.Reynard` · [minh-ton/reynard-browser](https://github.com/minh-ton/reynard-browser)
 
-- 默认 `0.25.1`（构建 `b23e5be`） · iOS 13.0+ · [发行记录](https://github.com/minh-ton/reynard-browser/releases/tag/0.25.1)
+- 默认 `0.26.0`（构建 `a61e151`） · iOS 13.0+ · [发行记录](https://github.com/minh-ton/reynard-browser/releases/tag/0.26.0)
 - 最近匹配的预发布资产标签 `0.0.1-a1`
 
 [回到本分类](#应用)
