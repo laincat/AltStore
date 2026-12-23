@@ -42023,41 +42023,41 @@
   "Provenance-Emu/Provenance": [
     {
       "tag": "alpha",
-      "name": "Provenance Alpha (d70a212)",
+      "name": "Provenance Alpha (5c8074e)",
       "pre": true,
       "draft": false,
       "date": "2026-12-23",
-      "published_at": "2026-12-23T08:17:59Z",
-      "body": "## Alpha Build `d70a212`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`d70a212`](https://github.com/Provenance-Emu/Provenance/commit/d70a2121f151aee0f91b97b080b0eabfedd2e1d0) |\n| **Built** | 2026-12-23 08:15 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/51273466632) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\nd70a2121f build(dolphin): advance iCube to develop at b225728f02 (#4121)\n69854db27 [Agent] feat(input): controller navigation for the iOS library, sheets and Settings (#4118)\nd608be6a4 feat: edit built-in audio effects and presets live, including Dolphin (#4120)\naa9afc707 fix(input): open the pause menu from all four shoulders on a pad with only a Menu button (#4119)\n40d8aa97b fix(PVShaders): cache shader look classifications on catalog entries (#4117)\ncf1e16e4a [Agent] build(deps): update shared packages (#4112)\n67343630d fix: use lookup and remote library binaries rebuilt for PVSystems 1.0.5 (#4113)\n83ce3a7c1 [Agent] fix: keep Nearby Library dismissals temporary and adopt ContinuityKit 2.0.2 (#4111)\nd96cf5ae7 test: guard SkinKit controller-only viewport placement (#4116)\n9e3206389 fix: import CoreAudio for Catalyst DSP buffer access (#4114)\n```\n\n### Merged PRs\n- #4111: [Agent] fix: keep Nearby Library dismissals temporary and adopt ContinuityKit 2.0.2\n- #4112: [Agent] build(deps): update shared packages\n- #4113: fix: use lookup and remote library binaries rebuilt for PVSystems 1.0.5\n- #4114: fix: import CoreAudio for Catalyst DSP buffer access\n- #4116: [Agent] Adopt SkinKit 0.17.5 and test controller-only viewport placement\n- #4117: fix(PVShaders): cache shader look classifications on catalog entries\n- #4118: [Agent] feat(input): controller navigation for the iOS library, sheets and Settings\n- #4119: fix(input): open ",
+      "published_at": "2026-12-23T09:14:32Z",
+      "body": "## Alpha Build `5c8074e`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`5c8074e`](https://github.com/Provenance-Emu/Provenance/commit/5c8074e9d6b3a256c2834c45ce03f91cc8134fdc) |\n| **Built** | 2026-12-23 09:13 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/51288338844) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\n5c8074e9d fix: keep iFly in the shared sideload feeds (#4125)\n```\n\n### Merged PRs\n- #4125: fix: keep iFly in the shared sideload feeds\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid developer account or want the extensions.\n\n> This release is automatically updated on every successful develop push.\n\n<details><summary><b>Embedded cores</b> (per-IPA sizes)</summary>\n\n\nCores found inside each built IPA, with their installed size. A core that failed to build usually still ships a framework, so a size far below its siblings is the ",
       "ipas": [
         {
           "name": "Provenance-iOS-NoExtensions.ipa",
-          "size": 827380937,
+          "size": 827364817,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "id": 926706240,
-          "created_at": "2026-12-23T08:15:28Z",
-          "updated_at": "2026-12-23T08:16:12Z",
-          "digest": "sha256:3e22603260f109e18baacab41ba48d6235e3b245ad5dddf518954f0fbaae0de3",
+          "id": 926970302,
+          "created_at": "2026-12-23T09:13:09Z",
+          "updated_at": "2026-12-23T09:13:34Z",
+          "digest": "sha256:6d48b76d08f78fefd25098508918c22ce97f1643c2795af27d37848794b7c905",
           "state": "uploaded"
         },
         {
           "name": "Provenance-iOS.ipa",
-          "size": 1239477178,
+          "size": 1239461056,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS.ipa",
-          "id": 926706233,
-          "created_at": "2026-12-23T08:15:28Z",
-          "updated_at": "2026-12-23T08:17:58Z",
-          "digest": "sha256:71bfd9531f2384b4a78419d40e97de431c06f247dd387ea9df38f0f24bdd4ac4",
+          "id": 926970300,
+          "created_at": "2026-12-23T09:13:09Z",
+          "updated_at": "2026-12-23T09:14:31Z",
+          "digest": "sha256:59f4a2d1eb8f06966194eb6b3d9928b9c9aa96650a75a0b5f823ee8d5484c521",
           "state": "uploaded"
         },
         {
           "name": "Provenance-tvOS.ipa",
-          "size": 754297362,
+          "size": 754297443,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-tvOS.ipa",
-          "id": 926706226,
-          "created_at": "2026-12-23T08:15:28Z",
-          "updated_at": "2026-12-23T08:17:22Z",
-          "digest": "sha256:4da14dda7b4c909eb51fb51f7a4c0b9c167aeb50a02eac356ab39b3c0196813e",
+          "id": 926970301,
+          "created_at": "2026-12-23T09:13:09Z",
+          "updated_at": "2026-12-23T09:13:34Z",
+          "digest": "sha256:60c4ab58b4b1c9ac0cf48a34de9df914b4a33be1ac753711a545842ce5cfb447",
           "state": "uploaded"
         }
       ]
@@ -67211,6 +67211,16 @@
   ],
   "margbug01/MyDouyin": [
     {
+      "tag": "v0.3.34",
+      "name": "MyDouyin v0.3.34",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-23",
+      "published_at": "2026-12-23T09:12:47Z",
+      "body": "> [!TIP]\n> **下载 Android（手机 / 平板 / TV `.apk`）或 iOS（侧载 `.ipa`）？**\n> 桌面端与移动端已拆分独立发版，本页仅包含桌面端（macOS / Windows / Linux）与 Linux 伴侣安装包。\n> **[点此直达移动端最新版（`mobile-latest`）下载 APK / IPA](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n>\n> **Looking for Android APKs or iOS IPA?** Mobile builds are published separately on **[`mobile-latest`](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)**.\n\n- **红果短剧：切集更快，外部播放更稳** Windows 自动播下一集时会提前准备好，切换时几乎没有停顿，高倍速也一样（#1381 #1196）。用 PotPlayer 打开时先播当前这一集，并从看到的位置接着放（#1401）。\n- **Windows 声音更清楚** 正常速度播放时不再为了对齐画面而切碎鼓点，视频中途切换声音格式也不会变快变尖（#1085，感谢 @smysle）。MKV 里的 PCM 无损音轨可以直接播放，放不了的格式会说明原因并给出外部播放器按钮（#1354，感谢 @smysle）。修复部分抖音直播间在 Windows 上放不出来。\n- **Docker / NAS 伴侣：加密影视源能用了** 修复 Linux 和 Docker 伴侣上几乎所有带壳站点都加载失败的问题（#1413 #1058）。更新伴侣后启动引擎，它会在后台自动下载约 15 MB 的组件，需要能联网，过几分钟再打开片库就好。报错里也会直接写出原因。「点我切源」一类条目可以正常打开，搜索结果会标出来自哪个源（#1411）。\n- **收藏夹、下载全集与书架分组** 「本地收藏」可以自建收藏夹，把抖音、B 站、小红书等平台的作品放在一起，还能按视频或图文筛选（#1367）。插件的选集面板新增「下载全集」，能看进度、能取消、自动跳过已下载的（#1414）。番茄书架会显示你在番茄 App 里建的分组，点一下就只看那一组（#1416）。\n- **B 站评论、漫画与快捷键** B 站评论可以发图片和 GIF，列表里的 GIF 也会动（#1395）。漫画新增全屏，单页和双页可以双击放大看小字（#1415）。按 `\\` 在 1 倍速和刚才的倍速之间切换（#1406）。\n- **窗口与其他修复** 窗口缩到最小后，拖左边或上边不再跟着鼠标跑（#1417）。Windows 按 Alt 快捷键不再响提示音（#1404）。修复 Linux 上关闭网页登录窗口时卡死（#1391）。知乎正文里的公式图片不再是一块灰色，各平台正文图片加载失败时会自动重试，也可以点一下重试。按住加速键时自动播到下一集，人人、影视和 YouTube 也会保持加速。更新下载换线路时更稳（#1393，感谢 @lvhaojie456）。复制的诊断信息会带上上次退出的过程，方便排查退出时的报错（#959）。\n\n---\nmacOS 需要 13 Ventura 及以上（Apple Silicon 选 `arm64.dmg`，Intel 选 `amd64.dmg`；macOS 12 Monterey 及更早版本暂不支持）。\nmacOS 13 Ventura or later is required (Apple Silicon: `arm64.dmg`, Intel: `amd64.dmg`; macOS 12 Monterey and earlier are not supported yet).\n\n国内非 CF 备用直连镜像（无代理时可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/latest/download/`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 亦支持一键切换线路）\n\n喜欢 MyDouyin 的话，可以在 [爱发电](https://afdian.com/a/margbug01) 支持开发。Like MyDouyin? Sponsor it on [Afdian](https://afdian.com/a/margbug0",
+      "ipas": []
+    },
+    {
       "tag": "v0.3.33",
       "name": "MyDouyin v0.3.33",
       "pre": false,
@@ -68462,16 +68472,6 @@
       "date": "2026-12-01",
       "published_at": "2026-12-01T03:38:17Z",
       "body": "- MyTV 海报可以长按搜索了（感谢 @melody0709，#18）：在海报上按住鼠标半秒，或者右键，就会在所有片源里搜索这部片，和安卓 TVBox 一样。片单导航这类只有海报的站点，找片更方便。\n- MyTV 外部播放器可以自己选程序了（感谢 @melody0709，#18）：在「设置 → MyTV → 外部播放器」点「选择程序」，选中便携版 mpv 等装在别处的播放器，「外部播放」就会用它打开。Windows 上也能自动找到 scoop、chocolatey 装的 mpv 和 mpv.net。\n- MyTV 可以用 PG 订阅了（#18）：装好安卓源引擎后，PG 订阅里的安卓站点能正常加载和搜索。之前引擎内存上限太低，PG 的爬虫包一加载就失败。\n- 修复订阅没有问题时，片源页顶部也出现「有 0 个安卓站点暂时用不了」的提示。\n- 红果短剧在 Windows 上报「缺少解码器（0xc00d5212）」时，播放器里多了「一键安装」：直接从微软服务器下载官方免费的 HEVC 视频扩展并装好，几秒钟后自动接着播。不经过微软商店，关了 Windows 更新或商店用不了的电脑也能装，不用再去网上找安装包。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.2.48",
-      "name": "MyDouyin v0.2.48",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-01",
-      "published_at": "2026-12-01T03:08:58Z",
-      "body": "- MyTV 的安卓源引擎可以一键安装了：在「设置 → MyTV」点「一键安装」，或点片源提示条里的「安装安卓源引擎」，自动下载、校验并装好，自带 Java，不用再自己找安装包或装 Java（macOS 约 110 MB，Windows 约 210 MB）。原来的路径设置收进了「手动配置」。\n- 修复 MyTV 部分片源打不开、提示「播放失败：media: HTTP 403」：电影天堂等站的视频服务器会拒绝没有标明播放器身份的请求，现在会带上 TVBox 播放器的标识。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
       "ipas": []
     }
   ],
