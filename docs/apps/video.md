@@ -61,7 +61,7 @@
 
 `com.local.STV` · [my-name-is-alan/iDuanJu](https://github.com/my-name-is-alan/iDuanJu)
 
-- 默认 `1.0.37`（构建 `38`） · iOS 16.0+ · [发行记录](https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.37-release)
+- 默认 `1.0.38`（构建 `39`） · iOS 16.0+ · [发行记录](https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.38-release)
 
 [回到本分类](#应用)
 
