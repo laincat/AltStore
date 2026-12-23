@@ -117,7 +117,7 @@
 
 `com.jbdotparty.Erosion` · [Kianuni/Erosion-CN](https://github.com/Kianuni/Erosion-CN)
 
-- 默认 `1.0.11`（构建 `36`） · iOS 26.0+ · [发行记录](https://github.com/Kianuni/Erosion-CN/releases/tag/v1.0.11)
+- 默认 `1.0.12`（构建 `37`） · iOS 26.0+ · [发行记录](https://github.com/Kianuni/Erosion-CN/releases/tag/v1.0.12)
 
 [回到本分类](#应用)
 

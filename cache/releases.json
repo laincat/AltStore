@@ -43677,6 +43677,47 @@
   ],
   "Pilipala9919/MarcoMovie": [
     {
+      "tag": "ios-v0.8.20",
+      "name": "Marco Movie iOS / iPadOS 0.8.20",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-23",
+      "published_at": "2026-12-23T05:21:14Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-23T05:10:00Z -->\n\n# Marco Movie iOS / iPadOS 0.8.20（构建号 127）\n\n发布日期：2026-12-20。\n\n## 主要新增与优化\n\n- **首页与资源库横版 16:9 卡片原生横版剧照 / 剧集背景图拉取优化**：\n  - 针对首页「继续观看」历史卡片、「光影风向标」横版卡片、iPad Bento 精选卡片以及「我的」页最近观看横版缩略卡，建立独立的横版 16:9 艺术图解析与独立缓存链路，优先拉取真实横版背景图（TMDB / 豆瓣横版剧照 / 站源横版图与手动刮削背景图），不再直接将竖版海报裁切显示。\n  - 修复协议相对地址（`//...`）被误判为本地路径的问题，并补齐并发加载代际防串图保护、缓存失效回调排空及隐私空间严格隔离。\n- **修复播放器开启右上角常驻进度与时间显示时的偶发卡顿**：\n  - 将播放器右上角常驻时钟与进度浮层（`alwaysClockSurface`）从动态 Auto Layout 栈式重排改为纯手工 frame 布局，并缓存等宽字体、总时长属性串与分钟级文本，消除每秒 1Hz 播放心跳触发整页 `viewDidLayoutSubviews()` 重排导致的偶发掉帧。\n  - 同步优化 HUD 显隐过渡时的时钟几何快照与右上角 ClearLogo 避让联动，避免淡入拉伸或重叠。\n- **修复「网盘配置」页点击打开「统一配置中心」卡死问题**：\n  - 将统一配置中心 11 张网盘卡片的折叠详情区（含 `UITextView` 与二维码面板）改为按需懒加载，默认打开页零同步创建 TextKit 2 输入控件，彻底消除 push 瞬间主线程卡顿与 Auto Layout 约束冲突。\n  - 将站源配置中心沙盒文件扫描、JSON 凭证注入审计全部下沉至后台并发线程，并新增批量上下文复用、深层 JSON 递归深度与文件体积上限保护以及快速双击防护；同时保留手动校验失败时已粘贴/输入的未保存草稿。\n\n## 下载\n\n- iOS 15.0 及以上（含 iPhone Duo / iPad）选择 `MarcoMovie-0.8.20-ios-iphone-ipad-unsigned.ipa`。\n- iOS 14 选择 `MarcoMovie-0.8.20-ios14-unsigned.ipa`。\n\n## 验证范围\n\n- CI 构建提交：[`38451004`](https://github.com/Pilipala9919/MarcoMovie/commit/38451004f9fe1911a0deb227a4eb87b4c9e28109)\n- CI 全量验证记录：[Run #50581541538](https://github.com/Pilipala9919/MarcoMovie/actions/runs/50581541538)（4/4 全部通过：离线护栏与 50 项 iOS Python 回归测试、iPhone/iPad 横竖屏模拟器实测与全套 `MarcoIOSCore` Swift 单测、Xcode 27 主包与 Duo 姿态旋转测试、Xcode 16 iOS 14.0+ 兼容包构建验包）\n\n## 安装包 SHA-256\n\n| 文件 | 大小 / 说明 | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.8.20-ios-iphone-ipad-unsigned.ipa` | 66187006（iOS 15.0+ 主包，推荐） | `35dc44af2285f1064ea4013bbf05ae806a35d54c26fb0e467f29af42de448da5` |\n| `MarcoMovie-0.8.20-ios-unsigned.ipa` | 66187006（iOS 15.0+ 主包，同字节兼容文件名） | `35dc44af2285f1064ea4013bbf05ae806a35d54c26fb0e467f29af42de448da5` |\n| `MarcoMovie-0.8.20-ios14-unsigned.ipa` | 68722285（iOS 14.0+ 兼容包） | `9dff922f6e1b78539c9082bb0fa5d63d57b723846ab07ae782e89ba3ca63b426` |\n| `MarcoMovie-ios-v0.8.20-sourc",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.8.20-ios-iphone-ipad-unsigned.ipa",
+          "size": 66187006,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.20/MarcoMovie-0.8.20-ios-iphone-ipad-unsigned.ipa",
+          "id": 909144680,
+          "created_at": "2026-12-20T05:09:39Z",
+          "updated_at": "2026-12-20T05:09:43Z",
+          "digest": "sha256:35dc44af2285f1064ea4013bbf05ae806a35d54c26fb0e467f29af42de448da5",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.8.20-ios-unsigned.ipa",
+          "size": 66187006,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.20/MarcoMovie-0.8.20-ios-unsigned.ipa",
+          "id": 909144675,
+          "created_at": "2026-12-20T05:09:39Z",
+          "updated_at": "2026-12-20T05:09:42Z",
+          "digest": "sha256:35dc44af2285f1064ea4013bbf05ae806a35d54c26fb0e467f29af42de448da5",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.8.20-ios14-unsigned.ipa",
+          "size": 68722285,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.20/MarcoMovie-0.8.20-ios14-unsigned.ipa",
+          "id": 909144676,
+          "created_at": "2026-12-20T05:09:39Z",
+          "updated_at": "2026-12-20T05:09:43Z",
+          "digest": "sha256:9dff922f6e1b78539c9082bb0fa5d63d57b723846ab07ae782e89ba3ca63b426",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "android-tv-v0.7.26",
       "name": "Marco Movie Android TV 0.7.26",
       "pre": false,
@@ -45245,16 +45286,6 @@
       "published_at": "2026-11-27T16:47:25Z",
       "body": "# Marco Movie Android 手机 / 平板 0.7.3\n\n发布日期：2026-11-28。应用版本 `0.7.3`（版本代码 `103`）；最低 Android 6 / API 23，完整提供 `armeabi-v7a` + 16 KB 页面对齐 `arm64-v8a` 双架构原生库。本次为 Android 手机 / 平板端综合功能升级与 17 轮独立复审稳定性加固版本。\n\n## 本次更新\n\n- **三端统一 `MMAILAB1` Ed25519 离线口令门禁「AI 观影实验室」**：\n  - 与 Windows / iOS 完全对齐同一套 RFC 8032 Ed25519 离线口令载荷规范（支持多平台组合、`shared`、`exp_oauth`、`min_vc` 与过期自动重锁）；未解锁时在设置页收敛隐藏明细能力并全链路拦截未授权推理请求，隐私空间硬性阻断。\n  - 支持自备 API Key（BYOK）与实验性 PKCE OAuth 双鉴权，同步配套离线 HTML 发码器（加密密钥库持久化与双库校验）。\n- **默认网盘优先级排序、个人媒体库、4K 拖动与四向可定制 Dock**：\n  - 新增可视化默认网盘优先级排序面板并自动作用于详情页默认播放线路；补齐个人网盘/媒体文件夹浏览、4K 拖动响应、Android 16 Media3 ABR 轨解析与自动弹幕同步开关一致性。\n  - 平板与折叠屏新增顶部 / 底部 / 左侧 / 右侧四向可定制悬浮 Dock，优化搜索、直播分栏与播放 HUD 交互。\n- **跨站精准续播、多端同步与 Windows 稳定标识互通**：\n  - 升级 `HistoryResumeMatcher` 优先核验集名/线路名/片名中的季集身份再应用同盘偏好；同站原盘消失（剧集与单集电影）或候选无法辨季时不再误换盘或串季，等待用户明确选择。\n  - 对齐 Dart / Java 路径与查询参数归一化规则（含空格、字面加号、编码路径与同名文件），实现正式 Windows `0.7.3+` ↔ Android 双向续播完整保留 `episodeMediaId` 并修复仅订阅同步无损合并。\n- **详情页手选同步、线路管理与离线缓存精准去重**：\n  - 竖屏直点剧集卡、后台分季迟到返回及置顶/移动/隐藏非当前线路后，按稳定 `lineId` 同步主按钮文案、目标与分页；隐藏当前手选线路后严格保持「等待重选」，打开离线缓存默认勾选 `0` 集。\n  - 详情页向离线缓存选择器传递确切剧集对象/媒体身份；`DownloadManager` 支持同名异源媒体指纹区分与旧 4 段任务键无损迁移，规范查询参数时对不同业务键排序、对同键多值保留原始次序，并识别剥离七牛私有链接配套 `e` + `token` 授权参数（同时保留无凭证 `e=1` / `e=2` 分集区分）。\n- **每次更新后官方防伪与自愿赞助提示**：\n  - 升级后首次正常启动温和展示一次永久免费防伪提醒、唯一官方更新渠道（`marcotv.wlj9919.top`）与自愿赞助入口，同步补齐作者腾讯视频号社媒标识。\n\n## 验证范围与硬件边界\n\n- **精确构建提交与复审闭环**：构建提交 `5abee50a7815b42c29291eb7fb3d1928b4556ff7`（`git_dirty: false`，`android-tv/`、`lite/`、`flutter/`、`macos/`、`shared/` 相对 `origin/main` 零改动），历经 17 轮独立复审（最终 P0 = 0、P1 = 0）。\n- **合并后构建与全量自动化复验**：\n  - `scripts/format_java.py --check --paths android-mobile`（`641` 个 Java 文件）、`scripts/sync_readme_versions.py --check`、`scripts/check_public_content.py`（`2837` 个追踪文件）全部通过；\n  - `run_mobile_codex_review_checks.py --verify-apk`（终版 APK DEX API 23 零禁用符号 + CPython `3.11.17-0` 双 ABI `stamp=3873e0f948966bc8` + `.idsig` v1/v2/v3/v4）、`run_mobile_detail_primary_button_checks.py`（`121` + `11` 真实队列回归）、`run_download_security_checks.py`、`run-query-audit.py",
       "ipas": []
-    },
-    {
-      "tag": "windows-v0.7.4",
-      "name": "Marco Movie Windows x64 0.7.4",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-26",
-      "published_at": "2026-11-26T17:31:41Z",
-      "body": "# Marco Movie Windows 0.7.4\n\n发布日期：2026-11-27。应用版本 `0.7.4`（构建号 `81`）。本次 Windows x64 更新将 AI 实验室 Ed25519 离线签名口令验证体系与 Android 移动端、iOS 完全对齐为统一的跨端 `MMAILAB1` 协议，实现同一把 Ed25519 私钥签发的口令在 Windows / iOS / Android 移动端三端完全互通，同时完整承接 `0.7.3` 的更新后捐赠/防骗弹窗、竖屏「继续观看」海报墙与 AI 实验室一期全部能力。\n\n## 更新内容\n\n- **AI 实验室 Ed25519 离线口令升级为全端统一跨端协议（`AiLabPasscodeVerifier` / `AiLabPasscodeStore` / `WindowsAiLabPanel` / `scripts/sign_manifest.py`）**：\n  - 保持统一 RFC 8032 Ed25519 公钥（`1dbeaed851b873d7c327d30d718fca0ac1509ef5ac4061b9bd1aa90c841c6929`）与签名域（`marco-ai-lab-v1:`）不变，向后完全兼容旧版口令与已解锁 Windows 用户的本地解锁状态；\n  - 补齐统一跨端载荷字段解析：`shared`（频道通用 / 专属测试标识）、`exp_oauth`（实验性 OAuth 权限标识）、`min_vc`（可选最低构建号校验 `versionTooOld`）与可选随机 `n` nonce，并在 Windows AI 实验室已解锁状态栏同步展示「频道通用」与「实验 OAuth 权限」状态标签；\n  - 升级 `matchesPlatform(...)`：支持 `all`、`*`、空字符串，以及逗号/分号/斜杠/空白分隔的多平台组合列表（如 `windows,ios`、`android,windows`、`iphone;pc`）与跨端别名归一化（`android-mobile`/`mobile` → `android`、`win`/`pc` → `windows`、`iphone`/`ipad` → `ios`、`mac`/`osx` → `macos`）；\n  - `AiLabPasscodeStore` 与验签入口取消硬编码 `'windows'`，改为按实际运行平台自动识别（`Platform.isWindows` / `Platform.isIOS` / `Platform.isMacOS` / `Platform.isAndroid`）；\n  - 同步升级 `scripts/sign_manifest.py` 的 `issue-ai-lab-token` / `verify-ai-lab-token`（支持 `--plat`、`--shared`、`--exp-oauth`、`--min-vc` 与自动 6 位随机 nonce），与 Android 端发码工具及手机离线发码器产出的口令 100% 互通。\n\n## 包信息与构建记录\n\n- **Windows 64 位安装版（Inno Setup）**：`MarcoMovie-0.7.4-windows-x64-setup.exe`（`72279794` B，兼容别名 `MarcoMovie-0.7.4-windows-setup.exe`），SHA-256：`f47831bf3c7c2a980a8693b6b153845a234b8f53610b27dd724a4cc4c15b3a95`。\n- **Windows 64 位绿色便携版**：`MarcoMovie-0.7.4-windows-x64-portable.zip`（`103593109` B，兼容别名 `MarcoMovie-0.7.4-windows-x64.zip`），SHA-256：`2bc910b3522fa134eaed5ed100b45fa93f09c53626aa42069c0509207a2bd89b`。\n- **对应源码包**：`MarcoMovie-windows-v0.7.4-source.zip`（`22032602` B），SHA-256：`b484963ce8c1ee67c4f0d28289f7aafe248ba7ced2c8310d2fbbf62171f02150`。\n- **构建提交与 CI 记录**：主分支发布提交 `096ffab52200e580035b9b6e8fc184136240fbb0`（含跨端协议对齐提交 `d0335be6190c79e4a1dbeb72bcf10f8cdf4f6d4b`）。[Wi",
-      "ipas": []
     }
   ],
   "TMaume/Recon-Bolt-Revived": [
@@ -46582,6 +46613,27 @@
     }
   ],
   "Kianuni/Erosion-CN": [
+    {
+      "tag": "v1.0.12",
+      "name": "Erosion-CN v1.0.12 (Build 37)",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-23",
+      "published_at": "2026-12-23T05:14:41Z",
+      "body": "",
+      "ipas": [
+        {
+          "name": "Erosion_v1.0.12_Bilingual.ipa",
+          "size": 7186804,
+          "url": "https://github.com/Kianuni/Erosion-CN/releases/download/v1.0.12/Erosion_v1.0.12_Bilingual.ipa",
+          "id": 925936345,
+          "created_at": "2026-12-23T05:14:38Z",
+          "updated_at": "2026-12-23T05:14:40Z",
+          "digest": "sha256:3c847b12482136fb53f97ef56bc3c6c5a20baca252b68f50ae99e7bf280c90c6",
+          "state": "uploaded"
+        }
+      ]
+    },
     {
       "tag": "v1.0.11",
       "name": "Erosion-CN v1.0.11 (Build 36)",
