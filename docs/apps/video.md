@@ -40,7 +40,7 @@
 
 `com.hghubx.app` · [zxsos/HGhubX](https://github.com/zxsos/HGhubX)
 
-- 默认 `3.9.2`（构建 `3.9.2`） · iOS 15.0+ · [发行记录](https://github.com/zxsos/HGhubX/releases/tag/v3.9.2)
+- 默认 `3.9.3`（构建 `3.9.3`） · iOS 15.0+ · [发行记录](https://github.com/zxsos/HGhubX/releases/tag/v3.9.3)
 - 最近匹配的预发布资产标签 `test-pre`
 
 [回到本分类](#应用)

@@ -1,6 +1,27 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "v3.9.3",
+      "name": "v3.9.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-23",
+      "published_at": "2026-12-23T01:06:10Z",
+      "body": "# HGhubX v3.9.3\n\n标准版可以在「选集」里直接换季，切集时也能看到当前分集的标题。\n\n## 新增与优化\n1. **在选集面板换季（#730）**：打开「选集」，横向滑动季列表即可切换。各季分别记录观看进度。末集播完后，如果能确定紧接着的下一季，会出现「播放下一季」按钮，由你决定是否继续。\n2. **手动关联续作（#730）**：优先按视频源提供的系列编号识别。同名剧或没有明确季号的作品，可点选集面板的链条图标，在「管理关联」里搜索同一来源的作品，确认或解除关联。关联只保存在本机。\n3. **分集标题（#728）**：切集时，播放页和系统媒体控件跟随当前分集更新标题。视频源没有提供有效集名时保留作品名。\n4. **专题筛选与作者排序（#725、#726）**：专题详情可按连载、完结筛选；视频源提供排序选项时，在列表上方切换。作者主页不再同时显示两套排序菜单。\n\n## 修复\n1. **iOS 深色模式（#729）**：修复切换视频源时当前源名称与选中背景混在一起，以及深色背景上状态栏时间和图标看不清的问题。\n\n## 安装与兼容提示\n- Windows 可选安装包或便携包，Linux 可选 deb 或 rpm，macOS 请按 Apple 芯片或 Intel 芯片选择 dmg。\n- Android 请按设备架构选择签名 APK（`versionCode=3009003`），同签名覆盖升级可保留本机数据。iOS 的 IPA、HarmonyOS 的 HAP 需自行签名安装。\n- Android TV 请使用独立的 `tv-v3.9.3` 安装包。选季范围取决于当前视频源提供的系列信息及搜索结果。\n\n## 致谢\n- 感谢 @makisekurisu-jp 改进作者主页排序和专题详情筛选。\n",
+      "ipas": [
+        {
+          "name": "HGhubX_3.9.3_ios.ipa",
+          "size": 8208212,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.9.3/HGhubX_3.9.3_ios.ipa",
+          "id": 924935310,
+          "created_at": "2026-12-23T01:06:06Z",
+          "updated_at": "2026-12-23T01:06:07Z",
+          "digest": "sha256:7ff4a70b43f8b90ffc56e003df85fb4e215f7d66f3340facc240328a0a1021a8",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "tv-v3.9.3",
       "name": "HGhubX TV tv-v3.9.3",
       "pre": false,
@@ -476,16 +497,6 @@
           "state": "uploaded"
         }
       ]
-    },
-    {
-      "tag": "tv-v3.6.2",
-      "name": "HGhubX TV tv-v3.6.2",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-07",
-      "published_at": "2026-12-07T19:44:42Z",
-      "body": "# HGhubX TV tv-v3.6.2\n\n本版面向 Android TV 独立版，同步引入细分接口/播放报错编号与排查建议、按视频源自适应封面卡片比例与网格列数，并修复 TV 应用内更新缓存包文件名冲突、空列表健康检查误报以及浏览器模式后台静默取页稳定性问题。\n\n## 新增与优化\n1. **报错类型细化、专业编号与排查建议（#580）**：共享本地媒体代理与播放器同步透传脱敏结构化错误码，TV 端接口与播放失败时明确展示 `SEC_POLICY_*`、`HTTP_401`–`HTTP_504`、`MEDIA_PLAYLIST_HTML`/`MEDIA_PLAYLIST_INVALID`/`MEDIA_UNWRAP_FAILED`/`MEDIA_KEY_ERROR`/`MEDIA_SEG_NET`/`MEDIA_CODEC`/`MEDIA_DECRYPT`/`MEDIA_TIMEOUT` 与 `NET_*` 等专业编号及对应解决方式。\n2. **按视频源自适应封面比例与网格列数（#577）**：浏览页、片库页与详情封面按视频源自动识别并持久化横版 `16:9`、竖版 `3:4` 或方图 `1:1` 比例（支持源清单声明 `manifest.media.coverAspect`），并动态联动横滑卡宽与网格列数（横版 3 列、方图 4 列、竖版 5 列）。\n3. **复用统一 Release 加速镜像与直连回退管线（#576）**：TV 一键更新与标准版统一复用共享镜像前缀与官方 CDN 白名单直连回退逻辑，继续保持 SHA-256 完整性强校验。\n\n## 修复\n1. **TV 应用内一键更新缓存 APK 固定文件名冲突（#575）**：此前更新包固定写入 `hghubx-tv-update.apk`，跨版本连续升级在部分系统安装器上易命中旧 URI 缓存 -> 改用带版本号与短摘要的唯一文件名并在落盘前清理旧包，TV 原生壳动态定位最新缓存包并补齐文件名 `ClipData` 与显式 URI 授权。\n2. **视频源上游 404 返回空数组时「测试」误报正常（#578）**：此前失效源返回 `{ items: [] }` 时测试仍报正常 -> 默认列表探测拒绝空数组并返回本地化失败原因。\n3. **浏览器模式后台静默取页稳定性修复（#574）**：同步合入 Cloudflare 无感探测脚本误判修正、单源快路径并发限流与退避冷却，减少后台静默取页误触发挑战。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.6.2_arm64.apk`、`HGhubX-TV_3.6.2_arm.apk`、`HGhubX-TV_3.6.2_x86_64.apk`（`com.hghubx.tv`，`versionCode=3006002`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.6.1`/`tv-v3.6.0`/`tv-v3.5.x` 直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- [PR #580 TV CI #47895193623](https://github.com/zxsos/HGhubX/actions/runs/47895193623) 与 [标准版 CI #47895193639](https://github.com/zxsos/HGhubX/actions/runs/47895193639)：TV 构建、`test-tv-remote`、`test-tv-fixes` 及共享 Rust 核心全部通过。\n- [PR #579 TV CI #47892869210](https://github.com/zxsos/HGhubX/actions/runs/47892869210)、[PR #578 TV CI #47890682490](https://github.com/zxsos/HGhubX/actions/runs/47890682490) 与 [PR #575 TV 构建预演 #47861691506](https://github.com/zxsos/HGhubX/actions/runs/47861691506) 全部通过。\n",
-      "ipas": []
     }
   ],
   "openAnimeFlow/AnimeFlow": [
@@ -45289,6 +45300,37 @@
     }
   ],
   "TMaume/Recon-Bolt-Revived": [
+    {
+      "tag": "v2.7",
+      "name": "Recon Bolt Revived v2.7",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-23",
+      "published_at": "2026-12-23T01:01:07Z",
+      "body": "> [!WARNING]\n> **Choose the right `.ipa` for your Apple ID / sideloading setup:**\n> - **`Recon_Bolt-v2.7-Widgets.ipa`** *(uses 2 App IDs · 24.1 MiB)* — Includes the main app + Home & Lock Screen Widgets extension. Works with paid Apple Developer accounts, TrollStore, and **AltStore / SideStore / iloader** on free Apple IDs (`ALTAppGroups` remapping supported) if you have 2 App IDs available. **Sideloadly cannot remap `ALTAppGroups` on free Apple IDs, so widgets will not work with Sideloadly.**\n> - **`Recon_Bolt-v2.7-NoWidgets.ipa`** *(uses 1 App ID · 20.1 MiB)* — Main app only without the Widgets extension. Recommended for **Sideloadly** on free Apple IDs or if you want to save App IDs within the 10-App-ID weekly limit.\n\nMajor feature, localization, optimization, and icon update introducing **Head-to-Head**, **Warmup Routine**, complete **French & Spanish** translations, **nearly 10× smaller IPAs** (`24.1 MiB` Widgets / `20.1 MiB` NoWidgets), the **Reveal** & **Damascus** icons, peak **Rank** icons, and **Secret Codes**.\n\n### Highlights\n\n* **Head-to-Head & Warmup Routine:**\n  * Compare yourself against any opponent with a selectable match count, directly accessible from **Career** via the new Head-to-Head button and opponent picker sheet.\n  * Track your pre-game **Warmup Routine** checklist and see how it correlates with your match performance.\n* **Full French & Spanish Support:**\n  * Completed **`fr`**, **`es`**, and **`es-419`** translations using official Valorant terminology.\n  * Bundled root `.lproj` localization tables for `xtool` builds across all 24 languages.\n* **10× Smaller IPAs & Major Performance Gains:**\n  * Reduced `Widgets` IPA from ~232 MiB to **24.1 MiB** and `NoWidgets` from ~115 MiB to **20.1 MiB** via stripped release binaries, DEFLATE-9 compression, deduplicated widget resources, and optimized bundled assets.\n  * Faster cold start, smoother **120 Hz** scrolling, instant cached **Store** & **Live** tabs, and reduced widget memory usage.\n* **New A",
+      "ipas": [
+        {
+          "name": "Recon_Bolt-v2.7-NoWidgets.ipa",
+          "size": 21111651,
+          "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.7/Recon_Bolt-v2.7-NoWidgets.ipa",
+          "id": 924914448,
+          "created_at": "2026-12-23T01:01:03Z",
+          "updated_at": "2026-12-23T01:01:07Z",
+          "digest": "sha256:8a23c6d0d7bee4cdf0784832fefedca3a11813a89d21737f349fefdce59260f8",
+          "state": "uploaded"
+        },
+        {
+          "name": "Recon_Bolt-v2.7-Widgets.ipa",
+          "size": 25302477,
+          "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.7/Recon_Bolt-v2.7-Widgets.ipa",
+          "id": 924914459,
+          "created_at": "2026-12-23T01:01:03Z",
+          "updated_at": "2026-12-23T01:01:07Z",
+          "digest": "sha256:61417fa8558604296490ba9ed76569c9cd187bf5158ba8c223a3e3980a7ff5f2",
+          "state": "uploaded"
+        }
+      ]
+    },
     {
       "tag": "v2.6.1",
       "name": "Recon Bolt Revived v2.6.1",
