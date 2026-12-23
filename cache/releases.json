@@ -60873,21 +60873,21 @@
     },
     {
       "tag": "test-0.1.32-1",
-      "name": "Test build 0.1.38-test6 (issue #39)",
+      "name": "Test build 0.1.39-test1 (issues #40, #42)",
       "pre": true,
       "draft": false,
       "date": "2026-12-04",
       "published_at": "2026-12-04T14:23:46Z",
-      "body": "Test build, not a release. For Twitch 32.5 (included in the IPA). Updated December 21. Includes everything in 0.1.38.\n\n- New: Highlight Replies and Mentions (Settings → Chat → Messages, off by default). Messages that reply to you or @mention you get a green highlight (#39)\n- New: in landscape and iPad chat, tap a reply's name tag to see the message it answers (#40)\n- The sponsor logo no longer comes back after returning to the app from the background (#39)\n- Smoother streams with 7TV Paints on\n- Skip Proxy for Channels works on every channel\n",
+      "body": "Test build, not a release. For Twitch 32.5 (included in the IPA). Updated December 23. Includes everything in 0.1.39.\n\n- Landscape and iPad chat show the full \"Replying to @name: message\" line above a reply, like portrait, instead of the small name tag (#40)\n- New: Show Full Reply Text (Settings → Chat → Messages, off by default). The \"Replying to\" line shows the whole message, not just its first line (#40)\n- New: Hide Stream in Dynamic Island (Settings → Playback, off by default) (#42)\n- Settings in Korean (#42)\n",
       "ipas": [
         {
-          "name": "TwitchMods-0.1.38-test6.ipa",
-          "size": 200823901,
-          "url": "https://github.com/gunnerkidBT/TwitchAdBlock/releases/download/test-0.1.32-1/TwitchMods-0.1.38-test6.ipa",
-          "id": 919680335,
-          "created_at": "2026-12-22T05:08:42Z",
-          "updated_at": "2026-12-22T05:08:49Z",
-          "digest": "sha256:007724af030e5c41b9dcae31397db0d90e47c4a5e6070bf763ce85d4b6f95dd6",
+          "name": "TwitchMods-0.1.39-test1.ipa",
+          "size": 200836340,
+          "url": "https://github.com/gunnerkidBT/TwitchAdBlock/releases/download/test-0.1.32-1/TwitchMods-0.1.39-test1.ipa",
+          "id": 928899500,
+          "created_at": "2026-12-23T15:46:55Z",
+          "updated_at": "2026-12-23T15:47:06Z",
+          "digest": "sha256:f5adc55427b6c5e41cb0f50c6c4c709ccefb46f8ce57ed39af8ef52e7d963eca",
           "state": "uploaded"
         }
       ]
@@ -69066,6 +69066,27 @@
     }
   ],
   "DjangoCustard225/Vesper": [
+    {
+      "tag": "v0.7",
+      "name": "Vesper 0.7",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-23",
+      "published_at": "2026-12-23T15:46:44Z",
+      "body": "**New**\n- No TMDB key needed. One is now built in, and you can still use your own.\n- Search has its own page, with trending titles and genres to browse.\n- Set your preferred audio and subtitle languages.\n- Resuming a video uses the same source as last time.\n- Picture in picture and volume controls in the player. Tap the middle of the screen to pause.\n\n**Improved**\n- Settings, setup and downloads are simpler and easier to use.\n- Returning to the app, downloads, and Trakt and SIMKL sync are more reliable.\n\n**Changed**\n- fanart.tv has been removed. Posters now come from TMDB.\n- The AirPlay button has been removed from the player. Use Control Center instead.\n",
+      "ipas": [
+        {
+          "name": "Vesper.ipa",
+          "size": 18092871,
+          "url": "https://github.com/DjangoCustard225/Vesper/releases/download/v0.7/Vesper.ipa",
+          "id": 928897357,
+          "created_at": "2026-12-23T15:46:34Z",
+          "updated_at": "2026-12-23T15:46:40Z",
+          "digest": "sha256:08b972e9ae738877b9052e527ba76b99aa1c5f9b5d12c8c8d8c17395cdaeeb79",
+          "state": "uploaded"
+        }
+      ]
+    },
     {
       "tag": "v0.6",
       "name": "Vesper 0.6",
