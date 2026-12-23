@@ -201,7 +201,7 @@
 
 `com.neogamelab.neostation` · [TarbleFR/RewindBox](https://github.com/TarbleFR/RewindBox)
 
-- 默认 `0.0.8`（构建 `721`） · iOS 18.0+ · [发行记录](https://github.com/TarbleFR/RewindBox/releases/tag/0.0.11)
+- 默认 `0.0.12`（构建 `968`） · iOS 18.0+ · [发行记录](https://github.com/TarbleFR/RewindBox/releases/tag/0.0.12)
 
 [回到本分类](#应用)
 

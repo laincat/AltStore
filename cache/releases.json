@@ -32856,6 +32856,27 @@
   ],
   "TarbleFR/RewindBox": [
     {
+      "tag": "0.0.12",
+      "name": "RewindBox 0.0.12",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-23",
+      "published_at": "2026-12-23T00:07:43Z",
+      "body": "# RewindBox 0.0.12 — Build 968\n\n> [!CAUTION]\n> **IMPORTANT — BACK UP YOUR SAVES FIRST!**\n> Before updating, please copy your save files outside the RewindBox app (via the Apple **Files** app → `On My iPhone` → `RewindBox`). Recent sideloading/certificate refresh issues can reset the iOS app container and wipe in-app saves or save states.\n\nEverything since RewindBox 0.0.11 (Build 721), brought together in one major update.\n\n## ✨ New Consoles & Native Apple Metal Engines\n\n- **Switch 2 (S2Arm+) *(experimental)*:** Embedded Switch 2 engine (iPhone 16 Pro Max and newer) with `.nup` import, automatic GPU shader precompilation on import, and MetalFX Frame Interpolation.\n- **Xbox 360 (XeniOS):** Embedded Xbox 360 core (`2.4.1`) with its own playlist, JIT helper, touch controls, and in-game menu.\n- **3DS (Azahar+), PS1 (Beetle+) & DS (DeSmuME+):** Brand-new standalone native Apple Metal engines with MetalFX Spatial, Frame Interpolation (up to 120 Hz on ProMotion), cheats, HD textures, live skins, AirPlay/dual-screen layouts, and RetroAchievements.\n\n## 🎮 Major Engine Upgrades\n\n- **Switch (MeloNX+):** New native Metal renderer *(experimental)* alongside MoltenVK, major RAM/GC optimizations, and redesigned Mods / Cheats menus.\n- **GameCube & Wii (Dolphin+):** Updated core, new fast **CIR+** cached interpreter, Dual Core enabled by default, Metal 4 shader upgrades, visual controller mapper, and RetroAchievements.\n- **PS3 (RPCS3+):** Core 984 with native Metal 4 renderer *(experimental)*, crash & stability fixes, and Artemis cheats.\n- **PS2 (ARMSX2+):** Full Metal graphics settings, Vulkan (MoltenVK) backend switcher, and PS2 patch catalog.\n- **GBA & 2D (Libretro):** Built-in **HD 2D Mode** (directional xBRZ on Metal, no external packs needed), GBA MetalFX resolution selector, Libretro JIT helper, and PSP right-stick camera profiles.\n\n## 🛠️ App & Features\n\n- **RewindTranslation:** Offline real-time on-device translation across all engines.\n- **iPhone Duo Support:** Compiled with ",
+      "ipas": [
+        {
+          "name": "RewindBox-0.0.12.ipa",
+          "size": 373145082,
+          "url": "https://github.com/TarbleFR/RewindBox/releases/download/0.0.12/RewindBox-0.0.12.ipa",
+          "id": 924695367,
+          "created_at": "2026-12-23T00:07:22Z",
+          "updated_at": "2026-12-23T00:07:42Z",
+          "digest": "sha256:64651bde7006b63d50312f549a23354c343b9bfb99b18d5e140525f4bfd7f11c",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "0.0.11",
       "name": "RewindBox 0.0.11",
       "pre": false,
