@@ -70,7 +70,7 @@
 
 `com.zephyr.breeze` · [breeze-project-org/Breeze](https://github.com/breeze-project-org/Breeze)
 
-- 默认 `3.1.4`（构建 `2227`） · iOS 15.0+ · [发行记录](https://github.com/breeze-project-org/Breeze/releases/tag/v3.1.4)
+- 默认 `3.1.5`（构建 `2228`） · iOS 15.0+ · [发行记录](https://github.com/breeze-project-org/Breeze/releases/tag/v3.1.5)
 - 兼容 `2.13.2`（构建 `2181`） · iOS 13.0+ · [发行记录](https://github.com/breeze-project-org/Breeze/releases/tag/v2.13.2)
 
 [回到本分类](#应用)
