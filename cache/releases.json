@@ -3789,6 +3789,16 @@
   ],
   "ARMSX2/ARMSX2": [
     {
+      "tag": "nightly-20261223",
+      "name": "ARMSX2 nightly 20261223 (d0a1170059)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-23",
+      "published_at": "2026-12-23T01:30:21Z",
+      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- EE recompiler: builds without precompiled headers read the ARM64 header again\n- Tests: the embedded resources tests compile with clang 17\n- GS, gsrunner: two notes name every case they are about\n- Tests: VU1 programs start at the address VIF1 gives, with the ITOP of that time\n- CDVD: a sector that cannot be read is an error for the game list and the verifier too\n- CDVD: an image with a Nero header ends where its disc ends\n- CDVD: a bad sector the game keeps asking for is logged once\n- Tests: a save state with one short part resets the game\n- Tests: a call posted to the GS thread does not make its poster wait\n- Comments: who may post to the GS thread, and other notes that were out of date\n- GS tests: the mipmap key test does not count its own lookups\n- GS/HW: the block hash counters' comments name every format they count\n- GS/HW: the draw state table's comment says ",
+      "ipas": []
+    },
+    {
       "tag": "3.0.5",
       "name": "ARMSX2 3.0.5 ",
       "pre": false,
@@ -3929,27 +3939,6 @@
           "created_at": "2026-12-10T11:00:24Z",
           "updated_at": "2026-12-10T11:00:26Z",
           "digest": "sha256:b51ae6525e70b42ad05f1d42602b005548421bb9d4ec37d64897b45490d7b120",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "nightly-20261208",
-      "name": "ARMSX2 nightly 20261208 (fbecbf74de)",
-      "pre": true,
-      "draft": false,
-      "date": "2026-12-08",
-      "published_at": "2026-12-08T09:04:05Z",
-      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- GS/HW: a draw's depth lookup no longer deletes the draw's colour target\n- GS/HW: skip the depth range check when the depth target is not found yet\n- EE interpreter: make ExitExecution a request the CPU thread takes\n- GS/Vulkan: keep frame generation off when its failure cannot be saved\n- GS/Vulkan: let the user retry frame generation, and stop forcing FIFO when it cannot run\n- GS/Vulkan: turn frame generation off on a GPU that it makes fail\n- Android: library achievements show their Missable, Progression and Win badges\n- Android: with Bonus Sets on, the library shows a game's bonus sets\n- Android: a Bonus Sets switch in the RetroAchievements settings\n- Android: a game's bonus sets get their own tab, and counts are its own set's\n- Android: offer our Turnip pack on the Adreno 825, 845 and 850\n- Android: disc covers never take another game's save icon\n- Android: the E",
-      "ipas": [
-        {
-          "name": "ARMSX2-nightly-20261208-fbecbf74de-iOS-arm64.ipa",
-          "size": 41423407,
-          "url": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261208/ARMSX2-nightly-20261208-fbecbf74de-iOS-arm64.ipa",
-          "id": 849637417,
-          "created_at": "2026-12-08T09:04:08Z",
-          "updated_at": "2026-12-08T09:04:11Z",
-          "digest": "sha256:cbf88010074377d60c17feaec21e2263def9acd88e5902b8d812487182b9c2a7",
           "state": "uploaded"
         }
       ]
@@ -43688,6 +43677,26 @@
   ],
   "Pilipala9919/MarcoMovie": [
     {
+      "tag": "android-tv-v0.7.26",
+      "name": "Marco Movie Android TV 0.7.26",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-23",
+      "published_at": "2026-12-23T01:20:46Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-23T01:13:40Z -->\n\n# Marco Movie Android TV 0.7.26\n\n发布日期：2026-12-19 · 版本代码 `138` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n> **重要升级说明**：本次版本切换至全新在线更新通道（`android-tv-ota.json` + 官网代理直连），老版本（`≤ 0.7.25`）会收到升级提示但需前往官网通过夸克或百度网盘手动下载覆盖安装；覆盖升级至 `0.7.26` 后，自下个版本起恢复应用内与官网网盘同步直连更新，GitHub Release 延迟 72 小时同步公开。\n\n## 核心更新\n\n- **全新双通道 OTA 升级架构**：\n  - 应用内更新通道切换至 `android-tv-ota.json` 与 `/movie/ota/` 官网代理路线，兼容后续应用内与官网网盘同步发布。\n- **播放 / 搜索 / 详情大屏交互全面改版**：\n  - 新增真实解码参数播放详情弹窗（`TvPlaybackDetailsDialog` / `TvPlaybackTelemetry`）、播放器「更多」整合面板（`TvPlayerMoreSheet`）、单色高清规格徽章包（`TvMediaBadgePacks`）、详情页侧滑选源抽屉（`TvDetailSourceDrawer`）、跨源观看历史智能合并（`TvCrossSourceHistoryMerger`）、在线搜索联想（`TvOnlineSuggest`）与软解缩略图预览帧提取（`TvSoftwareFrameExtractor`）。\n  - 支持首页片库自动展开，并增强硬件解码能力探测（`TvHardwareCapability`）。\n- **蓝光 ISO / BDAV M2TS 播放与直播收藏加固**：\n  - 新增蓝光/DVD ISO 本地代理挂载与 BDAV M2TS 流提取（`BlurayIsoProxy` / `BdavM2tsExtractor`），并在退出时自动释放未活跃租约。\n  - 全面加固直播收藏分组步进、数字键换台清除收藏上下文与退回聚焦恢复，以及模态弹窗/二维码气泡期间遥控器防按键穿透。\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-mobile-v0.7.35",
+      "name": "Marco Movie Android 手机 / 平板 0.7.35",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-23",
+      "published_at": "2026-12-23T01:20:47Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-23T01:13:40Z -->\n\n# Marco Movie Android 手机 / 平板 0.7.35\n\n发布日期：2026-12-19 · 版本代码 `135` · 适用于 Android 6.0 及以上的手机与平板（`armeabi-v7a` + `arm64-v8a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏。应用不内置任何影视资源。\n\n> **重要升级说明**：本次版本切换至全新在线更新通道（`android-mobile-ota.json` + 官网代理直连），老版本（`≤ 0.7.34`）会收到升级提示但需前往官网通过夸克或百度网盘手动下载覆盖安装；覆盖升级至 `0.7.35` 后，自下个版本起恢复应用内与官网网盘同步直连更新，GitHub Release 延迟 72 小时同步公开。\n\n## 核心更新\n\n- **全新双通道 OTA 升级架构**：\n  - 应用内更新通道切换至 `android-mobile-ota.json` 与 `/movie/ota/` 官网代理路线，兼容后续应用内与官网网盘同步发布。\n- **多仓库源兼容、8 项手机端新特性与 MPV `sync_file` FD 泄漏修复**：\n  - 多仓库网盘凭据同步（支持 `config_center.json` / `tokenm.json` / `peizhi.json` / `TVBox` 沙盒路径与夸克/UC/百度/阿里凭据隔离）、HLS 切片广告智能过滤、真实解码参数播放详情面板与防伪造规格徽章。\n  - 支持免密钥剧集自动刮削（TMDB / TVMaze）、WebDAV / 网盘 / AList 备份与还原、弹幕字体样式/字重/多色渐变预设、MPV & Media3 PGS 字幕位置与缩放精细调节。\n  - 新增 MPV `libplacebo` / Adreno `sync_file` FD 泄漏看门狗（`/proc/self/fd` 实时探测 + 非 DV5 自动降级 `vo=gpu` / DV5 VO 回收防紫屏）与 30 秒站点隔离自动恢复。\n- **DLNA 无线投屏全面重构与加固**：\n  - 重构 DLNA 设备发现、SOAP 协议兼容与本地媒体中继（`DlnaCastClient` / `LanCastMediaRelay`），显著提升不同品牌电视/盒子投屏成功率与安全性。\n",
+      "ipas": []
+    },
+    {
       "tag": "windows-v0.7.8",
       "name": "Marco Movie Windows x64 0.7.8",
       "pre": false,
@@ -45246,57 +45255,6 @@
       "published_at": "2026-11-26T16:19:05Z",
       "body": "# Marco Movie Windows 0.7.3\n\n发布日期：2026-11-26。应用版本 `0.7.3`（构建号 `80`）。本次 Windows x64 桌面端更新上线每次更新后启动的官方渠道/防骗与捐赠支持弹窗、「继续观看」历史竖屏海报墙，以及采用全平台统一 Ed25519 离线签名口令解锁的 Windows 专属「AI 实验室」（一期四项能力与 OpenMinis 风格合规多服务商接入层）。\n\n## 更新内容\n\n- **每次更新后启动弹窗与官网捐赠支持入口（`WindowsPostUpdateNoticeDialog` / `WindowsPostUpdateNoticePrefs` / `OfficialChannelInfo`）**：\n  - 每次覆盖升级到新版本（按 `version+build` 本机记录）后首次启动温和展示一次感谢说明，强调项目永久免费开源无广告、提醒谨防第三方收费包/「激活码」诈骗并认准唯一官方更新渠道 `marcotv.wlj9919.top`；\n  - 提供直达官网捐赠区（`https://marcotv.wlj9919.top/movie/#donate`）的「前往官网捐赠支持」按钮与零压迫、无倒计时的「进入应用」按钮，具备打开失败自动复制及手动选取三重兜底，隐私空间与数据损坏恢复期静默，新安装自动与首次官方声明去重不连弹；\n  - 「设置 → 更多设置 → 联系反馈与官方交流」同步新增「捐赠支持作者」入口，点击「联系与反馈」或「官方渠道安全声明」亦可随时重看完整提示。\n- **「我的 → 继续观看」升级为 2:3 竖屏影院海报墙（`windows_shell.dart`）**：\n  - 改为响应式 3–6 列 `2:3` 竖屏海报墙，延续 `GridView.builder` 虚拟滚动与滚动位置记忆，底部叠加渐变蒙层、剧集胶囊、精细播放进度条与播放角标，卡片下方以 `mm:ss` / `h:mm:ss` 格式展示已观看进度；\n  - 支持右上角快捷删除与右键菜单（「继续播放」/「删除记录」），删除单条历史后弹出 3 秒可撤销横幅一键恢复。\n- **Windows 设置新增「AI 实验室」（Ed25519 离线口令解锁 + OpenMinis 风格多服务商合规接入 + 一期四项能力）**：\n  - **Ed25519 离线签名口令门禁（`AiLabPasscodeVerifier` / `AiLabPasscodeStore` / `scripts/sign_manifest.py`）**：默认锁定，输入全平台统一 `MMAILAB1.<payload>.<sig>` 离线签名口令后纯本机 RFC 8032 Ed25519 验签解锁（不联网校验账号、每次冷启动重新验签防篡改、支持随时重新锁定）；未解锁前所有搜索/挑片/详情净化入口均自动隐藏不打扰普通用户；\n  - **合规多服务商与订阅接入层（`AiProviderProfile` / `OpenRouterPkceManager` / `GitHubCopilotDeviceFlow` / `AiLocalDiscovery` / `AiModelCatalogFetcher`）**：支持 OpenRouter 官方 PKCE 浏览器回环一键授权（`127.0.0.1` 临时端口）、GitHub Copilot 官方 RFC 8628 设备码登录与短期会话令牌自动续期、本机 Ollama（`11434`）与 LM Studio（`1234`）离线零配置免 Key 自动发现、多服务商实例一键热切（DeepSeek / 通义千问 / Kimi / 硅基流动 / 智谱 / OpenAI / Anthropic / Gemini / 自定义兼容接口）、一键拉取可用模型列表与主/轻量双档模型路由；所有密钥仅存 Windows 本机加密凭据库且自动日志脱敏，隐私空间全程硬性阻断外部 AI 请求，严格拦截模型输出中的外部 URL 链接；\n  - **一期四项实验能力**：设置页 AI 实验室控制中心、搜索页「AI 找片」（自然语言推荐片名后在自有片源搜索）、「我的」页「AI 为你挑片」（仅用户主动触发且只发送去重后的公开片名），以及详情页「AI 净化选集」（非阻塞批量清洗杂乱网盘/压制组文件名，不改写原始播放地址）。\n\n## 包信息与构建记录\n\n- **Windows 64 位安装版（Inno Setup）**：`MarcoMovie-0.7.3-windows-x64-setup.exe`（`72280046` B，兼容别名 `MarcoMovie-0.7.3-windows-setup.exe`），SHA-256：`052e92ecb",
       "ipas": []
-    },
-    {
-      "tag": "windows-v0.7.2",
-      "name": "Marco Movie Windows 0.7.2",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-26",
-      "published_at": "2026-11-26T14:38:09Z",
-      "body": "# Marco Movie Windows 0.7.2\n\n发布日期：2026-11-26。应用版本 `0.7.2`（构建号 `79`）。本次 Windows x64 专项稳定性与桌面体验升级重点根治正常关闭时的原生访问冲突崩溃（`0xc0000005`）、MPV 开启人声增强后无声、MDK 换集延迟释放纹理跨过窗口销毁边界等核心问题，并同步交付首次启动官方渠道声明、应用内双形态自动更新、窗口位置记忆、跨线路同集保进度与离线下载非阻塞冷启动等多项桌面端优化。\n\n## 更新内容\n\n- **根治 Windows 正常关闭时进程崩溃（`0xc0000005`）与统一退出生命周期**：统一直接退出与托盘退出的单次幂等入口，在 Win32 窗口销毁前阻断 Flutter 消息转发与销毁子窗口同步重入，确保 `flutter_controller_` 与窗口在 `CoUninitialize()` 前于 UI 线程按序释放，并限定 Windows 预退出钩子与销毁标记不污染 macOS / Linux 关闭路径；完整保留「直接退出」与「关闭到托盘 → 恢复 → 退出」语义。\n- **修复 MPV 开启人声增强后无声及快速换集恢复/选轨竞态**：将轻度 / 标准 / 影院人声三档切换为随包 `libmpv-2.dll` 原生支持的 `lavfi=[equalizer=...]` 参数均衡链（旧 `cinemaVocal` 配置冷启动即有声，立体声与 5.1 声道、热切与换集均正常输出）；滤镜故障自动原声恢复按播放器实例、媒体会话与任务身份严格隔离，并绑定音轨事件到当前媒体会话以防旧集迟到选轨污染新一集（同时保留本集手选音轨）。\n- **根治 MDK 换集延迟释放纹理跨过窗口销毁边界的竞态**：释放旧纹理 `ReleaseRT` 与创建新纹理 `CreateRT` 之间新增原生销毁边界与取消门禁（销毁后新增 `CreateRT = 0`，正常换集仍可创建新纹理），完善 MDK 异常事件流与自动回退 MPV 续播（保留断点与默认 MDK 偏好）。\n- **桌面端更新、窗口记忆与浏览体验升级**：新增首次启动官方渠道提示与联系反馈入口、`WindowsUpdateSheet` 应用内更新（自动识别 Inno Setup 安装版 / 便携版并校验 SHA-256、禁止旧版降级）、多屏安全窗口位置/尺寸记忆、跨线路同集保进度、直播小窗展开继承频道与路线、多源聚合与播中换源，以及离线下载非阻塞异步冷启动与「我的」页虚拟滚动优化。\n\n## 包信息与构建记录\n\n- **Windows 64 位安装版（Inno Setup）**：`MarcoMovie-0.7.2-windows-x64-setup.exe`（`72209363` B，兼容别名 `MarcoMovie-0.7.2-windows-setup.exe`），SHA-256：`d5e0fdd42556e7594542cc1b00351e486c17a66e76fc495e687ace4e00a76e98`\n- **Windows 64 位绿色便携版**：`MarcoMovie-0.7.2-windows-x64-portable.zip`（`103492098` B，兼容别名 `MarcoMovie-0.7.2-windows-x64.zip`），SHA-256：`0f8284f262cae12ee2e5d66ee22a809e33d61c65591d04b70c36e19e5a996d2e`\n- **对应源码包**：`MarcoMovie-windows-v0.7.2-source.zip`（`21901506` B），SHA-256：`5634501ea9af0ba5a2d867850dad51937d3edabf50603e92676af01294e6d88b`\n- **构建提交与 CI 记录**：主分支提交 `e196d53b08a4df0e59028a059a168943df976479` · [Windows x64 构建（Job 139966489463 · Run 45835704452）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45835704452/job/139966489463) / [公开守卫与离线校验（Job 139963875072）](https://github.com/Pilipala9919/MarcoMovie/actions/runs/45835704452/job/139963875072)\n\n## 验证范围与已知限制\n\n- GitHub Actions `windows-lates",
-      "ipas": []
-    },
-    {
-      "tag": "ios-v0.7.9",
-      "name": "Marco Movie iOS / iPadOS 0.7.9",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-26",
-      "published_at": "2026-11-26T13:16:03Z",
-      "body": "# Marco Movie iOS / iPadOS 0.7.9\n\n发布日期：2026-11-26。应用版本 `0.7.9`（构建号 `102`），继续提供**双包并行构建与 App 内自动分流更新**：主包基于 Xcode `26.6`（`iphoneos26.5` SDK，支持原生 iOS 26 / 27 Liquid Glass，`MinimumOSVersion = 15.0`），同步产出面向 iOS / iPadOS `14.0+` 设备的独立兼容包（Xcode `16.4` / `iphoneos18.5` SDK，`MinimumOSVersion = 14.0`）。本次为 iOS / iPadOS 专项体验升级与发热治理版本，涵盖无框四列资源库与 Apple 超椭圆图标重绘、Dock 长按原位弹泡与切页选中态同步、历史记录海报墙与长按删除、剧集下载自动收纳与多连接提速、设置页零重复重构、自备 API 的 AI 助手（第一阶段）、iPhone 17 Pro Max（iOS 27.0）发热根治，以及全新 Apple 风格 5 屏功能引导。\n\n## 更新内容\n\n- **重设计「添加资源库」无框四列图标流与 13 枚 Apple 风格图标**：移除图标下方外框卡片、描边与阴影，改为以图标为主体的对称四列排版（iPhone 一行 4 个，宽屏 5 列、iPad 6 列，单行紧凑标题居中）；采用 Apple 连续超椭圆（$n=5$）光感渐变与精细白色矢量图形重新绘制全部 13 枚资源库图标（Emby、Jellyfin、Plex、WebDAV、SMB、AList / OpenList、夸克、UC、百度、阿里、当前设备、手动输入、本地配置包）。\n- **优化底部 Dock 长按不抬起悬浮并同步菜单切页选中态**：iOS 17.4+ 改为 `0.4s` 长按触发瞬态原位菜单锚点（`MarcoEphemeralMenuAnchorButton`），直接在按钮正上方弹出液态气泡菜单而不再让按钮缩放悬浮抬起（iOS 15–17.3 与 Flutter 回退路径同步取消按压缩放抬起）；通过长按气泡菜单切换页面后，底部 Dock 的选中标签状态自动对应切换并同步原生胶囊高亮。\n- **观看历史升级为海报墙并支持长按删除与撤销**：iOS「片库 → 历史」改为 2:3 圆角海报墙网格（iPhone 3 列 / iPad 自适应多列），海报底部叠加播放进度条并展示上次观看集数或时间进度，支持点击平滑展开详情；长按任意历史海报弹出上下文菜单（`继续播放` / 红色破坏性 `删除记录`），删除后底部提供 3 秒一键撤销提示条。\n- **离线下载剧集自动收纳展开与多连接并发提速**：\n  - **按剧集自动收纳**：同一部剧的多集下载任务自动聚合收纳为单张剧集卡片（显示剧名、汇总进度条、`已完成 X/Y 集` 与合并实时下载速度），点击卡片可展开查看每一集的独立进度，并支持整剧一键全部暂停、继续或删除。\n  - **下载速度深度优化**：HLS 分片并发数提升至 6 路（单主机连接上限提升至 `12`），将 `stage_manifest.json` 进度落盘改为 `1200ms` 节流合并写入（消除长分片清单逐片全量重写造成的磁盘 I/O 瓶颈），`>= 192 KB` 的 AES-128 加密分片移交后台 `Isolate` 解密，并对支持 `Accept-Ranges: bytes` 且体积 `>= 16 MB` 的直链 MP4 / MKV 文件启用 4 连接 HTTP `206` 分段并发下载（不支持分段的服务端自动安全回退单流）。\n- **重构设置页信息架构并彻底消除重复入口**：将 iOS 设置页重新归纳为 `内容与来源`、`播放`、`外观与主页`、`数据与存储`、`通用` 5 大分组（共 16 个职责单一的根级入口），移除多余的二级中转包装页，清理此前跨分组重复出现的 `添加资源库`、`订阅与分组管理`、`配置中心`、`多端同步`、`CatPaw 运行时` 与 `重新查看新手引导` 等入口，同步更新设置搜索索引。\n- **新增自备个人 API 的「AI 助手」（第一阶段）**：\n  - **纯本地自备凭据架构**：唯一配置入口位于「设置 → 通用 → AI 助手」，默认关闭且默认接口地址为空 `\"\"`；兼容 OpenAI Chat Completions、Anthropic Messages 与 Gemini GenerateContent 三种标准协议格式，API Key 仅加密保存在本机系统 Keychain（不纳入备份或云同步），内置连通性测试、本地 SHA-256 结果缓存、月度 Token 预算上限，并在隐私空间解锁期间硬性",
-      "ipas": [
-        {
-          "name": "MarcoMovie-0.7.9-ios-iphone-ipad-unsigned.ipa",
-          "size": 69261118,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.9/MarcoMovie-0.7.9-ios-iphone-ipad-unsigned.ipa",
-          "id": 795932466,
-          "created_at": "2026-11-26T13:05:02Z",
-          "updated_at": "2026-11-26T13:15:57Z",
-          "digest": "sha256:78b9d71724b2a767a5758d33f42f3d4a6d57d051b62a3cbabdae88a57c0eafa0",
-          "state": "uploaded"
-        },
-        {
-          "name": "MarcoMovie-0.7.9-ios-unsigned.ipa",
-          "size": 69261118,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.9/MarcoMovie-0.7.9-ios-unsigned.ipa",
-          "id": 795932512,
-          "created_at": "2026-11-26T13:05:02Z",
-          "updated_at": "2026-11-26T13:15:58Z",
-          "digest": "sha256:78b9d71724b2a767a5758d33f42f3d4a6d57d051b62a3cbabdae88a57c0eafa0",
-          "state": "uploaded"
-        },
-        {
-          "name": "MarcoMovie-0.7.9-ios14-unsigned.ipa",
-          "size": 69260297,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.9/MarcoMovie-0.7.9-ios14-unsigned.ipa",
-          "id": 795932486,
-          "created_at": "2026-11-26T13:05:02Z",
-          "updated_at": "2026-11-26T13:15:58Z",
-          "digest": "sha256:04a3893acc952da3bc9e69a440a24b0524c25bb73992d1744492a8f9eeadcee1",
-          "state": "uploaded"
-        }
-      ]
     }
   ],
   "TMaume/Recon-Bolt-Revived": [
