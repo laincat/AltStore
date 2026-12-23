@@ -50850,7 +50850,7 @@
     },
     {
       "tag": "nightly",
-      "name": "Nightly 2026-12-20-573",
+      "name": "Nightly 2026-12-23-574",
       "pre": true,
       "draft": false,
       "date": "2023-02-05",
@@ -50859,12 +50859,12 @@
       "ipas": [
         {
           "name": "Spotube-ios.ipa",
-          "size": 47992536,
+          "size": 48108818,
           "url": "https://github.com/team-spotube/spotube/releases/download/nightly/Spotube-ios.ipa",
-          "id": 910865531,
-          "created_at": "2026-12-20T13:43:45Z",
-          "updated_at": "2026-12-20T13:43:48Z",
-          "digest": "sha256:c8d54729db5e505e42aafe41667dcc14df6c3aaa857b2f09b8921658b931b778",
+          "id": 927774825,
+          "created_at": "2026-12-23T12:00:01Z",
+          "updated_at": "2026-12-23T12:00:03Z",
+          "digest": "sha256:76b9437bb03e7de785291d8c62820849af195609fb168d0d086c7b60af3adea0",
           "state": "uploaded"
         }
       ]
@@ -62772,6 +62772,16 @@
     }
   ],
   "guohuiyuan/go-music-dl": [
+    {
+      "tag": "v1.1.12",
+      "name": "v1.1.12",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-23",
+      "published_at": "2026-12-23T11:53:17Z",
+      "body": "## Changelog\n* f74a1292706fbedb8f117f01f1301875af2289fe Build CLI archives alongside macOS installers instead of waiting for Mac runners\n* 32e1722bfbcbd39ee957edd31317d01602796aef Isolate parallel FFmpeg downloads in separate PowerShell processes\n* fe1a6db848bce685c4b645fd0508e76957253097 Parallelize release builds, cache target-specific tools and verify packages before attaching assets\n* c82c5f82bd6bbc05bcaa8e6f90e828177457121f chore: update application version to 1.1.12\n* 8a5193146f9493ce561a140b68edeb851285eb79 feat(docker): 支持 PUID、PGID 和 UMASK 配置下载目录权限 (#317)\n* 41ccd6616cd426a34861fdbff426e77533c0a382 feat(download): 支持歌词保存格式和专辑 M3U8 开关，修复下载重名冲突\n* cbafcbdf3a57b7329cc4aa80c68894a1665f0e67 feat(download): 支持自定义文件名中的多歌手连接符 (#320)\n* 2230a35acad5b78edf67eb751a380f872e600f6a fix(core): fall back when download template produces an empty filename stem (#312)\n* f1390811ecc4616b03e6b4a18ff4d1a903fa3719 fix(core): isolate album search provider panics (#319)\n* 56b82291568189f1d917e1e82f2cf9e83a0505f1 fix(core): preserve spaced repeated LRC timestamps and strip inline enhanced tags (#315)\n* 3045950bfb37c318f7537975b75f31501ec809d1 fix(lyrics): 兼容重复时间戳之间的全角空格\n* 9048656886f2d280dbd446e16714a0b7065a54e4 fix(qq): 更新 music-lib 并在登录后复用会员状态和音质探测结果 (#316)\n* a38a6c231112a3dac0102f98d2e80a5e3ab05060 perf(search): 限制专辑搜索等待时间并优先返回已完成的结果 (#318)\n\n",
+      "ipas": []
+    },
     {
       "tag": "v1.1.11",
       "name": "v1.1.11",
