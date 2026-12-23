@@ -43697,6 +43697,16 @@
       "ipas": []
     },
     {
+      "tag": "android-lite-v0.5.13",
+      "name": "Marco Movie Android Lite 0.5.13",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-23",
+      "published_at": "2026-12-23T02:24:09Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-23T01:24:14Z -->\n\n# Marco Movie Android Lite 0.5.13\n\n发布日期：2026-12-19 · 版本代码 `63` · 适用于 Android 4.0+（API 14+）老旧电视、机顶盒与老手机的超轻量单 DEX 独立版本（包名 `com.pilipala.marcomovie.lite`，可与正式版共存，沿用正式签名可无缝覆盖升级）。应用不内置任何影视资源。\n\n## 更新内容\n\n- **系统兼容性与运行稳定性维护（API 14+ 兼容）**：\n  - 持续优化老旧 Android 4.0+ 设备的网络请求与版本提示稳定性，保持纯 API 14 编译兼容与极简内存占用，不影响老电视冷启动与日常观影体验。\n",
+      "ipas": []
+    },
+    {
       "tag": "windows-v0.7.8",
       "name": "Marco Movie Windows x64 0.7.8",
       "pre": false,
@@ -45244,16 +45254,6 @@
       "date": "2026-11-26",
       "published_at": "2026-11-26T17:31:41Z",
       "body": "# Marco Movie Windows 0.7.4\n\n发布日期：2026-11-27。应用版本 `0.7.4`（构建号 `81`）。本次 Windows x64 更新将 AI 实验室 Ed25519 离线签名口令验证体系与 Android 移动端、iOS 完全对齐为统一的跨端 `MMAILAB1` 协议，实现同一把 Ed25519 私钥签发的口令在 Windows / iOS / Android 移动端三端完全互通，同时完整承接 `0.7.3` 的更新后捐赠/防骗弹窗、竖屏「继续观看」海报墙与 AI 实验室一期全部能力。\n\n## 更新内容\n\n- **AI 实验室 Ed25519 离线口令升级为全端统一跨端协议（`AiLabPasscodeVerifier` / `AiLabPasscodeStore` / `WindowsAiLabPanel` / `scripts/sign_manifest.py`）**：\n  - 保持统一 RFC 8032 Ed25519 公钥（`1dbeaed851b873d7c327d30d718fca0ac1509ef5ac4061b9bd1aa90c841c6929`）与签名域（`marco-ai-lab-v1:`）不变，向后完全兼容旧版口令与已解锁 Windows 用户的本地解锁状态；\n  - 补齐统一跨端载荷字段解析：`shared`（频道通用 / 专属测试标识）、`exp_oauth`（实验性 OAuth 权限标识）、`min_vc`（可选最低构建号校验 `versionTooOld`）与可选随机 `n` nonce，并在 Windows AI 实验室已解锁状态栏同步展示「频道通用」与「实验 OAuth 权限」状态标签；\n  - 升级 `matchesPlatform(...)`：支持 `all`、`*`、空字符串，以及逗号/分号/斜杠/空白分隔的多平台组合列表（如 `windows,ios`、`android,windows`、`iphone;pc`）与跨端别名归一化（`android-mobile`/`mobile` → `android`、`win`/`pc` → `windows`、`iphone`/`ipad` → `ios`、`mac`/`osx` → `macos`）；\n  - `AiLabPasscodeStore` 与验签入口取消硬编码 `'windows'`，改为按实际运行平台自动识别（`Platform.isWindows` / `Platform.isIOS` / `Platform.isMacOS` / `Platform.isAndroid`）；\n  - 同步升级 `scripts/sign_manifest.py` 的 `issue-ai-lab-token` / `verify-ai-lab-token`（支持 `--plat`、`--shared`、`--exp-oauth`、`--min-vc` 与自动 6 位随机 nonce），与 Android 端发码工具及手机离线发码器产出的口令 100% 互通。\n\n## 包信息与构建记录\n\n- **Windows 64 位安装版（Inno Setup）**：`MarcoMovie-0.7.4-windows-x64-setup.exe`（`72279794` B，兼容别名 `MarcoMovie-0.7.4-windows-setup.exe`），SHA-256：`f47831bf3c7c2a980a8693b6b153845a234b8f53610b27dd724a4cc4c15b3a95`。\n- **Windows 64 位绿色便携版**：`MarcoMovie-0.7.4-windows-x64-portable.zip`（`103593109` B，兼容别名 `MarcoMovie-0.7.4-windows-x64.zip`），SHA-256：`2bc910b3522fa134eaed5ed100b45fa93f09c53626aa42069c0509207a2bd89b`。\n- **对应源码包**：`MarcoMovie-windows-v0.7.4-source.zip`（`22032602` B），SHA-256：`b484963ce8c1ee67c4f0d28289f7aafe248ba7ced2c8310d2fbbf62171f02150`。\n- **构建提交与 CI 记录**：主分支发布提交 `096ffab52200e580035b9b6e8fc184136240fbb0`（含跨端协议对齐提交 `d0335be6190c79e4a1dbeb72bcf10f8cdf4f6d4b`）。[Wi",
-      "ipas": []
-    },
-    {
-      "tag": "windows-v0.7.3",
-      "name": "Marco Movie Windows x64 0.7.3",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-26",
-      "published_at": "2026-11-26T16:19:05Z",
-      "body": "# Marco Movie Windows 0.7.3\n\n发布日期：2026-11-26。应用版本 `0.7.3`（构建号 `80`）。本次 Windows x64 桌面端更新上线每次更新后启动的官方渠道/防骗与捐赠支持弹窗、「继续观看」历史竖屏海报墙，以及采用全平台统一 Ed25519 离线签名口令解锁的 Windows 专属「AI 实验室」（一期四项能力与 OpenMinis 风格合规多服务商接入层）。\n\n## 更新内容\n\n- **每次更新后启动弹窗与官网捐赠支持入口（`WindowsPostUpdateNoticeDialog` / `WindowsPostUpdateNoticePrefs` / `OfficialChannelInfo`）**：\n  - 每次覆盖升级到新版本（按 `version+build` 本机记录）后首次启动温和展示一次感谢说明，强调项目永久免费开源无广告、提醒谨防第三方收费包/「激活码」诈骗并认准唯一官方更新渠道 `marcotv.wlj9919.top`；\n  - 提供直达官网捐赠区（`https://marcotv.wlj9919.top/movie/#donate`）的「前往官网捐赠支持」按钮与零压迫、无倒计时的「进入应用」按钮，具备打开失败自动复制及手动选取三重兜底，隐私空间与数据损坏恢复期静默，新安装自动与首次官方声明去重不连弹；\n  - 「设置 → 更多设置 → 联系反馈与官方交流」同步新增「捐赠支持作者」入口，点击「联系与反馈」或「官方渠道安全声明」亦可随时重看完整提示。\n- **「我的 → 继续观看」升级为 2:3 竖屏影院海报墙（`windows_shell.dart`）**：\n  - 改为响应式 3–6 列 `2:3` 竖屏海报墙，延续 `GridView.builder` 虚拟滚动与滚动位置记忆，底部叠加渐变蒙层、剧集胶囊、精细播放进度条与播放角标，卡片下方以 `mm:ss` / `h:mm:ss` 格式展示已观看进度；\n  - 支持右上角快捷删除与右键菜单（「继续播放」/「删除记录」），删除单条历史后弹出 3 秒可撤销横幅一键恢复。\n- **Windows 设置新增「AI 实验室」（Ed25519 离线口令解锁 + OpenMinis 风格多服务商合规接入 + 一期四项能力）**：\n  - **Ed25519 离线签名口令门禁（`AiLabPasscodeVerifier` / `AiLabPasscodeStore` / `scripts/sign_manifest.py`）**：默认锁定，输入全平台统一 `MMAILAB1.<payload>.<sig>` 离线签名口令后纯本机 RFC 8032 Ed25519 验签解锁（不联网校验账号、每次冷启动重新验签防篡改、支持随时重新锁定）；未解锁前所有搜索/挑片/详情净化入口均自动隐藏不打扰普通用户；\n  - **合规多服务商与订阅接入层（`AiProviderProfile` / `OpenRouterPkceManager` / `GitHubCopilotDeviceFlow` / `AiLocalDiscovery` / `AiModelCatalogFetcher`）**：支持 OpenRouter 官方 PKCE 浏览器回环一键授权（`127.0.0.1` 临时端口）、GitHub Copilot 官方 RFC 8628 设备码登录与短期会话令牌自动续期、本机 Ollama（`11434`）与 LM Studio（`1234`）离线零配置免 Key 自动发现、多服务商实例一键热切（DeepSeek / 通义千问 / Kimi / 硅基流动 / 智谱 / OpenAI / Anthropic / Gemini / 自定义兼容接口）、一键拉取可用模型列表与主/轻量双档模型路由；所有密钥仅存 Windows 本机加密凭据库且自动日志脱敏，隐私空间全程硬性阻断外部 AI 请求，严格拦截模型输出中的外部 URL 链接；\n  - **一期四项实验能力**：设置页 AI 实验室控制中心、搜索页「AI 找片」（自然语言推荐片名后在自有片源搜索）、「我的」页「AI 为你挑片」（仅用户主动触发且只发送去重后的公开片名），以及详情页「AI 净化选集」（非阻塞批量清洗杂乱网盘/压制组文件名，不改写原始播放地址）。\n\n## 包信息与构建记录\n\n- **Windows 64 位安装版（Inno Setup）**：`MarcoMovie-0.7.3-windows-x64-setup.exe`（`72280046` B，兼容别名 `MarcoMovie-0.7.3-windows-setup.exe`），SHA-256：`052e92ecb",
       "ipas": []
     }
   ],
