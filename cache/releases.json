@@ -3790,12 +3790,12 @@
   "ARMSX2/ARMSX2": [
     {
       "tag": "nightly-20261223",
-      "name": "ARMSX2 nightly 20261223 (d0a1170059)",
+      "name": "ARMSX2 nightly 20261223 (28dba6071d)",
       "pre": true,
       "draft": false,
       "date": "2026-12-23",
       "published_at": "2026-12-23T01:30:21Z",
-      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- EE recompiler: builds without precompiled headers read the ARM64 header again\n- Tests: the embedded resources tests compile with clang 17\n- GS, gsrunner: two notes name every case they are about\n- Tests: VU1 programs start at the address VIF1 gives, with the ITOP of that time\n- CDVD: a sector that cannot be read is an error for the game list and the verifier too\n- CDVD: an image with a Nero header ends where its disc ends\n- CDVD: a bad sector the game keeps asking for is logged once\n- Tests: a save state with one short part resets the game\n- Tests: a call posted to the GS thread does not make its poster wait\n- Comments: who may post to the GS thread, and other notes that were out of date\n- GS tests: the mipmap key test does not count its own lookups\n- GS/HW: the block hash counters' comments name every format they count\n- GS/HW: the draw state table's comment says ",
+      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- GS/Metal: end the pass before a draw that reads its target without framebuffer fetch\n- iOS: don't use framebuffer fetch in the Simulator\n- GS/HW: don't split a blend into two passes on Metal\n- Android: a cheat file imported without a game goes to the game it is named after\n- Android: a cheat's switch shows and changes what the core runs\n- Android: the Global view of Patches & cheats works on the running game\n- Android: a game's cheats include those named after another version of the disc\n- Tests: the Big Picture tests pass where the temporary folder is a link\n- Save states: VU1 runs nothing after the load of a state whose program is over\n- DMA busy fix: a store to a running D1 ends when VIF1 cannot go on\n- VIF1 FIFO: VIF1 goes on with it without D1 and without the DMAC\n- VIF1 FIFO: a store does not move a stopped DMA\n- VU1 thread: a program keeps its end when the t",
       "ipas": []
     },
     {
@@ -4168,6 +4168,16 @@
   ],
   "ARMSX2/ARMSX3": [
     {
+      "tag": "1.9.9",
+      "name": "ARMSX3 1.9.9",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-23",
+      "published_at": "2026-12-23T17:05:22Z",
+      "body": "# ARMSX3 1.9.9\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/ca69ad4b-84c4-46d5-bd8e-44f915a4121d\" />\r\n\r\n## What's new\r\n\r\n**Ratchet & Clank: clean explosions.** Sparks in Tools of Destruction and Quest for Booty are small sparks again, without long lines across the screen. Thanks to JoelGanji for the captures ([#394](https://github.com/ARMSX2/ARMSX3/issues/394)).\r\n\r\n*before*: \r\n<img width=\"1560\" height=\"878\" alt=\"image\" src=\"https://github.com/user-attachments/assets/c70cdd5d-b978-49bb-9d20-80b07313c60d\" />\r\n\r\n*after*:\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/f63c8dff-29ae-46e6-a913-654d84035782\" />\r\n\r\nFixed some core settings in XMB Mode, such as Microphone Devices, opening the regular menus.\r\n\r\n**Easier number settings in XMB Mode.** Tap the arrows to move one step, hold them to go faster, or drag the bar. \r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/2a428ba6-d55c-4310-953e-a1358d79c425\" />\r\n\r\n**Newer graphics drivers.** The built-in ARMSX2 Turnip is updated to axfl3-012, with a cleaner picture on phones like the Galaxy A36. If you use MaliSX2, ARMSX3 now tells you when a newer version is out.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/0ad5d22c-19bc-4f82-8b50-239b0e483fcf\" />\r\n\r\n**More stable.** Closing a game and switching between render targets are both more reliable, and more homebrew draws its backgrounds correctly.\r\n\r\n**Tales of Symphonia Chronicles** gets the right frame limit by default.\r\n\r\n**Android 10 on Google Play.** The Play version now installs on Android 10, like the one on GitHub.\r\n\r\n**A hotkey for Turbo.** (Also in next ARMSX2 nightly) Turn Turbo on and off for all your turbo buttons at once, without opening Button Mapping. Set it to a button, a two-button combo or a stick direction. \r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://gith",
+      "ipas": []
+    },
+    {
       "tag": "1.9.8",
       "name": "ARMSX3 1.9.8 ",
       "pre": false,
@@ -4510,16 +4520,6 @@
       "date": "2026-11-02",
       "published_at": "2026-11-02T15:42:57Z",
       "body": "# ARMSX3 1.6.1\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/b7587a86-37cb-4bd0-8ba5-3f11bd5ab806\" />\r\n\r\n## XMB Mode\r\n\r\n- **Updated notices for everything ARMSX3 tells you.** Welcome Back, battery warnings, compiling during play (like the DLC compile in Castlevania) with its progress, a Discord friend coming online with their picture, RPCN invites, and Remote Play players joining and leaving no longer use the normal UI banners, XMB mode now has it's own! \r\n\r\n<img width=\"1300\" height=\"640\" alt=\"image\" src=\"https://github.com/user-attachments/assets/193eed49-f05e-4fd7-97ca-624d1d8c03ad\" />\r\n\r\n<img width=\"1300\" height=\"640\" alt=\"image\" src=\"https://github.com/user-attachments/assets/824b1d07-40b8-4c56-9843-d7c1d3d91d3e\" />\r\n\r\n<img width=\"1300\" height=\"640\" alt=\"image\" src=\"https://github.com/user-attachments/assets/8dbe15f7-d301-4833-b410-39ea73ff25eb\" />\r\n\r\n- **RPCN friend requests** arrive as the console's notice, \"<name> sent you a friend request\", with the console's new-friend icon. Each request is told once.\r\n\r\n<img width=\"1300\" height=\"640\" alt=\"07-xmb-friend-request\" src=\"https://github.com/user-attachments/assets/bd2eb782-c1f5-422a-a52f-d7393f4eba09\" />\r\n\r\n- **A game that stops** shows the console's error dialog, with its error sound, over the XMB.\r\n\r\n<img width=\"2400\" height=\"1080\" alt=\"10-xmb-game-error\" src=\"https://github.com/user-attachments/assets/fc4e915d-c8d6-4e41-be68-cd92f8e5ccb3\" />\r\n\r\n- **Fixed music overlap* when ARMSX3 opens with that game selected. The library music comes back as you move off it.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/e1108b5c-74b0-4420-988f-5b787526f353\" />\r\n\r\n- **Closing a game and the screensaver** fixed the blue flash that would show for a split second. \r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/b1e542df-14b4-45e0-9039-095550589aae\" />\r\n\r\n- **Updated XMB icons** for game",
-      "ipas": []
-    },
-    {
-      "tag": "1.6",
-      "name": "ARMSX3 1.6 ",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-01",
-      "published_at": "2026-11-01T19:52:28Z",
-      "body": "# ARMSX3 1.6\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/246e49c8-5b0d-437c-8f3c-9a193b05b56f\" />\r\n\r\n## XMB Mode\r\n\r\nA second home screen and in-game menu in the style of the PS3's XMB. Turn it on with **XMB Mode** in the side menu, under Boot XMB. ARMSX3 remembers it, and **Users > Exit XMB Mode** takes you back to the library. XMB Mode takes its words (in ARMSX3's language), icons, fonts, startup sound and the settings behind its wave from your installed PS3 firmware (more on that below).\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/a3c56c7e-1778-49f3-be61-127d2a491087\" />\r\n\r\n- **The console's startup**, with ARMSX3's lettering, then the wave fading up in the month's colour. Leaving XMB Mode plays a console-style shutdown, then ARMSX3's own startup.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/131d81c7-0150-4362-9d14-bd9660455a45\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/2e651bd8-dd81-467d-8453-2a47b8a22f9d\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/a5efb3ce-f824-44ef-aca4-eb14ee985bc9\" />\r\n\r\n- **The console's wave**, drawn the way the firmware draws it, in each month's colour. Late at night it dims as the console's does. Theme Settings can pick a colour, cycle through the months, or show the simple wave or a screensaver behind the menu instead. By default, the background will change color and brightness depending on the month and time of day. \r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/1f3c85e7-92a7-42b8-a6ba-6b4d428d1f79\" />\r\n\r\n- **PS3 themes (.p3t)** bring their background (still, slideshow or animated), their XMB icons and their system sounds. Themes added before 1.6 pick up their icons and sounds by themselves when their .p3t is still in Download or ",
       "ipas": []
     }
   ],
@@ -43698,6 +43698,16 @@
   ],
   "Pilipala9919/MarcoMovie": [
     {
+      "tag": "windows-v0.7.9",
+      "name": "Marco Movie Windows x64 0.7.9",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-23",
+      "published_at": "2026-12-23T17:20:59Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-23T16:35:17Z -->\n\n# Marco Movie Windows x64 0.7.9\n\n发布日期：2026-12-20。应用版本 `0.7.9`（构建号 `86`）；支持 Windows 10 / 11（64 位安装版与绿色便携版）。应用不内置任何影视资源。\n\n## 核心更新\n\n- **阿里云盘播放全面修复（分享与个人网盘双链路）**：\n  - 全新纯 Dart `secp256k1` + RFC 6979 设备签名模块，自动完成 `/users/v1/users/device/create_session` 握手与 `x-device-id` / `x-signature` 请求签名，支持 `api.alipan.com` 与 `api.aliyundrive.com` 双域名回退、设备会话失效自动递增 `nonce` 续签、`resource_drive_id` 配额不足自动回退 `default_drive_id`、早期 401 令牌吊销自动静默刷新一次以及同账号 `refresh_token` 轮换播放不断流。\n  - 修复共享 `AliShareClient` 并发取消互相波及、跨站点切源取消信号泄漏，以及 HTTPS 代理回退被跳过导致播放器误报「阿里请求失败 / 阿里播放已取消」的问题。\n- **全新温润陶瓷 + 细磨砂毛玻璃桌面视觉体系**：\n  - 彻底移除 Windows 端残留的 iOS 液态玻璃高光描边与无效通透度设置；高密度滚动卡片与主内容区采用哑光温润陶瓷釉面（零 `BackdropFilter` 保持高帧率流畅滚动），悬浮双胶囊导航栏、`Ctrl+F` 悬浮搜索条、滚动顶栏、模态弹窗与播放器浮层采用高密度陶瓷叠加柔和磨砂毛玻璃质感，浅色与深色模式文字对比度全面校验。\n  - 左侧导航回归沉浸式悬浮双胶囊布局，精简主导航层级（源核验与主题外观统一收纳进设置页）；左上角品牌标改用全分辨率官方横版素材与 GPU 三线性过滤，高分屏文字清晰锐利。\n- **全局 `Ctrl+F` 悬浮搜索与动效衔接**：\n  - 移除顶栏常驻搜索框，支持任意页面（含详情页，自动避让播放器与弹窗）按 `Ctrl+F` 呼出独立悬浮磨砂陶瓷搜索条，回车或点击历史词后平滑展开过渡至完整搜索页。\n- **PC 端直播工作区重构**：\n  - 将直播源切换、分组筛选、频道搜索与播放舞台按桌面操作习惯有序归类为双栏布局，优化窄窗响应、源测速与空态交互。\n- **首页沉浸海报自适应比例、免配置艺术字与智能片名清洗**：\n  - 新增免 API Key 的官方 TMDB 公开图库解析，配合代理与 DoH 自动预取剧目透明艺术字（ClearLogo）与无字高清剧照，同时支持随窗口宽高比自动切换横版 16:9 与竖版 2:3 海报构图（尊重设置中的 TMDB 开关）。\n  - 强化片名清洗引擎，自动剔除源站夹带的线路名、前缀与规格标签（如 `臻彩视界`、`玩偶剧集`、`4K HDR 60帧`、`更新至` 等）以精准匹配艺术字，同时妥善保留真实含括号或数字年份片名（如 `【我推的孩子】`、`【1917】`、`请回答1988`、`(500) Days of Summer`）。\n\n## 验证记录与安装包 SHA-256\n\n- CI 构建提交：[`0c67c765`](https://github.com/Pilipala9919/MarcoMovie/commit/0c67c765646d37712c360e0ca5fd94d1bad04221)\n- CI 全量验证记录：[Run #50648461603](https://github.com/Pilipala9919/MarcoMovie/actions/runs/50648461603)\n\n| 文件 | 大小（字节） | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.7.9-windows-setup.exe` | 73387167 | `8410811e3c2fb2686a06f12c7057011e7c9b1a1844de8dd7d6602684d60e518c` |\n| `MarcoMovie-0.7.9-windows-x64-setup.exe` | 73387167 | `8410811e3c2fb2686a06f12c7057011e7c9b1a1844de8dd7d6602684d60e518c",
+      "ipas": []
+    },
+    {
       "tag": "ios-v0.8.20",
       "name": "Marco Movie iOS / iPadOS 0.8.20",
       "pre": false,
@@ -45297,16 +45307,6 @@
           "state": "uploaded"
         }
       ]
-    },
-    {
-      "tag": "android-tv-v0.6.3",
-      "name": "Marco Movie Android 电视 / 盒子 0.6.3",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-27",
-      "published_at": "2026-11-27T12:02:14Z",
-      "body": "# Marco Movie Android 电视 / 盒子 0.6.3\n\n发布日期：2026-11-27。应用版本 `0.6.3`（版本代码 `100`）；最低 Android 6 / API 23（32 位 `armeabi-v7a`）。本次为 Android 电视 / 盒子端深度稳定性、搜索体验与遥控流畅度专项升级：重构 Apple TV 风格全局搜索与分页保焦预算引擎，优化历史页与 200 源切换弹窗帧率，修复受保护音轨解码回退、网盘过期链接续播与长压线程稳定性，并新增首次启动官方渠道提示与联系/反馈二维码入口。\n\n## 本次更新\n\n- **电视端 Apple TV 风格全局搜索升级、分页保焦与多源预算治理**：\n  - 全新发现/空态页展示「近期热搜剧目」与最近搜索记录；过滤纯空白、全角空格与不间断空格输入（零无效网络请求）；\n  - 精确/模糊分层匹配与无歧义「来源 + 影片」二元身份去重，修复含冒号源键（如 `film` 与 `film:hk`）跨源合并漏片与误回收；\n  - 区分首批展示上限与搜索总量上限，首页全无关时跨页取全不丢后续命中；在 24→36+ 分页展开、慢源结果迟到及 900 条满额预算回收时保持当前卡片焦点与滚动偏移稳定，详情页返回原卡片；\n  - 规范 1080p、720p 与 1.3× 字体缩放下的卡片元数据排版与单 View 海报渲染，搜索连续移焦帧耗显著收敛。\n- **遥控器历史页、200 源切换弹窗与海报墙流畅度优化**：\n  - 优化历史页冷/热打开与返回帧耗、预热网格渲染与多源海报加载调度；\n  - 优化 200 源切换弹窗列表快速定位、翻页及移焦响应，多源切换后稳定恢复首页焦点锚点与多源本地存储隔离。\n- **音频解码回退、网盘续播重解与长压稳定性修复**：\n  - 受保护/加密音轨按实际加密状态与渲染器能力保留可用平台解码器（避免 FFmpeg 软解拒收 DRM 导致无声），同时完整保留小米电视等设备明文 AC-3 / E-AC-3 软解与 AAC 原选路；\n  - 修复网盘代理播放链接过期（`HTTP 410`）后的自动重解续播，强化同线分季改名与季别移除守卫（不误跳扫码备用线路）；\n  - 治理高频切源/换集长压下的线程泄漏与慢请求堆积，消除 `pthread_create` OOM 风险。\n- **首次启动官方防伪声明与「联系与反馈作者 / 赞助支持」二维码入口**：\n  - 首次启动温和展示永久免费防伪声明与唯一官方地址（`marcotv.wlj9919.top`），设置页与更新页提供离线二维码直达官网交流群（`https://marcotv.wlj9919.top/movie/#group`）与自愿赞助页（`https://marcotv.wlj9919.top/movie/#donate`）。\n\n## 验证范围与实机证据\n\n- **精确构建提交与冻结补丁**：`9dda1053ce395082046baa78243aaf88ffce7bef`（纯 `android-tv/` 97 路径零漂移；公开内容守卫 2,788 文件与 README 版本校验全部通过）。\n- **小米电视 Android 9（MiTV-ASTP0，`armeabi-v7a`）同包隔离实机验收**：\n  - 搜索连续移焦 84 帧重算 `P95 = 23.238 ms`（`23,238,030 ns`）、最大 `25.173 ms`、`0` 帧 ≥50 ms，方向键 `14/14` 有效；\n  - 默认 `MoviePlayer` 真实音频输出链 `7/7` 条样片均确认非零 PCM 输出；\n  - 历史页冷/热打开与返回、200 源切换弹窗、网盘续播 6 场景、40 轮切源/换集长压（零 `pthread_create` OOM）及 4 组官方二维码解码均在同包实机验证通过。\n- **已知待测硬件与系统边界**：95 项路由清单中同包实测 9 项、沿用旧包实测证据 14 项、仍待实测 72 项；受现有物理设备条件限制，TCL 32 位 Android 11（192 MiB）、NVIDIA Shield、独立物理 720p 电视、实体手机扫码与系统 SAF 仍标记待测。\n\n## 安装与校验\n\n- **正式包名**：`com.pilipala.marcomovie`（TV edition，`minSdk 23` / `targetSdk 28`；保留同字节兼容别名 `MarcoMovie-0.6.3-preview.apk`）。\n- **TV APK SHA-256**：`MarcoMovie-0.6.3-android-tv.apk`（`56883398` B）— `68a08fcc4efd5d9",
-      "ipas": []
     }
   ],
   "TMaume/Recon-Bolt-Revived": [
@@ -60878,8 +60878,18 @@
       "draft": false,
       "date": "2026-12-04",
       "published_at": "2026-12-04T14:23:46Z",
-      "body": "Test build, not a release. For Twitch 32.5 (included in the IPA). Updated December 23. Includes everything in 0.1.39.\n\n- Landscape and iPad chat show the full \"Replying to @name: message\" line above a reply, like portrait, instead of the small name tag (#40)\n- New: Show Full Reply Text (Settings → Chat → Messages, off by default). The \"Replying to\" line shows the whole message, not just its first line (#40)\n- New: Hide Stream in Dynamic Island (Settings → Playback, off by default) (#42)\n- Settings in Korean (#42)\n",
+      "body": "Test build, not a release. For Twitch 32.5 (included in the IPA). Updated December 23. Includes everything in 0.1.39.\n\n- Landscape and iPad chat show the full \"Replying to @name: message\" line above a reply, like portrait, instead of the small name tag (#40)\n- New: Show Full Reply Text (Settings → Chat → Messages, off by default). The \"Replying to\" line shows the whole message, not just its first line (#40)\n- New: Hide Stream in Dynamic Island (Settings → Playback, off by default) (#42)\n- Settings in Korean (#42)\n\nTwo files: `TwitchMods-0.1.39-test1.ipa` includes the Safari extension; `TwitchMods-0.1.39-test1-no-plugins.ipa` has no app extensions (TrollStore, or if you're out of app IDs).\n",
       "ipas": [
+        {
+          "name": "TwitchMods-0.1.39-test1-no-plugins.ipa",
+          "size": 189411795,
+          "url": "https://github.com/gunnerkidBT/TwitchAdBlock/releases/download/test-0.1.32-1/TwitchMods-0.1.39-test1-no-plugins.ipa",
+          "id": 929151566,
+          "created_at": "2026-12-23T16:36:15Z",
+          "updated_at": "2026-12-23T16:36:23Z",
+          "digest": "sha256:e055b0bb6a370dfb7e13fd40aa1b86f28c741eccbd0c0414c1f6da49666317b2",
+          "state": "uploaded"
+        },
         {
           "name": "TwitchMods-0.1.39-test1.ipa",
           "size": 200836340,
