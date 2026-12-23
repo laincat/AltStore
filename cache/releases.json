@@ -42023,41 +42023,41 @@
   "Provenance-Emu/Provenance": [
     {
       "tag": "alpha",
-      "name": "Provenance Alpha (5c8074e)",
+      "name": "Provenance Alpha (015beda)",
       "pre": true,
       "draft": false,
       "date": "2026-12-23",
-      "published_at": "2026-12-23T09:14:32Z",
-      "body": "## Alpha Build `5c8074e`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`5c8074e`](https://github.com/Provenance-Emu/Provenance/commit/5c8074e9d6b3a256c2834c45ce03f91cc8134fdc) |\n| **Built** | 2026-12-23 09:13 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/51288338844) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\n5c8074e9d fix: keep iFly in the shared sideload feeds (#4125)\n```\n\n### Merged PRs\n- #4125: fix: keep iFly in the shared sideload feeds\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid developer account or want the extensions.\n\n> This release is automatically updated on every successful develop push.\n\n<details><summary><b>Embedded cores</b> (per-IPA sizes)</summary>\n\n\nCores found inside each built IPA, with their installed size. A core that failed to build usually still ships a framework, so a size far below its siblings is the ",
+      "published_at": "2026-12-23T16:24:01Z",
+      "body": "## Alpha Build `015beda`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`015beda`](https://github.com/Provenance-Emu/Provenance/commit/015bedabb50305bdbe28c3321c7e0396c5ac4ae2) |\n| **Built** | 2026-12-23 16:22 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/51366610382) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\n015bedabb fix(input): make tap rows, sliders and disclosures accessible by controller (#4123)\n```\n\n### Merged PRs\n- #4123: [Agent] feat(input): controller reaches tap rows, drawn sliders and disclosure groups\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid developer account or want the extensions.\n\n> This release is automatically updated on every successful develop push.\n\n<details><summary><b>Embedded cores</b> (per-IPA sizes)</summary>\n\n\nCores found inside each built IPA, with their installed size. A core that failed to build",
       "ipas": [
         {
           "name": "Provenance-iOS-NoExtensions.ipa",
-          "size": 827364817,
+          "size": 827313845,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "id": 926970302,
-          "created_at": "2026-12-23T09:13:09Z",
-          "updated_at": "2026-12-23T09:13:34Z",
-          "digest": "sha256:6d48b76d08f78fefd25098508918c22ce97f1643c2795af27d37848794b7c905",
+          "id": 929085563,
+          "created_at": "2026-12-23T16:23:06Z",
+          "updated_at": "2026-12-23T16:23:49Z",
+          "digest": "sha256:84579c6a1f6bce17f3232bcf273c2f001c75ba8c7acca754a03867a679578333",
           "state": "uploaded"
         },
         {
           "name": "Provenance-iOS.ipa",
-          "size": 1239461056,
+          "size": 1239410084,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS.ipa",
-          "id": 926970300,
-          "created_at": "2026-12-23T09:13:09Z",
-          "updated_at": "2026-12-23T09:14:31Z",
-          "digest": "sha256:59f4a2d1eb8f06966194eb6b3d9928b9c9aa96650a75a0b5f823ee8d5484c521",
+          "id": 929085548,
+          "created_at": "2026-12-23T16:23:06Z",
+          "updated_at": "2026-12-23T16:24:00Z",
+          "digest": "sha256:e7927ec1b4d1f8a51eb972c203d2cd32bad231e2deafcac4b15b3f2a7543bcb6",
           "state": "uploaded"
         },
         {
           "name": "Provenance-tvOS.ipa",
-          "size": 754297443,
+          "size": 754303060,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-tvOS.ipa",
-          "id": 926970301,
-          "created_at": "2026-12-23T09:13:09Z",
-          "updated_at": "2026-12-23T09:13:34Z",
-          "digest": "sha256:60c4ab58b4b1c9ac0cf48a34de9df914b4a33be1ac753711a545842ce5cfb447",
+          "id": 929085559,
+          "created_at": "2026-12-23T16:23:06Z",
+          "updated_at": "2026-12-23T16:23:41Z",
+          "digest": "sha256:ede18deda847bad800ae4bab4425aa4ec60f414cc2fa14e9bb357e157467afe9",
           "state": "uploaded"
         }
       ]
@@ -43739,6 +43739,16 @@
       ]
     },
     {
+      "tag": "android-tv-v0.7.27",
+      "name": "Marco Movie Android TV 0.7.27",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-23",
+      "published_at": "2026-12-23T16:21:59Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-23T16:20:46Z -->\n\n# Marco Movie Android TV 0.7.27\n\n发布日期：2026-12-20 · 版本代码 `139` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **独立「网盘中心」大屏页与网盘文件直览播放**：\n  - 网盘管理升级为独立全屏页面，保留原有全部网盘登录/授权入口，并新增已登录网盘（夸克 / UC / 阿里云盘 / 百度网盘 / 115）文件浏览与整夹直接播放子页（含同目录字幕自动匹配）。\n  - 兼容各类影视源内置的「启用网盘」配置卡片开关，不再误过滤。\n- **首页片库流畅度、无感自动翻页与封面柔光跟手优化**：\n  - 修复片库下滑加载顿挫与翻页吞掉已加载内容的问题：聚焦距离底部 4 行即自动后台无感预拉取，扩大连续保留窗口并自动解绑距视口较远的离屏海报控制内存占用，修复尾批前一行焦点断链及无 `pagecount` 源停在第 1 页的问题。\n  - 优化封面主题色动态柔光跟手速度：去除常规切卡时的 300ms 暂停与叠加防抖，将取色迁移至独立专用线程池，滚动越过首屏实时联动，同时保留快速长按连滑暂停与 30fps GPU 帧率预算；恢复片库卡片聚焦弹簧动效。\n  - 设置页新增「首页剧集卡片文字」字号与粗细调节项。\n- **详情页与 Android 6 兼容性修复**：\n  - 根治详情页大号艺术字剧名在部分电视 GPU 上的纹理闪烁问题（改用离屏软件位图缓存规避 HWUI 字体图集污染，并移除详情页静止时的无限 60fps 重绘）。\n  - 详情页沉浸式高清海报不再因低内存设备强制关闭；「临界开关」更名为「进阶解锁（自担风险）」并将非硬件强绑定功能下放至基础设备。\n  - 详情页剧集视图模式改为全局持久化保存，去除顶部重复换源按钮（仅保留底部换源入口）。\n  - 电视按钮图标全部改用原生 Canvas 矢量绘制，彻底修复 Android 6 电视上按钮图标显示为方块（豆腐块）的问题。\n- **搜索首字母匹配与播放画质策略增强**：\n  - 优化拼音首字母片库与在线联想排序（修复 `gh` → 光环、`hgf` → 黑寡妇等片名匹配遗漏）。\n  - 默认对点播多码率流锁定设备可硬解的最高清晰度，避免起播 3–4 秒因初始带宽估计保守而自动降画质，并在播放器「线路 / 画质」菜单中新增「视频轨 · 自适应网速 (流畅优先)」供弱网手动切换；优化网盘本地代理探测超时与 302 重定向处理。\n",
+      "ipas": []
+    },
+    {
       "tag": "android-tv-v0.7.26",
       "name": "Marco Movie Android TV 0.7.26",
       "pre": false,
@@ -45296,16 +45306,6 @@
       "date": "2026-11-27",
       "published_at": "2026-11-27T12:02:14Z",
       "body": "# Marco Movie Android 电视 / 盒子 0.6.3\n\n发布日期：2026-11-27。应用版本 `0.6.3`（版本代码 `100`）；最低 Android 6 / API 23（32 位 `armeabi-v7a`）。本次为 Android 电视 / 盒子端深度稳定性、搜索体验与遥控流畅度专项升级：重构 Apple TV 风格全局搜索与分页保焦预算引擎，优化历史页与 200 源切换弹窗帧率，修复受保护音轨解码回退、网盘过期链接续播与长压线程稳定性，并新增首次启动官方渠道提示与联系/反馈二维码入口。\n\n## 本次更新\n\n- **电视端 Apple TV 风格全局搜索升级、分页保焦与多源预算治理**：\n  - 全新发现/空态页展示「近期热搜剧目」与最近搜索记录；过滤纯空白、全角空格与不间断空格输入（零无效网络请求）；\n  - 精确/模糊分层匹配与无歧义「来源 + 影片」二元身份去重，修复含冒号源键（如 `film` 与 `film:hk`）跨源合并漏片与误回收；\n  - 区分首批展示上限与搜索总量上限，首页全无关时跨页取全不丢后续命中；在 24→36+ 分页展开、慢源结果迟到及 900 条满额预算回收时保持当前卡片焦点与滚动偏移稳定，详情页返回原卡片；\n  - 规范 1080p、720p 与 1.3× 字体缩放下的卡片元数据排版与单 View 海报渲染，搜索连续移焦帧耗显著收敛。\n- **遥控器历史页、200 源切换弹窗与海报墙流畅度优化**：\n  - 优化历史页冷/热打开与返回帧耗、预热网格渲染与多源海报加载调度；\n  - 优化 200 源切换弹窗列表快速定位、翻页及移焦响应，多源切换后稳定恢复首页焦点锚点与多源本地存储隔离。\n- **音频解码回退、网盘续播重解与长压稳定性修复**：\n  - 受保护/加密音轨按实际加密状态与渲染器能力保留可用平台解码器（避免 FFmpeg 软解拒收 DRM 导致无声），同时完整保留小米电视等设备明文 AC-3 / E-AC-3 软解与 AAC 原选路；\n  - 修复网盘代理播放链接过期（`HTTP 410`）后的自动重解续播，强化同线分季改名与季别移除守卫（不误跳扫码备用线路）；\n  - 治理高频切源/换集长压下的线程泄漏与慢请求堆积，消除 `pthread_create` OOM 风险。\n- **首次启动官方防伪声明与「联系与反馈作者 / 赞助支持」二维码入口**：\n  - 首次启动温和展示永久免费防伪声明与唯一官方地址（`marcotv.wlj9919.top`），设置页与更新页提供离线二维码直达官网交流群（`https://marcotv.wlj9919.top/movie/#group`）与自愿赞助页（`https://marcotv.wlj9919.top/movie/#donate`）。\n\n## 验证范围与实机证据\n\n- **精确构建提交与冻结补丁**：`9dda1053ce395082046baa78243aaf88ffce7bef`（纯 `android-tv/` 97 路径零漂移；公开内容守卫 2,788 文件与 README 版本校验全部通过）。\n- **小米电视 Android 9（MiTV-ASTP0，`armeabi-v7a`）同包隔离实机验收**：\n  - 搜索连续移焦 84 帧重算 `P95 = 23.238 ms`（`23,238,030 ns`）、最大 `25.173 ms`、`0` 帧 ≥50 ms，方向键 `14/14` 有效；\n  - 默认 `MoviePlayer` 真实音频输出链 `7/7` 条样片均确认非零 PCM 输出；\n  - 历史页冷/热打开与返回、200 源切换弹窗、网盘续播 6 场景、40 轮切源/换集长压（零 `pthread_create` OOM）及 4 组官方二维码解码均在同包实机验证通过。\n- **已知待测硬件与系统边界**：95 项路由清单中同包实测 9 项、沿用旧包实测证据 14 项、仍待实测 72 项；受现有物理设备条件限制，TCL 32 位 Android 11（192 MiB）、NVIDIA Shield、独立物理 720p 电视、实体手机扫码与系统 SAF 仍标记待测。\n\n## 安装与校验\n\n- **正式包名**：`com.pilipala.marcomovie`（TV edition，`minSdk 23` / `targetSdk 28`；保留同字节兼容别名 `MarcoMovie-0.6.3-preview.apk`）。\n- **TV APK SHA-256**：`MarcoMovie-0.6.3-android-tv.apk`（`56883398` B）— `68a08fcc4efd5d9",
-      "ipas": []
-    },
-    {
-      "tag": "android-mobile-v0.7.3",
-      "name": "Marco Movie Android 手机 / 平板 0.7.3",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-27",
-      "published_at": "2026-11-27T16:47:25Z",
-      "body": "# Marco Movie Android 手机 / 平板 0.7.3\n\n发布日期：2026-11-28。应用版本 `0.7.3`（版本代码 `103`）；最低 Android 6 / API 23，完整提供 `armeabi-v7a` + 16 KB 页面对齐 `arm64-v8a` 双架构原生库。本次为 Android 手机 / 平板端综合功能升级与 17 轮独立复审稳定性加固版本。\n\n## 本次更新\n\n- **三端统一 `MMAILAB1` Ed25519 离线口令门禁「AI 观影实验室」**：\n  - 与 Windows / iOS 完全对齐同一套 RFC 8032 Ed25519 离线口令载荷规范（支持多平台组合、`shared`、`exp_oauth`、`min_vc` 与过期自动重锁）；未解锁时在设置页收敛隐藏明细能力并全链路拦截未授权推理请求，隐私空间硬性阻断。\n  - 支持自备 API Key（BYOK）与实验性 PKCE OAuth 双鉴权，同步配套离线 HTML 发码器（加密密钥库持久化与双库校验）。\n- **默认网盘优先级排序、个人媒体库、4K 拖动与四向可定制 Dock**：\n  - 新增可视化默认网盘优先级排序面板并自动作用于详情页默认播放线路；补齐个人网盘/媒体文件夹浏览、4K 拖动响应、Android 16 Media3 ABR 轨解析与自动弹幕同步开关一致性。\n  - 平板与折叠屏新增顶部 / 底部 / 左侧 / 右侧四向可定制悬浮 Dock，优化搜索、直播分栏与播放 HUD 交互。\n- **跨站精准续播、多端同步与 Windows 稳定标识互通**：\n  - 升级 `HistoryResumeMatcher` 优先核验集名/线路名/片名中的季集身份再应用同盘偏好；同站原盘消失（剧集与单集电影）或候选无法辨季时不再误换盘或串季，等待用户明确选择。\n  - 对齐 Dart / Java 路径与查询参数归一化规则（含空格、字面加号、编码路径与同名文件），实现正式 Windows `0.7.3+` ↔ Android 双向续播完整保留 `episodeMediaId` 并修复仅订阅同步无损合并。\n- **详情页手选同步、线路管理与离线缓存精准去重**：\n  - 竖屏直点剧集卡、后台分季迟到返回及置顶/移动/隐藏非当前线路后，按稳定 `lineId` 同步主按钮文案、目标与分页；隐藏当前手选线路后严格保持「等待重选」，打开离线缓存默认勾选 `0` 集。\n  - 详情页向离线缓存选择器传递确切剧集对象/媒体身份；`DownloadManager` 支持同名异源媒体指纹区分与旧 4 段任务键无损迁移，规范查询参数时对不同业务键排序、对同键多值保留原始次序，并识别剥离七牛私有链接配套 `e` + `token` 授权参数（同时保留无凭证 `e=1` / `e=2` 分集区分）。\n- **每次更新后官方防伪与自愿赞助提示**：\n  - 升级后首次正常启动温和展示一次永久免费防伪提醒、唯一官方更新渠道（`marcotv.wlj9919.top`）与自愿赞助入口，同步补齐作者腾讯视频号社媒标识。\n\n## 验证范围与硬件边界\n\n- **精确构建提交与复审闭环**：构建提交 `5abee50a7815b42c29291eb7fb3d1928b4556ff7`（`git_dirty: false`，`android-tv/`、`lite/`、`flutter/`、`macos/`、`shared/` 相对 `origin/main` 零改动），历经 17 轮独立复审（最终 P0 = 0、P1 = 0）。\n- **合并后构建与全量自动化复验**：\n  - `scripts/format_java.py --check --paths android-mobile`（`641` 个 Java 文件）、`scripts/sync_readme_versions.py --check`、`scripts/check_public_content.py`（`2837` 个追踪文件）全部通过；\n  - `run_mobile_codex_review_checks.py --verify-apk`（终版 APK DEX API 23 零禁用符号 + CPython `3.11.17-0` 双 ABI `stamp=3873e0f948966bc8` + `.idsig` v1/v2/v3/v4）、`run_mobile_detail_primary_button_checks.py`（`121` + `11` 真实队列回归）、`run_download_security_checks.py`、`run-query-audit.py",
       "ipas": []
     }
   ],
