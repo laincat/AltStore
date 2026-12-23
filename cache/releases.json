@@ -42023,41 +42023,41 @@
   "Provenance-Emu/Provenance": [
     {
       "tag": "alpha",
-      "name": "Provenance Alpha (943e34e)",
+      "name": "Provenance Alpha (d70a212)",
       "pre": true,
       "draft": false,
       "date": "2026-12-23",
-      "published_at": "2026-12-23T00:42:54Z",
-      "body": "## Alpha Build `943e34e`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`943e34e`](https://github.com/Provenance-Emu/Provenance/commit/943e34e8547b52c18a419ac602cffd3f3c411f2e) |\n| **Built** | 2026-12-23 00:41 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/51204888003) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\n943e34e85 build(dolphin): advance iCube to develop at 449d71cea2\n```\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid developer account or want the extensions.\n\n> This release is automatically updated on every successful develop push.\n\n<details><summary><b>Embedded cores</b> (per-IPA sizes)</summary>\n\n\nCores found inside each built IPA, with their installed size. A core that failed to build usually still ships a framework, so a size far below its siblings is the signal to look for.\n\n## Provenance-iOS-NoExtensions.ipa\n\n| | |\n|---",
+      "published_at": "2026-12-23T08:17:59Z",
+      "body": "## Alpha Build `d70a212`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`d70a212`](https://github.com/Provenance-Emu/Provenance/commit/d70a2121f151aee0f91b97b080b0eabfedd2e1d0) |\n| **Built** | 2026-12-23 08:15 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/51273466632) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\nd70a2121f build(dolphin): advance iCube to develop at b225728f02 (#4121)\n69854db27 [Agent] feat(input): controller navigation for the iOS library, sheets and Settings (#4118)\nd608be6a4 feat: edit built-in audio effects and presets live, including Dolphin (#4120)\naa9afc707 fix(input): open the pause menu from all four shoulders on a pad with only a Menu button (#4119)\n40d8aa97b fix(PVShaders): cache shader look classifications on catalog entries (#4117)\ncf1e16e4a [Agent] build(deps): update shared packages (#4112)\n67343630d fix: use lookup and remote library binaries rebuilt for PVSystems 1.0.5 (#4113)\n83ce3a7c1 [Agent] fix: keep Nearby Library dismissals temporary and adopt ContinuityKit 2.0.2 (#4111)\nd96cf5ae7 test: guard SkinKit controller-only viewport placement (#4116)\n9e3206389 fix: import CoreAudio for Catalyst DSP buffer access (#4114)\n```\n\n### Merged PRs\n- #4111: [Agent] fix: keep Nearby Library dismissals temporary and adopt ContinuityKit 2.0.2\n- #4112: [Agent] build(deps): update shared packages\n- #4113: fix: use lookup and remote library binaries rebuilt for PVSystems 1.0.5\n- #4114: fix: import CoreAudio for Catalyst DSP buffer access\n- #4116: [Agent] Adopt SkinKit 0.17.5 and test controller-only viewport placement\n- #4117: fix(PVShaders): cache shader look classifications on catalog entries\n- #4118: [Agent] feat(input): controller navigation for the iOS library, sheets and Settings\n- #4119: fix(input): open ",
       "ipas": [
         {
           "name": "Provenance-iOS-NoExtensions.ipa",
-          "size": 827215558,
+          "size": 827380937,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "id": 924835884,
-          "created_at": "2026-12-23T00:41:58Z",
-          "updated_at": "2026-12-23T00:42:31Z",
-          "digest": "sha256:7a5cc018a03182e097d62e58048039e34f57bf97c303e25b6b77c0c019bc1592",
+          "id": 926706240,
+          "created_at": "2026-12-23T08:15:28Z",
+          "updated_at": "2026-12-23T08:16:12Z",
+          "digest": "sha256:3e22603260f109e18baacab41ba48d6235e3b245ad5dddf518954f0fbaae0de3",
           "state": "uploaded"
         },
         {
           "name": "Provenance-iOS.ipa",
-          "size": 1239309849,
+          "size": 1239477178,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS.ipa",
-          "id": 924835878,
-          "created_at": "2026-12-23T00:41:58Z",
-          "updated_at": "2026-12-23T00:42:53Z",
-          "digest": "sha256:8ac79424e39382e59e7caec45ab91bcd01708e6e00b8aa2d1b811f1a49e47782",
+          "id": 926706233,
+          "created_at": "2026-12-23T08:15:28Z",
+          "updated_at": "2026-12-23T08:17:58Z",
+          "digest": "sha256:71bfd9531f2384b4a78419d40e97de431c06f247dd387ea9df38f0f24bdd4ac4",
           "state": "uploaded"
         },
         {
           "name": "Provenance-tvOS.ipa",
-          "size": 754200571,
+          "size": 754297362,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-tvOS.ipa",
-          "id": 924835874,
-          "created_at": "2026-12-23T00:41:58Z",
-          "updated_at": "2026-12-23T00:42:31Z",
-          "digest": "sha256:d8a894abb4136cccda2c18b821ba31ed1f7b35b6f5e28cbca6194cb273c801bc",
+          "id": 926706226,
+          "created_at": "2026-12-23T08:15:28Z",
+          "updated_at": "2026-12-23T08:17:22Z",
+          "digest": "sha256:4da14dda7b4c909eb51fb51f7a4c0b9c167aeb50a02eac356ab39b3c0196813e",
           "state": "uploaded"
         }
       ]
