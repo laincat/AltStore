@@ -60478,6 +60478,37 @@
   ],
   "gunnerkidBT/TwitchAdBlock": [
     {
+      "tag": "v32.5-0.1.39",
+      "name": "TwitchMods 0.1.39 for Twitch 32.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-23",
+      "published_at": "2026-12-23T05:07:47Z",
+      "body": "## What's New\n\n**Highlight Replies and Mentions** (Chat settings, off by default). Messages that reply to you or @mention you get a green highlight, so you can spot them in a busy chat.\n\n**New deleted message style: Red and Crossed Out.** Deleted Message Style has a third choice that shows the red highlight and a line through the text, so deleted messages stand out from other highlights.\n\n**Hide Followers-Only and Unique Chat Bar** (Declutter: Chat, off by default). Removes the bar above the chat box that says chat is in followers-only or unique chat mode, giving that space back to chat. If a message can't be sent, chat still tells you why.\n\n**See what a reply answers in landscape and iPad chat.** There, Twitch marks a reply with only the name it answers. Tap that name to see the message.\n\n**The sponsor logo stays hidden after returning to the app.** Unlocking the phone during background play could bring back a sponsor's logo above chat.\n\n**Smoother streams with 7TV Paints on.** When new paints arrived, chat redrew every line several times in a few seconds, which could make the stream stutter. Now it redraws at most once every 3 seconds.\n\n**Skip Proxy for Channels works on every channel.** Some channels load their stream from a newer Twitch address, and the list had no effect on them.\n\n## Downloads\n\n| File | Description |\n|------|-------------|\n| `tv.twitch-32.5-TwitchAdBlock-0.1.39.ipa` | Sideload IPA (AltStore / SideStore / Feather), includes the Safari extension |\n| `tv.twitch-32.5-TwitchAdBlock-0.1.39-no-plugins.ipa` | Sideload IPA without app extensions (TrollStore, or if you're out of app IDs) |\n| `com.level3tjg.twitchadblock_0.1.39_iphoneos-arm.deb` | Rootful deb (unc0ver / checkra1n) |\n| `com.level3tjg.twitchadblock_0.1.39_iphoneos-arm64.deb` | Rootless deb (Dopamine / palera1n) |\n",
+      "ipas": [
+        {
+          "name": "tv.twitch-32.5-TwitchAdBlock-0.1.39-no-plugins.ipa",
+          "size": 189401634,
+          "url": "https://github.com/gunnerkidBT/TwitchAdBlock/releases/download/v32.5-0.1.39/tv.twitch-32.5-TwitchAdBlock-0.1.39-no-plugins.ipa",
+          "id": 925905105,
+          "created_at": "2026-12-23T05:07:12Z",
+          "updated_at": "2026-12-23T05:07:47Z",
+          "digest": "sha256:dc97dca12491e6a225215f82d501b154bbd08cd02b4540e5b659420a40d2ad36",
+          "state": "uploaded"
+        },
+        {
+          "name": "tv.twitch-32.5-TwitchAdBlock-0.1.39.ipa",
+          "size": 200826179,
+          "url": "https://github.com/gunnerkidBT/TwitchAdBlock/releases/download/v32.5-0.1.39/tv.twitch-32.5-TwitchAdBlock-0.1.39.ipa",
+          "id": 925905129,
+          "created_at": "2026-12-23T05:07:12Z",
+          "updated_at": "2026-12-23T05:07:31Z",
+          "digest": "sha256:2d04173cac2a890b32587f1dcb83fc93bfefa464ffc3a8d4622e899603df1753",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v32.5-0.1.38",
       "name": "TwitchMods 0.1.38 for Twitch 32.5",
       "pre": false,
