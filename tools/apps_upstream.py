@@ -431,6 +431,18 @@ UPSTREAM_APPS = [
         "repo": 'willfaust/Madeira',
         "asset": lambda n: re.match('^Madeira\\-[0-9A-Za-z._+-]+\\.ipa$', n) is not None,
         "name": 'Madeira',
+        "releaseNotePrefixes": {
+            ('v0.3.0', '233'): (
+                '上游提醒（0.3.0 / build 233）：'
+                '\n- 每次运行游戏后会向 Madeira 团队发送游戏日志；如不希望发送，在 Settings → Logs 关闭 Send crash reports。'
+                '\n- 已安装 nightly build 234、235 或 236 的用户请保留现有版本，无需换装较旧的 build 233。'
+            ),
+            ('v0.3.3', '236'): (
+                '上游提醒（0.3.3 / build 236）：'
+                '\n- 每次运行游戏后会向 Madeira 团队发送游戏日志；如不希望发送，在 Settings → Logs 关闭 Send crash reports。'
+                '\n- 此版本与 camhoc/Madeira 的 nightly 0.2.236 为同一构建；已安装该 nightly 的用户无需重复安装。'
+            ),
+        },
         "developerName": 'willfaust',
         "subtitle": '影音娱乐 · 上游 willfaust',
         "category": 'entertainment',

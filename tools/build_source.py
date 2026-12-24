@@ -936,6 +936,20 @@ def clean_notes(body, limit=700):
     return t[:limit].rstrip() + ("…" if len(t) > limit else "")
 
 
+def with_release_note_prefix(version, cfg):
+    """Keep package-specific upstream cautions ahead of the summary cutoff."""
+    prefix = cfg.get("releaseNotePrefixes", {}).get(
+        (version.get("releaseTag"), version.get("buildVersion")))
+    if not prefix:
+        return version
+    notes = version.get("localizedDescription") or ""
+    # A restored previous entry may already carry this note.
+    if notes.startswith(prefix):
+        return version
+    return dict(version, localizedDescription=clean_notes(
+        prefix + ("\n\n" + notes if notes else "")))
+
+
 def icon_url_ok(url, tries=2):
     """图标可达性探测（结果正向缓存，避免复跑重复联网）。"""
     cache = _load("icons.json", {})
@@ -1825,6 +1839,7 @@ def build_catalog(per_app, refresh, reprobe, prev_path):
                                  and not any(v["releaseTag"] == compat_tag for v in flat_versions)):
                 flat_versions.append(version)
                 min_os = min(min_os, floor)
+        flat_versions = [with_release_note_prefix(v, cfg) for v in flat_versions]
         latest = flat_versions[0]
         # The stable track is the client's default route. Preview status is carried by
         # the release and notes; Beta on and off resolve to the same compatible list.

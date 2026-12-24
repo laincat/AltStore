@@ -531,6 +531,40 @@ class BuildSelectionTests(unittest.TestCase):
         self.assertEqual(v.validate(source), [])
         return source['apps'][0], carried
 
+    def test_madeira_cautions_survive_summary_cutoff_only_for_build_233(self):
+        cfg = next(c for c in b.APPS if c["name"] == "Madeira")
+        settings = {"releaseNotePrefixes": cfg["releaseNotePrefixes"]}
+        current = self.release('v0.3.0', '2026-12-24', ['current'], body='A' * 900)
+        compat = self.release('v0.1.3', '2026-12-01', ['compat'], body='Earlier release')
+        meta = {'current.ipa': self.metadata('0.3.0', '233', min_os='18.0'),
+                'compat.ipa': self.metadata('0.1.3', '4', min_os='17.0')}
+        app, _ = self.generate([current, compat], meta, **settings)
+        baseline, _ = self.generate([current, compat], meta)
+        head = app['versions'][0]
+        notes = head['localizedDescription']
+        self.assertIn('Send crash reports', notes)
+        self.assertIn('234、235 或 236', notes)
+        self.assertIn('较旧的 build 233', notes)
+        self.assertLessEqual(len(notes), 701)
+        self.assertEqual(app['releaseChannels'][0]['releases'], app['versions'])
+        self.assertEqual(app['versionDescription'], notes)
+        self.assertEqual(app['versions'][1], baseline['versions'][1])
+        self.assertEqual({k: v for k, v in head.items() if k != 'localizedDescription'},
+                         {k: v for k, v in baseline['versions'][0].items() if k != 'localizedDescription'})
+        self.assertEqual(b.with_release_note_prefix(head, settings), head)
+        other_build = dict(baseline['versions'][0], buildVersion='234')
+        self.assertEqual(b.with_release_note_prefix(other_build, settings), other_build)
+
+        # The later release has its own caution, not the build-233 downgrade warning.
+        newest = self.release('v0.3.3', '2026-12-24', ['newest'], body='B' * 900)
+        newer, _ = self.generate([newest, compat], dict(meta, **{
+            'newest.ipa': self.metadata('0.3.3', '236', min_os='18.0')}), **settings)
+        self.assertIn('Send crash reports', newer['versionDescription'])
+        self.assertIn('nightly 0.2.236', newer['versionDescription'])
+        self.assertNotIn('较旧的 build 233', newer['versionDescription'])
+        self.assertEqual(newer['releaseChannels'][0]['releases'], newer['versions'])
+        self.assertEqual(newer['versions'][1], baseline['versions'][1])
+
     def test_youproextra_higher_version_published_first_and_ios16_compatibility(self):
         compat = self.release('youproextra-ipa2', '2026-11-23', ['ios16'])
         newer = self.release('youproextra-ipa3', '2026-11-23', ['wrong-bundle', 'ios17'])
