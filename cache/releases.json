@@ -33876,6 +33876,26 @@
   ],
   "akinal5765-byte/Silverphase": [
     {
+      "tag": "v1.5.0",
+      "name": "Silverphase 1.5.0 — iOS",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-24",
+      "published_at": "2026-12-24T02:50:06Z",
+      "body": "## English\n\nSilverphase **1.5.0 (build 27)** for iOS/iPadOS 18 or later. This GitHub pre-release is a source milestone, **not an installer**. App Store availability remains subject to Apple processing and review.\n\n- **One negative, three ways to finish it.** In **Darkroom → Imaging Process**, choose **Optical Print** to change paper, print exposure and filtration. **Digital Scan (Beta)** makes a positive from the developed negative without using paper or enlarger settings. Choose **Direct Film Scan** to keep a negative image, including any film mask. Reversal stocks are always scanned directly.\n- **Grade after printing or scanning.** Eight-band HSL adjusts hue, saturation and lightness by color. Three-way wheels let you tint shadows, midtones and highlights independently. Vibrance favors muted colors; Saturation affects the whole image. You can bypass each tool without losing its settings. Grading leaves material profiles alone and does not affect Cineon DI.\n- **Reuse an edit.** Open **Presets…** to save a named preset from the current photo. Find it by name, apply it to one photo or a selection, and undo the application if needed. Edit presets live on the device and reuse compatible settings; they do not set the export format or size.\n- **RAW input.** On macOS, iOS or iPadOS 27 and later, Silverphase prefers Apple RAW 9 (including its DNG variant) only when Apple offers it for the file. If unavailable or the attempt fails, the app uses the system default. RAW local contrast is independent of sharpening and is off by default. Thumbnails and camera-preview brightness matching take the actual decoder and settings into account. This does not add unsupported cameras or guarantee a visible change in every photo.\n- **iPhone and iPad.** Export originals from the library without first rendering a JPEG. Aperture-priority capture supports hardware variable aperture on compatible formats, including on iPhone 18 Pro. Dragging an editing ruler requests fewer redundant previews, ",
+      "ipas": []
+    },
+    {
+      "tag": "macos-v1.5.0",
+      "name": "Silverphase 1.5.0 — macOS",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-24",
+      "published_at": "2026-12-24T02:49:59Z",
+      "body": "## English\n\nSilverphase **1.5.0 (build 10)** for Apple Silicon, macOS 15 or later.\n\n- **One negative, three ways to finish it.** In **Darkroom → Imaging Process**, choose **Optical Print** to change paper, print exposure and filtration. **Digital Scan (Beta)** makes a positive from the developed negative without using paper or enlarger settings. Choose **Direct Film Scan** to keep a negative image, including any film mask. Reversal stocks are always scanned directly.\n- **Grade after printing or scanning.** Eight-band HSL adjusts hue, saturation and lightness by color. Three-way wheels let you tint shadows, midtones and highlights independently. Vibrance favors muted colors; Saturation affects the whole image. You can bypass each tool without losing its settings. Grading leaves material profiles alone and does not affect Cineon DI.\n- **Reuse an edit.** Open **Presets…** to save a named preset from the current photo. Find it by name, apply it to one photo or a selection, and undo the application if needed. Edit presets live on the device and reuse compatible settings; they do not set the export format or size.\n- **RAW input.** On macOS, iOS or iPadOS 27 and later, Silverphase prefers Apple RAW 9 (including its DNG variant) only when Apple offers it for the file. If unavailable or the attempt fails, the app uses the system default. RAW local contrast is independent of sharpening and is off by default. Thumbnails and camera-preview brightness matching take the actual decoder and settings into account. This does not add unsupported cameras or guarantee a visible change in every photo.\n- **Performance.** Reduced redundant editing, preview and batch processing work.\n\nDownload `Silverphase-1.5.0-macOS-arm64.dmg` and verify `SHA256SUMS.txt`. The binary is ad-hoc signed (no Developer ID or notarization). Release build, DMG integrity, package identity, architecture, deployment floor, public resources and license checks passed. The full device and export regression suite was no",
+      "ipas": []
+    },
+    {
       "tag": "v1.4.6",
       "name": "Silverphase 1.4.6 — iOS",
       "pre": true,
