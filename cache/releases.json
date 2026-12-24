@@ -24345,6 +24345,27 @@
   ],
   "willfaust/Madeira": [
     {
+      "tag": "v0.3.1",
+      "name": "Madeira 0.3.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-24",
+      "published_at": "2026-12-24T08:25:26Z",
+      "body": "**New since 0.3.0**\n- Xbox library, with Game Pass subscriptions and the Game Pass catalog, by Adventures\n- Logitech mice: Mouse 4 and 5 can be held (iPadOS asks for Bluetooth once)\n- Fixes for A.A.U. Black Site and Need for Speed World\n\n**Known problem:** the app can close right after an Xbox sign-in. 0.3.2 fixes that.\n\n**Before you install**\n- It installs over the version you have and uses the same app ID.\n- It is the same build as nightly 0.2.234 from camhoc/Madeira, under its new name. If you already have that nightly or a newer one, there is nothing new here for you.\n- Game logs are sent to the Madeira team after each run. To stop that: Settings > Logs > Send crash reports.\n\n**Source:** the source zip below is the full source this build was made from. GitHub's own \"Source code\" links leave out Wine, FEX, DXMT and Madeira Dock.\n\nMadeira is by Will Faust and its contributors. All credits and licences are in the app and in the source zip.\n\n---\n\nWill Faust created Madeira, and none of this would be possible without him. Support him on Cash App: [&#36;willfaustcubergang](https://cash.app/$willfaustcubergang)\n\nCoffees help pay for Get Help and Claude, the tools behind every build. https://buymeacoffee.com/camhawk\n",
+      "ipas": [
+        {
+          "name": "Madeira-0.3.1.ipa",
+          "size": 402593416,
+          "url": "https://github.com/willfaust/Madeira/releases/download/v0.3.1/Madeira-0.3.1.ipa",
+          "id": 932784223,
+          "created_at": "2026-12-24T06:28:09Z",
+          "updated_at": "2026-12-24T06:29:41Z",
+          "digest": "sha256:461a53d58c0a64bd61e9e23951cb6db94c3e6e0d1e92a2998b2e20fdc98c1b3d",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.3.0",
       "name": "Madeira 0.3.0",
       "pre": false,
