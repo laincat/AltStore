@@ -110,7 +110,7 @@
 
 `com.willfaust.madeora` · [willfaust/Madeira](https://github.com/willfaust/Madeira)
 
-- 默认 `0.2.0`（构建 `5`） · iOS 18.0+ · [发行记录](https://github.com/willfaust/Madeira/releases/tag/v0.2.0)
+- 默认 `0.3.0`（构建 `233`） · iOS 18.0+ · [发行记录](https://github.com/willfaust/Madeira/releases/tag/v0.3.0)
 - 兼容 `0.1.3`（构建 `4`） · iOS 17.0+ · [发行记录](https://github.com/willfaust/Madeira/releases/tag/v0.1.3)
 
 [回到本分类](#应用)
