@@ -3789,6 +3789,16 @@
   ],
   "ARMSX2/ARMSX2": [
     {
+      "tag": "nightly-20261224",
+      "name": "ARMSX2 nightly 20261224 (731def87a5)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-24",
+      "published_at": "2026-12-24T16:28:49Z",
+      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- Android: regenerate the PGO profile on the code review fixes\n- Offer malisx2 on the Mali-G725 and G925\n- GS: a scratch copy drawn late says what alpha it wrote\n- Android: a comment names the function that says whether there is a malisx2 release\n- Android: Exit says when it stays open because of a backup or an import\n- Android: a setup that could not offer malisx2 leaves it to the library\n- Android: closing a game during its opening keeps the player's autosave\n- Android: a state loaded by hand stays when a game has just started\n- Android: Boot BIOS says why it does not start during a backup or an import\n- Android: Exit does not cut off the import of a memory card\n- Android: leaving during a game's opening no longer costs the player's place\n- Android: malisx2 is not advertised on a GPU that has no release of it yet\n- A Mali-G720 is offered malisx2 from release 0.7.4 ",
+      "ipas": []
+    },
+    {
       "tag": "nightly-20261223",
       "name": "ARMSX2 nightly 20261223 (28dba6071d)",
       "pre": true,
@@ -3921,27 +3931,6 @@
       "published_at": "2026-12-10T21:30:11Z",
       "body": "# ARMSX2 3.0.3\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/9a5b7fcf-6fe2-42d2-aec9-9dc00bfd7251\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/11e2e819-9295-4a0e-9261-dc147eb5ad36\" />\r\n\r\nWhat's new:\r\n\r\nARMSX2 now decides where its threads run on your device, and learns the best layout for each game as you play. That's @bmdhacks's thread placement, and it runs for every game. Overlays come to the quick menu and can be set per game or globally, EyeToy games see through your device's camera, .m3u playlists join the library, and RetroAchievements shows your progress in the library, not just in game, with a new filter for bonus sets. Virtua Fighter 2 and Sega Rally Championship run several times faster, as well as plenty of other fixes.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/3e79be20-cd48-461a-b4f5-bfb435056c1e\" />\r\n\r\n## Thread placement\r\n\r\n**ARMSX2 places its threads for you.** Phones mix fast and slow processor cores, and where the emulator's threads land decides how fast a game runs and how hard the phone works. ARMSX2 now sorts the cores into groups by speed and puts the EE, GS and VU1 threads on the fastest ones, with the helper threads out of their way. While you play, it measures every thread twice a second. Below full speed, it tries other layouts, such as moving a thread or turning the IOP thread or GS multi-threading on, and keeps one only when the frame rate clearly goes up. At full speed, it looks for the same frame rate with less work: waiting threads can sleep instead of spinning, and a change that makes a frame late is undone at once. What it learns is saved for each game and each core layout, so the next start begins with the best layout it found. It runs whether Auto-tune is on or off, and Reset auto-tune for this game clears what it learned. done by @bmdhacks\r\n\r\n<img width=\"1920\" height=\"1080\" alt",
       "ipas": []
-    },
-    {
-      "tag": "nightly-20261210",
-      "name": "ARMSX2 nightly 20261210 (0a9a34bac5)",
-      "pre": true,
-      "draft": false,
-      "date": "2026-12-10",
-      "published_at": "2026-12-10T04:46:01Z",
-      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- Android: overlays from the quick menu, set per game\n- Android: a held L2/R2 stays held while a stick moves\n- GS: the burst memo's filter is keyed by a quick key, not the signature\n- GS: one packet compare per burst memo lookup, block hashes read once\n- GS: the copy road's box holds the last row and column of a line\n- GS: the burst memo files a burst under a hash of its whole first draw\n- GS/Vulkan: draws that read the target as input attachments join the driver's run\n- Android: regenerate the PGO profile on master after the placement merge\n- Placement: a kept IOP thread off goes back on only where the IOP's work puts the EE over the frame\n- Android: regenerate the PGO profile on the thread placement tip\n- Placement: a kept IOP thread off goes back on when the EE's serial path is over the frame\n- Placement: the window record carries the EE's waits on the other threa",
-      "ipas": [
-        {
-          "name": "ARMSX2-nightly-20261210-0a9a34bac5-iOS-arm64.ipa",
-          "size": 41576863,
-          "url": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261210/ARMSX2-nightly-20261210-0a9a34bac5-iOS-arm64.ipa",
-          "id": 859963055,
-          "created_at": "2026-12-10T11:00:24Z",
-          "updated_at": "2026-12-10T11:00:26Z",
-          "digest": "sha256:b51ae6525e70b42ad05f1d42602b005548421bb9d4ec37d64897b45490d7b120",
-          "state": "uploaded"
-        }
-      ]
     },
     {
       "tag": "3.0.2",
@@ -24386,6 +24375,27 @@
     }
   ],
   "willfaust/Madeira": [
+    {
+      "tag": "v0.3.4",
+      "name": "Madeira 0.3.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-24",
+      "published_at": "2026-12-24T16:41:45Z",
+      "body": "**New since 0.3.3**\n- When a game fails the same way twice, Madeira tries the fix it knows for that at the next start, and keeps it only if it helped. Each game has its own switch: \"Fix this game automatically\"\n- 32-bit programs made with .NET 6 or newer no longer stop at start over a missing language data file\n- Settings changed on a game's page are kept when Madeira is swiped away or a download ends\n- Controllers: buttons no longer reach the page behind an open window or question, and a steady rumble no longer stops after 30 seconds\n- Touch and keyboard: two controls on one key no longer let go together, and holding a key on Wine Linux survives pressing another\n- Save backups made in the first run are found by games again; removing an old version of a mod no longer takes out the new one's plugin\n- GOG cloud saves are on again: an older save no longer replaces a newer one when the folder name differs only in capitals\n- Xbox: a new way to read which games you own, and Xbox start-up no longer holds up the launch\n- Safer downloads and installs for Epic, GOG, itch.io, EA and Xbox, and safer moves between drives\n- Sound that was silent before in 8-bit and 24-bit formats\n- Many repairs for DirectX 9, 10, 11 and 12, OpenGL, 32-bit games, memory and games that hang while closing\n- New settings for Black Ops III, Resident Evil Requiem, BeamNG.drive, Roblox Studio, PRAGMATA, SpaceEngine, Slay the Spire 2 on iPhone, and Sonic & SEGA All-Stars Racing. None has a device test on record yet\n- New credits page\n\n**Good to know**\n- After Stop on the starting screen, Madeira closes itself 30 seconds later if the game is still running. Quit game already did this.\n- The build number now follows the name: 0.3.4 is build 304.\n\n**Before you install**\n- It installs over the version you have and uses the same app ID.\n- Game logs are sent to the Madeira team after each run. To stop that: Settings > Logs > Send crash reports.\n\n**Source:** the source zip below is the full source this build was",
+      "ipas": [
+        {
+          "name": "Madeira-0.3.4.ipa",
+          "size": 426374210,
+          "url": "https://github.com/willfaust/Madeira/releases/download/v0.3.4/Madeira-0.3.4.ipa",
+          "id": 935318417,
+          "created_at": "2026-12-24T15:41:16Z",
+          "updated_at": "2026-12-24T15:43:18Z",
+          "digest": "sha256:39d468d67f649e9dbd72eb35de9958154dd29ce4a80a83b3acb4debe211c6839",
+          "state": "uploaded"
+        }
+      ]
+    },
     {
       "tag": "v0.3.3",
       "name": "Madeira 0.3.3",
