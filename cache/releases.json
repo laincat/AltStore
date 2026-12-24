@@ -24345,6 +24345,27 @@
   ],
   "willfaust/Madeira": [
     {
+      "tag": "v0.3.2",
+      "name": "Madeira 0.3.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-24",
+      "published_at": "2026-12-24T09:54:32Z",
+      "body": "**New since 0.3.1**\n- Xbox: the app no longer closes when Xbox refuses a sign-in. It shows what Xbox said instead\n- Every game page has an engine choice: Automatic, Wine iOS or Wine Linux\n- Touch buttons can have a long press delay\n- Updates for Workshop items, itch.io and Game Jolt games keep the old version, saves and mods safe until they are done\n- Save backups also take folders named Steam, Logs or Cache inside a game's own folder\n- Repairs for sound, memory, windows and Direct3D 12\n- New or updated settings for about 40 games, among them Persona 5 Royal, Deep Rock Galactic, Red Dead Redemption, State of Decay 2 and Company of Heroes 2\n\n**Before you install**\n- It installs over the version you have and uses the same app ID.\n- It is the same build as nightly 0.2.235 from camhoc/Madeira, under its new name. If you already have that nightly or a newer one, there is nothing new here for you.\n- Game logs are sent to the Madeira team after each run. To stop that: Settings > Logs > Send crash reports.\n\n**Source:** the source zip below is the full source this build was made from. GitHub's own \"Source code\" links leave out Wine, FEX, DXMT and Madeira Dock.\n\nMadeira is by Will Faust and its contributors. All credits and licences are in the app and in the source zip.\n\n---\n\nWill Faust created Madeira, and none of this would be possible without him. Support him on Cash App: [&#36;willfaustcubergang](https://cash.app/$willfaustcubergang)\n\nCoffees help pay for Get Help and Claude, the tools behind every build. https://buymeacoffee.com/camhawk\n",
+      "ipas": [
+        {
+          "name": "Madeira-0.3.2.ipa",
+          "size": 405523884,
+          "url": "https://github.com/willfaust/Madeira/releases/download/v0.3.2/Madeira-0.3.2.ipa",
+          "id": 933286175,
+          "created_at": "2026-12-24T08:26:56Z",
+          "updated_at": "2026-12-24T08:28:56Z",
+          "digest": "sha256:6edf0e4da4de64cc23bd0c44eec7e0fdba2d6b42927e3d9183b9deee785d2edf",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.3.1",
       "name": "Madeira 0.3.1",
       "pre": false,
