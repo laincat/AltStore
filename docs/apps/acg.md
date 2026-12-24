@@ -201,7 +201,7 @@
 
 `com.suwayomi.tachideskSorayomi` · [Suwayomi/Suwayomi-Tsumiru](https://github.com/Suwayomi/Suwayomi-Tsumiru)
 
-- 默认 `1.7.0`（构建 `5008`） · iOS 15.0+ · [发行记录](https://github.com/Suwayomi/Suwayomi-Tsumiru/releases/tag/v1.7.0)
+- 默认 `1.8.0`（构建 `5009`） · iOS 15.0+ · [发行记录](https://github.com/Suwayomi/Suwayomi-Tsumiru/releases/tag/v1.8.0)
 - 兼容 `1.1.5`（构建 `51`） · iOS 14.0+ · [发行记录](https://github.com/Suwayomi/Suwayomi-Tsumiru/releases/tag/v1.1.5)
 - 兼容 `0.9.2`（构建 `44`） · iOS 13.0+ · [发行记录](https://github.com/Suwayomi/Suwayomi-Tsumiru/releases/tag/v0.9.2)
 - 最近匹配的预发布资产标签 `v1.3.1`

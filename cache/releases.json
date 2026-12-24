@@ -34615,6 +34615,27 @@
   ],
   "Suwayomi/Suwayomi-Tsumiru": [
     {
+      "tag": "v1.8.0",
+      "name": "v1.8.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-24",
+      "published_at": "2026-12-24T05:16:28Z",
+      "body": "A manga and webtoon reader for your [Suwayomi](https://suwayomi.org/) server.\n\n### ✨ New Features\n\n- Added **Host server** on desktop under **Connection** and in first-run setup to download and run a local Suwayomi server automatically, with **Data folder**, **Server port**, **Allow local network access** and **Server channel** controls (@aaronbamblett)\n- Added **Storage location** under **Downloads** on Android so on-device downloads can be stored on a removable **SD card** (@aaronbamblett)\n- Added new-chapter notifications on iOS (@aaronbamblett)\n- Added a **No new chapters** badge under **Display** showing how many months have passed since a series' last chapter (@aaronbamblett)\n- Added a right-click context menu on series cards in the library on desktop (@aaronbamblett)\n- Added separate **Side padding** and **Side padding with gaps** settings for **Long strip** and **Long strip with gaps** (@aaronbamblett)\n- Added **Check for updates on launch** under **About** to turn off automatic startup update checks while keeping manual **Check for updates** working (@aaronbamblett)\n- Added native self-updates on macOS so **Check for updates** downloads and installs new releases in one click (@aaronbamblett)\n\n### ⚙️ Changes\n\n- Signed and notarized the macOS app with Apple so it opens without the unidentified developer warning (@aaronbamblett)\n- Required choosing Open Anyway once when upgrading on macOS from an earlier unsigned build and **Always Allow** once per saved login to keep existing data (@aaronbamblett)\n- Changed new installs to start with **Comfortable grid** in the library (@aaronbamblett)\n- Removed the Split tall images setting because tall pages in long strip are now always split automatically (@aaronbamblett)\n\n### 🚀 Improvements\n\n- Kept long-strip scrolling smooth on very tall pages on Android without blocking the UI (@aaronbamblett)\n- Reduced memory use on very tall long-strip pages across iOS, macOS, Linux and Windows (@aaronbamblett)\n- Reduced thumbnail mem",
+      "ipas": [
+        {
+          "name": "tsumiru-v1.8.0-ios.ipa",
+          "size": 17609340,
+          "url": "https://github.com/Suwayomi/Suwayomi-Tsumiru/releases/download/v1.8.0/tsumiru-v1.8.0-ios.ipa",
+          "id": 932452721,
+          "created_at": "2026-12-24T05:03:09Z",
+          "updated_at": "2026-12-24T05:03:11Z",
+          "digest": "sha256:c22eb7bc005a29c4af9676a728743ebea623d4d61b79c31b0e70f9d3aac4a2cb",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.7.0",
       "name": "v1.7.0",
       "pre": false,
