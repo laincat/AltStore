@@ -67407,6 +67407,27 @@
   ],
   "flectar/mail": [
     {
+      "tag": "v0.1.0-beta.2",
+      "name": "0.1.0-beta.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-24",
+      "published_at": "2026-12-24T20:31:50Z",
+      "body": "Beta 2 makes Flectar Mail feel at home on each system, with looks for Windows, macOS, iOS and Android. It brings event reminders and a full event editor, sign-in to Outlook and Microsoft 365 without your own app keys, contacts and calendars over JMAP, and a long list of fixes in reading, writing and syncing mail. It also starts about three times as fast.\n\nThis release includes 2,738 commits since beta 1. Here are the changes you'll notice most.\n\n## Looks\n\n- **A look for your system.** On Windows, macOS, iOS and Android, **Look** in Settings now offers the style of that system, with its font, icons, menus and dialogs. Flectar Mail's own look stays the default. A new choice shows the next time the app starts.\n- **A full menu bar on a Mac**, with the app's commands and their shortcuts. The icon in the Dock has a menu too, to write an email or check for new mail.\n- **Light or Dark goes all the way.** When you choose one of them, title bars and menus on a Mac, the window's frame on Windows and the keyboard on an iPhone follow.\n- **Omarchy colors.** On Omarchy 3.3 or later, Flectar Mail can follow the colors of your theme, except in the Flatpak.\n\n## Speed\n\n- **Starts about three times as fast.** On our Linux test computer, your mail shows about 0.3 seconds after the first start since a reboot, where beta 1 took 0.9. Later starts take about 0.1 seconds instead of 0.4.\n- **A third less memory** of its own with a message open: about 14 MB instead of 21. On Linux, far less of the program itself is loaded too.\n- **Everything shows in one step**, without placeholders or fading in: folders, searches and messages, and Calendar, Files, Contacts and Settings when you switch to them. The messages next to the open one are read ahead from this device.\n- **Big mailboxes open at once.** Trash, Spam and small folders no longer wait in a mailbox with 100,000 messages, and more mail loads as you scroll.\n- **Less work while you write and while the app rests.** Each letter costs a fraction o",
+      "ipas": [
+        {
+          "name": "flectar-mail-0.1.0-beta.2-ios-arm64.ipa",
+          "size": 111280352,
+          "url": "https://github.com/flectar/mail/releases/download/v0.1.0-beta.2/flectar-mail-0.1.0-beta.2-ios-arm64.ipa",
+          "id": 936621124,
+          "created_at": "2026-12-24T20:31:13Z",
+          "updated_at": "2026-12-24T20:31:17Z",
+          "digest": "sha256:1eaa9ee4ce5d7c924f02f3ccc07a7483a3efb1b3a5f0f06d3e5b35f4359b7028",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.1.0-beta.1",
       "name": "0.1.0-beta.1",
       "pre": false,

@@ -135,7 +135,7 @@
 
 `com.flectar.mail` · [flectar/mail](https://github.com/flectar/mail)
 
-- 默认 `0.1.0`（构建 `1001001`） · iOS 17.0+ · 预发布 · [发行记录](https://github.com/flectar/mail/releases/tag/v0.1.0-beta.1)
+- 默认 `0.1.0`（构建 `1001002`） · iOS 17.0+ · 预发布 · [发行记录](https://github.com/flectar/mail/releases/tag/v0.1.0-beta.2)
 
 [回到本分类](#应用)
 
