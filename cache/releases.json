@@ -43718,6 +43718,16 @@
   ],
   "Pilipala9919/MarcoMovie": [
     {
+      "tag": "android-tv-v0.7.28",
+      "name": "Marco Movie Android TV 0.7.28",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-24",
+      "published_at": "2026-12-24T04:22:54Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-24T04:22:19Z -->\n\n# Marco Movie Android TV 0.7.28\n\n发布日期：2026-12-21 · 版本代码 `140` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **全面重构 TV 搜索联想与匹配体验（对齐 TVBox / 影视仓 / OK 影视）**：\n  - **多源实时片名联想与大屏两列候选面板**：在爱奇艺 + 优酷 Soku 基础上接入 360 影视无鉴权补全，支持弱网级联耗时预算、SEO 尾缀剥离恢复干净片名、单字中文片名（如《影》）、续作紧跟主作排序，以及拼音输入模式下英文前缀直出优先（如 `jojo` → `JOJO的奇妙冒险`）；输入过程中右侧实时展示两列可点击联想片名，不再在打字途中过早触发全源并发搜索风暴，也不会因前缀单字截断误搜无关内容。\n  - **宽召回相关度排序 + 可选「宽松匹配 / 精准匹配」切换**：搜索结果默认采用宽召回 + 精准/前缀/包含/演员分层排序（支持不完整词、子串与演员导演搜索），同时过滤站点错误占位条目；结果页顶栏新增「宽松匹配 / 精准匹配」一键切换按钮并持久化保存。\n- **电视各品牌语音输入搜索 & 标准化外部搜索 Intent 入口**：\n  - **多品牌电视语音搜索兼容**：新增系统语音识别按钮与遥控器 `VOICE_ASSIST / ASSIST / SEARCH` 快捷键支持（兼容讯飞电视语音、小米、华为、海信、TCL、乐视、Google TV 等系统语音引擎），修复第三方语音输入法确认键未直接提交的问题，并智能清洗中文语音标点与口语引导词（同时保护《打开生活的正确方式》《搜索》等真实片名不被误截）。\n  - **稳定外部搜索入口（`com.pilipala.marcomovie.action.SEARCH` / `android.intent.action.SEARCH`）**：支持外部语音助手、遥控器、智能音箱与 Home Assistant 通过 `keyword` 或 `query` extra 直接打开搜索页并自动发起搜索；完整支持冷启动异步配置等待、`recreate()` 状态保全、热启动 `onNewIntent` 自动退出当前播放并复用搜索页、隐私空间拦截、80 码点长度清洗与 800ms 频率限制，并在「设置 → 片源与直播」提供「允许外部搜索请求」开关。\n- **Android 6 / 低内存电视起播崩溃加固与社区高优先级问题修复**：\n  - **小米电视 4（Android 6.0 / 128 MB）与 192 MB 机型起播加固**：Android 6.0 跳过高风险的宽松 `setCodecs(null)` OMX 探测；≤192 MB 或 API < 26 机型在自动解码下对常见 AAC/MP3 音频延迟加载 FFmpeg `dlopen`、IJK 自动模式不再强拉软件优先解码、动态按实时堆余量封顶 ExoPlayer 缓冲，并在起播前完整回收离屏缓存；加固 pre-API-30 崩溃面包屑串行保护与阶段诊断，消除正常退出竞态误报（#356）。\n  - **修复社区反馈问题**：修复 `TvScrollView` 离屏绘制子视图越界空指针（#353）；保护 TV 端 4K UHD / HDR 硬件流不被黑屏看门狗自动降级到 `TextureView` 并延长首帧宽限至 8 秒（#352）；补齐分类/片库页动态封面柔光并修复首页切卡柔光卡顿（#351）；媒体请求显式声明 `Accept-Encoding: identity`，修复抖音等投屏源返回 HTTP 400 无法播放的问题（#305）。\n",
+      "ipas": []
+    },
+    {
       "tag": "windows-v0.7.9",
       "name": "Marco Movie Windows x64 0.7.9",
       "pre": false,
@@ -45286,47 +45296,6 @@
           "state": "uploaded"
         }
       ]
-    },
-    {
-      "tag": "ios-v0.7.10",
-      "name": "Marco Movie iOS / iPadOS 0.7.10",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-27",
-      "published_at": "2026-11-27T01:10:07Z",
-      "body": "# Marco Movie iOS / iPadOS 0.7.10\n\n发布日期：2026-11-27。应用版本 `0.7.10`（构建号 `103`），继续提供**双包并行构建与 App 内自动分流更新**：主包基于 Xcode `26.6`（`iphoneos26.5` SDK，支持原生 iOS 26 / 27 Liquid Glass，`MinimumOSVersion = 15.0`），同步产出面向 iOS / iPadOS `14.0+` 设备的独立兼容包（Xcode `16.4` / `iphoneos18.5` SDK，`MinimumOSVersion = 14.0`）。本次版本落地与 Windows / Android 移动端完全统一的三端 `MMAILAB1` Ed25519 离线口令门禁与「AI 观影实验室」五大核心场景及双鉴权接入、更新后首次启动防骗与自愿赞助弹窗、设置页「支持开发者」卡片、Dock 长按气泡朝上避让与快捷菜单扩充、播放 HUD 底栏收纳与加高「更多」面板、全新透明流光丝带开屏融接动画、iPad 桌面图标冷启动黑屏修复，以及含中文路径的订阅源地址兼容解析。\n\n## 更新内容\n\n- **落地三端统一的 `MMAILAB1` Ed25519 离线口令门禁与「AI 观影实验室」五大核心场景**：\n  - **跨端通用 RFC 8032 Ed25519 纯离线口令门禁**：与 Windows、Android 移动端共用唯一正式验签公钥与 `marco-ai-lab-v1:` 域分隔协议，手机离线发码器签出的一枚三端通用口令可在三端直接解锁；完整支持 `plat` 多平台组合（如 `all`、`ios,android`、`ios,windows`）、`shared`、`exp_oauth`、`min_vc` 与过期自动重锁（`nowSec > exp`），本机仅持久化已签名口令原文且每次启动重新离线验签。未解锁默认态仅在「设置 → 通用」展示单行收口入口「AI 观影实验室（内测中 · 输入口令开启）」，隐藏所有未解锁 AI 入口并在 `AiService` 层硬性拦截绕过；口令弹窗支持剪贴板自动提取口令与跳转官方交流频道【Marco交流区】（`https://pd.qq.com/s/N45e3aaawv?b=9`），解锁后支持随时更换口令或退出内测重新锁定。\n  - **个人 API + 实验性订阅账号 PKCE 双鉴权与在线模型选择器**：支持标准 OpenAI 兼容（Chat Completions / Responses，自动适配 `o1` / `o3` / `o4` / `gpt-5` 推理模型参数）、Anthropic Messages 与 Google Gemini 协议，同时支持由 `exp_oauth` 口令权限管控的实验性 GPT 订阅账号 OAuth 2.0 PKCE 登录（本机回环回调与手动粘贴双通道，凭据仅存系统 Keychain），内置 `/models` 实时模型列表拉取与搜索选择，并修复设置子页滚动时顶栏文字重叠。\n  - **五大核心观影 AI 场景与自定义提示词技能**：上线「AI 字幕工坊」（外挂字幕双语精翻与双语时间轴校准）、「零剧透剧集伴侣」（严格按当前观看集数边界生成前情提要与人物关系卡）、「多源画质优选与网盘选集整理」（跨站点清晰度排序及网盘正片/花絮自动归类）、「今晚看什么 · 心情策展官」（仅在用户自有片库与收藏历史中按氛围推荐，严格拦截任何外部 URL 输出）与「智能排障医生」（脱敏网络/解码日志诊断建议），并支持自定义快捷提示词技能。\n- **新增每次更新后首次启动防骗与赞助弹窗及「关于与更新」支持卡片**：\n  - **更新后首次打开温和提示（`PostUpdateWelcomeDialog`）**：每次版本升级后首次进入应用展示一次，包含永久免费防售卖/「激活码」防骗提醒、认准唯一官网更新渠道（`marcotv.wlj9919.top`）及自愿赞助快捷入口（直达 `https://marcotv.wlj9919.top/movie/#donate`），隐私空间解锁态静默且与全新安装首次声明自动去重。\n  - **设置「关于与更新」支持开发者卡片**：新增克制真诚的支持说明卡片与直达官网捐赠区快捷按钮（无浏览器时自动复制链接提示）。\n- **优化底部 Dock 长按气泡朝上弹出并丰富四栏快捷操作菜单**：\n  - 修复 Flutter 液态玻璃 Dock 长按气泡向下遮挡 Dock 的问题，统一改为锚定在对应按钮正上方 `12pt` 向上弹出；\n  - 扩充四个标签页长按快捷菜单：`主页`（搜索影片、切换片源、刷新主页、回到顶部）、`直播`（导入",
-      "ipas": [
-        {
-          "name": "MarcoMovie-0.7.10-ios-iphone-ipad-unsigned.ipa",
-          "size": 69468545,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.10/MarcoMovie-0.7.10-ios-iphone-ipad-unsigned.ipa",
-          "id": 798396797,
-          "created_at": "2026-11-27T01:09:22Z",
-          "updated_at": "2026-11-27T01:10:05Z",
-          "digest": "sha256:ead1f601731a4d382d86846bfba49576469bc51d58af668ca0d18141e5eb2881",
-          "state": "uploaded"
-        },
-        {
-          "name": "MarcoMovie-0.7.10-ios-unsigned.ipa",
-          "size": 69468545,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.10/MarcoMovie-0.7.10-ios-unsigned.ipa",
-          "id": 798396811,
-          "created_at": "2026-11-27T01:09:23Z",
-          "updated_at": "2026-11-27T01:10:05Z",
-          "digest": "sha256:ead1f601731a4d382d86846bfba49576469bc51d58af668ca0d18141e5eb2881",
-          "state": "uploaded"
-        },
-        {
-          "name": "MarcoMovie-0.7.10-ios14-unsigned.ipa",
-          "size": 69467034,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.10/MarcoMovie-0.7.10-ios14-unsigned.ipa",
-          "id": 798396816,
-          "created_at": "2026-11-27T01:09:23Z",
-          "updated_at": "2026-11-27T01:10:05Z",
-          "digest": "sha256:03b015dca08e5953fd81c3ec9152c1f9dc195c63d13eecaa35825df66cf2481e",
-          "state": "uploaded"
-        }
-      ]
     }
   ],
   "TMaume/Recon-Bolt-Revived": [
@@ -46675,6 +46644,27 @@
     }
   ],
   "Kianuni/Erosion-CN": [
+    {
+      "tag": "v1.0.17",
+      "name": "Erosion-CN v1.0.17 (Build 42)",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-24",
+      "published_at": "2026-12-24T04:32:20Z",
+      "body": "",
+      "ipas": [
+        {
+          "name": "Erosion_v1.0.17_Bilingual.ipa",
+          "size": 7485332,
+          "url": "https://github.com/Kianuni/Erosion-CN/releases/download/v1.0.17/Erosion_v1.0.17_Bilingual.ipa",
+          "id": 932335893,
+          "created_at": "2026-12-24T04:32:07Z",
+          "updated_at": "2026-12-24T04:32:19Z",
+          "digest": "sha256:4b5063fdab747a86911c9d936fb785b93568ef25e3459b1af9ebd7b8295a3d6b",
+          "state": "uploaded"
+        }
+      ]
+    },
     {
       "tag": "v1.0.16",
       "name": "Erosion-CN v1.0.16 (Build 41)",
@@ -67440,6 +67430,16 @@
   ],
   "margbug01/MyDouyin": [
     {
+      "tag": "v0.3.35",
+      "name": "MyDouyin v0.3.35",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-24",
+      "published_at": "2026-12-24T04:30:46Z",
+      "body": "> [!TIP]\n> **下载 Android（手机 / 平板 / TV `.apk`）或 iOS（侧载 `.ipa`）？**\n> 桌面端与移动端已拆分独立发版，本页仅包含桌面端（macOS / Windows / Linux）与 Linux 伴侣安装包。\n> **[点此直达移动端最新版（`mobile-latest`）下载 APK / IPA](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n>\n> **Looking for Android APKs or iOS IPA?** Mobile builds are published separately on **[`mobile-latest`](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)**.\n\n- **Windows 播放更稳：显存释放、2K/4K 预取、长播自动换址与重影修复** 关闭视频后会自动释放 Windows 解码器显存缓冲，久刷不再内存一路上涨。拆轨代理在当前分块读完前提前预取下一块并扩大单边未读缓存，解决 2K/4K 高码率画面周期停顿与重复下载（#1059 #1272）。修复 Emby 转码线路续播时音画双读拉扯单个 ffmpeg 导致的 404 卡死（#1441）；B 站 4K 长播中途遇旧地址 403 或限速会自动重取新地址续播（#1427）；懂片帝等插件播到一半断流会自动重新解析当前线路保进度接上（#1434）。红果 Source Reader 改走 NV12 多线程转色解决 2×/3× 倍速上不去（#1419）；修复 Windows 首次创建 WebView 后全屏残留旧窗口帧的重影（#1457），以及特定直播间 AAC 参考电平标记导致音量偏小（#1289）。\n- **抖音：回翻加载、私信搜记录、验证与登录恢复** 回翻已缓存的视频不再多等 256 KiB，直播失效线路 3 秒快速切线（#1445 #1378）。私信打开直接复用后台轮询缓存、并发拉取好友/群聊资料、发消息抢占取消分享预加载，大幅减少打开与发送卡顿（#1379 #1094）；群聊和私信支持搜索消息并加载更早的聊天记录（#1396），已加载的「喜欢」和收藏夹支持页内搜索（#1421）。身份验证弹层 15 秒未出现会自动重载重试（#1360）；已登录搜索遇 `2483`/`need_login` 先经网页重确认，未登录列表补齐「登录抖音」按钮（#1093）；修复 `status 8` 误报与覆盖新登录态（#1440）。\n- **YouTube：Premium 登录态优先、广告与设置优化** 设置新增「播放时携带 YouTube 登录态」（默认开启），已登录 Premium 账号免前贴片广告等待，失败自动回退匿名（#1349）；广告通知与初始化分段同包到达时立刻拒绝，少等一轮（#1169）。播放器内临时切换画质不再覆盖全局默认画质，YouTube 与 TikTok 字幕开关独立拆分，「仅显示译文」偏好持久化保存，切换/移除账号清空旧状态且缓存改为按最早淘汰（#758）。\n- **番茄小说、红果、B 站与直播体验** 番茄小说支持从本地导入 TXT 小说（UTF-8/GBK/GB18030 自动识别与分章、离线保存），阅读器底栏新增小窗与隐身摸鱼控制（#1464）；进入「书架订阅」自动检查连载更新并显示红点（#1319）。统一红果「我的追剧」与「最近观看」已看完部数/集数统计口径（#1277）。B 站滚轮在画面上可改为滚动详情与评论而非调音量（#1426）；直播切走页面可继续后台播放（#1448），记住直播音量并支持固定启动音量（#1433）；聚合直播游客播放与已登录账号隔离（#1447）。全播放器统一进度条预览缩略图（含 App 推荐）与画面左上角音量提示。\n- **插件、漫画与小红书增强** 小红书新增「关注」频道按关注博主查看笔记（#1387）；小红书等多图图文详情页及原图查看器支持鼠标滚轮切换前后图片（#1463）。懂片帝接入自定义 `danmu_api` 弹幕源（#1454），首页「继续观看」新增翻页按钮且历史上限扩至 1000 部（#1460）。插件剧集已看集数标绿（#1432），下载支持自选剧集（#1430），清屏不再隐藏剧集弹幕（#1438 #1437）。漫画阅读器修复 Windows 全屏按钮被遮挡，新增顶部滑入工具栏、长按放大与滚轮翻页（#1436）。TVBox 报错写明原因并支持打开网盘文",
+      "ipas": []
+    },
+    {
       "tag": "v0.3.34",
       "name": "MyDouyin v0.3.34",
       "pre": false,
@@ -68712,16 +68712,6 @@
       "date": "2026-12-01",
       "published_at": "2026-12-01T04:54:51Z",
       "body": "- MyTV 的 PG 等订阅里，更多安卓站点能用了（#18）：订阅配置里写成 `./lib/…`、`../…` 的相对路径现在都会按订阅地址补全，以前只补全了开头的那一个，爬虫读不到 token 等文件就会失败。安卓源引擎的启动参数也和上游对齐，出错的站点不再拖垮整个引擎。\n- 修复 MyTV 猫眼资源时好时坏、经常打不开：它的部分视频服务器证书已经过期，以前会直接连接失败。现在只放过「证书过期」这一种情况，证书是假的或不属于这个网站的仍然会拒绝。（猫眼资源的服务器本身比较慢，高清片可能还是要等一会儿才能播。）\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.2.50",
-      "name": "MyDouyin v0.2.50",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-01",
-      "published_at": "2026-12-01T04:42:33Z",
-      "body": "- MyTV 可以浏览 AList 等站点的文件夹了（感谢 @melody0709，#18）：alist-tvbox 的「AList」这类 T4 站点会列出文件夹，以前点进去会被当成影片播放，提示「服务器拒绝了请求（HTTP 400）」；现在点文件夹会在片库里打开，上方显示路径，可以点「上一级」或路径返回，点视频文件才会播放。\n- 修复 MyTV 在 Windows 上播放爱奇艺资源等片源时一直没有画面：这些片源的视频分片前面套了一张假图片，系统播放器认不出来，现在会先去掉再播放。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
       "ipas": []
     }
   ],
