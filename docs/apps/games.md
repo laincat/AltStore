@@ -138,7 +138,7 @@
 
 `com.jevon.pocket8` · [jevonlipsey/pico-ios](https://github.com/jevonlipsey/pico-ios)
 
-- 默认 `1.6.2`（构建 `11`） · iOS 15.0+ · [发行记录](https://github.com/jevonlipsey/pico-ios/releases/tag/v1.6.2)
+- 默认 `2.0.0`（构建 `16`） · iOS 15.0+ · [发行记录](https://github.com/jevonlipsey/pico-ios/releases/tag/v2.0.0)
 - 最近匹配的预发布资产标签 `v1.6`
 
 [回到本分类](#应用)
