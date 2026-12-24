@@ -13,7 +13,7 @@
 
 `com.christianselig.Apollo` · [Apollo-Reborn/Apollo-Reborn](https://github.com/Apollo-Reborn/Apollo-Reborn)
 
-- 默认 `4.2.1`（构建 `306`） · iOS 15.0+ · [发行记录](https://github.com/Apollo-Reborn/Apollo-Reborn/releases/tag/v1.15.11_4.2.1)
+- 默认 `4.3.0`（构建 `307`） · iOS 15.0+ · [发行记录](https://github.com/Apollo-Reborn/Apollo-Reborn/releases/tag/v1.15.11_4.3.0)
 
 [回到本分类](#应用)
 
