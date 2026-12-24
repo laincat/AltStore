@@ -33892,7 +33892,7 @@
       "draft": false,
       "date": "2026-12-24",
       "published_at": "2026-12-24T02:49:59Z",
-      "body": "## English\n\nSilverphase **1.5.0 (build 10)** for Apple Silicon, macOS 15 or later.\n\n- **One negative, three ways to finish it.** In **Darkroom → Imaging Process**, choose **Optical Print** to change paper, print exposure and filtration. **Digital Scan (Beta)** makes a positive from the developed negative without using paper or enlarger settings. Choose **Direct Film Scan** to keep a negative image, including any film mask. Reversal stocks are always scanned directly.\n- **Grade after printing or scanning.** Eight-band HSL adjusts hue, saturation and lightness by color. Three-way wheels let you tint shadows, midtones and highlights independently. Vibrance favors muted colors; Saturation affects the whole image. You can bypass each tool without losing its settings. Grading leaves material profiles alone and does not affect Cineon DI.\n- **Reuse an edit.** Open **Presets…** to save a named preset from the current photo. Find it by name, apply it to one photo or a selection, and undo the application if needed. Edit presets live on the device and reuse compatible settings; they do not set the export format or size.\n- **RAW input.** On macOS, iOS or iPadOS 27 and later, Silverphase prefers Apple RAW 9 (including its DNG variant) only when Apple offers it for the file. If unavailable or the attempt fails, the app uses the system default. RAW local contrast is independent of sharpening and is off by default. Thumbnails and camera-preview brightness matching take the actual decoder and settings into account. This does not add unsupported cameras or guarantee a visible change in every photo.\n- **Performance.** Reduced redundant editing, preview and batch processing work.\n\nDownload `Silverphase-1.5.0-macOS-arm64.dmg` and verify `SHA256SUMS.txt`. The binary is ad-hoc signed (no Developer ID or notarization). Release build, DMG integrity, package identity, architecture, deployment floor, public resources and license checks passed. The full device and export regression suite was no",
+      "body": "## English\n\n**Build 11 correction (December 24):** Fixed an Apple RAW 9 DNG downsampling issue that could enlarge the upper-left portion of a photo instead of showing the full frame. Invalidated affected cached previews and brightness matches. Re-download the DMG if you installed build 10.\n\nSilverphase **1.5.0 (build 11)** for Apple Silicon, macOS 15 or later.\n\n- **One negative, three ways to finish it.** In **Darkroom → Imaging Process**, choose **Optical Print** to change paper, print exposure and filtration. **Digital Scan (Beta)** makes a positive from the developed negative without using paper or enlarger settings. Choose **Direct Film Scan** to keep a negative image, including any film mask. Reversal stocks are always scanned directly.\n- **Grade after printing or scanning.** Eight-band HSL adjusts hue, saturation and lightness by color. Three-way wheels let you tint shadows, midtones and highlights independently. Vibrance favors muted colors; Saturation affects the whole image. You can bypass each tool without losing its settings. Grading leaves material profiles alone and does not affect Cineon DI.\n- **Reuse an edit.** Open **Presets…** to save a named preset from the current photo. Find it by name, apply it to one photo or a selection, and undo the application if needed. Edit presets live on the device and reuse compatible settings; they do not set the export format or size.\n- **RAW input.** On macOS, iOS or iPadOS 27 and later, Silverphase prefers Apple RAW 9 (including its DNG variant) only when Apple offers it for the file. If unavailable or the attempt fails, the app uses the system default. RAW local contrast is independent of sharpening and is off by default. Thumbnails and camera-preview brightness matching take the actual decoder and settings into account. This does not add unsupported cameras or guarantee a visible change in every photo.\n- **Performance.** Reduced redundant editing, preview and batch processing work.\n\nDownload `Silverphase-1.5.0-mac",
       "ipas": []
     },
     {
@@ -42043,41 +42043,41 @@
   "Provenance-Emu/Provenance": [
     {
       "tag": "alpha",
-      "name": "Provenance Alpha (22f6155)",
+      "name": "Provenance Alpha (b92a07f)",
       "pre": true,
       "draft": false,
       "date": "2026-12-24",
-      "published_at": "2026-12-24T00:36:45Z",
-      "body": "## Alpha Build `22f6155`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`22f6155`](https://github.com/Provenance-Emu/Provenance/commit/22f61554df6773524a46df42f8fb6417c02913e7) |\n| **Built** | 2026-12-24 00:35 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/51469204064) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\n22f61554d build(deps): align getsentry/sentry-cocoa to 9.38.0 (#4132)\n```\n\n### Merged PRs\n- #4132: build(deps): align getsentry/sentry-cocoa to 9.38.0\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid developer account or want the extensions.\n\n> This release is automatically updated on every successful develop push.\n\n<details><summary><b>Embedded cores</b> (per-IPA sizes)</summary>\n\n\nCores found inside each built IPA, with their installed size. A core that failed to build usually still ships a framework, so a size far below its ",
+      "published_at": "2026-12-24T04:02:06Z",
+      "body": "## Alpha Build `b92a07f`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`b92a07f`](https://github.com/Provenance-Emu/Provenance/commit/b92a07f14c2400a3a6f386b3ff3816430e862354) |\n| **Built** | 2026-12-24 04:00 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/51494296350) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\nb92a07f14 [Agent] fix(input): isolate iOS library header focus updates (#4134)\n079953d11 [Agent] feat(input): navigate the iOS library header and customize controller shortcuts (#4133)\n```\n\n### Merged PRs\n- #4133: [Agent] feat(input): navigate the iOS library header and customize controller shortcuts\n- #4134: [Agent] fix(input): isolate iOS library header focus updates\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid developer account or want the extensions.\n\n> This release is automatically updated on every successful develop p",
       "ipas": [
         {
           "name": "Provenance-iOS-NoExtensions.ipa",
-          "size": 809673103,
+          "size": 826626764,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "id": 931381758,
-          "created_at": "2026-12-24T00:36:03Z",
-          "updated_at": "2026-12-24T00:36:30Z",
-          "digest": "sha256:d59fb8ae8f66cc20b7ac032f1e0ca5e08d7b913d5ce13b813860e8036282c83d",
+          "id": 932214049,
+          "created_at": "2026-12-24T04:01:01Z",
+          "updated_at": "2026-12-24T04:01:35Z",
+          "digest": "sha256:12723f6a40d3f35d37386efc64019033e673b29f48e25222e308c71d55a1a88f",
           "state": "uploaded"
         },
         {
           "name": "Provenance-iOS.ipa",
-          "size": 1221769386,
+          "size": 1238722877,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS.ipa",
-          "id": 931381759,
-          "created_at": "2026-12-24T00:36:03Z",
-          "updated_at": "2026-12-24T00:36:44Z",
-          "digest": "sha256:b3222d5a7d903955470e8da795589de9ce82946a8feb48da05b1bd2541f6092b",
+          "id": 932214047,
+          "created_at": "2026-12-24T04:01:01Z",
+          "updated_at": "2026-12-24T04:02:05Z",
+          "digest": "sha256:5031ceb8b7c5fdd1af41a2b42efcea97dac3b163145aad6c166a3f8f07693f39",
           "state": "uploaded"
         },
         {
           "name": "Provenance-tvOS.ipa",
-          "size": 754351703,
+          "size": 754350597,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-tvOS.ipa",
-          "id": 931381761,
-          "created_at": "2026-12-24T00:36:03Z",
-          "updated_at": "2026-12-24T00:36:36Z",
-          "digest": "sha256:4d8c83a9dc8b12c96fffbe1a90777d8429cb627753ac15c923defdabbc6e2f9f",
+          "id": 932214051,
+          "created_at": "2026-12-24T04:01:01Z",
+          "updated_at": "2026-12-24T04:01:39Z",
+          "digest": "sha256:85b75a9ca44614ccd06a38b4096043e0521880f1ed974e23b129411ce9a23803",
           "state": "uploaded"
         }
       ]
