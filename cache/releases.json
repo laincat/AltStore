@@ -42221,41 +42221,41 @@
   "Provenance-Emu/Provenance": [
     {
       "tag": "alpha",
-      "name": "Provenance Alpha (b92a07f)",
+      "name": "Provenance Alpha (698f7f9)",
       "pre": true,
       "draft": false,
       "date": "2026-12-24",
-      "published_at": "2026-12-24T04:02:06Z",
-      "body": "## Alpha Build `b92a07f`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`b92a07f`](https://github.com/Provenance-Emu/Provenance/commit/b92a07f14c2400a3a6f386b3ff3816430e862354) |\n| **Built** | 2026-12-24 04:00 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/51494296350) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\nb92a07f14 [Agent] fix(input): isolate iOS library header focus updates (#4134)\n079953d11 [Agent] feat(input): navigate the iOS library header and customize controller shortcuts (#4133)\n```\n\n### Merged PRs\n- #4133: [Agent] feat(input): navigate the iOS library header and customize controller shortcuts\n- #4134: [Agent] fix(input): isolate iOS library header focus updates\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid developer account or want the extensions.\n\n> This release is automatically updated on every successful develop p",
+      "published_at": "2026-12-24T14:42:14Z",
+      "body": "## Alpha Build `698f7f9`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`698f7f9`](https://github.com/Provenance-Emu/Provenance/commit/698f7f906016e2613a43e0aa9d906c17a8fca2bc) |\n| **Built** | 2026-12-24 14:37 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/51530102785) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\n698f7f906 fix: handle resilient netplay and distribution enums in binary consumers (#4139)\ncfdd117a8 [Agent] build: use Mac Studio for trusted Dev workspace builds (#4136)\n3c744bb5d fix: use picker copies for LiveContainer library imports (#4137)\n1d8459a8d feat: add, remove and reorder AUv3 effects live, including Dolphin (#4135)\naba2dfd73 refactor: consume tagged PVJIT, PVControllerDSU and PVNetplay frameworks (#4138)\n```\n\n### Merged PRs\n- #4135: feat: add, remove and reorder AUv3 effects live, including Dolphin\n- #4136: [Agent] build: use Mac Studio for trusted Dev workspace builds\n- #4137: fix: use picker copies for LiveContainer library imports\n- #4138: refactor: consume tagged PVJIT, PVControllerDSU and PVNetplay frameworks\n- #4139: fix: handle resilient netplay and distribution enums in binary consumers\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ip",
       "ipas": [
         {
           "name": "Provenance-iOS-NoExtensions.ipa",
-          "size": 826626764,
+          "size": 827341739,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "id": 932214049,
-          "created_at": "2026-12-24T04:01:01Z",
-          "updated_at": "2026-12-24T04:01:35Z",
-          "digest": "sha256:12723f6a40d3f35d37386efc64019033e673b29f48e25222e308c71d55a1a88f",
+          "id": 935015758,
+          "created_at": "2026-12-24T14:37:51Z",
+          "updated_at": "2026-12-24T14:38:43Z",
+          "digest": "sha256:6dbd04c0c0008873899175360314cf4073daf8c3a42ac0412951f09e4257c60a",
           "state": "uploaded"
         },
         {
           "name": "Provenance-iOS.ipa",
-          "size": 1238722877,
+          "size": 1239437879,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS.ipa",
-          "id": 932214047,
-          "created_at": "2026-12-24T04:01:01Z",
-          "updated_at": "2026-12-24T04:02:05Z",
-          "digest": "sha256:5031ceb8b7c5fdd1af41a2b42efcea97dac3b163145aad6c166a3f8f07693f39",
+          "id": 935015756,
+          "created_at": "2026-12-24T14:37:51Z",
+          "updated_at": "2026-12-24T14:42:13Z",
+          "digest": "sha256:50599e77740dd9ab773e4cc1465c19afa40819a7dac66442781992f3019063bd",
           "state": "uploaded"
         },
         {
           "name": "Provenance-tvOS.ipa",
-          "size": 754350597,
+          "size": 754329103,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-tvOS.ipa",
-          "id": 932214051,
-          "created_at": "2026-12-24T04:01:01Z",
-          "updated_at": "2026-12-24T04:01:39Z",
-          "digest": "sha256:85b75a9ca44614ccd06a38b4096043e0521880f1ed974e23b129411ce9a23803",
+          "id": 935015759,
+          "created_at": "2026-12-24T14:37:51Z",
+          "updated_at": "2026-12-24T14:38:32Z",
+          "digest": "sha256:cb0425a9c55f36121b1dd7bf5aa0eeab9ea3098ae30373834d36d09c968f1ced",
           "state": "uploaded"
         }
       ]
