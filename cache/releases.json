@@ -3789,6 +3789,16 @@
   ],
   "ARMSX2/ARMSX2": [
     {
+      "tag": "3.0.6",
+      "name": "ARMSX2 3.0.6 ",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-24",
+      "published_at": "2026-12-24T18:19:05Z",
+      "body": "# ARMSX2 3.0.6\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/a9624f05-756c-4ac2-8cca-11a377a6362e\" />\r\n\r\n## A new pause menu and settings\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/8c7967b2-eb29-42f0-b33d-f6c4056d2698\" />\r\n\r\nThe pause menu and settings are reorganized by task: what you need in the middle of a game is right in front of you, and everything else is easy to find. Quick Save and Quick Load are front and center on the Game tab now, with a picture of the state and when it was made. Step through the slots or pick one from the list. Choose Rotate, and quick saves keep a history of their own beside your numbered slots. done by @bmdhacks\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/d508768e-ed3c-49e9-9f28-a1d300185395\" />\r\n\r\n**Tabs for what you do.** Game, Display, Fixes, Speed, Controls and Features each hold the live actions for that job. Switch between them with a tap, a swipe or your controller.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/621f6ad9-2afc-4ef2-bc1f-75f5f9ae4f40\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/957ff8be-a516-4139-bca3-a0ccc4cf727c\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/935cf49b-0ab3-4def-b877-a69b3d3f435f\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/53992ac1-5593-4f03-b754-be80319f8df8\" />\r\n\r\n**Features.** Texture packs, Discord, Remote Play, network play, the second screen, TV mode and 3D / Cardboard Mode now share one home, with their setup and status right there.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/346c8063-f7b1-44a8-bd22-be470d2accff\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com",
+      "ipas": []
+    },
+    {
       "tag": "nightly-20261224",
       "name": "ARMSX2 nightly 20261224 (731def87a5)",
       "pre": true,
@@ -4142,16 +4152,6 @@
       "date": "2026-09-30",
       "published_at": "2026-09-30T01:17:44Z",
       "body": "# ARMSX2 2.7.2\r\n\r\nSo we were thinking to ourselves, how could we match ARMSX3 supporting .p3t PS3 Themes directly in app for ARMSX2? Well: \r\n\r\n## Memory Card Covers\r\n\r\n**Your games, as their save icons.** Turn it on in the library's menu (⋮), under Memory card covers:\r\nCovers can be Animated or Still, and box art stays wherever a game has no icon. In Animated, every cover\r\non screen turns and plays its own animation, seen from a little above, as on the console, and lit the\r\nway its save asks. They are the real 3D icons, drawn by the GPU with smooth edges, not pictures of them.\r\nStill turns each one to face you. Icon motion chooses Spin, or No spin, which faces front and plays only\r\nthe icon's own animation. Covers work in the grid, the list, and on the shelf (reflection included) and in\r\nRecently Played, and in the grid and on the shelf they always carry the game's name underneath, since an\r\nicon says less than box art about which game it is. Off by default. done by @jpolo1224\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/a8371e45-a88a-4ede-b7bf-9b2243076f99\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/839eed72-3727-437a-a5de-49ad855cac30\" />\r\n\r\n**Where the icons come from.** First your own memory cards, any size, folder cards included. Then secondary, the\r\ngame's own disc: ARMSX2 looks inside ISO and CHD images, CVM containers included, for the icon the game\r\nwrites to a card. On the library we tested it and found one on about four discs in ten, it looks once per\r\ndisc and remembers the result for the future. Thirdly, there is Online Icons. A save's icon wins over the disc's, and the disc's over the online one. done by @jpolo1224\r\n\r\n**The Icon Museum.** Every icon you have, full screen and moving, one at a time: the ones on your cards,\r\nthen the ones found on your discs, then every icon of the online set (if you have it downloaded). Each stands on\r\nits save's own ",
-      "ipas": []
-    },
-    {
-      "tag": "2.7.1",
-      "name": "ARMSX2 2.7.1",
-      "pre": false,
-      "draft": false,
-      "date": "2026-09-25",
-      "published_at": "2026-09-25T18:39:10Z",
-      "body": "# ARMSX2 2.7.1\r\n\r\nWhat's new: \r\n\r\n## ARMSX2 Turnip: our own GPU driver\r\n\r\n**We now build our own Adreno driver.** ARMSX2 Turnip is our build of Turnip, the open-source Vulkan\r\ndriver for Adreno GPUs, with a change of our own made for PS2 emulation. Pick it from the driver\r\nlist: it is recommended on Adreno 650 to 699 (Snapdragon 865, 870 and 888). The source is public at\r\ngithub.com/bmdhacks/armsx2-turnip. done by @bmdhacks \r\n\r\n**Games that read back the frame they are drawing run much faster on Adreno.** PS2 games do this\r\nconstantly, and on Adreno it meant copying the frame before each such draw. The renderer now asks\r\nthe driver database how each GPU and driver handle it. With ARMSX2's own Turnip build on Adreno 650\r\nto 699, the driver orders those reads itself: 2 to 3 times faster where they are what the frame\r\ncosts, as in Splashdown at native resolution on a Snapdragon 865, which went from 54.7 ms to 22.4 ms\r\na frame. On Adreno 730 and up with any Turnip, Stuntman and WRC 3 run 17 to 21% faster, Every\r\nother GPU and driver keeps what it had. done by @bmdhacks \r\n\r\n**ARMSX2's Turnip driver is in the driver list**, and recommended on Adreno 650 to 699. It is Mesa\r\n26.1.2 plus one Turnip change for those GPUs. done by @bmdhacks \r\n\r\n## Emulation\r\n\r\n**Faster recompilers.** By implementing a host of optimization concepts dreamed up by @pstef, the EE, VU and IOP recompilers and VIF unpacks now generate tighter ARM64 code and run about 10% faster, with every change checked by new instruction-level tests. On lower-end devices most games are held back by GS, so expect this mostly as real battery and heat savings. VU LQD and SQD addressing from vi00 and ILW's lane selection also match the console now. \r\n\r\n**Analog trigger pressure for L2 and R2.** On pads and handhelds with analog triggers, Pad -> Button\r\nmapping now offers Analog pressure on L2 and R2, so the game gets how far the trigger is pulled\r\ninstead of on or off, with a response curve for short handheld triggers ",
       "ipas": []
     }
   ],
@@ -13348,6 +13348,27 @@
   ],
   "twobirdsfly/Hentai-Park": [
     {
+      "tag": "v0.18.2",
+      "name": "HentaiPark v0.18.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-24",
+      "published_at": "2026-12-24T18:46:48Z",
+      "body": "## 中文\n\n### 新功能\n\n- 五端统一新版排行榜，支持区分市场与站点榜单、按作品、女优、分类或卖家类型浏览，支持行内筛选项、显隐已屏蔽内容及按分区配置详情和搜索站点。\n- Windows 新增音声后台播放迷你控制栏和收藏更新列表，可在书库查看新章节并直接打开或加入下载队列；Android、Apple、Windows、Linux 和 Web 进一步统一站内与聚合搜索联想，尊重无痕模式与排除站点设置。\n- Linux 新增离线安装内置标签词包、列表与网格目录切换，以及指定章节和读到此处标记已读的入口。\n\n### 改进\n\n- 优化长章节下载、封面缓存、标签词包查找、屏蔽规则匹配和流式备份的速度与内存占用，减少后台备份与高频刷新的卡顿。\n- 改善多端大字号、窄屏与主题对比度体验：Android 统一阅读器纸张与状态栏明暗对比并完整显示长标题和酒馆多会话信息；Windows 优化短窗与窄窗书架、下载行和操作栏布局；Linux 改善深浅主题对比度与全屏自动隐藏控制栏；Web 优化漫画翻页条、酒馆短屏布局、选文浮栏和字幕时间轴可读性。\n- Web 漫画导出改为逐页流式生成，导出前可预览页数与体积上限并支持调整每卷页数，超限时可直接重选分卷重试。\n- Apple 优化多窗口书库刷新、同站下载额度复用、省流模式封面缓存与音声目录字幕索引。\n\n### 修复\n\n- 修复 Android 漫画末页返回详情时阅读位置回退、进度保存失败无提示、移出最近任务后失败下载持续占用唤醒锁，以及音声暂停后仍轮询的问题。\n- 修复 Windows 历史记录打开本地漫画和酒馆会话失败、切换标签时后台播放自动切集抢占当前页面、文章内视频无法播放或续播、酒馆离页丢草稿，以及窗口关闭准备失败导致标签页空白的问题。\n- 修复 Linux 从首页进入详情缺失章节与下载入口、反复进出长会话导致内存持续增长、横封导致宽屏书架退化为单列、撤销操作误报成功，以及网页视频线路无法打开和快照绕过屏蔽规则的问题。\n- 修复 Web 竖屏虚拟手柄遮挡游戏画面与离屏仍持续刷新、日漫模式页码反排、工具栏收起后压住下一章按钮、播放进度触发整库重复拉取，以及直播录制清单体积膨胀与无详情短视频无法播放的问题。\n- 修复删除下载任务最后一个未完成章节后状态仍停留在失败或暂停，以及按章删除后已下载体积累计不准确的问题。\n\n## English\n\n### New\n\n- Unified rankings across all five platforms with separate market and site boards, work, actress, genre and seller views, inline filter options, a toggle for blocked items, and per-category detail and search site preferences.\n- Windows adds a background audio mini player bar and a favorites updates view to open or queue newly discovered chapters. Search suggestions across Android, Apple, Windows, Linux and Web now cover both site and aggregate search while respecting incognito mode and excluded sites.\n- Linux adds offline installation for bundled tag packs, list and grid directory switching, and actions to mark specific chapters or chapters up to the current position as read.\n\n### Improvements\n\n- Improved performance and memory usage for long-chapter downloads, cover caching, tag dictionary lookups, block rule matching and streaming backups, reducing stalls during background backups and frequent refreshes.\n- Improved large-font, narrow-screen and theme contrast across platf",
+      "ipas": [
+        {
+          "name": "HentaiPark-0.18.2-100-ios-arm64-unsigned.ipa",
+          "size": 21253773,
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.18.2/HentaiPark-0.18.2-100-ios-arm64-unsigned.ipa",
+          "id": 936182509,
+          "created_at": "2026-12-24T18:46:27Z",
+          "updated_at": "2026-12-24T18:46:29Z",
+          "digest": "sha256:caac04fc3da7a7b928bf6a3a898dc2c6a785478c924ac845e3a2f8e742c9ec97",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.18.1",
       "name": "HentaiPark v0.18.1",
       "pre": false,
@@ -13833,16 +13854,6 @@
       "date": "2026-11-13",
       "published_at": "2026-11-13T03:14:49Z",
       "body": "## 中文\n\n### 新功能\n- 移动端游戏资源通过弹窗展示分享链接、提取码与解压密码，支持分别复制和一键复制全部。\n\n### 改进\n- 补齐阅读、下载、资料、音声字幕与弹幕等页面的文本翻译，已命中词包的内容直接使用译名，编号、链接、密码和账号保持原文。\n- 屏蔽预设区分普通规则与扩大范围规则，支持分别编辑和删除，减少歧义词造成的误判。\n- 次元茶馆与 Literotica Audio 站内使用文字列表，搜索与筛选结果保持一致；主页和域页继续使用卡片。\n- 无封面作品使用手柄、耳机、书本等内容图标，退出账号时显示处理进度并防止重复点击。\n- 播放支持原站返回的新 CDN 地址，减少站点更换播放域名或表单参数造成的失效。\n\n### 修复\n- EH 联想支持本地词库原词、译名及简繁输入匹配。\n- 修复结构化标签缓存与详情屏蔽遗漏，统一屏蔽提示并补齐页面临时显隐入口。\n- 详情顶部标题与副标题完整换行，避免长译文被行数限制截断。\n- 修复次元茶馆回复获取分享链接时提示站点表单地址无效的问题。\n- 修复部分站点表单、分页与跳转地址变化后无法继续浏览的问题。\n\n## English\n\n### New\n- Mobile game resources now show sharing links, access codes, and archive passwords in a dialog, with individual and copy-all actions.\n\n### Improvements\n- Expanded text translation across reading, downloads, metadata, voice subtitles, and live comments. Dictionary matches use their translations directly, while IDs, links, passwords, and accounts remain unchanged.\n- Blocking presets now separate standard and expanded rules, with independent editing and deletion to reduce ambiguous matches.\n- Cycg and Literotica Audio now use text lists within the site, including search and filtered results; Home and domain pages retain cards.\n- Works without covers use content icons such as gamepads, headphones, and books. Signing out shows progress and prevents repeated taps.\n- Playback accepts new CDN addresses returned by sites, reducing failures when playback domains or form parameters change.\n\n### Fixes\n- EH suggestions now match local original names, translations, and simplified or traditional Chinese input.\n- Fixed lost structured tags in cached lists and missing detail filtering, with consistent notices and temporary visibility controls.\n- Detail titles and subtitles wrap fully, avoiding line limits that cut off longer translations.\n- Fixed the invalid site form address error when replying to retrieve sharing links on Cycg.\n- Fixed browsing failures caused by changes to site forms, pagination, and redirect addresses.\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.13.5",
-      "name": "HentaiPark v0.13.5",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-13",
-      "published_at": "2026-11-13T01:01:31Z",
-      "body": "## 中文\n\n### 修复\n- 修复部分站点退出登录后仍保留登录状态、刷新后重新显示已登录的问题。\n- 修复退出登录依赖原站联网验证，导致网络异常或网页验证时无法正常完成退出的问题。\n- 修复后台浏览器验证过早停止重试，导致次元茶馆等站点登录或内容读取失败的问题。\n\n## English\n\n### Fixes\n- Fixed some sites retaining their login session after signing out and showing the account as signed in again after refreshing.\n- Fixed sign-out depending on an online account check, which could prevent completion during network failures or browser verification.\n- Fixed background browser verification stopping retries too early, causing sign-in or content loading to fail on Cycg and other sites.\n",
       "ipas": []
     }
   ],
