@@ -63711,22 +63711,22 @@
   ],
   "InukaAsith/TwinDesk": [
     {
-      "tag": "v3.4.0",
-      "name": "TwinDesk v3.4.0 : Make it yours. Plugins, Automations, themes and a fully customizable TwinDesk",
+      "tag": "v3.4.1",
+      "name": "TwinDesk v3.4.1 : Make it yours. Plugins, Automations, themes and a fully customizable TwinDesk",
       "pre": false,
       "draft": false,
-      "date": "2026-12-23",
-      "published_at": "2026-12-23T14:10:53Z",
-      "body": "## TwinDesk 3.4.0: Make it yours. Plugins, Automations, themes and a fully customizable TwinDesk\r\n\r\nEverything in TwinDesk is now yours to change. A **plugin store** adds whole features: **AI agents** that use your phone as far as you allow, a **command palette** for everything, eight new **crossing animations**, **phone games on your keyboard**, **automations** and more. **Themes** change the look. **Home, the sidebar and the pages** are yours to arrange, on the computer and on the phone. And **Share by QR code** sends files to any device on your network, even one without TwinDesk.\r\n\r\n![TwinDesk 3.4](https://raw.githubusercontent.com/InukaAsith/TwinDesk/main/.github/assets/v34-hero.jpg)\r\n\r\n## ⬇️ Get TwinDesk 3.4.0\r\n\r\nPick your device. Every computer and phone you pair should run 3.4.0; an older one still connects, and a new feature turns on once both sides have it.\r\n\r\n#### Standard\r\n\r\n| Device | Download | Runs on |\r\n|---|---|---|\r\n| 🪟 **Windows** | [Installer x64](https://github.com/InukaAsith/TwinDesk/releases/download/v3.4.0/TwinDesk-Setup-3.4.0.exe) · [Installer ARM](https://github.com/InukaAsith/TwinDesk/releases/download/v3.4.0/TwinDesk-Setup-3.4.0-arm64.exe) | Windows 10 or 11 (ARM: Windows 11 on ARM) |\r\n| 🍎 **Mac** | [Apple silicon](https://github.com/InukaAsith/TwinDesk/releases/download/v3.4.0/TwinDesk-3.4.0-arm64.dmg) · [Intel](https://github.com/InukaAsith/TwinDesk/releases/download/v3.4.0/TwinDesk-3.4.0-x64_Intel.dmg) | macOS 13 Ventura or newer |\r\n| 🤖 **Android** | [Full](https://github.com/InukaAsith/TwinDesk/releases/download/v3.4.0/TwinDesk-3.4.0-full.apk) · [Limited](https://github.com/InukaAsith/TwinDesk/releases/download/v3.4.0/TwinDesk-3.4.0.apk) | Android 10 or newer (wireless debugging: 11). Full adds notification access, SMS and Accessibility |\r\n| 📺 **Android TV** | [TwinDesk TV](https://github.com/InukaAsith/TwinDesk/releases/download/v3.4.0/TwinDesk-TV-3.4.0.apk) | Android TV 7.0 or newer |\r\n| 📱 **iPhone and iPad** | [TwinDesk.ipa](https:/",
+      "date": "2026-12-24",
+      "published_at": "2026-12-24T02:10:38Z",
+      "body": "## TwinDesk 3.4.1: Make it yours. Plugins, Automations, themes and a fully customizable TwinDesk\n\nEverything in TwinDesk is now yours to change. A **plugin store** adds whole features: **AI agents** that use your phone as far as you allow, a **command palette** for everything, eight new **crossing animations**, **phone games on your keyboard**, **automations** and more. **Themes** change the look. **Home, the sidebar and the pages** are yours to arrange, on the computer and on the phone. And **Share by QR code** sends files to any device on your network, even one without TwinDesk.\n\n> [!IMPORTANT]\n> **3.4.1 is a hotpatch and replaces 3.4.0.** On Linux, 3.4.0 stopped while starting and no window came. Sorry: opening the app on Linux wasn't tested before that release. If you have 3.4.0 on Linux it can't update itself, so download 3.4.1 below and install it over it. Your settings and paired devices stay.\n\n<details>\n<summary>What the hotpatch fixes</summary>\n\n- **Linux: TwinDesk opens again** (#645, #649, #646 by [@icariantk](https://github.com/icariantk)). 3.4.0 stopped while starting, on\n  every distribution and in both modes, and no window came. An installed 3.4.0 can't update itself: download 3.4.1 and\n  install it over it. Thanks to [@mehmedyusufo](https://github.com/mehmedyusufo), who found the cause,\n  [@WAABoy](https://github.com/WAABoy), [@rad14-dev](https://github.com/rad14-dev) and [@nanikore-araiwa](https://github.com/nanikore-araiwa).\n- **TwinDesk TV: a left-click in Accessibility mode** (#641, #642 by [@vaibhav011286](https://github.com/vaibhav011286)): when the TV\n  refuses the tap, the item under the pointer is pressed instead.\n- **Android: the names under Home's shortcuts are no longer cut off on phones** (#640 by [@bercedev](https://github.com/bercedev)).\n- **Clipboard and Notifications open on their list again**, not on the settings left open there before (#484, #643 by\n  [@bercedev](https://github.com/bercedev)). Search still finds those settings.\n- *",
       "ipas": [
         {
           "name": "TwinDesk.ipa",
-          "size": 5707204,
-          "url": "https://github.com/InukaAsith/TwinDesk/releases/download/v3.4.0/TwinDesk.ipa",
-          "id": 928196728,
-          "created_at": "2026-12-23T13:28:38Z",
-          "updated_at": "2026-12-23T13:28:39Z",
-          "digest": "sha256:16ded6d1732fc26e9f13f1d7352a57889da874206a58e19378f57708a3e78280",
+          "size": 5707205,
+          "url": "https://github.com/InukaAsith/TwinDesk/releases/download/v3.4.1/TwinDesk.ipa",
+          "id": 931682132,
+          "created_at": "2026-12-24T01:50:06Z",
+          "updated_at": "2026-12-24T01:50:07Z",
+          "digest": "sha256:91d0d7e1d153b975d5f63827e9f10fe2fe930534fe54ac87ed6be92d80c94a0c",
           "state": "uploaded"
         }
       ]
