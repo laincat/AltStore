@@ -31760,6 +31760,16 @@
   ],
   "Eslzzyl/Pixiv-SwiftUI": [
     {
+      "tag": "native-0.1.2",
+      "name": "native-0.1.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-24",
+      "published_at": "2026-12-24T07:20:27Z",
+      "body": "此 Release 包含开发构建使用的原生库，普通用户可忽略。\n\nThis release contains native libraries for development builds. End users can ignore it.\n\n## Dependencies\n- openssl-4.1.1\n- nghttp2-1.72.0\n- nghttp3-1.20.0\n- ngtcp2-1.27.0\n- curl-8.24.0\n\nNativeCurlCore.xcframework.zip SHA-256: bb25cbfb7665c233edcb3c2dbb0fe81cdd6c9af9cab09985b0b8907b7c4fb601\n",
+      "ipas": []
+    },
+    {
       "tag": "v0.17.2",
       "name": "v0.17.2",
       "pre": false,
@@ -43760,6 +43770,16 @@
   ],
   "Pilipala9919/MarcoMovie": [
     {
+      "tag": "android-tv-v0.7.29",
+      "name": "Marco Movie Android TV 0.7.29",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-24",
+      "published_at": "2026-12-24T07:21:32Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-24T07:14:09Z -->\n\n# Marco Movie Android TV 0.7.29\n\n发布日期：2026-12-21 · 版本代码 `141` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **全面优化盘搜 / 剧搜 / 聚搜等网盘搜索站点的浏览、检索与播放体验**：\n  - **大屏 10 英尺站内网盘搜索工作台与单源限定搜索**：针对不返回首页片单或仅带占位提示分类的纯搜索型网盘搜索源，首页不再停留在「这个分类暂无内容」，直接提供遥控器可聚焦的「在此源内搜索」「全站聚合搜索」与快捷搜片入口，点击后直接进入单源限定模式的大屏搜索页（完整复用 T9 / 全键盘 / 拼音首字母联想 / 语音 / 扫码输入，并支持一键切回全站搜索）。\n  - **补齐蜘蛛加载、搜索协议与 T4 聚搜兼容**：新增 `CspEngine` 的 `Guard` 类名自动兼容、空 `homeContent` / `categoryContent` 归一化、2/3 参数 `searchContent` 与 `!quick` 回退；补齐 `okhttp3.internal.http.HttpDate` 与 `com.github.catvod.Proxy` 宿主方法；修复 `Cms.query()` 对含 `|` 管道符参数的 T4 网盘聚搜地址的 URL 规范化（避免 `URISyntaxException`），并补齐 `commonConfig` / `siteUrl` 与 `clan://` 相对路径解析。\n  - **打通多级文件夹与 `push://` / 裸网盘分享起播链路**：修正 `ListingRoute.isRedirect` 参数顺序并新增目录递归环路/深度保护；优化 `push_agent` 优选排序（排除 `csp_PushShare`），在详情与播放阶段对 `push://` 及主流网盘分享链接（含天翼 `h5.cloud.189.cn`）进行有界防环路展开与 `line.playbackSite` 绑定，确保网盘搜索结果可直接正常起播。\n",
+      "ipas": []
+    },
+    {
       "tag": "android-tv-v0.7.28",
       "name": "Marco Movie Android TV 0.7.28",
       "pre": false,
@@ -43767,6 +43787,16 @@
       "date": "2026-12-24",
       "published_at": "2026-12-24T04:22:54Z",
       "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-24T04:22:19Z -->\n\n# Marco Movie Android TV 0.7.28\n\n发布日期：2026-12-21 · 版本代码 `140` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **全面重构 TV 搜索联想与匹配体验（对齐 TVBox / 影视仓 / OK 影视）**：\n  - **多源实时片名联想与大屏两列候选面板**：在爱奇艺 + 优酷 Soku 基础上接入 360 影视无鉴权补全，支持弱网级联耗时预算、SEO 尾缀剥离恢复干净片名、单字中文片名（如《影》）、续作紧跟主作排序，以及拼音输入模式下英文前缀直出优先（如 `jojo` → `JOJO的奇妙冒险`）；输入过程中右侧实时展示两列可点击联想片名，不再在打字途中过早触发全源并发搜索风暴，也不会因前缀单字截断误搜无关内容。\n  - **宽召回相关度排序 + 可选「宽松匹配 / 精准匹配」切换**：搜索结果默认采用宽召回 + 精准/前缀/包含/演员分层排序（支持不完整词、子串与演员导演搜索），同时过滤站点错误占位条目；结果页顶栏新增「宽松匹配 / 精准匹配」一键切换按钮并持久化保存。\n- **电视各品牌语音输入搜索 & 标准化外部搜索 Intent 入口**：\n  - **多品牌电视语音搜索兼容**：新增系统语音识别按钮与遥控器 `VOICE_ASSIST / ASSIST / SEARCH` 快捷键支持（兼容讯飞电视语音、小米、华为、海信、TCL、乐视、Google TV 等系统语音引擎），修复第三方语音输入法确认键未直接提交的问题，并智能清洗中文语音标点与口语引导词（同时保护《打开生活的正确方式》《搜索》等真实片名不被误截）。\n  - **稳定外部搜索入口（`com.pilipala.marcomovie.action.SEARCH` / `android.intent.action.SEARCH`）**：支持外部语音助手、遥控器、智能音箱与 Home Assistant 通过 `keyword` 或 `query` extra 直接打开搜索页并自动发起搜索；完整支持冷启动异步配置等待、`recreate()` 状态保全、热启动 `onNewIntent` 自动退出当前播放并复用搜索页、隐私空间拦截、80 码点长度清洗与 800ms 频率限制，并在「设置 → 片源与直播」提供「允许外部搜索请求」开关。\n- **Android 6 / 低内存电视起播崩溃加固与社区高优先级问题修复**：\n  - **小米电视 4（Android 6.0 / 128 MB）与 192 MB 机型起播加固**：Android 6.0 跳过高风险的宽松 `setCodecs(null)` OMX 探测；≤192 MB 或 API < 26 机型在自动解码下对常见 AAC/MP3 音频延迟加载 FFmpeg `dlopen`、IJK 自动模式不再强拉软件优先解码、动态按实时堆余量封顶 ExoPlayer 缓冲，并在起播前完整回收离屏缓存；加固 pre-API-30 崩溃面包屑串行保护与阶段诊断，消除正常退出竞态误报（#356）。\n  - **修复社区反馈问题**：修复 `TvScrollView` 离屏绘制子视图越界空指针（#353）；保护 TV 端 4K UHD / HDR 硬件流不被黑屏看门狗自动降级到 `TextureView` 并延长首帧宽限至 8 秒（#352）；补齐分类/片库页动态封面柔光并修复首页切卡柔光卡顿（#351）；媒体请求显式声明 `Accept-Encoding: identity`，修复抖音等投屏源返回 HTTP 400 无法播放的问题（#305）。\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-mobile-v0.7.36",
+      "name": "Marco Movie Android 手机 / 平板 0.7.36",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-24",
+      "published_at": "2026-12-24T07:21:33Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-24T07:14:09Z -->\n\n# Marco Movie Android 手机 / 平板 0.7.36\n\n发布日期：2026-12-21 · 版本代码 `136` · 适用于 Android 6.0 及以上的手机与平板（`armeabi-v7a` + `arm64-v8a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏。应用不内置任何影视资源。\n\n## 核心更新\n\n- **新增电视同款拼音首字母实时搜索联想与片名补全**：\n  - **高命中率离线索引 + 多源实时片名联想**：升级手机端 `PhoneticSearchIndex` 为倒排桶索引、多音字表与 1,500+ 热门影视片名及别名词库（平均检索延迟 < 1ms），并接入爱奇艺 + 优酷 Soku + 360 影视无鉴权实时联想（`MobileOnlineSuggest`），支持拼音首字母（如 `qyn` → 《庆余年》、《庆余年第二季》，`lldq` → 《流浪地球》，`zl2` → 《战狼2》，`scj` → 《三叉戟》）、全拼、混拼、中文前缀以及输入法组词撇号清洗；输入时即时弹出适配手机单列 / 平板两列的「猜你想搜」面板，点选即搜，同时保留「直接搜索」与英文原词保护（`NBA` / `F1` / `JOJO` / `Batman` 不被误改写）。\n  - **严格隐私空间隔离**：隐私模式下彻底零在线联想请求、零缓存读写，仅通过只读离线词库提供本地首字母联想，同时在首页网盘搜索工作台一并支持首字母实时联想。\n- **全面修复盘搜 / 剧搜 / 聚搜等网盘搜索站点打开无资源与无法播放问题**：\n  - **修复盘搜源误判**：收窄手机端 `isDedicatedConfigSite` 的 `csp_pan` 判定规则，彻底解决大量 `csp_PanSou` / `csp_PanSearch` / `csp_PanSouFish` / `csp_Panyq` 等网盘搜索源被误判为配置中心而无法全局搜索或点击无响应的问题。\n  - **空首页纯搜索工作台**：针对不返回固定首页片单或仅返回提示占位分类的网盘搜索源，不再报错或停在「暂无内容」，直接呈现站内网盘搜索工作台与快捷搜片入口；补齐空文件夹详情探测与多级目录环路深度保护。\n  - **完整打通搜索、展开与网盘起播链路**：新增 CSP `Guard` 类名自动兼容、空首页/空分类归一化及 2/3 参数 `searchContent` + `!quick` 回退；详情与起播链路统一通过优选 `push_agent`（自动避开分享工具源 `csp_PushShare`）对 `push://` 与主流网盘裸分享链接做带环路与跳数保护的展开与多线容灾，并精确绑定 `line.playbackSite` 防止未解析分享页直传播放器。\n",
       "ipas": []
     },
     {
@@ -45287,57 +45317,6 @@
       "published_at": "2026-11-28T02:31:58Z",
       "body": "# Marco Movie Android 手机 / 平板 0.7.4\n\n发布日期：2026-11-28。应用版本 `0.7.4`（版本代码 `104`）；最低 Android 6 / API 23（`arm64-v8a` + `armeabi-v7a` 双架构）。\n\n## 核心更新\n\n- **手机端一键扫码绑定电视 / 桌面 WebDAV**：应用内相机扫码（支持相册选图与剪贴板兜底）支持 `marco-bind-box-v1` 端到端加密绑定协议，可将手机已配置的 WebDAV 服务器、账号、加密密码与同步选项加密推送至电视端、桌面端或 Apple TV，并支持从对方反向拉取配置后立即双向同步。\n- **Emby / Jellyfin HTTP 8096 与直连兼容性修复**：连接弹窗协议默认设为 `HTTP（8096）` 并支持 HTTPS 切换、选填端口/路径/名称与裸域名直填（自动清洗 `/web/` 后缀）；登录增加 `/emby` 与根路径 `/` 自动回退、标准 `X-Emby-Authorization` 请求头与 TLS 握手失败无凭据探测明确引导；`PlaybackInfo` 默认放行 4K HEVC / AV1 与多音轨 DirectPlay。\n\n## 包信息与构建记录\n\n- **正式安装包**：`MarcoMovie-0.7.4-android-mobile.apk`（`100995540` B；兼容别名 `MarcoMovie-0.7.4-mobile.apk`，含 `.idsig` v4 签名块）\n- **APK SHA-256**：`47201cfc2243927b33d6a7656f24c4879122957dc49388b9bd661467e15d2100`\n- **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`\n- **精确构建提交**：`a9d5c8cb2bc5c083dc82639c3cbf7026c01882db`\n- **自动化验证**：已通过双架构官方正式签名打包与 16 KB 对齐校验、`run_api23_callback_checks.py`（1008 应用类）、`run_guard_checks.py`、`run_secure_storage_checks.py` 与手机端 Emby / 云同步 / 弹幕回归。物理设备升级实测仍待后续补齐。\n",
       "ipas": []
-    },
-    {
-      "tag": "android-lite-v0.5.11",
-      "name": "Marco Movie Android Lite 0.5.11",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-28",
-      "published_at": "2026-11-28T02:32:07Z",
-      "body": "# Marco Movie Android Lite 0.5.11\n\n发布日期：2026-11-28。应用版本 `0.5.11`（版本代码 `61`）；最低 Android 4.0 / API 14 单 DEX 超轻量版（包名 `com.pilipala.marcomovie.lite`）。\n\n## 核心更新\n\n- **Emby / Jellyfin 连接兼容性全面修复**：连接界面新增 `HTTP / HTTPS` 协议开关（默认 `HTTP`、端口默认 `8096`）与选填端口/路径输入，支持直接填写裸域名或粘贴 `/web/` 地址；登录自动兼容 `/emby` 与根路径 `/` 回退及 HTTP → HTTPS 安全重定向，TLS 握手失败时在无凭据前提下主动探测给出清晰 HTTP 端口切换指引，并放行 DirectPlay。\n\n## 包信息与构建记录\n\n- **正式安装包**：`MarcoMovie-0.5.11-android-lite.apk`（`1328288` B；兼容别名 `MarcoMovie-0.5.11-lite.apk`）\n- **APK SHA-256**：`3a4c3a3e1910ac3d498ca807cb42ca890d91a852c4bda255a5b205112bceee5f`\n- **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`\n- **精确构建提交**：`a9d5c8cb2bc5c083dc82639c3cbf7026c01882db`\n- **自动化验证**：已通过 API 14 单 DEX 构建与官方正式签名验证、`280` 项 JVM 回归、`8` 项 TLS 检查与 `20/20` 三端源一致性测试。实体 Android 4.x 电视盒实机播放仍待实测。\n",
-      "ipas": []
-    },
-    {
-      "tag": "ios-v0.7.11",
-      "name": "Marco Movie iOS / iPadOS 0.7.11",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-27",
-      "published_at": "2026-11-27T13:24:03Z",
-      "body": "# Marco Movie iOS / iPadOS 0.7.11\n\n发布日期：2026-11-27。应用版本 `0.7.11`（构建号 `104`），继续提供**双包并行构建与 App 内自动分流更新**：主包基于 Xcode `26.6`（`iphoneos26.5` SDK，支持原生 iOS 26 / 27 Liquid Glass，`MinimumOSVersion = 15.0`），同步产出面向 iOS / iPadOS `14.0+` 设备的独立兼容包（Xcode `16.4` / `iphoneos18.5` SDK，`MinimumOSVersion = 14.0`）。本次版本全面回应实机反馈并经五轮独立安全与稳定性复审打磨：新增可手动拖拽排序的默认网盘来源优先级、覆盖升级后必弹通知与首屏海报冷启动提速、4K 杜比视界偏绿慢放修复与三内核协同切换、播放 HUD 自定义按钮排序与右侧专属 AI 助手气泡入口、实时字幕翻译显示与三态字幕抑制保护、电影单片防误识别为多集、新版落地 AI 观影能力与用量/余额/订阅额度详情，以及隐私空间全链路隔离与离线来源身份加固。\n\n## 更新内容\n\n- **默认网盘来源优先级可手动编辑排序、更新必弹与首页首屏海报提速**：\n  - **默认网盘来源优先级编辑器**：将原有仅点击轮换的「切换盘序」升级为可自由调整顺位的默认网盘来源设置页，支持手动拖拽排序、上下移与启用/停用网盘，并将优选策略稳定同步至详情与选源链路。\n  - **更新后必弹通知修复**：修复覆盖升级后因版本判定条件导致未弹出「更新后欢迎提示」的问题，确保每次版本升级后首次进入正常弹窗（保留隐私空间静默与首次安装声明去重）。\n  - **首页首屏海报加载提速与预热**：优化冷启动首屏及可见区海报调度与磁盘/内存命中策略，显著缩短进入首页后的首屏出图等待与大片空白时间。\n- **4K 杜比视界（Dolby Vision）播放偏绿慢放修复与三内核协同治理**：\n  - **4K 杜比资源适配与色调映射**：针对 iOS 上 4K 杜比视界资源播放偏绿与卡顿慢放问题，优化播放内核路由与色彩色调映射参数，并完善 `AVPlayer`、`MPV` 与 `MDK` 三内核切换时的实例释放、画幅恢复及断点续播衔接。\n  - **推荐换线跨路精准续播**：当旧线路失效时，先跨全部可播线路检索唯一稳定媒体标识再按完整季集或唯一名称回退，避免在同名不同影片上错误续播进度。\n- **播放页 HUD 全面升级、自定义工具栏与专属 AI 助手入口**：\n  - **自定义工具栏按钮顺序与显隐**：播放页底栏默认收敛为高频操作（选集、线路、倍速、弹幕/字幕、画面、播放器、音轨、片头片尾、更多），支持自定义增删与排序；默认关闭弹幕避免首次进播遮挡画面。\n  - **加高「更多」原生气泡菜单与右侧对称 AI 助手按钮**：提升原生「更多」气泡面板纵向高度，默认直接展示 `4` 项常用设置；在播放页右侧新增与锁定按钮对称的专属「AI 助手」按钮，以原生气泡菜单形态展开实用 AI 功能（私密空间与私密离线回放自动隐藏）。\n  - **电影多资源防误识别为多集**：优化电影类条目的线路与选集分组逻辑，不同画质/来源版本不再错误拆分成多集剧集。\n- **AI 观影实验室重塑、实时字幕翻译修复与用量/余额/额度统计**：\n  - **AI 字幕翻译实机显示修复与三态字幕轨道保护**：修复实时 AI 字幕翻译与外挂字幕叠加在实机无显示的问题；升级 `AVPlayer` 原生字幕轨道三态识别（`text` / `bitmap` / `unknown`），未知或图像字幕轨道保持原生渲染不误隐，外挂 SRT 覆盖与画中画（PiP）互不冲突。\n  - **精简低效功能并升级实用观影 AI 能力**：移除实机易幻觉或实用性偏低的旧功能，聚焦精准字幕翻译、选集/片名净化、多源优选、片库心情策展与脱敏排障等高落地能力。\n  - **AI 用量统计详情、API 余额与订阅账号额度展示**：新增可点入查看明细的 AI 用量统计页；支持个人 API 服务余额查询（在服务商提供对应接口时展示）与订阅账号的 5 小时窗口及周额度展示；完善订阅账号完整模型目录拉取（含双目录兜底与分页聚合）并按服务与凭据隔离缓存模型目录，避免跨服务发送错误模型 ID。\n- **隐私空间隔离、授权实时复核与离线下载归属加固（五轮独立复审收口）**：\n  - **私密会话与口令门禁硬隔离**：私密模式下隐藏全部 Dock / 设置 / 播放页 AI 入口；模型拉取、余额查询、订阅额度、OAuth 令牌刷新、重定向跳数及推理出站前均实时复核隐私状态、签名口令及对应权限，切换服务/账号或锁定私密空间后在途迟到响应",
-      "ipas": [
-        {
-          "name": "MarcoMovie-0.7.11-ios-iphone-ipad-unsigned.ipa",
-          "size": 69755387,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.11/MarcoMovie-0.7.11-ios-iphone-ipad-unsigned.ipa",
-          "id": 800574683,
-          "created_at": "2026-11-27T13:18:30Z",
-          "updated_at": "2026-11-27T13:23:56Z",
-          "digest": "sha256:abc548633b25cc1e1457f729ca79ecbbb8ddcce974be4bd70d71b4875f92b1ce",
-          "state": "uploaded"
-        },
-        {
-          "name": "MarcoMovie-0.7.11-ios-unsigned.ipa",
-          "size": 69755387,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.11/MarcoMovie-0.7.11-ios-unsigned.ipa",
-          "id": 800574663,
-          "created_at": "2026-11-27T13:18:30Z",
-          "updated_at": "2026-11-27T13:23:59Z",
-          "digest": "sha256:abc548633b25cc1e1457f729ca79ecbbb8ddcce974be4bd70d71b4875f92b1ce",
-          "state": "uploaded"
-        },
-        {
-          "name": "MarcoMovie-0.7.11-ios14-unsigned.ipa",
-          "size": 69753186,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.7.11/MarcoMovie-0.7.11-ios14-unsigned.ipa",
-          "id": 800574664,
-          "created_at": "2026-11-27T13:18:30Z",
-          "updated_at": "2026-11-27T13:23:57Z",
-          "digest": "sha256:38a97338c1f4b81f28e5b9c3e3470f8aacf25fd90b83b7ba8d38912b15f198be",
-          "state": "uploaded"
-        }
-      ]
     }
   ],
   "TMaume/Recon-Bolt-Revived": [
@@ -63815,12 +63794,12 @@
       "ipas": [
         {
           "name": "TwinDesk.ipa",
-          "size": 5707205,
+          "size": 5708407,
           "url": "https://github.com/InukaAsith/TwinDesk/releases/download/v3.4.1/TwinDesk.ipa",
-          "id": 931682132,
-          "created_at": "2026-12-24T01:50:06Z",
-          "updated_at": "2026-12-24T01:50:07Z",
-          "digest": "sha256:91d0d7e1d153b975d5f63827e9f10fe2fe930534fe54ac87ed6be92d80c94a0c",
+          "id": 933208800,
+          "created_at": "2026-12-24T08:09:46Z",
+          "updated_at": "2026-12-24T08:09:47Z",
+          "digest": "sha256:56e74775d88c6820bcaefb787b110d63e66ac7f1982902a4b7f81072f35ae064",
           "state": "uploaded"
         }
       ]
@@ -66110,7 +66089,7 @@
       "draft": false,
       "date": "2026-12-22",
       "published_at": "2026-12-22T21:36:17Z",
-      "body": "# S2Arm v0.8.5\n\n热修：修好 0.8.4 引入的六个问题——iPhone / iPad 上部分游戏运行中途闪退；安卓上部分手机每次进游戏都要重新准备画面、导致卡顿；安卓上部分游戏开场黑屏、进游戏后画面过曝；安卓上部分大型 3D 游戏整屏发白、雾和曝光不对；Windows 电脑端出安卓包、iPhone 包失败；电脑端同一款游戏第二次出包失败；另外修好安卓上部分 Switch 2 游戏开局报错、进不了游戏的问题。安卓更新 S2Arm App 即可，已经出好的游戏包不用重新出；电脑端更新 S2Arm 即可。iPhone / iPad：更新后请重新安装游戏到手机。\n*Hotfix for six problems introduced in 0.8.4: on iPhone / iPad some games crashed partway through play; on some Android phones the graphics had to be prepared again every time a game was started, causing stutter; on Android some games showed a black screen at the start and an over-exposed picture in game; on Android some large 3D games turned the whole screen white with fog and exposure shown incorrectly; packing an Android or iPhone package on Windows failed; packing the same game a second time on the computer failed; it also fixes some Switch 2 games on Android failing with an error at startup and never reaching the game. On Android just update the S2Arm app: game packages you already built do not need to be built again. On the computer just update S2Arm. On iPhone / iPad: after updating, reinstall the game to your phone.*\n\n## 修复\n\n- **安卓：部分游戏开场黑屏、进游戏后画面过曝（0.8.4 引入，#3130）**：读取着色器信息时会误用后台先记下的一条失败记录，相关画面算错。在一台骁龙 8 至尊版安卓手机上用同一个游戏包对比：0.8.4 开场黑屏、进游戏过曝；只换成这一版的 App，开场有画面、曝光正常。用 0.8.4 重新出包不能绕过。另有两份玩家诊断（天玑、骁龙机型各一台）出问题时的报错特征与此相同，原机没有复跑。iPhone / iPad / Mac 不走这段代码，不受影响。\n  *Android: black screen at the start and an over-exposed picture in game in some games (introduced in 0.8.4, #3130): when reading shader information the app could pick up a failure record left earlier by a background task, so the affected passes were computed wrong. Compared on a Snapdragon 8 Elite Android phone with the same game package: 0.8.4 showed a black start and an over-exposed picture in game; with only the app changed to this release, the start is drawn and the exposure is normal. Building the package again with 0.8.4 does not avoid it. Two more player diagnostics (one Dimensity and one Snapdragon device) show the sa",
+      "body": "# S2Arm v0.8.5\n\n热修：修好 0.8.4 引入的六个问题——iPhone / iPad 上部分游戏运行中途闪退；安卓上部分手机每次进游戏都要重新准备画面、导致卡顿；安卓上部分游戏开场黑屏、进游戏后画面过曝；安卓上部分大型 3D 游戏整屏发白、雾和曝光不对；Windows 电脑端出安卓包、iPhone 包失败；电脑端同一款游戏第二次出包失败；另外修好安卓上部分 Switch 2 游戏开局报错、进不了游戏的问题。安卓更新 S2Arm App 即可，已经出好的游戏包不用重新出；电脑端更新 S2Arm 即可。iPhone / iPad：更新后请重新安装游戏到手机。\n*Hotfix for six problems introduced in 0.8.4: on iPhone / iPad some games crashed partway through play; on some Android phones the graphics had to be prepared again every time a game was started, causing stutter; on Android some games showed a black screen at the start and an over-exposed picture in game; on Android some large 3D games turned the whole screen white with fog and exposure shown incorrectly; packing an Android or iPhone package on Windows failed; packing the same game a second time on the computer failed; it also fixes some Switch 2 games on Android failing with an error at startup and never reaching the game. On Android just update the S2Arm app: game packages you already built do not need to be built again. On the computer just update S2Arm. On iPhone / iPad: after updating, reinstall the game to your phone.*\n\n## 修复\n\n- **安卓：部分游戏开场黑屏、进游戏后画面过曝（0.8.4 引入，#3130）**：读取着色器信息时会误用后台先记下的一条失败记录，相关画面算错。在一台骁龙 8 至尊版安卓手机上用同一个游戏包对比：0.8.4 开场黑屏、进游戏过曝；只换成这一版的 App，开场有画面、曝光正常。用 0.8.4 重新出包不能绕过。iPhone / iPad / Mac 不走这段代码，不受影响。\n  *Android: black screen at the start and an over-exposed picture in game in some games (introduced in 0.8.4, #3130): when reading shader information the app could pick up a failure record left earlier by a background task, so the affected passes were computed wrong. Compared on a Snapdragon 8 Elite Android phone with the same game package: 0.8.4 showed a black start and an over-exposed picture in game; with only the app changed to this release, the start is drawn and the exposure is normal. Building the package again with 0.8.4 does not avoid it. Two more player diagnostics (one Dimensity and one Snapdragon device) show the same error signature; those devices were no",
       "ipas": [
         {
           "name": "S2Arm.ipa",
