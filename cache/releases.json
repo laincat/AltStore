@@ -24345,6 +24345,27 @@
   ],
   "willfaust/Madeira": [
     {
+      "tag": "v0.3.3",
+      "name": "Madeira 0.3.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-24",
+      "published_at": "2026-12-24T11:05:15Z",
+      "body": "**New since 0.3.2**\n- MIDI music plays through a built-in synthesizer instead of silence\n- Screen effects (Crisp, Vivid, Cinema, Old TV, Black and white) and, on iOS 26, Smooth motion\n- Amazon Games store: sign in, install and play what you own there\n- Compatibility page in Settings: how each game ran when tested, and on which build\n- Aspect ratio mods, button macros, a radial menu for touch, a screenshot button and a magnifier\n- Xbox cloud saves repaired\n- Wine Linux can start Helldivers 2 and Back 4 Blood from Steam\n- Many repairs for DirectX 9, 11 and 12, controllers, video and OpenGL\n\n**For now:** GOG cloud saves are switched off from the server until the next version.\n\n**Before you install**\n- It installs over the version you have and uses the same app ID.\n- It is the same build as nightly 0.2.236 from camhoc/Madeira, under its new name. If you already have that nightly, there is nothing new here for you.\n- Game logs are sent to the Madeira team after each run. To stop that: Settings > Logs > Send crash reports.\n\n**Source:** the source zip below is the full source this build was made from. GitHub's own \"Source code\" links leave out Wine, FEX, DXMT and Madeira Dock.\n\nSource of the MIDI sound bank (TimGM6mb, GPL-2.0) with its notices: Madeira-0.3.3-soundfont-source.zip\n\nMadeira is by Will Faust and its contributors. All credits and licences are in the app and in the source zip.\n\n---\n\nWill Faust created Madeira, and none of this would be possible without him. Support him on Cash App: [&#36;willfaustcubergang](https://cash.app/$willfaustcubergang)\n\nCoffees help pay for Get Help and Claude, the tools behind every build. https://buymeacoffee.com/camhawk\n",
+      "ipas": [
+        {
+          "name": "Madeira-0.3.3.ipa",
+          "size": 413401883,
+          "url": "https://github.com/willfaust/Madeira/releases/download/v0.3.3/Madeira-0.3.3.ipa",
+          "id": 933691655,
+          "created_at": "2026-12-24T09:56:10Z",
+          "updated_at": "2026-12-24T09:57:17Z",
+          "digest": "sha256:e60aa76f5d5306dd99ed43861ae94b5a193be0313a1d652b1a03071464a26820",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.3.2",
       "name": "Madeira 0.3.2",
       "pre": false,
@@ -42926,6 +42947,27 @@
   ],
   "kbykb/CupO-X": [
     {
+      "tag": "v1.0.34",
+      "name": "CupO-X v1.0.34",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-24",
+      "published_at": "2026-12-24T11:05:18Z",
+      "body": "## 更新亮点\n\n- **彻底修复直播页面退出死循环**：固定 `CupoShell` 导航页面状态，防止手机横竖屏切换跨越 `840dp` 断点时重建 `LivePage` 进而再次触发自动进入直播。\n- **彻底修复播放页无法返回与自锁**：顶部返回按钮直接退出播放页、不再被控制栏焦点拦截；移动端系统返回手势与 iOS 侧滑返回恢复畅通，并补齐直播遥控器 `goBack` 键路由。\n- **优化横竖屏方向管理**：手机退出播放器后自动恢复竖屏、不再卡死横屏，同时新增手机端横竖屏切换按钮，并排除平板与非标 Android TV 盒子以避免误触发强制转屏。\n\n---\n**完整变更对比**：https://github.com/kbykb/CupO-X/compare/v1.0.33...v1.0.34\n",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.34-ios-unsigned.ipa",
+          "size": 17035032,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.34/CupO-X-v1.0.34-ios-unsigned.ipa",
+          "id": 934010440,
+          "created_at": "2026-12-24T11:04:57Z",
+          "updated_at": "2026-12-24T11:05:12Z",
+          "digest": "sha256:8a6a9909aa9e8e48900aa924975cc6e6b1baecf300ba35a13abbbc1ec781d66b",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.0.33",
       "name": "CupO-X v1.0.33",
       "pre": false,
@@ -43833,6 +43875,16 @@
   ],
   "Pilipala9919/MarcoMovie": [
     {
+      "tag": "android-tv-v0.7.30",
+      "name": "Marco Movie Android TV 0.7.30",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-24",
+      "published_at": "2026-12-24T10:22:03Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-24T09:29:38Z -->\n\n# Marco Movie Android TV 0.7.30\n\n发布日期：2026-12-21 · 版本代码 `142` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **全面修复 `.js.md5` / CatPaw 脚本订阅读取、认证跳转与运行兼容问题**：\n  - **支持混淆 CatPaw 包、HTTP Basic 认证与外部 CDN 重定向**：增强 `CheckedScript.isBundle()` 以兼容混淆导出的大型 CatPaw 服务包；支持显式带账号密码的 HTTP/HTTPS 脚本订阅与经过 MD5 强校验的跨源 CDN/OSS 跳转下载（跨源跳转强制剥离 `Authorization` 头且绝不持久化凭据），并提升大包下载超时与 `HTTP 403` UA 回退兼容。\n  - **补齐 CatPaw 宿主 `/config` 自动回退与中文线路支持**：当 `GET /t4` 返回 `200 {}` 等空线路结果时自动回退 `/config` 与 `/full-config` 并保留解析/弹幕等附加配置；对中文路径 `/spider/<key>/<ver>` 线路自动百分号编码并打通请求与代理转发，同时严守路径穿越与后台路由拦截。\n  - **对齐 TV 端脚本订阅导入与脱敏能力**：为 TV 端 `SourceController` 补齐 `importOrigin()` 凭据脱敏、`index.config.js` 同目录入口解析与直接 CatPaw 包导入，放宽多源并行导入单源等待上限至 55 秒，并在 `TvRemoteConfigDialog` 子仓库切换时同步过滤敏感来源地址。\n",
+      "ipas": []
+    },
+    {
       "tag": "android-tv-v0.7.29",
       "name": "Marco Movie Android TV 0.7.29",
       "pre": false,
@@ -43850,6 +43902,16 @@
       "date": "2026-12-24",
       "published_at": "2026-12-24T04:22:54Z",
       "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-24T04:22:19Z -->\n\n# Marco Movie Android TV 0.7.28\n\n发布日期：2026-12-21 · 版本代码 `140` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **全面重构 TV 搜索联想与匹配体验（对齐 TVBox / 影视仓 / OK 影视）**：\n  - **多源实时片名联想与大屏两列候选面板**：在爱奇艺 + 优酷 Soku 基础上接入 360 影视无鉴权补全，支持弱网级联耗时预算、SEO 尾缀剥离恢复干净片名、单字中文片名（如《影》）、续作紧跟主作排序，以及拼音输入模式下英文前缀直出优先（如 `jojo` → `JOJO的奇妙冒险`）；输入过程中右侧实时展示两列可点击联想片名，不再在打字途中过早触发全源并发搜索风暴，也不会因前缀单字截断误搜无关内容。\n  - **宽召回相关度排序 + 可选「宽松匹配 / 精准匹配」切换**：搜索结果默认采用宽召回 + 精准/前缀/包含/演员分层排序（支持不完整词、子串与演员导演搜索），同时过滤站点错误占位条目；结果页顶栏新增「宽松匹配 / 精准匹配」一键切换按钮并持久化保存。\n- **电视各品牌语音输入搜索 & 标准化外部搜索 Intent 入口**：\n  - **多品牌电视语音搜索兼容**：新增系统语音识别按钮与遥控器 `VOICE_ASSIST / ASSIST / SEARCH` 快捷键支持（兼容讯飞电视语音、小米、华为、海信、TCL、乐视、Google TV 等系统语音引擎），修复第三方语音输入法确认键未直接提交的问题，并智能清洗中文语音标点与口语引导词（同时保护《打开生活的正确方式》《搜索》等真实片名不被误截）。\n  - **稳定外部搜索入口（`com.pilipala.marcomovie.action.SEARCH` / `android.intent.action.SEARCH`）**：支持外部语音助手、遥控器、智能音箱与 Home Assistant 通过 `keyword` 或 `query` extra 直接打开搜索页并自动发起搜索；完整支持冷启动异步配置等待、`recreate()` 状态保全、热启动 `onNewIntent` 自动退出当前播放并复用搜索页、隐私空间拦截、80 码点长度清洗与 800ms 频率限制，并在「设置 → 片源与直播」提供「允许外部搜索请求」开关。\n- **Android 6 / 低内存电视起播崩溃加固与社区高优先级问题修复**：\n  - **小米电视 4（Android 6.0 / 128 MB）与 192 MB 机型起播加固**：Android 6.0 跳过高风险的宽松 `setCodecs(null)` OMX 探测；≤192 MB 或 API < 26 机型在自动解码下对常见 AAC/MP3 音频延迟加载 FFmpeg `dlopen`、IJK 自动模式不再强拉软件优先解码、动态按实时堆余量封顶 ExoPlayer 缓冲，并在起播前完整回收离屏缓存；加固 pre-API-30 崩溃面包屑串行保护与阶段诊断，消除正常退出竞态误报（#356）。\n  - **修复社区反馈问题**：修复 `TvScrollView` 离屏绘制子视图越界空指针（#353）；保护 TV 端 4K UHD / HDR 硬件流不被黑屏看门狗自动降级到 `TextureView` 并延长首帧宽限至 8 秒（#352）；补齐分类/片库页动态封面柔光并修复首页切卡柔光卡顿（#351）；媒体请求显式声明 `Accept-Encoding: identity`，修复抖音等投屏源返回 HTTP 400 无法播放的问题（#305）。\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-mobile-v0.7.37",
+      "name": "Marco Movie Android 手机 / 平板 0.7.37",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-24",
+      "published_at": "2026-12-24T10:22:04Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-24T09:29:38Z -->\n\n# Marco Movie Android 手机 / 平板 0.7.37\n\n发布日期：2026-12-21 · 版本代码 `137` · 适用于 Android 6.0 及以上的手机与平板（`armeabi-v7a` + `arm64-v8a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏。应用不内置任何影视资源。\n\n## 核心更新\n\n- **全面修复 `.js.md5` / CatPaw 脚本订阅读取与运行兼容问题**：\n  - **支持混淆打包的 CatPaw 脚本包识别**：增强 `CheckedScript.isBundle()` 线性扫描识别逻辑，兼容混淆后使用 `module['expor'+'ts']` 及 `{ start, stop }` 导出的大型 CatPaw 服务包（>2 MB 不再被误判为超限独立脚本），同时保持对普通 JS 爬虫与嵌套对象的严格区分。\n  - **兼容带 HTTP Basic 认证与外部 CDN/OSS 重定向的 `.js.md5` 订阅**：支持用户显式输入的带账号密码 HTTP/HTTPS 脚本校验订阅并保持凭据不落盘、不回显；拆分 `.md5` 校验文件与脚本主体跳转策略，允许经过 MD5 校验的脚本主体跨站跳转至外部 HTTP(S) CDN 下载，并在跨源跳转时强制剥离 `Authorization` 请求头、拦截注入凭据或非 HTTP(S) 协议；延长大文件下载超时并补齐 `HTTP 403` 的移动浏览器 UA 自动重试。\n  - **补齐 CatPaw 本机宿主 `/config` 回退与中文路径线路路由**：当 CatPaw 服务包 `GET /t4` 返回空对象（如 `HTTP 200 {}`）或无站点列表时自动回退读取 `/config` 与 `/full-config` 并保留附加配置项；对含中文字符的 `/spider/<key>/<ver>` 线路做规范化百分号编码与安全路由放行，同时强化路径遍历与管理接口的 403 隔离拦截。\n",
       "ipas": []
     },
     {
@@ -45359,26 +45421,6 @@
       "date": "2026-11-28",
       "published_at": "2026-11-28T09:22:45Z",
       "body": "# Marco Movie Android 手机 / 平板 0.7.6\n\n发布日期：2026-11-28。应用版本 `0.7.6`（版本代码 `106`）；最低 Android 6 / API 23（双架构 `armeabi-v7a` + `arm64-v8a`）。\n\n## 本次更新\n\n- **新增折叠屏半折悬停 HUD 与画面上下分离模式（自动开启）**：\n  - 新增 `FoldableTabletopController`，兼容 Jetpack WindowManager FoldingFeature 与铰链传感器多层级识别，在横向折叠半折悬停姿态下自动进入悬停分屏模式（`[68°, 142°]` 切入 / `[55°, 155°]` 迟滞退出，防角度抖动误触），展开或合盖自动还原。\n  - 上半屏严格承载视频画面、弹幕、字幕与轻触闪现顶栏；下半屏转为 `#FF0A0C10` 哑光暗色常驻触控台，提供返回 `<`、锁屏、弹幕开关、倍速、音效、双行线路/分辨率胶囊、选集、字幕、更多、全宽进度条与时间戳、左下播放/暂停及右下下一集。\n  - 支持在设置与播放器「更多」面板随时开关 `折叠半折悬停分离模式`（`Prefs.FOLDABLE_TABLETOP_SPLIT_HUD`）。\n- **彻底修复多仓全局搜索大量线路显示「未完成」问题**：\n  - 将 `MobileSearchPage` 固定 6 线程搜索池升级为与电视端一致的优先级双通道 `SearchCoordinator`：HTTP / Emby / Alist 通道与插件爬虫通道隔离调度，原生插件通道上限提升至 16 线程、`400+` 多仓场景自动按来源数扩容全局会话超时预算（最高 `360s`），阻塞超时池不再饿死后续健康来源（411 源压测实现 `0 未完成`）。\n- **整合结构化 Emby、局域网投屏中继、右上角状态定位、HUD 按钮自定义与 WebDAV 修复**：\n  - 保留 `0.7.5` 结构化 Emby 连接与编辑、局域网投屏媒体中继 `LanCastMediaRelay`、横屏弹幕面板间距修复、播放页右上角状态定位（5 档停靠与微调）、底栏与快捷按钮自由排序及 WebDAV 云同步修复，同时修复「聚剧|四盘」等聚合盘搜源历史直连续播与搜索词匹配。\n\n## 安装与校验\n\n- **正式包名**：`com.pilipala.marcomovie`（Mobile edition，`minSdk 23` / `targetSdk 35`）。\n- **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`。\n- 说明：最终构建提交哈希、APK 与源码包 SHA-256 校验值见对应 GitHub Release 发布页及 [platform-releases.md](../platform-releases.md)。\n",
-      "ipas": []
-    },
-    {
-      "tag": "android-mobile-v0.7.5",
-      "name": "Marco Movie Android 手机 / 平板 0.7.5",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-28",
-      "published_at": "2026-11-28T06:48:21Z",
-      "body": "# Marco Movie Android 手机 / 平板 0.7.5\n\n发布日期：2026-11-28。应用版本 `0.7.5`（版本代码 `105`）；最低 Android 6 / API 23（`arm64-v8a` + 16 KB 页面对齐 `armeabi-v7a` / `arm64-v8a` 双架构原生库）。\n\n## 核心更新\n\n- **修复安卓手机端本地代理 / 受限流 / 本地文件无法投屏问题**：新增按单次投屏会话随机 32 位令牌隔离的局域网 HTTP 中继 `LanCastMediaRelay` 与 `DlnaCastClient.prepareCastTarget`，使回环代理流（`127.0.0.1`）、带 `Cookie` / `Referer` / `Authorization` / 自定义 `User-Agent` 的远程流以及本地 `file:/` 离线视频与 HLS 分片均可直接投屏到同一局域网电视 / 盒子，并在停止投屏、退出播放或进入隐私空间时即时吊销会话；公网直链继续保持免中继直推。\n- **播放页状态信息（右上角 HUD）位置支持手动调整**：支持在设置页与播放页「更多 -> 状态信息显示位置」选择 5 档停靠预设（右上/左上/顶部居中/右下/左下）、X/Y 坐标偏移滑条、16:9 实时预览及播放画面直接拖动定位（松手自动吸附最近边角并保留安全区边距）。\n- **播放页 HUD 按钮支持自定义添减与排序**：新增 `MobilePlayerHudButtons` 统一编辑器（支持播放页「更多 -> 自定义播放页 HUD 按钮」与设置页 `自定义播放器按钮顺序`），支持底栏 17 项功能按钮自由添减与排序，以及顶部/左侧 5 项快捷按钮独立显隐控制。\n- **修复云同步 `WebDAV 读取失败 (HTTP 409)` 与中文路径编码问题**：`CloudSync.syncWebdav()` 在 `GET` 收到 `HTTP 409` 时自动通过 `MKCOL` 补建缺失父目录并重试读取；`openConnection()` 对非 ASCII / 中文 WebDAV 路径执行标准 URI ASCII 编码。\n- **承接 0.7.5 聚合盘搜续播、Emby 结构化表单与横屏弹幕修复**：支持「聚剧|四盘」/ `csp_S_zps` 占位 `\"0\"`/`\"1\"` ID 防护与静默重搜原地迁移、Emby `HTTP / 8096` 与 `.strm` DirectPlay、以及横屏弹幕设置弹窗贴顶对齐与对比度修复。\n\n## 包信息与构建记录\n\n- **正式安装包**：`MarcoMovie-0.7.5-android-mobile.apk`（`101036500` B；兼容别名 `MarcoMovie-0.7.5-mobile.apk`，含 `.idsig` v4 签名块）\n- **APK SHA-256**：`b6c20804919791c7298448d7e48a85f220a7638a569028da8c2694b8ea86e39b`\n- **APK v4 签名文件**：`MarcoMovie-0.7.5-android-mobile.apk.idsig`（`804262` B）— `5a98640a6c3b54dd0cc065f1368a860c8827d4287030d8cfd98734f1e9906bba`\n- **对应源码包**：`MarcoMovie-android-mobile-v0.7.5-source.zip`（`23512621` B）— `c75b15ff5e5cc79a2f05a08637926aa599eb4b6396837a4ebab2c33bd868be51`\n- **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`\n- **精确构建提交**：`0c1077cf3c2d09af11364c69febe7b960b38e81f`（`git_dirty: false`）\n- **自动化验证**：已通过双架构官方正式签名打包与 16 KB 对齐校验、`check_public_content.py`（`2907` 文件）、`format_java --check`（`647` 文件）、`sync_readme_versions --check`、`run_api23_callback_checks.py`（`1020` 应用类）、`run_cast_search_picker_checks.py`（`51` 项）、`run_mobile_ui_r",
-      "ipas": []
-    },
-    {
-      "tag": "android-mobile-v0.7.4",
-      "name": "Marco Movie Android 手机 / 平板 0.7.4",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-28",
-      "published_at": "2026-11-28T02:31:58Z",
-      "body": "# Marco Movie Android 手机 / 平板 0.7.4\n\n发布日期：2026-11-28。应用版本 `0.7.4`（版本代码 `104`）；最低 Android 6 / API 23（`arm64-v8a` + `armeabi-v7a` 双架构）。\n\n## 核心更新\n\n- **手机端一键扫码绑定电视 / 桌面 WebDAV**：应用内相机扫码（支持相册选图与剪贴板兜底）支持 `marco-bind-box-v1` 端到端加密绑定协议，可将手机已配置的 WebDAV 服务器、账号、加密密码与同步选项加密推送至电视端、桌面端或 Apple TV，并支持从对方反向拉取配置后立即双向同步。\n- **Emby / Jellyfin HTTP 8096 与直连兼容性修复**：连接弹窗协议默认设为 `HTTP（8096）` 并支持 HTTPS 切换、选填端口/路径/名称与裸域名直填（自动清洗 `/web/` 后缀）；登录增加 `/emby` 与根路径 `/` 自动回退、标准 `X-Emby-Authorization` 请求头与 TLS 握手失败无凭据探测明确引导；`PlaybackInfo` 默认放行 4K HEVC / AV1 与多音轨 DirectPlay。\n\n## 包信息与构建记录\n\n- **正式安装包**：`MarcoMovie-0.7.4-android-mobile.apk`（`100995540` B；兼容别名 `MarcoMovie-0.7.4-mobile.apk`，含 `.idsig` v4 签名块）\n- **APK SHA-256**：`47201cfc2243927b33d6a7656f24c4879122957dc49388b9bd661467e15d2100`\n- **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`\n- **精确构建提交**：`a9d5c8cb2bc5c083dc82639c3cbf7026c01882db`\n- **自动化验证**：已通过双架构官方正式签名打包与 16 KB 对齐校验、`run_api23_callback_checks.py`（1008 应用类）、`run_guard_checks.py`、`run_secure_storage_checks.py` 与手机端 Emby / 云同步 / 弹幕回归。物理设备升级实测仍待后续补齐。\n",
       "ipas": []
     }
   ],
