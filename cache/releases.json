@@ -67440,6 +67440,27 @@
       "ipas": []
     },
     {
+      "tag": "mobile-v0.4.14",
+      "name": "MyDouyin Mobile v0.4.14",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-24",
+      "published_at": "2026-12-24T04:39:41Z",
+      "body": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.14-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.14-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **安卓外观与 X（推特）增强** 手机底部导航栏新增「液态玻璃」悬浮流动胶囊风格（Android 12+ 实时模糊、13+ 边缘折射，可在外观设置开关，#1400）。安卓 X（推特）横屏上下滑不再跳回竖屏，设置新增横屏左/中/右屏上下滑功能自定义、单平台密码锁，以及点击头像查看作者全部视频瀑布流（#1402）。iOS 推特顶部新增「刷视频」Tab，过滤纯文字/图文只刷视频（#1452）。\n- **安卓与 iOS 抖音、登录与缩放对齐** 修复安卓与 iOS 重启后旧 `cookies.json` 覆盖 WebView 已续期会话导致的 `status 8` / `401 need_login`（#1455 #1440）。安卓与 iOS「铺满裁剪」改为仅对竖屏视频生效，横屏视频保持完整显示（iOS 播放页菜单同步补齐画面缩放，#1461）。安卓手机抖音作者主页修复关注时丢弃分页并补齐作品总数、失败重试与截断重加载（#1459）；手机横屏播竖屏视频时弹幕从顶安全区铺满全宽并避开控制栏/字幕（#1458）。iOS 图集滑到首尾可继续切换视频（#1439），小红书笔记与评论新增字号调节（#1450）。\n- **安卓 TV 与老设备解码、x86_64 与 YouTube** 通用 APK 编入原生 `x86_64` 内核，兼容 x86 平板与模拟器（#1424）。老电视与兼容设备新增硬解中途异常自动切软解（#1451）、无 HEVC 解码器不再有声黑屏并修复直播无限转圈（#1431 #1088）；老 MStar 电视红果改走 SurfaceView 解决 HEVC 花屏（#1422）；海思电视红果自动换集不再连续降画质（#1278）。Android TV YouTube 匿名校验被拦时自动回退 `/player` 与已同步的 TV 登录取流（#1377 #1453）；Android 与 iOS 同步支持「播放时携带 YouTube 登录态」（#1349）。\n- **番茄、电台、插件与细节修复** 番茄小说 Android 书架订阅自动检查连载更新并显示红色「有更新」角标（#1319）；TV 番茄打开书籍返回保留搜索筛选条件（#1429）。TV 网络电台播放页补齐「本地收藏」（#1403）。修复安卓点插件作者打开成按名字搜索（#1435）；Android 手机点相关视频立刻切封面并防重复点击取消，切换画质/音质同步清理预取缓存，YouTube 切号清空旧状态（#758）。跨端内核同步获得剧集已看标绿（#1432）、选集下载（#1430）、小红书「关注」（#1387）、懂片帝 `danmu_api` 弹幕（#1454）与 TVBox 文件夹/错误提示优化（#1411）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.14-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）\n",
+      "ipas": [
+        {
+          "name": "mydouyin-ios-0.4.14-unsigned.ipa",
+          "size": 17778910,
+          "url": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.14/mydouyin-ios-0.4.14-unsigned.ipa",
+          "id": 932363860,
+          "created_at": "2026-12-24T04:39:21Z",
+          "updated_at": "2026-12-24T04:39:28Z",
+          "digest": "sha256:0ebc8d568028a64c813b3a72ee0732baa8f95eee375d33ed842d336a7cfac6a3",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.3.34",
       "name": "MyDouyin v0.3.34",
       "pre": false,
@@ -67895,12 +67916,12 @@
     },
     {
       "tag": "mobile-latest",
-      "name": "MyDouyin Mobile Latest (v0.4.13)",
+      "name": "MyDouyin Mobile Latest (v0.4.14)",
       "pre": false,
       "draft": false,
       "date": "2026-12-16",
       "published_at": "2026-12-16T15:08:39Z",
-      "body": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.13-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.13-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\nRolling mirror of latest MyDouyin Mobile release (`mobile-v0.4.13`).\n\n- **抖音：图集、屏蔽作者和跳过广告（安卓 / iOS）** 推荐、关注、作者主页、搜索和收藏里都能看图集，手动翻到哪张就停在哪张（#1388）。新增「屏蔽作者」，屏蔽后两个推荐流里不再出现他的作品，在设置里可以取消；设置里可以打开「跳过广告带货」，默认关闭，电视也有（#1373）。\n- **安卓抖音** 从视频进作者主页会停在正在看的视频，上下都能接着看（#1399）。横屏播放时按钮几秒后自动隐藏，轻点画面就回来（#1410）。\n- **iOS 抖音** 私信成了普通标签，从推荐页左滑就能到，从屏幕右侧起手左滑仍是进作者主页。切换频道再回来会停在原来的位置，视频接着放（#1418）。\n- **影视：网盘扫码和搜索** 播放需要登录网盘的线路时，二维码直接显示在安卓电视或手机上，扫码后自动继续播放，需要同时更新伴侣。修复部分源搜索后打不开影片，搜索结果会标出来自哪个源（#1411）。配合新版伴侣，Docker 上的加密影视源可以正常加载（#1413）。\n- **番茄小说** 滚动阅读到章末，再往上滑一下松手就进下一章（#1408）。「最近在读」里可以移除一本书，书架和进度都保留（#1409）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.13-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）\n",
+      "body": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.14-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.14-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\nRolling mirror of latest MyDouyin Mobile release (`mobile-v0.4.14`).\n\n- **安卓外观与 X（推特）增强** 手机底部导航栏新增「液态玻璃」悬浮流动胶囊风格（Android 12+ 实时模糊、13+ 边缘折射，可在外观设置开关，#1400）。安卓 X（推特）横屏上下滑不再跳回竖屏，设置新增横屏左/中/右屏上下滑功能自定义、单平台密码锁，以及点击头像查看作者全部视频瀑布流（#1402）。iOS 推特顶部新增「刷视频」Tab，过滤纯文字/图文只刷视频（#1452）。\n- **安卓与 iOS 抖音、登录与缩放对齐** 修复安卓与 iOS 重启后旧 `cookies.json` 覆盖 WebView 已续期会话导致的 `status 8` / `401 need_login`（#1455 #1440）。安卓与 iOS「铺满裁剪」改为仅对竖屏视频生效，横屏视频保持完整显示（iOS 播放页菜单同步补齐画面缩放，#1461）。安卓手机抖音作者主页修复关注时丢弃分页并补齐作品总数、失败重试与截断重加载（#1459）；手机横屏播竖屏视频时弹幕从顶安全区铺满全宽并避开控制栏/字幕（#1458）。iOS 图集滑到首尾可继续切换视频（#1439），小红书笔记与评论新增字号调节（#1450）。\n- **安卓 TV 与老设备解码、x86_64 与 YouTube** 通用 APK 编入原生 `x86_64` 内核，兼容 x86 平板与模拟器（#1424）。老电视与兼容设备新增硬解中途异常自动切软解（#1451）、无 HEVC 解码器不再有声黑屏并修复直播无限转圈（#1431 #1088）；老 MStar 电视红果改走 SurfaceView 解决 HEVC 花屏（#1422）；海思电视红果自动换集不再连续降画质（#1278）。Android TV YouTube 匿名校验被拦时自动回退 `/player` 与已同步的 TV 登录取流（#1377 #1453）；Android 与 iOS 同步支持「播放时携带 YouTube 登录态」（#1349）。\n- **番茄、电台、插件与细节修复** 番茄小说 Android 书架订阅自动检查连载更新并显示红色「有更新」角标（#1319）；TV 番茄打开书籍返回保留搜索筛选条件（#1429）。TV 网络电台播放页补齐「本地收藏」（#1403）。修复安卓点插件作者打开成按名字搜索（#1435）；Android 手机点相关视频立刻切封面并防重复点击取消，切换画质/音质同步清理预取缓存，YouTube 切号清空旧状态（#758）。跨端内核同步获得剧集已看标绿（#1432）、选集下载（#1430）、小红书「关注」（#1387）、懂片帝 `danmu_api` 弹幕（#1454）与 TVBox 文件夹/错误提示优化（#1411）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.14-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）\n",
       "ipas": [
         {
           "name": "mydouyin-ios-0.4.1-unsigned.ipa",
@@ -67950,6 +67971,16 @@
           "created_at": "2026-12-23T09:23:09Z",
           "updated_at": "2026-12-23T09:23:19Z",
           "digest": "sha256:0a054eeccd52b2b429df67a6c1b683222f5ced8ed25cd20797c97dafc5b53f5c",
+          "state": "uploaded"
+        },
+        {
+          "name": "mydouyin-ios-0.4.14-unsigned.ipa",
+          "size": 17778910,
+          "url": "https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-ios-0.4.14-unsigned.ipa",
+          "id": 932366044,
+          "created_at": "2026-12-24T04:39:57Z",
+          "updated_at": "2026-12-24T04:40:05Z",
+          "digest": "sha256:0ebc8d568028a64c813b3a72ee0732baa8f95eee375d33ed842d336a7cfac6a3",
           "state": "uploaded"
         },
         {
@@ -68702,16 +68733,6 @@
       "date": "2026-12-01",
       "published_at": "2026-12-01T06:21:06Z",
       "body": "- MyTV 兼容更多整合订阅与新版 PG 包（感谢 @melody0709，#18）：\n  - **安卓源引擎升级至 1.3.1**：修复新版 PG 包、pgmod 等整合 jar 在转换校验时整包失败导致大片站点不可用的问题，同时补齐 `WebView` 继承层次与 `org.json` 编译冲突，玩偶哥哥、木偶哥哥、LIBVIO、红果短剧、瓜子、4K指南、剧圈、星芽、小学课堂等站现已恢复加载。已经装过旧引擎的用户，在「设置 → MyTV」点一下「**更新引擎**」即可升级。\n  - **内置原生硬解 DASH `.mpd`**：MyTV 里的 B 站等返回 `.mpd` 音视频分离流的片源，现在直接走内置 DASH 桥接器硬解播放，不用再切外部播放器。\n  - **剥离安卓本地代理地址**：订阅里写着 `127.0.0.1:10079`（采集站 / 公网直播源）和 `127.0.0.1:10078`（PG 网盘播放地址）的本地代理包装现在会自动还原，电脑端不再因为没开电视盒子代理端口而直接报错。\n  - **兼容单行 URL 伪 m3u8 与长视频保活**：修复糯米等站点代理返回单行 m3u8 链接无法播放的问题，并把 `5001` / `9978` / `9979` 等爬虫代理端口纳入引擎保活，连续看 15 分钟以上不会中断。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.2.51",
-      "name": "MyDouyin v0.2.51",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-01",
-      "published_at": "2026-12-01T04:54:51Z",
-      "body": "- MyTV 的 PG 等订阅里，更多安卓站点能用了（#18）：订阅配置里写成 `./lib/…`、`../…` 的相对路径现在都会按订阅地址补全，以前只补全了开头的那一个，爬虫读不到 token 等文件就会失败。安卓源引擎的启动参数也和上游对齐，出错的站点不再拖垮整个引擎。\n- 修复 MyTV 猫眼资源时好时坏、经常打不开：它的部分视频服务器证书已经过期，以前会直接连接失败。现在只放过「证书过期」这一种情况，证书是假的或不属于这个网站的仍然会拒绝。（猫眼资源的服务器本身比较慢，高清片可能还是要等一会儿才能播。）\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
       "ipas": []
     }
   ],
