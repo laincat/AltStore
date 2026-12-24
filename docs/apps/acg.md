@@ -182,7 +182,7 @@
 
 `com.duke486.pixez.ipad` · [Duke486/PixAP](https://github.com/Duke486/PixAP)
 
-- 默认 `3.0.0`（构建 `577`） · iOS 26.0+ · [发行记录](https://github.com/Duke486/PixAP/releases/tag/v3.0.0)
+- 默认 `3.0.1`（构建 `578`） · iOS 26.0+ · [发行记录](https://github.com/Duke486/PixAP/releases/tag/v3.0.1)
 
 [回到本分类](#应用)
 
