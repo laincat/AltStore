@@ -26258,26 +26258,26 @@
       "draft": false,
       "date": "2026-12-25",
       "published_at": "2026-12-25T09:51:54Z",
-      "body": "MoviePilot **2.1.6** 同步更新 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端客户端。\n\n### 本版本核心亮点\n\n- **修复 STRM 蓝光原盘播放问题**，解决部分影片只播放片头、时长异常或无法拖动的问题。三端会按正片播放列表读取章节和跨片段进度。远程蓝光 ISO 需支持分段读取且未加密，Android 需使用 arm64 设备。\n- **简化播放设置**，Android 统一使用 MPV，鸿蒙统一使用 IJK。播放视频、音乐和语音时无需选择内核，视频仍可调整软硬解码、画质、音轨和字幕。\n- **新增媒体收藏**，可以在详情页收藏影片，回到发现页从「我的收藏」继续浏览。发现页优先展示已绑定媒体服务器的内容。\n- **优化浏览体验**，三端底部导航栏随页面滚动收起和恢复。iOS 补齐最新入库列表的未看标记，鸿蒙改进了媒体库统计和音乐播放入口。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS 标准包** | `2.1.6` | `MoviePilot-2.1.6-ios-unsigned.ipa` | iOS / iPadOS 17.4+，使用 AetherEngine 7.83.1。下载后重签安装。 |\n| **iOS / iPadOS 兼容包** | `2.1.6` | `MoviePilot-2.1.6-ios-legacy-unsigned.ipa` | iOS / iPadOS 16–17.3，使用 AetherEngine 6.89.1。小组件需 iOS 17，重签时保持 App Groups 一致。 |\n| **Android（推荐）** | `2.1.6` | `MoviePilot-2.1.6-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.1.6` | `MoviePilot-2.1.6-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.1.6` | `MoviePilot-2.1.6-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。本次发布的内部构建号为 `52`（Android 版本代码 `2010652`，HarmonyOS 版本代码 `2010652`）。\n\n原生通行密钥还要求最终签名与官方域名关联一致：iOS 公开 IPA 仍需正式重签，个人重签不自动继承官方 Associated Domains；Android 需支持通行密钥的凭据提供方；HarmonyOS 原生认证需 6.0 / API 20+。HarmonyOS 应用市场版审核状态独立于 GitHub 构建和发布。\n\n构建源码：[2bb8aaed7cc36b8d3a50e256a36216eaab1529e8](https://github.com/jxxghp/MoviePilot-App/commit/2bb8aaed7cc36b8d3a50e256a36216eaab1529e8)。\n",
+      "body": "MoviePilot **2.1.6** 同步更新 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端客户端。\n\n### 本版本核心亮点\n\n- **修复 STRM 蓝光原盘播放问题**，解决部分影片只播放片头、时长异常或无法拖动的问题。三端会按正片播放列表读取章节和跨片段进度。远程蓝光 ISO 需支持分段读取且未加密，Android 需使用 arm64 设备。\n- **简化播放设置**，Android 统一使用 MPV，鸿蒙统一使用 IJK。播放视频、音乐和语音时无需选择内核，视频仍可调整软硬解码、画质、音轨和字幕。\n- **新增媒体收藏**，在详情页收藏影片后，可从发现页「我的收藏」查看全部并翻页。修复了多台媒体服务器条目混淆、取消收藏后条目重新出现和 iOS 列表漏页的问题。\n- **优化发现页和底部导航**，优先展示已绑定媒体服务器的内容。修正 iOS 继续观看进度和底栏手动展开后的收起行为，改进鸿蒙的媒体库统计、音乐播放入口和观看标记刷新。\n- **改善连续播放**，修复 Android 和鸿蒙长时间播放 HLS 视频可能中断的问题，鸿蒙自动切换线路后会继续匹配弹幕。\n- **修复站点编辑和助手会话问题**，三端可以编辑部分选项留空的站点。Android 和鸿蒙查看只读助手会话时会提示新建对话。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS 标准包** | `2.1.6` | `MoviePilot-2.1.6-ios-unsigned.ipa` | iOS / iPadOS 17.4+，使用 AetherEngine 7.83.1。下载后重签安装。 |\n| **iOS / iPadOS 兼容包** | `2.1.6` | `MoviePilot-2.1.6-ios-legacy-unsigned.ipa` | iOS / iPadOS 16–17.3，使用 AetherEngine 6.89.1。小组件需 iOS 17，重签时保持 App Groups 一致。 |\n| **Android（推荐）** | `2.1.6` | `MoviePilot-2.1.6-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.1.6` | `MoviePilot-2.1.6-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.1.6` | `MoviePilot-2.1.6-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。本次发布的内部构建号为 `52`（Android 版本代码 `2010652`，HarmonyOS 版本代码 `2010652`）。\n\n原生通行密钥还要求最终签名与官方域名关联一致：iOS 公开 IPA 仍需正式重签，个人重签不自动继承官方 Associated Domains；Android 需支持通行密钥的凭据提供方；HarmonyOS 原生认证需 6.0 / API 20+。HarmonyOS 应用市场版审核状态独立于 GitHub 构建和发布。\n\n构建源码：[9ab991c2c651bd78088f13e944737212068b2d6a](https://github.com/jxxghp/MoviePilot-App/commit/9ab991c2c651bd78088f13e944737212068b2d6a)。\n",
       "ipas": [
         {
           "name": "MoviePilot-2.1.6-ios-legacy-unsigned.ipa",
-          "size": 31145590,
+          "size": 31195254,
           "url": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.6/MoviePilot-2.1.6-ios-legacy-unsigned.ipa",
-          "id": 939836975,
-          "created_at": "2026-12-25T09:51:33Z",
-          "updated_at": "2026-12-25T09:51:35Z",
-          "digest": "sha256:9a6ecc21c2fadb8b0cbbb2d888a572bcb697570b2045187e1772495bbeeddd74",
+          "id": 941047035,
+          "created_at": "2026-12-25T14:29:46Z",
+          "updated_at": "2026-12-25T14:29:48Z",
+          "digest": "sha256:ddd71e7fc2a2a147bc67bf085e5a730cf4d200ab99822f799417735dbc3d7101",
           "state": "uploaded"
         },
         {
           "name": "MoviePilot-2.1.6-ios-unsigned.ipa",
-          "size": 33756415,
+          "size": 33805525,
           "url": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.6/MoviePilot-2.1.6-ios-unsigned.ipa",
-          "id": 939836987,
-          "created_at": "2026-12-25T09:51:33Z",
-          "updated_at": "2026-12-25T09:51:35Z",
-          "digest": "sha256:ef8ec9a08a38d4901205d83fdef0cdb2a987187c8e0ef7c20f45dde91c1fac72",
+          "id": 941047032,
+          "created_at": "2026-12-25T14:29:46Z",
+          "updated_at": "2026-12-25T14:29:48Z",
+          "digest": "sha256:29865b1b3ab9cd6fc73c467402493f19f12ee0c3846795e1b3f72f7d03b741d6",
           "state": "uploaded"
         }
       ]
@@ -44155,6 +44155,16 @@
       "ipas": []
     },
     {
+      "tag": "android-tv-v0.7.33",
+      "name": "Marco Movie Android TV 0.7.33",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-25",
+      "published_at": "2026-12-25T14:21:04Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-25T14:06:43Z -->\n\n# Marco Movie Android TV 0.7.33\n\n发布日期：2026-12-22 · 版本代码 `145` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **彻底修复开启弹幕时快进 / 缓冲导致弹幕卡住不动的问题**：\n  - 修复 Media3/ExoPlayer 在快进、跳转或播中网络缓冲进入 `STATE_BUFFERING` 后，弹幕渲染循环停止却因播放意图状态未变化而无法自动重启的根本缺陷。\n  - 新增 `MoviePlayer.onIsPlayingChanged` 实时播放态回调与缓冲结束 / 寻址完成直连通知，确保快进缓冲结束的第一帧即可零延迟恢复弹幕滚动；同步为 `DanmakuView` 增加渲染循环存活追踪与 350ms 丢帧自愈兜底，即使出现短于单次心跳的缓冲抖动、暂停状态下快进后恢复播放、倍速快进或连点快进风暴，弹幕也能持续流畅滚动。\n  - 修复快进结算后 `SmoothClock` 未重置及 `lastDanmuTvSeeking` 未及时复位导致旧位置二次覆盖目标弹幕窗口的竞态问题，并补充 10 项全链路对抗性回归测试。\n",
+      "ipas": []
+    },
+    {
       "tag": "android-tv-v0.7.32",
       "name": "Marco Movie Android TV 0.7.32",
       "pre": false,
@@ -45651,37 +45661,6 @@
       "published_at": "2026-11-28T03:14:15Z",
       "body": "# Marco Movie HarmonyOS NEXT 0.1.3\n\n发布日期：2026-11-28。应用版本 `0.1.3`（构建号 `1000004`）；最低 HarmonyOS NEXT API 12（通用未签名 `.hap`）。\n\n## 核心更新\n\n- **HarmonyOS NEXT 局域网扫码直绑 WebDAV**：同时覆盖触屏端扫码推/拉绑定与智慧屏大屏端展示 `marco-bind-box-v1` 加密二维码，实现鸿蒙设备与 Android / Windows / macOS / Apple TV 间快速安全绑定 WebDAV 与双向合并。\n- **Emby / Jellyfin HTTP 8096 与 4K DirectPlay 修复**：连接弹窗默认采用 `HTTP + 8096` 并支持 HTTPS 切换与裸域名直填，自动兼容 `/emby` 与根路径 `/` 回退、标准 `X-Emby-Authorization` 头、TLS 握手失败 HTTP 端口明确引导及 DirectPlay 放行。\n\n## 安装与校验说明\n\n- **精确构建提交**：`4475ca1b22acefa3a282bbe0ce25186601f0d995`\n- **安装方式**：未签名通用 `.hap`，安装前需使用 DevEco Studio 自动签名或 `hap-sign-tool` 签名后安装；因缺少物理鸿蒙真机，实机冷启动与播放表现仍待反馈。\n\n## 包文件校验\n\n- `MarcoMovie-0.1.3-harmonyos-universal.hap`（`54626398` B），SHA-256：`95efa6160b691557a4812f21ffbf27a5a49382525b698e0367709687f69d9477`\n- `MarcoMovie-0.1.3-harmonyos.hap`（`54626398` B），SHA-256：`95efa6160b691557a4812f21ffbf27a5a49382525b698e0367709687f69d9477`\n- 对应源码包：`MarcoMovie-harmonyos-v0.1.3-source.zip`（`23489437` B），SHA-256：`afc3ab1bfc8bd27c61959fbf37e52f2e1581356bf1ef59cb689298f43470de3e`\n",
       "ipas": []
-    },
-    {
-      "tag": "appletv-v0.1.3",
-      "name": "Marco Movie Apple TV 0.1.3",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-28",
-      "published_at": "2026-11-28T03:13:41Z",
-      "body": "# Marco Movie Apple TV 0.1.3\n\n发布日期：2026-11-28。应用版本 `0.1.3`（构建号 `4`）；最低系统要求 `tvOS 16.0`（未签名 `.ipa`）。\n\n## 核心更新\n\n- **客厅 WebDAV 局域网扫码直绑**：在 Apple TV 端引入 `WebdavBindCrypto`（AES/HMAC `marco-bind-box-v1`）与 `/bind` 端点；客厅大屏展示局域网二维码后，使用移动设备扫码即可直接将 WebDAV 地址、账号与加密密码安全同步至 Apple TV 并触发合并。\n- **同步合入近期 tvOS 稳定性与体验改进**：包含大屏播放 HUD 操控优化、6 路流式网盘 Range 代理、焦点恢复与弹幕稳定性增强。\n\n## 安装与校验说明\n\n- **精确构建提交**：`4475ca1b22acefa3a282bbe0ce25186601f0d995`\n- **安装方式**：未签名 `.ipa`（`MarcoMovie-0.1.3-tvos-appletv-unsigned.ipa` 及兼容别名 `MarcoMovie-0.1.3-appletv-unsigned.ipa`），可通过 Xcode 或自签工具部署，未真机验证全部商业片源。\n\n## 包文件校验\n\n- `MarcoMovie-0.1.3-tvos-appletv-unsigned.ipa`（`3451700` B），SHA-256：`07cd22222f2701e6a8a3e4d42c5cc7c8a8c90544cc2e0b18ece83816a969d110`\n- `MarcoMovie-0.1.3-appletv-unsigned.ipa`（`3451700` B），SHA-256：`07cd22222f2701e6a8a3e4d42c5cc7c8a8c90544cc2e0b18ece83816a969d110`\n- 对应源码包：`MarcoMovie-appletv-v0.1.3-source.zip`（`23476241` B），SHA-256：`91eb56bdabbc4e1119304c78b7e60756e684cb47c580fc73769269aafb49055c`\n",
-      "ipas": [
-        {
-          "name": "MarcoMovie-0.1.3-appletv-unsigned.ipa",
-          "size": 3451700,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/appletv-v0.1.3/MarcoMovie-0.1.3-appletv-unsigned.ipa",
-          "id": 803016203,
-          "created_at": "2026-11-28T03:13:33Z",
-          "updated_at": "2026-11-28T03:13:34Z",
-          "digest": "sha256:07cd22222f2701e6a8a3e4d42c5cc7c8a8c90544cc2e0b18ece83816a969d110",
-          "state": "uploaded"
-        },
-        {
-          "name": "MarcoMovie-0.1.3-tvos-appletv-unsigned.ipa",
-          "size": 3451700,
-          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/appletv-v0.1.3/MarcoMovie-0.1.3-tvos-appletv-unsigned.ipa",
-          "id": 803016210,
-          "created_at": "2026-11-28T03:13:33Z",
-          "updated_at": "2026-11-28T03:13:34Z",
-          "digest": "sha256:07cd22222f2701e6a8a3e4d42c5cc7c8a8c90544cc2e0b18ece83816a969d110",
-          "state": "uploaded"
-        }
-      ]
     }
   ],
   "TMaume/Recon-Bolt-Revived": [
@@ -70282,6 +70261,16 @@
     }
   ],
   "soci-art/3uFPSync-iOS": [
+    {
+      "tag": "v1.0.7",
+      "name": "3uFPSync-iOS 1.0.7",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-25",
+      "published_at": "2026-12-25T14:31:46Z",
+      "body": "# 3uFPSync-iOS 1.0.7\r\n\r\n版本：1.0.7 (1)  \r\n构建：GitHub Actions #163  \r\nXcode：27.3  \r\n分支：main  \r\n\r\n说明：考虑到隐私保护，本版撤除 aid 授权路线，仅保留 3u / c1f2 路线。\r\n\r\n## 本次更新\r\n\r\n### 1. 免 VPN 直连配对\r\n- 新增 classic lockdown / composite 配对文件的直连安装流程\r\n- 优先使用设备本机 `lockdownd`，不需要 LocalDevVPN\r\n- 直连失败且配对文件包含 RPPairing 时，自动回退远程配对 / 内置回环\r\n- 主页新增“免 VPN”状态检测：\r\n  - `免 VPN · 未配对`\r\n  - `免 VPN · 需要复合配对`\r\n  - `免 VPN · 等待 Wi-Fi/热点`\r\n  - `免 VPN · 就绪`\r\n- 直连就绪时，内置回环说明会提示通常无需开启内置回环\r\n\r\n## 免 VPN 使用方法\r\n\r\n### 前提条件\r\n- 设备已安装并信任本版本 IPA\r\n- 配对文件必须是以下一种：\r\n  - classic lockdown 配对文件\r\n  - composite 配对文件（推荐，SideKite composite 即可）\r\n- 纯 RPPairing 文件不支持免 VPN 直连，只能走远程配对 / 内置回环\r\n- 手机需要连接 Wi-Fi，或开启个人热点\r\n- 纯蜂窝数据下 iOS 会关闭相关端口，免 VPN 直连不可用\r\n\r\n### 操作步骤\r\n1. 在电脑上用 SideKite Pair 等工具生成 composite 配对文件，确保包含：\r\n   - 传统 lockdown 字段\r\n   - 远程配对 RPPairing 字段\r\n2. 手机连接 Wi-Fi，或开启个人热点\r\n3. 打开 3uFPSync-iOS，允许“本地网络”权限\r\n4. 进入 设置 → 配对 → 导入配对文件，选择 composite 配对文件\r\n5. 返回主页，查看顶部状态：\r\n   - `免 VPN · 就绪`：可以直连\r\n   - `免 VPN · 需要复合配对`：配对文件缺少 lockdown 字段\r\n   - `免 VPN · 等待 Wi-Fi/热点`：连接 Wi-Fi 或个人热点\r\n   - `免 VPN · 未配对`：还没有导入配对文件\r\n6. 主页确认显示 `免 VPN · 就绪` 后，导入 IPA\r\n7. 选择 IPA，点击“安装 IPA”\r\n8. 安装日志中应出现：\r\n   - `配对方式=直连（免 VPN）`\r\n   - `直连配对：候选接口 en0(...)`\r\n   - `直连配对：rsd_handshake_new 成功`\r\n   - `已授权，跳过 step2 / ATC / step3 在线认证`\r\n   - `安装完成`\r\n\r\n### 不需要做什么\r\n- 不需要打开内置回环\r\n- 不需要安装或开启 LocalDevVPN\r\n- 不需要连接电脑\r\n- 不需要重新授权，设备 keybag 已授权时会自动跳过在线认证\r\n\r\n### 如果直连失败\r\n- 查看 设置 → 日志\r\n- 如果是 `没有可用的 Wi-Fi 或个人热点地址`：\r\n  - 连接 Wi-Fi 或开启个人热点后重试\r\n- 如果是 `需要复合配对`：\r\n  - 重新导入包含 lockdown 字段的 composite 配对文件\r\n- 如果是 `rsd_handshake_new` 或 `adapter_connect` 失败：\r\n  - 断开重连 Wi-Fi / 热点后重试\r\n- 如果配对文件同时包含 RPPairing：\r\n  - 直连失败会自动回退到远程配对 / 内置回环路线\r\n- 如果日志提示 keybag 不匹配：\r\n  - 会回退在线重新授权；此时需要 3u 授权服务可用\r\n\r\n### 授权状态说明\r\n- 首次授权时间保存在 Keychain\r\n- 更换配对文件、卸载或重装 App 后仍保留\r\n- 已授权设备会自动跳过在线认证\r\n- 首次授权时间不会因清配对或换配对改变\r\n\r\n## 验证环境\r\n- 设备：iPhone15,3\r\n- 系统：iOS 27.2（24B5089g）\r\n- 构建：Xcode 27.3\r\n- 已验证流程：\r\n  - 免 VPN 直连\r\n  - 自动跳过在线授权\r\n  - 大 IPA 上传\r\n  - 安装成功\r\n\r\n## 已知限制\r\n- 免 VPN 直连已在 iOS 27.2 的 iPhone15,3 上实测通过；其他 iOS 版本的行为未逐一验证\r\n- 免 VPN 直连仍需要 Wi-Fi 或个人热点，纯蜂窝数据不可用\r\n- 只",
+      "ipas": []
+    },
     {
       "tag": "v1.0.6",
       "name": "3uFPSync-iOS v1.0.6",
