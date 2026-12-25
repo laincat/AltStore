@@ -44094,6 +44094,16 @@
       ]
     },
     {
+      "tag": "android-mobile-v0.7.38",
+      "name": "Marco Movie Android 手机 / 平板 0.7.38",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-25",
+      "published_at": "2026-12-25T04:23:21Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-25T04:05:16Z -->\n\n# Marco Movie Android 手机 / 平板 0.7.38\n\n发布日期：2026-12-22 · 版本代码 `138` · 适用于 Android 6.0 及以上的手机与平板（`armeabi-v7a` + `arm64-v8a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏。应用不内置任何影视资源。\n\n## 核心更新\n\n- **安卓平板横屏详情页升级为左右双栏布局**：\n  - 保留首页 16:9 横屏舞台比例不变，在平板横屏详情页启用无重叠左右双栏布局：左栏顶部为精确 16:9 封面预览与就地切换的小窗播放器（支持窗口姿态与焦点变化时就地保活不重建 Surface），左栏下方依次展示剧集标题、元数据标签、评分条、播放入口、剧情简介及默认可见的演职员信息，并修复浅色日间模式下的文字与标签对比度；右栏独立滚动呈现换源、选集列表与常驻「下载」按钮。\n- **全面优化高帧率（50/60/120fps）资源倍速播放卡顿**：\n  - **Media3 硬解优化**：倍速播放未声明帧率的 HLS/TS 高帧流时主动拉升硬件解码器运行频率并按设备 `VideoCapabilities` 安全上限钳制，开启实时优先级与允许跳帧标志；当有效帧率超出屏幕刷新率时自动抽稀冗余中间帧缓解 SurfaceFlinger 队列反压，并放宽关键帧丢弃阈值以消除倍速卡顿跳帧循环。\n  - **MPV 内核优化**：高帧倍速期间自动切换 `framedrop=decoder+vo` 与 `vd-lavc-framedrop=nonref`（安全丢弃非参考 B 帧，回归常速自动复原），并使画面冻结看门狗感知倍速抽帧，避免误触发画布重建。\n- **显著提升多仓（7～8+ 订阅源）下的切页、小窗画中画与返回流畅度**：\n  - 预编译站点匹配正则并引入 `WeakHashMap` O(1) 站点查找索引，结合跨页共享的历史折叠缓存（`collapsedWatchHistory`），将数百多仓站点下的历史合并耗时从近秒级降至毫秒级。\n  - 编辑版与经典版底部导航切换「发现 / 我的」以及播放页进入小窗画中画或返回时改为就地增量刷新历史区（经典版同步复用 Tab 视图槽位），不再整页销毁重建；「我的」页历史列表改为单次权限快照 + 分片渐进渲染并缓存解码头像；多仓配置索引增加内存缓存与后台异步加载，消除播放/详情页主线程磁盘 I/O 与重复哈希阻塞。\n- **修复片单类型站点点击剧集提示「来源没有返回影片详情」**：\n  - 自动识别豆瓣 / 片单 / 榜单类站点、占位 `vod_id` 以及仅返回元数据无有效播放线路的详情响应，保留片单元数据（简介、演职员、海报与年份）并自动从当前订阅中的其他可播源并发匹配可用播放线路。\n",
+      "ipas": []
+    },
+    {
       "tag": "android-tv-v0.7.30",
       "name": "Marco Movie Android TV 0.7.30",
       "pre": false,
@@ -45620,16 +45630,6 @@
       "date": "2026-11-28",
       "published_at": "2026-11-28T02:30:32Z",
       "body": "# Marco Movie Android 电视 / 盒子 0.6.4\n\n发布日期：2026-11-28。应用版本 `0.6.4`（版本代码 `101`）；最低 Android 6 / API 23（32 位 `armeabi-v7a`）。本次重点优化大屏流畅度、剧集海报加载、多仓与脚本源兼容性、盘搜与弹幕体验，并上线全端 WebDAV 局域网扫码直绑与 Emby HTTP/4K 直连修复。\n\n## 核心更新\n\n- **大屏流畅度与海报加载优化**：\n  - 优化首页与全局搜索并发调度、超时预算与大图海报切换防抖，消除快速切换片名时的海报滞后切换问题；\n  - 完善高画质 / 臻彩分类剧集海报的防盗链请求头、重定向与图片格式兼容，减少海报加载失败；\n  - 新增播放器 `45 分钟` 定时关闭预设、工具栏开关与右上角实时倒计时悬浮胶囊，到期自动安全停止并退出。\n- **多仓线路、脚本兼容与剧集刮削加固**：\n  - 修复多仓导入时部分子仓线路与自定义分组丢失问题（合并站点容量提升至 `2500`、批次上限提升至 `64`）；\n  - 增强常见 JS / Python / CatVod 模块及本地代理兼容性；\n  - 优化剧集刮削分词并保留年份标题线索，降低无关续作/衍生片误匹配概率。\n- **盘搜与弹幕四项专项修复**：\n  - **手动搜索匹配弹幕**：针对网盘加长文件名，播放菜单新增「手动搜索匹配弹幕」双栏选集弹窗并按剧集记忆绑定；\n  - **盘搜网盘宽卡片展示**：搜索网盘结果以宽卡片完整显示文件名与 `4K` / `HDR` / 高码率规格标签；\n  - **同词二次搜索修复**：修复搜索同一影片一次后二次触发盘搜返回空结果的问题；\n  - **历史记录重开修复**：修复盘搜影片从历史记录再次进入提示「原源已失效」问题，支持自动刷新详情接口地址重试。\n- **局域网扫码直绑 WebDAV & Emby 连接修复**：\n  - 「我的 → 云同步 → 局域网扫码绑定」支持 `marco-bind-box-v1` 端到端加密通道，手机扫码即可将 WebDAV 配置安全推送至电视并同步触发云合并；\n  - Emby 连接表单默认切换为 `HTTP（8096）` 并支持 HTTPS 切换与裸域名输入，登录支持 `/emby` 与根路径 `/` 自动回退、标准 `X-Emby-Authorization` 头与 `PlaybackInfo` 4K/多音轨 DirectPlay。\n\n## 包信息与构建记录\n\n- **正式安装包**：`MarcoMovie-0.6.4-android-tv.apk`（`56936646` B；兼容别名 `MarcoMovie-0.6.4-preview.apk`）\n- **APK SHA-256**：`d04df3eba20e728176bd79af3693d63b6e94ddc672a829d3e181f334e513dd3b`\n- **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`\n- **精确构建提交**：`a9d5c8cb2bc5c083dc82639c3cbf7026c01882db`\n- **自动化验证**：已通过 `check_public_content.py`（2885 文件）、`format_java --check`、`run_api23_callback_checks.py`（945 应用类）、`run_guard_checks.py`（170 项）及 Android TV 全套纯 JVM 回归。已在小米电视 Android 9（MiTV-ASTP0，`armeabi-v7a`）完成从 `0.6.3` 保留本地配置/收藏无损覆盖安装至 `0.6.4`（`versionCode: 101`）与冷启动拉起验收（零崩溃）；全功能长片及更多品牌电视实机验收仍待继续覆盖。\n",
-      "ipas": []
-    },
-    {
-      "tag": "android-mobile-v0.7.7",
-      "name": "Marco Movie Android 手机 / 平板 0.7.7",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-28",
-      "published_at": "2026-11-28T12:30:41Z",
-      "body": "# Marco Movie Android 手机 / 平板 0.7.7\n\n发布日期：2026-11-28。应用版本 `0.7.7`（版本代码 `107`）；最低 Android 6 / API 23（双架构 `armeabi-v7a` + 16 KB 页面对齐 `arm64-v8a`）。\n\n## 本次更新\n\n- **修复平板与手机关闭首页「沉浸式巨幅海报」后顶栏悬空遮挡与滚动跳位问题**：\n  - `MobileHomePage.computeFloatingHeaderTranslationY` 在关闭沉浸式海报时让顶部品牌/站源栏 `floatingTopBar` 随 `scrollY` `1:1` 平滑上移收起并设为透明无背景、离屏后隐藏，彻底避免悬浮顶栏遮挡滚动后的海报卡片；\n  - 同步修正无沉浸式海报时首组精选模块（`firstUnderHero`）顶距、拦截滚动容器子项抢焦点（`FOCUS_BLOCK_DESCENDANTS`）并在异步刷新后保持原滚动位置 `savedScrollY`。\n- **修复本地代理直链与 HLS 拉流网速卡在 ~1 MB/s 导致大体积视频卡顿问题**：\n  - 重构 `MediaDiskCache` 与 `HlsStreamProxy`：将直链逐块（256 KiB）串行新建短连接请求与同步阻塞写盘改造为复用 `MoviePlayer.mediaHttpClient()` 连接池的单连接连续流式直传（64 KiB 分片边读边下发）、有界异步写盘与异步容量裁剪，并在播放器切换/寻址关闭流时通过 `RequestScope` 即时取消上游请求；\n  - `LocalProxy` 本地回环套接字开启 `TCP_NODELAY` 并配置 256 KiB 发送缓冲区，消除小分片回传延迟与本地吞吐瓶颈。\n- **修复剧集详情页部分海报模糊、未拉取到高清封面问题**：\n  - `MobileDetailScreen` 在 `PosterHookImageView` 中新增分辨率单调门控 `shouldAcceptPosterBitmap` 与 `applyPosterBitmap(bm, isHd)`，防止异步晚到的低清缩略图覆盖已渲染的高清海报；\n  - `ImageLoader.upgradePosterUrl(..., detail=true)` 扩展腾讯（`puui.qpic.cn`）、爱奇艺（`pic*.iqiyipic.com`）、芒果 TV（`*.hitv.com`）等 CDN 原图尺寸升格规则，并在 `fetchPosterBytesWithFallback` 增加 `.webp` / `.jpg` 与豆瓣镜像（`img9` / `img1`）回退；\n  - 抽取 `SeasonParser.stripSeriesEditionSuffix` 剥离「第X季 / 沪语版 / 未删减版」等版本后缀进行基准剧名二次回退，放宽多季年份差容忍度（`diff <= 6`），移除 Rexxar 过早截断并补充百科竖图兜底，合理下调竖版高清分辨率门槛（`360×500`）。\n\n## 安装与校验\n\n- **正式包名**：`com.pilipala.marcomovie`（Mobile edition，`minSdk 23` / `targetSdk 28`；同字节兼容别名 `MarcoMovie-0.7.7-mobile.apk`）。\n- **Mobile APK SHA-256**：`MarcoMovie-0.7.7-android-mobile.apk`（`101052884` B）— `bce1f467e7b38050ac3773d2d358a32c99b686fad91dce7ba3c0aa9ec95755ef`。\n- **APK v4 签名文件**：`MarcoMovie-0.7.7-android-mobile.apk.idsig`（`804262` B）— `cf7fa6838fade4dbfecd1df8945946afdf1cc368cfab08d901ccef6c4d387067`。\n- **对应源码包 SHA-256**：`MarcoMovie-android-mobile-v0.7.7-source.zip`（`23549144` B）— `430cecd2dd606f2b654d13114344ae5919b745dc72529831646a204475c19356`。\n- **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`。\n- **精确构建提交与校验**",
       "ipas": []
     }
   ],
@@ -67849,6 +67849,16 @@
   ],
   "margbug01/MyDouyin": [
     {
+      "tag": "v0.3.37",
+      "name": "MyDouyin v0.3.37",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-25",
+      "published_at": "2026-12-25T05:06:55Z",
+      "body": "> [!TIP]\n> **下载 Android（手机 / 平板 / TV `.apk`）或 iOS（侧载 `.ipa`）？**\n> 桌面端与移动端已拆分独立发版，本页仅包含桌面端（macOS / Windows / Linux）与 Linux 伴侣安装包。\n> **[点此直达移动端最新版（`mobile-latest`）下载 APK / IPA](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n>\n> **Looking for Android APKs or iOS IPA?** Mobile builds are published separately on **[`mobile-latest`](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)**.\n\n- **新增官方 Jellyfin 与 Reddit 插件、知乎与 X（推特）Liquid Glass 焕新** 新增官方 **Jellyfin（MyJellyfin）** 与 **Reddit** 插件（支持 Liquid Glass 时间线视图），修复 Emby / Jellyfin 多服务器密码隔离与 720P 档位匹配。**知乎**升级 Liquid Glass 面板与底栏、去除重复推荐并支持原地展开回复；**X（推特）**按 x.com 样式展示回复、新增 Liquid Glass 紧凑双栏展开与悬浮栏滚轮透传，修复访客主页与图片加载及译文位置。**YouTube 评论区与 X 回复区**新增「一键翻译」与持久化「自动双语」开关（#1510）。\n- **Windows 播放稳定、画质选流与多窗口交互升级** 修复 Windows 分轨 MP4 音频本地 HTTP 预读引发的起播卡顿（#1501）、拖动进度条单次请求并抑制关闭误重试日志（#1059）、以及部分抖音直播间声音偏小（#1289）；Windows 红果新增画面冻结阶梯自愈与软解兜底（#1511）。抖音手动选定清晰度改为优先最高码率与 HEVC 硬解档，不再误选低码率小文件（#1313）。小窗新增**鼠标穿透**与全局快捷键 `Ctrl+Alt+X`（#1523）；B 站、直播、副屏独立视频窗口隐藏系统标题栏并入单行工具栏（#1531）；默认音量步进细化为 5%（#1529）；新增全屏隐藏细进度条（#1513）与侧栏隐藏本地收藏（#1512）开关。\n- **红果短剧、抖音、B 站与直播体验优化** 红果支持已看完重温保留「已看完 · 重温第 N 集」（#1518）、修复漫剧/AI 剧分类筛选（#1504）、统一「我的追剧」按钮为观看状态并单列「新季已预约」标签（#1519），「我的追剧 → 未看完」同步展示正在追看的未追后续季（#1528）。抖音私信解析免打扰状态不再计入右上角红点与桌面通知（#1525）；收藏音乐新增「单曲循环 / 顺序播放」切换（#1481）；清屏下保留本地文件夹入口（#1367）。B 站「稍后再看」新增「倒序显示」并支持在右侧播放列表直接删除条目（#1530 #1532），修复发评论不自动回顶、未展开楼层回复及楼中楼点赞同步（#1527）。B 站与抖音直播侧栏支持按分区浏览（#1503），「关注 → 直播中」支持滚轮切房（#758）。\n- **番茄小说、人人视频、MyTV 与全模式评论区** 番茄自定义书源目录支持自动续读分页章节（#1482）、搜索改为各源返回即显示避免慢源阻塞（#1524），长书目录按每 100 章分段显示（#1502）。MyTV/TVBox 一键测速等待共用 JAR 加载完成并透传真实失败原因替代泛泛「超时」（#1168）。人人视频观看历史实时写入无需手动刷新（#1506）。全模式评论区楼中楼统一改为手动分批展开（#1505）；Web 端连续播放下季保持全屏（#1483）。\n\n---\nmacOS 需要 13 Ventura 及以上（Apple Silicon 选 `arm64.dmg`，Intel 选 `amd64.dmg`；macOS 12 Monterey 及更早版本暂不支持）。\nmacOS 13 Ventura or later is required (Apple Silicon: `arm64.dmg`, Intel: `amd64.dmg`; macOS 12 Monterey and earlier are not supported yet).\n\n国内非 CF 备用直连镜像（无",
+      "ipas": []
+    },
+    {
       "tag": "v0.3.36",
       "name": "MyDouyin v0.3.36",
       "pre": false,
@@ -69163,16 +69173,6 @@
       "date": "2026-12-01",
       "published_at": "2026-12-01T14:20:45Z",
       "body": "- 支持 Intel 芯片的 Mac：新增 `mydouyin-0.2.55-amd64.dmg`，需要 macOS 13 Ventura 及以上（2017 年及以后的 Intel Mac）。Apple Silicon 用户仍然用 `arm64.dmg`，自动更新不受影响。MyTV 的安卓源引擎也有了 Intel 版，在「设置 → MyTV」点「一键安装」即可。\n- 修复 MyTV 的 TMDB 密钥测试一直超时（感谢 @aiwenhan2012-star，#19）：「海外代理」留空时，以前 TMDB 请求不读 macOS 的系统代理，在国内直连 `api.themoviedb.org` 会超时。现在 TMDB 的片单、海报和密钥测试会和 TikTok、YouTube 一样自动跟随系统代理，其他片源接口仍然直连。\n- README 补充 Clash 分流说明（#19）：抖音的验证码和登录页会用到 `zijieapi.com`、`bytedance.com` 等字节跳动公共域名，只直连 `GEOSITE,douyin` 不够，需要把 `GEOSITE,bytedance` 整个设为直连，否则展开回复时验证码会报「网络环境较差 [5014]」。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.2.54",
-      "name": "MyDouyin v0.2.54",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-01",
-      "published_at": "2026-12-01T08:06:45Z",
-      "body": "- 修复 MyTikTok 封面和头像一直是灰的（感谢 @aiwenhan2012-star，#19）：以前 TikTok 的图片走的是抖音那条请求通道，它不认 macOS 的系统代理，只开系统代理的话就会直连 TikTok 图片服务器，然后连接超时。现在改走 TikTok 自己的通道，和视频一样经过代理。图片还是加载不出来时，会弹一次提示说明原因。\n- 修复 MyTikTok 下载视频：同样改走 TikTok 自己的通道，带上 TikTok 要求的 Cookie 和代理。下载的文件名改用 `TikTok-` 开头。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
       "ipas": []
     }
   ],
