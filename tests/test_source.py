@@ -565,6 +565,30 @@ class BuildSelectionTests(unittest.TestCase):
         self.assertEqual(newer['releaseChannels'][0]['releases'], newer['versions'])
         self.assertEqual(newer['versions'][1], baseline['versions'][1])
 
+    def test_flectar_database_migration_warning_only_for_beta_2_build_1001002(self):
+        cfg = next(c for c in b.APPS if c.get("bundleIdentifier") == "com.flectar.mail")
+        settings = {"releaseNotePrefixes": cfg["releaseNotePrefixes"]}
+        current = self.release('v0.1.0-beta.2', '2026-12-24', ['current'],
+                               body='A' * 900, prerelease=True)
+        meta = {'current.ipa': self.metadata('0.1.0', '1001002', min_os='17.0')}
+        app, _ = self.generate([current], meta, **settings)
+        baseline, _ = self.generate([current], meta)
+        head = app['versions'][0]
+        notes = head['localizedDescription']
+        self.assertTrue(notes.startswith('上游提醒：Beta 2 首次启动会升级本机数据库'))
+        self.assertIn('Beta 1 无法打开升级后的数据库', notes)
+        self.assertLessEqual(len(notes), 701)
+        self.assertEqual(app['releaseChannels'][0]['releases'], app['versions'])
+        self.assertEqual(app['versionDescription'], notes)
+        self.assertEqual({k: v for k, v in head.items() if k != 'localizedDescription'},
+                         {k: v for k, v in baseline['versions'][0].items() if k != 'localizedDescription'})
+        self.assertEqual(b.with_release_note_prefix(head, settings), head)
+        for tag, build in [('v0.1.0-beta.1', '1001001'), ('v0.1.0-beta.2', '1001003'),
+                           ('v0.1.0-beta.3', '1001002')]:
+            with self.subTest(tag=tag, build=build):
+                version = dict(baseline['versions'][0], releaseTag=tag, buildVersion=build)
+                self.assertEqual(b.with_release_note_prefix(version, settings), version)
+
     def test_youproextra_higher_version_published_first_and_ios16_compatibility(self):
         compat = self.release('youproextra-ipa2', '2026-11-23', ['ios16'])
         newer = self.release('youproextra-ipa3', '2026-11-23', ['wrong-bundle', 'ios17'])

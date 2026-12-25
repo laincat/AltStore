@@ -1196,6 +1196,12 @@ UPSTREAM_APPS = [
         "repo": 'flectar/mail',
         "asset": lambda name: re.fullmatch(r'^flectar-mail-[^/]+-ios-arm64\.ipa$', name) is not None,
         "name": 'Flectar Mail',
+        "releaseNotePrefixes": {
+            ('v0.1.0-beta.2', '1001002'): (
+                '上游提醒：Beta 2 首次启动会升级本机数据库；Beta 1 无法打开升级后的数据库。'
+                '若考虑回退，请先查阅上游发行说明。'
+            ),
+        },
         "developerName": 'Flectar',
         "subtitle": '邮件客户端测试版',
         "category": 'utilities',
