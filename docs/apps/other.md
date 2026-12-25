@@ -360,7 +360,7 @@
 
 `io.nekohasekai.swipt` · [swipt-automation/swipt](https://github.com/swipt-automation/swipt)
 
-- 默认 `0.1.0`（构建 `114`） · iOS 16.4+ · 预发布 · [发行记录](https://github.com/swipt-automation/swipt/releases/tag/nightly)
+- 默认 `0.1.0`（构建 `115`） · iOS 16.4+ · 预发布 · [发行记录](https://github.com/swipt-automation/swipt/releases/tag/nightly)
 - 最近匹配的预发布资产标签 `nightly`
 
 [回到本分类](#应用)
