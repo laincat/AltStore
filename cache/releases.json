@@ -51308,6 +51308,27 @@
   ],
   "team-spotube/spotube": [
     {
+      "tag": "v6.3.0",
+      "name": "Spotube v6.3.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-25",
+      "published_at": "2026-12-25T16:44:32Z",
+      "body": "### Features\r\n\r\n- **plugin**: Add WebView-based plugin configuration API and UI\r\n- **lyrics**: Animated word-synced lyrics view and syllable timing in the plugin API\r\n- **player**: Show animated lyrics in the expanded-player preview card\r\n- **playback**: Add match scoring guardrails, cross-script parallel ISRC & album-art dHash tiebreaker\r\n- **ios**: Implement CoreGraphics album-art dHash decoder for platform parity\r\n- **playback**: Lazy AddToQueue/PlayNext chaining and remote-control scroll paging\r\n- **desktop**: Replace vlcj with Rust audio engine\r\n- **desktop**: Replace vlcj with Rust audio engine\r\n- Cross-platform network connectivity monitor and automatic playback recovery ([#3350](https://github.com/team-spotube/spotube/issues/3350))\r\n- Cache DASH and HLS tracks while they play\r\n- Play and measure MPEG-TS on desktop\r\n- Have the next DASH or HLS track cached and measured before it plays\r\n- Add local logs, crash reports and GitHub issue reporting\r\n\r\n### Bug Fixes\r\n\r\n- **ios**: Replace JVM-only MutableMap.putIfAbsent in RealNewPipeAudioAPI\r\n- **plugin**: Harden plugin id derivation, update identity checks, and HTTP logging\r\n- **desktop**: Pin Rust 1.99.1, fix light titlebar controls, and bundle VLC equalizer plugin\r\n- **desktop**: Reduce GPU memory from Skiko cache and coverflow layers\r\n- **desktop**: Scale GPU cache limit with display size\r\n- **desktop**: Make first play reliable and use native PulseAudio output on Linux\r\n- **desktop**: Address rust audio engine review findings\r\n- **desktop**: Stop idle memory growth from audio polling\r\n- **desktop**: Address audio engine source and retry review findings\r\n- **desktop**: Use low-latency PulseAudio buffer for responsive controls\r\n- **desktop**: Resolve audio engine, streaming, and player review issues\r\n- Resolve 6.2.0 bug triage batch (desktop clipboard, audio, Media3, queue & UI) ([#3349](https://github.com/team-spotube/spotube/issues/3349))\r\n- Play DASH and HLS streams on every platform\r\n- Address DASH review fi",
+      "ipas": [
+        {
+          "name": "Spotube-ios.ipa",
+          "size": 49096748,
+          "url": "https://github.com/team-spotube/spotube/releases/download/v6.3.0/Spotube-ios.ipa",
+          "id": 941638032,
+          "created_at": "2026-12-25T16:42:03Z",
+          "updated_at": "2026-12-25T16:42:19Z",
+          "digest": "sha256:d29ae30ff4cbb7953b2b8c9a6605fe22e3bb99b33569978e8d685d38dffc47cd",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v6.2.0",
       "name": "Spotube v6.2.0",
       "pre": false,

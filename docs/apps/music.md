@@ -76,7 +76,7 @@
 
 `org.spotube.spotube.Spotube` · [team-spotube/spotube](https://github.com/team-spotube/spotube)
 
-- 默认 `1.0`（构建 `1`） · iOS 15.0+ · 预发布 · [发行记录](https://github.com/team-spotube/spotube/releases/tag/nightly)
+- 默认 `1.0`（构建 `1`） · iOS 15.0+ · [发行记录](https://github.com/team-spotube/spotube/releases/tag/v6.3.0)
 - 最近匹配的预发布资产标签 `nightly`
 
 [回到本分类](#应用)
