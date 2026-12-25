@@ -61115,6 +61115,37 @@
   ],
   "gunnerkidBT/TwitchAdBlock": [
     {
+      "tag": "v32.5-0.1.40",
+      "name": "TwitchMods 0.1.40 for Twitch 32.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-25",
+      "published_at": "2026-12-25T16:52:28Z",
+      "body": "## What's New\r\n\r\n**Keep Deleted Messages fixes.**\r\n- Deleting one message no longer marks another message from the same person as deleted (it happened most with messages that were only emotes, and stayed after reopening chat).\r\n- As a moderator with the Crossed Out style, deleted messages are faded as well as crossed out, so messages that are only emotes show as deleted too.\r\n- With 7TV/BTTV/FFZ emotes turned off, messages already in chat when it opened are now recognised when they're deleted.\r\n- After deleting your own message as a moderator, sending the same text or emote again no longer shows the new one as deleted.\r\n\r\n**Hide Stream in Dynamic Island** (Playback settings, off by default). Keeps the stream out of the Dynamic Island while it plays in the background. The lock screen and Control Center player stays, without the title or picture, so pause still works.\r\n\r\n**Show Full Reply Text** (Chat settings, off by default). The \"Replying to @name: message\" line above a reply shows the whole message, not just its first line. Restart Twitch after turning it on or off.\r\n\r\n**Landscape and iPad chat show what a reply answers, like portrait.** Replies now have the \"Replying to @name: message\" line above them, with emotes, in place of the small name tag. (IPA only; on jailbroken phones, tap the name tag to see the message.)\r\n",
+      "ipas": [
+        {
+          "name": "tv.twitch-32.5-TwitchAdBlock-0.1.40-no-plugins.ipa",
+          "size": 189408435,
+          "url": "https://github.com/gunnerkidBT/TwitchAdBlock/releases/download/v32.5-0.1.40/tv.twitch-32.5-TwitchAdBlock-0.1.40-no-plugins.ipa",
+          "id": 941681459,
+          "created_at": "2026-12-25T16:51:53Z",
+          "updated_at": "2026-12-25T16:52:20Z",
+          "digest": "sha256:63101cf879a8cc9a52c66e1ffd1da1f6baf9287ca2849c29296428b4a5dcd855",
+          "state": "uploaded"
+        },
+        {
+          "name": "tv.twitch-32.5-TwitchAdBlock-0.1.40.ipa",
+          "size": 200832980,
+          "url": "https://github.com/gunnerkidBT/TwitchAdBlock/releases/download/v32.5-0.1.40/tv.twitch-32.5-TwitchAdBlock-0.1.40.ipa",
+          "id": 941681458,
+          "created_at": "2026-12-25T16:51:53Z",
+          "updated_at": "2026-12-25T16:52:27Z",
+          "digest": "sha256:86a75795b9a5b4e92ff5ee2791b9d17536bda85dcaa16549b843429a5958bf62",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v32.5-0.1.39",
       "name": "TwitchMods 0.1.39 for Twitch 32.5",
       "pre": false,
