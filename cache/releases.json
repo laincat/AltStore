@@ -64114,7 +64114,7 @@
       "draft": false,
       "date": "2026-12-25",
       "published_at": "2026-12-25T08:27:32Z",
-      "body": "## TwinDesk 3.4.2: Make it yours. Plugins, Automations, themes and a fully customizable TwinDesk\n\nEverything in TwinDesk is now yours to change. A **plugin store** adds whole features: **Notchie** at your screen’s edge, **AI agents** that use your phone as far as you allow, a **command palette** for everything, eight new **crossing animations**, **phone games on your keyboard**, **automations** and more. **Themes** change the look. **Home, the sidebar and the pages** are yours to arrange, on the computer and on the phone. And **Share by QR code** sends files to any device on your network, even one without TwinDesk.\n\n> [!NOTE]\n> **New in 3.4.2: [Notchie](#-notchie-new)**, plugins that can use more of the computer, virtual desktops in the Deck and a DualShock 4 on the phone. It also fixes the Deck's sound and Bluetooth controls on Windows. Notchie needs 3.4.2 and shows as “Requires a newer version of TwinDesk” before that.\n\n<details>\n<summary>What's new in 3.4.2</summary>\n\n### Notchie, a new plugin\n- **[Notchie](https://github.com/InukaAsith/twindesk-plugins/tree/main/plugins/notchie)** puts your screen's edge to work, in a notch,\n  an island or a small round, on Windows, Mac and Linux: music with lyrics, windows and desktops, your phones and\n  computers, notifications, batteries, a file shelf, your day, notes and Gemini. A Mac's own notch is used where there is\n  one. Get it in **General › Plugins & Modules › Open › Browse**. It needs 3.4.2.\n\n### Plugins\n- **Plugins can use more of this computer**, each only after you allow it: sound, media, brightness, Bluetooth, windows, virtual\n  desktops, apps, Share and full screen, and a connected device's battery, volume and ring\n  ([docs/plugins.md](https://github.com/InukaAsith/TwinDesk/blob/main/docs/plugins.md)).\n- **A plugin that needs a newer TwinDesk says so** and can't be installed.\n- **Download counts** in the plugin store.\n\n### New\n- **Search does things too** (⌘K, Ctrl+K in TwinDesk's window): ring, lock or disconne",
+      "body": "## TwinDesk 3.4.2: Make it yours. Plugins, Automations, themes and a fully customizable TwinDesk\n\nEverything in TwinDesk is now yours to change. A **plugin store** adds whole features: **Notchie** at your screen’s edge, **AI agents** that use your phone as far as you allow, a **command palette** for everything, eight new **crossing animations**, **phone games on your keyboard**, **automations** and more. **Themes** change the look. **Home, the sidebar and the pages** are yours to arrange, on the computer and on the phone. And **Share by QR code** sends files to any device on your network, even one without TwinDesk.\n\n> [!NOTE]\n> **New in 3.4.2: [Notchie](#-notchie-new)**, plugins that can use more of the computer, virtual desktops in the Deck and a DualShock 4 on the phone. It also fixes the Deck's sound and Bluetooth controls on Windows. Notchie needs 3.4.2 and shows as “Requires a newer version of TwinDesk” before that.\n\n<details>\n<summary>What's new in 3.4.2</summary>\n\n### Notchie, a new plugin\n- **[Notchie](https://github.com/InukaAsith/twindesk-plugins/tree/main/plugins/notchie)** is a notch for all your devices, a dynamic island\n  that does things, on Windows, Mac and Linux: music with lyrics, windows and desktops, your phones and\n  computers, notifications, batteries, a file shelf, your day, notes and Gemini. A Mac's own notch is used where there is\n  one. Get it in **General › Plugins & Modules › Open › Browse**. It needs 3.4.2.\n\n### Plugins\n- **Plugins can use more of this computer**, each only after you allow it: sound, media, brightness, Bluetooth, windows, virtual\n  desktops, apps, Share and full screen, and a connected device's battery, volume and ring\n  ([docs/plugins.md](https://github.com/InukaAsith/TwinDesk/blob/main/docs/plugins.md)).\n- **A plugin that needs a newer TwinDesk says so** and can't be installed.\n- **Download counts** in the plugin store.\n\n### New\n- **Search does things too** (⌘K, Ctrl+K in TwinDesk's window): ring, lock or disconnect th",
       "ipas": [
         {
           "name": "TwinDesk.ipa",
@@ -66428,6 +66428,27 @@
   ],
   "jhaizhou-ops/S2Arm": [
     {
+      "tag": "v0.8.6",
+      "name": "v0.8.6",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-25",
+      "published_at": "2026-12-25T09:32:54Z",
+      "body": "# S2Arm v0.8.6\n\n热修：修好三个问题，并调整了 Apple ID 登录——iPhone / iPad 上部分游戏运行中途闪退；电脑端出安卓包时，着色器库一个都编不出来的游戏整单失败、包出不来；Windows 电脑端出包失败后，后台残留进程继续占用内存和磁盘；另外调整了电脑端用 Apple ID 登录（安装到 iPhone）的行为。电脑端更新 S2Arm 即可。iPhone / iPad：更新后请重新安装游戏到手机。\n*Hotfix for three problems, plus an adjustment to Apple ID sign-in: on iPhone / iPad some games crashed partway through play; when packing an Android package on the computer, a game whose shader library could not be built at all failed the whole pack and no package came out; on Windows, after a failed pack, leftover background processes kept using memory and disk; and Apple ID sign-in on the computer (to install to iPhone) was adjusted. On the computer just update S2Arm. On iPhone / iPad: after updating, reinstall the game to your phone.*\n\n## 修复\n\n- **iOS：修复部分游戏运行中途闪退的问题**：0.8.5 修过同类闪退，但还有一处没覆盖到，同样的闪退在 0.8.4 / 0.8.5 上都还会出现。更新后请重新安装游戏到手机（用电脑端出包的玩家：更新电脑端后重新安装；用手机上 S2Arm App 的玩家：更新 App）。\n  *iOS: fixed some games crashing partway through play. 0.8.5 fixed crashes of this kind but missed one place, so the same crash still happened on 0.8.4 / 0.8.5. After updating, reinstall the game to your phone (if you pack on a computer: update the desktop app and reinstall; if you use the S2Arm app on the phone: update the app).*\n  实测：在 iPhone 17 Pro Max 上，用这一版在手机上出包，一款大型 3D 游戏连续玩了约 3 分半钟，没有闪退，画面正常。\n  *Tested: on an iPhone 17 Pro Max, with a package made on the phone with this version, a large 3D game ran for about three and a half minutes without crashing and drew correctly.*\n\n- **电脑端：调整了 Apple ID 登录（安装到 iPhone）**：默认登录服务器拒绝这个账号时，会改试一次备用服务器；现在只有在备用服务器上登录成功，才会记住它。备用服务器也登不上时，下次登录仍从默认服务器开始，账号不会再一直卡在登不上的备用服务器上。在 Mac 上用全新账号实测，登录都能正常走到核对账号这一步，账号或密码有问题时会直接报出来。登录报 -29004 的问题已确认是间歇出现，修复在做。\n  *Computer: adjusted Apple ID sign-in (to install to iPhone). When the default sign-in server rejects the account, sign-in tries the backup server once; the backup server is now remembered only if sign-in on it succeeds. If the backup server cannot sign in either, the next sign-in starts from t",
+      "ipas": [
+        {
+          "name": "S2Arm.ipa",
+          "size": 76236666,
+          "url": "https://github.com/jhaizhou-ops/S2Arm/releases/download/v0.8.6/S2Arm.ipa",
+          "id": 939668288,
+          "created_at": "2026-12-25T09:12:42Z",
+          "updated_at": "2026-12-25T09:13:33Z",
+          "digest": "sha256:151991ad9fcda7671d9d6f3b0664b99534c841eefa58a541e1b5deb52ceaee0c",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.8.5",
       "name": "v0.8.5",
       "pre": false,
@@ -67859,6 +67880,16 @@
   ],
   "margbug01/MyDouyin": [
     {
+      "tag": "v0.3.38",
+      "name": "MyDouyin v0.3.38",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-25",
+      "published_at": "2026-12-25T09:29:50Z",
+      "body": "> [!TIP]\n> **下载 Android（手机 / 平板 / TV `.apk`）或 iOS（侧载 `.ipa`）？**\n> 桌面端与移动端已拆分独立发版，本页仅包含桌面端（macOS / Windows / Linux）与 Linux 伴侣安装包。\n> **[点此直达移动端最新版（`mobile-latest`）下载 APK / IPA](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n>\n> **Looking for Android APKs or iOS IPA?** Mobile builds are published separately on **[`mobile-latest`](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)**.\n\n- **字体渲染修复、粗体字重调节与侧栏自由定制** 升级 `mygo` 渲染引擎并加入应用层兜底：修复 Windows 下部分单字重重叠轮廓字体模拟粗体叠黑畸变（#1548），以及等宽数字 `tnum` 残缺字体把播放时间显示为方框的问题（#1547）；「外观与窗口」新增「界面粗体字重」调节项（默认 / 较细 600 / 更细 500，#1545）。侧栏设置开放到所有模式与插件，支持按模式自定义隐藏入口（#1540）；开启「侧栏显示文字」时 4 字入口名称完整显示不再截断（#1541 #1554）。修复窗口已在系统全屏时点击视频全屏与退出的逻辑分离（#1544）。\n- **番茄小说无缝跨章与双击跳读、B 站 App 推荐与 Web 体验** 番茄小说阅读器支持跨章无缝滚动衔接、双栏章末右半屏自动续接下一章并预取后续免费章（#1534），听书模式双击任意段落即可就地起播或跨章续读（#1537）。MyBili App 推荐对齐官方协议并修复携带 `access_key` 时签名不匹配导致的游客流回退（#1543）。Docker Web 端兼容 Safari 全屏、修复非全屏全屏按钮自动隐藏，并提前预取下一集减少切换提示（#1483）；客厅伴侣 Xtream 直播改用纯 Go 封装，不再依赖 FFmpeg。\n- **插件滚轮、Cloudflare UA 统一、Reddit 与知乎优化** X（推特）等时间线插件在帖子视频区域滚动滚轮默认改为滚动界面（可在「快捷键 → 插件快捷键与滚轮」切换为调节音量，按住 `Alt` 临时切换，#1539）。插件新增 `network.userAgent` 清单字段，统一全部内置登录窗口与脚本请求的 UA 以兼容 Cloudflare 验证（#1551）。Reddit 插件补齐首页推荐、评论图片与帖子外链预览；知乎问题列表中的回答改为按回答视图展示。\n\n---\nmacOS 需要 13 Ventura 及以上（Apple Silicon 选 `arm64.dmg`，Intel 选 `amd64.dmg`；macOS 12 Monterey 及更早版本暂不支持）。\nmacOS 13 Ventura or later is required (Apple Silicon: `arm64.dmg`, Intel: `amd64.dmg`; macOS 12 Monterey and earlier are not supported yet).\n\n国内非 CF 备用直连镜像（无代理时可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/latest/download/`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 亦支持一键切换线路）\n\n喜欢 MyDouyin 的话，可以在 [爱发电](https://afdian.com/a/margbug01) 支持开发。Like MyDouyin? Sponsor it on [Afdian](https://afdian.com/a/margbug01).\n",
+      "ipas": []
+    },
+    {
       "tag": "v0.3.37",
       "name": "MyDouyin v0.3.37",
       "pre": false,
@@ -69194,16 +69225,6 @@
       "date": "2026-12-02",
       "published_at": "2026-12-02T04:09:27Z",
       "body": "- 进出全屏会回到原来的样子（感谢 @melody0709，#24）：按 H 或点「全屏」按钮退出全屏时，以前总会连「网页全屏」一起退掉，左侧工具栏冒出来，「去黑边」调好的窗口尺寸也没了。现在从网页全屏进的全屏，出来还是网页全屏，窗口大小不变；从普通布局进的，出来就是普通布局。按 Esc 仍然直接回到普通布局。7 个模式都一样。\n- 补上 B 站播放页和直播间的快捷键（#24）：H（全屏）、Y（网页全屏）、J（清屏）、Shift + / -（音量）以前在 B 站模式里没反应，现在都能用了。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.2.56",
-      "name": "MyDouyin v0.2.56",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-02",
-      "published_at": "2026-12-02T02:31:43Z",
-      "body": "- 抖音评论区新增「大家都在搜」与正文搜索词放大镜图标，右侧面板新增「合集」「TA的作品」标签，顶栏头像新增悬浮账号卡片（感谢 @aiwenhan2012-star、@shaoao，#22、#23）：\n  - 评论列表顶部显示视频对应的「大家都在搜」，点击直接在应用内搜索并同步顶部搜索框；评论正文里可搜索的关键词补齐行内放大镜图标，浅色与深色模式均清晰可读。\n  - 右侧抽屉补齐「合集」与「TA的作品」标签，切换时带平滑滑动红杠与淡入淡出过渡。合集靠后集数自动从当前集附近起查并提供「查看更早剧集（从第 1 集）」，点击任意集数直接切播且保持抽屉停留在当前标签并高亮在播项。\n  - 「TA的作品」顶部显示作者头像、粉丝/获赞数与同步状态的关注按钮，下方以三列封面网格展示并支持触底自动续页（自己的视频自动改用 `MyPosts`，TikTok 模式同样支持 TA的作品）。\n  - 抖音登录状态下鼠标悬停顶栏头像可淡入账号卡片，查看昵称、抖音号、IP 属地、我的喜欢三联封面、收藏/历史/稍后再看/作品数与退出登录入口。\n- 「设置 → 播放」新增「音量均衡」开关（感谢 @louisdwu，#21）：默认关闭，开启后立即对当前视频或直播间生效并持久化，覆盖抖音、红果、TikTok、B 站、YouTube、人人、MyTV 全部 7 个模式。自动解析抖音、TikTok、YouTube、B 站上游响度元数据并对齐至 -16 LUFS；macOS 渐进式 MP4 走 `MTAudioProcessingTap` 实时 K 加权 AGC 与软拐点防削波限幅（不降最大音量），macOS HLS 经本地代理节流用系统 `AudioToolbox` 采样，Windows 端结合本进程 WASAPI 会话峰值计量平滑驱动音量（零 FFmpeg、无需额外依赖）。\n- MyHongguo 红果短剧支持账号扫码登录、云端追剧/历史跨端续播与上线预约提醒（感谢 @821869798，#20）：保留默认免登录匿名模式的同时，登录后追剧页自动合并本机与账号记录并跨端同步进度；待上线新剧/新季支持「预约上线提醒」与系统通知；接通加密分轨 DASH 电影/电视剧播放并自动跳过 `bytevc2` 编码流。\n- 重做网页全屏「去黑边」窗口布局：统一计算窗口尺寸、侧栏与播放条按钮显隐，选集与评论抽屉不再遮挡竖屏画面，窄窗口不再挤掉全屏按钮；红果设置页不再显示抖音账号。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
       "ipas": []
     }
   ],
