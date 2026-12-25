@@ -9324,6 +9324,37 @@
   ],
   "youshen2/PicaX": [
     {
+      "tag": "v1.4.3",
+      "name": "PicaX v1.4.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-25",
+      "published_at": "2026-12-25T12:01:32Z",
+      "body": "这是由 GitHub Actions 自动构建的发行版本。\n\n## 下载说明\n\n请在下方 Assets 中下载对应平台的构建产物。\n\n- `PicaX-unsigned.ipa`：iOS 未签名 IPA\n- `PicaX-with-watch-unsigned.ipa`：iOS + Watch 未签名 IPA\n- `PicaX-WatchApp-unsigned.zip`：Watch App 未签名 ZIP\n- `PicaX.dmg`：macOS 未签名 DMG\n\n## 安装说明\n\n这些产物均为未签名构建，不能像 App Store 应用一样直接安装。\n\niOS 版本通常需要自行签名后安装。\nWatch 版本通常需要自行通过XCode编译安装到Apple Watch。\nmacOS 版本如遇到系统安全拦截，需要在系统设置中手动允许打开，或自行重新签名。\n\n## 版本信息\n\n- 版本：`v1.4.3`\n- Commit：`9db993f2c1e9c4b1ad7983be368e92035d6be373`\n- 构建编号：`80`\n\n## 更新内容\n\n- 增加了阅读和下载设置的「下载增强模型」入口\n- 增加了 Waifu2x 新增微量降噪和中度降噪模型，iOS 18 及以上还可下载 Real-CUGAN 模型\n- 增加了可选择性下载的 Real-ESRGAN Anime 6B、 MangaJaNai（仅限非商业使用）增强模型\n- 增加了点击哔咔分类可直接浏览该分类下的漫画能力\n- 修复了带空格或特殊符号的标签在组合搜索时解析错误，以及 Hitomi 多词条搜索遗漏较早作品的问题\n- 调整了各平台的登录入口，E-Hentai、NHentai 和绅士漫画提供网页登录，JMComic 和 Hitomi 仍可单独导入 Cookie\n- 修复了 Hitomi 封面和漫画正文图片无法显示的问题\n- 修复了 E-Hentai 收藏夹无法显示自定义名称的问题，并在名称下方显示收藏数量\n- 优化了多平台多词条搜索，支持用全角「＆」组合词条、用「／」合并结果，哔咔还可用「category:冒险 & 旅行」在指定分类内搜索\n- 重构了灵动岛通知的样式\n\n---\n\n由 GitHub Actions 自动发布。\n",
+      "ipas": [
+        {
+          "name": "PicaX-unsigned.ipa",
+          "size": 27536733,
+          "url": "https://github.com/youshen2/PicaX/releases/download/v1.4.3/PicaX-unsigned.ipa",
+          "id": 940395253,
+          "created_at": "2026-12-25T12:01:32Z",
+          "updated_at": "2026-12-25T12:01:34Z",
+          "digest": "sha256:242df33d6763a0ee3ca6c84a6882fde86a09dee14a2d743edfe11d72bde635e9",
+          "state": "uploaded"
+        },
+        {
+          "name": "PicaX-with-watch-unsigned.ipa",
+          "size": 33583877,
+          "url": "https://github.com/youshen2/PicaX/releases/download/v1.4.3/PicaX-with-watch-unsigned.ipa",
+          "id": 940395254,
+          "created_at": "2026-12-25T12:01:32Z",
+          "updated_at": "2026-12-25T12:01:34Z",
+          "digest": "sha256:2751e380d8ef3aa82e5dcad17f78444b33ab6f2648971748a68897658b35e2e2",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.4.2",
       "name": "PicaX v1.4.2",
       "pre": false,
@@ -69281,6 +69312,27 @@
     }
   ],
   "81199000/GuoDuo": [
+    {
+      "tag": "v2.2",
+      "name": "GuoDuo 2.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-25",
+      "published_at": "2026-12-25T12:05:24Z",
+      "body": "# 果多 2.2 · 壁纸广场新界面 · 默认清晰度和倍速\n\n## 壁纸广场\n- 换新界面：首张放大，分类浮在底部，排序和横竖收进「更多」\n- 横屏、竖屏都收，可以按横竖筛选；不连电视也能逛\n- 抖音作品显示原作者和原链接，可以复制；作者开放下载的才能分享\n- 电视壁纸支持连接多台电视，选哪台传哪台\n\n## 播放和设置\n- 设置里新增默认清晰度、默认倍速、铺满全屏\n- 「更多」里的清晰度、倍速、弹幕、定时关闭、投到电视，直接在气泡里选\n\n## 修复\n- 点榜单里的剧不再弹回榜单；筛选页和排行榜点剧直接进详情\n- 删掉的观看记录不再回来\n- 片源放不出来时自动换一路重试\n\n## 使用前要知道\n- 旧版不能再往壁纸广场分享抖音作品，更新到这一版就可以\n\n## 关注不走失\n项目在 GitHub [81199000/GuoDuo](https://github.com/81199000/GuoDuo)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。\n",
+      "ipas": [
+        {
+          "name": "GuoDuo-2.2-unsigned.ipa",
+          "size": 16519079,
+          "url": "https://github.com/81199000/GuoDuo/releases/download/v2.2/GuoDuo-2.2-unsigned.ipa",
+          "id": 940413259,
+          "created_at": "2026-12-25T12:05:28Z",
+          "updated_at": "2026-12-25T12:05:41Z",
+          "digest": "sha256:96e680a8b08f5c4c914582eb62d6e87fea2d04bd034d58273045ccc23bc6f573",
+          "state": "uploaded"
+        }
+      ]
+    },
     {
       "tag": "v2.1",
       "name": "GuoDuo 2.1",
