@@ -3789,6 +3789,16 @@
   ],
   "ARMSX2/ARMSX2": [
     {
+      "tag": "nightly-20261225",
+      "name": "ARMSX2 nightly 20261225 (3424f15cb4)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-25",
+      "published_at": "2026-12-25T07:10:51Z",
+      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- microVU: say when VU0's hook on VU1's STATUS is emitted\n- VU1 vertex loop routine: write the registers it changes in one store each\n- vurunner: --loops compares microVU with and without the hand-written loops\n- VU1: run the vertex loop routine in front of the blocks that enter it\n- VU1 vertex loop routine: run visits that work in place\n- VU1: a NEON routine for the transform, divide and store vertex loop\n- GS: a test for lines after two groups of triangles\n- GS: antialiased lines that smooth triangles are left out where their coverage is not drawn\n- GS: a fan keeps its first vertex when a draw of strips ends inside it\n- GS: A depth target made over cleared memory is not loaded\n- GS: Taking a frame's colour from a cleared depth buffer keeps its alpha\n- GS: A clear of local memory that is still clear writes nothing\n- Android: a hotkey combo works across a gamepad and",
+      "ipas": []
+    },
+    {
       "tag": "3.0.6",
       "name": "ARMSX2 3.0.6 ",
       "pre": false,
@@ -3907,27 +3917,6 @@
           "created_at": "2026-12-13T01:03:16Z",
           "updated_at": "2026-12-13T01:03:18Z",
           "digest": "sha256:6750d866c3efbcb624d68d10ac5a593fcff9dfff6bd592a4178f582aba3c781d",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "nightly-20261212",
-      "name": "ARMSX2 nightly 20261212 (3587306ea1)",
-      "pre": true,
-      "draft": false,
-      "date": "2026-12-12",
-      "published_at": "2026-12-12T14:46:17Z",
-      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- iOS: step the phone rumble envelope from main\n- iOS: uninstall texture packs from the browser\n- iOS: free each texture's paths as soon as it is unpacked\n- iOS: hash a downloaded pack without holding it in memory\n- iOS: give the texture pack page the same footer as the per-game panel\n- iOS: say whether a new texture pack is already on in the running game\n- iOS: sort texture packs once per key and keep the newest marker\n- iOS: keep the texture browser grid on screen after a rotation\n- iOS: translate the texture pack browser\n- iOS: browse texture packs as a cover grid with a page per pack\n- iOS: read the texture catalog's creators and revisions, cache it\n- iOS: VU1 Thread and GS Multi-threading pickers on the new settings pages\n- iOS: translate theme gallery pickers, one name for Hardcore Mode\n- iOS: translate the settings texts the first check missed\n- iOS: info text",
-      "ipas": [
-        {
-          "name": "ARMSX2-nightly-20261212-3587306ea1-iOS-arm64.ipa",
-          "size": 42357603,
-          "url": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261212/ARMSX2-nightly-20261212-3587306ea1-iOS-arm64.ipa",
-          "id": 870490686,
-          "created_at": "2026-12-12T14:46:19Z",
-          "updated_at": "2026-12-12T14:46:22Z",
-          "digest": "sha256:869d1e6b20b24d0f636bf1e225fd0a8a1ba172a6fc78c47522fc34e1c2d2700b",
           "state": "uploaded"
         }
       ]
@@ -64118,6 +64107,27 @@
     }
   ],
   "InukaAsith/TwinDesk": [
+    {
+      "tag": "v3.4.2",
+      "name": "TwinDesk v3.4.2 : Make it yours. Plugins, Automations, themes and a fully customizable TwinDesk",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-25",
+      "published_at": "2026-12-25T08:27:32Z",
+      "body": "## TwinDesk 3.4.2: Make it yours. Plugins, Automations, themes and a fully customizable TwinDesk\n\nEverything in TwinDesk is now yours to change. A **plugin store** adds whole features: **Notchie** at your screen’s edge, **AI agents** that use your phone as far as you allow, a **command palette** for everything, eight new **crossing animations**, **phone games on your keyboard**, **automations** and more. **Themes** change the look. **Home, the sidebar and the pages** are yours to arrange, on the computer and on the phone. And **Share by QR code** sends files to any device on your network, even one without TwinDesk.\n\n> [!NOTE]\n> **New in 3.4.2: [Notchie](#-notchie-new)**, plugins that can use more of the computer, virtual desktops in the Deck and a DualShock 4 on the phone. It also fixes the Deck's sound and Bluetooth controls on Windows. Notchie needs 3.4.2 and shows as “Requires a newer version of TwinDesk” before that.\n\n<details>\n<summary>What's new in 3.4.2</summary>\n\n### Notchie, a new plugin\n- **[Notchie](https://github.com/InukaAsith/twindesk-plugins/tree/main/plugins/notchie)** puts your screen's edge to work, in a notch,\n  an island or a small round, on Windows, Mac and Linux: music with lyrics, windows and desktops, your phones and\n  computers, notifications, batteries, a file shelf, your day, notes and Gemini. A Mac's own notch is used where there is\n  one. Get it in **General › Plugins & Modules › Open › Browse**. It needs 3.4.2.\n\n### Plugins\n- **Plugins can use more of this computer**, each only after you allow it: sound, media, brightness, Bluetooth, windows, virtual\n  desktops, apps, Share and full screen, and a connected device's battery, volume and ring\n  ([docs/plugins.md](https://github.com/InukaAsith/TwinDesk/blob/main/docs/plugins.md)).\n- **A plugin that needs a newer TwinDesk says so** and can't be installed.\n- **Download counts** in the plugin store.\n\n### New\n- **Search does things too** (⌘K, Ctrl+K in TwinDesk's window): ring, lock or disconne",
+      "ipas": [
+        {
+          "name": "TwinDesk.ipa",
+          "size": 5762227,
+          "url": "https://github.com/InukaAsith/TwinDesk/releases/download/v3.4.2/TwinDesk.ipa",
+          "id": 939393332,
+          "created_at": "2026-12-25T08:07:53Z",
+          "updated_at": "2026-12-25T08:07:54Z",
+          "digest": "sha256:d1ad11e7f2d94e88b18a9ed498c71ff36017177d100ead9e580dd14ae7a2428b",
+          "state": "uploaded"
+        }
+      ]
+    },
     {
       "tag": "v3.4.1",
       "name": "TwinDesk v3.4.1 : Make it yours. Plugins, Automations, themes and a fully customizable TwinDesk",

@@ -370,7 +370,7 @@
 
 `com.twindesk.ios` · [InukaAsith/TwinDesk](https://github.com/InukaAsith/TwinDesk)
 
-- 默认 `3.4.1`（构建 `159`） · iOS 16.0+ · [发行记录](https://github.com/InukaAsith/TwinDesk/releases/tag/v3.4.1)
+- 默认 `3.4.2`（构建 `163`） · iOS 16.0+ · [发行记录](https://github.com/InukaAsith/TwinDesk/releases/tag/v3.4.2)
 
 [回到本分类](#应用)
 
