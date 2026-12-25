@@ -4594,17 +4594,17 @@
       "pre": true,
       "draft": false,
       "date": "2026-12-25",
-      "published_at": "2026-12-25T13:29:57Z",
-      "body": "* Let swiplets choose which clipboard types to read on iOS\n* Fix system paste dialogs getting stuck when reading clipboard content synced from other devices\n* Reshape the clipboard API on iOS into pasteboard.text and pasteboard.items with API level 8\n* Support images, files and all other content types in the clipboard API on iOS\n* Fix formatted text and text synced from other devices missing from clipboard reads on iOS\n* Expose the power state and Markdown views to swiplets\n* Fix clipboard content synced from other devices being treated as concealed\n* Fix crashes when JavaScript garbage collection runs during image operations\n* Run builds manually to save macOS runner time\n* Fix builds not using the latest stable Xcode\n* Fix iOS and macOS builds canceled for lack of GitHub runners\n* Fix iOS builds depending on runners with Xcode 27 preinstalled\n* Fix nightly being published after canceled builds\n* Fix app names not following the device language on iOS\n* Remove the pairing code from in-app pairing and fix Settings merging Swipt with other paired hosts\n* Add pairing with iPhone and iPad over the local network to the CLI\n* Add direct lockdown connections using the LDProbe technique\n* Fix taps on elements that replaced the target on iOS\n* Fix stale screen geometry after rotation and folding on iOS\n* Fix notification and resource usage watches stopping after reconnection on iOS\n* Expose Darwin notifications to swiplets and support jailbroken iOS 16.4 in the builder\n* Fix missed taps on switches on jailbroken iOS\n* Retry accessibility reads while apps start on jailbroken iOS\n* Fix stale foreground app tracking after process termination on iOS\n* Recover Bonjour advertising on iOS and macOS after registration failures\n* Fix element coordinates of apps placed in compatibility mode on iOS\n* Pre-authorize notifications on jailbroken iOS\n* Fix background assertion crash on iOS\n* Update README and deb metadata for jailbroken iOS\n* Refactor jailbroken iOS backend\n* Support jailbr",
+      "published_at": "2026-12-25T18:04:32Z",
+      "body": "* Replace the power state API on iOS with a general IORegistry API with API level 9\n* Fix app icons being downloaded again by every incremental update\n* Fix inconsistent wording in the Simplified Chinese translation\n* Publish a TrollStore package and move the AltStore source to swipt-packages\n* Let swiplets choose which clipboard types to read on iOS\n* Fix system paste dialogs getting stuck when reading clipboard content synced from other devices\n* Reshape the clipboard API on iOS into pasteboard.text and pasteboard.items with API level 8\n* Support images, files and all other content types in the clipboard API on iOS\n* Fix formatted text and text synced from other devices missing from clipboard reads on iOS\n* Expose the power state and Markdown views to swiplets\n* Fix clipboard content synced from other devices being treated as concealed\n* Fix crashes when JavaScript garbage collection runs during image operations\n* Run builds manually to save macOS runner time\n* Fix builds not using the latest stable Xcode\n* Fix iOS and macOS builds canceled for lack of GitHub runners\n* Fix iOS builds depending on runners with Xcode 27 preinstalled\n* Fix nightly being published after canceled builds\n* Fix app names not following the device language on iOS\n* Remove the pairing code from in-app pairing and fix Settings merging Swipt with other paired hosts\n* Add pairing with iPhone and iPad over the local network to the CLI\n* Add direct lockdown connections using the LDProbe technique\n* Fix taps on elements that replaced the target on iOS\n* Fix stale screen geometry after rotation and folding on iOS\n* Fix notification and resource usage watches stopping after reconnection on iOS\n* Expose Darwin notifications to swiplets and support jailbroken iOS 16.4 in the builder\n* Fix missed taps on switches on jailbroken iOS\n* Retry accessibility reads while apps start on jailbroken iOS\n* Fix stale foreground app tracking after process termination on iOS\n* Recover Bonjour advertising on iOS and ",
       "ipas": [
         {
           "name": "Swipt.ipa",
-          "size": 71157826,
+          "size": 71176231,
           "url": "https://github.com/swipt-automation/swipt/releases/download/nightly/Swipt.ipa",
-          "id": 940774262,
-          "created_at": "2026-12-25T13:29:38Z",
-          "updated_at": "2026-12-25T13:29:41Z",
-          "digest": "sha256:e07cd2102a5a267f03fa5b8c9059c982c17e6f5fc197e7b5e899a0b2bcbefeda",
+          "id": 942005764,
+          "created_at": "2026-12-25T18:04:16Z",
+          "updated_at": "2026-12-25T18:04:19Z",
+          "digest": "sha256:bc434287368045991c0cce9b1dd7b86369a4cc287d00fc1a19894a76fc106ecf",
           "state": "uploaded"
         }
       ]
@@ -57685,7 +57685,7 @@
       "draft": false,
       "date": "2026-12-25",
       "published_at": "2026-12-25T17:43:11Z",
-      "body": "",
+      "body": "- fixed iran region download sources\r\n- added in-app updates for android and windows",
       "ipas": [
         {
           "name": "mirarr.ipa",
