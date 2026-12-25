@@ -79,7 +79,7 @@
 
 `com.example.Mirarr` · [mirarr-app/mirarr](https://github.com/mirarr-app/mirarr)
 
-- 默认 `3.3.6`（构建 `3.3.6`） · iOS 13.0+ · [发行记录](https://github.com/mirarr-app/mirarr/releases/tag/3.3.6)
+- 默认 `3.3.7`（构建 `3.3.7`） · iOS 13.0+ · [发行记录](https://github.com/mirarr-app/mirarr/releases/tag/3.3.7)
 - 兼容 `2.2.2`（构建 `2.2.2`） · iOS 12.0+ · [发行记录](https://github.com/mirarr-app/mirarr/releases/tag/2.2.2)
 
 [回到本分类](#应用)
