@@ -44145,6 +44145,16 @@
       ]
     },
     {
+      "tag": "windows-v0.7.11",
+      "name": "Marco Movie Windows x64 0.7.11",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-25",
+      "published_at": "2026-12-25T15:21:02Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-25T14:23:23Z -->\n\n# Marco Movie Windows x64 0.7.11\n\n发布日期：2026-12-22。应用版本 `0.7.11`（构建号 `88`）；支持 Windows 10 / 11（64 位安装版与绿色便携版）。应用不内置任何影视资源。\n\n## 核心更新\n\n- **修复 Windows 首页多个精选专题板块未正常显示的问题**：\n  - Windows 首页现完整接入「首页板块与排序」配置，正常展示并按顺序排布「最近在看」「光影风向标」「月度策划」「热播剧影榜」「灵感片单」「影业档案室」「口碑典藏馆」与「为你呈现（片源最新更新）」。\n  - 隐私空间保持严格隔离（解锁隐私空间时自动隐藏公开精选专题与公开观看历史），当前片源暂无首页推荐片单时仍可正常浏览已开启的专题板块。\n- **首页专题桌面端体验与排序设置完善**：\n  - 「设置 → 首页与排版 → 首页板块与排序」新增上下箭头调整展示顺序与「恢复默认排序与显示」，开关与排序变更即时同步至首页。\n  - 各专题板块与专题海报墙全面适配 Windows 温润陶瓷深/浅色主题、大字体缩放与宽屏多列网格（支持 `Esc` 键返回及入场动画防误触）；横向专题行支持鼠标悬停翻页箭头、拖拽与 `Shift + 滚轮` 横向滚动，普通垂直滚轮顺畅滚动首页不被拦截。\n  - 补全 Windows 详情页从精选专题进入时的「匹配已添加片源」状态提示、跨源聚合及无匹配资源引导卡片。\n\n## 验证记录与安装包 SHA-256\n\n- CI 构建提交：[`4bbaa38e`](https://github.com/Pilipala9919/MarcoMovie/commit/4bbaa38e60a6e2e85923975658ede79d4e802deb)\n- CI 全量验证记录：[Run #51075602066](https://github.com/Pilipala9919/MarcoMovie/actions/runs/51075602066)\n\n| 文件 | 大小（字节） | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.7.11-windows-setup.exe` | 73491993 | `444162c7ad752321192ded20633b764f638aae08a89c7fe2aff4d31479a5d1e4` |\n| `MarcoMovie-0.7.11-windows-x64-setup.exe` | 73491993 | `444162c7ad752321192ded20633b764f638aae08a89c7fe2aff4d31479a5d1e4` |\n| `MarcoMovie-0.7.11-windows-x64.zip` | 105167531 | `9cc071d6df86cd2d1989fb662ccb7a345eb544222fd943f0d7ff24993e82123c` |\n| `MarcoMovie-0.7.11-windows-x64-portable.zip` | 105167531 | `9cc071d6df86cd2d1989fb662ccb7a345eb544222fd943f0d7ff24993e82123c` |\n| `MarcoMovie-windows-v0.7.11-source.zip` | 67260731 | `9c3c9eb2a6221b90a8a6ca439acc8f8d60f0beda4ccb64efb58be64a5669f34e` |\n",
+      "ipas": []
+    },
+    {
       "tag": "windows-v0.7.10",
       "name": "Marco Movie Windows x64 0.7.10",
       "pre": false,
@@ -45651,16 +45661,6 @@
           "state": "uploaded"
         }
       ]
-    },
-    {
-      "tag": "harmonyos-v0.1.3",
-      "name": "Marco Movie HarmonyOS NEXT 0.1.3",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-28",
-      "published_at": "2026-11-28T03:14:15Z",
-      "body": "# Marco Movie HarmonyOS NEXT 0.1.3\n\n发布日期：2026-11-28。应用版本 `0.1.3`（构建号 `1000004`）；最低 HarmonyOS NEXT API 12（通用未签名 `.hap`）。\n\n## 核心更新\n\n- **HarmonyOS NEXT 局域网扫码直绑 WebDAV**：同时覆盖触屏端扫码推/拉绑定与智慧屏大屏端展示 `marco-bind-box-v1` 加密二维码，实现鸿蒙设备与 Android / Windows / macOS / Apple TV 间快速安全绑定 WebDAV 与双向合并。\n- **Emby / Jellyfin HTTP 8096 与 4K DirectPlay 修复**：连接弹窗默认采用 `HTTP + 8096` 并支持 HTTPS 切换与裸域名直填，自动兼容 `/emby` 与根路径 `/` 回退、标准 `X-Emby-Authorization` 头、TLS 握手失败 HTTP 端口明确引导及 DirectPlay 放行。\n\n## 安装与校验说明\n\n- **精确构建提交**：`4475ca1b22acefa3a282bbe0ce25186601f0d995`\n- **安装方式**：未签名通用 `.hap`，安装前需使用 DevEco Studio 自动签名或 `hap-sign-tool` 签名后安装；因缺少物理鸿蒙真机，实机冷启动与播放表现仍待反馈。\n\n## 包文件校验\n\n- `MarcoMovie-0.1.3-harmonyos-universal.hap`（`54626398` B），SHA-256：`95efa6160b691557a4812f21ffbf27a5a49382525b698e0367709687f69d9477`\n- `MarcoMovie-0.1.3-harmonyos.hap`（`54626398` B），SHA-256：`95efa6160b691557a4812f21ffbf27a5a49382525b698e0367709687f69d9477`\n- 对应源码包：`MarcoMovie-harmonyos-v0.1.3-source.zip`（`23489437` B），SHA-256：`afc3ab1bfc8bd27c61959fbf37e52f2e1581356bf1ef59cb689298f43470de3e`\n",
-      "ipas": []
     }
   ],
   "TMaume/Recon-Bolt-Revived": [
@@ -67921,6 +67921,16 @@
   ],
   "margbug01/MyDouyin": [
     {
+      "tag": "v0.3.39",
+      "name": "MyDouyin v0.3.39",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-25",
+      "published_at": "2026-12-25T16:27:17Z",
+      "body": "> [!TIP]\n> **下载 Android（手机 / 平板 / TV `.apk`）或 iOS（侧载 `.ipa`）？**\n> 桌面端与移动端已拆分独立发版，本页仅包含桌面端（macOS / Windows / Linux）与 Linux 伴侣安装包。\n> **[点此直达移动端最新版（`mobile-latest`）下载 APK / IPA](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n>\n> **Looking for Android APKs or iOS IPA?** Mobile builds are published separately on **[`mobile-latest`](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)**.\n\n- **标签页后台播放与 YouTube 修复** 标签页模式下，视频起播时切到同频道的另一个标签，不再丢流或一直转圈（YouTube、B 站、红果、人人视频、MyTV 和插件）；后台标签里的 YouTube、B 站断流后会从原位置自动重开，YouTube、人人视频、MyTV 和插件播完会接着放下一个（#1572）。修复带 5.1 声道的 YouTube 视频无法播放，以及一次加载失败就让后续视频都降为 H.264 的问题。\n- **各频道启动页、抖音右侧栏自选与 B 站稍后再看** 每个频道和插件都能单独设置启动页（#1568）。抖音右侧功能栏可以自己挑按钮，并新增「下载」（#1570）。B 站「稍后再看」新增「播完移出」开关（#1567），旋转按钮在窄窗口和独立视频窗口里也能看到（#1566）。弹幕粗细增加到四档，可在「设置」中调整（#1560）。\n- **懂片帝、知乎、Reddit 与小红书插件** 懂片帝修复播放几分钟后没有弹幕的问题，并可根据弹幕识别片头片尾、一键跳过；没有预览图的插件视频，鼠标停在进度条上也能看到画面。知乎新增「主页」频道，可查看赞同、收藏和回答，收藏夹内容不再缺漏（#1569）。Reddit 帖子和评论支持自动翻译，手机原图不再显示「图片加载失败」，Reddit 和 X 的未登录页面更简洁。小红书支持国际版 RedNote 账号登录（#1563）。\n- **直播弹幕与 Windows 稳定性** 修复抖音直播间提示「直播间暂时无法载入」、弹幕发不出去的问题，以及虎牙弹幕发送所带的登录信息有误的问题（#1564）。Windows 红果对老款 AMD Vega 核显默认只用一个解码引擎，避免接近集尾时整机假死，也可在红果设置里手动切换「单解码引擎」（#1561）；新增「插件视频软件解码」，供硬件解码掉帧时使用（#1441）；可自定义任务管理器中显示的进程名和分支名（#1549）。\n- **Web 端** 修复 Safari 中空格键无法暂停，并提前加载下一集，减少切集时的停顿（#1483）。\n\n---\nmacOS 需要 13 Ventura 及以上（Apple Silicon 选 `arm64.dmg`，Intel 选 `amd64.dmg`；macOS 12 Monterey 及更早版本暂不支持）。\nmacOS 13 Ventura or later is required (Apple Silicon: `arm64.dmg`, Intel: `amd64.dmg`; macOS 12 Monterey and earlier are not supported yet).\n\n国内非 CF 备用直连镜像（无代理时可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/latest/download/`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 亦支持一键切换线路）\n\n喜欢 MyDouyin 的话，可以在 [爱发电](https://afdian.com/a/margbug01) 支持开发。Like MyDouyin? Sponsor it on [Afdian](https://afdian.com/a/margbug01).\n",
+      "ipas": []
+    },
+    {
       "tag": "v0.3.38",
       "name": "MyDouyin v0.3.38",
       "pre": false,
@@ -67939,6 +67949,27 @@
       "published_at": "2026-12-25T05:06:55Z",
       "body": "> [!TIP]\n> **下载 Android（手机 / 平板 / TV `.apk`）或 iOS（侧载 `.ipa`）？**\n> 桌面端与移动端已拆分独立发版，本页仅包含桌面端（macOS / Windows / Linux）与 Linux 伴侣安装包。\n> **[点此直达移动端最新版（`mobile-latest`）下载 APK / IPA](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n>\n> **Looking for Android APKs or iOS IPA?** Mobile builds are published separately on **[`mobile-latest`](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)**.\n\n- **新增官方 Jellyfin 与 Reddit 插件、知乎与 X（推特）Liquid Glass 焕新** 新增官方 **Jellyfin（MyJellyfin）** 与 **Reddit** 插件（支持 Liquid Glass 时间线视图），修复 Emby / Jellyfin 多服务器密码隔离与 720P 档位匹配。**知乎**升级 Liquid Glass 面板与底栏、去除重复推荐并支持原地展开回复；**X（推特）**按 x.com 样式展示回复、新增 Liquid Glass 紧凑双栏展开与悬浮栏滚轮透传，修复访客主页与图片加载及译文位置。**YouTube 评论区与 X 回复区**新增「一键翻译」与持久化「自动双语」开关（#1510）。\n- **Windows 播放稳定、画质选流与多窗口交互升级** 修复 Windows 分轨 MP4 音频本地 HTTP 预读引发的起播卡顿（#1501）、拖动进度条单次请求并抑制关闭误重试日志（#1059）、以及部分抖音直播间声音偏小（#1289）；Windows 红果新增画面冻结阶梯自愈与软解兜底（#1511）。抖音手动选定清晰度改为优先最高码率与 HEVC 硬解档，不再误选低码率小文件（#1313）。小窗新增**鼠标穿透**与全局快捷键 `Ctrl+Alt+X`（#1523）；B 站、直播、副屏独立视频窗口隐藏系统标题栏并入单行工具栏（#1531）；默认音量步进细化为 5%（#1529）；新增全屏隐藏细进度条（#1513）与侧栏隐藏本地收藏（#1512）开关。\n- **红果短剧、抖音、B 站与直播体验优化** 红果支持已看完重温保留「已看完 · 重温第 N 集」（#1518）、修复漫剧/AI 剧分类筛选（#1504）、统一「我的追剧」按钮为观看状态并单列「新季已预约」标签（#1519），「我的追剧 → 未看完」同步展示正在追看的未追后续季（#1528）。抖音私信解析免打扰状态不再计入右上角红点与桌面通知（#1525）；收藏音乐新增「单曲循环 / 顺序播放」切换（#1481）；清屏下保留本地文件夹入口（#1367）。B 站「稍后再看」新增「倒序显示」并支持在右侧播放列表直接删除条目（#1530 #1532），修复发评论不自动回顶、未展开楼层回复及楼中楼点赞同步（#1527）。B 站与抖音直播侧栏支持按分区浏览（#1503），「关注 → 直播中」支持滚轮切房（#758）。\n- **番茄小说、人人视频、MyTV 与全模式评论区** 番茄自定义书源目录支持自动续读分页章节（#1482）、搜索改为各源返回即显示避免慢源阻塞（#1524），长书目录按每 100 章分段显示（#1502）。MyTV/TVBox 一键测速等待共用 JAR 加载完成并透传真实失败原因替代泛泛「超时」（#1168）。人人视频观看历史实时写入无需手动刷新（#1506）。全模式评论区楼中楼统一改为手动分批展开（#1505）；Web 端连续播放下季保持全屏（#1483）。\n\n---\nmacOS 需要 13 Ventura 及以上（Apple Silicon 选 `arm64.dmg`，Intel 选 `amd64.dmg`；macOS 12 Monterey 及更早版本暂不支持）。\nmacOS 13 Ventura or later is required (Apple Silicon: `arm64.dmg`, Intel: `amd64.dmg`; macOS 12 Monterey and earlier are not supported yet).\n\n国内非 CF 备用直连镜像（无",
       "ipas": []
+    },
+    {
+      "tag": "mobile-v0.4.18",
+      "name": "MyDouyin Mobile v0.4.18",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-25",
+      "published_at": "2026-12-25T16:29:46Z",
+      "body": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.18-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.18-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **Android 与电视播放修复** 修复旧版 WebView 的电视刷抖音约一分钟后闪退（#1565），以及 MStar 老电视（Android 6 及更早）播放各类视频都像幻灯片的问题（#1559）。4K 卡顿时先降到 2K，不再直接掉到 1080P，也不再因为偶尔一次解码出错就放弃 1080P（#1546）。修复部分设备自动播放下一条时停住不动的问题（#1558）。\n- **知乎与 YouTube** 手机上看知乎回答，可以左右滑动切换到同一问题的其他回答（#1571）；知乎新增「主页」，可查看自己的赞同、收藏和回答（#1569）。修复带 5.1 声道的 YouTube 视频无法播放。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.18-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）\n",
+      "ipas": [
+        {
+          "name": "mydouyin-ios-0.4.18-unsigned.ipa",
+          "size": 18365630,
+          "url": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.18/mydouyin-ios-0.4.18-unsigned.ipa",
+          "id": 941580736,
+          "created_at": "2026-12-25T16:29:17Z",
+          "updated_at": "2026-12-25T16:29:25Z",
+          "digest": "sha256:e9c5dc2fdb447c2e7486206fa39cd99f54d4d8ff46d99bcd5b2ae64c4cd7d268",
+          "state": "uploaded"
+        }
+      ]
     },
     {
       "tag": "mobile-v0.4.17",
@@ -68500,12 +68531,12 @@
     },
     {
       "tag": "mobile-latest",
-      "name": "MyDouyin Mobile Latest (v0.4.17)",
+      "name": "MyDouyin Mobile Latest (v0.4.18)",
       "pre": false,
       "draft": false,
       "date": "2026-12-16",
       "published_at": "2026-12-16T15:08:39Z",
-      "body": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.17-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.17-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\nRolling mirror of latest MyDouyin Mobile release (`mobile-v0.4.17`).\n\n- **Android 独立本机解析真实 T3 JAR 全面修复与离线观影升级** 大幅改进「本机 T3 DEX 引擎」：改为插件自带库子优先加载、内置 `Gson` 并在正式包保留 `catvod`/`okhttp3`/`okio`/`gson`/`zxing` 符号，支持图片/文本伪装头剥离、宽松 `;md5;` 解析、`okhttp/3.15` UA、MyTV 代理与后台续载，新增仅回环 `/proxy` 服务支持 `proxy://` 与 `proxyLocal`，伴侣断开 5 秒内自动切本机并展示真实失败原因（实测肥猫、PG 等非加壳主流源可独立跑通播放链路，#1542）。同步补齐手机端影视跳过片头片尾、离线剧集续播/看完标记/剧名补齐，以及横屏切集保持横屏（#1542）。\n- **MP2 电视直播软解、红果离线弹幕与抖音/YouTube/插件市场修复** 新增纯 Kotlin MPEG Layer II（`mp2`）音频软解器，修复缺少系统 MP2 解码器的设备直播无声（#1535）。红果短剧离线下载同步保存弹幕，本地播放照常显示（#1536）。修复 Android 手机断开客厅伴侣后抖音评论回复验证窗显示已登录却不自动关闭的问题，支持附带同步签名头并提供「本机重新登录」自动重载（#1520）。修复 TV 端单视频解码降画质泄漏到后续视频（#1546）与 YouTube 评论总数带单位解析偏小的问题（#758）。Android / iOS 同步支持桌面端配置的自定义插件市场源（`pluginMarketURLs`，#1552）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.17-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）\n",
+      "body": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.18-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.18-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\nRolling mirror of latest MyDouyin Mobile release (`mobile-v0.4.18`).\n\n- **Android 与电视播放修复** 修复旧版 WebView 的电视刷抖音约一分钟后闪退（#1565），以及 MStar 老电视（Android 6 及更早）播放各类视频都像幻灯片的问题（#1559）。4K 卡顿时先降到 2K，不再直接掉到 1080P，也不再因为偶尔一次解码出错就放弃 1080P（#1546）。修复部分设备自动播放下一条时停住不动的问题（#1558）。\n- **知乎与 YouTube** 手机上看知乎回答，可以左右滑动切换到同一问题的其他回答（#1571）；知乎新增「主页」，可查看自己的赞同、收藏和回答（#1569）。修复带 5.1 声道的 YouTube 视频无法播放。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.18-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）\n",
       "ipas": [
         {
           "name": "mydouyin-ios-0.4.1-unsigned.ipa",
@@ -68595,6 +68626,16 @@
           "created_at": "2026-12-25T09:44:28Z",
           "updated_at": "2026-12-25T09:44:36Z",
           "digest": "sha256:c84d214d56aadcbecaf4b26448ba88b45f16a560115b27b8e7f6a3e43235187e",
+          "state": "uploaded"
+        },
+        {
+          "name": "mydouyin-ios-0.4.18-unsigned.ipa",
+          "size": 18365630,
+          "url": "https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-ios-0.4.18-unsigned.ipa",
+          "id": 941584197,
+          "created_at": "2026-12-25T16:30:06Z",
+          "updated_at": "2026-12-25T16:30:13Z",
+          "digest": "sha256:e9c5dc2fdb447c2e7486206fa39cd99f54d4d8ff46d99bcd5b2ae64c4cd7d268",
           "state": "uploaded"
         },
         {
@@ -69267,26 +69308,6 @@
       "date": "2026-12-02",
       "published_at": "2026-12-02T10:08:37Z",
       "body": "- 修复抖音视频从头播放约 0.5 秒处卡顿一次（感谢 @missdoriiss，#28）：本地代理读完 256 KiB 头部缓存后，原来要再向 CDN 发一次请求补后面的数据，等首字节的这段时间画面就断了。现在预检连接不再结束，播放器读过头部后直接接着读，起播只用一个上游请求；预加载的下一条视频也一样，等待期间连接被 CDN 断开时会从已读位置自动续传。真实 CDN 实测断流从 0.28–0.63 秒降到 1 毫秒以内。\n- 修复 Windows 混合显卡机器上整个窗口花屏、颜色错乱（感谢 @1wsure，#27）：渲染设备原来交给 Windows 默认挑选显卡，在显示器接独显的台式机上可能落到核显，画面跨显卡拷贝时出错。现在默认在主显示器所在的显卡上渲染；笔记本屏幕接核显时仍用核显，在「设置 → 系统 → 显示 → 图形」里为 MyDouyin 单独指定过显卡的，仍以你的设置为准。\n- 调速和音量快捷键的提示改为在同一个气泡里更新数值，连按不再一个个叠出多个气泡（感谢 @melody0709，#26）。\n- 升级 MyGo 框架到 0.11.1。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.2.59",
-      "name": "MyDouyin v0.2.59",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-02",
-      "published_at": "2026-12-02T09:28:43Z",
-      "body": "- 修复 MyTikTok 关注等写操作报 `10402 invalid csrf token`（感谢 @aiwenhan2012-star，#25）：TikTok 网页端要求所有 POST 写接口在请求头带上与 HttpOnly Cookie `tt_csrf_token` 一致的 `tt-csrf-token`。现已在公共 POST 链路自动同步并注入该请求头（冷启动回退页面 `app-context.csrfToken`），覆盖关注、点赞、收藏、评论点赞与发表评论 5 个操作。\n- 抖音与 TikTok 账号卡片「关注 / 粉丝」支持点开名单并自动更新计数（感谢 @aiwenhan2012-star，#25）：\n  - 点击账号卡片或个人主页顶部的「关注」「粉丝」数字会弹出共用分页名单弹窗，支持滚动加载、一键关注/取关和点击进入对方主页；同步补齐抖音与 TikTok 粉丝列表接口。\n  - 展开账号卡片、进入「关注」页或在应用内关注/取关时会自动刷新关注数与关注列表（每平台 30 秒冷却，保留「我的」各标签状态）；MyTikTok 同步启用悬浮账号卡片并按 `@handle` 显示账号。\n- MyTV 新增「默认使用外部播放器打开」永久开关（感谢 @melody0709，#26）：在「设置 → MyTV → 播放」开启后，片源点播、4K 线路与网盘点播选集后将直接交给已配置的外部播放器（IINA / mpv / PotPlayer / VLC 或自选程序）并写入观看历史，直播切台与 DLNA 投屏不受影响；未检测到可用外部播放器或启动失败时自动提示并回退内置播放，舞台也可一键切回内置播放或重新外部打开。\n- 新增视频调速快捷键、可配步进与自定义快捷键系统（感谢 @melody0709，#26）：\n  - 放开 `0.25x`–`4x` 连续倍速调节（顺带修复人人视频和 MyTV 菜单 `0.5x` 失效），默认 `]` 加速、`[` 减速、`\\` 恢复 `1x` 并显示轻量提示（直播间保持原速并提示）；「设置 → 播放」新增 `0.1x / 0.25x / 0.5x` 调速步进选择。\n  - 「设置 → 快捷键」支持点击按键直接录制自定义快捷键，覆盖调速、全屏、网页全屏、播放/暂停、快进/快退（含 B 站按住 2 倍速）及各模式常用动作，内置跨作用域冲突检测与一键「交换」，支持「恢复默认快捷键」。\n- 红果短剧播放链路接入云端签名热配置与多路由回退，提升风控变更时的播放稳定性。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.2.58",
-      "name": "MyDouyin v0.2.58",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-02",
-      "published_at": "2026-12-02T07:40:39Z",
-      "body": "- 修复红果短剧无法播放：红果播放接口从今天起拦截请求签名中残留的设备风险标志位，导致点开剧集全部提示「匿名访问受限，可尝试重置设备或配置签名服务」。已清零常规取址与回退取址的设备标志位，短剧与单集漫剧恢复正常播放。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
       "ipas": []
     }
   ],
