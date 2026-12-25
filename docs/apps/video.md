@@ -193,7 +193,7 @@
 
 `com.yingshib.xg` · [Xanerix/guoapp](https://github.com/Xanerix/guoapp)
 
-- 默认 `2.0.7`（构建 `119352`） · iOS 15.5+ · 预发布 · [发行记录](https://github.com/Xanerix/guoapp/releases/tag/app-pre-release)
+- 默认 `2.0.7`（构建 `119360`） · iOS 15.5+ · 预发布 · [发行记录](https://github.com/Xanerix/guoapp/releases/tag/app-pre-release)
 - 兼容 `2.0.5`（构建 `117`） · iOS 15.1+ · [发行记录](https://github.com/Xanerix/guoapp/releases/tag/app-v2.0.5-117)
 - 最近匹配的预发布资产标签 `app-pre-release`
 

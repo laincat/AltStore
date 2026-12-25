@@ -2209,21 +2209,21 @@
   "Xanerix/guoapp": [
     {
       "tag": "app-pre-release",
-      "name": "小果影视 2.0.7+119 每夜测试版（20261218）",
+      "name": "小果影视 2.0.7+119 每夜测试版（20261226）",
       "pre": true,
       "draft": false,
       "date": "2026-12-02",
       "published_at": "2026-12-02T17:48:08Z",
-      "body": "相对正式版 `app-v2.0.6-118` 的近期提交：\n\n- a82a327 docs: 红果弹幕表情已通过实机验证，移除开发快照标记（#361）\n- 4090745 test(danmaku): 分开校验连续表情解析与资源文件名，精简更新日志（#361）\n- b219cb6 fix(playback): 补充播放打开失败及 Windows 临时目录和纹理诊断（#360）\n- 2c64148 docs: 精简 2.0.7+119 更新日志并更新实机验证状态\n- 0ff5102 perf(webdav): 压缩同步数据，合并播放进度上传并减少重复下载\n- 6580df5 fix(ui): 恢复传统底栏布局，调整悬浮底栏尺寸并修复玻璃预览错位\n- 4f79714 fix(ui): 修复顶底栏不透明度保存、触控范围与玻璃采样问题\n- cde1a35 feat(danmaku): 补充红果弹幕新增及常见表情图映射\n- b7fcd53 feat(ui): 手机端新增底栏自定义选项与追剧/历史渐变磨砂顶栏\n- 89177e8 fix(danmaku): 无屏蔽词时隐藏已屏蔽计数提示并避免无效弹幕重建\n- 86241ca fix(ui): 修复全面屏手势下玻璃底栏收起时被提前截断的问题\n- f6175eb feat(ui): 为液态玻璃底栏加入按压透镜与弹性拖动，优化镜沿折射\n- 0846066 perf(ui): 优化液态玻璃底栏切换与站源菜单开合流畅度\n- 3bf78ba feat(danmaku): 新增独立屏蔽开关并改进屏蔽词管理\n- 5b2a4c7 feat(ui): refine adaptive navigation, glass dock and playback controls\n- 349cc31 feat(player,search): 新增按剧跳过片头片尾与按分类搜索支持（#344、#350）\n- b41e82c fix(ui): 修订 PR #352 的字体、默认配色、按压反馈、底栏收起与桌面判定\n- 5a81f7b test(ui): cover navigation motion, scroll tracking and typography\n- df9da67 feat(ui): refresh adaptive navigation, themes and page transitions\n- 2fd4b9f fix(network): 备用 DNS 全部查询失败时在报错中保留失败原因（#351）\n- 72cab88 feat(player): 桌面宽屏按视频比例自动调窗并隐藏竖屏宽屏入口（#341）\n- fdcd456 feat(account): 游客自动登录仅在声明 slider 时走滑块验证\n- 3408488 refactor(cover): 将 coverDecrypt 改为 api 2 模块能力并移除核心硬编码密钥（#348）\n- e6fecb5 docs: 同步 coverDecrypt 说明与更新日志\n- dfad402 feat: 模块清单新增 coverDecrypt 声明，封面加载器按站源解密加密封面\n- 0ff7b14 Enable V1 signing for Android app\n- 139c057 perf(cover): 优化 AES-128-ECB 封面解密为预初始化密钥与 256B 探针并整合单测（#342）\n- 09683df perf(ui): 优化窗口缩放与拖动性能，消除逐像素重建、布局抖动与模糊重算\n- e8c6928 refactor(settings): 精简重组设置页分组与文案，并生效自动连播/预加载偏好及修正存储统计\n- da987c0 fix(ui): 修复封面加载与骨架屏切换时的闪烁问题\n\n由 `main` 分支构建的滚动测试版（版本基线 2.0.7+119，日期 20261218，提交 `a82a327`）。\n与正式版使用相同包名和签名证书，可直接覆盖正式版或旧测试版安装；若需回退到低构建号正式版请先卸载或等待下一个正式版发布。\n安装包内置红果站源，其余站源在 设置 › 站源 › 模块管理 的模块商店安装。\n\nAndroid：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：适用于较老的安卓设备，电视推荐使用此版本\n- *-x86_64.apk：适用于模拟器\n\niOS：\n- *-ios-unsigned.ipa：未签名 IPA，可用相关工具安装\n- AltStore / SideStore 更新源：https://github.com/Xanerix/guoapp/releases/downl",
+      "body": "相对正式版 `app-v2.0.6-118` 的近期提交：\n\n- ddadf1c fix(desktop): 恢复浏览页键盘滚动并避免鼠标误触追剧（#373）\n- 046a98b docs(changelog): 合并 2.0.7 已验证的 UI 更新说明\n- 84d86e0 fix(explore): 隔离分类预加载请求并保留推荐页加载\n- 9840142 fix(ui): 分类顶栏高亮与居中滚动同步跟随页面滑动\n- c5d8c15 feat(ui): 补齐手机和平板模式下二级页面的打开与返回动画\n- 219c320 fix(pad): 统一下载页头与模块页样式，下载和合并任务宽窗双列显示\n- 2a016f5 feat(pad): 设置页宽窗双列、窄窗单列\n- 8d30b6e feat(pad): 设置页采用单栏并保留导航，模块卡片自适应分列\n- 84e6a80 feat(ui): 补齐页面动效，优化列表增删补位与 TV 焦点接续\n- de5e7f9 feat(ui): 统一各端导航与播放器动效，适配 Windows 系统动画设置\n- 1bce068 fix(ui): 统一各端控件、播放器和焦点框的超椭圆圆角\n- 92a10e4 fix(ui): 切换界面模式时重载应用界面并返回首页\n- 28bfd57 fix(pad): 统一详情页分季与选集样式，剧集资料布局与桌面版对齐\n- 17c25c2 fix(pad): 调整侧栏比例与标题对齐，放大发现页横幅按钮\n- e64ac2f feat(pad): 优化平板导航与海报布局，调整手机和平板详情页选集分页\n- 164f4c6 fix(desktop): 侧栏行高随可用高度收紧，避免最小窗口下下载图标被裁切\n- 39cf578 fix(desktop): 窗口宽度低于 1080 时侧栏自动收起\n- 25c7a61 fix(windows): 补上 960×640 最小窗口限制，宽屏调窗时临时放宽\n- 3e6d3ab fix(tv): 发现页改用紧凑续看条并统一为 6 列海报网格\n- 765adc5 fix(desktop): 禁止桌面版 UI 使用焦点，移除焦点导航与焦点边框\n- 6e9a851 feat(moduletool): 新增搜索、详情与播放试读命令，持久化数据目录并支持请求抓包\n- 0adafa9 feat(ui): 为详情页到播放页添加影院纵深转场、分层入场及选集栏推拉动效\n- d9a9071 feat(ui): 为首页与详情页添加海报共享元素飞行、交错入场及无缝封面保底\n- 6fea572 feat(ui): 为侧栏与设置弹窗添加弹性指示条、交错入场及菜单开关动效\n- 0bcb71b feat(ui): 为各主栏接入交错入场与骨架揭示动效，优化搜索页站源切换衔接\n- 052093b fix(desktop): 统一设置菜单连续圆角，深色模式默认使用纯黑配色\n- 92dfa92 fix(desktop): 窗口变窄时最后将画中画入口收进「更多」\n- c7ea944 feat(desktop): 重做播放页布局，支持窄窗浮层选集与自适应播控菜单\n- 9522ed3 fix(desktop): 精简详情页选集标尺与当前集样式，移除集号直达\n- db8c72c fix(desktop): 暂停时自动收起播控，精简清晰度标签与跳过片头片尾菜单\n\n由 `main` 分支构建的滚动测试版（版本基线 2.0.7+119，日期 20261226，提交 `ddadf1c`）。\n与正式版使用相同包名和签名证书，可直接覆盖正式版或旧测试版安装；若需回退到低构建号正式版请先卸载或等待下一个正式版发布。\n安装包内置红果站源，其余站源在 设置 › 站源 › 模块管理 的模块商店安装。\n\nAndroid：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：适用于较老的安卓设备，电视推荐使用此版本\n- *-x86_64.apk：适用于模拟器\n\niOS：\n- *-ios-unsigned.ipa：未签名 IPA，可用相关工具安装\n- AltStore / SideStore 更新源：https://github.com/Xanerix/guoapp/releases/download/app-pre-release/altstore.json\n\nWindows：\n- *-windows-x64-setup.exe：安装包，默认安装到当前用户，无需管理员权限；安装时可改为所有用户\n- *-windows-x64.zip：便携版，解压后运行 guoapp.exe；设置、记录、海报缓存和默认下载都保存在程序旁的 userdata 目录\n\nmacOS：\n- *-",
       "ipas": [
         {
-          "name": "guoapp-2.0.7+119-pre.20261218.a82a327-ios-unsigned.ipa",
-          "size": 55496885,
-          "url": "https://github.com/Xanerix/guoapp/releases/download/app-pre-release/guoapp-2.0.7%2B119-pre.20261218.a82a327-ios-unsigned.ipa",
-          "id": 897622539,
-          "created_at": "2026-12-17T20:10:33Z",
-          "updated_at": "2026-12-17T20:10:35Z",
-          "digest": "sha256:fd1107e709b14d40016f0fa69935e397770449e583ccd8af737dbb12e2339b0c",
+          "name": "guoapp-2.0.7+119-pre.20261226.ddadf1c-ios-unsigned.ipa",
+          "size": 55902146,
+          "url": "https://github.com/Xanerix/guoapp/releases/download/app-pre-release/guoapp-2.0.7%2B119-pre.20261226.ddadf1c-ios-unsigned.ipa",
+          "id": 942549247,
+          "created_at": "2026-12-25T20:11:40Z",
+          "updated_at": "2026-12-25T20:11:54Z",
+          "digest": "sha256:547ec6ff70d0e02e71817339195cbfe74dd8e649910d5c5975f0aa0fb490cf4d",
           "state": "uploaded"
         }
       ]
