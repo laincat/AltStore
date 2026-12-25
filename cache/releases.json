@@ -44032,6 +44032,47 @@
   ],
   "Pilipala9919/MarcoMovie": [
     {
+      "tag": "ios-v0.9.2",
+      "name": "Marco Movie iOS / iPadOS 0.9.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-25",
+      "published_at": "2026-12-25T03:24:45Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n# Marco Movie iOS / iPadOS 0.9.2（构建号 130）\n\n发布日期：2026-12-25。\n\n## 主要修复与优化\n\n- **60FPS 原速（`1.0x`）与高倍速（`>1.0x`）画面平滑度彻底重构**：\n  - 移除 `MMMpvNativeBridge.mm` 中阻塞 libmpv 时钟线程的 `glClientWaitSync` CPU 等待，改为跨上下文共享 `IOSurface` 下的轻量 `glFlush()` 提交，并严格收敛 `mpv_render_context_update` 为单帧唯一调用（修复二次调用吞掉 `MPV_RENDER_UPDATE_FRAME` 导致的偶发漏帧），消除 60FPS `1.0x` 正常播放掉帧。\n  - 在 `>= 48fps` 资源下即解锁 120Hz ProMotion 高刷区间（`80–120Hz`），并将 `CAMetalLayer` 上屏队列与主线程 `CADisplayLink` 解耦；高帧率倍速播放时结合 `MPV_RENDER_PARAM_NEXT_FRAME_INFO` 精确目标 PTS Bresenham 节拍判跳、动态 `framedrop=decoder+vo` + `vd-lavc-framedrop=nonref`、硬件双线性缩放及临时旁路重型着色器，解决「倍速下声音不卡但画面仍卡顿」问题。\n- **`libmpv` 起播提速与缓冲提示防抖自愈**：\n  - 默认采用关键帧优先定位（`hr-seek=default` + `hr-seek-framedrop=yes`）与按容器自适应的快速 `probesize` / `analyzeduration` 探测参数，移除废弃的 `cache-secs=28` 属性覆盖，并仅在命中杜比视界提示词的非回环流上后台执行 Range 探测，消除起播长时间缓冲与首屏竞争。\n  - 为播放中瞬时 `paused-for-cache` 增加 `0.55s` 缓冲遮罩防抖，并在暂停、定位与 `time-pos` 推进时自动清理残留缓冲态，彻底解决频繁弹出「libmpv 正在缓冲...」提示的问题。\n- **`danmu_api` 聚合网关连接超时修复（DoH + 直连 SNI 竞速）**：\n  - `DanmuService` 全量请求统一接入 `0.30s` 并发 DoH 解析 + `NWConnection` 直连 IP TLS SNI 竞速（内置 Cloudflare Anycast 优选边缘候选 IP 交错回退、安全重定向校验与 `Content-Encoding` 归一化），解决运营商 DNS 污染导致的聚合网关配置测试与弹幕拉取连接超时。\n- **自建服务器海量弹幕 120Hz 防掉帧渲染升级**：\n  - 新增后台线程 `DanmuService.prepareCommentsForPlayback` 预处理管线（空白清洗、`DanmuBlockFilter` 关键词/正则过滤、时序重排与 `250ms` 时间桶多平台重复弹幕限流），切集与开关切换全程接入单调代际取消保护。\n  - 重写 `DanmakuMetalLayerView`：采用无高斯阴影模糊的线程安全 CoreText `CTLineDraw` 双通道外描边光栅化、`CTFont` 缓存、256 项 LRU 位图缓存与 36 条后台前瞻预渲染，配合先判轨道余量再查字形、单 `CATransaction` 批量步进及倍速感知单调 PLL 时钟平滑，根治自建弹幕源一顿一顿的掉帧感。\n- **订阅源、直播源与媒体库卡片新增显式「编辑」按钮及原位「覆盖保存」**：\n  - 为订阅源卡片、独立直播源卡片、订阅内置直播源卡片、源配置中心详情、直播页独立源管理列表及媒体库服务器条目全面增设显式「编辑」按钮与右上角快捷编辑菜单。\n  - 新增 iOS 14.0+ 兼容的 `SourceCardOverwriteEditorViewController`，支持远程 URL 与内联配置/频道列表文本双模式编辑、剪贴板快捷填入、JSON 格式化及内置直播源一键恢复默认；点击「覆盖保存」即可原位更新对应卡片（保留原有标星、启停状态与卡片排序，并自动记录旧订阅地址 WebDAV 墓碑防止云同步重复复活）。\n\n## 包信息与下载\n\n- iOS 15.0 及以上（含 iPhone Duo / iPad）选择 `MarcoMovie-0.9.2-ios-ipho",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.9.2-ios-iphone-ipad-unsigned.ipa",
+          "size": 67591933,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.9.2/MarcoMovie-0.9.2-ios-iphone-ipad-unsigned.ipa",
+          "id": 938267525,
+          "created_at": "2026-12-25T03:24:38Z",
+          "updated_at": "2026-12-25T03:24:43Z",
+          "digest": "sha256:0f775c56525a4b7bf2552b83cf0a4f31e75822f8e39435421ad4534ead315219",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.9.2-ios-unsigned.ipa",
+          "size": 67591933,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.9.2/MarcoMovie-0.9.2-ios-unsigned.ipa",
+          "id": 938267524,
+          "created_at": "2026-12-25T03:24:38Z",
+          "updated_at": "2026-12-25T03:24:42Z",
+          "digest": "sha256:0f775c56525a4b7bf2552b83cf0a4f31e75822f8e39435421ad4534ead315219",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.9.2-ios14-unsigned.ipa",
+          "size": 70147855,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.9.2/MarcoMovie-0.9.2-ios14-unsigned.ipa",
+          "id": 938267528,
+          "created_at": "2026-12-25T03:24:39Z",
+          "updated_at": "2026-12-25T03:24:43Z",
+          "digest": "sha256:00cb666a577e14eb000f230ade025c55ab5188a6389e320cc9cc0a791f5691a2",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "android-tv-v0.7.30",
       "name": "Marco Movie Android TV 0.7.30",
       "pre": false,
@@ -45568,16 +45609,6 @@
       "date": "2026-11-28",
       "published_at": "2026-11-28T12:30:41Z",
       "body": "# Marco Movie Android 手机 / 平板 0.7.7\n\n发布日期：2026-11-28。应用版本 `0.7.7`（版本代码 `107`）；最低 Android 6 / API 23（双架构 `armeabi-v7a` + 16 KB 页面对齐 `arm64-v8a`）。\n\n## 本次更新\n\n- **修复平板与手机关闭首页「沉浸式巨幅海报」后顶栏悬空遮挡与滚动跳位问题**：\n  - `MobileHomePage.computeFloatingHeaderTranslationY` 在关闭沉浸式海报时让顶部品牌/站源栏 `floatingTopBar` 随 `scrollY` `1:1` 平滑上移收起并设为透明无背景、离屏后隐藏，彻底避免悬浮顶栏遮挡滚动后的海报卡片；\n  - 同步修正无沉浸式海报时首组精选模块（`firstUnderHero`）顶距、拦截滚动容器子项抢焦点（`FOCUS_BLOCK_DESCENDANTS`）并在异步刷新后保持原滚动位置 `savedScrollY`。\n- **修复本地代理直链与 HLS 拉流网速卡在 ~1 MB/s 导致大体积视频卡顿问题**：\n  - 重构 `MediaDiskCache` 与 `HlsStreamProxy`：将直链逐块（256 KiB）串行新建短连接请求与同步阻塞写盘改造为复用 `MoviePlayer.mediaHttpClient()` 连接池的单连接连续流式直传（64 KiB 分片边读边下发）、有界异步写盘与异步容量裁剪，并在播放器切换/寻址关闭流时通过 `RequestScope` 即时取消上游请求；\n  - `LocalProxy` 本地回环套接字开启 `TCP_NODELAY` 并配置 256 KiB 发送缓冲区，消除小分片回传延迟与本地吞吐瓶颈。\n- **修复剧集详情页部分海报模糊、未拉取到高清封面问题**：\n  - `MobileDetailScreen` 在 `PosterHookImageView` 中新增分辨率单调门控 `shouldAcceptPosterBitmap` 与 `applyPosterBitmap(bm, isHd)`，防止异步晚到的低清缩略图覆盖已渲染的高清海报；\n  - `ImageLoader.upgradePosterUrl(..., detail=true)` 扩展腾讯（`puui.qpic.cn`）、爱奇艺（`pic*.iqiyipic.com`）、芒果 TV（`*.hitv.com`）等 CDN 原图尺寸升格规则，并在 `fetchPosterBytesWithFallback` 增加 `.webp` / `.jpg` 与豆瓣镜像（`img9` / `img1`）回退；\n  - 抽取 `SeasonParser.stripSeriesEditionSuffix` 剥离「第X季 / 沪语版 / 未删减版」等版本后缀进行基准剧名二次回退，放宽多季年份差容忍度（`diff <= 6`），移除 Rexxar 过早截断并补充百科竖图兜底，合理下调竖版高清分辨率门槛（`360×500`）。\n\n## 安装与校验\n\n- **正式包名**：`com.pilipala.marcomovie`（Mobile edition，`minSdk 23` / `targetSdk 28`；同字节兼容别名 `MarcoMovie-0.7.7-mobile.apk`）。\n- **Mobile APK SHA-256**：`MarcoMovie-0.7.7-android-mobile.apk`（`101052884` B）— `bce1f467e7b38050ac3773d2d358a32c99b686fad91dce7ba3c0aa9ec95755ef`。\n- **APK v4 签名文件**：`MarcoMovie-0.7.7-android-mobile.apk.idsig`（`804262` B）— `cf7fa6838fade4dbfecd1df8945946afdf1cc368cfab08d901ccef6c4d387067`。\n- **对应源码包 SHA-256**：`MarcoMovie-android-mobile-v0.7.7-source.zip`（`23549144` B）— `430cecd2dd606f2b654d13114344ae5919b745dc72529831646a204475c19356`。\n- **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`。\n- **精确构建提交与校验**",
-      "ipas": []
-    },
-    {
-      "tag": "android-mobile-v0.7.6",
-      "name": "Marco Movie Android 手机 / 平板 0.7.6",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-28",
-      "published_at": "2026-11-28T09:22:45Z",
-      "body": "# Marco Movie Android 手机 / 平板 0.7.6\n\n发布日期：2026-11-28。应用版本 `0.7.6`（版本代码 `106`）；最低 Android 6 / API 23（双架构 `armeabi-v7a` + `arm64-v8a`）。\n\n## 本次更新\n\n- **新增折叠屏半折悬停 HUD 与画面上下分离模式（自动开启）**：\n  - 新增 `FoldableTabletopController`，兼容 Jetpack WindowManager FoldingFeature 与铰链传感器多层级识别，在横向折叠半折悬停姿态下自动进入悬停分屏模式（`[68°, 142°]` 切入 / `[55°, 155°]` 迟滞退出，防角度抖动误触），展开或合盖自动还原。\n  - 上半屏严格承载视频画面、弹幕、字幕与轻触闪现顶栏；下半屏转为 `#FF0A0C10` 哑光暗色常驻触控台，提供返回 `<`、锁屏、弹幕开关、倍速、音效、双行线路/分辨率胶囊、选集、字幕、更多、全宽进度条与时间戳、左下播放/暂停及右下下一集。\n  - 支持在设置与播放器「更多」面板随时开关 `折叠半折悬停分离模式`（`Prefs.FOLDABLE_TABLETOP_SPLIT_HUD`）。\n- **彻底修复多仓全局搜索大量线路显示「未完成」问题**：\n  - 将 `MobileSearchPage` 固定 6 线程搜索池升级为与电视端一致的优先级双通道 `SearchCoordinator`：HTTP / Emby / Alist 通道与插件爬虫通道隔离调度，原生插件通道上限提升至 16 线程、`400+` 多仓场景自动按来源数扩容全局会话超时预算（最高 `360s`），阻塞超时池不再饿死后续健康来源（411 源压测实现 `0 未完成`）。\n- **整合结构化 Emby、局域网投屏中继、右上角状态定位、HUD 按钮自定义与 WebDAV 修复**：\n  - 保留 `0.7.5` 结构化 Emby 连接与编辑、局域网投屏媒体中继 `LanCastMediaRelay`、横屏弹幕面板间距修复、播放页右上角状态定位（5 档停靠与微调）、底栏与快捷按钮自由排序及 WebDAV 云同步修复，同时修复「聚剧|四盘」等聚合盘搜源历史直连续播与搜索词匹配。\n\n## 安装与校验\n\n- **正式包名**：`com.pilipala.marcomovie`（Mobile edition，`minSdk 23` / `targetSdk 35`）。\n- **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`。\n- 说明：最终构建提交哈希、APK 与源码包 SHA-256 校验值见对应 GitHub Release 发布页及 [platform-releases.md](../platform-releases.md)。\n",
       "ipas": []
     }
   ],
