@@ -4594,17 +4594,17 @@
       "pre": true,
       "draft": false,
       "date": "2026-12-25",
-      "published_at": "2026-12-25T10:58:46Z",
-      "body": "* Reshape the clipboard API on iOS into pasteboard.text and pasteboard.items with API level 8\n* Support images, files and all other content types in the clipboard API on iOS\n* Fix formatted text and text synced from other devices missing from clipboard reads on iOS\n* Expose the power state and Markdown views to swiplets\n* Fix clipboard content synced from other devices being treated as concealed\n* Fix crashes when JavaScript garbage collection runs during image operations\n* Run builds manually to save macOS runner time\n* Fix builds not using the latest stable Xcode\n* Fix iOS and macOS builds canceled for lack of GitHub runners\n* Fix iOS builds depending on runners with Xcode 27 preinstalled\n* Fix nightly being published after canceled builds\n* Fix app names not following the device language on iOS\n* Remove the pairing code from in-app pairing and fix Settings merging Swipt with other paired hosts\n* Add pairing with iPhone and iPad over the local network to the CLI\n* Add direct lockdown connections using the LDProbe technique\n* Fix taps on elements that replaced the target on iOS\n* Fix stale screen geometry after rotation and folding on iOS\n* Fix notification and resource usage watches stopping after reconnection on iOS\n* Expose Darwin notifications to swiplets and support jailbroken iOS 16.4 in the builder\n* Fix missed taps on switches on jailbroken iOS\n* Retry accessibility reads while apps start on jailbroken iOS\n* Fix stale foreground app tracking after process termination on iOS\n* Recover Bonjour advertising on iOS and macOS after registration failures\n* Fix element coordinates of apps placed in compatibility mode on iOS\n* Pre-authorize notifications on jailbroken iOS\n* Fix background assertion crash on iOS\n* Update README and deb metadata for jailbroken iOS\n* Refactor jailbroken iOS backend\n* Support jailbroken iOS down to 16.4\n* Add jailbroken iOS backend and deb packaging\n* Fix Bonjour advertisement disconnects\n* Fix tapping table cells on iOS\n* Fix iOS build",
+      "published_at": "2026-12-25T13:29:57Z",
+      "body": "* Let swiplets choose which clipboard types to read on iOS\n* Fix system paste dialogs getting stuck when reading clipboard content synced from other devices\n* Reshape the clipboard API on iOS into pasteboard.text and pasteboard.items with API level 8\n* Support images, files and all other content types in the clipboard API on iOS\n* Fix formatted text and text synced from other devices missing from clipboard reads on iOS\n* Expose the power state and Markdown views to swiplets\n* Fix clipboard content synced from other devices being treated as concealed\n* Fix crashes when JavaScript garbage collection runs during image operations\n* Run builds manually to save macOS runner time\n* Fix builds not using the latest stable Xcode\n* Fix iOS and macOS builds canceled for lack of GitHub runners\n* Fix iOS builds depending on runners with Xcode 27 preinstalled\n* Fix nightly being published after canceled builds\n* Fix app names not following the device language on iOS\n* Remove the pairing code from in-app pairing and fix Settings merging Swipt with other paired hosts\n* Add pairing with iPhone and iPad over the local network to the CLI\n* Add direct lockdown connections using the LDProbe technique\n* Fix taps on elements that replaced the target on iOS\n* Fix stale screen geometry after rotation and folding on iOS\n* Fix notification and resource usage watches stopping after reconnection on iOS\n* Expose Darwin notifications to swiplets and support jailbroken iOS 16.4 in the builder\n* Fix missed taps on switches on jailbroken iOS\n* Retry accessibility reads while apps start on jailbroken iOS\n* Fix stale foreground app tracking after process termination on iOS\n* Recover Bonjour advertising on iOS and macOS after registration failures\n* Fix element coordinates of apps placed in compatibility mode on iOS\n* Pre-authorize notifications on jailbroken iOS\n* Fix background assertion crash on iOS\n* Update README and deb metadata for jailbroken iOS\n* Refactor jailbroken iOS backend\n* Support jailbr",
       "ipas": [
         {
           "name": "Swipt.ipa",
-          "size": 71149427,
+          "size": 71157826,
           "url": "https://github.com/swipt-automation/swipt/releases/download/nightly/Swipt.ipa",
-          "id": 940126107,
-          "created_at": "2026-12-25T10:58:27Z",
-          "updated_at": "2026-12-25T10:58:44Z",
-          "digest": "sha256:0a124012b9966f3397686fc81ddbce73e418a9fc4650ea2258a4aa764eb09ac2",
+          "id": 940774262,
+          "created_at": "2026-12-25T13:29:38Z",
+          "updated_at": "2026-12-25T13:29:41Z",
+          "digest": "sha256:e07cd2102a5a267f03fa5b8c9059c982c17e6f5fc197e7b5e899a0b2bcbefeda",
           "state": "uploaded"
         }
       ]
@@ -44155,6 +44155,16 @@
       "ipas": []
     },
     {
+      "tag": "android-tv-v0.7.32",
+      "name": "Marco Movie Android TV 0.7.32",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-25",
+      "published_at": "2026-12-25T12:25:15Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-25T11:48:21Z -->\n\n# Marco Movie Android TV 0.7.32\n\n发布日期：2026-12-22 · 版本代码 `144` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **修复电视端应用内更新点击「立即安装」无法调起安装器并误报提示的问题**：\n  - 修复更新安装 Intent 误走插件外部应用兜底流程，导致弹出「设备未安装插件请求的外部应用」错误提示的问题，同时隔离安装请求码，避免系统回传陈旧取消结果提前中断安装流。\n  - 为 Android 6.0（API 23）电视与盒子补齐外部缓存可读临时 APK 的 `file://` 安装路径，在 API 24+ 保持标准 `FileProvider` `content://` 授权并保留 `ACTION_INSTALL_PACKAGE` 兜底；若系统仍静默拦截安装器，则自动切换至 `PackageInstaller.Session` 会话式安装兜底，升级完成后自动清理临时 APK。\n  - 在电视端安装确认弹窗新增「保存到本机下载」备用按钮（默认焦点仍保留在「确认安装」），方便受限电视盒子导出本地手动安装。\n- **新增首页海报来源切换（自动拉取 / 从订阅源中拉取）**：\n  - 在电视端「设置 → 界面与首页」与手机扫码配置中心同步新增「首页海报来源」选项，支持在「自动拉取（默认）」与「从订阅源中拉取」之间随时切换。\n  - 选择「从订阅源中拉取」后，首页大海报自动从当前生效订阅源片库中提取展示并随换源/换分类实时更新，点击海报可直接进入对应片源详情页。\n- **手机扫码配置中心全面集成多仓排序、源编辑与线路排序/编辑**：\n  - 「多仓管理」分区新增触控拖拽排序手柄、`置顶 / 上移 / 下移` 按钮与顺序保存，新增可视化「编辑订阅源」弹窗（修改源名称与远程地址并即时校验拉取）以及单订阅源独立站点启停列表。\n  - 「源管理」分区新增分组筛选标签、支持按分组局部触控拖拽与按钮排序并一键恢复默认顺序、支持分页展开更多线路，并将线路编辑升级为完整可视化弹窗表单（支持修改名称、分组及快捷预设、API 地址、解析 playUrl、多行 ext、搜索开关及一键重置覆写）。\n  - 电视端多仓与线路管理入口新增直达对应扫码管理页签的快捷跳转，实现遥控器与手机端无缝协同维护。\n",
+      "ipas": []
+    },
+    {
       "tag": "android-tv-v0.7.31",
       "name": "Marco Movie Android TV 0.7.31",
       "pre": false,
@@ -45672,16 +45682,6 @@
           "state": "uploaded"
         }
       ]
-    },
-    {
-      "tag": "android-tv-v0.6.7",
-      "name": "Marco Movie Android 电视 / 盒子 0.6.7",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-28",
-      "published_at": "2026-11-28T13:11:58Z",
-      "body": "# Marco Movie Android 电视 / 盒子 0.6.7\n\n发布日期：2026-11-28。应用版本 `0.6.7`（版本代码 `104`）；最低 Android 6 / API 23（`armeabi-v7a`）。\n\n## 本次更新\n\n- **修复 Android 6.0 (API 23) 等老电视进入详情页/首页偶发 `libRScpp.so` 崩溃**：\n  - 新增 `UiCompat.safeShadowRadius` 与 `UiCompat.setShadowLayer(TextView, ...)`，在 API 23 及以下自动禁用 `TextView` RenderScript 阴影模糊并在 API 24+ 将模糊半径安全钳制在 `25px` 以内，全面替换 `DetailScreen`、`HomeDock`、`HomeScreen`、`MiniDetails`、`MobileDetailScreen`、`PlayerChrome` 与 `TvV17DetailScreen` 中的裸调用。\n- **修复电视端倍速播放卡顿与本地代理拉流限速 ~1 MB/s**：\n  - `DecoderRenderersFactory` 新增 `resolveTvCodecOperatingRate` / `getCodecOperatingRateV23` 声明倍速硬件解码工况率；`MoviePlayer` 在倍速范围 `[0.25x, 4.0x]` 且非 `1.0x` 时自动退出 `tunnelingEnabled` 隧道模式；`MpvPlayer` 启用 `framedrop=vo`、`audio-pitch-correction=yes` 与 `af=scaletempo`；\n  - 重构 `MediaDiskCache` 与 `HlsStreamProxy` 为复用 `OkHttp` 连接池的单连接 64 KiB 连续流式直传与异步有界缓存落盘（`MAX_PENDING_BLOCKS = 24`、`RequestScope` 即时取消），`LocalProxy` 开启 `TCP_NODELAY` 与 256 KiB 发送缓冲区。\n- **修复海信 9655 等机型播放 4K/蓝光原盘 `SystemPlayer` `-38` 崩溃与无法回退**：\n  - `SystemPlayer` 为 `getTrackInfo`、`getSelectedTrack`、`selectTrack`、`deselectTrack`、`getAudioSessionId` 与 `setPlaybackParams` 全面增加原生 `RuntimeException` 防护；\n  - `MoviePlayer.isSystemPlayerUnsupportedContainer` 识别 `.iso` / `.bdmv` / `.m2ts` / `.mpls` 蓝光原盘容器，`PlaybackController` 对上述容器跳过系统播放器并在 `SystemPlayer.onError` 时通过 `_systemErrorFallback` 自动单次无缝切换内置解码内核。\n- **修复电视端坚果云 WebDAV 同步报 `HTTP 409 读取失败` 与非 ASCII 路径编码问题**：\n  - `CloudSync` 在首次 `GET` 返回 `409` 时先递归创建父目录并重试（不存在视为空库继续同步合并），并通过 `toAsciiRequestUrl` 对中文及空格路径做 ASCII 百分号归一化编码。\n- **修复蜘蛛「网页配置」手机扫码被拒绝、电视自开手机配置网页与横向 Cookie 输入框无法扫码**：\n  - 新增限时（15 分钟）且严格仅限局域网私有网段、仅放行 `/proxy` 非脚本/非媒体配置路由的 `TvLanConfigBridge`（保持 `LocalProxy` 严格绑定 `127.0.0.1` 不变）；\n  - 拦截电视端自身通过 `ACTION_VIEW` 或结构化 `webview` / `url` / 本地 `qrcode` 响应打开 `:9978..9999/proxy` 的动作，改由 `MainActivity.showLanProxyConfigQr` + `TvQrInputHelper.showLanConfigQrDialog` 在电视端直接展示局域网扫码配置弹窗；\n  - 放开 `PluginDialogStyler` 横向行内的 `EditText` 限制，并在 `TvQrInputHelper.attachToExistingPluginEditText` 中为横向 Co",
-      "ipas": []
     }
   ],
   "TMaume/Recon-Bolt-Revived": [
