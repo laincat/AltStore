@@ -44094,6 +44094,36 @@
       ]
     },
     {
+      "tag": "windows-v0.7.10",
+      "name": "Marco Movie Windows x64 0.7.10",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-25",
+      "published_at": "2026-12-25T05:21:38Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-25T05:02:57Z -->\n\n# Marco Movie Windows x64 0.7.10\n\n发布日期：2026-12-22。应用版本 `0.7.10`（构建号 `87`）；支持 Windows 10 / 11（64 位安装版与绿色便携版）。应用不内置任何影视资源。\n\n## 核心更新\n\n- **全局搜索升级为「订阅源搜索 / 盘搜」双模式**：\n  - 在 Windows 搜索页与全局 `Ctrl+F` 悬浮搜索条中同步新增「订阅源搜索」与「盘搜」双模式切换，并提供独立的「盘搜配置」管理弹窗，延续温润陶瓷与细磨砂毛玻璃桌面视觉风格。\n  - **支持 PanSou 与自定义盘搜接口**：支持配置一个或多个 PanSou（`/api/search`）服务实例、自定义网盘搜索接口及 JSON 批量配置导入，并支持常见网盘分享链接与提取码自动提取。\n  - **自动提取订阅源中的网盘搜索站点**：自动识别已导入订阅源中的网盘搜索站点并归类至盘搜渠道统一并发检索与结果去重，点击即可直接进入对应网盘剧集详情并播放。\n\n## 验证记录与安装包 SHA-256\n\n- CI 构建提交：[`cb47818f`](https://github.com/Pilipala9919/MarcoMovie/commit/cb47818fd1b5faa3c1ff4ac2be662e5dc2fe97cc)\n- CI 全量验证记录：[Run #50973854496](https://github.com/Pilipala9919/MarcoMovie/actions/runs/50973854496)\n\n| 文件 | 大小（字节） | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.7.10-windows-setup.exe` | 73434646 | `cc94e11d3b694d2a350ed4f0acedad60a3d9bb3fd9de38e2e5626c97bb4377ca` |\n| `MarcoMovie-0.7.10-windows-x64-setup.exe` | 73434646 | `cc94e11d3b694d2a350ed4f0acedad60a3d9bb3fd9de38e2e5626c97bb4377ca` |\n| `MarcoMovie-0.7.10-windows-x64.zip` | 105085215 | `8d192dc751dd263f34a0faac90d665e63c476053aa195463c322f1cc87043b79` |\n| `MarcoMovie-0.7.10-windows-x64-portable.zip` | 105085215 | `8d192dc751dd263f34a0faac90d665e63c476053aa195463c322f1cc87043b79` |\n| `MarcoMovie-windows-v0.7.10-source.zip` | 67224909 | `82e541424576de630a4243338c5c1d9f718e63b55b7f6821d07941ed2e381c84` |\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-tv-v0.7.31",
+      "name": "Marco Movie Android TV 0.7.31",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-25",
+      "published_at": "2026-12-25T05:21:39Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-25T04:39:53Z -->\n\n# Marco Movie Android TV 0.7.31\n\n发布日期：2026-12-22 · 版本代码 `143` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **全新微信扫码配置中心（持续在线 10 分区手机控制台）**：\n  - 将遥控器不便于精细操作的配置、排序、导入与管理全部整合进局域网微信/手机扫码控制台；关闭电视端二维码弹窗后服务仍保持前台在线，手机端可随时修改并实时同步至电视生效。\n  - 覆盖 10 大分区：导航栏显隐与顺序 / 首页频道管理、网盘优先与搜索排序 / PanSou / 自定义盘搜 / AList、弹幕服务（含 `danmu_api`）与屏蔽词、直播源上传与分组/频道排序、壁纸导入与备份导出/恢复、WebDAV 云同步与 Emby 连接、订阅源管理、站点启停与排序、源健康检测与缓存清理，以及全量偏好设置；同时内置会话令牌、隐私空间自动隔离、壁纸地址防内网探测与大文件流式导入保护。\n- **搜索全面升级为「订阅源搜索 / 盘搜」双模式**：\n  - 新增独立「盘搜」模式与「盘搜配置」中心，支持接入自建 PanSou（`/api/search`）服务、配置自定义网盘搜索接口，并自动从已添加的订阅源中提取归类网盘搜索站点（支持夸克、UC、百度、阿里、115、123、天翼、移动等常见网盘链接）。\n  - 优化从首页进入搜索页以及切换搜索模式、打开盘搜配置时的响应流畅度，彻底修复选中态样式残留与光标左移经过二维码入口后无法选中输入框的问题。\n- **弹幕引擎升级：原生兼容 `danmu_api` 与 2 万+ 超大弹幕稳定渲染**：\n  - 完整适配 `danmu_api` 的 `/{TOKEN}/api/v2` 接口路径、多平台后缀匹配清洗、4 段/5 段/16 进制弹幕格式与连通性自检。\n  - 改用零 DOM 流式 JSON/XML 弹幕解析器并将上限放宽至 32 MB / 10 万条，同时对超高密度时间窗实施全片均匀抽样，彻底解决单集弹幕超过 2 万条后不显示或后半段丢失的问题。\n- **MPV 电视端播放流畅度深度优化**：\n  - 常规 SDR / HDR10 / HLG 片源默认启用零拷贝 `mediacodec,mediacodec-copy` 硬解并收敛至轻量级 `vo=gpu`（`rgba8` 单通道渲染，杜比视界 Profile 5 独立保留 `vo=gpu-next`），结合关键帧快进、按倍速动态启停 `scaletempo` 以及 1080i/576i 隔行直播流自动切换解码策略，显著降低盒子播放丢帧与切台延迟。\n- **毛玻璃视觉升级、按钮防裁切与多处体验修复**：\n  - 全量弹窗升级为 iOS 质感深色细磨砂毛玻璃材质，并修复详情页换源弹窗左侧片源列表滚动时与上下区域重叠的问题。\n  - 全面排查并修复 20 余处页面与弹窗按钮获焦缩放时上下边缘被裁切的问题。\n  - 修复「我的」页面右侧竖线、首页点击剧集卡片卡顿数秒、系统输入法需多次点击才能拉起、无系统文件管理器时无法导入/导出备份或壁纸（新增内置文件浏览器与扫码传输兜底）、网盘中心初次进入卡死与排序焦点乱跳、播放结束返回首页后壁纸丢失，以及隐私空间按返回键直接退出应用（改为优先返回主空间）等问题。\n",
+      "ipas": []
+    },
+    {
+      "tag": "android-mobile-v0.7.39",
+      "name": "Marco Movie Android 手机 / 平板 0.7.39",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-25",
+      "published_at": "2026-12-25T05:21:40Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-25T04:39:53Z -->\n\n# Marco Movie Android 手机 / 平板 0.7.39\n\n发布日期：2026-12-22 · 版本代码 `139` · 适用于 Android 6.0 及以上的手机与平板（`armeabi-v7a` + `arm64-v8a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏。应用不内置任何影视资源。\n\n## 核心更新\n\n- **全局搜索升级为「订阅源搜索 / 盘搜」双模式**：\n  - 搜索页新增「订阅源搜索」与「盘搜」双模式切换，并在搜索页与设置页同步提供统一的「盘搜配置」管理入口，将普通影视站点检索与网盘资源检索清晰分离。\n  - **支持 PanSou 与自定义盘搜接口**：可自由配置多个 PanSou（`/api/search`）服务地址，也可新增自定义网盘搜索接口（支持 GET/POST 请求、JSON/HTML 抽取与常见网盘分享链接及提取码自动解析）。\n  - **自动提取订阅源中的盘搜站点**：自动识别已添加订阅源内的网盘搜索类站点并归类到盘搜结果中，去重聚合夸克、UC、百度、阿里云盘、115、123、天翼、移动等网盘资源，点击即可直达网盘详情与选集播放。\n",
+      "ipas": []
+    },
+    {
       "tag": "android-mobile-v0.7.38",
       "name": "Marco Movie Android 手机 / 平板 0.7.38",
       "pre": false,
@@ -45600,36 +45630,6 @@
       "date": "2026-11-28",
       "published_at": "2026-11-28T13:11:58Z",
       "body": "# Marco Movie Android 电视 / 盒子 0.6.7\n\n发布日期：2026-11-28。应用版本 `0.6.7`（版本代码 `104`）；最低 Android 6 / API 23（`armeabi-v7a`）。\n\n## 本次更新\n\n- **修复 Android 6.0 (API 23) 等老电视进入详情页/首页偶发 `libRScpp.so` 崩溃**：\n  - 新增 `UiCompat.safeShadowRadius` 与 `UiCompat.setShadowLayer(TextView, ...)`，在 API 23 及以下自动禁用 `TextView` RenderScript 阴影模糊并在 API 24+ 将模糊半径安全钳制在 `25px` 以内，全面替换 `DetailScreen`、`HomeDock`、`HomeScreen`、`MiniDetails`、`MobileDetailScreen`、`PlayerChrome` 与 `TvV17DetailScreen` 中的裸调用。\n- **修复电视端倍速播放卡顿与本地代理拉流限速 ~1 MB/s**：\n  - `DecoderRenderersFactory` 新增 `resolveTvCodecOperatingRate` / `getCodecOperatingRateV23` 声明倍速硬件解码工况率；`MoviePlayer` 在倍速范围 `[0.25x, 4.0x]` 且非 `1.0x` 时自动退出 `tunnelingEnabled` 隧道模式；`MpvPlayer` 启用 `framedrop=vo`、`audio-pitch-correction=yes` 与 `af=scaletempo`；\n  - 重构 `MediaDiskCache` 与 `HlsStreamProxy` 为复用 `OkHttp` 连接池的单连接 64 KiB 连续流式直传与异步有界缓存落盘（`MAX_PENDING_BLOCKS = 24`、`RequestScope` 即时取消），`LocalProxy` 开启 `TCP_NODELAY` 与 256 KiB 发送缓冲区。\n- **修复海信 9655 等机型播放 4K/蓝光原盘 `SystemPlayer` `-38` 崩溃与无法回退**：\n  - `SystemPlayer` 为 `getTrackInfo`、`getSelectedTrack`、`selectTrack`、`deselectTrack`、`getAudioSessionId` 与 `setPlaybackParams` 全面增加原生 `RuntimeException` 防护；\n  - `MoviePlayer.isSystemPlayerUnsupportedContainer` 识别 `.iso` / `.bdmv` / `.m2ts` / `.mpls` 蓝光原盘容器，`PlaybackController` 对上述容器跳过系统播放器并在 `SystemPlayer.onError` 时通过 `_systemErrorFallback` 自动单次无缝切换内置解码内核。\n- **修复电视端坚果云 WebDAV 同步报 `HTTP 409 读取失败` 与非 ASCII 路径编码问题**：\n  - `CloudSync` 在首次 `GET` 返回 `409` 时先递归创建父目录并重试（不存在视为空库继续同步合并），并通过 `toAsciiRequestUrl` 对中文及空格路径做 ASCII 百分号归一化编码。\n- **修复蜘蛛「网页配置」手机扫码被拒绝、电视自开手机配置网页与横向 Cookie 输入框无法扫码**：\n  - 新增限时（15 分钟）且严格仅限局域网私有网段、仅放行 `/proxy` 非脚本/非媒体配置路由的 `TvLanConfigBridge`（保持 `LocalProxy` 严格绑定 `127.0.0.1` 不变）；\n  - 拦截电视端自身通过 `ACTION_VIEW` 或结构化 `webview` / `url` / 本地 `qrcode` 响应打开 `:9978..9999/proxy` 的动作，改由 `MainActivity.showLanProxyConfigQr` + `TvQrInputHelper.showLanConfigQrDialog` 在电视端直接展示局域网扫码配置弹窗；\n  - 放开 `PluginDialogStyler` 横向行内的 `EditText` 限制，并在 `TvQrInputHelper.attachToExistingPluginEditText` 中为横向 Co",
-      "ipas": []
-    },
-    {
-      "tag": "android-tv-v0.6.6",
-      "name": "Marco Movie Android 电视 / 盒子 0.6.6",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-28",
-      "published_at": "2026-11-28T09:20:44Z",
-      "body": "# Marco Movie Android 电视 / 盒子 0.6.6\n\n发布日期：2026-11-28。应用版本 `0.6.6`（版本代码 `103`）；最低 Android 6 / API 23（32 位 `armeabi-v7a`）。本版本合入 `0.6.5` 首页背景防菱形纹修复，并新增大屏弹窗对齐与聚合盘搜源历史记录直连续播修复。\n\n## 本次更新\n\n- **修复「选线路与选集」等电视端弹窗卡片未对齐与边缘留白不均问题**：\n  - `MainActivity.row()` 与 `DanmuSettingsPanel` 全部横向行布局显式关闭 `baselineAligned`，消除混合单行/多行文本卡片基准线导致的阶梯错位。\n  - `DetailScreen` 引入同步测量等高行容器 `EqualHeightEpisodeRow`，在首轮 `measure` 即把同排剧集卡对齐至一致高度，并对齐 `AppDialog` 标题/底部按钮、线路头部与选集网格左右外边距（`col == 0` / 末列归零）。\n  - 统一 `TvDetailHost.showEpisodesDialog`、`SourcePicker` 页脚网格及 `TvDanmuSearchDialog` 搜索框与按钮高度（`42dp`），消除右侧额外缩进。\n- **修复「聚剧|四盘」等聚合盘搜源历史记录重开失效需重搜的问题**：\n  - `Cms.Site.isNetdiskSite()` 识别 `聚剧` / `四盘` / `csp_S_zps`；`TvDetailHost` 在遇到 `\"0\"` / `\"1\"` 占位 `vod_id`、无可用线路或详情失效时，先自动以净化标题（`HistoryResumeMatcher.cleanSearchTitle`）执行同站静默重匹配（优先于跨源跳转），就地绑定并迁移历史条目键至新版可用片源，保留断点「继续播放」位置。\n- **合入 0.6.5 电视端背景菱形纹修复（`ARGB_8888`）**：\n  - 保留 `HomeAmbient.acquireTvScratchBitmap()` 32 位 `ARGB_8888` 柔光渐变双缓冲，消除低色深缩放至 1080p 电视大屏时产生的菱形棋盘抖动纹。\n- **统一全局搜索结果卡片样式与筛选标签展示**：\n  - 将「全部」与各来源下的网盘/聚合源（如「聚剧|四盘」、夸克/网盘源）搜索结果统一为一致的 `2:3` 竖版海报卡片与等宽列布局，消除宽窄混排与右侧留白缺口，并在副标题中精简日期与画质标签且不再截断「全部」计数胶囊。\n- **修复电视端播放页右上角进度与时间开关不生效问题**：\n  - `PlayerChrome.shouldShowTvTopRightHud` 与 `updatePlaybackHud()` 不再因电视 HDR/杜比视界 `SurfaceView` 的底栏隐藏节流逻辑而连带隐藏右上角 HUD；使用 `Gravity.TOP | Gravity.RIGHT`、`bringToFront()` 与动态字号/边距刷新；在「更多」菜单切换开关时即时刷新并自动收起控制栏以便立刻看到右上角进度与时间生效。\n- **剧集智能刮削保留清晰度、HDR/杜比与容量大小并清理嵌套网盘文件夹后缀**：\n  - `TvSeriesScraper` 新增 `extractEpisodeSpecSummary()` / `extractEpisodeSizeTag()`，自动从原文件名提炼 `8K`/`4K`/`2K`/`1080P`/`720P`、`杜比`/`HDR10+`/`HDR`/`原盘`/`高码`/`60帧` 及 `GB`/`MB` 容量大小并在选集网格与播控选集弹窗中保留显示（如 `第01集 · 4K · 杜比 · 3.2GB`），同时剥离嵌套 `【...【...】...】` 目录后缀与连续点号 clutter。\n- **修复扩展源配置中心网盘登录弹窗右侧越界裁切及遥控器无法点击问题**：\n  - `PluginDialogStyler` 接管蜘蛛自定义非扫码 `PopupWindow` / 子面板窗口，放宽 `FLAG_NOT_FOCUSABLE`、接管返回键关闭与首次默认聚焦；识别同音网盘名（夸夸/优汐/摆渡/迅蕾/光雅/115/天意）与状态胶囊（`未登录`/`已登录` 等），规范横向行与可点击 `TextView` 边界与焦点态，彻底消除右侧白胶囊被弹窗边界切半且遥控器无法选点的问题。\n- **彻底修复小米电视 3s 等 Android 6.0.1（API 23）设备选剧进入后闪退问题**：\n  - 将 `android-tv/dependenci",
-      "ipas": []
-    },
-    {
-      "tag": "android-tv-v0.6.5",
-      "name": "Marco Movie Android 电视 / 盒子 0.6.5",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-28",
-      "published_at": "2026-11-28T04:00:34Z",
-      "body": "# Marco Movie Android 电视 / 盒子 0.6.5\n\n发布日期：2026-11-28。应用版本 `0.6.5`（版本代码 `102`）；最低 Android 6 / API 23（32 位 `armeabi-v7a`）。本次为电视端背景视觉专项修复版本，彻底消除 `0.6.4` 大屏动态柔光背景出现的菱形噪点纹，并完整保留 `0.6.4` 全部功能与稳定性改进。\n\n## 本次修复\n\n- **修复电视端首页背景出现菱形网格纹问题**：将 `HomeAmbient.acquireTvScratchBitmap()` 缓存位图色彩格式由 16 位 `Bitmap.Config.RGB_565` 恢复为 32 位 `Bitmap.Config.ARGB_8888`（保留双缓冲复用与绘图前底色擦除，消除有序抖动矩阵在 `192×108` 放大至 `1920×1080` 大屏时的菱形棋盘纹），恢复细腻平滑的影院柔光渐变背景。\n\n## 包信息与实机验证\n\n- **正式安装包**：`MarcoMovie-0.6.5-android-tv.apk`（`56936646` B；兼容别名 `MarcoMovie-0.6.5-preview.apk`），包名 `com.pilipala.marcomovie`\n- **APK SHA-256**：`ca077300759218e262aa4fe46425ca83019d10c72b1b367c6f5834145fef011d`\n- **对应源码包**：`MarcoMovie-android-tv-v0.6.5-source.zip`（`23509378` B），SHA-256：`e1d85c51df2bb8e4f07ebb951549f3b904329baa59756bf6c8d57d895161bc90`\n- **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`（覆盖安装无损保留本地配置、收藏与观看记录）\n- **精确构建提交**：`79d63024ce6fedd872b6748b9de208ad08d81c2f`\n- **实机验证**：已在小米电视 Android 9（`MiTV-ASTP0`，`armeabi-v7a`）完成保留配置从 `0.6.4` 无损覆盖升级至 `0.6.5`（`versionCode: 102`）、冷启动拉起（零崩溃）及实机首页截屏对比确认首页柔光渐变背景已彻底消除菱形纹。\n",
-      "ipas": []
-    },
-    {
-      "tag": "android-tv-v0.6.4",
-      "name": "Marco Movie Android 电视 / 盒子 0.6.4",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-28",
-      "published_at": "2026-11-28T02:30:32Z",
-      "body": "# Marco Movie Android 电视 / 盒子 0.6.4\n\n发布日期：2026-11-28。应用版本 `0.6.4`（版本代码 `101`）；最低 Android 6 / API 23（32 位 `armeabi-v7a`）。本次重点优化大屏流畅度、剧集海报加载、多仓与脚本源兼容性、盘搜与弹幕体验，并上线全端 WebDAV 局域网扫码直绑与 Emby HTTP/4K 直连修复。\n\n## 核心更新\n\n- **大屏流畅度与海报加载优化**：\n  - 优化首页与全局搜索并发调度、超时预算与大图海报切换防抖，消除快速切换片名时的海报滞后切换问题；\n  - 完善高画质 / 臻彩分类剧集海报的防盗链请求头、重定向与图片格式兼容，减少海报加载失败；\n  - 新增播放器 `45 分钟` 定时关闭预设、工具栏开关与右上角实时倒计时悬浮胶囊，到期自动安全停止并退出。\n- **多仓线路、脚本兼容与剧集刮削加固**：\n  - 修复多仓导入时部分子仓线路与自定义分组丢失问题（合并站点容量提升至 `2500`、批次上限提升至 `64`）；\n  - 增强常见 JS / Python / CatVod 模块及本地代理兼容性；\n  - 优化剧集刮削分词并保留年份标题线索，降低无关续作/衍生片误匹配概率。\n- **盘搜与弹幕四项专项修复**：\n  - **手动搜索匹配弹幕**：针对网盘加长文件名，播放菜单新增「手动搜索匹配弹幕」双栏选集弹窗并按剧集记忆绑定；\n  - **盘搜网盘宽卡片展示**：搜索网盘结果以宽卡片完整显示文件名与 `4K` / `HDR` / 高码率规格标签；\n  - **同词二次搜索修复**：修复搜索同一影片一次后二次触发盘搜返回空结果的问题；\n  - **历史记录重开修复**：修复盘搜影片从历史记录再次进入提示「原源已失效」问题，支持自动刷新详情接口地址重试。\n- **局域网扫码直绑 WebDAV & Emby 连接修复**：\n  - 「我的 → 云同步 → 局域网扫码绑定」支持 `marco-bind-box-v1` 端到端加密通道，手机扫码即可将 WebDAV 配置安全推送至电视并同步触发云合并；\n  - Emby 连接表单默认切换为 `HTTP（8096）` 并支持 HTTPS 切换与裸域名输入，登录支持 `/emby` 与根路径 `/` 自动回退、标准 `X-Emby-Authorization` 头与 `PlaybackInfo` 4K/多音轨 DirectPlay。\n\n## 包信息与构建记录\n\n- **正式安装包**：`MarcoMovie-0.6.4-android-tv.apk`（`56936646` B；兼容别名 `MarcoMovie-0.6.4-preview.apk`）\n- **APK SHA-256**：`d04df3eba20e728176bd79af3693d63b6e94ddc672a829d3e181f334e513dd3b`\n- **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`\n- **精确构建提交**：`a9d5c8cb2bc5c083dc82639c3cbf7026c01882db`\n- **自动化验证**：已通过 `check_public_content.py`（2885 文件）、`format_java --check`、`run_api23_callback_checks.py`（945 应用类）、`run_guard_checks.py`（170 项）及 Android TV 全套纯 JVM 回归。已在小米电视 Android 9（MiTV-ASTP0，`armeabi-v7a`）完成从 `0.6.3` 保留本地配置/收藏无损覆盖安装至 `0.6.4`（`versionCode: 101`）与冷启动拉起验收（零崩溃）；全功能长片及更多品牌电视实机验收仍待继续覆盖。\n",
       "ipas": []
     }
   ],
@@ -67859,6 +67859,27 @@
       "ipas": []
     },
     {
+      "tag": "mobile-v0.4.16",
+      "name": "MyDouyin Mobile v0.4.16",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-25",
+      "published_at": "2026-12-25T05:17:52Z",
+      "body": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.16-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.16-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **聚合直播多屏换台、iOS 直播多窗与顶栏自定义排序** Android 手机/平板多屏同看（`1+2` / `2×2`）选台改为替换当前红框出声窗格并支持同台互换；**iOS 放开任意房间数开启直播多窗口**并补齐频道列表切换当前出声窗格；内核直播并发上限提至 5（#1508）。Android 手机端新增「设置 → 平台与账号 → 顶栏标签排序与显隐」，支持全平台自定义顶栏顺序与单开关隐藏（保底保留 1 项，#1494）。\n- **MyTV 多源批量导入、B 站历史、懂片帝与小红书** Android 手机/平板 MyTV 支持多行粘贴多仓配置及导入本地 `.json` / `.txt`（含 GBK）文件批量添加订阅源（#1514）。片库同步展示 B 站账号官方观看历史并修复下拉刷新不回弹（#1515）；懂片帝切换画质与线路即时生效并提示状态（#1516）；iOS 小红书首页支持缩放与列数联动（#1450），并修复 9 个 iOS 15 缺失的系统图标（#1533）。\n- **抖音推荐去重、自动隐藏控制栏、红果状态与 TV 升级** 手机与 Android TV 抖音推荐跨重启持续去重已看视频（#1521），手动选定清晰度优先最高码率档（#1313），私信免打扰会话不再计入未读红点（#1525）；修复 Android 手机登录后抖音竖屏控制栏 2.5 秒不自动隐藏（#1522）。手机端统一不同播放页弹幕大小并同步红果隐藏进度条（#1500）；红果同步显示「已看完 · 重温第 N 集」与「已看完 · 新季已预约」（#1518 #1519）。Android TV 更新失败展示具体 APK、状态码与系统原因，并避免在 32 位进程安装 64 位包（#1200）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.16-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）\n",
+      "ipas": [
+        {
+          "name": "mydouyin-ios-0.4.16-unsigned.ipa",
+          "size": 18361483,
+          "url": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.16/mydouyin-ios-0.4.16-unsigned.ipa",
+          "id": 938696917,
+          "created_at": "2026-12-25T05:17:27Z",
+          "updated_at": "2026-12-25T05:17:45Z",
+          "digest": "sha256:25f584f085a749b5e61f4cd6d5a3c3d58e1f26ade697762d10e15c39e6801227",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.3.36",
       "name": "MyDouyin v0.3.36",
       "pre": false,
@@ -68376,12 +68397,12 @@
     },
     {
       "tag": "mobile-latest",
-      "name": "MyDouyin Mobile Latest (v0.4.15)",
+      "name": "MyDouyin Mobile Latest (v0.4.16)",
       "pre": false,
       "draft": false,
       "date": "2026-12-16",
       "published_at": "2026-12-16T15:08:39Z",
-      "body": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.15-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.15-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\nRolling mirror of latest MyDouyin Mobile release (`mobile-v0.4.15`).\n\n- **抖音：视频相关词搜索、关键词屏蔽、发布日期与登录稳定** 手机、平板与 iOS 从抖音视频点搜索支持关联当前视频热词与话题一键搜（#1491）；全端统一抖音关键词屏蔽（#1479）；视频展示发布日期与 IP 属地（#1467）；观看历史按真实时间混排视频与直播；写入操作等待签名脚本就绪避免未签名请求令登录失效（#1455），区分风控空响应与翻到底修复作者主页作品不全（#1459），Android/TV 清理重复「抖音账号」占位条目（#1474）。\n- **Android 手机与 TV 播放、弹幕、小红书与直播** Android 手机小红书视频笔记直进抖音式上下滑播放器、图文笔记内联展开评论（#1484）；Android 直播间固定单击切换控制栏、双击暂停（#1489）；B 站图文动态底部固定评论栏与 iOS 评论目标修复（#1134），B 站合集自动定位当前集（#1476）。Android TV 在系统拒绝音频焦点时仍可正常起播（#1490），抖音直播弹幕侧栏始终自动滚动显示最新弹幕（#1398），MyTV/TVBox 多源影片展示「片源」切换与播内跨源换线（#1411）；手机与 TV 聚合直播新增虎牙、斗鱼、Twitch 热门频道及 TV 端 Twitch 关注/搜索（#1494）。\n- **跨端本地书籍导入阅读与听书、懂片帝与加密封面** Android 手机/平板/TV 与 iOS 番茄书架均支持导入本地 **TXT / EPUB** 书籍并使用系统语音听书（含自动续章、语速与定时，#1478）。跨端共享内核同步支持插件 `poster_transform` AES-CBC 加密封面解密（#1487），懂片帝修复海外代理不可达时回退系统代理并支持首页完整翻页。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.15-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）\n",
+      "body": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.16-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.16-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\nRolling mirror of latest MyDouyin Mobile release (`mobile-v0.4.16`).\n\n- **聚合直播多屏换台、iOS 直播多窗与顶栏自定义排序** Android 手机/平板多屏同看（`1+2` / `2×2`）选台改为替换当前红框出声窗格并支持同台互换；**iOS 放开任意房间数开启直播多窗口**并补齐频道列表切换当前出声窗格；内核直播并发上限提至 5（#1508）。Android 手机端新增「设置 → 平台与账号 → 顶栏标签排序与显隐」，支持全平台自定义顶栏顺序与单开关隐藏（保底保留 1 项，#1494）。\n- **MyTV 多源批量导入、B 站历史、懂片帝与小红书** Android 手机/平板 MyTV 支持多行粘贴多仓配置及导入本地 `.json` / `.txt`（含 GBK）文件批量添加订阅源（#1514）。片库同步展示 B 站账号官方观看历史并修复下拉刷新不回弹（#1515）；懂片帝切换画质与线路即时生效并提示状态（#1516）；iOS 小红书首页支持缩放与列数联动（#1450），并修复 9 个 iOS 15 缺失的系统图标（#1533）。\n- **抖音推荐去重、自动隐藏控制栏、红果状态与 TV 升级** 手机与 Android TV 抖音推荐跨重启持续去重已看视频（#1521），手动选定清晰度优先最高码率档（#1313），私信免打扰会话不再计入未读红点（#1525）；修复 Android 手机登录后抖音竖屏控制栏 2.5 秒不自动隐藏（#1522）。手机端统一不同播放页弹幕大小并同步红果隐藏进度条（#1500）；红果同步显示「已看完 · 重温第 N 集」与「已看完 · 新季已预约」（#1518 #1519）。Android TV 更新失败展示具体 APK、状态码与系统原因，并避免在 32 位进程安装 64 位包（#1200）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.16-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）\n",
       "ipas": [
         {
           "name": "mydouyin-ios-0.4.1-unsigned.ipa",
@@ -68451,6 +68472,16 @@
           "created_at": "2026-12-24T14:20:34Z",
           "updated_at": "2026-12-24T14:20:44Z",
           "digest": "sha256:349ebd60bac276d72abfd711f563c72982a79bb31c5448a96e05d981bdb4fe0d",
+          "state": "uploaded"
+        },
+        {
+          "name": "mydouyin-ios-0.4.16-unsigned.ipa",
+          "size": 18361483,
+          "url": "https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-ios-0.4.16-unsigned.ipa",
+          "id": 938699560,
+          "created_at": "2026-12-25T05:18:10Z",
+          "updated_at": "2026-12-25T05:18:18Z",
+          "digest": "sha256:25f584f085a749b5e61f4cd6d5a3c3d58e1f26ade697762d10e15c39e6801227",
           "state": "uploaded"
         },
         {
@@ -69163,16 +69194,6 @@
       "date": "2026-12-02",
       "published_at": "2026-12-02T02:31:43Z",
       "body": "- 抖音评论区新增「大家都在搜」与正文搜索词放大镜图标，右侧面板新增「合集」「TA的作品」标签，顶栏头像新增悬浮账号卡片（感谢 @aiwenhan2012-star、@shaoao，#22、#23）：\n  - 评论列表顶部显示视频对应的「大家都在搜」，点击直接在应用内搜索并同步顶部搜索框；评论正文里可搜索的关键词补齐行内放大镜图标，浅色与深色模式均清晰可读。\n  - 右侧抽屉补齐「合集」与「TA的作品」标签，切换时带平滑滑动红杠与淡入淡出过渡。合集靠后集数自动从当前集附近起查并提供「查看更早剧集（从第 1 集）」，点击任意集数直接切播且保持抽屉停留在当前标签并高亮在播项。\n  - 「TA的作品」顶部显示作者头像、粉丝/获赞数与同步状态的关注按钮，下方以三列封面网格展示并支持触底自动续页（自己的视频自动改用 `MyPosts`，TikTok 模式同样支持 TA的作品）。\n  - 抖音登录状态下鼠标悬停顶栏头像可淡入账号卡片，查看昵称、抖音号、IP 属地、我的喜欢三联封面、收藏/历史/稍后再看/作品数与退出登录入口。\n- 「设置 → 播放」新增「音量均衡」开关（感谢 @louisdwu，#21）：默认关闭，开启后立即对当前视频或直播间生效并持久化，覆盖抖音、红果、TikTok、B 站、YouTube、人人、MyTV 全部 7 个模式。自动解析抖音、TikTok、YouTube、B 站上游响度元数据并对齐至 -16 LUFS；macOS 渐进式 MP4 走 `MTAudioProcessingTap` 实时 K 加权 AGC 与软拐点防削波限幅（不降最大音量），macOS HLS 经本地代理节流用系统 `AudioToolbox` 采样，Windows 端结合本进程 WASAPI 会话峰值计量平滑驱动音量（零 FFmpeg、无需额外依赖）。\n- MyHongguo 红果短剧支持账号扫码登录、云端追剧/历史跨端续播与上线预约提醒（感谢 @821869798，#20）：保留默认免登录匿名模式的同时，登录后追剧页自动合并本机与账号记录并跨端同步进度；待上线新剧/新季支持「预约上线提醒」与系统通知；接通加密分轨 DASH 电影/电视剧播放并自动跳过 `bytevc2` 编码流。\n- 重做网页全屏「去黑边」窗口布局：统一计算窗口尺寸、侧栏与播放条按钮显隐，选集与评论抽屉不再遮挡竖屏画面，窄窗口不再挤掉全屏按钮；红果设置页不再显示抖音账号。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.2.55",
-      "name": "MyDouyin v0.2.55",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-01",
-      "published_at": "2026-12-01T14:20:45Z",
-      "body": "- 支持 Intel 芯片的 Mac：新增 `mydouyin-0.2.55-amd64.dmg`，需要 macOS 13 Ventura 及以上（2017 年及以后的 Intel Mac）。Apple Silicon 用户仍然用 `arm64.dmg`，自动更新不受影响。MyTV 的安卓源引擎也有了 Intel 版，在「设置 → MyTV」点「一键安装」即可。\n- 修复 MyTV 的 TMDB 密钥测试一直超时（感谢 @aiwenhan2012-star，#19）：「海外代理」留空时，以前 TMDB 请求不读 macOS 的系统代理，在国内直连 `api.themoviedb.org` 会超时。现在 TMDB 的片单、海报和密钥测试会和 TikTok、YouTube 一样自动跟随系统代理，其他片源接口仍然直连。\n- README 补充 Clash 分流说明（#19）：抖音的验证码和登录页会用到 `zijieapi.com`、`bytedance.com` 等字节跳动公共域名，只直连 `GEOSITE,douyin` 不够，需要把 `GEOSITE,bytedance` 整个设为直连，否则展开回复时验证码会报「网络环境较差 [5014]」。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
       "ipas": []
     }
   ],
