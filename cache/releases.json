@@ -42480,41 +42480,41 @@
   "Provenance-Emu/Provenance": [
     {
       "tag": "alpha",
-      "name": "Provenance Alpha (4846ac6)",
+      "name": "Provenance Alpha (0044878)",
       "pre": true,
       "draft": false,
       "date": "2026-12-26",
-      "published_at": "2026-12-26T01:21:13Z",
-      "body": "## Alpha Build `4846ac6`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`4846ac6`](https://github.com/Provenance-Emu/Provenance/commit/4846ac6231d0a204f0a15178b5ccaa995d6f6910) |\n| **Built** | 2026-12-26 01:19 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/51872186653) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\n4846ac623 cheats scripts updates\n```\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid developer account or want the extensions.\n\n> This release is automatically updated on every successful develop push.\n\n<details><summary><b>Embedded cores</b> (per-IPA sizes)</summary>\n\n\nCores found inside each built IPA, with their installed size. A core that failed to build usually still ships a framework, so a size far below its siblings is the signal to look for.\n\n## Provenance-iOS-NoExtensions.ipa\n\n| | |\n|---|---|\n| **App** | `Provenance-iO",
+      "published_at": "2026-12-26T08:48:30Z",
+      "body": "## Alpha Build `0044878`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`0044878`](https://github.com/Provenance-Emu/Provenance/commit/00448781d248dadba9ed52072a7c39c205b48fe5) |\n| **Built** | 2026-12-26 08:47 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/51909893190) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\n00448781d fix: keep selected RetroArch cores during archive filtering (#4172)\nd2c6d24d1 fix: restore PVUI’s exact content client pin for frozen archives (#4167)\nf4bdc9cdc build: pin SkinKit to the TV reflection rim fix (#4168)\n6f1b2a4f0 docs: correct patch engine updates after package extraction (#4169)\naa5729c8b update skin catalog\nf3ea6d74b make generate-all\n06b90c162 chore(changelog): absorb 2 pending fragment(s) (#4166)\n2b930248c build(make): sort help alphabetically, group generate/update targets\nb4d0e494f make update\n57b58ebe7 update changelog.md and contributors.md\nee10f3485 chore(changelog): absorb 1 pending fragment(s) (#4165)\n2e63fabde fix: recover missing RetroArch cores and reject partial archives (#4162)\n7299beed5 [Agent] feat(input): Wii Remote tilt sensitivity and invert (PVCoreSDK f72064c) (#4164)\n3d0ab57c0 [Agent] build(deps): update shared packages (#4163)\ne341ec2a7 chore(changelog): absorb 1 pending fragment(s) (#4161)\n5a0d8b5e0 update contributors\nb135980a8 fix: map physical keys directly and refresh bezels while paused (#4160)\n```\n\n### Merged PRs\n- #4160: fix: map physical keys directly and refresh bezels while paused\n- #4161: chore(changelog): absorb 1 pending fragment(s)\n- #4162: fix: recover missing RetroArch cores and reject partial archives\n- #4163: [Agent] build(deps): update shared packages\n- #4164: [Agent] feat(input): Wii Remote tilt sensitivity and invert (PVCoreSDK f72064c)\n- #4165: chore",
       "ipas": [
         {
           "name": "Provenance-iOS-NoExtensions.ipa",
-          "size": 827671747,
+          "size": 827730413,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "id": 943744494,
-          "created_at": "2026-12-26T01:19:55Z",
-          "updated_at": "2026-12-26T01:20:38Z",
-          "digest": "sha256:31568e58c6b0508a1bda788c2654a330d335fa30b1cf5f61470838b995df4e8f",
+          "id": 945404301,
+          "created_at": "2026-12-26T08:47:28Z",
+          "updated_at": "2026-12-26T08:48:10Z",
+          "digest": "sha256:b41c824c047c60c6a39861b71f1fc2a86ee853abfec25ca03922cfb7d1c4b4a6",
           "state": "uploaded"
         },
         {
           "name": "Provenance-iOS.ipa",
-          "size": 1239254182,
+          "size": 1239313194,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS.ipa",
-          "id": 943744497,
-          "created_at": "2026-12-26T01:19:55Z",
-          "updated_at": "2026-12-26T01:21:13Z",
-          "digest": "sha256:184d9e69a673afff07bbe51c4d6619aa2246ee2da1669305d095aab7eca4e14c",
+          "id": 945404302,
+          "created_at": "2026-12-26T08:47:28Z",
+          "updated_at": "2026-12-26T08:48:30Z",
+          "digest": "sha256:a2d9328ab4a6d8f141618a62c5a3985711e758430a13ec9f4c2cba4081b07c31",
           "state": "uploaded"
         },
         {
           "name": "Provenance-tvOS.ipa",
-          "size": 756273055,
+          "size": 756298267,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-tvOS.ipa",
-          "id": 943744489,
-          "created_at": "2026-12-26T01:19:55Z",
-          "updated_at": "2026-12-26T01:20:40Z",
-          "digest": "sha256:c669f392fb15705839bccf5b388006eb6c456fe2c854acfc5db6def722702397",
+          "id": 945404307,
+          "created_at": "2026-12-26T08:47:28Z",
+          "updated_at": "2026-12-26T08:48:01Z",
+          "digest": "sha256:1a1f47ba3b44f27a981e68e82884d521f3210baed36fee3be0392d5cc16ab501",
           "state": "uploaded"
         }
       ]
