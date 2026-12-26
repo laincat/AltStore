@@ -49254,6 +49254,27 @@
   ],
   "jevonlipsey/pico-ios": [
     {
+      "tag": "v2.1.0",
+      "name": "v2.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-26",
+      "published_at": "2026-12-26T21:03:00Z",
+      "body": "Rewind, a trackpad for mouse games, and settings per game.\n\n**New**\n- Rewind: hold << on the screen, L2 or Backspace, up to 30 seconds. The pause menu has a slider to pick the moment. Can be turned off\n- << and >> buttons under the game, or at the top corners sideways. They can be moved and resized, and touch controls can now be made smaller than before\n- Fast forward is smooth: hold >>, R2 or Tab\n- Trackpad for games that read the mouse: a cursor that moves like on a laptop, left and right click buttons, tap, two finger tap and tap and hold to drag. With a controller, the right stick moves the cursor and R1 and L1 click\n- 8 button styles\n- Move, resize or stretch the picture, under Settings, Picture and sound\n- Moved buttons and the picture are kept separately for portrait and landscape, and for small and large screens\n- Settings for one game only\n- Undo a load\n- Play time page\n- Home Screen widget with the last games. Needs the App Store version: sideloaded apps cannot share the games with it\n- Paste a list of links to add many games at once\n- Check games from the BBS for new versions\n- The header of the library stays on screen, with a button back to the top. Landscape on a phone shows five games in a row\n- New animations in the whole app. They follow Reduce Motion\n\n**Fixed**\n- Turning the device could make the game too large, and save moved buttons for the wrong orientation\n\n**Installing**\n- **App Store:** the [update](https://apps.apple.com/us/app/pocket8/id6758171942) shows up there once Apple has approved it. It also has everything from [2.0.1](https://github.com/jevonlipsey/pico-ios/releases/tag/v2.0.1).\n- **Sideloading:** open `pocket8.ipa` below with AltStore, SideStore or Sideloadly. It is not signed, those tools do that for you. Needs iOS 15 or later.\n- **Android:** this release is iOS only.\n",
+      "ipas": [
+        {
+          "name": "pocket8.ipa",
+          "size": 5043400,
+          "url": "https://github.com/jevonlipsey/pico-ios/releases/download/v2.1.0/pocket8.ipa",
+          "id": 948610213,
+          "created_at": "2026-12-26T21:02:58Z",
+          "updated_at": "2026-12-26T21:03:00Z",
+          "digest": "sha256:12f0823f6277038c0e7618a7aeb1f3a73cb234ac0321d560aaebee0d04310f2f",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v2.0.1",
       "name": "v2.0.1",
       "pre": false,
