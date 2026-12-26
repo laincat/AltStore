@@ -303,7 +303,7 @@
 
 `com.dtl21.Recon-Bolt` · [TMaume/Recon-Bolt-Revived](https://github.com/TMaume/Recon-Bolt-Revived)
 
-- 默认 `2.7`（构建 `270`） · iOS 16.0+ · [发行记录](https://github.com/TMaume/Recon-Bolt-Revived/releases/tag/v2.7)
+- 默认 `2.7.1`（构建 `271`） · iOS 16.0+ · [发行记录](https://github.com/TMaume/Recon-Bolt-Revived/releases/tag/v2.7.1)
 
 [回到本分类](#应用)
 

@@ -1139,7 +1139,7 @@
       "draft": false,
       "date": "2026-12-26",
       "published_at": "2026-12-26T12:26:21Z",
-      "body": "### 播放与控制\r\n- **音量增益最高 200%**：播放器新增软件音量放大支持，手势上滑突破 100% 时带有阻尼停顿与触觉反馈，音量指示条以高亮色区分增益区间；在移动端、桌面端及 TV 端播放器设置中同步加入实时音量调节，按下系统音量减键时自动平滑退出增益。\r\n- **播放器架构与稳定性优化**：解耦播放核心、控制浮层、弹幕、片头片尾跳过、一起看与画面增强模块，减少跨功能状态互相干扰；TV 端播放器默认采用沉浸式全屏并精简冗余控件重建。\r\n\r\n### 番剧详情与首页\r\n- **详情页动态氛围主题**：番剧详情页与换源面板支持根据封面或剧照自动提取配色，生成局部动态主题色，并延迟至页面入场后取色与缓存，兼顾沉浸感与流畅度。\r\n- **跨端详情页统一重构**：统一移动端、桌面端与 TV 端的详情页信息结构，补全分集剧照预览、列表/网格视图切换、正序/倒序排序、单集观看进度展示，以及角色与制作人员详情弹窗；桌面宽屏端采用三栏布局，将海报、资料与分集固定在两侧，中间专注浏览评论、角色、制作人员与相关推荐。\r\n- **首页布局与自定义选项**：优化宽屏与横屏下的首页轮播横幅比例，避免遮挡下方内容；修复排行榜卡片在部分中文字体下可能出现的标题截断或溢出问题；移动端应用设置新增「显示里世界按钮」开关（默认关闭）。\r\n\r\n### 性能、网络与平台兼容\r\n- **启动速度与转场流畅度提升**：并行化应用冷启动流程、延迟加载非首屏缓存、自定义大字体改为后台线程读取与校验，并按当前亮暗模式按需构建主题；首页启动时跳过未过期的缓存板块重复刷新；移动端详情页改用轻量裁剪展开过渡，移除全屏截图缩放以降低转场掉帧。\r\n- **iOS 局域网权限适配**：补全 iOS 局域网权限声明与首次触发后自动重试机制，修复首次使用 DLNA 投屏或扫码登录 TV 端时因系统权限弹窗导致连接失败的问题。\r\n- **Android 网络安全增强**：默认禁止 Android 网络安全配置中的明文 HTTP 流量，提升整体通信安全性。\r\n\r\n**Full Changelog**: https://github.com/AniBakaBaka/AniBaka/compare/5.3.0+261211...5.3.1+261226",
+      "body": "- 新增最高 200% 软件音量增益，音量条高亮区分增益区间；移动端、桌面端和 TV 端播放器设置同步提供实时音量调节，按下系统音量减键时自动退出增益。\r\n- 修复 iOS 首次使用 DLNA 投屏或扫码登录 TV 端时因本地网络权限弹窗导致连接失败的问题。\r\n- 统一手机、桌面与 TV 端番剧详情页。新增「制作人员」列表、详情页内选集（支持剧照网格/列表切换、正倒序排序与单集进度）、随封面/剧照变化的动态氛围主题色，以及桌面宽屏三栏布局。\r\n- 详情页播放按钮同步显示当前集观看进度与时间；桌面宽屏和 TV 端的追番弹窗改为居中对话框；角色、制作人员、评价和相关动画加载失败时均可直接重试。\r\n- 优化宽屏和横屏下的首页轮播尺寸，避免遮挡下方内容。修复排行榜卡片在部分中文字体下标题溢出的问题。\r\n- 移动端应用设置新增「显示里世界按钮」开关，默认关闭。\r\n- 首页改为全屏剧照背景与顶部信息展台，移动焦点时实时切换当前番剧的背景与简介。\r\n- 详情页补齐首屏以下的分集横排、角色、制作人员、评价与相关推荐分区，支持在弹窗中查看完整资料，并适配系统「减少动画」设置。\r\n- 重做详情页与播放页共用的换源面板。移动端改为按结果数量自适应收起的底部抽屉，桌面与 TV 端采用宽屏分栏布局；展示当前集标题、来源筛选、搜索别名与合并线路，并延续详情页动态主题色。\r\n- 优化多源并发请求调度\r\n- 优化冷启动与界面性能\r\n- 优化移动端详情页转场，改为轻量裁剪展开过渡，移除全屏截图缩放以减少掉帧。\r\n**Full Changelog**: https://github.com/AniBakaBaka/AniBaka/compare/5.3.0+261211...5.3.1+261226",
       "ipas": [
         {
           "name": "baka-5.3.1+261226-ios-unsigned.ipa",
@@ -44352,6 +44352,16 @@
       ]
     },
     {
+      "tag": "android-tv-v0.7.37",
+      "name": "Marco Movie Android TV 0.7.37",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-26",
+      "published_at": "2026-12-26T14:20:44Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-26T14:03:46Z -->\n\n# Marco Movie Android TV 0.7.37\n\n发布日期：2026-12-23 · 版本代码 `149` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **全面修复跨源网盘（夸克 / UC / 百度等）MKV 在 Exo (Media3) 内核无法起播、无声或卡顿的问题**：\n  - 修复 Media3 `MediaCodecAudioRenderer` 在未开启 HDMI 源码直通时擅自抢占 AC-3 / E-AC-3 / Atmos / DTS / DTS-HD / TrueHD 源码直通导致音频起播报错（`5001`）或时钟卡死（`1003`）的问题；默认将明文多声道影院音轨路由至内置 FFmpeg 软件解码 PCM，保持视频 100% 硬件解码并兼容老款电视与机顶盒（含 Rockchip / Realtek / HiSilicon / Allwinner 音频解码器过滤）；在「设置 · 播放」与远程控制台开放「HDMI 音频源码直通（Exo / MPV）」开关供功放/回音壁用户按需开启。\n  - 修复音频解码失败或起播卡死在显式「硬解」模式下无法单次降级至「硬解视频 + FFmpeg 音频」的问题（含杜比视界 P5 渲染路径），并优先于网络重连立即触发，避免历史续播时无效等待。\n  - 对全网盘域名、重定向 CDN、网盘线路名与本机回环代理（含 `/kcache/`、`/proxy` 及 `127.0.0.1` 本地代理）关闭 2–4 MiB 大块预读卡顿与重型 UHD 5 秒复播门槛，同时拉齐 Exo 与 IJK 的 HTTP 超时（20s 连接 / 45s 读取）、TS/MKV 解析与 M3U8 误判直链回退策略，并将 `QuarkRangeReadAhead` 2 路并发预读扩展至夸克 / UC 全系本地代理路由。\n- **全面修复跨源网盘 MKV 在 MPV 内核无法播放、频繁卡顿与误判降级的问题**：\n  - 修复 MPV 访问本地回环代理 `/proxy` 时直传 `Origin`/`Host` 触发 `LocalProxy` HTTP `403` 拒接的问题（统一改写为 `X-Movie-Origin`/`X-Movie-Host`、剥离冲突头并过滤换行符、补齐夸克/UC/百度默认 UA），以及 `PlaybackController` 接入 `/kcache/`、`/hls` 后残留上游请求头的问题。\n  - 为 MPV 开启 FFmpeg 流媒体断线与 `429/5xx` 自动重连（`reconnect_on_http_error`、`reconnect_delay_total_max=15`）、将网络超时提升至 40s、点播缓冲垫提升至 3s；网络缓冲（`paused-for-cache`）期间不再误将健康的 `hevc`/`h264` 拉黑降级至 CPU `mediacodec-copy`，并随本版一次性自动清理旧版误拉黑记录以恢复零拷贝硬解流畅度。\n  - 区分 MPV `keep-open=no` 正常播完与中途异常断流：正常片尾稳妥触发自动连播下一集，中途断流主动触发断点续播重连。\n- **加固本地代理 `LocalProxy` 与磁盘缓存 `MediaDiskCache` 的全源网盘分片传输**：\n  - 统一 `LocalProxy` 请求头键小写规范（兼容复制 `params` 到区分大小写 `HashMap` 的第三方爬虫）、钳制爬虫在 `206` 分片响应中误填整文件 `Content-Length` 引发的截断异常、阻止分片续传中将未切片 `200 OK` 从第 0 字节错误拼接到文件中段，并为 MPV 非分块客户端补齐 3 次退避重试与夸克/UC 小分片 2 路并发预读（支持 `RequestScope` 秒级取消）。\n  - 扩展 `MediaDiskCache` 多路并发预读至夸克（6 路）/ UC（3 路）/ 百度（2 路），遇到源站宽 `206` 响应不再卡死在单路冷连接，遇到 `403/412` 快速退避并在整个播放会话内持久化串行回退，遇到中途瞬时 `503` 自动重试",
+      "ipas": []
+    },
+    {
       "tag": "android-tv-v0.7.36",
       "name": "Marco Movie Android TV 0.7.36",
       "pre": false,
@@ -45817,19 +45827,40 @@
       "published_at": "2026-11-30T08:59:21Z",
       "body": "# Marco Movie Android 手机 / 平板 0.7.10\n\n适用于 Android 6 及以上的手机和平板，版本代码为 110。已安装 0.7.9 的用户可直接覆盖升级。\n\n- 在「设置 → TMDB 个人 API」可填写、更换或移除自己的 API Key 或 API Read Access Token，用于获取影片资料。密钥保存在本机。\n- 在「设置 → 外观与导航 → 隐藏 Dock 入口」可从「发现、直播、我的、设置」中隐藏一项。默认全部显示，搜索始终保留。\n- 隐藏一项后，横向 Dock 可选「3+1 分离搜索」或「四栏一体（含搜索）」。隐藏「设置」后，点「我的」右上角的设置图标即可恢复。\n",
       "ipas": []
-    },
-    {
-      "tag": "android-tv-v0.6.9",
-      "name": "Marco Movie Android 电视 / 盒子 0.6.9",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-29",
-      "published_at": "2026-11-29T08:50:12Z",
-      "body": "# Marco Movie Android 电视 / 盒子 0.6.9\r\n\r\n发布版本：0.6.9（版本代码 106）。此更新仅适用于 Android 电视 / 盒子版。\r\n\r\n- 修复不同订阅使用同一家网盘的不同账号时，自动同步可能覆盖原有登录的问题。启动、切换订阅和扫码登录不再自动把一个账号同步到所有片源。\r\n- 「同步到全部源」仍可手动使用，操作前会提示可能覆盖原有登录，默认焦点为「取消」。\r\n- 已被旧版覆盖的登录不会自动恢复，需要在受影响的订阅中重新登录。\r\n\n## 校验\n\n正式电视 APK：\n\n- 大小：56968842 bytes\n- SHA-256：51f922b5ee8b08f85e22a998e72a9cd4f4b3e1f2ffe1a2cbd720804ad1a728ea\n- 构建提交：51f25e765d203a93c8237c03d84786a2bbba7e11\n- 已通过两个模拟账号的隔离回归、101 项更新/显示和版本隔离检查、Android 6 回调字节码检查、正式原签名与 APK 对齐检查。未在用户电视上验证实际升级。\n\r\n",
-      "ipas": []
     }
   ],
   "TMaume/Recon-Bolt-Revived": [
+    {
+      "tag": "v2.7.1",
+      "name": "Recon Bolt Revived v2.7.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-26",
+      "published_at": "2026-12-26T15:01:03Z",
+      "body": "> [!WARNING]\n> **Choose the right `.ipa` for your Apple ID / sideloading setup:**\n> - **`Recon_Bolt-v2.7.1-Widgets.ipa`** *(uses 2 App IDs · 25.2 MiB)* — Includes the main app + Home & Lock Screen Widgets extension. Works with paid Apple Developer accounts, TrollStore, and **AltStore / SideStore / iloader** on free Apple IDs (`ALTAppGroups` remapping supported) if you have 2 App IDs available. **Sideloadly cannot remap `ALTAppGroups` on free Apple IDs, so widgets will not work with Sideloadly.**\n> - **`Recon_Bolt-v2.7.1-NoWidgets.ipa`** *(uses 1 App ID · 21.2 MiB)* — Main app only without the Widgets extension. Recommended for **Sideloadly** on free Apple IDs or if you want to save App IDs within the 10-App-ID weekly limit.\n\nMajor performance, UI Overhaul, and reliability update introducing **faster cold starts** with tailored screen skeletons, opt-in **Auto Scout** for Live Matches, multi-account **Name History**, **App Icon Studio V2**, a **Top-3 Radiant podium** with auto-paged Leaderboard, and **zero-lag Stats scrolling**.\n\n### Highlights\n\n* **Faster Cold Start, Loading Times & API Optimizations:**\n  * Scoped cold-start hydration to the active tab, added an idle preload cache, switched asset persistence to binary plist, and added tailored screen skeletons with smooth crossfade transitions.\n  * Bisected `SUBJECT_FETCH_ERROR` batches with unfetchable caching, moved Name History search off the main thread, and split Loadout/Inventory caches.\n* **Auto Scout & Multi-Account Name History:**\n  * Added opt-in **Auto Scout** for Live Matches (toggleable in **Settings**) with per-match session caching.\n  * Expanded **Name History** to track friends and party members across all connected accounts.\n* **Zero-Lag Stats & Leaderboard Podium:**\n  * Eliminated scroll lag across **Leaderboard**, **K/D Ratio**, **Win Rate**, **Playtime**, **Hit Distribution**, **Ranked Analysis**, **Economy**, and **Heatmaps** using flattened grouped rows.\n  * Added a **Top-3 Radiant podium** to *",
+      "ipas": [
+        {
+          "name": "Recon_Bolt-v2.7.1-NoWidgets.ipa",
+          "size": 22250541,
+          "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.7.1/Recon_Bolt-v2.7.1-NoWidgets.ipa",
+          "id": 947030404,
+          "created_at": "2026-12-26T15:00:47Z",
+          "updated_at": "2026-12-26T15:00:53Z",
+          "digest": "sha256:aabe52633693253a8568cd79374c41e9f857dadbc8f557b132c3b5b52c5493be",
+          "state": "uploaded"
+        },
+        {
+          "name": "Recon_Bolt-v2.7.1-Widgets.ipa",
+          "size": 26433572,
+          "url": "https://github.com/TMaume/Recon-Bolt-Revived/releases/download/v2.7.1/Recon_Bolt-v2.7.1-Widgets.ipa",
+          "id": 947030405,
+          "created_at": "2026-12-26T15:00:47Z",
+          "updated_at": "2026-12-26T15:01:03Z",
+          "digest": "sha256:acfddb9436420ea36f5722fcb8a2d3289036014ea6691ee2bba111931f964d8c",
+          "state": "uploaded"
+        }
+      ]
+    },
     {
       "tag": "v2.7",
       "name": "Recon Bolt Revived v2.7",
