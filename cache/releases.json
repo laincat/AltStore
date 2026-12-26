@@ -63441,6 +63441,27 @@
   ],
   "guohuiyuan/go-music-dl": [
     {
+      "tag": "v1.1.13",
+      "name": "v1.1.13",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-26",
+      "published_at": "2026-12-26T05:01:18Z",
+      "body": "## Changelog\n* 369ea801b59fc86f5b6e7e0cdd569498b113b6a4 chore: update application version to 1.1.13\n* 690d6ca3691daa4b68c511cf30f5f439a7b92267 feat(desktop): show synced lyrics when the Windows player is minimized or in the tray\n* d1de2107d586ead54756789dc2c50f0b82fb63e9 fix(core): ignore removed tasks in Retry/Cancel and trim WebDAV sync warning separator (#323)\n* ad4383adb4e30f51dc921e72cd565c8914e64691 fix(core): skip removed downloads and WebDAV retries when claiming tasks\n* de9e8573113fad70eca07addee1e65604e09f51b fix(lyrics): export Enhanced LRC and read word timing in playback and video\n* 1a34de70565e329035383fe42afbcfc1eb411523 fix(search): bound provider waits and preserve partial results in web and CLI searches\n* 9c5227fa5a087599c1537749cbfbcddb96ced023 fix(web): avoid probing audio providers on saves with unchanged cookies (#322)\n* 7eb3d3c0a206e8321ddb628c707d30156a34dd9b fix(web): load settings before quality probes and refresh after partial cookie saves\n* 3d48d39948a26391840a5fab31032ffca0474902 fix(web): refresh playlist counts and clarify platform, download and login controls\n* 0ceb17c3833d027664973e4742a96853aba2b8c4 fix(web): show source-dependent artist separators when the setting is empty (#321)\n\n",
+      "ipas": [
+        {
+          "name": "music-dl-ios-unsigned.ipa",
+          "size": 15699121,
+          "url": "https://github.com/guohuiyuan/go-music-dl/releases/download/v1.1.13/music-dl-ios-unsigned.ipa",
+          "id": 944556568,
+          "created_at": "2026-12-26T05:02:55Z",
+          "updated_at": "2026-12-26T05:03:11Z",
+          "digest": "sha256:e340c029d9fd69bce182696baaf47474a3f273e724b82fa967b3c5e8fe1b7119",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.1.12",
       "name": "v1.1.12",
       "pre": false,

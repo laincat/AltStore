@@ -49,7 +49,7 @@
 
 `com.guohuiyuan.musicdl` · [guohuiyuan/go-music-dl](https://github.com/guohuiyuan/go-music-dl)
 
-- 默认 `1.1.12`（构建 `514`） · iOS 13.0+ · [发行记录](https://github.com/guohuiyuan/go-music-dl/releases/tag/v1.1.12)
+- 默认 `1.1.13`（构建 `524`） · iOS 13.0+ · [发行记录](https://github.com/guohuiyuan/go-music-dl/releases/tag/v1.1.13)
 
 [回到本分类](#应用)
 
