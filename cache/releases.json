@@ -42053,6 +42053,27 @@
   ],
   "NearFrame/OpenParsec": [
     {
+      "tag": "2.1.0",
+      "name": "v2.1.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-26",
+      "published_at": "2026-12-26T23:17:12Z",
+      "body": "knock knock\r\nwho's there?\r\n1k stars\r\n1k stars who?\r\n1k stars who's counting, **WE'RE ALMOST THERE**!!!\r\n\r\n## Welcome to OpenParsec v2.1.0!\r\n\r\nThis is everything that's been on the nightly since 2.0.0 in november.\r\n\r\nWe now have background audio, clipboard sync, controller sticks on Windows hosts, partial iPhone Duo support, and a lot of cursor, keyboard and connection fixes.\r\n\r\n---\r\n\r\nBefore you update:\r\n- iOS 15 or later is now required as our build environment runs on Xcode 27.3 to support iPhone Duo. if you're on iOS 14, stay on [2.0.0](https://github.com/NearFrame/OpenParsec/releases/tag/2.0.0)\r\n- controllers send their input a new way. if yours stops working, try settings > controller > Legacy Gamepad Input and tell us in #136\r\n- known issue same as 2.0.0, if the app freezes on Reconnecting, force quit and open it again\r\n\r\nstreaming\r\n- background audio setting, off by default, only the video pauses (#173)\r\n- picture setting: fit, fill or stretch (#174)\r\n- frame rate setting goes to the host too, 60 unless you change it (#158)\r\n- falls back to OpenGL when Metal can't draw the stream (#175)\r\n- Metal renderer rework (#155, #157)\r\n- picture refits when the window is resized while zoomed in, thanks @alessandrococciolo (#153)\r\n\r\ninput\r\n- controller sticks work on Windows hosts, thanks @k4lii (#171)\r\n- sync clipboard text with the host, off by default, thanks @alantangok (#135)\r\n- taps no longer get lost on Windows hosts (#154)\r\n- cursor catches up when a mouse on the host moves it, thanks @thtltntdmrhttn (#142)\r\n- cursor snaps to the screen edge for hot corners and window snapping, and clicks at the very edge go through (#174, #179)\r\n- tap to drag setting, and cursor momentum can be turned off, thanks @koboshchan (#152)\r\n- hardware keyboard settings: Windows Korean, and caps lock as esc / fn, thanks @zeberity123 (#102, #162)\r\n- keyboard closes when the stream drops or reconnects (#178)\r\n- ctrl, alt and shift on the key bar let go when the keyboard closes (#164)\r\n\r\nap",
+      "ipas": [
+        {
+          "name": "OpenParsec.ipa",
+          "size": 2015703,
+          "url": "https://github.com/NearFrame/OpenParsec/releases/download/2.1.0/OpenParsec.ipa",
+          "id": 949144214,
+          "created_at": "2026-12-26T23:16:21Z",
+          "updated_at": "2026-12-26T23:16:24Z",
+          "digest": "sha256:d8a123c8a4592e2023e30b464bad6abb46f3d6de4717c9b2d4c17550a1df9f05",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "nightly",
       "name": "Nightly Release @ 20261226",
       "pre": true,
