@@ -19572,6 +19572,27 @@
   ],
   "kuscholar/iDeck": [
     {
+      "tag": "v0.1.3-alpha.7",
+      "name": "iDeck v0.1.3-alpha.7 — Build 791 · Returning to Steam after a game",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-26",
+      "published_at": "2026-12-26T05:26:54Z",
+      "body": "[Build 791 IPA](https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.7/iDeck-0.1.3-alpha.7-build791.ipa) · [Installation](https://github.com/kuscholar/iDeck/blob/v0.1.3-alpha.7/docs/INSTALL_IPA.md) · [Device validation](https://github.com/kuscholar/iDeck/blob/v0.1.3-alpha.7/docs/release/ALPHA7_VALIDATION.md) · [中文](https://github.com/kuscholar/iDeck/blob/v0.1.3-alpha.7/docs/release/RELEASE_NOTES_ALPHA7.md#中文)\n\nCrab Game reached its 3D menu and returned to Steam automatically five\ntimes in one session. Steam showed Play and completed cloud sync after\neach exit. A separate launch failed before login. The test used a separate app identity. The public IPA retains the\nAlpha 6 identifiers and requires your own development signature.\n\n## English\n\n- Built-in JIT now looks up the local pairing service while iDeck is open.\n  If discovery fails, the error identifies the pairing or network step.\n- Steam Big Picture has more room for browser tables when opening Library.\n  The translation cache has less address space available, down from 7 GiB\n  to 5.5 GiB. Large games may reach this limit sooner.\n- The Steam64 runtime tracks game threads and reuses selected reservations\n  after a verified clean exit. Crab Game also uses\n  part of its existing stack reservation for thread support stacks to\n  reduce launch failures when free memory is fragmented.\n- The JIT pool tracks more freed blocks. This reduces failed graphics\n  starts when repeated launches fill the tracking table. With image\n  overflow enabled, iDeck also leaves more space for DLLs when allocating\n  large code buffers. Smaller buffers can increase recompilation.\n- Crab Game defaults to one Unity job worker to reduce startup contention.\n  Explicit worker settings take precedence. This may affect performance.\n- Clearing a thread-local slot in a game no longer clears the same slot\n  in Steam or another Windows process.\n- The ARM64EC D3D11 upload path retries a failed staging allocation once.\n  An incomplete copy n",
+      "ipas": [
+        {
+          "name": "iDeck-0.1.3-alpha.7-build791.ipa",
+          "size": 173287432,
+          "url": "https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.7/iDeck-0.1.3-alpha.7-build791.ipa",
+          "id": 944642831,
+          "created_at": "2026-12-26T05:26:17Z",
+          "updated_at": "2026-12-26T05:26:37Z",
+          "digest": "sha256:d64c9e8f1f9c3b81b4553d6ec75284d69a094640911ab1e05e6f0dfc2e98159c",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.1.3-alpha.6",
       "name": "iDeck v0.1.3-alpha.6 — Build 145 · Steam64 setup, one step at a time",
       "pre": true,
@@ -44228,6 +44249,16 @@
       ]
     },
     {
+      "tag": "android-tv-v0.7.35",
+      "name": "Marco Movie Android TV 0.7.35",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-26",
+      "published_at": "2026-12-26T05:21:13Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-26T04:43:08Z -->\n\n# Marco Movie Android TV 0.7.35\n\n发布日期：2026-12-23 · 版本代码 `147` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **新增飞牛影视（fnOS / `trim.media`）原生媒体库接入与「NAS / Marco」双击菜单键快捷切换**：\n  - 原生对接飞牛影视 `/v/api/v1/*` 接口与 `Authx` 签名鉴权，支持局域网/域名直连（默认端口 `5666`）与 FN ID 远程中继登录，零配置同步海报墙、媒体库分类、继续观看、我的收藏、站内搜索、多季剧集切换与外挂字幕。\n  - 支持直连 Range 播放与 STRM 外链播放，实时向飞牛影视回传播放进度（`/v/api/v1/play/record`）及 90% 完播自动标记已看（`/v/api/v1/item/watched`），跨设备无缝续播。\n  - 新增首页全局双击菜单键（`MENU`）呼出「资源库选择」弹窗，可在任意焦点位置一键切换 **NAS 媒体库（飞牛影视 / Emby）** 与 **Marco 在线资源库**，并支持在 NAS 首页快速添加或切换服务器。\n- **修复盘搜测试通过但搜索结果不显示的问题，并为详情页全源搜索新增「订阅源 / 盘搜」切换**：\n  - 修复 `pansou::<8位十六进制>` 与 `panapi::<8位十六进制>` 托管站点键被多源仓库误判为禁用订阅站点键导致盘搜搜索卡在 `0/1` 的根因。\n  - 详情页全源搜索弹窗顶栏新增「订阅源」与「盘搜」切换按钮及「盘搜配置」快捷入口，切换至盘搜模式时自动启用宽松片名匹配，独立展示网盘搜索结果。\n- **修复 ExoPlayer 硬解播放蓝光 ISO 原盘无声、无字幕、音轨字幕不可选及部分原盘黑屏无画面的问题**：\n  - 为 192 字节 BDAV `.m2ts` 解复用器新增完整蓝光 HDMV 流解析：支持 `0x80` HDMV LPCM（16/20/24-bit 1~8 声道自动重映射为 16-bit PCM）、`0x83` Dolby TrueHD + 内嵌 AC-3 核心分离解码、`0x84` 蓝光 E-AC-3、`0x85`/`0x86` DTS-HD HRA/MA、`0x90` HDMV PGS 图形字幕完整显示集拼装与渲染，并抑制 UHD 杜比视界增强层 PID `0x1015` 避免干扰主轨。\n  - 扩展 `.mpls` 播放列表 `STN_table` 解析，自动提取各音轨与字幕 PID 的 ISO-639-2 语种标签并补齐到选轨菜单，同时识别主视频 `0xEA` VC-1 编码并在 ExoPlayer 无法硬解时自动平滑切至 MPV 播放。\n- **修复关闭详情页海报背景后页面中部出现大段空档的问题**：\n  - 关闭「详情页海报背景」设置后自动收紧顶部安全留白并隐藏多余的下拉提示条，剧集列表与信息区衔接紧凑自然。\n",
+      "ipas": []
+    },
+    {
       "tag": "windows-v0.7.11",
       "name": "Marco Movie Windows x64 0.7.11",
       "pre": false,
@@ -45692,16 +45723,6 @@
       "date": "2026-11-29",
       "published_at": "2026-11-29T00:43:42Z",
       "body": "# Marco Movie Android 手机 / 平板 0.7.8\n\n发布日期：2026-11-29。应用版本 `0.7.8`（版本代码 `108`）；最低 Android 6 / API 23（双架构 `armeabi-v7a` + 16 KB 页面对齐 `arm64-v8a`）。\n\n## 本次更新\n\n- **修复 Android 16（384 MB 堆上限机型）多源/多仓并发下的底层 `SIGABRT` 闪退与 Tombstone 诊断截断**：\n  - `NativePythonEngine` 与 `android_runner.py` 改为共享 4 线程有界工作池（2 MB 栈守护线程）与按操作分级的执行超时（12s / 15s / 30s），统一配置 `socket.setdefaulttimeout(12.0)`、`requests.Session.request` 默认超时 `(8.0, 12.0)` 与线程局部连接池复用（避免频繁重建 OpenSSL `X509_STORE`），并实现 `_SPIDERS` 24 实例 LRU 回收；\n  - `python_bridge.c` 与 `quickjs_deadline.c` 移除多线程初始化期 `setenv()` 竞争（改由 Python `configure_runtime` 注入路径），补齐全部 JNI `ExceptionCheck` / `ExceptionClear` 与 4 MB / 8 MB 传输上限守卫；\n  - `NativePythonEngine` 将解压后的 `lib-dynload/*.so` 硬化为只读（兼容 Android 16 W^X 动态加载与符号回溯），并在 `build_android_mobile.py` 剔除冗余 `lib*_chaquopy.so` 桩库以免干扰第三方 JAR 插件；\n  - `SourceController` 新增跨仓异构外置 `spider.jar` 原生库隔离与访问序 LRU 引擎缓存淘汰（结合 `MobileSearchPage` 低内存钩子与 384 MB 堆并发上限收敛），防止多仓全搜期间 Native 内存膨胀；\n  - `CrashReportStore` 新增零依赖 Android 12–16 AOSP `tombstone.proto` 解析器与规范化崩溃帧指纹，优先输出 `Signal`、完整脱敏 `AbortMessage`、`Cause` 与按 `crashingTid` 定位的崩溃线程栈，避免同类信号碰撞为同一指纹。\n- **播放页字幕调整与弹幕设置全面重构**：\n  - `PlaybackControls` 与 `MobileBottomSheet` 将字幕控制台重构为紧凑居中卡片，限制安全高度与卡片宽度防止超出屏幕边界；\n  - `MobilePlayerOverlay` 与 `Prefs` 放宽四角 HUD 信息浮窗偏移范围，支持实机全屏拖拽并贴合屏幕顶部/边缘至 `(0, 0)`；\n  - `DanmuSettingsPanel`、`DanmuSegmentCache` 与 `DanmakuView` 固定弹幕弹窗顶部标题栏防止滚动内容遮挡，并将行数（`1–14`）、字体大小（`10sp–30sp`）、移动速度（`0.50x–2.00x`）与不透明度（`0%–100%`）改为线性无极滑轨调节。\n- **搜索页多仓同步搜索与左右双栏网格**：\n  - `MobileSearchPage` 与 `Cms` 支持在搜索界面勾选多个子仓库同步搜索以及一键全搜，并默认开启左侧线路筛选栏 + 右侧 `2–4` 列自适应海报网格（`DEFAULT_SEARCH_SIDEBAR = true`）。\n- **首页、多仓小卡片、片源气泡菜单与二级设置收纳**：\n  - `MobileHomePage` 约束顶栏超长站源名称最大宽度并省略号截断，防止超出屏幕右侧边界；\n  - `MobileHomeSections` 将首页专题显示开关升级为胶囊风格并支持长按拖拽排序；\n  - `SourcePicker` 将多仓订阅管理改造为双列紧凑小卡片视图；点击片源线路 `...` 改为就地弹出轻量锚定气泡，保持母弹窗驻留且父子返回层级清晰一对一，全面清理手机端旧液态玻璃弹窗回退残留；\n  - `MobileSettingsScreen` 对二级设置页面重新分组归纳，将低频进阶明细收纳进可折叠分组同时保留全部设置检索入口。\n\n## 安装与校验\n\n- **正式包名**：`com.pilipala.marcomovie`（Mobile edition，`minSdk 23` / `targetS",
-      "ipas": []
-    },
-    {
-      "tag": "windows-v0.7.5",
-      "name": "Marco Movie Windows x64 0.7.5",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-28",
-      "published_at": "2026-11-28T02:35:53Z",
-      "body": "# Marco Movie Windows x64 0.7.5\n\n发布日期：2026-11-28。应用版本 `0.7.5`（构建号 `82`）；支持 Windows 10 / 11（x64 安装版与绿色便携版）。\n\n## 核心更新\n\n- **桌面端 WebDAV 局域网扫码直绑**：Windows 端「云同步」支持生成带 `marco-bind-box-v1`（HMAC-SHA256 CTR + Encrypt-then-MAC）加密通道的局域网绑定二维码；Android / 鸿蒙移动端扫码即可将 WebDAV 服务器与加密凭据一键推送至桌面端，免除手工在电脑输入或反复复制配置。\n- **Emby / Jellyfin HTTP 8096 与 4K DirectPlay 连接修复**：连接面板默认采用 `HTTP + 8096` 并支持 HTTPS 切换与选填端口/路径/名称，兼容裸域名与 `/web/` 完整网址粘贴；登录自动回退 `/emby` 与根路径 `/`、补齐标准 `X-Emby-Authorization` 头与 TLS 握手无凭据明确诊断；`PlaybackInfo` 放行 4K HEVC / AV1 与多音轨 DirectPlay。\n\n## 构建与验证说明\n\n- **精确构建提交**：`a9d5c8cb2bc5c083dc82639c3cbf7026c01882db`\n- **商业代码签名说明**：Windows 安装包与可执行文件暂未购买商业 EV 代码签名，若系统 SmartScreen 提示请核对 `.sha256` 校验和并与官方 GitHub Release 资产对照。\n\n## 包信息与校验\n\n- **安装版（Inno Setup）**：`MarcoMovie-0.7.5-windows-x64-setup.exe`（`72515651` B，兼容别名 `MarcoMovie-0.7.5-windows-setup.exe`），SHA-256：`afbafe63d229ff449a380feca4545fe56c8177526488c52a5cf471862f2fe189`\n- **便携版（Portable ZIP）**：`MarcoMovie-0.7.5-windows-x64-portable.zip`（`103938323` B，兼容别名 `MarcoMovie-0.7.5-windows-x64.zip`），SHA-256：`c757ce175441300cea7997986031c233254b136b02e90e2758f595813c7e5f24`\n- **对应源码包**：`MarcoMovie-windows-v0.7.5-source.zip`（`23432930` B），SHA-256：`0ba85fc57fb21012705b04d2b6e153b4e7f7d58090617b3ecbc51d96535440e0`\n",
       "ipas": []
     }
   ],
