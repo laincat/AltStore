@@ -24459,6 +24459,27 @@
   ],
   "willfaust/Madeira": [
     {
+      "tag": "v0.3.13",
+      "name": "Madeira 0.3.13",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-26",
+      "published_at": "2026-12-26T06:40:43Z",
+      "body": "**New since 0.3.6** (0.3.7 to 0.3.12 were test builds: everything in them is here)\n\n**The app**\n- A new look for the Library and the game page, with wide art and the game's own pictures. Settings > Appearance > New Library look turns it off\n- A controller now works on the starting screen and in the in-game menu\n- Mods: picking a file once is enough\n- JIT setup explains the free WireGuard app when LocalDevVPN is not installed, because LocalDevVPN left the App Store. It needs SideStore 0.7.0 or newer and Wi-Fi. If you already have LocalDevVPN, keep it: nothing changes for you\n- Touch: with Pointer mode on Relative, the game's own cursor is drawn while you move it with a finger, and a tap clicks there\n- A game keeps running when the launcher that started it closes by itself\n- When Steam refuses to start a game, Madeira says why in words instead of a number\n- \"Fix this game automatically\" can use settings that already worked for the same game on the same model of iPhone or iPad\n- The Christmas and New Year look is gone. The small firework spinner stays\n- The \"Does it run?\" list has results up to December 25\n\n**Speed and memory**\n- DirectX 9, 10 and 11 games have less to do for every drawn object. This can use up to 48 MB more memory. To turn it off for a game, put `env.MADEIRA_DXMT_DYN_FAST = 0` in its settings\n- Calls from 64-bit games into Windows' own files are found faster\n- Counter-Strike 2, Deadlock and Heavy Rain's demo keep drawing while new shaders are made, so they should stutter less\n- iPhones and iPads with 4 GB of memory take less memory for translated code after a game closed early\n\n**Games**\n- New or updated settings and fixes for Resident Evil Requiem, Roblox Studio, Overwatch, Black Ops III, BeamNG.drive, Elden Ring, Sekiro, Slay the Spire 2, Fallout 76, Crusader Kings III, inZOI, MechWarrior 5: Clans, LIMBO, Splinter Cell: Chaos Theory, Need for Speed: Underground 2, Schedule I, Supermarket Together, FNaF Remake Maps, Asphalt Legends and more. Many com\n- Game logs are sent to the Madeira team after each run. To stop that: Settings > Logs > Send crash reports.",
+      "ipas": [
+        {
+          "name": "Madeira-0.3.13.ipa",
+          "size": 435385145,
+          "url": "https://github.com/willfaust/Madeira/releases/download/v0.3.13/Madeira-0.3.13.ipa",
+          "id": 944732308,
+          "created_at": "2026-12-26T05:49:45Z",
+          "updated_at": "2026-12-26T05:52:18Z",
+          "digest": "sha256:12ccaf8d9d4275715d2db4d4fe18062bf63b848885681779ef5012831a9ffb9f",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.3.6",
       "name": "Madeira 0.3.6",
       "pre": false,
@@ -66646,6 +66667,16 @@
     }
   ],
   "jhaizhou-ops/S2Arm": [
+    {
+      "tag": "impactor-v2.7.3-s2a11",
+      "name": "Impactor / plumesign v2.7.3-s2a11（S2Arm 打包用修改版）",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-26",
+      "published_at": "2026-12-26T05:53:16Z",
+      "body": "S2Arm 启动器随包使用的 **Impactor / plumesign 修改版**，不是 S2Arm 本身的发布版本。\n\n- 上游：[claration/impactor v2.7.3](https://github.com/claration/impactor/tree/v2.7.3)（MIT 许可，作者 Samara M / claration）\n- 修改：十四个补丁（原文附在本页）。0001～0009 同 s2a9；本版相对 s2a9 新编入：\n  - `0010-anisette-fallback-on-server-down.patch`：默认 anisette 服务器整个连不上时，本次登录改试备用服务器（不记住）。\n  - `0010-anisette-local-provider-err-log.patch`：本机 anisette provider 失败时写日志再回落远端，不再静默吞错。\n  - `0012-anisette-fallback-dead-source.patch`：备用服务器只有在它上面登录成功才记住，避免账号被永久钉在一个登不上的源。\n  - `0013-29004-reset-state-and-reprovision.patch`：登录被 Apple 以 SRP -29004「possible environment mismatch」拒、且当前服务器有开通状态时，删掉该服务器的开通状态、重新开通、在同一服务器上重试一次（最多两次）。\n  - `0014-anisette-state-per-source-identity.patch`：开通状态文件名加入 anisette 服务器自报身份的指纹。服务器换了后端机器时自动重新开通，不再复用在旧后端上开通的状态（SRP -29004 的根因）。\n- 本版 Windows（plumesign、Impactor）与 macOS（plumesign）已重编并随本页附校验；Linux（plumesign）由 AppImage 构建时从钉住的源码现编，本页不附。\n- 不叫 s2a10：`impactor-v2.7.3-s2a10` 是另一版（只含 0001～0010），S2Arm 未采用。\n- 内嵌的 apple-codesign 0.29.0 未修改，以 MPL-2.0 发布（`LICENSE-apple-codesign-MPL-2.0.txt`），源码见上游仓库 `3rdparty/apple-codesign-0.29.0`。\n- 编法：S2Arm 仓库 `tools/plumesign_build.py`（钉 Rust 版本与依赖校验值，编之前跑补丁附带的检查程序）。校验值见 `SHA256SUMS.txt`，与 S2Arm 代码 `pack/jobs/impactor.py` 里钉的一致。\n- 用途：S2Arm 打包时本机缓存没有这些文件，就从这里下载并校验。玩家不需要手动下载。\n\nModified build of Impactor / plumesign v2.7.3 (MIT) bundled with the S2Arm launcher. Changes are the fourteen attached patches. New since s2a9: patches 0010, 0010 (local provider error log), 0012, 0013 and 0014 — provisioning state is now keyed by the anisette server's own reported identity, so a server moving to a new machine triggers re-provisioning instead of reusing stale state (root cause of SRP -29004); on -29004 the current server's state is cleared and the login retried once. Windows and macOS binaries are attached with checksums; Linux is built from source at packaging time. S2Arm downloads and verifies these files at packaging time; players do not need to download them.\n",
+      "ipas": []
+    },
     {
       "tag": "v0.8.6",
       "name": "v0.8.6",
