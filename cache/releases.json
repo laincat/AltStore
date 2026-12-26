@@ -3789,6 +3789,16 @@
   ],
   "ARMSX2/ARMSX2": [
     {
+      "tag": "nightly-20261226",
+      "name": "ARMSX2 nightly 20261226 (d4357bebb0)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-26",
+      "published_at": "2026-12-26T07:21:48Z",
+      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- AutoTune: log the figures a verdict was judged by\n- VU AOT: the region walk no longer nests a call per block\n- microVU: a long chain of blocks no longer overflows the stack\n- microVU: VU0 waits for VU1's thread only on registers it uses\n- eerunner: --settings-churn mtvu switches the VU1 thread off and on\n- GIF: hand path 1 over when the VU1 thread is switched on\n- GIF: keep VU1's unsent path 1 packets across save states\n- Android: trying several memory card backups keeps the card the player had\n- Memcard: show a failed card write, and keep a folder card's page for retry\n- Memcard: keep a day's newest backup when it repeats an older one\n- Android: keep later fingers on their controls under a game downscale\n- SaveState: old times in an AetherSX2 state no longer load as future ones\n- GS: a retired scratch slot is not read back with readbacks off\n- GS: a scratch slot i",
+      "ipas": []
+    },
+    {
       "tag": "nightly-20261225",
       "name": "ARMSX2 nightly 20261225 (3424f15cb4)",
       "pre": true,
@@ -3896,27 +3906,6 @@
           "created_at": "2026-12-14T05:14:57Z",
           "updated_at": "2026-12-14T05:14:59Z",
           "digest": "sha256:0bd05695c95ea0379000e5ce24d2bb422a8b821529fe6ec72313914cd856c28b",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "nightly-20261213",
-      "name": "ARMSX2 nightly 20261213 (6dda8839a1)",
-      "pre": true,
-      "draft": false,
-      "date": "2026-12-13",
-      "published_at": "2026-12-13T01:03:13Z",
-      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- Tests: the worker's hold in the WaitForEmpty tests starts after the wait\n- iOS: stop the menu music players instead of pausing them\n- iOS: the live preview return pill sits below the Dynamic Island\n- iOS: one Settings Preset checked at a time, shown in the Settings list\n- iOS: Sorani Kurdish as an app language\n- Android: put scrambled DualSense / DualShock 4 layouts back\n- Placement: judge a plan only with the processors it was made for\n\nFull changelog: https://github.com/ARMSX2/ARMSX2/compare/nightly-20261212...6dda8839a15d9f827809a21382163b9209b35ddb",
-      "ipas": [
-        {
-          "name": "ARMSX2-nightly-20261213-6dda8839a1-iOS-arm64.ipa",
-          "size": 42473967,
-          "url": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261213/ARMSX2-nightly-20261213-6dda8839a1-iOS-arm64.ipa",
-          "id": 872459793,
-          "created_at": "2026-12-13T01:03:16Z",
-          "updated_at": "2026-12-13T01:03:18Z",
-          "digest": "sha256:6750d866c3efbcb624d68d10ac5a593fcff9dfff6bd592a4178f582aba3c781d",
           "state": "uploaded"
         }
       ]
