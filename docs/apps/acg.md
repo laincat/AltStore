@@ -213,7 +213,7 @@
 
 `com.github.wgh136.venera.prime` · [venera-app/venera-prime](https://github.com/venera-app/venera-prime)
 
-- 默认 `2.8.5`（构建 `285`） · iOS 14.0+ · [发行记录](https://github.com/venera-app/venera-prime/releases/tag/v2.8.5)
+- 默认 `2.8.6`（构建 `286`） · iOS 14.0+ · [发行记录](https://github.com/venera-app/venera-prime/releases/tag/v2.8.6)
 
 [回到本分类](#应用)
 
