@@ -431,11 +431,19 @@ UPSTREAM_APPS = [
         "repo": 'willfaust/Madeira',
         "asset": lambda n: re.match('^Madeira\\-[0-9A-Za-z._+-]+\\.ipa$', n) is not None,
         "name": 'Madeira',
+        # Preserve a verified continuing disclosure separately from per-build cautions.
+        "releaseNoteDisclosures": {
+            'Game logs are sent to the Madeira team after each run. To stop that: Settings > Logs > Send crash reports.':
+                '上游提醒：每次运行游戏后会向 Madeira 团队发送游戏日志；如不希望发送，在 Settings → Logs 关闭 Send crash reports。',
+        },
         "releaseNotePrefixes": {
             ('v0.3.0', '233'): (
                 '上游提醒（0.3.0 / build 233）：'
                 '\n- 每次运行游戏后会向 Madeira 团队发送游戏日志；如不希望发送，在 Settings → Logs 关闭 Send crash reports。'
                 '\n- 已安装 nightly build 234、235 或 236 的用户请保留现有版本，无需换装较旧的 build 233。'
+            ),
+            ('v0.3.6', '306'): (
+                '上游提醒：每次运行游戏后会向 Madeira 团队发送游戏日志；如不希望发送，在 Settings → Logs 关闭 Send crash reports。'
             ),
             ('v0.3.3', '236'): (
                 '上游提醒（0.3.3 / build 236）：'
@@ -495,6 +503,13 @@ UPSTREAM_APPS = [
         "repo": 'ResistanceTo/MiniWatts',
         "asset": lambda n: re.match('^MiniWatts\\-unsigned\\.ipa$', n) is not None,
         "name": 'MiniWatts',
+        "releaseNotePrefixes": {
+            ('v1.8.0', '30'): (
+                '上游提醒：电池档案为可选功能，普通充电记录无需开启「共享 iPhone 分析」。'
+                '开启该系统选项会向 Apple 共享设备分析数据；MiniWatts 仅在本机保存从日志提取的电池读数。'
+                '档案导入目前仅用一台 iPhone Air（iOS 27）的真实日志验证过，请仅导入本机生成的日志。'
+            ),
+        },
         "developerName": 'ResistanceTo',
         "subtitle": '阅读 · 上游 ResistanceTo',
         "category": 'books',
@@ -1467,6 +1482,12 @@ UPSTREAM_APPS = [
         "repo": 'InukaAsith/TwinDesk',
         "asset": lambda name: re.fullmatch(r'^TwinDesk\.ipa$', name) is not None,
         "name": 'TwinDesk',
+        "releaseNotePrefixes": {
+            ('v3.5.1', '177'): (
+                '上游提醒：此为 iPhone/iPad 版。免蓝牙通话音频转接仅适用于 Android 13 及以上（需无线调试或 USB 连接），不适用于 iPhone/iPad。'
+                '部分 Android 设备也可能无法提供通话音频。'
+            ),
+        },
         "developerName": 'InukaAsith',
         "subtitle": '跨设备桌面协作',
         "category": 'utilities',

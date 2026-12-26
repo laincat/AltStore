@@ -565,6 +565,88 @@ class BuildSelectionTests(unittest.TestCase):
         self.assertEqual(newer['releaseChannels'][0]['releases'], newer['versions'])
         self.assertEqual(newer['versions'][1], baseline['versions'][1])
 
+    def test_madeira_recurring_disclosure_survives_cold_warm_and_restored_notes(self):
+        cfg = next(c for c in b.APPS if c["name"] == "Madeira")
+        settings = {key: cfg[key] for key in ("releaseNotePrefixes", "releaseNoteDisclosures")}
+        disclosure, = cfg["releaseNoteDisclosures"]
+        # The actual 0.3.6 disclosure crossed the 2,000-character cache boundary.
+        body = 'A' * 1964 + '\n- ' + disclosure + '\n' + 'B' * 900
+        future = self.release('v0.3.7', '2026-12-26', ['future'], body=body,
+                              draft=False, prerelease=False)
+        future['assets'][0].update(size=100, id=123, digest='sha256:' + 'a' * 64)
+        cache = {}
+        with (patch.object(b, 'APPS', [cfg]), patch.object(b, '_load', return_value=cache),
+              patch.object(b, '_save'), patch.object(b, 'gh_json', return_value=[future]) as fetch):
+            cold = b.get_releases(cfg['repo'], refresh=True)
+            warm = b.get_releases(cfg['repo'])
+            fetch.assert_called_once()
+        self.assertEqual(warm[0]['body'], b.cached_release_body(future, cfg))
+        self.assertIn(disclosure, warm[0]['body'])
+        self.assertEqual(len(b.cached_release_body(future, {})), 2000)
+        self.assertEqual(b.cached_release_body(warm[0], cfg), warm[0]['body'])
+        compat = self.release('v0.1.3', '2026-12-01', ['compat'], body='Earlier release')
+        meta = {'future.ipa': self.metadata('0.3.7', '307', min_os='18.0'),
+                'compat.ipa': self.metadata('0.1.3', '4', min_os='17.0')}
+        app, _ = self.generate(cold + [compat], meta, **settings)
+        cached, _ = self.generate(warm + [compat], meta, **settings)
+        baseline, _ = self.generate(cold + [compat], meta)
+        self.assertEqual(app, cached)
+        note = app['versionDescription']
+        self.assertTrue(note.startswith('上游提醒：每次运行游戏后'))
+        self.assertEqual(note.count('Send crash reports'), 1)
+        self.assertNotIn('nightly', note)
+        self.assertEqual(app['releaseChannels'][0]['releases'], app['versions'])
+        self.assertEqual(app['versions'][1], baseline['versions'][1])
+        self.assertEqual({k: v for k, v in app['versions'][0].items() if k != 'localizedDescription'},
+                         {k: v for k, v in baseline['versions'][0].items() if k != 'localizedDescription'})
+        restored, _ = self.generate(warm + [compat], dict(meta, **{
+            'future.ipa': TimeoutError('temporary')}), previous=app, **settings)
+        self.assertEqual(restored['versionDescription'], note)
+        self.assertEqual(restored['versions'][0], app['versions'][0])
+        # New releases without the full statement, or with it hidden in a
+        # comment, must not acquire a warning from a previous selected release.
+        for raw in ['A' * 3000, 'A' * 2500 + '\n<!--\n- ' + disclosure + '\n-->']:
+            unseen = dict(future, body=raw)
+            unmarked, _ = self.generate([unseen, compat], meta, **settings)
+            expected, _ = self.generate([unseen, compat], meta)
+            self.assertEqual(unmarked, expected)
+            self.assertEqual(b.cached_release_body(unseen, cfg), raw[:2000])
+        # Known build 306 has a verified fallback for the pre-upgrade cache.
+        current = self.release('v0.3.6', '2026-12-24', ['current'], body=body[:2000])
+        existing, _ = self.generate([current, compat], dict(meta, **{
+            'current.ipa': self.metadata('0.3.6', '306', min_os='18.0')}), **settings)
+        self.assertTrue(existing['versionDescription'].startswith('上游提醒：每次运行游戏后'))
+        self.assertNotIn('nightly', existing['versionDescription'])
+
+    def test_miniwatts_and_twindesk_notes_only_for_verified_builds(self):
+        cases = [
+            ('MiniWatts', 'v1.8.0', '30', '1.8.0', '17.0',
+             ['普通充电记录无需开启', '向 Apple 共享设备分析数据', 'iPhone Air（iOS 27）']),
+            ('TwinDesk', 'v3.5.1', '177', '3.5.1', '16.0',
+             ['Android 13', '无线调试或 USB', '不适用于 iPhone/iPad']),
+        ]
+        for name, tag, build, version, floor, required in cases:
+            with self.subTest(name=name):
+                cfg = next(c for c in b.APPS if c["name"] == name)
+                settings = {"releaseNotePrefixes": cfg["releaseNotePrefixes"]}
+                current = self.release(tag, '2026-12-26', ['current'], body='A' * 1500)
+                meta = {'current.ipa': self.metadata(version, build, min_os=floor)}
+                app, _ = self.generate([current], meta, **settings)
+                baseline, _ = self.generate([current], meta)
+                head = app['versions'][0]
+                self.assertTrue(app['versionDescription'].startswith('上游提醒：'))
+                for text in required:
+                    self.assertIn(text, app['versionDescription'])
+                self.assertEqual(app['versionDescription'], head['localizedDescription'])
+                self.assertEqual(app['releaseChannels'][0]['releases'], app['versions'])
+                self.assertEqual({k: v for k, v in head.items() if k != 'localizedDescription'},
+                                 {k: v for k, v in baseline['versions'][0].items() if k != 'localizedDescription'})
+                self.assertEqual(b.with_release_note_prefix(head, settings), head)
+                changed = dict(baseline['versions'][0], buildVersion='999')
+                self.assertEqual(b.with_release_note_prefix(changed, settings), changed)
+                changed = dict(baseline['versions'][0], releaseTag='v9.9.9')
+                self.assertEqual(b.with_release_note_prefix(changed, settings), changed)
+
     def test_flectar_database_migration_warning_only_for_beta_2_build_1001002(self):
         cfg = next(c for c in b.APPS if c.get("bundleIdentifier") == "com.flectar.mail")
         settings = {"releaseNotePrefixes": cfg["releaseNotePrefixes"]}

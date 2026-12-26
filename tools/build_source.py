@@ -936,10 +936,22 @@ def clean_notes(body, limit=700):
     return t[:limit].rstrip() + ("…" if len(t) > limit else "")
 
 
-def with_release_note_prefix(version, cfg):
+def release_note_disclosures(body, cfg):
+    """Only recognize explicitly configured, complete upstream disclosure lines."""
+    if not cfg.get("releaseNoteDisclosures"):
+        return {}
+    visible = re.sub(r"<!--.*?-->", "", body or "", flags=re.S)
+    lines = {line.strip().removeprefix("- ").strip() for line in visible.splitlines()}
+    return {line: prefix for line, prefix in cfg.get("releaseNoteDisclosures", {}).items()
+            if line in lines}
+
+
+def with_release_note_prefix(version, cfg, body=None):
     """Keep package-specific upstream cautions ahead of the summary cutoff."""
     prefix = cfg.get("releaseNotePrefixes", {}).get(
         (version.get("releaseTag"), version.get("buildVersion")))
+    if not prefix and body is not None:
+        prefix = "\n".join(release_note_disclosures(body, cfg).values())
     if not prefix:
         return version
     notes = version.get("localizedDescription") or ""
@@ -1245,7 +1257,7 @@ def get_releases(repo, refresh=False):
             print(f"   ! {repo} {tag} 滚动发行暂不可读：{exc!r}", file=sys.stderr)
     if cached and len(rels) == original_count:
         return rels
-    notes_config = configs[0] if configs and all("releaseNotes" in cfg for cfg in configs) else {}
+    notes_config = configs[0] if len(configs) == 1 or (configs and all("releaseNotes" in cfg for cfg in configs)) else {}
     records = [{
         "tag": x["tag_name"], "name": x.get("name"), "pre": x.get("prerelease"),
         "draft": x.get("draft"), "date": (x.get("published_at") or "")[:10],
@@ -1372,7 +1384,7 @@ def notes_for(r):
     return head + ("\n\n" + notes if notes else "")
 
 
-def make_versions(picks, repo, bundle_id=None, reprobe=False, release_notes=None, excluded_bundles=()):
+def make_versions(picks, repo, bundle_id=None, reprobe=False, release_notes=None, excluded_bundles=(), note_config=None):
     """Probe all matching assets before selecting versions from the expected bundle."""
     def probe(pick):
         release, asset = pick
@@ -1446,6 +1458,8 @@ def make_versions(picks, repo, bundle_id=None, reprobe=False, release_notes=None
             version["assetDigest"] = a["digest"]
         if date := explicit_build_date(r, a):
             version["buildDate"] = date
+        if note_config:
+            version = with_release_note_prefix(version, note_config, r.get("body"))
         out.append(version)
     return out, bundle_id, failed
 
@@ -1498,7 +1512,15 @@ def declared_build_date(release):
 
 def cached_release_body(release, cfg):
     if "releaseNotes" not in cfg:
-        return (release.get("body") or "")[:2000]
+        body = release.get("body") or ""
+        clipped = body[:2000]
+        # Preserve only matched upstream evidence past the cache boundary, not
+        # the whole changelog. This keeps refreshed and cached summaries equal.
+        present = release_note_disclosures(clipped, cfg)
+        for line in release_note_disclosures(body, cfg):
+            if line not in present:
+                clipped += "\n- " + line
+        return clipped
     # 本地版本说明不引用上游正文，缓存只需保留选版使用的明确构建日期。
     date = declared_build_date(release)
     return f"Build Date: {date}" if date else ""
@@ -1788,7 +1810,7 @@ def build_catalog(per_app, refresh, reprobe, prev_path):
         versions, bundle_id, failed = make_versions(
             picks, repo, bundle_id=cfg.get("bundleIdentifier") or previous.get("bundleIdentifier"),
             reprobe=reprobe or bool(known_unavailable), release_notes=cfg.get("releaseNotes"),
-            excluded_bundles=excluded_bundles,
+            excluded_bundles=excluded_bundles, note_config=cfg,
         )
         failed.update(official_failures)
         compat_tag = cfg.get("compatTag")
@@ -1807,7 +1829,7 @@ def build_catalog(per_app, refresh, reprobe, prev_path):
                 release = gh_json(f"https://api.github.com/repos/{repo}/releases/tags/{encoded}")
                 compat, bundle_id, compat_failed = make_versions(
                     collect([release], cfg), repo, bundle_id, reprobe or bool(known_unavailable),
-                    release_notes=cfg.get("releaseNotes"), excluded_bundles=excluded_bundles,
+                    release_notes=cfg.get("releaseNotes"), excluded_bundles=excluded_bundles, note_config=cfg,
                 )
                 failed.update({url: exc for url, exc in compat_failed.items() if not unavailable(failed.get(url))})
                 versions.extend(compat)
