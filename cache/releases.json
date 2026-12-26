@@ -19592,6 +19592,27 @@
   ],
   "kuscholar/iDeck": [
     {
+      "tag": "v0.1.3-alpha.8",
+      "name": "iDeck v0.1.3-alpha.8 — Build 793",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-26",
+      "published_at": "2026-12-26T17:25:18Z",
+      "body": "**Experimental prerelease · Build 793** · [Device results](https://github.com/kuscholar/iDeck/blob/v0.1.3-alpha.8/docs/release/ALPHA8_VALIDATION.md) · [Upgrade steps](https://github.com/kuscholar/iDeck/blob/v0.1.3-alpha.8/docs/JIT.md#updating-ideck-with-iloader)\n\n**Security notice.** [Antivirus alerts reported for earlier builds](https://github.com/kuscholar/iDeck/issues/8#issuecomment-8097098350) remain unresolved. This package retains the same i386 runtime files as Alpha 7. No independent security clearance or new scan is claimed. The Steam setup uses an older client and CEF with limited isolation and updates. Do not bypass security warnings. If in doubt, defer installation and sign-in.\n\n- Improved JIT memory placement when part of the game image range is occupied. The affected layout was replayed on the host.\n- Reclaim more thread buffers and guarded stacks after a verified clean exit to reduce failures on repeated launches.\n- A separate test installation on one iPhone 15 Pro Max running iOS 27 reached the Crab Game 3D menu and returned to Steam automatically five times in one session. The public IPA was checked separately at package level. Extended idle, multiplayer, other games and save restoration remain unverified.\n\n**Updating from Alpha 7.** Back up saves and check Steam Cloud first. Verify the Build 793 IPA against SHA256SUMS before signing. Update in place with the same signing account and bundle ID. Keep Memory+ and the JIT extension. Keep an existing working Steam64 setup and enable JIT again after reopening. Cancel cross-device conflicts and check both copies before continuing.\n\n## 中文\n\n**安全提示**　[历史版本的杀毒软件告警](https://github.com/kuscholar/iDeck/issues/8#issuecomment-8097098350)仍在调查。此包沿用 Alpha 7 的 i386 运行库，尚无新的扫描结果或独立安全结论。旧版 Steam 客户端和 CEF 的隔离与更新能力有限。请勿绕过安全警告，有疑虑时暂缓安装和登录。\n\n- 改进部分地址窗口被占用时的 JIT 内存分配，相关布局已通过主机回放。\n- 确认游戏正常退出并完成线程清理后，回收更多缓冲区和带保护页的栈，降低连续启动失败的概率。\n- 在一台 iOS 27 的 iPhone 15 Pro Max 上，独立测试安装连续五次进入 Crab Game 3D 主菜单，退出后均自动返回 Steam。公开 IPA 做了单独的包级校验。长时间待",
+      "ipas": [
+        {
+          "name": "iDeck-0.1.3-alpha.8-build793.ipa",
+          "size": 173289418,
+          "url": "https://github.com/kuscholar/iDeck/releases/download/v0.1.3-alpha.8/iDeck-0.1.3-alpha.8-build793.ipa",
+          "id": 947690558,
+          "created_at": "2026-12-26T17:24:47Z",
+          "updated_at": "2026-12-26T17:24:56Z",
+          "digest": "sha256:50547094c1651f83c237225eaba35c21db481f500255b4ffe6d6765b9de674ea",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.1.3-alpha.7",
       "name": "iDeck v0.1.3-alpha.7 — Build 791 · Returning to Steam after a game",
       "pre": true,
