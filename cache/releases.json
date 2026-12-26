@@ -3811,12 +3811,12 @@
   "ARMSX2/ARMSX2": [
     {
       "tag": "nightly-20261226",
-      "name": "ARMSX2 nightly 20261226 (d4357bebb0)",
+      "name": "ARMSX2 nightly 20261226 (cae5f600e0)",
       "pre": true,
       "draft": false,
       "date": "2026-12-26",
       "published_at": "2026-12-26T07:21:48Z",
-      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- AutoTune: log the figures a verdict was judged by\n- VU AOT: the region walk no longer nests a call per block\n- microVU: a long chain of blocks no longer overflows the stack\n- microVU: VU0 waits for VU1's thread only on registers it uses\n- eerunner: --settings-churn mtvu switches the VU1 thread off and on\n- GIF: hand path 1 over when the VU1 thread is switched on\n- GIF: keep VU1's unsent path 1 packets across save states\n- Android: trying several memory card backups keeps the card the player had\n- Memcard: show a failed card write, and keep a folder card's page for retry\n- Memcard: keep a day's newest backup when it repeats an older one\n- Android: keep later fingers on their controls under a game downscale\n- SaveState: old times in an AetherSX2 state no longer load as future ones\n- GS: a retired scratch slot is not read back with readbacks off\n- GS: a scratch slot i",
+      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- iOS: add PS2 Mode\n- iOS: build FFmpeg's players for PS2 Mode\n- GS/HW: read the target for destination alpha blends on a Mac too\n- GS: the scan mask counts device rows, like the deinterlace shaders\n- GS/Metal: submit each frame when there is no window\n- AutoTune: log the figures a verdict was judged by\n- VU AOT: the region walk no longer nests a call per block\n- microVU: a long chain of blocks no longer overflows the stack\n- microVU: VU0 waits for VU1's thread only on registers it uses\n- eerunner: --settings-churn mtvu switches the VU1 thread off and on\n- GIF: hand path 1 over when the VU1 thread is switched on\n- GIF: keep VU1's unsent path 1 packets across save states\n- Android: trying several memory card backups keeps the card the player had\n- Memcard: show a failed card write, and keep a folder card's page for retry\n- Memcard: keep a day's newest backup when it r",
       "ipas": []
     },
     {
@@ -26356,32 +26356,32 @@
       "ipas": [
         {
           "name": "MoviePilot-2.2.0-ios-legacy-unsigned.ipa",
-          "size": 31255481,
+          "size": 31255484,
           "url": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.2.0/MoviePilot-2.2.0-ios-legacy-unsigned.ipa",
-          "id": 945952474,
-          "created_at": "2026-12-26T10:59:19Z",
-          "updated_at": "2026-12-26T10:59:21Z",
-          "digest": "sha256:5125ae92aceb14e12f7a9ad0c3e2a39106aa1b39d134d8ba140b4148c30b5564",
+          "id": 947251535,
+          "created_at": "2026-12-26T15:49:07Z",
+          "updated_at": "2026-12-26T15:49:19Z",
+          "digest": "sha256:f1c952472e9a2a796408261c1cca1ef88773c4b21ed52b3f41377407ac1b2fdf",
           "state": "uploaded"
         },
         {
           "name": "MoviePilot-2.2.0-ios-unsigned.ipa",
-          "size": 33865301,
+          "size": 33865304,
           "url": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.2.0/MoviePilot-2.2.0-ios-unsigned.ipa",
-          "id": 945952556,
-          "created_at": "2026-12-26T10:59:20Z",
-          "updated_at": "2026-12-26T10:59:22Z",
-          "digest": "sha256:7c9c5e6fb997aee3de2a9e734ac3f1c489cd0e683f2586c2ee08a56ce55bfad9",
+          "id": 947251692,
+          "created_at": "2026-12-26T15:49:09Z",
+          "updated_at": "2026-12-26T15:49:22Z",
+          "digest": "sha256:a1bf0def0d936cdf43fc1b35d458700f4c193a27f4a820d9b467042bacf05928",
           "state": "uploaded"
         },
         {
           "name": "MoviePilot-2.2.0-tvos-unsigned.ipa",
-          "size": 12548079,
+          "size": 12562140,
           "url": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.2.0/MoviePilot-2.2.0-tvos-unsigned.ipa",
-          "id": 945952567,
-          "created_at": "2026-12-26T10:59:20Z",
-          "updated_at": "2026-12-26T10:59:21Z",
-          "digest": "sha256:0409052c7cd3e5fb1f1be30d1b02895dc5741d5794b46768c947f65b3704bf34",
+          "id": 947251835,
+          "created_at": "2026-12-26T15:49:11Z",
+          "updated_at": "2026-12-26T15:49:26Z",
+          "digest": "sha256:21e7a9dfa57a1b9f1c189b5359fbd53c404caccb02a21291ab9bd70ff3b5a069",
           "state": "uploaded"
         }
       ]
