@@ -43331,6 +43331,27 @@
   ],
   "kbykb/CupO-X": [
     {
+      "tag": "v1.0.35",
+      "name": "CupO-X v1.0.35",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-26",
+      "published_at": "2026-12-26T16:57:53Z",
+      "body": "## 更新亮点\n\n- **彻底修复 Android TV 与 Android 平板播放 4K 原画卡顿掉帧**：Android 端硬解切换为零拷贝直出（`hwdec=mediacodec,mediacodec-copy`）并启用轻量化渲染参数（`bilinear` + `framedrop=vo`），告别每帧拷贝回内存的瓶颈，保留画面比例与字幕显示，遇到不支持编码自动无感回退。\n- **修复 Android 端多路下载加速偶发退化为 1 路的问题**：优化本地代理在 Android 起播二次定位时的旧会话缓冲回收机制，避免旧会话占满缓冲饿死新播放流；高内存 Android 平板与手机放宽至 64 MB 代理缓冲（低内存电视维持 32 MB 防 OOM 护栏），右上角徽章清晰区分「已缓冲」与实时多路下载状态。\n\n---\n**完整变更对比**：https://github.com/kbykb/CupO-X/compare/v1.0.34...v1.0.35\n",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.35-ios-unsigned.ipa",
+          "size": 17035161,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.35/CupO-X-v1.0.35-ios-unsigned.ipa",
+          "id": 947562894,
+          "created_at": "2026-12-26T16:57:36Z",
+          "updated_at": "2026-12-26T16:57:48Z",
+          "digest": "sha256:0545c84bbeadedb93936f0ddd3ebccb41ded431961aa4227a2348eeaaa389c47",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.0.34",
       "name": "CupO-X v1.0.34",
       "pre": false,
