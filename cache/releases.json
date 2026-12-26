@@ -44373,6 +44373,47 @@
       ]
     },
     {
+      "tag": "ios-v0.9.0",
+      "name": "Marco Movie iOS / iPadOS 0.9.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-26",
+      "published_at": "2026-12-26T15:20:57Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n# Marco Movie iOS / iPadOS 0.9.0（构建号 128）\n\n发布日期：2026-12-23。\n\n## 主要新增与优化\n\n- **三合一物理卡包与全网盘授权**：将订阅源、直播源与 11 家网盘整合为悬浮堆叠卡包，支持双指连续捏合缩放间距、当前订阅源自动置顶标星、直播源独立启停开关及点击上浮弹窗与阻尼回落；11 家网盘统一支持弹窗扫码登录与唤起官方 App 授权，修复迅雷网盘网页登录滑动问题，网盘目录支持按文件类型分组排序，并新增网盘 Cookie 随 WebDAV 加密同步。\n- **独立盘搜中心与片源播放加固**：新增独立「盘搜」页面归集站源内网盘搜索线路，源导入、源管理与配置中心支持自定义分组与修改备注；升级 CatPaw 运行时（ES2023 兼容、60 秒冷启动预算、多分类站点聚合、HLS 分片修复与百度网盘 4K 原画续传），支持当剧独立记忆倍速及切后台回前台静默自动续播。\n- **无字高清海报、多源评分与演员资料库**：升级无字高清海报拉取管线，结合 TMDB 无字图库、豆瓣多候选池与本地 OCR 剧名过滤消除海报文字与艺术字重叠，修复首页海报简介闪隐；新增烂番茄、IMDb、Metacritic、Trakt 等多源评分矢量徽章与 API 线路配置，以及高清写真轮换、中文拼音/角色名对齐与三列作品墙的演员资料库。\n- **AI 多账号卡包、`danmu_api` 弹幕与界面焕新**：AI 模型与账号配置升级为可自定义优先级排序的多账号卡包卡片，修复 AI 搜字幕、AI 搜弹幕与字幕精译实机链路；弹幕系统支持接入自定义 `danmu_api` 网关并优化双遍描边渲染；焕新液态玻璃品牌气泡菜单、丝滑全屏搜索动效、小卡片资源库、图文设置中心与更新页，并将小窗播放页「下载」移至「正序」右侧。\n\n## 包信息与下载\n\n- iOS 15.0 及以上（含 iPhone Duo / iPad）选择 `MarcoMovie-0.9.0-ios-iphone-ipad-unsigned.ipa`。\n- iOS 14 选择 `MarcoMovie-0.9.0-ios14-unsigned.ipa`。\n\n## 验证范围\n\n<!-- publish-after: 2026-12-26T15:15:00Z -->\n\n- CI 构建提交：[`f66ec75c`](https://github.com/Pilipala9919/MarcoMovie/commit/f66ec75caee13908c8e66aa6074594ad006ee65a)\n- CI 全量验证记录：[Run #51357925322](https://github.com/Pilipala9919/MarcoMovie/actions/runs/51357925322)（4/4 全部通过：离线护栏与 65 项 iOS Python 回归测试、iPhone/iPad 横竖屏模拟器实测与全套 `MarcoIOSCore` Swift 单测、Xcode 27 主包与 Duo 姿态旋转测试、Xcode 16 iOS 14.0+ 兼容包构建验包）\n\n## 文件校验（SHA-256）\n\n| 文件 | 大小 / 说明 | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.9.0-ios-iphone-ipad-unsigned.ipa` | 67465720（iOS 15.0+ 主包，推荐） | `b3d2871d7d319435db02ebe744cf82d8842a04372ec4f421d54e6769fcf9a775` |\n| `MarcoMovie-0.9.0-ios-unsigned.ipa` | 67465720（iOS 15.0+ 主包，同字节兼容文件名） | `b3d2871d7d319435db02ebe744cf82d8842a04372ec4f421d54e6769fcf9a775` |\n| `MarcoMovie-0.9.0-ios14-unsigned.ipa` | 70007549（iOS 14.0+ 兼容包） | `262b269c09d1c2f23c6d2d77fd65f829ae9d2f38dec5dcc6cad7cad891f04475` |\n| `MarcoMovie-ios-v0.9.0-source.zip` | 67814700 | `13a377b401975df477ffcea0391521f0403ab6",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.9.0-ios-iphone-ipad-unsigned.ipa",
+          "size": 67465720,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.9.0/MarcoMovie-0.9.0-ios-iphone-ipad-unsigned.ipa",
+          "id": 928748809,
+          "created_at": "2026-12-23T15:17:21Z",
+          "updated_at": "2026-12-23T15:17:26Z",
+          "digest": "sha256:b3d2871d7d319435db02ebe744cf82d8842a04372ec4f421d54e6769fcf9a775",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.9.0-ios-unsigned.ipa",
+          "size": 67465720,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.9.0/MarcoMovie-0.9.0-ios-unsigned.ipa",
+          "id": 928748802,
+          "created_at": "2026-12-23T15:17:21Z",
+          "updated_at": "2026-12-23T15:17:28Z",
+          "digest": "sha256:b3d2871d7d319435db02ebe744cf82d8842a04372ec4f421d54e6769fcf9a775",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.9.0-ios14-unsigned.ipa",
+          "size": 70007549,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.9.0/MarcoMovie-0.9.0-ios14-unsigned.ipa",
+          "id": 928748803,
+          "created_at": "2026-12-23T15:17:21Z",
+          "updated_at": "2026-12-23T15:17:25Z",
+          "digest": "sha256:262b269c09d1c2f23c6d2d77fd65f829ae9d2f38dec5dcc6cad7cad891f04475",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "android-tv-v0.7.37",
       "name": "Marco Movie Android TV 0.7.37",
       "pre": false,
@@ -45837,16 +45878,6 @@
       "date": "2026-11-30",
       "published_at": "2026-11-30T08:17:09Z",
       "body": "# Marco Movie Android 手机 / 平板 0.7.9\n\n适用于 Android 6 及以上的手机和平板，版本代码为 109。\n\n- 「我的」支持设置头像和昵称，集中显示观影历史、收藏、追剧日历、下载、云盘和云同步。追剧日历可在线刷新本周排期，设置中可配置 TMDB 资料。\n- 详情页小窗播放时，上层保留播放器，下方显示海报。圆角详情面板由底部展开，可上下拖动，悬浮剧名随面板上移；选集、介绍和下载都在面板内。\n- 支持播放已登录个人网盘里的文件，改进网盘线路别名匹配。需要跨订阅共享账号时，可在云盘中心选择同步到已添加的订阅源。\n- 哔哩哔哩合集支持从当前片源进入登录流程，再重试原集。公开内容可先试看，带官方分集链接的条目也能去 B 站官网登录观看。\n- 全屏播放可分别设置左、中、右区域的双击和长按操作。显示播放控件时，字幕移至进度条上方。弹幕搜索可过滤文件名里的集号、清晰度等干扰词。\n- 改进多视轨选择和详情页资源匹配，减少等待慢源的时间。画质选项取决于片源提供的实际视频轨道。\n",
-      "ipas": []
-    },
-    {
-      "tag": "android-mobile-v0.7.10",
-      "name": "Marco Movie Android 手机 / 平板 0.7.10",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-30",
-      "published_at": "2026-11-30T08:59:21Z",
-      "body": "# Marco Movie Android 手机 / 平板 0.7.10\n\n适用于 Android 6 及以上的手机和平板，版本代码为 110。已安装 0.7.9 的用户可直接覆盖升级。\n\n- 在「设置 → TMDB 个人 API」可填写、更换或移除自己的 API Key 或 API Read Access Token，用于获取影片资料。密钥保存在本机。\n- 在「设置 → 外观与导航 → 隐藏 Dock 入口」可从「发现、直播、我的、设置」中隐藏一项。默认全部显示，搜索始终保留。\n- 隐藏一项后，横向 Dock 可选「3+1 分离搜索」或「四栏一体（含搜索）」。隐藏「设置」后，点「我的」右上角的设置图标即可恢复。\n",
       "ipas": []
     }
   ],
