@@ -23,7 +23,7 @@
 
 `ani.baka` · [AniBakaBaka/AniBaka](https://github.com/AniBakaBaka/AniBaka)
 
-- 默认 `5.3.0`（构建 `261211`） · iOS 13.0+ · [发行记录](https://github.com/AniBakaBaka/AniBaka/releases/tag/5.3.0+261211)
+- 默认 `5.3.1`（构建 `261226`） · iOS 13.0+ · [发行记录](https://github.com/AniBakaBaka/AniBaka/releases/tag/5.3.1+261226)
 
 [回到本分类](#应用)
 
