@@ -67938,6 +67938,27 @@
   ],
   "ahalotaibi/IPA-Watch": [
     {
+      "tag": "v1.4",
+      "name": "IPA Watch 1.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-26",
+      "published_at": "2026-12-26T12:35:30Z",
+      "body": "## What’s New\r\n\r\n- Improved signing and installation compatibility for apps with supported extensions, including keyboards and widgets, while retaining Apple signing and profile checks.\r\n- More reliable local installation on Wi-Fi and cellular networks, with clearer diagnostics and recovery guidance.\r\n- Four dedicated folders in Files: Input, Output, Signed and Unsigned. Save and share signed IPAs even if installation fails.\r\n- Track Apple TV releases separately, download verified tvOS IPAs directly in IPA Watch, and share them with a compatible Apple TV installer such as FlareStore.\r\n- Improved Check All, background downloads, Dynamic Island progress, navigation, and large source catalogs.\r\n- Improved archive compatibility, themed progress cards, and source folder management.\r\n\r\n**Installation:** Download the unsigned IPA and sign it with your own compatible certificate and provisioning profile. iOS still verifies the signature. Optional paired installation remains experimental.\r\n\r\n[Website](https://ahalotaibi.github.io/IPA-Watch/landing.html) · [3amer Repo](https://raw.githubusercontent.com/ahalotaibi/IPA-Watch/main/source.json)\r\n\r\nCreated by 3amer al3otaibi.",
+      "ipas": [
+        {
+          "name": "IPA-Watch-1.4-unsigned.ipa",
+          "size": 116155425,
+          "url": "https://github.com/ahalotaibi/IPA-Watch/releases/download/v1.4/IPA-Watch-1.4-unsigned.ipa",
+          "id": 946373025,
+          "created_at": "2026-12-26T12:35:17Z",
+          "updated_at": "2026-12-26T12:35:24Z",
+          "digest": "sha256:16ed279b933278d1dbb0d31a283f361e4d5a4e62c4852219523c4c36775db3a8",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.3.8",
       "name": "IPA Watch 1.3.8",
       "pre": false,
