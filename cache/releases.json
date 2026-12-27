@@ -3799,6 +3799,16 @@
   ],
   "ARMSX2/ARMSX2": [
     {
+      "tag": "3.1",
+      "name": "ARMSX2 3.1 ",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-27",
+      "published_at": "2026-12-27T05:39:09Z",
+      "body": "# ARMSX2 3.1\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/9e4f094c-d5b6-4891-a9f5-9c30a4d998ad\" />\r\n\r\n## Your games, on two screens\r\n\r\n<img width=\"2000\" height=\"1556\" alt=\"image\" src=\"https://github.com/user-attachments/assets/99918a60-3ce3-4e63-849f-9e64cc9ad164\" />\r\n\r\nIf your device has a second display, 87 PS2 games now use it the way a DS game would. The map, your health, your ammo, your speed, your party: it all moves down to the second screen, and the main screen is left to the game. done by @bmdhacks and @jpolo1224\r\n\r\n<img width=\"3340\" height=\"2598\" alt=\"image\" src=\"https://github.com/user-attachments/assets/b65af63d-f176-45df-a196-bcd2b011c0be\" />\r\n\r\n**Drawn with the game's own art.** Every panel is designed for its game, using the pictures, digits and icons from your own disc. Batman Begins shows your health as the glowing bat emblem. Samurai Champloo gives you its mixing desk, with your tension as a spinning record. Half-Life has the suit's display, and Crash Twinsanity its fruit, crystals and gems.\r\n\r\n<img width=\"3340\" height=\"2598\" alt=\"image\" src=\"https://github.com/user-attachments/assets/d29eb919-5c22-4849-95f4-5da83bc505ae\" />\r\n\r\n**The main screen is all picture.** What the panel shows leaves the game's screen: no radar in the corner, no health bars over the action. Switch the panel off or go to its buttons, and the game's own gauges are right back.\r\n\r\n<img width=\"3340\" height=\"2598\" alt=\"image\" src=\"https://github.com/user-attachments/assets/fd293ff7-62f0-4a79-abed-d8e7b548e775\" />\r\n\r\n**Maps you can keep open.** Drive through San Andreas, Need for Speed: Carbon or The Godfather with the city beside you. Explore Shadow of the Colossus with the land laid out below, or see every soldier on the field in Drakengard. In many games you can tap the map to zoom.\r\n\r\n<img width=\"3340\" height=\"2598\" alt=\"image\" src=\"https://github.com/user-attachments/assets/cc93eb47-2266-429c-940a-b3344ae244c9\" />\r\n\r\n**Less tim",
+      "ipas": []
+    },
+    {
       "tag": "nightly-20261226",
       "name": "ARMSX2 nightly 20261226 (cae5f600e0)",
       "pre": true,
@@ -4131,16 +4141,6 @@
           "state": "uploaded"
         }
       ]
-    },
-    {
-      "tag": "2.7.2",
-      "name": "ARMSX2 2.7.2",
-      "pre": false,
-      "draft": false,
-      "date": "2026-09-30",
-      "published_at": "2026-09-30T01:17:44Z",
-      "body": "# ARMSX2 2.7.2\r\n\r\nSo we were thinking to ourselves, how could we match ARMSX3 supporting .p3t PS3 Themes directly in app for ARMSX2? Well: \r\n\r\n## Memory Card Covers\r\n\r\n**Your games, as their save icons.** Turn it on in the library's menu (⋮), under Memory card covers:\r\nCovers can be Animated or Still, and box art stays wherever a game has no icon. In Animated, every cover\r\non screen turns and plays its own animation, seen from a little above, as on the console, and lit the\r\nway its save asks. They are the real 3D icons, drawn by the GPU with smooth edges, not pictures of them.\r\nStill turns each one to face you. Icon motion chooses Spin, or No spin, which faces front and plays only\r\nthe icon's own animation. Covers work in the grid, the list, and on the shelf (reflection included) and in\r\nRecently Played, and in the grid and on the shelf they always carry the game's name underneath, since an\r\nicon says less than box art about which game it is. Off by default. done by @jpolo1224\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/a8371e45-a88a-4ede-b7bf-9b2243076f99\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/839eed72-3727-437a-a5de-49ad855cac30\" />\r\n\r\n**Where the icons come from.** First your own memory cards, any size, folder cards included. Then secondary, the\r\ngame's own disc: ARMSX2 looks inside ISO and CHD images, CVM containers included, for the icon the game\r\nwrites to a card. On the library we tested it and found one on about four discs in ten, it looks once per\r\ndisc and remembers the result for the future. Thirdly, there is Online Icons. A save's icon wins over the disc's, and the disc's over the online one. done by @jpolo1224\r\n\r\n**The Icon Museum.** Every icon you have, full screen and moving, one at a time: the ones on your cards,\r\nthen the ones found on your discs, then every icon of the online set (if you have it downloaded). Each stands on\r\nits save's own ",
-      "ipas": []
     }
   ],
   "ARMSX2/ARMSX3": [
@@ -19062,7 +19062,7 @@
       "draft": false,
       "date": "2026-12-27",
       "published_at": "2026-12-27T05:00:57Z",
-      "body": "## What's new?\n\n- Built-in JIT works on iOS 27\n- Ren'Py games start\n- Large APKs are no longer mapped as one file\n- Android 17 (experimental, Kernarium): download the disk image in Settings > Android 17. The older emulated Android is still there\n- The original Husk tabs are the default home; the SpringBoard-style home screen is optional in Settings > Appearance\n- Library folders, hiding apps, and Face ID for hidden apps\n- Other installed guest APKs are visible to PackageManager\n- Shorter Android data paths for ports such as GTA V\n- Web app, Unity, low-RAM and stability fixes\n\n## Known issues\n\n- Android 17 can't start in the same run of Husk as JIT. If JIT is on or still turning on, Husk asks you to close it; open it again and Android 17 starts by itself, without JIT\n- Android 17 can hit a GPU fault after it has started, which can close Husk. Seen on an iPad (10th generation)\n\nVersion 3.5 (150)\n",
+      "body": "## What's new?\n\n3.5 gets built-in JIT working on iOS 27, starts Ren'Py games, and adds an experimental Android 17 you can download inside Husk. The Library also gets folders and hidden apps, and a lot of crashes and memory problems are fixed.\n\n### Built-in JIT on iOS 27\n- Husk's built-in JIT works on iOS 27, without a second app\n- Husk keeps the JIT provider you picked when it starts Java apps\n\n### Android 17 (experimental)\n- A full Android 17, running on the Kernarium runtime. Download its disk image in Settings -> Android 17\n- The older emulated Android is still there\n- Husk is a bigger download because the Android 17 runtime comes with it. The disk image is separate, so you only download that if you want it\n\n### More Android apps\n- Ren'Py games start\n- Unity 6 games get past a crash at launch\n- Large APKs are no longer mapped into memory as one file\n- Apps can see the other APKs you've installed in Husk\n- Ports such as GTA V get shorter Android data paths, for games that reject long ones\n- Web apps load from the address Android gives them, and web pages inside apps show and scroll properly\n- The Enter key reaches SDL games\n\n### Library and home\n- Put apps in folders, hide apps and folders, and lock hidden apps behind Face ID\n- Husk opens on its original tabs. A SpringBoard-style home screen is optional, in Settings -> Appearance\n\n### Less \"out of memory\"\n- The older emulated Android is sized to the memory your device can actually give it\n- Large Java apps use less memory while loading\n\n### Also\n- New per-app switch that waits for each frame to be shown before the next is drawn\n- Clearer messages when an app can't start without JIT\n- More stability fixes\n\n## Known Issues\n- Android 17 can't share a session with JIT. If JIT is on or still turning on, Husk asks you to close it. Open it again and Android 17 starts by itself, without JIT\n- Android 17 can hit a GPU fault after it boots, which can close Husk. We've seen this on an iPad (10th generation)\n- Without JIT, Mi",
       "ipas": [
         {
           "name": "Husk.ipa",
@@ -44510,6 +44510,16 @@
       ]
     },
     {
+      "tag": "android-lite-v0.5.14",
+      "name": "Marco Movie Android Lite 0.5.14",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-27",
+      "published_at": "2026-12-27T05:21:11Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-27T05:06:51Z -->\n\n# Marco Movie Android Lite 0.5.14\n\n版本代码 `64` · 适用于 Android 4.0+（API 14+）老旧电视、机顶盒与老手机的独立轻量版。包名不变，不内置任何影视资源。\n\n## 更新内容\n\n- 加固本地媒体代理与会话隔离，防止未授权请求进入插件回调。\n- 优化代理关闭时的连接回收及播放列表路由稳定性。\n- 保持旧系统编译兼容；依赖非标准、未授权的插件回调可能需要插件方适配。\n\n请通过官方渠道获取应用，核对安装包校验值与原正式签名。\n",
+      "ipas": []
+    },
+    {
       "tag": "ios-v0.9.0",
       "name": "Marco Movie iOS / iPadOS 0.9.0",
       "pre": false,
@@ -46005,16 +46015,6 @@
       "date": "2026-11-30",
       "published_at": "2026-11-30T17:02:36Z",
       "body": "## Android TV / 盒子 0.6.10（107）\n\n- 直播按订阅组织自带频道，也可进入全部订阅。遥控器可直接切换订阅，播放时的右上角显示 LIVE。\n- 首页主视觉和详情背景优先选择 TMDB 高清横图，保留原有横版剧照兜底。内容卡片使用竖版海报。在「设置 → 外观与遥控 → TMDB 高清横版海报」可用手机扫码填写凭据。\n- 搜索联想词即时驱动结果，键盘获得更大的按键，焦点进入结果时面板收起。新增一键全量核验，根据响应与重复情况筛选参与全局搜索的来源，可复测或恢复。\n- 修复部分扩展初始化、配置导入和电视遥控交互问题。\n\n适用于 Android 6.0 及以上的 32 位 ARM 电视或盒子。\r\n",
-      "ipas": []
-    },
-    {
-      "tag": "android-mobile-v0.7.9",
-      "name": "Marco Movie Android 手机 / 平板 0.7.9",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-30",
-      "published_at": "2026-11-30T08:17:09Z",
-      "body": "# Marco Movie Android 手机 / 平板 0.7.9\n\n适用于 Android 6 及以上的手机和平板，版本代码为 109。\n\n- 「我的」支持设置头像和昵称，集中显示观影历史、收藏、追剧日历、下载、云盘和云同步。追剧日历可在线刷新本周排期，设置中可配置 TMDB 资料。\n- 详情页小窗播放时，上层保留播放器，下方显示海报。圆角详情面板由底部展开，可上下拖动，悬浮剧名随面板上移；选集、介绍和下载都在面板内。\n- 支持播放已登录个人网盘里的文件，改进网盘线路别名匹配。需要跨订阅共享账号时，可在云盘中心选择同步到已添加的订阅源。\n- 哔哩哔哩合集支持从当前片源进入登录流程，再重试原集。公开内容可先试看，带官方分集链接的条目也能去 B 站官网登录观看。\n- 全屏播放可分别设置左、中、右区域的双击和长按操作。显示播放控件时，字幕移至进度条上方。弹幕搜索可过滤文件名里的集号、清晰度等干扰词。\n- 改进多视轨选择和详情页资源匹配，减少等待慢源的时间。画质选项取决于片源提供的实际视频轨道。\n",
       "ipas": []
     }
   ],
