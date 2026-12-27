@@ -7805,6 +7805,27 @@
   ],
   "venera-app/venera-prime": [
     {
+      "tag": "v2.8.7",
+      "name": "Venera Prime 2.8.7",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-27",
+      "published_at": "2026-12-27T12:38:25Z",
+      "body": "# Venera Prime 2.8.7\n\n## 本次更新\n\n- **SAF 取消清理、失败明细、worker 释放与冷启动自动续传开关 #90**（@suppermanzero；实现贡献：@JieZhiF）：\n  - 在 `safDownloadMode = staging` 下对已有本地漫画重新下载或追加时，启动原生批量拷贝前即登记新增 SAF 目标路径，取消时一并清理新增页与空新建章节目录，并保留原有文件；同时优化 Android SAF 取消清理路径。\n  - 补齐元数据加载（`comicInfo`）、封面下载（`cover`）与收尾校验（`finalize`）路径的失败明细记录，以及对应阶段重试成功后的自动清理。\n  - `_deleteDirectoriesInIsolate` 改为仅在涉及 `android://` 路径时初始化 `SAFTaskWorker`，并在 `try / finally` 中调用 `dispose()`。\n  - 在网络设置中新增「启动后自动继续未完成的下载」开关（默认关闭，维持原手动继续行为；开启后重启应用时自动恢复队列中未完成的下载任务）。\n- **#90 补充静态审阅问题修复 #90**（@suppermanzero；实现贡献：@JieZhiF）：\n  - 阅读页加载期间对 `_imageViewController` 增加空值保护，避免单击、复制或保存触发空指针异常。\n  - `retryAllErroredDownloads` 改为先清理错误标记再统一调用 `scheduleDownloads()`，不再逐任务调用 `startTaskManually`，遵守最大同时下载数限制。\n  - `switchToExistingLibrary` 先扫描目标目录再原子替换失效相对路径记录；扫描失败或目录消失时保留旧数据。\n  - `openFavPanel` 不再把整个侧栏生命周期包在 `DataSync.runBatched` 中，减少 WebDAV 自动同步延迟窗口。\n  - 「调试 → 清理中转缓存」前检查是否存在未完成下载任务，提示「请先完成或取消未完成的下载任务。」而非仅判断运行中任务。\n  - 将「没有图片」「未知错误」「打开文件夹失败」等提示文案接入 `.tl` 翻译，并修复 `lib/pages/settings/about.dart` 中 `sort_child_properties_last` lint 提示。\n- **冷启动漫画源异步初始化与无感首屏修复 #91**（@suppermanzero；实现贡献：@JieZhiF）：\n  - `ComicSourceManager` 暴露初始化就绪／进行中／错误状态，通过 `ensureComicSourcesInitialized()` 统一门控，移除原有固定 500ms 延迟；启动门控仅在首帧回调后放行（移除 50ms 兜底定时器），无头模式显式跳过门控。\n  - 分类、发现、搜索、聚合搜索、收藏及阅读页在源初始化期间改为静默延迟加载指示（`DelayedProgressIndicator`）或可重试错误状态，不再误显示空态或丢失已保存的网络收藏夹；统一 `SearchPage` 各状态 sliver 结构并跳过冷启动首次 200ms 展开动画，为 `FavoritesOverview` 预留网络收藏夹高度。\n  - 首页漫画源卡片在初始化或错误状态下隐藏 `0` 数量徽标并预留单行高度；`NaviPane` 首帧直接落到目标响应式断点；`storeState()` 补齐 `mounted` 守卫。\n  - 清理无效收藏（`removeInvalid`）等待初始化完成，失败时返回 `0` 且不删除数据；`LocalComic` 保留原网络下载来源的 `comicType`，使收藏／历史角标与收藏转换保持准确；`Unknown:<int>` source key 可往返还原原 `ComicType`。\n- **本地页按收藏状态筛选 #82**（@HHHHia；实现贡献：@JieZhiF）：在本地漫画页新增「全部 / 已收藏 / 未收藏」筛选条，并监听收藏与漫画源变化即时刷新列表。\n- **随机漫画记住上次筛选条件 #83**（@HHHHia；实现贡献：@JieZhiF）：在首页「随机漫画」弹窗中持久化来源、收藏夹与阅读状态筛选条件，并新增「保存偏好」按钮。\n- **阅读器保存／分享文件名转义与长度限制 #89**（@zhihezihe；实现贡献：@JieZhiF）：新增 `sanitizeSaveFileName()`，统一处理 `saveFile` 与 `Share` 的路径分隔符、特殊字符及 UTF-8 字节长度（",
+      "ipas": [
+        {
+          "name": "venera-prime-ios-2.8.7+287.ipa",
+          "size": 16919990,
+          "url": "https://github.com/venera-app/venera-prime/releases/download/v2.8.7/venera-prime-ios-2.8.7%2B287.ipa",
+          "id": 952177789,
+          "created_at": "2026-12-27T12:38:04Z",
+          "updated_at": "2026-12-27T12:38:17Z",
+          "digest": "sha256:04f4334c9632071d344d57a156e1f0c93e0fbda1d1e5ce878685a67655ebef9e",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v2.8.6",
       "name": "Venera Prime 2.8.6",
       "pre": false,
@@ -24119,27 +24140,27 @@
       "pre": true,
       "draft": false,
       "date": "2026-12-27",
-      "published_at": "2026-12-27T09:31:47Z",
-      "body": "**Commit:** [253799adc4e728aa5fa12920177de5d5b3d9cfdb](https://github.com/LiveContainer/LiveContainer/commit/253799adc4e728aa5fa12920177de5d5b3d9cfdb)\n**Message:** allow managing add-ons in non primary lc\n\nThis is a nightly release [created automatically with GitHub Actions workflow](https://github.com/LiveContainer/LiveContainer/actions/runs/52088224297/attempts/1).",
+      "published_at": "2026-12-27T12:37:09Z",
+      "body": "**Commit:** [9f1b58f4fdba7618a0878f3bd956b2c5c3b92d7c](https://github.com/LiveContainer/LiveContainer/commit/9f1b58f4fdba7618a0878f3bd956b2c5c3b92d7c)\n**Message:** Sign tweak when added\n\nThis is a nightly release [created automatically with GitHub Actions workflow](https://github.com/LiveContainer/LiveContainer/actions/runs/52109176521/attempts/1).",
       "ipas": [
         {
           "name": "LiveContainer+SideStore.ipa",
-          "size": 22038697,
+          "size": 22044530,
           "url": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer%2BSideStore.ipa",
-          "id": 951399616,
-          "created_at": "2026-12-27T09:31:47Z",
-          "updated_at": "2026-12-27T09:32:00Z",
-          "digest": "sha256:cfef108cf10e5b24358edafe9f87e8959a3b674100383cc21b75bb2f250ecbd0",
+          "id": 952173347,
+          "created_at": "2026-12-27T12:37:09Z",
+          "updated_at": "2026-12-27T12:37:23Z",
+          "digest": "sha256:17d8ca9202d594cc0ac1b6f044f6dcf38a0f2f260dbda71759349c87ad6103ed",
           "state": "uploaded"
         },
         {
           "name": "LiveContainer.ipa",
-          "size": 3081712,
+          "size": 3087542,
           "url": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer.ipa",
-          "id": 951399608,
-          "created_at": "2026-12-27T09:31:47Z",
-          "updated_at": "2026-12-27T09:31:48Z",
-          "digest": "sha256:dc67baf65087abd8b277955270beed7b57799f8633c5ea0887a3e92c26ae676a",
+          "id": 952173353,
+          "created_at": "2026-12-27T12:37:09Z",
+          "updated_at": "2026-12-27T12:37:10Z",
+          "digest": "sha256:3f3f40c8de9332b68c6a8ac3defe4be7846aa4265333fa2ecf8636be13d85d98",
           "state": "uploaded"
         }
       ]
