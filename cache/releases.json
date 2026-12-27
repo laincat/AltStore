@@ -7239,6 +7239,27 @@
   ],
   "Kyosee/VeneraX": [
     {
+      "tag": "v3.0.7",
+      "name": "v3.0.7",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-27",
+      "published_at": "2026-12-27T01:38:12Z",
+      "body": "## 下载安装 / Downloads\n\n**手动安装或更新请从下表选择完整安装包。** 不确定 Android 架构时请选择通用 APK。\n**For manual installs or updates, choose a full package below.** Use the universal APK if unsure of your Android architecture.\n\n> `.patch` 和 `update-manifest.json` 仅供应用自动更新使用，无法直接安装，无需手动下载。\n> `.patch` files and `update-manifest.json` are for in-app updates only. They cannot be installed manually.\n\n| 平台 / Platform | 安装包 / Package | 其他版本 / Alternatives |\n| --- | --- | --- |\n| Android | [通用 APK / Universal](https://github.com/Kyosee/VeneraX/releases/download/v3.0.7/VeneraX-3.0.7.apk) | [ARM64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.7/VeneraX-3.0.7-arm64-v8a.apk) · [ARMv7](https://github.com/Kyosee/VeneraX/releases/download/v3.0.7/VeneraX-3.0.7-armeabi-v7a.apk) · [x86_64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.7/VeneraX-3.0.7-x86_64.apk) |\n| Windows | [安装版 / Installer](https://github.com/Kyosee/VeneraX/releases/download/v3.0.7/VeneraX-3.0.7-windows-installer.exe) | [便携版 / Portable ZIP](https://github.com/Kyosee/VeneraX/releases/download/v3.0.7/VeneraX-3.0.7-windows.zip) |\n| macOS | [DMG](https://github.com/Kyosee/VeneraX/releases/download/v3.0.7/VeneraX-3.0.7%2B273.dmg) | — |\n| iOS | [未签名 IPA / Unsigned](https://github.com/Kyosee/VeneraX/releases/download/v3.0.7/VeneraX-ios-3.0.7%2B273.ipa) | — |\n| Linux | [AppImage x86_64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.7/VeneraX-3.0.7-x86_64.AppImage) · [AppImage ARM64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.7/VeneraX-3.0.7-aarch64.AppImage) | [Debian x86_64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.7/VeneraX-3.0.7-amd64.deb) · [Debian ARM64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.7/VeneraX-3.0.7-arm64.deb) · [Arch x86_64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.7/VeneraX-3.0.7-273-x86_64.pkg.tar.zst) |\n| HarmonyOS | [ARM64 真机 / Unsigned HAP](https://github.com/Kyosee/VeneraX/releases/download/v3.0.7/VeneraX-3.0.7%2B273-harmonyos-unsign",
+      "ipas": [
+        {
+          "name": "VeneraX-ios-3.0.7+273.ipa",
+          "size": 41448398,
+          "url": "https://github.com/Kyosee/VeneraX/releases/download/v3.0.7/VeneraX-ios-3.0.7%2B273.ipa",
+          "id": 949675306,
+          "created_at": "2026-12-27T01:36:30Z",
+          "updated_at": "2026-12-27T01:36:32Z",
+          "digest": "sha256:d32734f644977b61e76384e348fc05a477b98a7d23f16243666de5f98658dce7",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v3.0.6",
       "name": "v3.0.6",
       "pre": false,
@@ -7777,27 +7798,6 @@
           "created_at": "2026-08-27T07:33:22Z",
           "updated_at": "2026-08-27T07:33:26Z",
           "digest": "sha256:9b843c763499951e4d558dd512c3e4c6ff0b6ef483e39c5c23eb230a95932ef8",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v2.2.9",
-      "name": "v2.2.9",
-      "pre": false,
-      "draft": false,
-      "date": "2026-08-25",
-      "published_at": "2026-08-25T12:27:59Z",
-      "body": "> **Language / 语言**: [English](https://github.com/Kyosee/VeneraX/blob/v2.2.9/release-notes/v2.2.9.en.md) · [简体中文](https://github.com/Kyosee/VeneraX/blob/v2.2.9/release-notes/v2.2.9.zh-CN.md)\n\n## What's Changed\n\n### Added\n- Reading Statistics now supports swiping a comic left to delete its record\n\n### Changed\n- The Reading Statistics sort choice is now saved with your synced data\n\n### Fixed\n- Fixed some comic covers not showing\n- Fixed the app crashing when a network request failed\n- Fixed pressing back while editing the home layout leaving the app instead of exiting edit mode\n- Fixed Reading Statistics still listing blocked comics\n\n**Full Changelog**: https://github.com/Kyosee/VeneraX/compare/v2.2.8...v2.2.9\n",
-      "ipas": [
-        {
-          "name": "VeneraX-ios-2.2.9+239.ipa",
-          "size": 35242955,
-          "url": "https://github.com/Kyosee/VeneraX/releases/download/v2.2.9/VeneraX-ios-2.2.9%2B239.ipa",
-          "id": 529167728,
-          "created_at": "2026-08-25T12:27:53Z",
-          "updated_at": "2026-08-25T12:27:55Z",
-          "digest": "sha256:a222b407a4db27b3335aab3cdee0d0a6584f78e408f2d9d7c811c6769fe24c94",
           "state": "uploaded"
         }
       ]
