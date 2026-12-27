@@ -61880,6 +61880,37 @@
   ],
   "gunnerkidBT/TwitchAdBlock": [
     {
+      "tag": "v32.5-0.1.41",
+      "name": "TwitchMods 0.1.41 for Twitch 32.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-27",
+      "published_at": "2026-12-27T17:46:31Z",
+      "body": "## What's New\n\n**Korean.** TwitchMods settings show in Korean when Twitch is set to Korean (iOS Settings → Apps → Twitch → Language).\n\n**Keep Deleted Messages fixes.**\n- In your own channel, a message you delete is now marked by Twitch itself, with \"(Deleted by your name)\" after it. Only that message is marked, even if you sent the same text twice, and messages that are only emotes work too.\n- Sending the same text again no longer changes how the deleted one looks.\n- A faded message stays faded after you press and hold it.\n\n**Tapping the lock screen player opens Twitch** on installs where it did nothing or only made the player bigger, such as ones signed with Feather or RyukSign. The Dynamic Island on those installs now works like the App Store app too: it shows the stream in audio only mode, but not while video plays. Thanks to YTMACE for the fix.\n\n**Fixed: past broadcasts ignoring taps on iOS 27.3.1.** After turning the phone, tapping the video didn't bring up its buttons, so you couldn't go full screen, pause or skip.\n\n**Fixed: a \"Replying to\" pop-up when tapping the stream.** It could open on any tap after watching a chat with replies in landscape or on iPad.\n\n**Hide Subscribe Buttons covers landscape and iPad too.** Twitch is trying out Gift and Subscribe buttons over the video or at the top of chat there; the setting now hides those as well.\n\n**Hide Stream in Dynamic Island is removed.** It's no longer needed for video, which now stays out of the Dynamic Island by itself.\n",
+      "ipas": [
+        {
+          "name": "tv.twitch-32.5-TwitchAdBlock-0.1.41-no-plugins.ipa",
+          "size": 189417791,
+          "url": "https://github.com/gunnerkidBT/TwitchAdBlock/releases/download/v32.5-0.1.41/tv.twitch-32.5-TwitchAdBlock-0.1.41-no-plugins.ipa",
+          "id": 953558956,
+          "created_at": "2026-12-27T17:41:00Z",
+          "updated_at": "2026-12-27T17:41:14Z",
+          "digest": "sha256:1720e49b1da4e9e28cccb59ba73943847531877234a156ced8d6cb4274d76085",
+          "state": "uploaded"
+        },
+        {
+          "name": "tv.twitch-32.5-TwitchAdBlock-0.1.41.ipa",
+          "size": 200842336,
+          "url": "https://github.com/gunnerkidBT/TwitchAdBlock/releases/download/v32.5-0.1.41/tv.twitch-32.5-TwitchAdBlock-0.1.41.ipa",
+          "id": 953582137,
+          "created_at": "2026-12-27T17:46:09Z",
+          "updated_at": "2026-12-27T17:46:30Z",
+          "digest": "sha256:5f82a53e6327f5eea9d9bb5e72be843dd186f703a6713941d14091f99bf50c42",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v32.5-0.1.40",
       "name": "TwitchMods 0.1.40 for Twitch 32.5",
       "pre": false,
