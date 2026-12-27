@@ -44522,6 +44522,47 @@
   ],
   "Pilipala9919/MarcoMovie": [
     {
+      "tag": "ios-v0.9.4",
+      "name": "Marco Movie iOS / iPadOS 0.9.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-27",
+      "published_at": "2026-12-27T14:38:26Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n# Marco Movie iOS / iPadOS 0.9.4（构建号 132）\n\n发布日期：2026-12-27。\n\n## 播放与连播优化\n\n- **收起控制中心或通知中心后恢复画面**。小窗和全屏结合首帧、播放进度判断是否已起播，长时间无输出时尝试恢复。\n- **改善部分 4K 视频的绿紫偏色**。优先读取视频轨的 Dolby Vision 信息，减少因文件名、分辨率或编码标签误判带来的偏色。\n- **全屏和小窗连播时提前准备下一集**。根据章节、本片设置或同一季多集的跳过记录识别片头片尾，跳过后可以撤销。换集耗时仍受片源和网络影响。\n- **自动加载不再覆盖手选字幕**。可按听到的台词校准外挂字幕，两次校准还能修正逐渐增大的时间偏差。\n\n## 片源与影片资料修复\n\n- **换源后保留影片资料**。匹配网盘或切换线路时，简介、地区、评分、演职员和海报继续使用首页对应的作品资料。\n- **减少片源相互干扰**。分开管理不同订阅和站点的脚本会话、缓存与预加载结果，改善同名站点的加载稳定性。支持打开片源自带的配置菜单。\n- **改善线路选择**。结合实际起播和卡顿记录推荐线路，遇到播放故障时尝试匹配同一集。播放器内可查看脱敏播放报告。\n\n## 首页、详情页与「我的」更新\n\n- **演员页滚动更流畅**。图片在后台按尺寸解码，提前加载附近海报。滑动时减少重复排版，头图加载完成后保留作品列表的位置。\n- **首页与详情页增加轻微景深**。海报与艺术字随设备倾斜分层移动，开启「减少动态效果」或低电量模式时停用。首页下滑后，悬浮标志在回滑时才还原。小窗收藏按钮改为圆角。\n- **追剧日历**。在收藏页查看有播出日期的剧集和追剧进度，可按需开启提醒。\n- **观影年度报告**。在「我的」按年、月查看实际播放时长和常看的类型、演员、导演。仅从本版起在本机累计公开观影记录，删除记录会同步移除对应统计。\n\n## 安装包与文件校验（SHA-256）\n\n两种安装包均为未签名 IPA，沿用原应用标识。请按系统版本选择。\n\n| 文件 | 适用范围 | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.9.4-ios-iphone-ipad-unsigned.ipa` | iOS 15 及以上，iPhone 和 iPad 推荐 | `eeae37c16e166baea38e713350ca4184462343c95eb2ae24a54c14e4b5db78bb` |\n| `MarcoMovie-0.9.4-ios-unsigned.ipa` | 同一主包的兼容文件名 | `eeae37c16e166baea38e713350ca4184462343c95eb2ae24a54c14e4b5db78bb` |\n| `MarcoMovie-0.9.4-ios14-unsigned.ipa` | iOS 14 兼容包 | `fe3d59bb51c0b868c5bc7d8f837d76f548e2d55841b521acf6bef381a8a10773` |\n| `MarcoMovie-ios-v0.9.4-source.zip` | 68962674 | `fb5ebf6db542dda17c16b0d39dfe60ff9a2655a5125f17b5e93591df06a1cbc3` |\n\n## 验证范围\n\n[构建提交 9829fb35](https://github.com/Pilipala9919/MarcoMovie/commit/9829fb3594913c2c6ea3c425a7916cf8d7c30d16) 的 [GitHub Actions 检查](https://github.com/Pilipala9919/MarcoMovie/actions/runs/52118340643) 覆盖工程与打包测试、Swift 核心测试、iPhone 和 iPad 横竖屏模拟器回归、两种 IPA 构建和验包。模拟器无法完整验证真机硬解色彩、滚动帧率和重力感应效果。\n\n> 发布目标主线提交：[`7326adba`](https://github.com/Pilipala9919/MarcoMovie/commit/7326adba55070f8b4708a3d3cb61d18bb6c75f7c)\n",
+      "ipas": [
+        {
+          "name": "MarcoMovie-0.9.4-ios-iphone-ipad-unsigned.ipa",
+          "size": 68403460,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.9.4/MarcoMovie-0.9.4-ios-iphone-ipad-unsigned.ipa",
+          "id": 952723246,
+          "created_at": "2026-12-27T14:38:02Z",
+          "updated_at": "2026-12-27T14:38:25Z",
+          "digest": "sha256:eeae37c16e166baea38e713350ca4184462343c95eb2ae24a54c14e4b5db78bb",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.9.4-ios-unsigned.ipa",
+          "size": 68403460,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.9.4/MarcoMovie-0.9.4-ios-unsigned.ipa",
+          "id": 952723245,
+          "created_at": "2026-12-27T14:38:02Z",
+          "updated_at": "2026-12-27T14:38:22Z",
+          "digest": "sha256:eeae37c16e166baea38e713350ca4184462343c95eb2ae24a54c14e4b5db78bb",
+          "state": "uploaded"
+        },
+        {
+          "name": "MarcoMovie-0.9.4-ios14-unsigned.ipa",
+          "size": 70962087,
+          "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.9.4/MarcoMovie-0.9.4-ios14-unsigned.ipa",
+          "id": 952723244,
+          "created_at": "2026-12-27T14:38:02Z",
+          "updated_at": "2026-12-27T14:38:09Z",
+          "digest": "sha256:fe3d59bb51c0b868c5bc7d8f837d76f548e2d55841b521acf6bef381a8a10773",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "ios-v0.9.3",
       "name": "Marco Movie iOS / iPadOS 0.9.3",
       "pre": false,
@@ -46130,16 +46171,6 @@
       "date": "2026-12-01",
       "published_at": "2026-12-01T03:47:01Z",
       "body": "## Android TV / 盒子 0.6.12（109）\n\n- 触摸电视可以点按画面呼出播放控制，点返回进入播放详情，首页大海报支持横滑切换。\n- 提高首页大海报区域，继续观看与热门内容下移。可见卡片会主动加载，缺图时按片名尝试补查竖版。\n- 播放返回详情时将退出与收藏固定在顶部安全区域，沿用详情页的边距。\n- 换线路弹窗按名称宽度在两到四列之间调整。\n- 修复共用网盘配置的嵌套登录字段与部分旧式 Cookie 文件映射，保留同步确认。",
-      "ipas": []
-    },
-    {
-      "tag": "android-tv-v0.6.11",
-      "name": "Marco Movie Android 电视 / 盒子 0.6.11",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-01",
-      "published_at": "2026-12-01T02:10:50Z",
-      "body": "## Android TV / 盒子 0.6.11（108）\n\n- 优化首页与详情的背景图加载。有横图缓存时先显示缓存，待 TMDB 高清横图就绪后更新。电视记住上次可用的 TMDB 地址，低内存设备优先请求尺寸合适的横图。\n- 修复已确认的网盘同步在片源配置重载后失效的问题。扩展引擎重新读取当前有效凭据，兼容不同线路的网盘别名、嵌套 Cookie 字段及脚本存储，保留同步前的确认和账号隔离。\n- 已在小米 Android 9 电视覆盖升级，验证真实 TMDB 请求和有缓存时的首图速度。特殊插件自有登录流程仍需具体线路核对。",
       "ipas": []
     }
   ],
