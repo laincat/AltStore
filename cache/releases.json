@@ -61755,6 +61755,27 @@
       ]
     },
     {
+      "tag": "test-0.1.40-test15",
+      "name": "Test build 0.1.40-test15 (issues #44, #45, #46)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-27",
+      "published_at": "2026-12-27T06:28:03Z",
+      "body": "Test build, not a release. For Twitch 32.5 (included in the IPA). Includes everything in 0.1.40.\n\n- Tapping the lock screen player opens Twitch on installs where it did nothing or only made the player bigger, such as ones signed with Feather or RyukSign. The Dynamic Island there now works like the App Store app: it shows the stream in audio only mode, not while video plays (#44)\n- Fixed: a \"Replying to\" pop-up when tapping the stream (#45)\n- Hide Subscribe Buttons also hides the new Gift and Subscribe buttons in landscape and on iPad (#46)\n- Keep Deleted Messages: in your own channel, only the message you deleted is marked, and faded messages stay faded after you press and hold them\n- Settings in Korean (#42)\n- Hide Stream in Dynamic Island is removed, as video now stays out of it by itself\n",
+      "ipas": [
+        {
+          "name": "TwitchMods-0.1.40-test15.ipa",
+          "size": 200841837,
+          "url": "https://github.com/gunnerkidBT/TwitchAdBlock/releases/download/test-0.1.40-test15/TwitchMods-0.1.40-test15.ipa",
+          "id": 950715895,
+          "created_at": "2026-12-27T06:27:43Z",
+          "updated_at": "2026-12-27T06:28:02Z",
+          "digest": "sha256:c4c5cf9e7181d2a4887a6e15760ef9b2cdb87a8e176db4e3776fc708e61f9ed0",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v32.5-0.1.39",
       "name": "TwitchMods 0.1.39 for Twitch 32.5",
       "pre": false,
