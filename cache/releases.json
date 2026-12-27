@@ -19099,6 +19099,27 @@
   ],
   "Leviidev/Husk": [
     {
+      "tag": "3.5.1",
+      "name": "3.5.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-27",
+      "published_at": "2026-12-27T22:20:24Z",
+      "body": "## What's new?\n\n3.5.1 fixes the in-app file importer on iOS 27. Picking files never called back when the sheet listed files and folders together, so APKs and other files chosen that way never arrived.\n\n### File importer on iOS 27\n- The in-app picker finishes when you pick files from a sheet that also lists folders\n- Importing APKs and other files through that picker works again on iOS 27\n\n## Known Issues\n- Android 17 can't share a session with JIT. If JIT is on or still turning on, Husk asks you to close it. Open it again and Android 17 starts by itself, without JIT\n- Android 17 can hit a GPU fault after it boots, which can close Husk. We've seen this on an iPad (10th generation)\n- Without JIT, Minecraft, some Flutter apps and some LÖVE games can fail\n- Browsers (Firefox, Brave, Opera) don't run yet because they need separate helper processes\n- Husk's Java runtime still has no garbage collector, so big apps can run out of memory in long sessions (#191)\n- Touch doesn't work yet in Godot 3 games (#200)\n- Apps with anti-tamper still won't run, and neither will apps that need Google Play services or a Google account\n- Winlator containers don't run\n- The older emulated Android is still slow. Use the translation layer for games\n\n## Thanks\nThanks to @RedsonBr140, @rakleed, @nanomolydev, @Na-Bian, @M1p0, @xiaoxin902, @younggglcy, @RageMC, @maojhx and @ruditimmermans for their work on this release, and to everyone who sent logs and crash reports ❤️\n\n## Links\n- Website: https://itslevii.dev\n",
+      "ipas": [
+        {
+          "name": "Husk.ipa",
+          "size": 316418382,
+          "url": "https://github.com/Leviidev/Husk/releases/download/3.5.1/Husk.ipa",
+          "id": 954749754,
+          "created_at": "2026-12-27T22:19:42Z",
+          "updated_at": "2026-12-27T22:20:19Z",
+          "digest": "sha256:b5f2a12739e03a33f015a7f335aea4aac07a0e53ee42c27033b3fd1959b9ee9e",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "3.5",
       "name": "3.5",
       "pre": false,

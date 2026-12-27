@@ -181,7 +181,7 @@
 
 `com.husk.app` · [Leviidev/Husk](https://github.com/Leviidev/Husk)
 
-- 默认 `3.5`（构建 `150`） · iOS 15.5+ · [发行记录](https://github.com/Leviidev/Husk/releases/tag/3.5)
+- 默认 `3.5.1`（构建 `151`） · iOS 15.5+ · [发行记录](https://github.com/Leviidev/Husk/releases/tag/3.5.1)
 
 [回到本分类](#应用)
 
