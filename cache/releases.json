@@ -13409,6 +13409,27 @@
   ],
   "twobirdsfly/Hentai-Park": [
     {
+      "tag": "v0.18.6",
+      "name": "HentaiPark v0.18.6",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-27",
+      "published_at": "2026-12-27T19:14:19Z",
+      "body": "## 中文\n\n### 新功能\n\n- 聚合搜索可按站点语言自动补充译词，同时保留原词。此选项默认关闭，无痕模式下暂停自动翻译。\n- 发现页可开启“优先最新”。有最新列表的站点会优先展示新作品，其他站点保留原来的入口。\n- 支持原站收藏的站点可在书架切换查看本地收藏和原站收藏。部分点播视频可显示原站弹幕。\n- 网络设置新增自定义 DoH。Windows 需重启应用后生效，Web 管理员可通过 WEB_DOH_URL 配置。\n\n### 改进\n\n- 聚合搜索优先显示精确匹配的作品，再显示标题或标签包含关键词的作品。已隐藏的结果不参与排序。\n- Android 首页预览会沿用对应频道保存的筛选条件，支持记住日期范围和部分目录多选项。\n- Apple 端可从直播详情封面直接播放。Android 横屏打开部分旧版网页游戏时，画面会按屏幕大小缩放。\n- Android 和 Apple 端导入 Cookie 后会显示导入状态，格式错误和保存失败分别提示。\n\n### 修复\n\n- 修复了 iPhone 和 iPad 在全屏、画中画与页面内播放之间切换时可能丢失画面的问题。\n- 修复了 Android 小说阅读时段落间距过大和复制时换行异常的问题。翻译失败时会区分限额和保存错误。\n- 视频下载续传时，同一线路仅更新播放列表签名或过期时间后，仍可复用校验通过的分片。\n\n### 插件更新\n\n- 每日大赛 0.0.18 适配新版发布页的轮换线路。MissAV 0.0.19 改进登录状态识别。\n- Hanime1 0.0.16 改进标签、日期和时长筛选。Iwara 0.0.9 更新列表、分级筛选和预览图。\n- 91短剧 0.0.15、黄豆短剧 0.0.15 和黄果短剧 0.0.18 改进了线路切换。\n- CamwhoresBay 亚洲录播 0.0.7、Eporner 0.0.14、Pornhub 0.0.19、Rule34Video 0.0.15、XVideos 0.0.15 和 PornPics 0.0.15 增加了榜单或排序选项。\n- EroASMR 0.0.6 新增百强榜，色文网 0.0.14 和 Gamcore 0.0.5 增加了排序选项，itch.io 0.0.6 新增 HTML5 游戏目录。\n\n## English\n\n### New\n\n- Aggregate search can add translated terms for each site's language while keeping your original query. This option is off by default and pauses in incognito mode.\n- Turn on Prefer latest in Discover to see new releases first on sites with a latest feed. Other sites keep their usual starting page.\n- Switch between local and site favorites on the bookshelf where supported. Some on-demand videos can now show timed comments from the site.\n- Network settings now accept a custom DNS over HTTPS endpoint. Restart the app on Windows to apply it. Web administrators can set WEB_DOH_URL.\n\n### Improvements\n\n- Aggregate search lists exact matches first, followed by titles and tags containing your keywords. Hidden items no longer affect the order.\n- Android home previews use the filters saved for each feed, including date ranges and selections from supported multi-select directories.\n- On Apple devices, tap a live stream's cover to start playback. On Android, older web games with a fixed layout now fit the screen better in ",
+      "ipas": [
+        {
+          "name": "HentaiPark-0.18.6-104-ios-arm64-unsigned.ipa",
+          "size": 21905095,
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.18.6/HentaiPark-0.18.6-104-ios-arm64-unsigned.ipa",
+          "id": 953962674,
+          "created_at": "2026-12-27T19:13:49Z",
+          "updated_at": "2026-12-27T19:13:51Z",
+          "digest": "sha256:3ee1e81c51d3fad6c36bf99319fbea797e462be6c07250e94167f8e4b276f953",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.18.5",
       "name": "HentaiPark v0.18.5",
       "pre": false,
@@ -13938,16 +13959,6 @@
       "date": "2026-11-14",
       "published_at": "2026-11-14T03:38:20Z",
       "body": "## 中文\n\n### 改进\n- 世界书详情页打开后直接展示条目内容，减少额外操作。\n- 支持 Chub AI 常见的嵌套世界书结构，并按每条目扫描深度解析触发内容。\n\n### 修复\n- 修复 Chub AI 世界书选择性条目在次关键词为空时无法触发的问题。\n- 修复展开世界书条目时可能出现界面错误的问题。\n- 修复酒馆提示词、会话和网络请求处理中的兼容性问题。\n\n### 插件更新\n- Chub AI 更新至 0.0.4。\n- Character Tavern 更新至 0.0.4。\n- RisuRealm 更新至 0.0.2。\n\n## English\n\n### Improvements\n- Open lorebook details directly to the entry contents with fewer extra steps.\n- Support common nested Chub AI lorebook structures and per-entry scan depth matching.\n\n### Fixes\n- Fixed Chub AI selective entries failing to trigger when secondary keywords are empty.\n- Fixed an interface error that could occur while expanding lorebook entries.\n- Fixed compatibility issues in Tavern prompts, conversations, and network request handling.\n\n### Plugin updates\n- Updated Chub AI to 0.0.4.\n- Updated Character Tavern to 0.0.4.\n- Updated RisuRealm to 0.0.2.\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.14.1",
-      "name": "HentaiPark v0.14.1",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-14",
-      "published_at": "2026-11-14T02:08:11Z",
-      "body": "## 中文\n\n### 改进\n- 优化酒馆角色卡和世界书详情页操作布局，收藏保留在主操作区，保存与原文件导出移至更多菜单。\n- 世界书改用独立的分段浏览页面，大型世界书按需加载词条，减少详情页展开和滚动时的卡顿。\n- 酒馆详情、会话标题、世界书内容和已保存资源接入公共翻译能力。\n- Character Tavern 支持完整分页、排序、标签包含与排除、令牌长度、世界书和原创内容筛选。\n- 酒馆书库提供角色卡、世界书、会话与备份的分开导入入口，并校验导入类型。\n\n### 插件更新\n- 新增 RisuRealm 源 0.0.1，支持角色卡与世界书搜索、详情和访客下载。\n- 更新 Chub AI 源至 0.0.3，补充酒馆入口与筛选文案翻译。\n- 更新 Character Tavern 源至 0.0.3，支持分页、官方筛选和多语言文案。\n\n### 注意事项\n- 酒馆需自行配置 AI 服务；消息、角色设定、用户人格及匹配的世界书内容会发送至所选服务，可能产生费用。\n- 会话导出与书库备份未加密，应妥善保管；AI 服务配置和密钥不包含在备份中。\n\n## English\n\n### Improvements\n- Refined Tavern character and lorebook detail actions: favorites stay in the primary action area, while local save and original-file export move into More.\n- Moved lorebook entries to a separate segmented viewer that loads large books on demand, reducing detail-page layout and scrolling jank.\n- Added shared translation support to Tavern details, conversation titles, lorebook content, and saved resources.\n- Added full Character Tavern pagination, sorting, included and excluded tags, token-length, lorebook, and original-content filters.\n- Added separate import entry points for character cards, lorebooks, conversations, and backups with type validation.\n\n### Plugin updates\n- Added the RisuRealm source 0.0.1 with character and lorebook search, details, and guest downloads.\n- Updated Chub AI to 0.0.3 with translated Tavern entry and filter labels.\n- Updated Character Tavern to 0.0.3 with pagination, official filters, and multilingual labels.\n\n### Notes\n- Tavern requires your own AI service. Messages, character settings, user personas, and matched lorebook content are sent to that service and may incur charges.\n- Conversation exports and library backups are unencrypted and should be stored safely. AI service settings and keys are excluded from backups.\n",
       "ipas": []
     }
   ],
