@@ -24543,6 +24543,27 @@
   ],
   "willfaust/Madeira": [
     {
+      "tag": "v0.3.23",
+      "name": "Madeira 0.3.23",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-27",
+      "published_at": "2026-12-27T03:29:03Z",
+      "body": "**New since 0.3.19** (0.3.20 to 0.3.22 were test builds: everything in them is here)\n\n<!-- news: Runtime downloads that carry on after a stall, message boxes that take taps, and fixes for Halo MCC and Fallout 76. -->\n\n**The app**\n- Downloads in Settings > Runtimes try again and go on where they stopped, instead of ending with \"The request timed out\"\n- A Steam download now says why it doesn't come from a PC on your network, and Madeira finds some PCs it used to miss\n- When Steam refuses to start a game, the start screen says so and tells you what to do, instead of \"Steam is installing content\"\n- Madeira goes back to the Library after you leave a game that was started by a launcher, instead of staying on its last picture\n- The app icon is lit from behind, and it should show your wallpaper through it with the iPhone's Clear icon look\n\n**Games**\n- OK and X on a game's own message box should take taps, also when the box is drawn over the game\n- Resident Evil Requiem and other DirectX 12 games should no longer stop when Apple's shader converter crashes once: Madeira tries again\n- Halo: The Master Chief Collection should get past its loading screen to the Microsoft sign-in on the first start\n- Fallout 76 should no longer close right at the start\n- Minecraft Dungeons II (Xbox copy) is told that you are signed in and online\n- Overwatch gets two more fixes. It still doesn't get into the game\n- Aokana has new recommended settings (thanks to wenze-allen)\n\n**Before you install**\n- It installs over the version you have and uses the same app ID. The build number is 323.\n- Game logs are sent to the Madeira team after each run. To stop that: Settings > Logs > Send crash reports.\n\n**What might not work yet**\n- This version has passed its tests on a computer and has run once on an iPad. It has not been run on an iPhone yet, and the new fixes are not confirmed on a device. If something is worse than before, 0.3.19 is still here to download, and a report with Get Help in the app helps.\n",
+      "ipas": [
+        {
+          "name": "Madeira-0.3.23.ipa",
+          "size": 446446934,
+          "url": "https://github.com/willfaust/Madeira/releases/download/v0.3.23/Madeira-0.3.23.ipa",
+          "id": 950047762,
+          "created_at": "2026-12-27T03:18:58Z",
+          "updated_at": "2026-12-27T03:20:34Z",
+          "digest": "sha256:5f00b818f52b98952b84dd5f21f05fa627799818d594160f9695f1e14306364a",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.3.19",
       "name": "Madeira 0.3.19",
       "pre": false,
