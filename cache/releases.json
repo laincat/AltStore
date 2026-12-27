@@ -490,6 +490,27 @@
   ],
   "openAnimeFlow/AnimeFlow": [
     {
+      "tag": "v2.8.2",
+      "name": "AnimeFlow 2.8.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-27",
+      "published_at": "2026-12-27T14:50:43Z",
+      "body": "## 更新内容\n\n# 2.8.2 更新\n\n## 优化\n\n- 使用WebSocket管理在线状态，播放器相关事件和心跳不在发送大量请求\n- 社区在线数据在登录状态变化时重建数据订阅\n\n## 修复\n\n- 优化部分ui细节\n\n## 通知\n\n- 无法获取弹幕是因为本月(12.25)起弹幕api额度耗尽，下个月恢复。后端已新增缓存服务减缓额度消耗避免再次出现无法获取弹幕的情况。\n- 现在不在允许同一平台同时登录一个账号，例如一台android设备登陆了账号a另一台android设置再登录账号a原来的设备账号就会下线但是ios设备登录的账号a不受影响\n\n---\n\n## 下载\n- 每个设备的安装包后缀: ``苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip或.exe)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)``\n- android分多个包: ``v7a(32位架构旧手机或TV)、arm64(新手机,推荐用这个)、x86(模拟器) ``\n- windows分多个包: ``.zip(解压直接使用)、.exe(安装后使用，推荐用这个) ``\n",
+      "ipas": [
+        {
+          "name": "AnimeFlow-ios-2.8.2.ipa",
+          "size": 40144782,
+          "url": "https://github.com/openAnimeFlow/AnimeFlow/releases/download/v2.8.2/AnimeFlow-ios-2.8.2.ipa",
+          "id": 952784306,
+          "created_at": "2026-12-27T14:50:24Z",
+          "updated_at": "2026-12-27T14:50:41Z",
+          "digest": "sha256:575dcde7c2ac9fe36aca65e302025fd803c97dd48f1eba32b457aaa528d2fbbb",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v2.8.1",
       "name": "AnimeFlow 2.8.1",
       "pre": false,
@@ -1094,27 +1115,6 @@
           "created_at": "2026-05-17T17:28:10Z",
           "updated_at": "2026-05-17T17:28:11Z",
           "digest": "sha256:2a0d453b016a82778b9da79a9d302c9db36c947eb78c38ccca5c45d956a2debd",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v1.9.5",
-      "name": "AnimeFlow 1.9.5",
-      "pre": false,
-      "draft": false,
-      "date": "2026-05-11",
-      "published_at": "2026-05-11T12:31:40Z",
-      "body": "### 🔄 更新内容\n\n- 修复ios登录授权时没有回调跳转回应用问题\n\n---\n\n### 📦 下载\n- 每个设备的安装包后缀: ``苹果手机(.ipa)、 安卓手机(.apk)、windows电脑(.zip)、mac电脑(.dmg)、linux电脑(.tar.gz或.deb)``\n- android分多个包: ``v7a(旧手机)、arm64(新手机,推荐用这个)、x86(模拟器) ``\n- windows分多个包: ``.zip(解压直接使用)、.exe(安装后使用) ``\n",
-      "ipas": [
-        {
-          "name": "AnimeFlow-ios-1.9.5.ipa",
-          "size": 22340351,
-          "url": "https://github.com/openAnimeFlow/AnimeFlow/releases/download/v1.9.5/AnimeFlow-ios-1.9.5.ipa",
-          "id": 417427924,
-          "created_at": "2026-05-11T12:31:42Z",
-          "updated_at": "2026-05-11T12:31:43Z",
-          "digest": "sha256:5b2c621b6ee3d30629b2b6a10b64d127786d3a1cc3e29b762817facc240ce723",
           "state": "uploaded"
         }
       ]
