@@ -126,7 +126,7 @@
 
 `com.example.piliplus` · [bggRGjQaUbCoE/PiliPlus](https://github.com/bggRGjQaUbCoE/PiliPlus)
 
-- 默认 `2.2.2`（构建 `5717`） · iOS 15.0+ · [发行记录](https://github.com/bggRGjQaUbCoE/PiliPlus/releases/tag/2.2.2-pre)
+- 默认 `2.2.2`（构建 `5726`） · iOS 15.0+ · [发行记录](https://github.com/bggRGjQaUbCoE/PiliPlus/releases/tag/2.2.2-pre2)
 - 兼容 `2.1.0`（构建 `5109`） · iOS 14.0+ · [发行记录](https://github.com/bggRGjQaUbCoE/PiliPlus/releases/tag/2.1.0)
 - 兼容 `2.0.7`（构建 `4946`） · iOS 13.0+ · [发行记录](https://github.com/bggRGjQaUbCoE/PiliPlus/releases/tag/2.0.7.1)
 
