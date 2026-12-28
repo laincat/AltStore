@@ -24628,6 +24628,27 @@
   ],
   "willfaust/Madeira": [
     {
+      "tag": "v0.3.30",
+      "name": "Madeira 0.3.30",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-28",
+      "published_at": "2026-12-28T04:27:03Z",
+      "body": "<!-- news: Madeira 0.3.30 is out, with a new Report button, rumble on the iPhone, an up-to-date JIT helper and fixes for many games. -->\n## What's new\n- **Report button:** Get Help is now Report. Say what happened in a sentence or two and send it with your log. If a setting is known to help, one tap adds it and Madeira tries it on your next start.\n- **Rumble:** when your controller can't rumble, the iPhone does it. The first time a controller connects, Madeira gives one short buzz and asks if you felt it. You'll find it under Settings > Pointer and touch.\n- **Settings that worked:** auto run again uses settings that worked for other players on the same game and phone, and keeps that list up to date.\n- **Store covers:** Battle.net and the other stores' apps get a cover instead of a black card, and the Stores list shows the real logos, including Amazon Games.\n- **Mods page:** the install sheet stays open, so one pick is enough.\n- **Credits:** the support link now goes to Ko-fi.\n- **Lords of the Fallen:** Game details > Steam has a new choice, \"Play offline without Easy Anti-Cheat\". It starts the game itself, offline only, and stays off unless you turn it on.\n\n## Fixes\n- Built-in JIT: the JIT helper inside Madeira was an old copy since 0.3.0. This build carries the one built from the current code, which also finds the right port when the usual one doesn't answer.\n- Controllers on iPad: lists show one selection again, so pressing A opens only the item you picked. The highlight and button hints no longer get cut off or cover a game above the keyboard.\n- \"Steam Can't Be Reached\" no longer shows up after you come back to Madeira: Madeira asks Steam once more first.\n- Games behind Paradox's launcher, such as Prison Architect, Hearts of Iron IV, Stellaris and Cities: Skylines, start the game itself.\n- Unity games that closed at the start on iPhones with less address room should start.\n- Fallout 76 from the Xbox app gets the memory room it needs, and gets past its first C++ e",
+      "ipas": [
+        {
+          "name": "Madeira-0.3.30.ipa",
+          "size": 447767867,
+          "url": "https://github.com/willfaust/Madeira/releases/download/v0.3.30/Madeira-0.3.30.ipa",
+          "id": 956177765,
+          "created_at": "2026-12-28T04:24:26Z",
+          "updated_at": "2026-12-28T04:26:20Z",
+          "digest": "sha256:258c344a07540876ceccacab9577ada3f82739b8e383059bbbd1f55d8dc68466",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.3.23",
       "name": "Madeira 0.3.23",
       "pre": false,
