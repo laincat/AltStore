@@ -90,7 +90,6 @@
 `com.moviepilot.app` · [jxxghp/MoviePilot-App](https://github.com/jxxghp/MoviePilot-App)
 
 - 默认 `2.2.1`（构建 `54`） · iOS 17.4+ · [发行记录](https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.2.1)
-- 兼容 `2.1.3`（构建 `49`） · iOS 16.0+ · [发行记录](https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.1.3)
 
 [回到本分类](#应用)
 
