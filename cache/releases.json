@@ -42858,41 +42858,41 @@
   "Provenance-Emu/Provenance": [
     {
       "tag": "alpha",
-      "name": "Provenance Alpha (c7fd52c)",
+      "name": "Provenance Alpha (d8e0c92)",
       "pre": true,
       "draft": false,
       "date": "2026-12-28",
-      "published_at": "2026-12-28T04:40:04Z",
-      "body": "## Alpha Build `c7fd52c`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`c7fd52c`](https://github.com/Provenance-Emu/Provenance/commit/c7fd52c4c309e7d2d023037f0554acc1d975d86b) |\n| **Built** | 2026-12-28 04:38 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/52220431221) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\nc7fd52c4c update changelog.md\nb74bb6584 udpate mds\n```\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid developer account or want the extensions.\n\n> This release is automatically updated on every successful develop push.\n\n<details><summary><b>Embedded cores</b> (per-IPA sizes)</summary>\n\n\nCores found inside each built IPA, with their installed size. A core that failed to build usually still ships a framework, so a size far below its siblings is the signal to look for.\n\n## Provenance-iOS-NoExtensions.ipa\n\n| | |\n|---|---|\n| **App*",
+      "published_at": "2026-12-28T08:29:19Z",
+      "body": "## Alpha Build `d8e0c92`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`d8e0c92`](https://github.com/Provenance-Emu/Provenance/commit/d8e0c92f7dbe70891c9fd9292115b4d6818ccde4) |\n| **Built** | 2026-12-28 08:28 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/52245918853) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\nd8e0c92f7 [Agent] build(cores): update core engines (#4178)\ncc886ac37 [Agent] build: drop MBProgressHUD for the shared themed PVProgressHUD (#4176)\ndca0caa2e [Agent] build: align PVUI and PVLibraryServices for large ECS snapshots (#4177)\n```\n\n### Merged PRs\n- #4176: [Agent] build: drop MBProgressHUD for the shared themed PVProgressHUD\n- #4177: [Agent] build: align PVUI and PVLibraryServices for large ECS snapshots\n- #4178: [Agent] build(cores): update core engines\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid developer accou",
       "ipas": [
         {
           "name": "Provenance-iOS-NoExtensions.ipa",
-          "size": 827948080,
+          "size": 827945921,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "id": 956232521,
-          "created_at": "2026-12-28T04:38:21Z",
-          "updated_at": "2026-12-28T04:39:05Z",
-          "digest": "sha256:775bde2622f7da45995ae2c6417eff8b1816d8432069f0643a92efedda1f75a7",
+          "id": 957191954,
+          "created_at": "2026-12-28T08:28:15Z",
+          "updated_at": "2026-12-28T08:29:03Z",
+          "digest": "sha256:cb847b82a2135bc4a884e6f43dadeba6d039381bce58e8b994b59efa227115c5",
           "state": "uploaded"
         },
         {
           "name": "Provenance-iOS.ipa",
-          "size": 1239530858,
+          "size": 1239528761,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS.ipa",
-          "id": 956232518,
-          "created_at": "2026-12-28T04:38:21Z",
-          "updated_at": "2026-12-28T04:39:23Z",
-          "digest": "sha256:ed3a0546b465c006257bd4cafdfeefbcc9bed031841cca5ef224086dc0ce5eeb",
+          "id": 957191952,
+          "created_at": "2026-12-28T08:28:15Z",
+          "updated_at": "2026-12-28T08:29:18Z",
+          "digest": "sha256:9805e0ef1ab339baef7e00a0339e13c286a3de2d4f6e0ce7ff828be5ead1bee3",
           "state": "uploaded"
         },
         {
           "name": "Provenance-tvOS.ipa",
-          "size": 756489684,
+          "size": 756510213,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-tvOS.ipa",
-          "id": 956232519,
-          "created_at": "2026-12-28T04:38:21Z",
-          "updated_at": "2026-12-28T04:40:03Z",
-          "digest": "sha256:b43bc2cbd6358406dc28b537cb3716325729b99be685feb946a73cae0d48c32a",
+          "id": 957191949,
+          "created_at": "2026-12-28T08:28:15Z",
+          "updated_at": "2026-12-28T08:28:44Z",
+          "digest": "sha256:a31dab95189fc59b9ce9a59d3f7181f61e9142635213ac551ea31686e6c7a9ba",
           "state": "uploaded"
         }
       ]
@@ -44782,6 +44782,26 @@
       ]
     },
     {
+      "tag": "android-tv-v0.7.38",
+      "name": "Marco Movie Android TV 0.7.38",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-28",
+      "published_at": "2026-12-28T08:26:24Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-28T07:59:44Z -->\n\n# Marco Movie Android TV 0.7.38\n\n发布日期：2026-12-25 · 版本代码 `150` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **流媒体并发拉取提速与夸克 412 断点续播自愈**：\n  - 将本地回环代理 `LocalProxy` 并发工作池扩容至 24–32 线程，消除多连接分片拉取时的线程排队瓶颈；为流媒体传输启用 `TCP_NODELAY` 与大套接字接收缓冲，并将 `MediaDiskCache` 并发分片通道提升至夸克 12 路、阿里云盘 / 115 / 天翼 / 移动 / 123 等主流云盘 CDN 8 路，配合 512 KiB 冷启动快速起播窗口大幅提升高码率片源持续吞吐。\n  - 修复夸克网盘视频退出稍后再看或中段续播时出现 HTTP `412 / 403` 加载失败的问题：`MediaDiskCache` 引入响应头延迟提交与冷态错误快速透传，杜绝返回 `0` 字节截断 `206` 响应或写入残缺缓存块，由 `PlaybackController` 与 `MpvPlayer` 识别过期状态码后自动重新向原线路解析新直链并无缝衔接原进度。\n- **多声道影院音轨解码混音、外语原声智能保留与 MPV / 快进预览稳定性**：\n  - 为 Exo (Media3) 内置 FFmpeg 音频软解管线接入 `TvMultichannelDownmixProcessor`（支持 3.0 至 7.1+ 多声道 `PCM_16BIT` / `PCM_FLOAT` 下混立体声、`-3.0 dB` 等功率中置人声增强与软限幅防削波），解决部分电视固件系统 `AudioTrack` 无法创建多声道输出导致非系统解码无声的问题；同时补齐 IJK 内核多音轨枚举切换与外挂字幕加载能力。\n  - 升级「智能音轨」优选策略：当外国电影默认音轨为 2.0 立体声配音且同片包含 5.1 / 7.1 环绕外语原声音轨时自动优先切换至高规格原声，同时精准排除显式标注的外语配音轨与导演评论轨。\n  - 修复 MPV 内核播放高码率或内嵌大型 ASS 字体附件的 MKV 资源卡顿丢帧问题：默认关闭 MKV 全片字幕预滚扫描、将 32 位进程缓存上限收敛至安全 64 MiB、超大字体包自动切换安全字幕渲染并扩展硬解异常自动降级识别。\n  - 修复开启快进预览小窗后快速连续快进/后退导致主画面黑屏丢失的问题：播放期间预览取帧器强制采用软件解码并优先降级至低分辨率子流，彻底消除电视芯片单路硬件解码器争抢，同时限流快速连按时的并发取帧任务。\n- **全局分组搜索严格隔离、飞牛影视 FN ID 直连与全源网盘配置中心打通**：\n  - 重构分组搜索隔离机制：启用自定义搜索分组后，首页精选推荐、详情页全网搜源与换源弹窗、播放页切源及历史记录跨源续播等全部 7 类搜索入口严格收敛于当前分组站点内（支持重导订阅后的原始站点键匹配，分组无可用站点时不向全站静默泄漏，分组删除后自动自愈重置）。\n  - 修复 NAS 资源库进入飞牛影视（fnOS）一直显示加载中及 FN ID 登录无法用遥控器点选的问题：修正 `TvNasHomeScreen` 页面生命周期令牌时序，实现 FN ID HTTPS 中继签名直连登录（无需网页弹窗选路）、支持 302 跨节点重定向重算 `Authx` 签名与下划线 FN ID 解析，并严格绑定同租户中继域名与禁止 HTTPS 降级以保障凭证安全。\n  - 扩展跨源网盘凭证同步与各订阅源配置中心兼容范围：覆盖更多无 `ext` 参数的 `Guard` 及非 `Guard` 网盘爬虫（按用户已授权站点注入本地 `cloud-drive.json` 与 `SharedPreferences` 凭证映射，会话刷新 `__puus` 时同步刷新磁盘镜像并阻断跨账号注入），完整开放全部订阅源独立配置中心入口及 `multiInput` / `select` / `webview` 等交互板块，并保护电视端全屏配置中心打开期间底层引擎不被后台同步回收。\n- **自定义弹幕源兼容、TMDB 高清无字海报优先与社区反馈修复**：\n  -",
+      "ipas": []
+    },
+    {
+      "tag": "android-mobile-v0.7.41",
+      "name": "Marco Movie Android 手机 / 平板 0.7.41",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-28",
+      "published_at": "2026-12-28T08:26:25Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-28T07:40:12Z -->\n\n# Marco Movie Android 手机 / 平板 0.7.41\n\n2026 年 12 月 25 日发布，版本代码 `141`。适用于 Android 6.0 及以上手机和平板，支持 `armeabi-v7a` 和 `arm64-v8a`。沿用正式签名，可直接覆盖安装，保留账号、配置、收藏和观看记录。\n\n## 首页、专题与详情交互\n\n- 首页推荐沉浸式海报支持 6 秒自动轮播。手动滑动、页面下拉、打开搜索或设置浮层、切入后台及开启减弱动态效果时自动暂停并顺滑衔接。\n- 修复从搜索返回首页等场景下的壳层复用与返回栈同步边界，避免出现空白页。\n- 区分网盘片库源与纯盘搜源。自带更新片单的网盘片库源正常展示分类与最新剧集，不再误判为仅搜索卡片。\n- 强化专题墙剧集海报的多源回退与标题去季匹配，未就绪或无图条目展示渐变封面底板并在返回页面时自动补载。\n- 详情页与刮削面板新增手动「取消刮削 / 恢复刮削」入口。综艺或特殊分集取消刮削后立即恢复片源原始集名与封面，并持久化记忆本片设置。\n\n## 网盘凭证同步与播放链路\n\n- 扩展多源网盘凭证同步覆盖面，改进夸克、UC、百度等网盘在动态轮换会话参数时的主登录态保持与换号隔离，修复夸克二次打开偶发提示未登录的问题。\n- 网盘分享转存播放确认仅在首次弹出，后续按记住的设置自动执行，并可在「设置 → 播放与画质」中随时开关自动转存与播完清理策略。\n- 隔离前台详情请求队列与后台检索并发锁，支持新选集立即接管上一轮解析任务并兜底超时提示，避免长时间停留在加载剧集资源或解析播放地址状态。\n- 升级本地云盘分片并发预取窗口、首帧快速分片、DNS 缓存及起播缓冲策略，缩短拉源、起播、拖动与缓冲等待时间。\n",
+      "ipas": []
+    },
+    {
       "tag": "ios-v0.9.1",
       "name": "Marco Movie iOS / iPadOS 0.9.1",
       "pre": false,
@@ -46288,26 +46308,6 @@
       "date": "2026-12-02",
       "published_at": "2026-12-02T17:22:38Z",
       "body": "# Marco Movie Android Lite 0.5.12\n\n发布日期：2026-12-03。应用版本 `0.5.12`（版本代码 `62`）；专为 Android 4.0+（API 14+）老旧电视、机顶盒与老手机打造的超轻量单 DEX 独立版本（包名 `com.pilipala.marcomovie.lite`，可与正式版共存）。\n\n## 更新内容\n\n- **多协议全类型片源兼容引擎重构（解决旧版多数社区源无法解析与播放）**：\n  - 新增统一片源调度层 `LiteSourceEngine`，完整打通 **CSP（`type=3` / `csp_`）多形态蜘蛛源**（`LiteCspEngine` + 18 项 API 14 安全宿主兼容层与 `LiteLocalProxy` 本地回环代理）、**T4 远端 JSON 网关源**（`LiteT4Engine`）、**声明式规则源**（`LiteDeclarativeEngine`，原生支持 AppV2 / XBPQ / XYQ / AList / WebDAV 挂载目录）及 **网页嗅探兜底引擎**（`LiteWebSniffer`）；\n  - 加固 `LiteCatalog` 与 `LiteMediaProxy`：支持 PNG 伪装切片 `0x47` TS 同步字节剥离、短路由表、HEAD 探测修复、无扩展名/多 URI/BOM/Gzip M3U8 清单解析与跨域凭证剥离，显著提升各类社区源首帧起播成功率。\n- **正式版核心观影特性全面下放（保持 API 14 单 DEX 轻量体积）**：\n  - **双样式播放 HUD 与拟物矢量规格徽章**：新增 `LiteSpecBadgeView`（4K / HDR / 杜比视界 / 杜比全景声 / 声道 / 音轨规格）与双风格播放控制栏切换；\n  - **透明沉浸式直播快捷频道栏与 EPG 节目单**：新增 `LiteLiveDrawer`（无方框透明悬浮频道抽屉，遥控器菜单键一键呼出）、`LiteLiveEpg`（频道名称下方实时展示近期节目单与台标），以及退回频道列表时焦点自动驻留上次播放频道；\n  - **观影辅助与片源管理下放**：新增多订阅源与 AList / WebDAV 挂载管理界面、一键源连通性检测（`LiteSourceHealth`）、自动/定时/上限/手动缓存清理（`LiteCacheManager`）、剧集片头片尾跳过（`LiteSkipStore`）、倍速播放、外挂字幕解析（`LiteSubtitleEngine`）、弹幕叠加渲染（`LiteDanmakuView`）、播放失败智能切源恢复，以及升级版手机端扫码配置管理后台（`ConfigServer`）。\n\n## 包信息与构建记录\n\n- **安装包**：`MarcoMovie-0.5.12-android-lite.apk`（`1811616` B；兼容别名 `MarcoMovie-0.5.12-lite.apk`），包名 `com.pilipala.marcomovie.lite`，`compile_api: 14` / `min_api: 14`，`armeabi-v7a` 单 DEX（`14334/65536`，占比 `21.9%`）。\n- **APK SHA-256**：`b4ee02d6a6d4aaa9753672ed5d0b5cfa43f7814ae66de0d243a4030f791d4a56`。\n- **官方签名证书 SHA-256**：`2549f01e89c41201ea171847048228c6df79a7c57fff2ec9a439195c757a80de`（`v1/v2/v3` 签名，支持保留数据直接覆盖升级既有 Lite 版本）。\n- **验证范围**：已通过 API 14 `bootclasspath` 与 `D8 --min-api 14` 单 DEX 编译、`298/298` 项 Lite JVM 回归、`8/8` 项 TLS 能力校验、`20/20` 项三端片源一致性测试、`2981` 文件公开合规守卫与 README 版本对齐校验，并完成小米电视 Android 9（`MiTV-ASTP0`）实机冷启动、片源加载、详情、双 HUD 播放、直播透明频道栏与返回聚焦零崩溃抽检；物理 Android 4.x 老旧电视/机顶盒硬解仍建议按设备实测反馈。\n",
-      "ipas": []
-    },
-    {
-      "tag": "android-tv-v0.6.13",
-      "name": "Marco Movie Android 电视 / 盒子 0.6.13",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-01",
-      "published_at": "2026-12-01T12:24:46Z",
-      "body": "## Android 电视 / 盒子 0.6.13（110）\n\n- 修复部分玩偶哥哥线路在网盘中心确认同步后，播放仍要求重新登录的问题。\n- 修复退出网盘账号时，嵌套配置可能留下旧凭据的问题。网盘中心用“已配置”标记本地凭据状态。\r\n",
-      "ipas": []
-    },
-    {
-      "tag": "android-tv-v0.6.12",
-      "name": "Marco Movie Android 电视 / 盒子 0.6.12",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-01",
-      "published_at": "2026-12-01T03:47:01Z",
-      "body": "## Android TV / 盒子 0.6.12（109）\n\n- 触摸电视可以点按画面呼出播放控制，点返回进入播放详情，首页大海报支持横滑切换。\n- 提高首页大海报区域，继续观看与热门内容下移。可见卡片会主动加载，缺图时按片名尝试补查竖版。\n- 播放返回详情时将退出与收藏固定在顶部安全区域，沿用详情页的边距。\n- 换线路弹窗按名称宽度在两到四列之间调整。\n- 修复共用网盘配置的嵌套登录字段与部分旧式 Cookie 文件映射，保留同步确认。",
       "ipas": []
     }
   ],
