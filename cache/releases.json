@@ -43647,6 +43647,27 @@
   ],
   "kbykb/CupO-X": [
     {
+      "tag": "v1.0.37",
+      "name": "CupO-X v1.0.37",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-28",
+      "published_at": "2026-12-28T08:01:49Z",
+      "body": "## 更新亮点\n\n- **修复 iOS 自签版 DLNA 投屏无法自动发现设备**：当系统限制局域网组播（如未申请苹果特批组播权限的自签 iOS 包）时，自动无缝回退为标准 UPnP 1.1 局域网单播扫描，直接发现同 Wi-Fi 下的电视与投影仪。\n- **大幅提升手动输入 IP 投屏成功率**：输入投影仪或电视 IP 时优先直接向 `:1900` 发送单播 UPnP 问询获取真实随机端口与描述路径，并补全常见国内投屏端口兜底。\n- **优化投屏弹窗提示**：清晰展示连接状态，并明确提示电视/投影仅需开启自带投屏或乐播/当贝等 DLNA 服务即可接收，无需安装 CupO-X。\n\n---\n**完整变更对比**：https://github.com/kbykb/CupO-X/compare/v1.0.36...v1.0.37\n",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.37-ios-unsigned.ipa",
+          "size": 17045685,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.37/CupO-X-v1.0.37-ios-unsigned.ipa",
+          "id": 957069304,
+          "created_at": "2026-12-28T08:01:44Z",
+          "updated_at": "2026-12-28T08:01:45Z",
+          "digest": "sha256:d8978683021b6b57e2f2851bbd3ac42f6ceef82e4c50ae5c0dbc06bdb1be80ac",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.0.36",
       "name": "CupO-X v1.0.36",
       "pre": false,
