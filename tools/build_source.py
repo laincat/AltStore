@@ -1879,14 +1879,18 @@ def build_catalog(per_app, refresh, reprobe, prev_path):
             print("  ↺ %s 没有可核验的匹配 IPA" % cfg["name"], file=sys.stderr)
             continue
 
-        flat_versions = ranked[:per_app]
-        min_os = numeric_key(flat_versions[-1]["minOSVersion"])
-        for version in ranked[per_app:]:
-            floor = numeric_key(version["minOSVersion"])
-            if floor < min_os or (compat_tag == version["releaseTag"]
-                                 and not any(v["releaseTag"] == compat_tag for v in flat_versions)):
-                flat_versions.append(version)
-                min_os = min(min_os, floor)
+        if cfg.get("singleInstallVersion"):
+            # Explicit variant policy: no older automatic compatibility row.
+            flat_versions = ranked[:1]
+        else:
+            flat_versions = ranked[:per_app]
+            min_os = numeric_key(flat_versions[-1]["minOSVersion"])
+            for version in ranked[per_app:]:
+                floor = numeric_key(version["minOSVersion"])
+                if floor < min_os or (compat_tag == version["releaseTag"]
+                                     and not any(v["releaseTag"] == compat_tag for v in flat_versions)):
+                    flat_versions.append(version)
+                    min_os = min(min_os, floor)
         flat_versions = [with_release_note_prefix(v, cfg) for v in flat_versions]
         latest = flat_versions[0]
         # The stable track is the client's default route. Preview status is carried by

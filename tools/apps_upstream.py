@@ -598,6 +598,7 @@ UPSTREAM_APPS = [
         # Only the standard iOS IPA is installable from the subscription.
         "asset": lambda n: re.fullmatch(r'MoviePilot-[0-9A-Za-z._+-]+-ios-unsigned\.ipa', n) is not None,
         "strictAssetSelection": True,
+        "singleInstallVersion": True,  # Older systems use the current upstream legacy package manually.
         "name": 'MoviePilot',
         "releaseNotePrefixes": {
             ('v2.2.1', '54'): (

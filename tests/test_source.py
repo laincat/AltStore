@@ -740,17 +740,21 @@ class BuildSelectionTests(unittest.TestCase):
             a.update(id=100+i, digest='sha256:' + str(i)*64, created_at='2026-12-27T06:00:00Z')
         metadata = {name+'.ipa': self.metadata('2.2.1', build, cfg['bundleIdentifier'], floor)
                     for name, floor in [(standard, '17.4'), (legacy, '16.0'), (tv, '17.4')]}
+        older_standard = 'MoviePilot-2.1.3-ios-unsigned'
+        older = self.release('v2.1.3', '2026-12-10', [older_standard], body='older')
+        metadata[older_standard+'.ipa'] = self.metadata('2.1.3', '49', cfg['bundleIdentifier'], '16.0')
         def probe(url, *_args, **_kwargs):
             return metadata[url.rsplit('/', 1)[-1]]
         def generate(release, previous=None):
             previous_map = {(cfg['repo'].casefold(), cfg['bundleIdentifier']): previous} if previous else {}
-            with (patch.object(b, 'APPS', [cfg]), patch.object(b, 'get_releases', return_value=[release]),
+            with (patch.object(b, 'APPS', [cfg]), patch.object(b, 'get_releases', return_value=[release, older]),
                   patch.object(b, 'load_previous', return_value=previous_map),
                   patch.object(b, 'probe_cached', side_effect=probe) as fetch,
                   patch.object(b, 'icon_url_ok', return_value=True)):
-                source, _ = b.build(prev_path='previous.json')
+                source, _ = b.build(prev_path='previous.json', per_app=5)
             self.assertEqual(v.validate(source), [])
-            self.assertTrue(all(call.args[0].endswith('/'+standard+'.ipa') for call in fetch.call_args_list))
+            self.assertTrue(all(call.args[0].endswith(('/'+standard+'.ipa', '/'+older_standard+'.ipa'))
+                                for call in fetch.call_args_list))
             return source['apps'][0]
         app = generate(original)
         self.assertEqual(len(app['versions']), 1)
