@@ -71488,6 +71488,27 @@
   ],
   "soci-art/3uFPSync-iOS": [
     {
+      "tag": "v1.0.9",
+      "name": "3uFPSync-iOS v1.0.9",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-28",
+      "published_at": "2026-12-28T17:03:14Z",
+      "body": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.0.9.en.md)\n\n> [!WARNING]\n> **iOS 15/16 的 classic 首次授权、TLS ATC、安装取消/进度尚未真机验证。**\n> 遇到问题请及时提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.0.9\n\n## 修复内容\n\n- 修复上传安装包中途卡住（常见于进度 80% 附近）的问题\n- 修复取消安装时显示「写入失败」的问题，改为「已取消」\n- 修复连接已断开时 staging 清理误报「文件已由系统清理」的问题\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径\n- iOS 17/18/26/27：RSD/RemotePairing\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限；无权限时使用 LocalDevVPN 或外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- 若上传仍中断，续传 3 次仍失败会报错，重试即可",
+      "ipas": [
+        {
+          "name": "3uFPSync-iOS-1.0.9-unsigned.ipa",
+          "size": 9883592,
+          "url": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.9/3uFPSync-iOS-1.0.9-unsigned.ipa",
+          "id": 959741023,
+          "created_at": "2026-12-28T17:03:19Z",
+          "updated_at": "2026-12-28T17:03:33Z",
+          "digest": "sha256:8cf0f70929889e68c4c13bb6dc424536ba78160e431ea7f67268d153077a73b1",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.0.8",
       "name": "3uFPSync-iOS v1.0.8",
       "pre": false,
