@@ -5073,7 +5073,7 @@
       "bundleIdentifier": "com.moviepilot.app",
       "developerName": "jxxghp",
       "subtitle": "影音娱乐 · 上游 jxxghp",
-      "localizedDescription": "MoviePilot 的 iOS 客户端。使用系统原生导航、搜索和快捷面板，业务页面、弹窗内容和插件界面继续复用 MoviePilot-Frontend。\n\n上游项目：https://github.com/jxxghp/MoviePilot-App\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "localizedDescription": "MoviePilot 的 iOS 客户端。使用系统原生导航、搜索和快捷面板，业务页面、弹窗内容和插件界面继续复用 MoviePilot-Frontend。\n\n本源默认收录标准 iOS IPA；较旧系统如不满足最低要求，请到对应上游 Release 手动下载 legacy 兼容包（若提供），以该版本官方系统要求为准。\n兼容包及发行说明：https://github.com/jxxghp/MoviePilot-App/releases\n\n上游项目：https://github.com/jxxghp/MoviePilot-App\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
       "iconURL": "https://github.com/jxxghp.png?size=460",
       "tintColor": "#46DDCE",
       "category": "entertainment",
@@ -5093,7 +5093,7 @@
               "prerelease": false,
               "buildVersion": "54",
               "buildNumber": "54",
-              "localizedDescription": "MoviePilot 2.2.1 更新手机、平板和电视内置播放器。已有外部媒体服务器可以继续使用。\n本次更新\n\n- Android 2.2.1 重新打包（12 月 28 日）。修复点击 Emby 等媒体库条目时闪退、切集后双击和滑动手势失效、换曲后进度条无法定位，以及 Android TV 在扫码配对超时后闪退的问题。已安装旧包的用户可重新下载对应 APK 覆盖安装。\n- 播放与追剧。多版本影片可按设备能力选版或手动切换。音轨和字幕偏好跟随账号，切集时按语言和用途重新匹配。电视端改进遥控器焦点、章节预览、跳过片段和播放诊断。\n- Android 手机、平板和电视。修正快速拖动后落点偏移、系统进度滞后和部分片源播放卡顿。硬解失败时可回退软解。增加双字幕、音频延迟、帧率匹配与可选 HDMI 直通，遇到无声时可切回 PCM。32 位电视盒子请选 Android TV 通用包。\n- 未加密蓝光原盘。Android 和鸿蒙可操作支持的 HDMV 菜单。Apple 可从标题和章节列表进入正片或花絮。修复切回正片时的断点与部分原盘的章节定位问题。\n- Apple TV、iPhone 和 iPad。标准版增强杜比视界和多声道处理，实际输出取决于片源、系统及音响设备。Apple TV 补齐 Top Shelf 扩展配置、宽幅图片和高分辨率图标。\n- 鸿蒙手机、平板和智慧屏。支持远程 ISO 多标题选择，改进双字幕、字幕偏移、跨季连播和同源播放。\n- MoviePilot 自有媒体库。断网后可在恢复连接时补报进度，避免旧设备覆盖新断点。配合支持这些功能的 V3 后端，可按分组归并跨库版本，按成员限…",
+              "localizedDescription": "上游提醒：本源收录 iOS/iPadOS 17.4+ 标准版（AetherEngine 7.83.1）。iOS/iPadOS 16–17.3 请手动下载官方兼容版（AetherEngine 6.89.1），自行签名安装；兼容版小组件需 iOS 17。\nhttps://github.com/jxxghp/MoviePilot-App/releases/download/v2.2.1/MoviePilot-2.2.1-ios-legacy-unsigned.ipa\n\nMoviePilot 2.2.1 更新手机、平板和电视内置播放器。已有外部媒体服务器可以继续使用。\n本次更新\n\n- Android 2.2.1 重新打包（12 月 28 日）。修复点击 Emby 等媒体库条目时闪退、切集后双击和滑动手势失效、换曲后进度条无法定位，以及 Android TV 在扫码配对超时后闪退的问题。已安装旧包的用户可重新下载对应 APK 覆盖安装。\n- 播放与追剧。多版本影片可按设备能力选版或手动切换。音轨和字幕偏好跟随账号，切集时按语言和用途重新匹配。电视端改进遥控器焦点、章节预览、跳过片段和播放诊断。\n- Android 手机、平板和电视。修正快速拖动后落点偏移、系统进度滞后和部分片源播放卡顿。硬解失败时可回退软解。增加双字幕、音频延迟、帧率匹配与可选 HDMI 直通，遇到无声时可切回 PCM。32 位电视盒子请选 Android TV 通用包。\n- 未加密蓝光原盘。Android 和鸿蒙可操作支持的 HDMV 菜单。Apple 可从标题和章节列表进入正片或花絮。修复切回正片时的断点与部分原盘的…",
               "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.2.1/MoviePilot-2.2.1-ios-unsigned.ipa",
               "size": 34718594,
               "minOSVersion": "17.4",
@@ -5102,24 +5102,6 @@
               "assetUploadedAt": "2026-12-27T11:46:27Z",
               "assetID": "951957009",
               "assetDigest": "sha256:49c77c6262926b0bb76dfd8318fb4e76668f08e204b9a0b8940632bc8da4e682"
-            },
-            {
-              "version": "2.2.1",
-              "date": "2026-12-27",
-              "publishedAt": "2026-12-27T11:46:45Z",
-              "releasePublishedAt": "2026-12-27T11:46:45Z",
-              "prerelease": false,
-              "buildVersion": "54",
-              "buildNumber": "54",
-              "localizedDescription": "MoviePilot 2.2.1 更新手机、平板和电视内置播放器。已有外部媒体服务器可以继续使用。\n本次更新\n\n- Android 2.2.1 重新打包（12 月 28 日）。修复点击 Emby 等媒体库条目时闪退、切集后双击和滑动手势失效、换曲后进度条无法定位，以及 Android TV 在扫码配对超时后闪退的问题。已安装旧包的用户可重新下载对应 APK 覆盖安装。\n- 播放与追剧。多版本影片可按设备能力选版或手动切换。音轨和字幕偏好跟随账号，切集时按语言和用途重新匹配。电视端改进遥控器焦点、章节预览、跳过片段和播放诊断。\n- Android 手机、平板和电视。修正快速拖动后落点偏移、系统进度滞后和部分片源播放卡顿。硬解失败时可回退软解。增加双字幕、音频延迟、帧率匹配与可选 HDMI 直通，遇到无声时可切回 PCM。32 位电视盒子请选 Android TV 通用包。\n- 未加密蓝光原盘。Android 和鸿蒙可操作支持的 HDMV 菜单。Apple 可从标题和章节列表进入正片或花絮。修复切回正片时的断点与部分原盘的章节定位问题。\n- Apple TV、iPhone 和 iPad。标准版增强杜比视界和多声道处理，实际输出取决于片源、系统及音响设备。Apple TV 补齐 Top Shelf 扩展配置、宽幅图片和高分辨率图标。\n- 鸿蒙手机、平板和智慧屏。支持远程 ISO 多标题选择，改进双字幕、字幕偏移、跨季连播和同源播放。\n- MoviePilot 自有媒体库。断网后可在恢复连接时补报进度，避免旧设备覆盖新断点。配合支持这些功能的 V3 后端，可按分组归并跨库版本，按成员限…",
-              "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.2.1/MoviePilot-2.2.1-ios-legacy-unsigned.ipa",
-              "size": 31449513,
-              "minOSVersion": "16.0",
-              "releaseTag": "v2.2.1",
-              "source": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.2.1",
-              "assetUploadedAt": "2026-12-27T11:46:24Z",
-              "assetID": "951956879",
-              "assetDigest": "sha256:e417981c8140399982c6549a1ac98c1ea5effa5c0a61a6574e699b948e20ff8e"
             }
           ]
         }
@@ -5133,7 +5115,7 @@
           "prerelease": false,
           "buildVersion": "54",
           "buildNumber": "54",
-          "localizedDescription": "MoviePilot 2.2.1 更新手机、平板和电视内置播放器。已有外部媒体服务器可以继续使用。\n本次更新\n\n- Android 2.2.1 重新打包（12 月 28 日）。修复点击 Emby 等媒体库条目时闪退、切集后双击和滑动手势失效、换曲后进度条无法定位，以及 Android TV 在扫码配对超时后闪退的问题。已安装旧包的用户可重新下载对应 APK 覆盖安装。\n- 播放与追剧。多版本影片可按设备能力选版或手动切换。音轨和字幕偏好跟随账号，切集时按语言和用途重新匹配。电视端改进遥控器焦点、章节预览、跳过片段和播放诊断。\n- Android 手机、平板和电视。修正快速拖动后落点偏移、系统进度滞后和部分片源播放卡顿。硬解失败时可回退软解。增加双字幕、音频延迟、帧率匹配与可选 HDMI 直通，遇到无声时可切回 PCM。32 位电视盒子请选 Android TV 通用包。\n- 未加密蓝光原盘。Android 和鸿蒙可操作支持的 HDMV 菜单。Apple 可从标题和章节列表进入正片或花絮。修复切回正片时的断点与部分原盘的章节定位问题。\n- Apple TV、iPhone 和 iPad。标准版增强杜比视界和多声道处理，实际输出取决于片源、系统及音响设备。Apple TV 补齐 Top Shelf 扩展配置、宽幅图片和高分辨率图标。\n- 鸿蒙手机、平板和智慧屏。支持远程 ISO 多标题选择，改进双字幕、字幕偏移、跨季连播和同源播放。\n- MoviePilot 自有媒体库。断网后可在恢复连接时补报进度，避免旧设备覆盖新断点。配合支持这些功能的 V3 后端，可按分组归并跨库版本，按成员限…",
+          "localizedDescription": "上游提醒：本源收录 iOS/iPadOS 17.4+ 标准版（AetherEngine 7.83.1）。iOS/iPadOS 16–17.3 请手动下载官方兼容版（AetherEngine 6.89.1），自行签名安装；兼容版小组件需 iOS 17。\nhttps://github.com/jxxghp/MoviePilot-App/releases/download/v2.2.1/MoviePilot-2.2.1-ios-legacy-unsigned.ipa\n\nMoviePilot 2.2.1 更新手机、平板和电视内置播放器。已有外部媒体服务器可以继续使用。\n本次更新\n\n- Android 2.2.1 重新打包（12 月 28 日）。修复点击 Emby 等媒体库条目时闪退、切集后双击和滑动手势失效、换曲后进度条无法定位，以及 Android TV 在扫码配对超时后闪退的问题。已安装旧包的用户可重新下载对应 APK 覆盖安装。\n- 播放与追剧。多版本影片可按设备能力选版或手动切换。音轨和字幕偏好跟随账号，切集时按语言和用途重新匹配。电视端改进遥控器焦点、章节预览、跳过片段和播放诊断。\n- Android 手机、平板和电视。修正快速拖动后落点偏移、系统进度滞后和部分片源播放卡顿。硬解失败时可回退软解。增加双字幕、音频延迟、帧率匹配与可选 HDMI 直通，遇到无声时可切回 PCM。32 位电视盒子请选 Android TV 通用包。\n- 未加密蓝光原盘。Android 和鸿蒙可操作支持的 HDMV 菜单。Apple 可从标题和章节列表进入正片或花絮。修复切回正片时的断点与部分原盘的…",
           "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.2.1/MoviePilot-2.2.1-ios-unsigned.ipa",
           "size": 34718594,
           "minOSVersion": "17.4",
@@ -5142,29 +5124,11 @@
           "assetUploadedAt": "2026-12-27T11:46:27Z",
           "assetID": "951957009",
           "assetDigest": "sha256:49c77c6262926b0bb76dfd8318fb4e76668f08e204b9a0b8940632bc8da4e682"
-        },
-        {
-          "version": "2.2.1",
-          "date": "2026-12-27",
-          "publishedAt": "2026-12-27T11:46:45Z",
-          "releasePublishedAt": "2026-12-27T11:46:45Z",
-          "prerelease": false,
-          "buildVersion": "54",
-          "buildNumber": "54",
-          "localizedDescription": "MoviePilot 2.2.1 更新手机、平板和电视内置播放器。已有外部媒体服务器可以继续使用。\n本次更新\n\n- Android 2.2.1 重新打包（12 月 28 日）。修复点击 Emby 等媒体库条目时闪退、切集后双击和滑动手势失效、换曲后进度条无法定位，以及 Android TV 在扫码配对超时后闪退的问题。已安装旧包的用户可重新下载对应 APK 覆盖安装。\n- 播放与追剧。多版本影片可按设备能力选版或手动切换。音轨和字幕偏好跟随账号，切集时按语言和用途重新匹配。电视端改进遥控器焦点、章节预览、跳过片段和播放诊断。\n- Android 手机、平板和电视。修正快速拖动后落点偏移、系统进度滞后和部分片源播放卡顿。硬解失败时可回退软解。增加双字幕、音频延迟、帧率匹配与可选 HDMI 直通，遇到无声时可切回 PCM。32 位电视盒子请选 Android TV 通用包。\n- 未加密蓝光原盘。Android 和鸿蒙可操作支持的 HDMV 菜单。Apple 可从标题和章节列表进入正片或花絮。修复切回正片时的断点与部分原盘的章节定位问题。\n- Apple TV、iPhone 和 iPad。标准版增强杜比视界和多声道处理，实际输出取决于片源、系统及音响设备。Apple TV 补齐 Top Shelf 扩展配置、宽幅图片和高分辨率图标。\n- 鸿蒙手机、平板和智慧屏。支持远程 ISO 多标题选择，改进双字幕、字幕偏移、跨季连播和同源播放。\n- MoviePilot 自有媒体库。断网后可在恢复连接时补报进度，避免旧设备覆盖新断点。配合支持这些功能的 V3 后端，可按分组归并跨库版本，按成员限…",
-          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.2.1/MoviePilot-2.2.1-ios-legacy-unsigned.ipa",
-          "size": 31449513,
-          "minOSVersion": "16.0",
-          "releaseTag": "v2.2.1",
-          "source": "https://github.com/jxxghp/MoviePilot-App/releases/tag/v2.2.1",
-          "assetUploadedAt": "2026-12-27T11:46:24Z",
-          "assetID": "951956879",
-          "assetDigest": "sha256:e417981c8140399982c6549a1ac98c1ea5effa5c0a61a6574e699b948e20ff8e"
         }
       ],
       "version": "2.2.1",
       "versionDate": "2026-12-27",
-      "versionDescription": "MoviePilot 2.2.1 更新手机、平板和电视内置播放器。已有外部媒体服务器可以继续使用。\n本次更新\n\n- Android 2.2.1 重新打包（12 月 28 日）。修复点击 Emby 等媒体库条目时闪退、切集后双击和滑动手势失效、换曲后进度条无法定位，以及 Android TV 在扫码配对超时后闪退的问题。已安装旧包的用户可重新下载对应 APK 覆盖安装。\n- 播放与追剧。多版本影片可按设备能力选版或手动切换。音轨和字幕偏好跟随账号，切集时按语言和用途重新匹配。电视端改进遥控器焦点、章节预览、跳过片段和播放诊断。\n- Android 手机、平板和电视。修正快速拖动后落点偏移、系统进度滞后和部分片源播放卡顿。硬解失败时可回退软解。增加双字幕、音频延迟、帧率匹配与可选 HDMI 直通，遇到无声时可切回 PCM。32 位电视盒子请选 Android TV 通用包。\n- 未加密蓝光原盘。Android 和鸿蒙可操作支持的 HDMV 菜单。Apple 可从标题和章节列表进入正片或花絮。修复切回正片时的断点与部分原盘的章节定位问题。\n- Apple TV、iPhone 和 iPad。标准版增强杜比视界和多声道处理，实际输出取决于片源、系统及音响设备。Apple TV 补齐 Top Shelf 扩展配置、宽幅图片和高分辨率图标。\n- 鸿蒙手机、平板和智慧屏。支持远程 ISO 多标题选择，改进双字幕、字幕偏移、跨季连播和同源播放。\n- MoviePilot 自有媒体库。断网后可在恢复连接时补报进度，避免旧设备覆盖新断点。配合支持这些功能的 V3 后端，可按分组归并跨库版本，按成员限…",
+      "versionDescription": "上游提醒：本源收录 iOS/iPadOS 17.4+ 标准版（AetherEngine 7.83.1）。iOS/iPadOS 16–17.3 请手动下载官方兼容版（AetherEngine 6.89.1），自行签名安装；兼容版小组件需 iOS 17。\nhttps://github.com/jxxghp/MoviePilot-App/releases/download/v2.2.1/MoviePilot-2.2.1-ios-legacy-unsigned.ipa\n\nMoviePilot 2.2.1 更新手机、平板和电视内置播放器。已有外部媒体服务器可以继续使用。\n本次更新\n\n- Android 2.2.1 重新打包（12 月 28 日）。修复点击 Emby 等媒体库条目时闪退、切集后双击和滑动手势失效、换曲后进度条无法定位，以及 Android TV 在扫码配对超时后闪退的问题。已安装旧包的用户可重新下载对应 APK 覆盖安装。\n- 播放与追剧。多版本影片可按设备能力选版或手动切换。音轨和字幕偏好跟随账号，切集时按语言和用途重新匹配。电视端改进遥控器焦点、章节预览、跳过片段和播放诊断。\n- Android 手机、平板和电视。修正快速拖动后落点偏移、系统进度滞后和部分片源播放卡顿。硬解失败时可回退软解。增加双字幕、音频延迟、帧率匹配与可选 HDMI 直通，遇到无声时可切回 PCM。32 位电视盒子请选 Android TV 通用包。\n- 未加密蓝光原盘。Android 和鸿蒙可操作支持的 HDMV 菜单。Apple 可从标题和章节列表进入正片或花絮。修复切回正片时的断点与部分原盘的…",
       "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.2.1/MoviePilot-2.2.1-ios-unsigned.ipa",
       "size": 34718594,
       "minOSVersion": "17.4"

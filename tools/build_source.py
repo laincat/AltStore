@@ -1677,6 +1677,27 @@ def unavailable(error):
 
 
 
+def client_version_id(version):
+    """AltStore Classic's per-app identity (not a byte or package identity)."""
+    build = version.get("buildVersion")
+    return f"{version.get('version')}|{'nil' if build is None else build}"
+
+
+def unique_client_versions(ranked):
+    """Keep the highest-ranked verified candidate per client version identity."""
+    unique = {}
+    for version in ranked:
+        unique.setdefault(client_version_id(version), version)
+    return list(unique.values())
+
+
+def selected_previous_asset(version, cfg):
+    if not cfg or not cfg.get("strictAssetSelection"):
+        return True
+    filename = urllib.parse.unquote(urllib.parse.urlsplit(version["downloadURL"]).path.rsplit("/", 1)[-1])
+    return cfg["asset"](filename)
+
+
 def restore_previous(previous, current, failed, bundle_id, cfg=None):
     """Carry a verified incumbent/compatibility package only if still plausible."""
     if not bundle_id or previous.get("bundleIdentifier", "").casefold() != bundle_id.casefold():
@@ -1689,7 +1710,8 @@ def restore_previous(previous, current, failed, bundle_id, cfg=None):
     for prior in previous.get("versions", []):
         url = prior["downloadURL"]
         if (url in urls or prior.get("assetDigest") in digests or unavailable(failed.get(url))
-                or not release_tag_matches(cfg or {}, prior.get("releaseTag"))):
+                or not release_tag_matches(cfg or {}, prior.get("releaseTag"))
+                or not selected_previous_asset(prior, cfg)):
             continue
         if not re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,2}", prior["minOSVersion"]):
             continue
@@ -1789,6 +1811,8 @@ def build_catalog(per_app, refresh, reprobe, prev_path):
         except Exception as e:  # noqa: BLE001
             # 抓不到 Release（限流/断网）时绝不丢应用：沿用上一次生成的条目
             if previous:
+                if any(not selected_previous_asset(v, cfg) for v in previous.get("versions", [])):
+                    raise ValueError(f"{cfg['name']}: no verified selected IPA; cannot carry excluded variant") from e
                 url = previous.get("downloadURL")
                 if isinstance(official_failures.get(url), InvalidIPA):
                     raise ValueError(f"{cfg['name']} ({repo}): {url}: {official_failures[url]}; no verified replacement") from e
@@ -1840,8 +1864,10 @@ def build_catalog(per_app, refresh, reprobe, prev_path):
         if restored:
             carried.append(cfg["name"])
             print("  ↺ %s 保留已核验版本：%s" % (cfg["name"], [v["buildVersion"] for v in restored]))
-        ranked = ranked_versions(versions + restored, prior)
+        ranked = unique_client_versions(ranked_versions(versions + restored, prior))
         if not ranked:
+            if any(not selected_previous_asset(v, cfg) for v in prior):
+                raise ValueError(f"{cfg['name']}: no verified selected IPA; cannot carry excluded variant")
             if prior and isinstance(failed.get(prior[0]["downloadURL"]), InvalidIPA):
                 url = prior[0]["downloadURL"]
                 raise ValueError(f"{cfg['name']} ({repo}): {url}: {failed[url]}; no verified replacement")

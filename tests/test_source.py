@@ -725,9 +725,60 @@ class BuildSelectionTests(unittest.TestCase):
         rebuilt['assets'][0].update(digest='sha256:' + 'b' * 64, updated_at='2026-12-03T07:00:00Z')
         rebuilt['assets'][1].update(digest='sha256:' + 'b' * 64, updated_at='2026-12-03T07:00:00Z')
         app, _ = self.generate([same, rebuilt], meta, previous=old, per_app=5)
-        self.assertEqual(len(app['versions']), 2)
+        self.assertEqual(len(app['versions']), 1)
         self.assertEqual(app['versions'][0]['assetDigest'], 'sha256:' + 'b' * 64)
         self.assertEqual(app['versions'][0]['downloadURL'], old['downloadURL'])
+
+    def test_moviepilot_standard_only_with_same_build_and_reuploaded_assets(self):
+        cfg = next(c for c in b.APPS if c.get("bundleIdentifier") == "com.moviepilot.app")
+        tag, build = 'v2.2.1', '54'
+        standard = 'MoviePilot-2.2.1-ios-unsigned'
+        legacy = 'MoviePilot-2.2.1-ios-legacy-unsigned'
+        tv = 'MoviePilot-2.2.1-tvos-unsigned'
+        original = self.release(tag, '2026-12-27', [legacy, standard, tv], body='A' * 1200)
+        for i, a in enumerate(original['assets']):
+            a.update(id=100+i, digest='sha256:' + str(i)*64, created_at='2026-12-27T06:00:00Z')
+        metadata = {name+'.ipa': self.metadata('2.2.1', build, cfg['bundleIdentifier'], floor)
+                    for name, floor in [(standard, '17.4'), (legacy, '16.0'), (tv, '17.4')]}
+        def probe(url, *_args, **_kwargs):
+            return metadata[url.rsplit('/', 1)[-1]]
+        def generate(release, previous=None):
+            previous_map = {(cfg['repo'].casefold(), cfg['bundleIdentifier']): previous} if previous else {}
+            with (patch.object(b, 'APPS', [cfg]), patch.object(b, 'get_releases', return_value=[release]),
+                  patch.object(b, 'load_previous', return_value=previous_map),
+                  patch.object(b, 'probe_cached', side_effect=probe) as fetch,
+                  patch.object(b, 'icon_url_ok', return_value=True)):
+                source, _ = b.build(prev_path='previous.json')
+            self.assertEqual(v.validate(source), [])
+            self.assertTrue(all(call.args[0].endswith('/'+standard+'.ipa') for call in fetch.call_args_list))
+            return source['apps'][0]
+        app = generate(original)
+        self.assertEqual(len(app['versions']), 1)
+        self.assertEqual(app['minOSVersion'], '17.4')
+        self.assertTrue(app['downloadURL'].endswith(standard+'.ipa'))
+        self.assertIn(legacy+'.ipa', app['versionDescription'])
+        self.assertIn('16–17.3', app['versionDescription'])
+        self.assertEqual(app['releaseChannels'][0]['releases'], app['versions'])
+
+        # A previously published legacy row at the same build must not be
+        # restored as a compatibility choice, even with a different digest.
+        prior = copy.deepcopy(app)
+        legacy_asset = original['assets'][0]
+        old_legacy = dict(app['versions'][0], downloadURL=legacy_asset['browser_download_url'],
+                          minOSVersion='16.0', assetID='100', assetDigest=legacy_asset['digest'])
+        prior['versions'].append(old_legacy)
+        prior['releaseChannels'][0]['releases'].append(old_legacy)
+        reuploaded = copy.deepcopy(original)
+        reuploaded['assets'][1].update(id=999, digest='sha256:'+'f'*64,
+                                        created_at='2026-12-28T03:00:00Z')
+        current = generate(reuploaded, prior)
+        self.assertEqual(len(current['versions']), 1)
+        self.assertEqual(current['versions'][0]['assetID'], '999')
+        self.assertEqual(current['versions'][0]['assetDigest'], 'sha256:'+'f'*64)
+        self.assertEqual(current['versions'][0]['buildVersion'], build)
+        with patch.object(b, 'probe_cached') as probe_prior:
+            self.assertEqual(b.restore_previous(prior, current['versions'], {}, cfg['bundleIdentifier'], cfg), [])
+            probe_prior.assert_not_called()
 
     def test_same_build_digest_change_does_not_override_newer_verified_build_date(self):
         newest = self.release('newest', '2026-12-16', ['newest'], body='Build Date: 2026-12-16')
@@ -952,6 +1003,30 @@ class SchemaTests(unittest.TestCase):
                 self.assertTrue(v.validate(source))
         self.source['apps'][0]['releaseChannels'].append(copy.deepcopy(self.source['apps'][0]['releaseChannels'][0]))
         self.assertTrue(v.validate(self.source))
+
+    def test_duplicate_classic_version_key_rejected_despite_distinct_digest_and_os(self):
+        app = self.source['apps'][0]
+        standard = dict(app['versions'][0], minOSVersion='17.4', assetDigest='sha256:'+'a'*64)
+        legacy = dict(standard, minOSVersion='16.0', assetDigest='sha256:'+'b'*64,
+                      downloadURL='https://example.com/legacy.ipa')
+        self.assertNotEqual(v.identity(standard), v.identity(legacy))
+        self.assertEqual(b.client_version_id(standard), v.client_version_id(legacy))
+        app['versions'] = [standard, legacy]
+        app['releaseChannels'] = [{'track': 'stable', 'releases': copy.deepcopy(app['versions'])}]
+        errors = v.validate(self.source)
+        self.assertTrue(any('duplicate flat version/build identity' in e for e in errors))
+        self.assertTrue(any('duplicate channel version/build identity' in e for e in errors))
+        for selected in (standard, legacy):
+            app['versions'] = [selected]
+            app['releaseChannels'][0]['releases'] = [copy.deepcopy(selected)]
+            self.assertEqual(v.validate(self.source), [])
+        # Omitted builds use the client's nil sentinel; real different builds
+        # and distinct app IDs are independent.
+        first = dict(standard); first.pop('buildVersion'); first.pop('buildNumber')
+        second = dict(legacy); second.pop('buildVersion'); second.pop('buildNumber')
+        app['versions'] = [first, second]
+        app['releaseChannels'][0]['releases'] = copy.deepcopy(app['versions'])
+        self.assertTrue(any('duplicate flat version/build identity' in e for e in v.validate(self.source)))
 
     def test_payload_mismatch(self):
         for field, value in [('size', 123), ('buildVersion', '999'), ('downloadURL', 'https://example.com/other.ipa')]:

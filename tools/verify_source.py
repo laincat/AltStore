@@ -34,6 +34,12 @@ def identity(v):
     return v.get("assetDigest") or tuple(v.get(k) for k in ("version", "buildVersion", "downloadURL", "releaseTag", "date"))
 
 
+def client_version_id(v):
+    # Classic's versionID excludes asset identity and minimum OS.
+    build = v.get("buildVersion")
+    return f"{v.get('version')}|{'nil' if build is None else build}"
+
+
 def fingerprint(v):
     return json.dumps({k: v.get(k) for k in CRITICAL}, sort_keys=True)
 
@@ -133,6 +139,8 @@ def validate(src, min_apps=1):
             valid = [v for v in rels if release(v, where)]
             if len({fingerprint(v) for v in valid}) != len(valid):
                 fail(where, "duplicate channel release")
+            if len({client_version_id(v) for v in valid}) != len(valid):
+                fail(where, "duplicate channel version/build identity")
             all_releases.extend(valid)
             if track != "stable":
                 beta.extend(valid)
@@ -145,6 +153,8 @@ def validate(src, min_apps=1):
         keys = [json.dumps(identity(v), sort_keys=True) for v in valid_flat]
         if len(keys) != len(set(keys)):
             fail(where, "duplicate flat release identity")
+        if len({client_version_id(v) for v in valid_flat}) != len(valid_flat):
+            fail(where, "duplicate flat version/build identity")
         if not errors:
             from build_source import sort_versions
             if valid_flat != sort_versions(valid_flat):

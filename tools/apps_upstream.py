@@ -595,14 +595,25 @@ UPSTREAM_APPS = [
     {
         "bundleIdentifier": 'com.moviepilot.app',
         "repo": 'jxxghp/MoviePilot-App',
-        "asset": lambda n: re.match('^MoviePilot\\-[0-9A-Za-z._+-]+\\-unsigned\\.ipa$', n) is not None,
+        # Only the standard iOS IPA is installable from the subscription.
+        "asset": lambda n: re.fullmatch(r'MoviePilot-[0-9A-Za-z._+-]+-ios-unsigned\.ipa', n) is not None,
+        "strictAssetSelection": True,
         "name": 'MoviePilot',
+        "releaseNotePrefixes": {
+            ('v2.2.1', '54'): (
+                '上游提醒：本源收录 iOS/iPadOS 17.4+ 标准版（AetherEngine 7.83.1）。'
+                'iOS/iPadOS 16–17.3 请手动下载官方兼容版（AetherEngine 6.89.1），自行签名安装；兼容版小组件需 iOS 17。'
+                '\nhttps://github.com/jxxghp/MoviePilot-App/releases/download/v2.2.1/MoviePilot-2.2.1-ios-legacy-unsigned.ipa'
+            ),
+        },
         "developerName": 'jxxghp',
         "subtitle": '影音娱乐 · 上游 jxxghp',
         "category": 'entertainment',
         "tintColor": '#46DDCE',
         "description": (
             'MoviePilot 的 iOS 客户端。使用系统原生导航、搜索和快捷面板，业务页面、弹窗内容和插件界面继续复用 MoviePilot-Frontend。'
+            "\n\n本源默认收录标准 iOS IPA；较旧系统如不满足最低要求，请到对应上游 Release 手动下载 legacy 兼容包（若提供），以该版本官方系统要求为准。"
+            "\n兼容包及发行说明：https://github.com/jxxghp/MoviePilot-App/releases"
             "\n\n上游项目：https://github.com/jxxghp/MoviePilot-App"
             "\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。"
         ),
