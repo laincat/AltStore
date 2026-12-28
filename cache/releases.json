@@ -7805,6 +7805,27 @@
   ],
   "venera-app/venera-prime": [
     {
+      "tag": "v2.8.8",
+      "name": "Venera Prime 2.8.8",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-28",
+      "published_at": "2026-12-28T07:02:40Z",
+      "body": "# Venera Prime 2.8.8\n\n## 本次更新\n\n- **冷启动本地 SAF 封面缓存与初始化门控 #92**（@JieZhiF，`634aa13`）：新增 `ensureSafInitialized()` 并加固 `SAFTaskWorker` 初始化、执行与销毁生命周期，避免冷启动首帧触发 `LateInitializationError` 与 2 秒退避重试；`android://` 本地封面接入 `CacheManager`（独立前缀键 `local_cover:`，共用 `cache.db` 与「清除缓存」入口），消除双重 `exists()` 扫描并在删除漫画时失效缓存。\n- **导入弹窗卡死修复、取消支持与原生 SAF 目录扫描 #93**（@JieZhiF，`aea98cb`）：修复点击「在后台继续」后外层 `_ImportComicsWidget` 弹窗卡死及关闭按钮禁用的问题（补充 `PopScope` 与启动防护）；6 条导入路径统一支持取消与后台继续（`X`／返回键保持最小化到后台）；Android SAF 目录扫描改为原生 4 线程 `scanComicDirectory`（`flutter_saf/metadata`），复用首章封面，显著缩短多章节 SAF 导入耗时。\n- **全应用统一错误提示并保留原始错误内容 #94**（@JieZhiF，`26895a0`）：新增 `formatUserError` 覆盖 WebDAV、网络、HTTP `400–5xx`、DNS/TLS/代理/超时/连接中断、文件与归档异常等常见错误，统一展示「中文简要说明 + 空行 + `原始错误：<脱敏且去堆栈内容>`」；保留 `AppDio.onError` 原有英文契约与 `CloudflareException:` / `REMOTE_BACKUP_NEWER:` 透传；`Toast` 移除 3 行截断并支持滚动，`showDialogMessage` 与 `NetworkError` 支持滚动选中与复制。\n- **本地漫画 SAF 目录大小原生批量统计与持久化缓存 #95**（@JieZhiF，`6f95150`）：新增原生 `directorySize`（`flutter_saf/metadata` 独立线程池与 4 线程 BFS 查询 `COLUMN_SIZE`），绕开串行 `SAFTaskWorker`；引入 `_LocalComicSizeCache` 并持久化至本机 `appdata.implicitData['local_comic_sizes']`（不参与 WebDAV 同步），重进本地库或重启秒显不重扫，仅在章节增删、`createdAt` 变更、删除漫画或手动刷新书库时失效。\n- **本地漫画收藏筛选收进顶部菜单 #96**（@suppermanzero，`20b5967`、`a642bd1`）：移除本地漫画页常驻的「全部 / 已收藏 / 未收藏」筛选条，恢复原有分类标签排版；在顶部 `...` 菜单「分类排序」后新增「收藏状态」子菜单（默认「全部」，当前项勾选，支持系统返回键回退，不持久化）；交换顶部 `...` 菜单与 `grid_view` 分类布局图标位置，并补齐 `zh_CN` / `zh_TW` 词条。\n- **设置搜索直达定位、英文别名高亮与跳转动画优化 #97**（@JieZhiF，`487820b`、`000b9a4`）：点击设置搜索结果后直接跳到对应设置项位置；搜索「Auto Sync Data」等 WebDAV 子项时自动打开弹窗一次并高亮对应条目（关闭后不重复弹出）；通过英文键名、关键词或跨字段副标题命中时在搜索结果和详情页橙色高亮中文化标题；收起单栏跳转前的搜索框焦点，复用并释放过渡动画控制器，优化全屏阴影、`BlurEffect` 与 `SliverAppbar` 模糊以及多处 `MediaQuery.of` 订阅。REDMI K90 MAX 120Hz 实测有键盘跳转掉帧率从 `5.9–44.4%` 降至 `2.4–12.9%`，无键盘 `med_fence` 从 `2.3–4.1ms` 降至 `2.0–2.6ms`。\n- **本地漫画默认排序改为按日期降序并展示日期**（@JieZhiF，`d3bccfa`）：默认排序改为 `timeDesc`（优先最后观看时间降序，未观看记录按下载/导入时间降序，最后导入排在最上），主页本地书架预览同步该顺序；排序选项调整为「日期降序 → 日期 → 名称」；在本地漫画卡片按 `YYYY-MM-DD HH:mm` 显示日期，不改动 `LocalComic.description`、不对主页 `SimpleComicTil",
+      "ipas": [
+        {
+          "name": "venera-prime-ios-2.8.8+288.ipa",
+          "size": 16959784,
+          "url": "https://github.com/venera-app/venera-prime/releases/download/v2.8.8/venera-prime-ios-2.8.8%2B288.ipa",
+          "id": 956817754,
+          "created_at": "2026-12-28T07:02:23Z",
+          "updated_at": "2026-12-28T07:02:34Z",
+          "digest": "sha256:e96aa8aa7cf09780a86867d89d78cfcf33f1cc4c6d75e8e285b3a813a924844f",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v2.8.7",
       "name": "Venera Prime 2.8.7",
       "pre": false,
