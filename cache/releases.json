@@ -5249,7 +5249,7 @@
       "draft": false,
       "date": "2026-12-28",
       "published_at": "2026-12-28T12:51:57Z",
-      "body": "",
+      "body": "- 重新设计搜索、下载、规则管理、同步设置与配色方案页面\r\n- 我的页面新增近 7 天观看统计\r\n- 修复部分视频源下载后无法播放或没有声音的问题 (#2981)\r\n- 修复部分 Linux 设备上视频解析超时的问题 (#2977)\r\n- 修复收起软键盘后再次点击搜索框无法唤起键盘的问题\r\n- 修复时间表切换季度后未回到顶部的问题",
       "ipas": [
         {
           "name": "Kazumi_ios_2.5.2_no_sign.ipa",
@@ -71422,6 +71422,27 @@
     }
   ],
   "E5N97/helix": [
+    {
+      "tag": "helixhub-beta",
+      "name": "Helix 3.0.3 + HelixHub (beta)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-28",
+      "published_at": "2026-12-28T13:10:01Z",
+      "body": "## Helix 3.0.3 + HelixHub (beta)\n\n⚠️ **Beta, for testers.** This is Helix 3.0.3 with **HelixHub** built in: SideStore, stripped down and restyled to match Helix, so you don't need a separate SideStore app. It isn't in the Helix SideStore source, and the normal [Helix release](https://github.com/E5N97/helix/releases/latest) is unchanged.\n\nFull guide, with the pairing file steps and errors you may see: **[HelixHub guide](https://github.com/E5N97/helix/blob/main/docs/HelixHub.md)**.\n\n### What's in HelixHub\n\n- **Sign-in that sorts itself out.** Apple's 503s, the -20970 change of 25 December and -29004 refusals are handled for you. One tap on **Sign in**; once Apple accepts the device, HelixHub keeps that sign-in for good.\n- **Check everything.** One button checks the internet, Apple's sign-in, the sign-in server, the pairing file, the VPN and the device connection, and fixes what it can.\n- **Every install asks:** play inside Helix (no app slot) or install as its own app (one of a free account's 3 slots; Helix always holds one).\n- **Offload an app** to free its slot, with its data kept, and turn it back on later. The **App ID list** shows what uses each ID and when it frees up.\n- **Shortcuts:** **Refresh HelixHub Apps**, for automations.\n- **Lock Screen and Home Screen widget** with each app's days left and a refresh button, plus a Control Center control.\n- **Controller and keyboard** on every screen, with button hints.\n- **Appearance:** theme, accent colour, moving light, Liquid Glass and Coloured panes.\n\n### Installing\n\n1. Back up first: **Helix → Settings → Backups**. Deleting Helix deletes every game and save inside it.\n2. Download `Helix-HelixHub-beta.ipa` below.\n3. Install it with [iloader](https://github.com/nab138/iloader) on a computer, using its option for your own IPA file.\n4. Open Helix, tap the **HelixHub bubble** in the top bar and sign in.\n\nYou don't need SideStore on the device. HelixHub uses the pairing file Helix's built-in JIT already has; if you haven",
+      "ipas": [
+        {
+          "name": "Helix-HelixHub-beta.ipa",
+          "size": 45986647,
+          "url": "https://github.com/E5N97/helix/releases/download/helixhub-beta/Helix-HelixHub-beta.ipa",
+          "id": 958556057,
+          "created_at": "2026-12-28T13:09:56Z",
+          "updated_at": "2026-12-28T13:10:00Z",
+          "digest": "sha256:fe6fdeb2345b677874c8f33df34ab9d2836f13871a8d87e8e37ba2e3195470c0",
+          "state": "uploaded"
+        }
+      ]
+    },
     {
       "tag": "v3.0.3",
       "name": "Helix 3.0.3",
