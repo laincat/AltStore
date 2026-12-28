@@ -13,7 +13,7 @@
 
 `com.sociart.fpsync` · [soci-art/3uFPSync-iOS](https://github.com/soci-art/3uFPSync-iOS)
 
-- 默认 `1.0.6`（构建 `6`） · iOS 17.0+ · [发行记录](https://github.com/soci-art/3uFPSync-iOS/releases/tag/v1.0.6)
+- 默认 `1.0.8`（构建 `5`） · iOS 15.0+ · [发行记录](https://github.com/soci-art/3uFPSync-iOS/releases/tag/v1.0.8)
 
 [回到本分类](#应用)
 
@@ -370,7 +370,7 @@
 
 `com.twindesk.ios` · [InukaAsith/TwinDesk](https://github.com/InukaAsith/TwinDesk)
 
-- 默认 `3.6.1`（构建 `211`） · iOS 16.0+ · [发行记录](https://github.com/InukaAsith/TwinDesk/releases/tag/v3.6.1)
+- 默认 `3.5.1`（构建 `177`） · iOS 16.0+ · [发行记录](https://github.com/InukaAsith/TwinDesk/releases/tag/v3.5.1)
 
 [回到本分类](#应用)
 
