@@ -43781,6 +43781,27 @@
   ],
   "kbykb/CupO-X": [
     {
+      "tag": "v1.0.38",
+      "name": "CupO-X v1.0.38",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-29",
+      "published_at": "2026-12-29T14:38:01Z",
+      "body": "## 更新亮点\n\n- **iOS 新增原生 Apple AirPlay 投屏**：投屏弹窗顶部直接提供原生 AirPlay 入口，调用系统投屏选择器直连酒店电视、投影仪与兼容 AirPlay 的接收端，自动优选 MP4/HLS 清晰度流并支持播控与切回本机续播。\n- **iOS 新增原生 Bonjour/mDNS 自动发现反哺 DLNA**：声明标准 `NSBonjourServices` 并通过原生 `NetServiceBrowser` 秒扫全网段电视/投影真实 IP 反哺定点 DLNA 探测，突破酒店大子网与自签无组播权限限制。\n- **修复酒店 Wi-Fi 局域网发现盲区**：放行国内酒店常用的 `100.64.0.0/10` 物理 Wi-Fi 网卡，组播 `1.2s` 静默无响应自动触发单播兜底并在 `3.5s` 补扫规避首次权限弹窗竞态。\n\n---\n**完整变更对比**：https://github.com/kbykb/CupO-X/compare/v1.0.37...v1.0.38\n",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.38-ios-unsigned.ipa",
+          "size": 17062134,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.38/CupO-X-v1.0.38-ios-unsigned.ipa",
+          "id": 965610566,
+          "created_at": "2026-12-29T14:37:44Z",
+          "updated_at": "2026-12-29T14:37:45Z",
+          "digest": "sha256:fdb05c6860627f22ceafc056570e4286a7879875ef3f8b096b7e2c9d6bf8a546",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.0.37",
       "name": "CupO-X v1.0.37",
       "pre": false,
@@ -69197,6 +69218,16 @@
   ],
   "margbug01/MyDouyin": [
     {
+      "tag": "v0.3.44",
+      "name": "MyDouyin v0.3.44",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-29",
+      "published_at": "2026-12-29T14:30:05Z",
+      "body": "> [!TIP]\n> **下载 Android（手机 / 平板 / TV `.apk`）或 iOS（侧载 `.ipa`）？**\n> 桌面端与移动端已拆分独立发版，本页仅包含桌面端（macOS / Windows / Linux）与 Linux 伴侣安装包。\n> **[点此直达移动端最新版（`mobile-latest`）下载 APK / IPA](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n>\n> **Looking for Android APKs or iOS IPA?** Mobile builds are published separately on **[`mobile-latest`](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)**.\n\n- **YouTube 纯网页登录与直播聊天室、MyTVLive 电视直播与插件生态大升级** YouTube 全面切换为纯网页登录与网页播放并去除桌面扫码登录，首页升级为分区货架、订阅按创作者分组，直播页接入与 MyLive 共用的实时聊天室与画面弹幕；MyLive 的 YouTube 关注同步与取流同步切到网页登录态。内置央视直播插件升级并更名为 **MyTVLive（电视直播 `0.2.1`）**，接入央视频全国卫视/CGTN/超高清与荔枝网广东台/广播，重构 16:9 台标徽章布局并修复 CNTV 路线与明文央视频有声无画（#1624）。**MyAcFun（`0.1.5`）** 接入原生视频社区布局、无限瀑布流、头像表情与 UP 主主页；**MyWXRead（`0.2.9`）** 书签抽屉新增划线与私密想法（#1785）；小宇宙等播客插件新增逐字稿阅读页与独立评论/推荐 Tab（#1812）；所有视频插件支持小窗播放（#1768），阅读/资讯流插件支持 Markdown 正文渲染（#1786）。\n- **MyLive 聚合直播多平台登录、关注同步与长播稳定性修复** MyLive 新增 SOOP 与 Twitch 网页登录/Cookie 导入与带账号取流（#1771）；虎牙账号接通官方「我的关注」同步（#1793）；修复标签页模式下 MyLive 独立窗口点「收回主窗口」再切回闪退（同步修复 B 站独立窗口多标签错位，#1810）；修复虎牙长播遇超 10 秒 GOP 缓存重发导致的反复跳段卡顿，并补上直播 `upstream_bytes` 统计（#1807）。\n- **桌面标签页按模式独立、抖音小窗评论与红果/B 站体验补齐** 「设置 › 外观与窗口 › 浏览器标签页模式」新增「按模式独立标签页」与「点视频在新标签页打开」两个独立开关（#1731）；抖音小窗模式新增「显示/隐藏评论」侧栏（#1813），播放条「更多」新增隐藏/显示 BGM 音乐标签开关（#1804），评论回复按 `reply_to_reply_id` 展示嵌套层级（#1806），后台标签页与最小化时抖音/TikTok 自动连播正常推进（#1773），App 推荐载入失败明确提示原因与登录入口（#1777）。红果短剧拓展片库/评论与桌面端「出品方」详情页及追剧出品方标签（#1815），下载列表新增「全部重试」（#1778）；B 站支持持久化「默认画质」（#1769）、收藏夹正常播放「仅自己可见」视频（#1794）、视频播到片尾不再提前截断（#1763）；番茄听书修复换章时旧章节迟到状态越界（#1760）；喜马拉雅修复首页动态模块解析与重复回退。\n- **macOS & Linux 播放内核升级** macOS MyTV 修复含重复 H.264 AUD 的 HLS 直播画面跳动（#1779）；Linux 升级 `mygo` 支持 GStreamer NV12 DMA-BUF EGL 零拷贝导入（#1799）、Rockchip MPP（RK3588）HEVC 硬解识别（#1798）、超过 100% 音量增益与修复流报错后主线程卡死在 `gstEngine.Position`（#1784）。\n\n---\nmacOS 需要 13 Ventura 及以上（Apple Silicon 选 `arm64.dmg`，Intel 选 `amd64.dmg`；macOS 12 Monterey 及更早版本暂不支持）。\nmacOS 13 Ventura or later is required (Apple Silicon: `arm64.dmg`, ",
+      "ipas": []
+    },
+    {
       "tag": "v0.3.43",
       "name": "MyDouyin v0.3.43",
       "pre": false,
@@ -70658,16 +70689,6 @@
       "date": "2026-12-03",
       "published_at": "2026-12-03T05:45:27Z",
       "body": "- 修复 Windows 上 MyTV 点播调倍速时画面和声音卡一下（感谢 @melody0709，#26）：Windows 自带的播放器（Media Foundation）播带声音的视频时，每改一次倍速都会停 0.2～0.4 秒，连按调速键就连着卡。现在 MyTV 点播的 m3u8 片源改为画面和声音分开播：画面仍由系统硬解，声音由 MyDouyin 自己按倍速保持音调播放，随时对齐画面。MSI 实测真实片源调速时画面 0 停顿，音画偏差在 0.06 秒以内。为此多码率的片源会固定用最高一档；加密或 fMP4 分片的 m3u8，以及 MP4、MKV 片源暂时照旧。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.2.68",
-      "name": "MyDouyin v0.2.68",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-03",
-      "published_at": "2026-12-03T03:59:17Z",
-      "body": "- 红果新增「刷剧」（感谢 @CQ509，#47）：底栏点「刷剧」直接开播一部随机挑的短剧，不用在列表里自己找；滚轮或 ↑/↓ 换下一部，往回滚回到上一部，看上头了就用「下一集」和选集面板接着看。没看过的剧优先，快刷完时会自动多找一些。\n- 新增老板键，快捷键也能设成带 ⌘ / Ctrl 的组合了（感谢 @cytnb66，#48）：以前录快捷键时，带 ⌘（Windows 上是 Ctrl）的组合都会被当成窗口快捷键拒掉，现在只拦窗口自己用的和系统、编辑用的那几个。在「设置 → 快捷键 → 窗口」里可以录一个老板键，比如 Ctrl + Alt + B：在别的程序里也能按，一按就暂停，并把窗口和 Dock / 任务栏图标一起藏起来；再按一次回来接着播。录制时按 ⌫ 可以清掉一个快捷键。\n- 修复红果搜索结果里出现没有封面、点开报错的空白卡片：搜索结果里混进来的讨论帖和用户不再被当成剧显示。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
       "ipas": []
     }
   ],
