@@ -1,6 +1,16 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "tv-v3.10.1",
+      "name": "HGhubX TV tv-v3.10.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-29",
+      "published_at": "2026-12-29T17:25:38Z",
+      "body": "# HGhubX TV tv-v3.10.1\n\n本次更新面向 Android TV 独立版，修复启动 PIN 退出/切后台不再重新校验的问题并新增自定义定时重锁，引入跨源聚合搜索、音轨与字幕切换弹窗、多分组源管理、自动连播与多宣言域名自动回退（标准版同步发布 `v3.10.1`）。\n\n## 新增与优化\n1. **启动 PIN 退出/切后台重锁与自定义定时锁屏（#776、#790）**：修复退出或切后台再进入应用不再校验 PIN 的问题，并在「设置」新增切后台/离开后的自定义重新上锁倒计时。\n2. **全部源与分组跨源聚合搜索（#778、#791、#792）**：TV 搜索页支持全部源与分组跨源并发检索，并同步优化搜索区焦点样式、原生语言名展示与大屏设置排版。\n3. **音轨与字幕切换及统一原生播放适配（#766、#780）**：播放页新增遥控器友好的音轨/字幕切换弹窗，同步接入多协议统一播放引擎与硬/软解切换。\n4. **视频源多分组管理与剧集自动连播（#772、#779）**：同步支持视频源多分组归类筛选与可选自动连播模式。\n\n## 修复\n1. **多宣言域名自动回退与后台播控恢复（#760、#773）**：视频源初始化与自动选线时在主域名不可达时自动尝试其他声明域名；修复 Android 息屏/后台媒体控制恢复异常。\n2. **启动图标边缘杂边与经典视觉统一（#777、#786）**：修复不同分辨率下启动器图标边缘杂边并统一经典深色主题。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.10.1_arm64.apk`、`HGhubX-TV_3.10.1_arm.apk`、`HGhubX-TV_3.10.1_x86_64.apk`（`com.hghubx.tv`，`versionCode=3010001`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.10.0` 及更早版本直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @bjl101501 贡献多宣言域名自动回退修复（#773）。\n- 感谢 `chris202010` 反馈启动 PIN 重锁问题（#776），感谢 `yyyylll666` 提交跨源搜索建议（#778）。\n\n## 验证\n- 主干代码已通过 [TV CI #52571257361](https://github.com/zxsos/HGhubX/actions/runs/52571257361) 与 [CI #52571257299](https://github.com/zxsos/HGhubX/actions/runs/52571257299)。\n- 发布前已完成本地版本字段同步、i18n 词典、文档链接、壳净度与体积预算核验；三 ABI TV 正式安装包由 `tv-v3.10.1` TV Release workflow 构建签名发布。\n",
+      "ipas": []
+    },
+    {
       "tag": "v3.10.0",
       "name": "v3.10.0",
       "pre": false,
@@ -462,27 +472,6 @@
           "created_at": "2026-12-07T12:56:12Z",
           "updated_at": "2026-12-07T12:56:13Z",
           "digest": "sha256:8f0f356db1a5186f91fe53efcca2216409bc4082d2ae086de4661fc726e88b19",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v3.6.1",
-      "name": "v3.6.1",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-07",
-      "published_at": "2026-12-07T07:06:38Z",
-      "body": "# HGhubX v3.6.1\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），为 Android 标准版新增「界面风格」（Material 3 / 经典）实时切换，允许在原生 Material Design 3 与原版 iOS 视觉风格之间免重启自由切换（Android TV 维持 `tv-v3.6.0`，本次未发版）。\n\n## 新增与优化\n1. **Android 端新增「界面风格」（Material 3 / 经典）实时切换（#561）**：在「设置 → 通用 → 界面风格」中提供「Material 3」（默认）与「经典」两档即时切换，无需重启应用；切至「经典」后立即退回纯原版 iOS 视觉、配色、玻璃底栏、返回箭头、开关与加载动画，并自动收起 Material You 动态取色相关选项（原有动态取色、色彩风格与色彩标准偏好保留不删，切回「Material 3」时自动恢复）；选择「经典」后冷启动跳过 MD3 样式表、水波纹与壁纸取色加载，其他平台与 Android TV 不受影响。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的精装 NSIS 安装包与便携包（`x64`），保留既有应用内自动更新与本机数据；macOS 提供定制背景的 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3006001`），可从 `v3.6.0`/`v3.5.x` 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录；默认延续 Material 3 风格，可在「设置 → 通用 → 界面风格」随时切回「经典」。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 维持 `tv-v3.6.0`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- [PR #561 标准版 CI #47766242272](https://github.com/zxsos/HGhubX/actions/runs/47766242272)（`Frontend build`、`Rust check and test`、`Browser smoke (1/4)`–`(4/4)`、`Playback (core)`、`Playback (extended)`）、[TV CI #47766242392](https://github.com/zxsos/HGhubX/actions/runs/47766242392) 与 [i18n Packs Check #47766242340](https://github.com/zxsos/HGhubX/actions/runs/47766242340) 全量通过；本地构建产物 Chromium 5 场景模拟验证（默认 Material 3、热切经典、经典冷启零 MD3 样式与 JNI 拉取、热切回 Material 3 按需恢复、iOS 隔离）通过。\n",
-      "ipas": [
-        {
-          "name": "HGhubX_3.6.1_ios.ipa",
-          "size": 6761737,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.6.1/HGhubX_3.6.1_ios.ipa",
-          "id": 844334279,
-          "created_at": "2026-12-07T07:06:36Z",
-          "updated_at": "2026-12-07T07:06:37Z",
-          "digest": "sha256:64d9c8aeb59c29dfc913a0e847dbf3922e1069632ff703fe0e1b8d08d7fba999",
           "state": "uploaded"
         }
       ]
@@ -3799,6 +3788,16 @@
   ],
   "ARMSX2/ARMSX2": [
     {
+      "tag": "nightly-20261229",
+      "name": "ARMSX2 nightly 20261229 (8eb38b7168)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-29",
+      "published_at": "2026-12-29T17:20:53Z",
+      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- GameDB: Keep the texture cache on in Battlefield 2\n- IOP: The IOP thread may run where there is one core for each thread\n- IPU: Copy full buffers in bulk and log colour commands at issue\n- IPU: Convert each macroblock once across output stalls\n- GS: Movies are left out of dynamic pacing\n- Android: recover failed game launches and check selected files before boot\n- GS/HW: a 32-bit depth buffer may count from a base, so that high depths stay apart\n- Move the Ultraman fight display without changing the motion blur\n- Show fighter names, life and the clock in Ultraman Fighting Evolution Rebirth\n- Move the FIFA 14 radar and show both lineups, scores and the match clock\n- Move the Warrior Within life dial, sand tanks and time arc on both discs\n- Show Tekken 4 life, damage trails, round wins and the clock on the second screen\n- Verify the Burnout 3 flame transfers before c",
+      "ipas": []
+    },
+    {
       "tag": "nightly-20261228",
       "name": "ARMSX2 nightly 20261228 (2ea868cb8c)",
       "pre": true,
@@ -3907,16 +3906,6 @@
       "date": "2026-12-18",
       "published_at": "2026-12-18T03:38:11Z",
       "body": "# ARMSX2 3.0.4\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/5ac34f24-7faa-4020-b247-8ff80d1af684\" />\r\n\r\nWhat's new:\r\n\r\nARMSX2 now has a TV mode that adapts to your TV. AYN and Retroid handhelds can underclock themselves to stay cool. Games that adapt their frame rate get Dynamic Pacing, the texture cache and the Vulkan renderer are faster, and moving your data folder takes your saves with it.\r\n\r\n## Pacing and speed\r\n\r\n**Dynamic Pacing.** Games that adapt their frame rate can draw fewer frames when the device falls behind, instead of slowing down. It's on for games that do well with it, such as Jak 3, Virtua Fighter 4, OutRun 2006, Enter the Matrix, Tony Hawk's Pro Skater 3 and the Sega Sports releases, and it can be set per game while you play. done by @bmdhacks\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/7b552002-2a6c-40b6-a3c0-ce117d46794c\" />\r\n\r\n**Smoother frame timing.** ARMSX2 asks the display for a refresh rate that matches the game's 50 or 60 fields a second, lines its frame limiter up with the panel's measured timing, and manages the Vulkan present queue for you, so the VSync switch is no longer needed. Finished pictures are shown at the game's own buffer flip. done by @bmdhacks\r\n\r\n<img width=\"1280\" height=\"960\" alt=\"image\" src=\"https://github.com/user-attachments/assets/ec84a1fd-2552-4c42-82bf-232b9e48a68f\" />\r\n\r\n(Captured on a MediaTek Dimensity 8300)\r\n\r\n**Less time in the texture cache.** The hardware renderer remembers each draw's texture lookup and skips repeated searches that would find nothing. Randomized tests check it against the full search. done by @bmdhacks\r\n\r\n**Faster readbacks on Vulkan.** Frames that read back from the GPU keep it busy in steady steps: The Getaway runs 5.5 to 7.3 ms faster a frame on an RG 476H. done by @bmdhacks\r\n\r\n**More frames shown when the GPU is the slow part.** Frames now wait their turn rather than being replaced unseen",
-      "ipas": []
-    },
-    {
-      "tag": "nightly-20261217",
-      "name": "ARMSX2 nightly 20261217 (fcd30105de)",
-      "pre": true,
-      "draft": false,
-      "date": "2026-12-17",
-      "published_at": "2026-12-17T22:51:27Z",
-      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- Android: Refresh the PGO profile after pacing and depth shuffle changes\n- GS/HW: Keep direct reads for clipped identity shuffles\n- GS/HW: Preserve device pixels in translated depth shuffles\n- GS/HW: Read matching depth shuffles at the fragment pixel\n- Android: Keep a compatible presentation queue while retraining the field clock\n- SDL: Shut down a stopping VM before releasing the host\n- Android: Expose live per-game Dynamic Pacing and retire the VSync switch\n- Android: Align the limiter with verified panel timing and manage the Vulkan queue automatically\n- Android: Request a seamless display mode for the guest field rate\n- Android: Recover a timed-out audio output on the emulation thread\n- GS: Present completed pictures at the buffer flip and keep field flags inside the command ring\n- GS: Save buffered GIF packets without queuing another transfer\n- Qt and Big Pictu",
       "ipas": []
     },
     {
