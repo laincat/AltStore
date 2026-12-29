@@ -151,7 +151,8 @@
 
 `dev.faizandurrani.moe.paperback.app` · [Paperback-iOS/app](https://github.com/Paperback-iOS/app)
 
-- 默认 `0.8.11`（构建 `2`） · iOS 13.0+ · [发行记录](https://github.com/Paperback-iOS/app/releases/tag/v0.8.11-r2)
+- 默认 `0.9`（构建 `223`） · iOS 15.0+ · [发行记录](https://github.com/Paperback-iOS/app/releases/tag/v0.9-r223)
+- 兼容 `0.8.11`（构建 `2`） · iOS 13.0+ · [发行记录](https://github.com/Paperback-iOS/app/releases/tag/v0.8.11-r2)
 - 最近匹配的预发布资产标签 `v0.6.0-b2.0.4`
 
 [回到本分类](#应用)
