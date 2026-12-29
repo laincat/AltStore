@@ -4606,7 +4606,7 @@
       "draft": false,
       "date": "2026-12-29",
       "published_at": "2026-12-29T07:29:57Z",
-      "body": "**Full Changelog**: https://github.com/laincat/Nekularity/compare/v0.5.2-beta.1...v0.5.2-beta.2",
+      "body": "**0.5.2-beta.2（构建 38）是预发布版。**\n\n## 这一版改了什么\n\n- 汐页将权限提示和页面内容分开显示。长提示可以独立滚动，搜索、书架和编辑入口不再被提示遮挡。\n- 修正旧视频记录的进度显示和排序。推荐作品总数未知时，空书架也能正常显示空态。\n\n## 安装与验证\n\n最低支持 iOS 26.0。IPA 未签名，安装前需为主程序和小组件签名。覆盖升级请保持原应用标识、签名团队和 App Group 一致。\n\n[发布构建](https://github.com/laincat/Nekularity/actions/runs/52467537206)通过了 Kit 单元测试和设备构建。此流程只编译了界面测试，未执行。\n\n## 已知问题\n\n在 Duo 27.2 模拟器上，首次从汐页进入搜索时偶尔会长时间停顿。普通 iPhone 模拟器上未复现，真机表现待验证。\n\n**Full Changelog**: https://github.com/laincat/Nekularity/compare/v0.5.2-beta.1...v0.5.2-beta.2",
       "ipas": [
         {
           "name": "Nekularity.ipa",
@@ -24225,16 +24225,16 @@
       "draft": false,
       "date": "2026-12-27",
       "published_at": "2026-12-27T13:27:13Z",
-      "body": "**Commit:** [527ea7ec64b4a2ac9de4016cc7d20969a32e81f1](https://github.com/LiveContainer/LiveContainer/commit/527ea7ec64b4a2ac9de4016cc7d20969a32e81f1)\n**Message:** allow add-on to set badge for a tab\n\nThis is a nightly release [created automatically with GitHub Actions workflow](https://github.com/LiveContainer/LiveContainer/actions/runs/52115113882/attempts/1).",
+      "body": "**Commit:** [527ea7ec64b4a2ac9de4016cc7d20969a32e81f1](https://github.com/LiveContainer/LiveContainer/commit/527ea7ec64b4a2ac9de4016cc7d20969a32e81f1)\r\n**Message:** allow add-on to set badge for a tab\r\n\r\nThis is a nightly release [created automatically with GitHub Actions workflow](https://github.com/LiveContainer/LiveContainer/actions/runs/52115113882/attempts/1).",
       "ipas": [
         {
           "name": "LiveContainer+SideStore.ipa",
-          "size": 22045396,
+          "size": 22123736,
           "url": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer%2BSideStore.ipa",
-          "id": 952393555,
-          "created_at": "2026-12-27T13:27:14Z",
-          "updated_at": "2026-12-27T13:27:15Z",
-          "digest": "sha256:c240af93c151cb488265b1432f85227e557555b5ef374a3f5560f77bd357afe9",
+          "id": 963637303,
+          "created_at": "2026-12-29T07:47:23Z",
+          "updated_at": "2026-12-29T07:48:04Z",
+          "digest": "sha256:d36b22d70ec59edc7cfc7a7f96be3d831a8ee28afd139499a55d4196184f7c11",
           "state": "uploaded"
         },
         {
