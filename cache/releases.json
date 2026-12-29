@@ -2208,21 +2208,21 @@
   "Xanerix/guoapp": [
     {
       "tag": "app-pre-release",
-      "name": "小果影视 2.0.7+119 每夜测试版（20261229）",
+      "name": "小果影视 2.0.7+119 每夜测试版（20261230）",
       "pre": true,
       "draft": false,
       "date": "2026-12-02",
       "published_at": "2026-12-02T17:48:08Z",
-      "body": "相对正式版 `app-v2.0.6-118` 的近期提交：\n\n- 24b052b fix(playback): 优化 ExoPlayer 连播预加载复用和队列切集起播恢复（#379）\n- 524ada3 feat(desktop): 支持在外观设置中调整视频卡片大小（#383）\n- 4bdff28 feat(catalog): 支持站源二级分类，保留分页和滚动位置并更新开发文档与示例（#385）\n- 6ed6c99 fix(player): 支持 Windows 竖屏比例调窗，优化桌面小窗控件布局与自动隐藏（#388、#389）\n- f60b1b6 fix(network): 改善多端切网恢复和双栈 DNS 回退，避免请求重复提交（#386）\n- f52e43e feat(diagnostics): 统一多端应用日志，支持异常退出诊断与诊断包导出（#387）\n- 9160519 feat(android): 在外观设置中支持调整界面缩放（#375）\n- dd63e40 fix(android): 改善车机列表拖动和平板播放手势，增加持续刷新选项（#376）\n- e84329d feat(hls): 支持站源模块声明 PNG 包装的清单与分片处理规则（#366、#378）\n- 750ca62 fix(i18n): 统一各平台界面与弹幕字体并补全英文翻译（#358）\n- 626fad5 fix(network): 及时同步 Android 系统代理并在备用地址连接失败后重试原始域名（#363）\n- 5d449b2 fix(modules): 为内置站源云更新增加失败重试、重装复查和手动检查（#369）\n- 4b204cd fix(desktop): 设置窗口响应纯黑开关并突出主题色选中态（#384）\n- e6a8d2c fix(playback): 丢弃失效的预开结果并在切集未起播时刷新地址（#368）\n- f064493 fix(webdav): 保护同步中断时的云端文件并在桌面退出时等待同步（#372）\n- e7b3c48 perf: 优化 Android 起播与切集、剧库缓存和本地数据读写\n- 96041b0 fix(search): 保留详情标签，区分标点并补查同站源分类缓存（#362）\n- ddadf1c fix(desktop): 恢复浏览页键盘滚动并避免鼠标误触追剧（#373）\n- 046a98b docs(changelog): 合并 2.0.7 已验证的 UI 更新说明\n- 84d86e0 fix(explore): 隔离分类预加载请求并保留推荐页加载\n- 9840142 fix(ui): 分类顶栏高亮与居中滚动同步跟随页面滑动\n- c5d8c15 feat(ui): 补齐手机和平板模式下二级页面的打开与返回动画\n- 219c320 fix(pad): 统一下载页头与模块页样式，下载和合并任务宽窗双列显示\n- 2a016f5 feat(pad): 设置页宽窗双列、窄窗单列\n- 8d30b6e feat(pad): 设置页采用单栏并保留导航，模块卡片自适应分列\n- 84e6a80 feat(ui): 补齐页面动效，优化列表增删补位与 TV 焦点接续\n- de5e7f9 feat(ui): 统一各端导航与播放器动效，适配 Windows 系统动画设置\n- 1bce068 fix(ui): 统一各端控件、播放器和焦点框的超椭圆圆角\n- 92a10e4 fix(ui): 切换界面模式时重载应用界面并返回首页\n- 28bfd57 fix(pad): 统一详情页分季与选集样式，剧集资料布局与桌面版对齐\n\n由 `main` 分支构建的滚动测试版（版本基线 2.0.7+119，日期 20261229，提交 `24b052b`）。\n与正式版使用相同包名和签名证书，可直接覆盖正式版或旧测试版安装；若需回退到低构建号正式版请先卸载或等待下一个正式版发布。\n安装包内置红果站源，其余站源在 设置 › 站源 › 模块管理 的模块商店安装。\n\nAndroid：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：适用于较老的安卓设备，电视推荐使用此版本\n- *-x86_64.apk：适用于模拟器\n\niOS：\n- *-ios-unsigned.ipa：未签名 IPA，可用相关工具安装\n- AltStore / SideStore 更新源：https://github.com/Xanerix/guoapp/releases/download/app-pre-release/altstore.json\n\nWindows：\n- *-windows-x64-setup.exe：安装包，默认安装到当前用户，无",
+      "body": "相对正式版 `app-v2.0.6-118` 的近期提交：\n\n- 4975a50 feat(desktop): 支持用老板键恢复窗口时自动继续播放（#390）\n- 0bb319b feat(windows): 将普通窗口最小尺寸调整为 720 × 480（#391）\n- d387f1e feat(playback): 支持全平台视频磁盘缓存和容量设置，减少回看与拖动时的重复下载（#393）\n- 527978d fix(webdav): 兼容部分网盘同步时返回的 HTTP 409，保留条件写入保护（#394）\n- 92f5b0f fix(android): 改用支持主动取消请求的 OkHttp 播放数据源，规避系统 Cronet 闪退（#387）\n- 24b052b fix(playback): 优化 ExoPlayer 连播预加载复用和队列切集起播恢复（#379）\n- 524ada3 feat(desktop): 支持在外观设置中调整视频卡片大小（#383）\n- 4bdff28 feat(catalog): 支持站源二级分类，保留分页和滚动位置并更新开发文档与示例（#385）\n- 6ed6c99 fix(player): 支持 Windows 竖屏比例调窗，优化桌面小窗控件布局与自动隐藏（#388、#389）\n- f60b1b6 fix(network): 改善多端切网恢复和双栈 DNS 回退，避免请求重复提交（#386）\n- f52e43e feat(diagnostics): 统一多端应用日志，支持异常退出诊断与诊断包导出（#387）\n- 9160519 feat(android): 在外观设置中支持调整界面缩放（#375）\n- dd63e40 fix(android): 改善车机列表拖动和平板播放手势，增加持续刷新选项（#376）\n- e84329d feat(hls): 支持站源模块声明 PNG 包装的清单与分片处理规则（#366、#378）\n- 750ca62 fix(i18n): 统一各平台界面与弹幕字体并补全英文翻译（#358）\n- 626fad5 fix(network): 及时同步 Android 系统代理并在备用地址连接失败后重试原始域名（#363）\n- 5d449b2 fix(modules): 为内置站源云更新增加失败重试、重装复查和手动检查（#369）\n- 4b204cd fix(desktop): 设置窗口响应纯黑开关并突出主题色选中态（#384）\n- e6a8d2c fix(playback): 丢弃失效的预开结果并在切集未起播时刷新地址（#368）\n- f064493 fix(webdav): 保护同步中断时的云端文件并在桌面退出时等待同步（#372）\n- e7b3c48 perf: 优化 Android 起播与切集、剧库缓存和本地数据读写\n- 96041b0 fix(search): 保留详情标签，区分标点并补查同站源分类缓存（#362）\n- ddadf1c fix(desktop): 恢复浏览页键盘滚动并避免鼠标误触追剧（#373）\n- 046a98b docs(changelog): 合并 2.0.7 已验证的 UI 更新说明\n- 84d86e0 fix(explore): 隔离分类预加载请求并保留推荐页加载\n- 9840142 fix(ui): 分类顶栏高亮与居中滚动同步跟随页面滑动\n- c5d8c15 feat(ui): 补齐手机和平板模式下二级页面的打开与返回动画\n- 219c320 fix(pad): 统一下载页头与模块页样式，下载和合并任务宽窗双列显示\n- 2a016f5 feat(pad): 设置页宽窗双列、窄窗单列\n- 8d30b6e feat(pad): 设置页采用单栏并保留导航，模块卡片自适应分列\n\n由 `main` 分支构建的滚动测试版（版本基线 2.0.7+119，日期 20261230，提交 `4975a50`）。\n与正式版使用相同包名和签名证书，可直接覆盖正式版或旧测试版安装；若需回退到低构建号正式版请先卸载或等待下一个正式版发布。\n安装包内置红果站源，其余站源在 设置 › 站源 › 模块管理 的模块商店安装。\n\nAndroid：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：适用于较老的安卓设备，电视推荐使用此版本\n- *-x86_64.apk：适用于模拟器\n\niOS：\n- *-ios-unsigned.ipa：未签名 IPA，可用相关工具安装\n- AltStore / SideStore 更新源：https://github.com/Xanerix/guoapp/releases/download/app-p",
       "ipas": [
         {
-          "name": "guoapp-2.0.7+119-pre.20261229.24b052b-ios-unsigned.ipa",
-          "size": 56138025,
-          "url": "https://github.com/Xanerix/guoapp/releases/download/app-pre-release/guoapp-2.0.7%2B119-pre.20261229.24b052b-ios-unsigned.ipa",
-          "id": 960656918,
-          "created_at": "2026-12-28T20:14:39Z",
-          "updated_at": "2026-12-28T20:14:59Z",
-          "digest": "sha256:6fdb8b4f06303c161c75537eec6faaca533ef28a77e8cd929fc114acc64be8e9",
+          "name": "guoapp-2.0.7+119-pre.20261230.4975a50-ios-unsigned.ipa",
+          "size": 56176371,
+          "url": "https://github.com/Xanerix/guoapp/releases/download/app-pre-release/guoapp-2.0.7%2B119-pre.20261230.4975a50-ios-unsigned.ipa",
+          "id": 967233903,
+          "created_at": "2026-12-29T20:11:10Z",
+          "updated_at": "2026-12-29T20:11:24Z",
+          "digest": "sha256:a16d822ad69b9e55bc49a865f14c76b9ef3e85dde306647a986bd03fe5c0f0f0",
           "state": "uploaded"
         }
       ]
