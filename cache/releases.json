@@ -5864,6 +5864,27 @@
   ],
   "open-ani/animeko": [
     {
+      "tag": "v6.5.0",
+      "name": "6.5.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-29",
+      "published_at": "2026-12-29T13:30:57Z",
+      "body": "- 支持 DLNA 投屏到局域网电视，覆盖 Android 手机和平板、iOS 与桌面端，可遥控播放、自动切集，并在兼容设备上开启电视弹幕\n- 搜索支持关键词、番剧编号及番剧或剧集链接，并优化搜索建议 (#3503 by @rinnein)\n- Jellyfin 支持串流与转码播放，全平台支持外挂字幕并记住字幕选择 (#3726 by @chisaato)\n- 新增评论详情页和回复通知，可查看完整回复、从通知定位回复，并删除自己发布的评论\n- 新增弹幕质量筛选，可按评分切换弹幕档位，电视端支持使用遥控器调整 (#3774 by @GeneralK1ng)\n- 改进资源自动搜索与匹配，支持识别数据源使用的不同译名，以及收录在正篇页面中的 OVA\n\n----\n\n- 评论编辑器支持选中文字设置格式、批量上传图片和粘贴识别链接，图片以独立图片块显示，上传失败时可重试\n- 弹幕优先加载经过过滤的内容，各来源的弹幕加载完成后即可显示，减少等待 (#3754 by @GeneralK1ng)\n- 直接下载的视频文件在完成前增加可播放性检查，并明确提示无法播放的文件\n- 人物和角色详情支持复制姓名与基本信息，简介可选中文字，通过「显示更多」展开\n- 人物详情的参与作品支持显示配音作品与配音身份\n- 完善繁体中文台湾地区翻译 (#3670 by @monarchsofchaos004-gif)\n- 优化图片查看器的操作与关闭体验 (#3679 by @GeneralK1ng)\n- 手动查找资源时自动填入所选数据源的搜索关键词，并改善特殊符号、短词及剧场版等名称的关键词提取\n- 下载选源默认使用自动匹配，并在本次会话中保留选源模式和列表位置\n- 下载进度与速度实时更新，恢复历史缓存时增加完整性校验，避免损坏的缓存被标记为可播放 (#3821 by @leng-yue)\n- 缩短桌面端点击「重启更新」后的等待时间\n- 优化详情页封面加载，原图加载期间保留缩略图\n- 改善非中文系统下的中日韩文字显示 (#3749 by @NihilDigit)\n- 优化窄屏下的收藏统计显示，空间不足时自动缩写数字 (#3649 by @FatPanda8885)\n- 调整页面和个人信息区域的背景颜色，保持主题显示一致 (#3733 by @NihilDigit)\n- 降低弹幕播放时的内存开销 (#3708 by @myot233)\n- 优化半透明弹幕的绘制性能 (#3709 by @myot233)\n- 优化电视端侧边导航栏的动画性能 (#3712 by @myot233)\n- 减少电视端首页不必要的背景处理，降低资源占用 (#3721 by @myot233)\n- 优化电视端首页背景渲染，提升界面流畅度 (#3722 by @myot233)\n- 减少播放信息采集的性能开销，改善桌面端播放界面的流畅度\n- 修复网页视频和种子合集下载可能提前显示完成，导致文件不完整或无法播放的问题\n- 修复网络较慢或下载大文件时因耗时过长而反复重试、无法完成下载的问题\n- 修复部分投屏设备连接失败，以及开启代理时电视无法访问转发视频的问题\n- 修复后台下载导致投屏播放和控制卡住的问题\n- 修复合集种子中带有季数和集数的文件名识别错误，避免播放时选错剧集\n- 修复弹幕加载回退延迟和错集缓存问题，发送失败时保留编辑内容 (#3766 by @GeneralK1ng)\n- 修复顶部、底部和滚动弹幕的显示开关未生效的问题 (#3666 by @bighamx)\n- 修复掉帧或恢复播放后弹幕忽快忽慢的问题\n- 修复 iOS 打开视频增强菜单时的崩溃\n- 修复 iOS 界面图形兼容性问题\n- 修复鼠标停在播放器底栏或进度条上时控制栏仍自动隐藏的问题\n- 修复设置偶尔显示为默认值或未及时更新的问题\n- 修复 Bangumi 同步列表分页重复及由此导致的异常 (#3752 by @Verlintas)\n- 修复同一制作人员兼任多个职位时，导演等职位显示缺失的问题\n- 修复 macOS 应用异常退出后仍阻止显示器休眠的问题\n- macOS 安装包仅提供 Apple 芯片版本\n- fix(datasource-test-mcp): 用专属 dispatcher 运行无窗口 probe_video, 修复远程 HLS 的主线程校验误报 (#3628 by @wdw89)\n\n**Full Changelog**: https://github.com/open-ani/animeko/compare/v6.4.1...v6.5.0\n\n[//]: # (ANI-SERVER-MAGIC-SEPARATOR)\n\n[//]: # (注意: api server 依赖这个特殊分隔符)\n\n[//]: # (对于所有",
+      "ipas": [
+        {
+          "name": "ani-6.5.0.ipa",
+          "size": 49912940,
+          "url": "https://github.com/open-ani/animeko/releases/download/v6.5.0/ani-6.5.0.ipa",
+          "id": 964767093,
+          "created_at": "2026-12-29T11:44:23Z",
+          "updated_at": "2026-12-29T11:44:27Z",
+          "digest": "sha256:dbe25f7b37f16b726ccb114646fb2ffd77d13de95d3dc7fb3bf7199d4ad700ce",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v6.5.0-beta01",
       "name": "6.5.0-beta01",
       "pre": true,
@@ -6468,27 +6489,6 @@
           "created_at": "2026-05-24T06:17:00Z",
           "updated_at": "2026-05-24T06:17:04Z",
           "digest": "sha256:dc7d8598251cbdcd5e27edff4fe8268cf5376a68aec3f631b17d9089722238b0",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v5.5.0-beta02",
-      "name": "5.5.0-beta02",
-      "pre": true,
-      "draft": false,
-      "date": "2026-05-23",
-      "published_at": "2026-05-23T02:31:19Z",
-      "body": "- 弹幕匹配优先使用 Dandanplay 的 Bangumi ID 映射，提升条目识别和弹幕匹配准确性\r\n- Bangumi 登录过期时会提示重新登录，避免同步或相关操作失败时不清楚原因\r\n\r\n----\r\n\r\n- 修复 macOS 上无法修改头像的问题 by @undefined-hestudio in https://github.com/open-ani/animeko/pull/3017\r\n- 修复搜索结果中使用键盘方向键导航时可能选中无效位置的问题 by @Mystery406 in https://github.com/open-ani/animeko/pull/3021\r\n- 修复 HTTP 下载器处理媒体 ID 时可能因多余空白导致下载失败的问题\r\n\r\n**Full Changelog**: https://github.com/open-ani/animeko/compare/v5.5.0-beta01...v5.5.0-beta02\r\n\r\n\r\n[//]: # (ANI-SERVER-MAGIC-SEPARATOR)\r\n\r\n[//]: # (注意: api server 依赖这个特殊分隔符)\r\n\r\n[//]: # (对于所有可用的变量列表, 参考 CI release.yml 的 step release-notes)\r\n\r\n[github-win-x64]: https://github.com/open-ani/ani/releases/download/v5.5.0-beta02/ani-5.5.0-beta02-windows-x86_64.zip\r\n\r\n[github-mac-x64]: https://github.com/open-ani/ani/releases/download/v5.5.0-beta02/ani-5.5.0-beta02-macos-x86_64.dmg\r\n\r\n[github-mac-aarch64]: https://github.com/open-ani/ani/releases/download/v5.5.0-beta02/ani-5.5.0-beta02-macos-aarch64.dmg\r\n\r\n[github-android]: https://github.com/open-ani/ani/releases/download/v5.5.0-beta02/ani-5.5.0-beta02-universal.apk\r\n\r\n[github-android-arm64-v8a]: https://github.com/open-ani/ani/releases/download/v5.5.0-beta02/ani-5.5.0-beta02-arm64-v8a.apk\r\n\r\n[github-android-armeabi-v7a]: https://github.com/open-ani/ani/releases/download/v5.5.0-beta02/ani-5.5.0-beta02-armeabi-v7a.apk\r\n\r\n[github-android-x86_64]: https://github.com/open-ani/ani/releases/download/v5.5.0-beta02/ani-5.5.0-beta02-x86_64.apk\r\n\r\n[cf-win-x64]: https://d.myani.org/v5.5.0-beta02/ani-5.5.0-beta02-windows-x86_64.zip\r\n\r\n[cf-linux-x64]: https://d.myani.org/v5.5.0-beta02/ani-5.5.0-beta02-linux-x86_64.appimage\r\n\r\n[cf-mac-x64]: https://d.myani.org/v5.5.0-beta02/ani-5.5.0-beta02-macos-x86_64.zip\r\n\r\n[cf-mac-aarch64]: https://d.myani.org/v5.5.0-beta02/ani-5.5.0-beta02-macos-aarch64.dmg\r\n\r\n[cf-ios]: https://d.myani.org/v5.5.0-beta02/ani-5.5.0-beta02.ipa\r\n\r\n[cf-android]: https://d.myani.org/v5.5.0-beta02/ani-5.5.0-beta02-universal.apk\r\n\r\n[cf-android-arm64-v8a]: https://d.myani.org/v5.5.0-beta02/a",
-      "ipas": [
-        {
-          "name": "ani-5.5.0-beta02.ipa",
-          "size": 29923308,
-          "url": "https://github.com/open-ani/animeko/releases/download/v5.5.0-beta02/ani-5.5.0-beta02.ipa",
-          "id": 426936052,
-          "created_at": "2026-05-22T09:10:27Z",
-          "updated_at": "2026-05-22T09:10:31Z",
-          "digest": "sha256:e51c9b2f36bf7367f963e54123f34efe3859dfc4754221da513a2c18bbf47a47",
           "state": "uploaded"
         }
       ]
@@ -65331,22 +65331,22 @@
   ],
   "InukaAsith/TwinDesk": [
     {
-      "tag": "v3.6.4",
-      "name": "TwinDesk v3.6.4: Introducing Flick, Unlock Phone from PC, plugins on phones new Twindesk web and iPhones get full android features",
+      "tag": "v3.6.5",
+      "name": "v3.6.5",
       "pre": false,
       "draft": false,
       "date": "2026-12-29",
-      "published_at": "2026-12-29T11:33:28Z",
-      "body": "<details>\n<summary><b>🩹 What's new and fixed in 3.6.4</b> (55 changes)</summary>\n\n<p align=\"center\">\n<img src=\"https://raw.githubusercontent.com/InukaAsith/TwinDesk/v3.6.4/windows/assets/logo-glass.png\" alt=\"The new Liquid Glass logo\" width=\"96\">\n<img src=\"https://raw.githubusercontent.com/InukaAsith/TwinDesk/v3.6.4/windows/assets/logo-flat.png\" alt=\"The Flat logo\" width=\"96\">\n<img src=\"https://raw.githubusercontent.com/InukaAsith/TwinDesk/v3.6.4/windows/assets/logo-classic.png\" alt=\"The Classic logo\" width=\"96\">\n</p>\n\n**Prefer the old icon?** The new logo is Liquid Glass, and the old one is still there: on the computer, pick **Classic** (or Flat) in General › Appearance › Logo, each dark or light.\n\n- **A faster start:** the window opens at once with TwinDesk's logo and a load bar in it, and the app's own files load from one pack.\n- **New logo in Liquid Glass,** on the computers, the phones, the TV and the web. General › Appearance › Logo has Flat and Classic too, each dark or light.\n- **Snappier:** a page opens on the press, and Connect and Disconnect show a loading ring at once.\n- **Less memory:** about 8 to 14 MB less with the window open, as the app's own text takes less than half the room in memory. The file\n  engine (19 MB) no longer runs for computers nearby that aren't paired with this one, and hidden windows for sound and pop-ups go when unused.\n- **Android TV: its screen on the computer** without wireless debugging. Android asks on the TV first (#921 by [@anonysoul](https://github.com/anonysoul)).\n- **Android TV: the computer's camera on the TV** (#918 by [@anonysoul](https://github.com/anonysoul)).\n- **Android TV in 19 languages,** with a choice in General (#921 by [@anonysoul](https://github.com/anonysoul)).\n- **Android TV stays light:** one network client for all its connections and files, nothing that runs each second without a phone connected,\n  and a smaller download than 3.6.3's, languages included.\n- **Unlock the computer from the phone's Home, Rem",
+      "published_at": "2026-12-29T13:27:21Z",
+      "body": "## 3.6.5: faster and lighter\r\n\r\n**[⬇️ Download TwinDesk from twindesk.org](https://twindesk.org/download/)**, or pick a file below.\r\n\r\n- **Opens faster:** the window is there at once, with TwinDesk's logo in it, and the app's own files load from one pack. From the tray it opens about a fifth faster than 3.6.4.\r\n- **Snappier:** a page opens on the press, a page's own menu jumps at once, and Connect and Disconnect show a loading ring straight away.\r\n- **Less memory on the computer:** about 8 to 14 MB less with the window open. The file engine (19 MB) no longer runs for computers nearby that aren't paired with this one, and hidden windows for sound and pop-ups go when unused.\r\n\r\n\r\n\r\n## Introducing Flick\r\n\r\n<p align=\"center\"><img src=\"https://raw.githubusercontent.com/InukaAsith/TwinDesk/main/.github/assets/v36-flick.gif\" alt=\"A photo pulled off the phone flies onto the computer, three more go with Send, and one comes back\" width=\"100%\"></p>\r\n\r\nThrow a photo off your phone and watch it land on your computer. **Flick** moves files between computers, phones and the browser, and you see them leave one screen and come in on the other. [Watch the video](https://github.com/InukaAsith/TwinDesk/releases/download/v3.6.3/TwinDesk-3.6.3-Flick.mp4)\r\n\r\n- **From the phone:** pull a photo or file sideways, off any side of the screen.\r\n- **A shelf and Send:** choose several and they wait on a shelf. Drag them off together, or press Send.\r\n- **Phone to phone,** and **from TwinDesk Web** to the computer.\r\n- **From the computer:** drag a file over the edge, and it goes on under the pointer on the next screen.\r\n- **Your choice:** turn off the animation, or flicking to a device.\r\n\r\n[How Flick works](https://github.com/InukaAsith/TwinDesk/blob/main/docs/flick.md)\r\n\r\n## ⬇️ Get TwinDesk 3.6.5\r\n\r\nPick your device. Every computer and phone you pair should run 3.6.5; an older one still connects, and a new feature turns on once both sides have it.\r\n\r\n#### Standard\r\n\r\n| Device | Download | Runs on ",
       "ipas": [
         {
           "name": "TwinDesk.ipa",
-          "size": 7233009,
-          "url": "https://github.com/InukaAsith/TwinDesk/releases/download/v3.6.4/TwinDesk.ipa",
-          "id": 964585697,
-          "created_at": "2026-12-29T11:06:20Z",
-          "updated_at": "2026-12-29T11:06:22Z",
-          "digest": "sha256:729733a971fbcbae9508d4364b24414f461c507b50f7822a1221c3faddc6c43a",
+          "size": 7656922,
+          "url": "https://github.com/InukaAsith/TwinDesk/releases/download/v3.6.5/TwinDesk.ipa",
+          "id": 965182267,
+          "created_at": "2026-12-29T13:11:27Z",
+          "updated_at": "2026-12-29T13:11:42Z",
+          "digest": "sha256:1c29a54094fcbcb8a6bc724449b0ba16a2ea78a3ed2eda569b716b6a7d9c7964",
           "state": "uploaded"
         }
       ]

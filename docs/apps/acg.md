@@ -59,7 +59,7 @@
 
 `org.animeko.animeko` · [open-ani/animeko](https://github.com/open-ani/animeko)
 
-- 默认 `6.5.0`（构建 `6.5.31`） · iOS 16.0+ · 预发布 · [发行记录](https://github.com/open-ani/animeko/releases/tag/v6.5.0-beta01)
+- 默认 `6.5.0`（构建 `6.5.99`） · iOS 16.0+ · [发行记录](https://github.com/open-ani/animeko/releases/tag/v6.5.0)
 - 兼容 `6.3.0`（构建 `6.3.99`） · iOS 14.0+ · [发行记录](https://github.com/open-ani/animeko/releases/tag/v6.3.0)
 - 最近匹配的预发布资产标签 `v6.5.0-beta01`
 
