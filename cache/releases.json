@@ -42949,41 +42949,41 @@
   "Provenance-Emu/Provenance": [
     {
       "tag": "alpha",
-      "name": "Provenance Alpha (d8e0c92)",
+      "name": "Provenance Alpha (04de91b)",
       "pre": true,
       "draft": false,
-      "date": "2026-12-28",
-      "published_at": "2026-12-28T08:29:19Z",
-      "body": "## Alpha Build `d8e0c92`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`d8e0c92`](https://github.com/Provenance-Emu/Provenance/commit/d8e0c92f7dbe70891c9fd9292115b4d6818ccde4) |\n| **Built** | 2026-12-28 08:28 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/52245918853) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\nd8e0c92f7 [Agent] build(cores): update core engines (#4178)\ncc886ac37 [Agent] build: drop MBProgressHUD for the shared themed PVProgressHUD (#4176)\ndca0caa2e [Agent] build: align PVUI and PVLibraryServices for large ECS snapshots (#4177)\n```\n\n### Merged PRs\n- #4176: [Agent] build: drop MBProgressHUD for the shared themed PVProgressHUD\n- #4177: [Agent] build: align PVUI and PVLibraryServices for large ECS snapshots\n- #4178: [Agent] build(cores): update core engines\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid developer accou",
+      "date": "2026-12-29",
+      "published_at": "2026-12-29T07:20:51Z",
+      "body": "## Alpha Build `04de91b`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`04de91b`](https://github.com/Provenance-Emu/Provenance/commit/04de91b99248ae72d74611d2a3f666144da7cba8) |\n| **Built** | 2026-12-29 07:19 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/52458444557) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\n04de91b99 [Agent] Drop HexColors and remove the EmuSkins macro approval (#4199)\ne921b836b feat: open Game Boy cartridges from Finder in the native Mac host (#4200)\ne75d62392 fix: respect gamepad priority in the native Mac host (#4197)\nafdaec0d9 [Agent] fix: register the pinned HexColors macro for EmuSkins archives (#4198)\n355bd7e12 ci: restore pinned PPSSPP dependencies after interrupted checkouts (#4193)\n7616422a4 [Agent] build(cores): update core engines (#4190)\n9e18dbe72 feat: run Game Boy cartridges in a native AppKit and Metal host (#4188)\n3623865d3 fix: validate each SwiftGen template path in SDK wrappers (#4187)\ndb88c771a [Agent] fix: align the EmuSkins lockfile with PVUI (#4196)\n9147d0b1b build: add spm-refresh to repair missing SwiftPM pins without resetting caches\n1101c42a9 [Agent] fix: keep local package overrides out of shipping archives (#4191)\n39ffdcadd [Agent] fix: accept the existing MoltenVK framework link on Catalyst (#4192)\n50b9840df build: adopt eight switchable Dolphin interpreter paths (#4189)\n8f065636c build: sync native Mac library and merged core revisions (#4185)\n835e6496a build: adopt the verified Dolphin JITless core for TestFlight (#4186)\n23f535674 build: adopt native macOS media, theme and core API fixes (#4184)\n2dec79a5b build: sync shipping macOS 14 core pins after remote migration (#4183)\nd2ce53b5d build: pin PVThemes with native AppKit support (#4182)\nc4a35d077 build: align the macOS mi",
       "ipas": [
         {
           "name": "Provenance-iOS-NoExtensions.ipa",
-          "size": 827945921,
+          "size": 827880737,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "id": 957191954,
-          "created_at": "2026-12-28T08:28:15Z",
-          "updated_at": "2026-12-28T08:29:03Z",
-          "digest": "sha256:cb847b82a2135bc4a884e6f43dadeba6d039381bce58e8b994b59efa227115c5",
+          "id": 963505048,
+          "created_at": "2026-12-29T07:19:20Z",
+          "updated_at": "2026-12-29T07:20:50Z",
+          "digest": "sha256:ea9983b47279388d2a8ec04a5f132cb47fb830694436f3c513d8deea413bc76d",
           "state": "uploaded"
         },
         {
           "name": "Provenance-iOS.ipa",
-          "size": 1239528761,
+          "size": 1239461713,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS.ipa",
-          "id": 957191952,
-          "created_at": "2026-12-28T08:28:15Z",
-          "updated_at": "2026-12-28T08:29:18Z",
-          "digest": "sha256:9805e0ef1ab339baef7e00a0339e13c286a3de2d4f6e0ce7ff828be5ead1bee3",
+          "id": 963505051,
+          "created_at": "2026-12-29T07:19:20Z",
+          "updated_at": "2026-12-29T07:20:04Z",
+          "digest": "sha256:2ea766f14242825686e3d5b549797699658a7e60a4995661399f9c73cd4b4581",
           "state": "uploaded"
         },
         {
           "name": "Provenance-tvOS.ipa",
-          "size": 756510213,
+          "size": 759068475,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-tvOS.ipa",
-          "id": 957191949,
-          "created_at": "2026-12-28T08:28:15Z",
-          "updated_at": "2026-12-28T08:28:44Z",
-          "digest": "sha256:a31dab95189fc59b9ce9a59d3f7181f61e9142635213ac551ea31686e6c7a9ba",
+          "id": 963505046,
+          "created_at": "2026-12-29T07:19:20Z",
+          "updated_at": "2026-12-29T07:19:56Z",
+          "digest": "sha256:7cea8b980d84386d7911082c2e1616c4237c7ec321b0870454cbc82a3877af36",
           "state": "uploaded"
         }
       ]
