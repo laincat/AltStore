@@ -46770,6 +46770,27 @@
   ],
   "my-name-is-alan/iDuanJu": [
     {
+      "tag": "v1.0.39-release",
+      "name": "i短剧 1.0.39 (iOS / Android / macOS / Windows · v1.0.39-release)",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-29",
+      "published_at": "2026-12-29T06:40:08Z",
+      "body": "### 桌面端\n\n- 观看历史超过 12 条时，可点击「展开全部」滚动查看所有记录，也可以收起。封面随滚动加载，长集名不再挤出卡片。\n- 文件选择、拖放和粘贴均可导入插件订阅。使用本地 JSON 或 TXT 时，完整链接可一次性导入。需要解析相对路径或自动刷新时，请使用在线订阅地址。导入结果会分别提示失败、跳过和已停止支持的 CMS 条目（#158）。\n\n### iOS 与桌面端同步\n\n- iOS 新增「我的 → 数据备份与迁移 → WebDAV 多端同步 → 本机未安装的插件」，可按来源查看并清理收藏和观看历史。记录默认保留。**确认清理并双向同步后，其他设备上的对应记录也会删除**，仍在使用该来源时请保留（#158）。\n- 修复桌面端重启后，旧备份可能让已清理的插件记录重新出现的问题。后续重新收藏或观看的记录仍会保留。\n\n### Android\n\n- 修复本地 HLS 播放列表和预取缓存复用过期地址的问题，改进广告过滤、弹幕显示和插件异常响应处理（#166）。\n- 支持插件返回外挂字幕和可选字幕页，保留 HLS 多轨字幕。跨集播放优先匹配所选语言和简繁偏好，旋转屏幕后重新调整字幕位置（#167）。\n\n感谢 @xinghe-814 提供 Android 播放与字幕改进。\n\n### iOS\n\n- 修复部分 AVC、HEVC 视频误选播放器的问题，以及横屏选集时集号被截断、分组切换后未居中的问题（#168、#165）。\n- 改进自动画中画衔接、音乐起播与换源速度，优化小说搜索和章末预加载，修复从书架继续播放听书及视频时的跳转（#163、#162、#159）。\n\n---\n- **iOS**：包内版本 1.0.39 build 40（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.39-android（versionCode 139）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：cb0aac818b923a68aaa95d6eb518ac7d0837fc36\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/52460457640\n",
+      "ipas": [
+        {
+          "name": "STV-1.0.39b40-unsigned.ipa",
+          "size": 55899346,
+          "url": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.39-release/STV-1.0.39b40-unsigned.ipa",
+          "id": 963334749,
+          "created_at": "2026-12-29T06:39:51Z",
+          "updated_at": "2026-12-29T06:40:05Z",
+          "digest": "sha256:17487a5e7afa7222701f7288f1839454edec18d54da3a37011546bfadc76a217",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.0.38-release",
       "name": "i短剧 1.0.38 (iOS / Android / macOS / Windows · v1.0.38-release)",
       "pre": false,
