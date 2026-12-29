@@ -35427,6 +35427,27 @@
   ],
   "Suwayomi/Suwayomi-Tsumiru": [
     {
+      "tag": "v1.8.1",
+      "name": "v1.8.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-29",
+      "published_at": "2026-12-29T10:57:11Z",
+      "body": "A manga and webtoon reader for your [Suwayomi](https://suwayomi.org/) server.\n\n### ✨ New Features\n\n- Added chapter filters saved per series and shared with WebUI, with **Set as default** and **Reset** (@aaronbamblett)\n- Added automatic sign-in on Android, iOS and desktop when a **Simple Login** session ends, after you sign in once more to save your password (@aaronbamblett)\n\n### 🚀 Improvements\n\n- Opened the **Sort** options when tapping the chapter count on a series page (@aaronbamblett)\n- Sped up loading **History** (@yohanim)\n\n### 🧩 Fixes\n\n- Fixed long strip jumping a screen when you tap to stop a moving page (@aaronbamblett)\n- Fixed long strip pages turning black when you scroll back to them on desktop and on Android devices with at least 6 GB of memory (@aaronbamblett)\n- Fixed migrations failing after the keyboard opened or the phone rotated (@aaronbamblett)\n- Fixed the **Filter** button disappearing on wide screens when a filter hides every chapter (@aaronbamblett)\n- Fixed the last page not saving in paged modes when you close the app right after turning a page (@aaronbamblett)\n- Fixed **History** showing one page behind where you stopped (@aaronbamblett)\n- Fixed **Can't reach your server** staying on screen after the server comes back (@aaronbamblett)\n- Fixed a grey bar behind the navigation buttons on Android (@aaronbamblett)\n- Fixed a crash at launch on Linux without a password keyring (@aaronbamblett)\n- Fixed the window opening too large for small screens on Windows (@aaronbamblett)\n- Fixed the app showing too small on Linux when reopened maximised or after the display scale changes (@aaronbamblett)\n- Fixed keyboard shortcuts not working on web after opening a series or chapter (@aaronbamblett)\n\n*Thanks to our Weblate translators: Ariq Pradipa Santoso for Indonesian and Kisnov for Catalan.*\n\n## Install\n\nYou'll need a running Suwayomi server. See [Getting started](https://tsumiru.app/docs/guides/getting-started).\n\n### Mobile\n\n**Android:** download the univer",
+      "ipas": [
+        {
+          "name": "tsumiru-v1.8.1-ios.ipa",
+          "size": 17655346,
+          "url": "https://github.com/Suwayomi/Suwayomi-Tsumiru/releases/download/v1.8.1/tsumiru-v1.8.1-ios.ipa",
+          "id": 964540886,
+          "created_at": "2026-12-29T10:56:45Z",
+          "updated_at": "2026-12-29T10:56:47Z",
+          "digest": "sha256:e1ffb941e1a0c4ab1735cebc6a74a577864e86cadf192b2a9e9d88ac9ffc4565",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.8.0",
       "name": "v1.8.0",
       "pre": false,
