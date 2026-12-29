@@ -962,6 +962,83 @@ def with_release_note_prefix(version, cfg, body=None):
         prefix + ("\n\n" + notes if notes else "")))
 
 
+def moviepilot_legacy_rows(body):
+    """Retain complete official installation-table rows for legacy package notes."""
+    visible = re.sub(r"<!--.*?-->", "", body or "", flags=re.S)
+    return [line.strip() for line in visible.splitlines()
+            if line.strip().startswith("|") and line.strip().endswith("|")
+            and re.search(r"MoviePilot-[0-9A-Za-z._+-]+-ios-legacy-unsigned\.ipa", line)]
+
+
+def with_moviepilot_legacy_note(version, cfg, releases, reprobe=False):
+    """Link only a verified same-release legacy asset; never add an install row."""
+    if not cfg.get("moviePilotManualLegacyNote"):
+        return version
+    # Remove a previously generated note if the selected asset was restored.
+    notes = version.get("localizedDescription") or ""
+    if notes.startswith(("兼容包提示：", "上游提醒：本源收录 iOS/iPadOS")):
+        notes = notes.partition("\n\n")[2]
+        version = dict(version, localizedDescription=notes)
+    repo = cfg["repo"]
+    tag = version.get("releaseTag")
+    selected_url = version.get("downloadURL")
+    for release in releases:
+        if (release.get("tag_name") != tag or release.get("draft")
+                or not release.get("published_at")):
+            continue
+        assets = release.get("assets", [])
+        standard = next((a for a in assets
+                         if a.get("browser_download_url") == selected_url
+                         and a.get("state") in (None, "uploaded")
+                         and cfg["asset"](a.get("name", ""))
+                         and (not version.get("assetID") or str(a.get("id")) == version["assetID"])
+                         and (not version.get("assetDigest") or a.get("digest") == version["assetDigest"])), None)
+        if not standard:
+            continue
+        legacy_name = standard["name"].removesuffix("-ios-unsigned.ipa") + "-ios-legacy-unsigned.ipa"
+        # The URL must be supplied by this release, not synthesized as a fallback.
+        expected_url = f"https://github.com/{repo}/releases/download/{urllib.parse.quote(tag, safe='')}/{urllib.parse.quote(legacy_name, safe='')}"
+        matches = [a for a in assets if a.get("name") == legacy_name
+                   and a.get("state") == "uploaded" and a.get("id")
+                   and type(a.get("size")) is int and a["size"] > 0
+                   and a.get("browser_download_url") == expected_url]
+        if len(matches) != 1:
+            return version
+        asset = matches[0]
+        try:
+            meta = probe_cached(expected_url, reprobe, asset=asset,
+                                api_url=f"https://api.github.com/repos/{repo}/releases/assets/{asset['id']}")
+            minimum = meta["minOSVersion"]
+            if ((meta["bundleIdentifier"], meta["version"], meta["buildVersion"], meta["size"])
+                    != (cfg["bundleIdentifier"], version["version"], version["buildVersion"], asset["size"])
+                    or not re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,2}", minimum)
+                    or numeric_key(minimum) >= numeric_key(version["minOSVersion"])):
+                raise InvalidIPA("Legacy package doesn't match the selected release or lower OS requirement")
+        except Exception as exc:  # noqa: BLE001
+            print(f"   ! {repo} {tag} 兼容包备注未生成：{exc!r}", file=sys.stderr)
+            return version
+        # The package gives its minimum OS. Use an upper bound or widget
+        # requirement only when the exact release's official table says so.
+        row = next((line for line in moviepilot_legacy_rows(release.get("body"))
+                    if f"`{legacy_name}`" in line or f"| {legacy_name} |" in line), "")
+        bounds = re.search(r"iOS\s*/\s*iPadOS\s*([0-9]+(?:\.[0-9]+){0,2})\s*[–—-]\s*([0-9]+(?:\.[0-9]+){0,2})", row)
+        if (bounds and numeric_key(bounds[1]) == numeric_key(minimum)
+                and numeric_key(bounds[1]) <= numeric_key(bounds[2]) < numeric_key(version["minOSVersion"])):
+            compatibility = f"iOS/iPadOS {bounds[1]}–{bounds[2]}"
+        else:
+            compatibility = f"最低 iOS/iPadOS {minimum}，具体适用范围以官方说明为准"
+        prefix = (f"兼容包提示：本源仅提供 iOS/iPadOS {version['minOSVersion']}+ 标准版。"
+                  f"较旧系统可手动下载官方兼容包（{compatibility}），自行签名安装。")
+        widget = re.search(r"小组件需\s*iOS\s*([0-9]+(?:\.[0-9]+){0,2})(?![0-9.])", row)
+        if widget:
+            prefix += f"兼容版小组件需 iOS {widget[1]}。"
+        if "保持 App Groups 一致" in row:
+            prefix += "重签时保持 App Groups 一致。"
+        return dict(version, localizedDescription=clean_notes(prefix + "\n" + asset["browser_download_url"]
+                                                             + ("\n\n" + notes if notes else "")))
+    return version
+
+
 def icon_url_ok(url, tries=2):
     """图标可达性探测（结果正向缓存，避免复跑重复联网）。"""
     cache = _load("icons.json", {})
@@ -1520,6 +1597,10 @@ def cached_release_body(release, cfg):
         for line in release_note_disclosures(body, cfg):
             if line not in present:
                 clipped += "\n- " + line
+        if cfg.get("moviePilotManualLegacyNote"):
+            for row in moviepilot_legacy_rows(body):
+                if row not in moviepilot_legacy_rows(clipped):
+                    clipped += "\n" + row
         return clipped
     # 本地版本说明不引用上游正文，缓存只需保留选版使用的明确构建日期。
     date = declared_build_date(release)
@@ -1892,6 +1973,7 @@ def build_catalog(per_app, refresh, reprobe, prev_path):
                     flat_versions.append(version)
                     min_os = min(min_os, floor)
         flat_versions = [with_release_note_prefix(v, cfg) for v in flat_versions]
+        flat_versions = [with_moviepilot_legacy_note(v, cfg, rels, reprobe) for v in flat_versions]
         latest = flat_versions[0]
         # The stable track is the client's default route. Preview status is carried by
         # the release and notes; Beta on and off resolve to the same compatible list.

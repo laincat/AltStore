@@ -600,13 +600,7 @@ UPSTREAM_APPS = [
         "strictAssetSelection": True,
         "singleInstallVersion": True,  # Older systems use the current upstream legacy package manually.
         "name": 'MoviePilot',
-        "releaseNotePrefixes": {
-            ('v2.2.1', '54'): (
-                '上游提醒：本源收录 iOS/iPadOS 17.4+ 标准版（AetherEngine 7.83.1）。'
-                'iOS/iPadOS 16–17.3 请手动下载官方兼容版（AetherEngine 6.89.1），自行签名安装；兼容版小组件需 iOS 17。'
-                '\nhttps://github.com/jxxghp/MoviePilot-App/releases/download/v2.2.1/MoviePilot-2.2.1-ios-legacy-unsigned.ipa'
-            ),
-        },
+        "moviePilotManualLegacyNote": True,  # Verify the same-release compatibility IPA for notes only.
         "developerName": 'jxxghp',
         "subtitle": '影音娱乐 · 上游 jxxghp',
         "category": 'entertainment',

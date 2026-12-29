@@ -735,9 +735,12 @@ class BuildSelectionTests(unittest.TestCase):
         standard = 'MoviePilot-2.2.1-ios-unsigned'
         legacy = 'MoviePilot-2.2.1-ios-legacy-unsigned'
         tv = 'MoviePilot-2.2.1-tvos-unsigned'
-        original = self.release(tag, '2026-12-27', [legacy, standard, tv], body='A' * 1200)
+        original = self.release(tag, '2026-12-27', [legacy, standard, tv],
+                                body='A' * 2200 + f'\n| `{legacy}.ipa` | iOS / iPadOS 16–17.3，小组件需 iOS 17，重签时保持 App Groups 一致。 |')
         for i, a in enumerate(original['assets']):
-            a.update(id=100+i, digest='sha256:' + str(i)*64, created_at='2026-12-27T06:00:00Z')
+            a.update(id=100+i, digest='sha256:' + str(i)*64, created_at='2026-12-27T06:00:00Z',
+                     state='uploaded', size=100,
+                     browser_download_url=f'https://github.com/{cfg["repo"]}/releases/download/{tag}/{a["name"]}')
         metadata = {name+'.ipa': self.metadata('2.2.1', build, cfg['bundleIdentifier'], floor)
                     for name, floor in [(standard, '17.4'), (legacy, '16.0'), (tv, '17.4')]}
         older_standard = 'MoviePilot-2.1.3-ios-unsigned'
@@ -753,8 +756,10 @@ class BuildSelectionTests(unittest.TestCase):
                   patch.object(b, 'icon_url_ok', return_value=True)):
                 source, _ = b.build(prev_path='previous.json', per_app=5)
             self.assertEqual(v.validate(source), [])
-            self.assertTrue(all(call.args[0].endswith(('/'+standard+'.ipa', '/'+older_standard+'.ipa'))
+            self.assertTrue(all(call.args[0].endswith(('/'+standard+'.ipa', '/'+older_standard+'.ipa',
+                                                       '/'+legacy+'.ipa'))
                                 for call in fetch.call_args_list))
+            self.assertEqual(sum(call.args[0].endswith('/'+legacy+'.ipa') for call in fetch.call_args_list), 1)
             return source['apps'][0]
         app = generate(original)
         self.assertEqual(len(app['versions']), 1)
@@ -783,6 +788,94 @@ class BuildSelectionTests(unittest.TestCase):
         with patch.object(b, 'probe_cached') as probe_prior:
             self.assertEqual(b.restore_previous(prior, current['versions'], {}, cfg['bundleIdentifier'], cfg), [])
             probe_prior.assert_not_called()
+
+    def test_moviepilot_manual_note_follows_verified_release_and_disappears_without_asset(self):
+        cfg = next(c for c in b.APPS if c.get("bundleIdentifier") == "com.moviepilot.app")
+        bundle = cfg['bundleIdentifier']
+        def release(label, build, floor='17.4', legacy_floor='16.0'):
+            tag = f'v{label}'
+            stem = f'MoviePilot-{label}-ios'
+            standard, legacy = stem+'-unsigned', stem+'-legacy-unsigned'
+            row = f'| `{legacy}.ipa` | iOS / iPadOS 16–17.3，小组件需 iOS 17，重签时保持 App Groups 一致。 |'
+            rel = self.release(tag, '2026-12-28', [standard, legacy], body='B'*2400+'\n'+row)
+            for i, a in enumerate(rel['assets']):
+                a.update(id=int(build)*10+i, digest='sha256:'+f'{int(build)*10+i:064x}', size=100, state='uploaded',
+                         created_at='2026-12-28T01:00:00Z', updated_at='2026-12-28T01:00:00Z',
+                         browser_download_url=f'https://github.com/{cfg["repo"]}/releases/download/{tag}/{a["name"]}')
+            meta = {standard+'.ipa': self.metadata(label, build, bundle, floor),
+                    legacy+'.ipa': self.metadata(label, build, bundle, legacy_floor)}
+            return rel, meta
+        def generate(rels, metadata, previous=None):
+            def probe(url, *_args, **_kwargs):
+                result = metadata[url.rsplit('/', 1)[-1]]
+                if isinstance(result, Exception):
+                    raise result
+                return result
+            previous_map = {(cfg['repo'].casefold(), bundle): previous} if previous else {}
+            with (patch.object(b, 'APPS', [cfg]), patch.object(b, 'get_releases', return_value=rels),
+                  patch.object(b, 'load_previous', return_value=previous_map),
+                  patch.object(b, 'probe_cached', side_effect=probe) as probes,
+                  patch.object(b, 'icon_url_ok', return_value=True)):
+                source, _ = b.build(prev_path='previous.json', per_app=5)
+            self.assertEqual(v.validate(source), [])
+            app = source['apps'][0]
+            self.assertEqual(len(app['versions']), 1)
+            self.assertEqual(app['releaseChannels'][0]['releases'], app['versions'])
+            self.assertEqual(app['versionDescription'], app['versions'][0]['localizedDescription'])
+            self.assertNotIn('legacy', app['downloadURL'])
+            return app, [call.args[0] for call in probes.call_args_list]
+        old, old_meta = release('2.2.1', '54')
+        current, meta = release('2.2.2', '61')
+        older, _ = generate([old], old_meta)
+        cold, seen = generate([current, old], {**old_meta, **meta}, older)
+        legacy_url = current['assets'][1]['browser_download_url']
+        self.assertIn(legacy_url, cold['versionDescription'])
+        self.assertNotIn(old['assets'][1]['browser_download_url'], cold['versionDescription'])
+        self.assertIn('16–17.3', cold['versionDescription'])
+        self.assertIn('小组件需 iOS 17', cold['versionDescription'])
+        self.assertIn('保持 App Groups 一致', cold['versionDescription'])
+        self.assertEqual(seen.count(legacy_url), 1)
+        self.assertNotIn(old['assets'][1]['browser_download_url'], seen)
+        self.assertEqual(cold['versions'][0]['assetID'], str(current['assets'][0]['id']))
+
+        cached = dict(current, body=b.cached_release_body(current, cfg))
+        warm, _ = generate([cached], meta, cold)
+        self.assertEqual(warm['versions'], cold['versions'])
+        # Missing, unuploaded or wrong-release URL is not probed and no
+        # previously published direct link is carried into the new result.
+        for assets in ([current['assets'][0]],
+                       [current['assets'][0], dict(current['assets'][1], state='new')],
+                       [current['assets'][0], dict(current['assets'][1],
+                         browser_download_url=old['assets'][1]['browser_download_url'])]):
+            with self.subTest(assets=assets):
+                missing, probes = generate([dict(current, assets=assets), old], {**old_meta, **meta}, cold)
+                self.assertNotIn(legacy_url, missing['versionDescription'])
+                self.assertNotIn('兼容包提示：', missing['versionDescription'])
+                self.assertFalse(any('-legacy-' in url for url in probes))
+        for invalid in (dict(meta[current['assets'][1]['name']], buildVersion='62'),
+                        dict(meta[current['assets'][1]['name']], version='2.2.3'),
+                        dict(meta[current['assets'][1]['name']], bundleIdentifier='wrong.app'),
+                        dict(meta[current['assets'][1]['name']], minOSVersion='17.4'),
+                        dict(meta[current['assets'][1]['name']], size=99),
+                        TimeoutError('legacy probe timeout')):
+            with self.subTest(invalid=invalid):
+                negative, _ = generate([current], {**meta, current['assets'][1]['name']: invalid}, cold)
+                self.assertNotIn(legacy_url, negative['versionDescription'])
+                self.assertEqual(negative['downloadURL'], cold['downloadURL'])
+        # A restored standard version may contain a prior generated prefix;
+        # it is removed when fresh release metadata no longer lists that asset.
+        self.assertNotIn(legacy_url, b.with_moviepilot_legacy_note(
+            cold['versions'][0], cfg, [dict(current, assets=current['assets'][:1])])['localizedDescription'])
+        # A future release can have different minima; do not invent a range or
+        # carry the former widget requirement when the official table changes.
+        future, future_meta = release('2.3.0', '70', floor='18.1', legacy_floor='17.0')
+        future['body'] = 'Future release with changed requirements'
+        new, _ = generate([future], future_meta, cold)
+        self.assertIn('18.1+ 标准版', new['versionDescription'])
+        self.assertIn('最低 iOS/iPadOS 17.0', new['versionDescription'])
+        self.assertNotIn('16–17.3', new['versionDescription'])
+        self.assertNotIn('小组件需', new['versionDescription'])
+        self.assertIn(future['assets'][1]['browser_download_url'], new['versionDescription'])
 
     def test_same_build_digest_change_does_not_override_newer_verified_build_date(self):
         newest = self.release('newest', '2026-12-16', ['newest'], body='Build Date: 2026-12-16')
