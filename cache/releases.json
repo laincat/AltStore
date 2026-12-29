@@ -42981,41 +42981,41 @@
   "Provenance-Emu/Provenance": [
     {
       "tag": "alpha",
-      "name": "Provenance Alpha (d6d5009)",
+      "name": "Provenance Alpha (36c6994)",
       "pre": true,
       "draft": false,
       "date": "2026-12-29",
-      "published_at": "2026-12-29T14:12:42Z",
-      "body": "## Alpha Build `d6d5009`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`d6d5009`](https://github.com/Provenance-Emu/Provenance/commit/d6d500911e627a7e830611b099e89c64942d005b) |\n| **Built** | 2026-12-29 14:10 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/52525728384) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\nd6d500911 feat: play GBA and Atari 7800 on Mac with shared Realm and CloudKit saves (#4210)\n0840297ba feat: adopt SkinKit 2.0 library navigation and themed controls via PVUI (#4211)\n1857b957c [Agent] fix: align shipping PVLibraryKit revision with PVUI (#4209)\na654af932 feat: open shared Realm games with artwork and resume from five save slots on Mac (#4207)\ned8f90b0a feat: browse local ROM libraries and quick-save games on native macOS (#4205)\n329168ffb build: use the twelve-option native Dolphin core on iOS and tvOS (#4206)\n4e608377d fix: keep AppKit game commands in sync with the emulator session (#4204)\n666140cfc build: adopt the ten-option Dolphin core on iOS and tvOS (#4203)\n538df066e fix: align Mac cartridge types with Provenance and Quick Look (#4202)\nf65c69b38 [Agent] build(cores): update core engines (#4201)\n```\n\n### Merged PRs\n- #4201: [Agent] build(cores): update core engines\n- #4202: fix: align Mac cartridge types with Provenance and Quick Look\n- #4203: build: adopt the ten-option Dolphin core on iOS and tvOS\n- #4204: fix: keep AppKit game commands in sync with the emulator session\n- #4205: feat: browse local ROM libraries and quick-save games on native macOS\n- #4206: build: use the twelve-option native Dolphin core on iOS and tvOS\n- #4207: feat: open shared Realm games with artwork and resume from five save slots on Mac\n- #4209: [Agent] fix: align shipping PVLibraryKit revision with PVUI\n- #4210: feat: play",
+      "published_at": "2026-12-29T18:35:24Z",
+      "body": "## Alpha Build `36c6994`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`36c6994`](https://github.com/Provenance-Emu/Provenance/commit/36c6994723591d46a0f037f3ec7d302beb6b8707) |\n| **Built** | 2026-12-29 18:33 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/52581711368) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\nb8bef1cc6 chore(changelog): absorb 1 fragment(s)\n```\n\n### Merged PRs\n- #4213: chore(changelog): absorb 1 pending fragment(s)\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid developer account or want the extensions.\n\n> This release is automatically updated on every successful develop push.\n\n<details><summary><b>Embedded cores</b> (per-IPA sizes)</summary>\n\n\nCores found inside each built IPA, with their installed size. A core that failed to build usually still ships a framework, so a size far below its siblings is the signal to ",
       "ipas": [
         {
           "name": "Provenance-iOS-NoExtensions.ipa",
-          "size": 828059883,
+          "size": 827964739,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "id": 965473414,
-          "created_at": "2026-12-29T14:10:34Z",
-          "updated_at": "2026-12-29T14:12:04Z",
-          "digest": "sha256:cc1e9a0ae7eff7e91bccdf6b0f7e0655acd895c99ca571f5a979d15503a02e81",
+          "id": 966790974,
+          "created_at": "2026-12-29T18:33:44Z",
+          "updated_at": "2026-12-29T18:34:47Z",
+          "digest": "sha256:36119eedbb599399be11251faa2be4edb0d6367eb5d4a37bcf483f1ec2ec472a",
           "state": "uploaded"
         },
         {
           "name": "Provenance-iOS.ipa",
-          "size": 1239640852,
+          "size": 1239545699,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS.ipa",
-          "id": 965473411,
-          "created_at": "2026-12-29T14:10:34Z",
-          "updated_at": "2026-12-29T14:12:42Z",
-          "digest": "sha256:50612bd4ebb073cf6adda7290d60ec2a06952ec93b6549b3b00a665f94ec1474",
+          "id": 966790990,
+          "created_at": "2026-12-29T18:33:44Z",
+          "updated_at": "2026-12-29T18:35:23Z",
+          "digest": "sha256:2f83b3aad5eb98850b8dea18f833d1f45c3eaf25ccdca97e6151fbfe7570f4b2",
           "state": "uploaded"
         },
         {
           "name": "Provenance-tvOS.ipa",
-          "size": 759143000,
+          "size": 759148969,
           "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-tvOS.ipa",
-          "id": 965473420,
-          "created_at": "2026-12-29T14:10:34Z",
-          "updated_at": "2026-12-29T14:12:12Z",
-          "digest": "sha256:e87b0de075cbef3d337f950f21a69ddb99c0fc52e9c84c4443e192207b36d8ab",
+          "id": 966790989,
+          "created_at": "2026-12-29T18:33:44Z",
+          "updated_at": "2026-12-29T18:34:46Z",
+          "digest": "sha256:e629bfc79729187ebfc2a9f75ef1f4a26a31ff034b83e8ff3d77304f64871894",
           "state": "uploaded"
         }
       ]
