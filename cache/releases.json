@@ -4600,6 +4600,27 @@
   ],
   "laincat/Nekularity": [
     {
+      "tag": "v0.5.2-beta.3",
+      "name": "v0.5.2-beta.3",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-29",
+      "published_at": "2026-12-29T12:44:08Z",
+      "body": "**0.5.2-beta.3（构建 39）是预发布版。**\n\n## 这一版改了什么\n\n- 批量安装漫画源时，最多同时下载 4 份脚本，按原顺序安装。安装后直接用已加载的索引重新比对，失败项可以单独重试。\n- 在还没选过首页的资料库里，Beta 版默认打开新版《汐页》。点首页上方的版式按钮，可在 14 种原生布局间切换。升级会保留已选的原首页、自定义界面及手动恢复设置。\n- 「14 连载看板」会在打开详情时比对书架漫画、小说和待看视频的目录。首次取得可信目录时建立基准，之后发现新增章集才会提示。无需另设追更，仅出现在历史中的作品不计入。\n\n## 安装与验证\n\n最低支持 iOS 26.0。IPA 未签名，安装前需为主程序和小组件签名。覆盖升级请保持应用标识、签名团队和 App Group 一致。\n\n本附件由 Mac 使用 Xcode 27.3（27C47）从[本版源码](https://github.com/laincat/Nekularity/commit/249e541119cb147b65eb9cbc6d4b51deb5616ade)和 [Core](https://github.com/laincat/VeneraCat-Core/commit/adb4a5790b4e79b465982b3cae3f181691f71bdf)进行本地 Release 设备构建。[GitHub IPA 工作流](https://github.com/laincat/Nekularity/actions/runs/52514594439)两次均未获分配托管运行器，未开始编译。\n\n本地通过了 Core 竞态测试、Kit 回归、百源回环测试和失败重试验证。在模拟器上验证了首次启动、选择连载看板、从构建 38 覆盖升级、切换资料库和阅读新增章节。设备包已核验主程序及小组件的版本、标识和 arm64 架构，尚未在真机验证。\n\n## 已知限制\n\n- 切换版式不会主动刷新来源。目录不完整或无法可靠比对时保留未知状态。收藏不会自动变为追更，读到最新一章也不会自动标记全作完成。\n- 上一版在 Duo 27.2 模拟器上首次从汐页进入搜索时偶有长时间停顿。本轮未确认该现象已解决。\n\n[完整变更](https://github.com/laincat/Nekularity/compare/v0.5.2-beta.2...v0.5.2-beta.3)\n",
+      "ipas": [
+        {
+          "name": "Nekularity.ipa",
+          "size": 31016222,
+          "url": "https://github.com/laincat/Nekularity/releases/download/v0.5.2-beta.3/Nekularity.ipa",
+          "id": 965043040,
+          "created_at": "2026-12-29T12:42:48Z",
+          "updated_at": "2026-12-29T12:42:55Z",
+          "digest": "sha256:ba2149d7bfc046d586752f36fafbf03328783a654368e70aff9c199431094cb2",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.5.2-beta.2",
       "name": "v0.5.2-beta.2",
       "pre": true,
@@ -5204,27 +5225,6 @@
           "created_at": "2026-11-02T17:54:14Z",
           "updated_at": "2026-11-02T17:54:16Z",
           "digest": "sha256:392c5d7a9d8e73f060ee04b8f4c7ca35966188b16d299a4122aeea00afe80159",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v0.2.7",
-      "name": "v0.2.7",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-02",
-      "published_at": "2026-11-02T15:17:00Z",
-      "body": "**Full Changelog**: https://github.com/laincat/Nekularity/compare/v0.2.6...v0.2.7",
-      "ipas": [
-        {
-          "name": "Nekularity.ipa",
-          "size": 29368112,
-          "url": "https://github.com/laincat/Nekularity/releases/download/v0.2.7/Nekularity.ipa",
-          "id": 702170910,
-          "created_at": "2026-11-02T15:16:57Z",
-          "updated_at": "2026-11-02T15:16:59Z",
-          "digest": "sha256:182f62cf2aea32d6b8183effd0f0f31aede1deeab4270ce02d22b6a12bc8b7f3",
           "state": "uploaded"
         }
       ]
