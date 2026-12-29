@@ -8794,7 +8794,7 @@
       "developerName": "venera-app",
       "subtitle": "次世代多图源漫画阅读器",
       "localizedDescription": "原版 Venera 的次世代重写版，Flutter + Rust 构建。支持本地漫画与网络图源阅读、用 JavaScript 编写自定义漫画源、收藏管理、下载、评论与标签查看；中文标签翻译来自 EhTagTranslation 项目。\n\n注意：本源里收录了 4 个 Venera 系阅读器（VeneraX、Venera Prime、VeneraNext、Venera-SSR）。它们是各自独立的应用，Bundle ID 各不相同，可以同时安装；但功能高度重叠，一般按需选一个。\n\n开源协议：GPL-3.0　·　项目主页：https://github.com/venera-app/venera-prime",
-      "iconURL": "https://raw.githubusercontent.com/venera-app/venera-prime/v2.8.8/assets/app_icon.png",
+      "iconURL": "https://raw.githubusercontent.com/venera-app/venera-prime/v2.8.9/assets/app_icon.png",
       "tintColor": "#0784FC",
       "category": "books",
       "appPermissions": {
@@ -8805,6 +8805,24 @@
         {
           "track": "stable",
           "releases": [
+            {
+              "version": "2.8.9",
+              "date": "2026-12-29",
+              "publishedAt": "2026-12-29T04:49:43Z",
+              "releasePublishedAt": "2026-12-29T04:49:43Z",
+              "prerelease": false,
+              "buildVersion": "289",
+              "buildNumber": "289",
+              "localizedDescription": "Venera Prime 2.8.9\n\n> 兼容性提示：由于本版本更新了 Flutter、AGP / Gradle / Kotlin 及 PDFium 等构建组件，部分设备、系统版本或插件场景可能出现兼容性问题，欢迎反馈并附上版本号、设备/系统信息与相关日志。\n本次更新\n\n- 升级 Flutter 工具链至 3.50.4 并对齐 Android / iOS / Linux 构建配置（176a2a7、d80e7be、5893a9d）：\n  - Flutter / Dart 约束经 3.47.9 过渡升级至 3.50.4 / >=3.14.0，刷新锁文件并放宽 packages/avif_native 的 code_assets / hooks 依赖范围以适配 hooks 2.2.0 与 code_assets 2.2.0。\n  - Android 对齐 Gradle 9.5.0、AGP 9.3.1、Kotlin 2.4.20，移除 AGP 9 已废弃的 android.defaults.buildfeatures.buildconfig=true，启用 android.nonFinalResIds=true 与迁移标志（android.builtInKotlin=false、android.newDsl=false）；android/build.gradle 为 flutter_inappwebview_android 重定向 proguard-android.txt 至 proguard-android-optimize.txt，并将旧插件对齐至 compileSdk 36 /…",
+              "downloadURL": "https://github.com/venera-app/venera-prime/releases/download/v2.8.9/venera-prime-ios-2.8.9%2B289.ipa",
+              "size": 20162894,
+              "minOSVersion": "15.0",
+              "releaseTag": "v2.8.9",
+              "source": "https://github.com/venera-app/venera-prime/releases/tag/v2.8.9",
+              "assetUploadedAt": "2026-12-29T04:49:24Z",
+              "assetID": "962867889",
+              "assetDigest": "sha256:6d662bf8558e1e1e8f9502fc671b0c5b44f84f235b7c1398ee4f35f2709c2a1e"
+            },
             {
               "version": "2.8.8",
               "date": "2026-12-28",
@@ -8828,6 +8846,24 @@
       ],
       "versions": [
         {
+          "version": "2.8.9",
+          "date": "2026-12-29",
+          "publishedAt": "2026-12-29T04:49:43Z",
+          "releasePublishedAt": "2026-12-29T04:49:43Z",
+          "prerelease": false,
+          "buildVersion": "289",
+          "buildNumber": "289",
+          "localizedDescription": "Venera Prime 2.8.9\n\n> 兼容性提示：由于本版本更新了 Flutter、AGP / Gradle / Kotlin 及 PDFium 等构建组件，部分设备、系统版本或插件场景可能出现兼容性问题，欢迎反馈并附上版本号、设备/系统信息与相关日志。\n本次更新\n\n- 升级 Flutter 工具链至 3.50.4 并对齐 Android / iOS / Linux 构建配置（176a2a7、d80e7be、5893a9d）：\n  - Flutter / Dart 约束经 3.47.9 过渡升级至 3.50.4 / >=3.14.0，刷新锁文件并放宽 packages/avif_native 的 code_assets / hooks 依赖范围以适配 hooks 2.2.0 与 code_assets 2.2.0。\n  - Android 对齐 Gradle 9.5.0、AGP 9.3.1、Kotlin 2.4.20，移除 AGP 9 已废弃的 android.defaults.buildfeatures.buildconfig=true，启用 android.nonFinalResIds=true 与迁移标志（android.builtInKotlin=false、android.newDsl=false）；android/build.gradle 为 flutter_inappwebview_android 重定向 proguard-android.txt 至 proguard-android-optimize.txt，并将旧插件对齐至 compileSdk 36 /…",
+          "downloadURL": "https://github.com/venera-app/venera-prime/releases/download/v2.8.9/venera-prime-ios-2.8.9%2B289.ipa",
+          "size": 20162894,
+          "minOSVersion": "15.0",
+          "releaseTag": "v2.8.9",
+          "source": "https://github.com/venera-app/venera-prime/releases/tag/v2.8.9",
+          "assetUploadedAt": "2026-12-29T04:49:24Z",
+          "assetID": "962867889",
+          "assetDigest": "sha256:6d662bf8558e1e1e8f9502fc671b0c5b44f84f235b7c1398ee4f35f2709c2a1e"
+        },
+        {
           "version": "2.8.8",
           "date": "2026-12-28",
           "publishedAt": "2026-12-28T07:02:40Z",
@@ -8846,12 +8882,12 @@
           "assetDigest": "sha256:e96aa8aa7cf09780a86867d89d78cfcf33f1cc4c6d75e8e285b3a813a924844f"
         }
       ],
-      "version": "2.8.8",
-      "versionDate": "2026-12-28",
-      "versionDescription": "Venera Prime 2.8.8\n本次更新\n\n- 冷启动本地 SAF 封面缓存与初始化门控 #92（@JieZhiF，634aa13）：新增 ensureSafInitialized() 并加固 SAFTaskWorker 初始化、执行与销毁生命周期，避免冷启动首帧触发 LateInitializationError 与 2 秒退避重试；android:// 本地封面接入 CacheManager（独立前缀键 local_cover:，共用 cache.db 与「清除缓存」入口），消除双重 exists() 扫描并在删除漫画时失效缓存。\n- 导入弹窗卡死修复、取消支持与原生 SAF 目录扫描 #93（@JieZhiF，aea98cb）：修复点击「在后台继续」后外层 _ImportComicsWidget 弹窗卡死及关闭按钮禁用的问题（补充 PopScope 与启动防护）；6 条导入路径统一支持取消与后台继续（X／返回键保持最小化到后台）；Android SAF 目录扫描改为原生 4 线程 scanComicDirectory（flutter_saf/metadata），复用首章封面，显著缩短多章节 SAF 导入耗时。\n- 全应用统一错误提示并保留原始错误内容 #94（@JieZhiF，26895a0）：新增 formatUserError 覆盖 WebDAV、网络、HTTP 400–5xx、DNS/TLS/代理/超时/连接中断、文件与归档异常等常见错误，统一展示「中文简要说明 + 空行 + 原始错误：<脱敏且去堆栈内容>」；保留 AppDio.onError 原有英文契约与…",
-      "downloadURL": "https://github.com/venera-app/venera-prime/releases/download/v2.8.8/venera-prime-ios-2.8.8%2B288.ipa",
-      "size": 16959784,
-      "minOSVersion": "14.0"
+      "version": "2.8.9",
+      "versionDate": "2026-12-29",
+      "versionDescription": "Venera Prime 2.8.9\n\n> 兼容性提示：由于本版本更新了 Flutter、AGP / Gradle / Kotlin 及 PDFium 等构建组件，部分设备、系统版本或插件场景可能出现兼容性问题，欢迎反馈并附上版本号、设备/系统信息与相关日志。\n本次更新\n\n- 升级 Flutter 工具链至 3.50.4 并对齐 Android / iOS / Linux 构建配置（176a2a7、d80e7be、5893a9d）：\n  - Flutter / Dart 约束经 3.47.9 过渡升级至 3.50.4 / >=3.14.0，刷新锁文件并放宽 packages/avif_native 的 code_assets / hooks 依赖范围以适配 hooks 2.2.0 与 code_assets 2.2.0。\n  - Android 对齐 Gradle 9.5.0、AGP 9.3.1、Kotlin 2.4.20，移除 AGP 9 已废弃的 android.defaults.buildfeatures.buildconfig=true，启用 android.nonFinalResIds=true 与迁移标志（android.builtInKotlin=false、android.newDsl=false）；android/build.gradle 为 flutter_inappwebview_android 重定向 proguard-android.txt 至 proguard-android-optimize.txt，并将旧插件对齐至 compileSdk 36 /…",
+      "downloadURL": "https://github.com/venera-app/venera-prime/releases/download/v2.8.9/venera-prime-ios-2.8.9%2B289.ipa",
+      "size": 20162894,
+      "minOSVersion": "15.0"
     },
     {
       "name": "Venera-SSR",
@@ -9745,7 +9781,7 @@
       "title": "源已建立",
       "identifier": "source-created",
       "caption": "收录 125 款应用，IPA 直连各项目发布地址。",
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "tintColor": "#7C5CFF",
       "notify": false
     }
