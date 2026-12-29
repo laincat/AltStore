@@ -132,8 +132,8 @@
 
 `com.laincat.nekularity` · [laincat/Nekularity](https://github.com/laincat/Nekularity)
 
-- 默认 `0.5.2-beta.1`（构建 `37`） · iOS 26.0+ · 预发布 · [发行记录](https://github.com/laincat/Nekularity/releases/tag/v0.5.2-beta.1)
-- 最近匹配的预发布资产标签 `v0.5.2-beta.1`
+- 默认 `0.5.2-beta.2`（构建 `38`） · iOS 26.0+ · 预发布 · [发行记录](https://github.com/laincat/Nekularity/releases/tag/v0.5.2-beta.2)
+- 最近匹配的预发布资产标签 `v0.5.2-beta.2`
 
 [回到本分类](#应用)
 
