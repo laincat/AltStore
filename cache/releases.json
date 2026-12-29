@@ -13440,6 +13440,27 @@
   ],
   "twobirdsfly/Hentai-Park": [
     {
+      "tag": "v0.19.0",
+      "name": "HentaiPark v0.19.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-29",
+      "published_at": "2026-12-29T10:22:43Z",
+      "body": "## 中文\n\n### 新功能\n\n- Web 启动时可自动更新随镜像提供的内置插件。需要新增权限的更新会留待审阅，手动回滚的版本和自行安装的插件会保留。\n- Apple 端的酒馆会话会自动保存输入中的草稿。无痕模式和临时会话不保存草稿。\n\n### 改进\n\n- 收藏操作更清楚地区分本地书架和原站账号。向原站提交收藏、点赞或评分前，可核对站点、作品和当前账号。\n- Android 改进了窄屏和大字体下的导航、书架与下载页面。Apple 端优化了分栏浏览、图片预览和视频播放控制。\n- Windows 和 Linux 改进了音视频定位、续播和系统媒体控制。长时间播放、暂停和切换曲目时会保存进度。\n- Web 搜索栏在窄屏上更方便操作。列表会等封面接近屏幕时再申请加载，封面授权过期后可重新获取。\n\n### 修复\n\n- 跨站迁移进度时，只匹配两站都能唯一确定的完整章节标题，避免混淆同章的上、下篇。目录不完整或有进度无法匹配时会保留原收藏。\n- 修复了反复导入备份可能导致较新进度回退、第一页阅读状态丢失或部分章节进度遗漏的问题。\n- 修复了下载过程中追加的章节可能被跳过、暂停的任务被误报为存储错误，以及 Web 重新下载章节后无法再次删除的问题。\n- 修复了 Web 部分视频拖动进度后播放异常的问题，粘贴站点 Cookie 时也能识别末尾或连续出现的分号。\n- 修复了 Android 7 阅读器的兼容性问题，以及音声进度保存失败后可能无法重试的问题。\n\n### 插件更新\n\n- 绅士漫画 0.0.12 修复了部分章节图片无法加载的问题。每日大赛 0.0.20 改进了线路切换和页面重试。\n- E-Hentai 0.0.29 和 Gelbooru 0.0.14 更准确地提示临时访问限制和请求过于频繁的情况。\n- Hanime1 0.0.17 修正了月份筛选，JavDB 0.0.7 修复了评分与投票人数混在一起的问题。\n- Gamcore 0.0.6 在搜索受限时可改用标题查找。TubeSafari 0.0.13 改进了站点要求重新加载时的处理。\n\n## English\n\n### New\n\n- Web can now update bundled plugins at startup. Updates that need new permissions wait for review. Manually rolled-back versions and independently installed plugins stay in place.\n- Tavern chats on Apple devices save drafts as you type. Incognito and temporary sessions keep drafts out of storage.\n\n### Improvements\n\n- Favorite actions distinguish your local library from your account on the site. Check the site, work and current account before submitting a favorite, like or rating.\n- Android navigation, library and download screens work better on narrow displays and with large text. Apple devices get improved split views, image previews and video controls.\n- Windows and Linux improve seeking, resume playback and system media controls. Progress is saved during long sessions, on pause and when switching tracks.\n- Web search is easier to use on narrow screens. Lists wait until covers approach the screen to request access and can renew expired access.\n\n### Fixes\n\n- Moving progress between sites now requires a unique full chapter title on both sites, keeping chapters with the same number bu",
+      "ipas": [
+        {
+          "name": "HentaiPark-0.19.0-105-ios-arm64-unsigned.ipa",
+          "size": 22183602,
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.19.0/HentaiPark-0.19.0-105-ios-arm64-unsigned.ipa",
+          "id": 964371445,
+          "created_at": "2026-12-29T10:22:18Z",
+          "updated_at": "2026-12-29T10:22:19Z",
+          "digest": "sha256:d51039b255d588c67ea7a7ceaaa742bd4295402cdabff43d11d80e1fa76665e2",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.18.6",
       "name": "HentaiPark v0.18.6",
       "pre": false,
@@ -13980,16 +14001,6 @@
       "date": "2026-11-14",
       "published_at": "2026-11-14T08:02:13Z",
       "body": "## 中文\n\n### 改进\n- Android HLS 播放支持更稳定的分片读取、断点续播和媒体窗口加载。\n- 改善 HLS 网络异常时的节点切换和播放恢复。\n- 停止维护 Windows 客户端，后续版本聚焦 Android，并为 Web 端保留规划空间。\n\n### 修复\n- 修复部分 HLS 分片响应异常导致播放失败或卡住的问题。\n- 修复媒体转封装和裁剪窗口在部分音视频流上的兼容性问题。\n\n## English\n\n### Improvements\n- Improve Android HLS playback with more reliable segment reads, seeking, and media window loading.\n- Improve CDN fallback and playback recovery when HLS network requests fail.\n- End Windows client maintenance so future releases focus on Android while leaving room for a planned Web client.\n\n### Fixes\n- Fixed playback failures or stalls caused by malformed HLS segment responses.\n- Fixed compatibility issues with media remuxing and trimmed windows for some audio and video streams.\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.14.2",
-      "name": "HentaiPark v0.14.2",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-14",
-      "published_at": "2026-11-14T03:38:20Z",
-      "body": "## 中文\n\n### 改进\n- 世界书详情页打开后直接展示条目内容，减少额外操作。\n- 支持 Chub AI 常见的嵌套世界书结构，并按每条目扫描深度解析触发内容。\n\n### 修复\n- 修复 Chub AI 世界书选择性条目在次关键词为空时无法触发的问题。\n- 修复展开世界书条目时可能出现界面错误的问题。\n- 修复酒馆提示词、会话和网络请求处理中的兼容性问题。\n\n### 插件更新\n- Chub AI 更新至 0.0.4。\n- Character Tavern 更新至 0.0.4。\n- RisuRealm 更新至 0.0.2。\n\n## English\n\n### Improvements\n- Open lorebook details directly to the entry contents with fewer extra steps.\n- Support common nested Chub AI lorebook structures and per-entry scan depth matching.\n\n### Fixes\n- Fixed Chub AI selective entries failing to trigger when secondary keywords are empty.\n- Fixed an interface error that could occur while expanding lorebook entries.\n- Fixed compatibility issues in Tavern prompts, conversations, and network request handling.\n\n### Plugin updates\n- Updated Chub AI to 0.0.4.\n- Updated Character Tavern to 0.0.4.\n- Updated RisuRealm to 0.0.2.\n",
       "ipas": []
     }
   ],
