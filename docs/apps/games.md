@@ -13,8 +13,9 @@
 
 `com.armsx2.ios.nightly` · [ARMSX2/ARMSX2](https://github.com/ARMSX2/ARMSX2)
 
+**下载失效**。未找到可用的同应用 IPA。当前已记录的下载已失效。
+
 - 默认 `2.7.0-nightly.20261220.1041`（构建 `261`） · iOS 17.4+ · 预发布 · [发行记录](https://github.com/ARMSX2/ARMSX2/releases/tag/nightly-20261220)
-- 最近匹配的预发布资产标签 `nightly-20261220`
 
 [回到本分类](#应用)
 

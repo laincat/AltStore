@@ -3788,6 +3788,16 @@
   ],
   "ARMSX2/ARMSX2": [
     {
+      "tag": "nightly-20261230",
+      "name": "ARMSX2 nightly 20261230 (dd307bf4df)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-30",
+      "published_at": "2026-12-30T17:16:57Z",
+      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- GamePanels: generate frame accessors for the remaining 94 families\n- GamePanels: generate C++ and Kotlin views of Katamari, GTA and Xenosaga frames\n- GamePanels: keep each family’s layout constants with the readers and tests that use them\n- Android: keep performance stats on the panel when display settings change\n- Android: release the swapped game when the whole app moves to a TV\n- Android: give the swapped panel its own menu button and rebuild it without moving the game\n- Android: route resolution changes and AutoTune trials to the active game display\n- Android: keep the panel preview and swap only onto a usable game display\n- GamePanels: group readers, pages and tests by family and derive registration from Panel.def\n- GS: Track indexed copies at the target base with the texture pitch\n- GS: Track indexed copies inside render targets on the right pages\n- Vulkan: p",
+      "ipas": []
+    },
+    {
       "tag": "nightly-20261229",
       "name": "ARMSX2 nightly 20261229 (8eb38b7168)",
       "pre": true,
@@ -3876,27 +3886,6 @@
       "published_at": "2026-12-22T16:53:39Z",
       "body": "# ARMSX2 3.0.5\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/d1ca2b30-2d04-45dc-850b-bf5a9deaee5e\" />\r\n\r\nWhat's new:\r\n\r\n## Frame generation\r\n\r\n**LSFG 4.** Import the Lossless.dll from Lossless Scaling 3.3 or later and pick LSFG 4 in the model row. It follows large camera movements better and rebuilds what moving objects uncover more cleanly, with less ghosting and fewer halos. It is a little heavier than 3.1 at x2, and the gap narrows at x3 and x4, so 3.1 stays available for lighter devices. The import now reads every shader in the file and tells you what it found, and the model row says when a DLL has no LSFG 4. done by @jpolo1224\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/69c076aa-94a8-4a87-86af-7a0287e8dc01\" />\r\n\r\n**Frame generation with RetroArch shaders (#1191).** Frames are generated before the shader chain, so CRT and other presets shade every frame, real and generated, at the same size, and the overlay stays sharp on top. done by @jpolo1224\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/267854b5-d185-43f4-b434-b0e0c8ad9442\" />\r\n\r\n**Turned screens.** On handhelds whose screen is turned, frame generation works on the game's own picture. Half Precision is on by default, as in ARMSX3. done by @jpolo1224\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/fe75bd58-73e8-4b91-b328-2404399fd368\" />\r\n\r\n## Pacing and speed\r\n\r\n**Fewer stutters, less input delay.** This release is about consistency, frames arrive evenly and your inputs reach the screen sooner.\r\n\r\n<img width=\"1280\" height=\"960\" alt=\"image\" src=\"https://github.com/user-attachments/assets/d3977e79-32ab-4a8f-9b48-6cabd3234132\" />\r\n\r\n**Panel Sync.** ARMSX2 asks your screen for a mode at the game's own rate, then locks the game to the panel's real timing while the game keeps up, so every picture lands on its own refresh.",
       "ipas": []
-    },
-    {
-      "tag": "nightly-20261220",
-      "name": "ARMSX2 nightly 20261220 (30f990c113)",
-      "pre": true,
-      "draft": false,
-      "date": "2026-12-20",
-      "published_at": "2026-12-20T11:08:48Z",
-      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- Achievements: fix a crash when a game closes after its last unlock\n- ARM64: Cancel equal VU0 lanes across distinct VSUB operands\n- GameDB: Count new pictures in Budokai Tenkaichi 3 battles\n- GIF: Reclaim path 1 wrap padding once previous programs drain\n- RGB theme: stop rebuilding the whole app every frame\n- Keep the overload decision through retraining and suspend display callbacks\n- Use sustained guest speed to leave FIFO under heavy load\n- Frame generation: Half Precision says it only applies to older DLLs\n- Keep the Android presentation queue while panel timing retrains\n- Frame generation strings in every language\n- Frame generation in the Play build\n- Frame generation: shade generated frames at the real frame's Shader Resolution size\n- Frame generation: LSFG 4's cost without the PC figure\n- Frame generation: say what LSFG 4 is better at and what it costs\n- Lic",
-      "ipas": [
-        {
-          "name": "ARMSX2-nightly-20261220-30f990c113-iOS-arm64.ipa",
-          "size": 43185569,
-          "url": "https://github.com/ARMSX2/ARMSX2/releases/download/nightly-20261220/ARMSX2-nightly-20261220-30f990c113-iOS-arm64.ipa",
-          "id": 910278335,
-          "created_at": "2026-12-20T11:08:50Z",
-          "updated_at": "2026-12-20T11:08:52Z",
-          "digest": "sha256:81ef4afd57a918a859366c8243adf291963b83b5c4edb2b247221f5a173704a3",
-          "state": "uploaded"
-        }
-      ]
     },
     {
       "tag": "3.0.4",
@@ -44987,6 +44976,16 @@
           "state": "uploaded"
         }
       ]
+    },
+    {
+      "tag": "android-tv-v0.7.40",
+      "name": "Marco Movie Android TV 0.7.40",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-30",
+      "published_at": "2026-12-30T17:20:52Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-30T16:43:37Z -->\n\n# Marco Movie Android TV 0.7.40\n\n发布日期：2026-12-28 · 版本代码 `152` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **修复海信 VIDAA 等电视外接 eARC / ARC / 光纤回音壁被误判「未接功放」的问题**：\n  - 重构并统一电视端音频源码直通能力探测（`TvHardwareCapability.probePassthrough`），兼容独立 `HDMI` / `ARC` / `eARC`、光纤/同轴 `S/PDIF`（`TYPE_LINE_DIGITAL`）以及海信 `VIDAA_TV` 等通过电视扬声器通道（`TYPE_BUILTIN_SPEAKER`）透传 AC3 / E-AC3 / DD+ Atmos / DTS / TrueHD 码流的音频 HAL，普通纯 PCM 电视扬声器仍保持默认锁定不误判。\n  - 接入 Android Direct Playback 平台探测（API 33+ `getDirectProfilesForAttributes`、API 29–32 `AudioTrack.isDirectPlaybackSupported`）、老盒子 `ACTION_HDMI_AUDIO_PLUG` 粘性广播、系统环绕声手动格式及 `persist.tv.sound_output` / `persist.sys.arc_connect` 路由提示；播放期间若当前路由仅为蓝牙或有线耳机则自动抑制扬声器通道码流透传。\n- **MPV 与 ExoPlayer (Media3) 源码直通链路全端打通与设置页状态透出**：\n  - `MpvPlayer` 复用统一探测结果下发 `--audio-spdif`（如 `ac3,eac3`），消除此前仅认独立 HDMI 设备的重复过滤逻辑。\n  - `DecoderRenderersFactory` 在开启直通且未开音效 DSP 时，当 Media3 内置 `AudioCapabilities` 漏判国产电视 ROM 或老版本系统上已验证的音频 API 码流格式时自动补齐直通能力，让 ExoPlayer 与 MPV 均能正常向回音壁/功放直出源码。\n  - 设置页顶部硬件探测摘要与「HDMI 音频源码直通（Exo / MPV）」开关副标题实时展示已探测到的直通通道与编码格式（如 `HDMI eARC · AC3/E-AC3`）。\n",
+      "ipas": []
     },
     {
       "tag": "android-tv-v0.7.38",
