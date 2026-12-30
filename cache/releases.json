@@ -1,6 +1,27 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "v3.10.3",
+      "name": "v3.10.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-30",
+      "published_at": "2026-12-30T04:39:35Z",
+      "body": "# HGhubX v3.10.3\n\n本版是标准版 `v3.10.2` 后的小幅体验修复更新，重点打磨移动端底部搜索栏唤出软键盘的平滑度、修复平板与展开屏标准底栏错位遮挡并优化主标签切换流畅度；覆盖标准版桌面端、移动端与 HarmonyOS（Android TV 本次无代码变更，继续沿用 `tv-v3.10.2`）。\n\n## 新增与优化\n1. **主标签切换流畅度与温热预解冻优化（#802）**：恢复已访问主标签 45 秒离屏温热驻留，并在按下底栏标签、搜索球或返回球时提前预解冻已休眠页签（取消按压 2.5 秒后自动回休眠）；温热回切跳过同步滚动回填，记忆化分类频道卡片与横轨并将回切尺寸重测延后至 210ms 转场结束后；同步停用隐藏态底栏圆球与收起胶囊的实时毛玻璃和阴影开销，并为进场页签补齐布局绘制隔离，显著减少平板与手机切页首帧卡顿。\n\n## 修复\n1. **平板与非侧栏展开屏标准底栏错位与遮挡修复（#802）**：修复 Android/iPad 平板竖横屏及非侧栏展开屏上悬浮底栏贴死左侧、右侧搜索球压住「我的」、搜索展开与下滑收拢失效及页面底部内容被底栏遮挡的问题；底栏恢复居中分离式胶囊布局与完整底部安全留白，iPhone Duo 侧边竖栏保持不变。\n2. **移动端点击搜索唤出软键盘抽搐跳动修复（#801）**：修复点击底部搜索栏或清空按钮时底栏上下抽搐、iOS 键盘动画中途重置视口偏移、竖屏高键盘误切换 48px 短横屏紧凑栏以及搜索球展开图标跳位与毛玻璃闪回的问题；键盘抬升改为纯 GPU 1:1 锁步跟踪，搜索球保持等高与固定 44px 图标槽位。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包（原地覆盖升级保留数据）与便携包 `HGhubX_3.10.3_x64_portable.zip`，Linux 提供 `HGhubX_3.10.3_amd64.deb` 与 `HGhubX_3.10.3_x86_64.rpm`，macOS 提供 `HGhubX_3.10.3_arm64.dmg`（Apple 芯片）与 `HGhubX_3.10.3_x86_64.dmg`（Intel 芯片）；三端桌面包均随包内置对应架构的 LGPL `libmpv`。\n- Android 按处理器架构提供签名 APK（`versionCode=3010003`），同签名覆盖安装可保留本机视频源、收藏与观看记录；iOS 的 `HGhubX_3.10.3_ios.ipa`（内置 LGPL `MPVKit`）与 HarmonyOS 的 `HGhubX_3.10.3_ohos_arm64_unsigned.hap` 需自行签名安装。\n- Android TV 本次无代码变更，继续使用独立的 `tv-v3.10.2` 安装包，不与标准版混装。\n\n## 验证\n- 合并前完整变更已通过 [CI #52672547624](https://github.com/zxsos/HGhubX/actions/runs/52672547624)（全部 11 项通过，含 4 组浏览器冒烟与 2 组播放回归）、主干 [TV CI #52672942377](https://github.com/zxsos/HGhubX/actions/runs/52672942377) 与 [Publish i18n Packs #52672942275](https://github.com/zxsos/HGhubX/actions/runs/52672942275)。\n- 发布前已完成本地版本字段同步、i18n 词典、文档链接、壳净度、体积预算、Apple 工作流核验与 Chromium 多视口（Android 平板横竖屏 / iPad / 手机 / iPhone Duo）实测；各平台正式安装包与签名校验由 `v3.10.3` Release workflow 执行。\n",
+      "ipas": [
+        {
+          "name": "HGhubX_3.10.3_ios.ipa",
+          "size": 21896695,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.10.3/HGhubX_3.10.3_ios.ipa",
+          "id": 969434735,
+          "created_at": "2026-12-30T04:39:17Z",
+          "updated_at": "2026-12-30T04:39:21Z",
+          "digest": "sha256:d3c5fa944479975d3e10a9a2b2463b7030ff04cbe681890c8b0abb532253ec2e",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v3.10.2",
       "name": "v3.10.2",
       "pre": false,
@@ -443,27 +464,6 @@
       "published_at": "2026-12-08T03:57:18Z",
       "body": "# HGhubX TV tv-v3.6.3\n\n本版面向 Android TV 独立版，重点修复「局域网互联 / 扫码互传」在 Android 11+ 电视盒子与非典型路由器网段下无法识别本机局域网 IP 的问题，同步收紧播放诊断读取与亚秒级近片尾防误连播保护，并补充脱敏诊断摘要。\n\n## 新增与优化\n1. **脱敏局域网检测诊断摘要（#584）**：开启诊断日志后记录不含 IP、MAC 或 Wi-Fi 名称的 `lan.detect` 过滤计数摘要，便于定位复杂家庭网络下的设备发现异常。\n\n## 修复\n1. **Android TV 无法枚举本机 Wi-Fi / 以太网局域网 IP（#584）**：此前在 Android 11+ 电视与盒子上受 SELinux 限制导致底层网卡枚举为空 -> 接入 Android 官方 `ConnectivityManager` 桥接，从 `LinkProperties` 提取 `Wi-Fi`/`以太网` 私网 IPv4 并跳过 `VPN`/`蜂窝`，经 Rust 侧严格复验 RFC1918 边界后供局域网发现与互传使用。\n2. **非典型路由器网段（如 `192.168.8.0/24`）与虚拟网卡共存兜底失败（#584）**：此前路由兜底仅探测少量固定网关且易受已排除网卡干扰 -> 结合 `/proc/net/route` 与常用网关列表，未命中同网段时执行零发包全私网段路由表扫描，并按物理/软虚拟/硬排除分级筛选。\n3. **播放器元数据就绪前读取 `seekable` 与亚秒级伪时长误连播（#583）**：共享播放器与诊断快照改为仅在 `readyState >= 1` 后读取 `seekable`，并将近片尾兜底自动切集门槛收紧至 `duration > 1s`，避免首帧误触发连续跳集。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.6.3_arm64.apk`、`HGhubX-TV_3.6.3_arm.apk`、`HGhubX-TV_3.6.3_x86_64.apk`（`com.hghubx.tv`，`versionCode=3006003`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.6.2`/`tv-v3.6.1`/`tv-v3.6.0`/`tv-v3.5.x` 直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- [PR #584 TV CI #47978233148](https://github.com/zxsos/HGhubX/actions/runs/47978233148)、[标准版 CI #47978233277](https://github.com/zxsos/HGhubX/actions/runs/47978233277) 与 [七平台原生编译预览 #47978248391](https://github.com/zxsos/HGhubX/actions/runs/47978248391)（含 Android TV `aarch64`/`armv7`/`x86_64` 三 ABI 实编与签名）全部通过。\n- [PR #583 TV CI #47975910248](https://github.com/zxsos/HGhubX/actions/runs/47975910248) 与 [PR #582 TV CI #47981051145](https://github.com/zxsos/HGhubX/actions/runs/47981051145) 全部通过。\n",
       "ipas": []
-    },
-    {
-      "tag": "test-pre",
-      "name": "HGhubX Test Preview (fe759c4)",
-      "pre": true,
-      "draft": false,
-      "date": "2026-12-08",
-      "published_at": "2026-12-08T15:55:19Z",
-      "body": "# HGhubX Test Preview\n\n基于 `main`（`fe759c4`）自动合成的全平台预览构建（更新时间：`2026-12-08T15:40:42Z`，测试提交：`fe759c4`）。\n> 此预发布仅供功能尝鲜与真机回归验证，不抢占正式版 Latest，也不会触发正式版客户端自动更新提示。\n\n## 本次已合入的测试 PR（0）\n- 无（当前直接基于 `main` 构建）\n\n## 自动跳过的 PR（1）\n- #609 fix(platform-shells): host HarmonyOS browser-fetch ArkWeb offscreen via BuilderNode（@zxsos）：与当前测试基线存在代码冲突（冲突文件：`scripts/patch-ohos-project.mjs`），已跳过\n",
-      "ipas": [
-        {
-          "name": "HGhubX_3.6.5_ios.ipa",
-          "size": 6985279,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/test-pre/HGhubX_3.6.5_ios.ipa",
-          "id": 851152513,
-          "created_at": "2026-12-08T15:55:15Z",
-          "updated_at": "2026-12-08T15:55:16Z",
-          "digest": "sha256:57843829f5fff67399617cd183dd4dceeef894505ad0d3cc1b150483ae259ede",
-          "state": "uploaded"
-        }
-      ]
     }
   ],
   "openAnimeFlow/AnimeFlow": [
