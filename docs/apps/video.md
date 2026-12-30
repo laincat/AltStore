@@ -40,7 +40,7 @@
 
 `com.hghubx.app` · [zxsos/HGhubX](https://github.com/zxsos/HGhubX)
 
-- 默认 `3.10.3`（构建 `3.10.3`） · iOS 15.0+ · [发行记录](https://github.com/zxsos/HGhubX/releases/tag/v3.10.3)
+- 默认 `3.10.4`（构建 `3.10.4`） · iOS 15.0+ · [发行记录](https://github.com/zxsos/HGhubX/releases/tag/v3.10.4)
 
 [回到本分类](#应用)
 
