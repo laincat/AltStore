@@ -256,7 +256,7 @@
 
 `org.zhaohe.MiniWatts` · [ResistanceTo/MiniWatts](https://github.com/ResistanceTo/MiniWatts)
 
-- 默认 `1.8.0`（构建 `30`） · iOS 17.0+ · [发行记录](https://github.com/ResistanceTo/MiniWatts/releases/tag/v1.8.0)
+- 默认 `1.9.0`（构建 `32`） · iOS 17.0+ · [发行记录](https://github.com/ResistanceTo/MiniWatts/releases/tag/v1.9.0)
 
 [回到本分类](#应用)
 
