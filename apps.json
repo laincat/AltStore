@@ -672,7 +672,7 @@
       "developerName": "open-ani",
       "subtitle": "一站式弹幕追番平台",
       "localizedDescription": "集找番、追番、看番于一体的弹幕追番平台，支持 Bangumi 云收藏同步、离线缓存、BitTorrent 与弹幕云过滤。100% Kotlin / Compose Multiplatform 实现。\n\n开源协议：AGPL-3.0　·　项目主页：https://github.com/open-ani/animeko",
-      "iconURL": "https://raw.githubusercontent.com/open-ani/animeko/v6.5.0/app/ios/Animeko/Assets.xcassets/AppIcon.appiconset/1024.png",
+      "iconURL": "https://raw.githubusercontent.com/open-ani/animeko/v6.5.1/app/ios/Animeko/Assets.xcassets/AppIcon.appiconset/1024.png",
       "tintColor": "#3B82F6",
       "category": "entertainment",
       "appPermissions": {
@@ -684,22 +684,22 @@
           "track": "stable",
           "releases": [
             {
-              "version": "6.5.0",
-              "date": "2026-12-29",
-              "publishedAt": "2026-12-29T13:30:57Z",
-              "releasePublishedAt": "2026-12-29T13:30:57Z",
+              "version": "6.5.1",
+              "date": "2026-12-30",
+              "publishedAt": "2026-12-30T00:22:07Z",
+              "releasePublishedAt": "2026-12-30T00:22:07Z",
               "prerelease": false,
-              "buildVersion": "6.5.99",
-              "buildNumber": "6.5.99",
-              "localizedDescription": "- 支持 DLNA 投屏到局域网电视，覆盖 Android 手机和平板、iOS 与桌面端，可遥控播放、自动切集，并在兼容设备上开启电视弹幕\n- 搜索支持关键词、番剧编号及番剧或剧集链接，并优化搜索建议 (#3503 by @rinnein)\n- Jellyfin 支持串流与转码播放，全平台支持外挂字幕并记住字幕选择 (#3726 by @chisaato)\n- 新增评论详情页和回复通知，可查看完整回复、从通知定位回复，并删除自己发布的评论\n- 新增弹幕质量筛选，可按评分切换弹幕档位，电视端支持使用遥控器调整 (#3774 by @GeneralK1ng)\n- 改进资源自动搜索与匹配，支持识别数据源使用的不同译名，以及收录在正篇页面中的 OVA\n\n----\n\n- 评论编辑器支持选中文字设置格式、批量上传图片和粘贴识别链接，图片以独立图片块显示，上传失败时可重试\n- 弹幕优先加载经过过滤的内容，各来源的弹幕加载完成后即可显示，减少等待 (#3754 by @GeneralK1ng)\n- 直接下载的视频文件在完成前增加可播放性检查，并明确提示无法播放的文件\n- 人物和角色详情支持复制姓名与基本信息，简介可选中文字，通过「显示更多」展开\n- 人物详情的参与作品支持显示配音作品与配音身份\n- 完善繁体中文台湾地区翻译 (#3670 by @monarchsofchaos004-gif)\n- 优化图片查看器的操作与关闭体验 (#3679 by @GeneralK1ng)\n- 手动查找资源时自动填入所选数据源的搜索关键词，并改善特殊符号、短词及剧场版等名称的关键词提取\n- 下载选源默认使用自…",
-              "downloadURL": "https://github.com/open-ani/animeko/releases/download/v6.5.0/ani-6.5.0.ipa",
-              "size": 49912940,
+              "buildVersion": "6.5.199",
+              "buildNumber": "6.5.199",
+              "localizedDescription": "- 修复 macOS 13.3 至 15.3 系统上无法播放视频的问题\n\n----\n\nFull Changelog: https://github.com/open-ani/animeko/compare/v6.5.0...v6.5.1\n\n[//]: # (ANI-SERVER-MAGIC-SEPARATOR)\n\n[//]: # (注意: api server 依赖这个特殊分隔符)\n\n[//]: # (对于所有可用的变量列表, 参考 CI release.yml 的 step release-notes)\n\n[github-win-x64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-windows-x86_64.zip\n\n[github-win-aarch64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-windows-aarch64.zip\n\n[github-mac-aarch64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-macos-aarch64.dmg\n\n[github-android]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-universal.apk\n\n[github-android-arm6…",
+              "downloadURL": "https://github.com/open-ani/animeko/releases/download/v6.5.1/ani-6.5.1.ipa",
+              "size": 49913460,
               "minOSVersion": "16.0",
-              "releaseTag": "v6.5.0",
-              "source": "https://github.com/open-ani/animeko/releases/tag/v6.5.0",
-              "assetUploadedAt": "2026-12-29T11:44:23Z",
-              "assetID": "964767093",
-              "assetDigest": "sha256:dbe25f7b37f16b726ccb114646fb2ffd77d13de95d3dc7fb3bf7199d4ad700ce"
+              "releaseTag": "v6.5.1",
+              "source": "https://github.com/open-ani/animeko/releases/tag/v6.5.1",
+              "assetUploadedAt": "2026-12-29T23:17:50Z",
+              "assetID": "968097793",
+              "assetDigest": "sha256:1535ad4fb2310c67d259ce3502862b7c1277a000097c69dfb8dc727a676f82fd"
             },
             {
               "version": "6.3.0",
@@ -724,22 +724,22 @@
       ],
       "versions": [
         {
-          "version": "6.5.0",
-          "date": "2026-12-29",
-          "publishedAt": "2026-12-29T13:30:57Z",
-          "releasePublishedAt": "2026-12-29T13:30:57Z",
+          "version": "6.5.1",
+          "date": "2026-12-30",
+          "publishedAt": "2026-12-30T00:22:07Z",
+          "releasePublishedAt": "2026-12-30T00:22:07Z",
           "prerelease": false,
-          "buildVersion": "6.5.99",
-          "buildNumber": "6.5.99",
-          "localizedDescription": "- 支持 DLNA 投屏到局域网电视，覆盖 Android 手机和平板、iOS 与桌面端，可遥控播放、自动切集，并在兼容设备上开启电视弹幕\n- 搜索支持关键词、番剧编号及番剧或剧集链接，并优化搜索建议 (#3503 by @rinnein)\n- Jellyfin 支持串流与转码播放，全平台支持外挂字幕并记住字幕选择 (#3726 by @chisaato)\n- 新增评论详情页和回复通知，可查看完整回复、从通知定位回复，并删除自己发布的评论\n- 新增弹幕质量筛选，可按评分切换弹幕档位，电视端支持使用遥控器调整 (#3774 by @GeneralK1ng)\n- 改进资源自动搜索与匹配，支持识别数据源使用的不同译名，以及收录在正篇页面中的 OVA\n\n----\n\n- 评论编辑器支持选中文字设置格式、批量上传图片和粘贴识别链接，图片以独立图片块显示，上传失败时可重试\n- 弹幕优先加载经过过滤的内容，各来源的弹幕加载完成后即可显示，减少等待 (#3754 by @GeneralK1ng)\n- 直接下载的视频文件在完成前增加可播放性检查，并明确提示无法播放的文件\n- 人物和角色详情支持复制姓名与基本信息，简介可选中文字，通过「显示更多」展开\n- 人物详情的参与作品支持显示配音作品与配音身份\n- 完善繁体中文台湾地区翻译 (#3670 by @monarchsofchaos004-gif)\n- 优化图片查看器的操作与关闭体验 (#3679 by @GeneralK1ng)\n- 手动查找资源时自动填入所选数据源的搜索关键词，并改善特殊符号、短词及剧场版等名称的关键词提取\n- 下载选源默认使用自…",
-          "downloadURL": "https://github.com/open-ani/animeko/releases/download/v6.5.0/ani-6.5.0.ipa",
-          "size": 49912940,
+          "buildVersion": "6.5.199",
+          "buildNumber": "6.5.199",
+          "localizedDescription": "- 修复 macOS 13.3 至 15.3 系统上无法播放视频的问题\n\n----\n\nFull Changelog: https://github.com/open-ani/animeko/compare/v6.5.0...v6.5.1\n\n[//]: # (ANI-SERVER-MAGIC-SEPARATOR)\n\n[//]: # (注意: api server 依赖这个特殊分隔符)\n\n[//]: # (对于所有可用的变量列表, 参考 CI release.yml 的 step release-notes)\n\n[github-win-x64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-windows-x86_64.zip\n\n[github-win-aarch64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-windows-aarch64.zip\n\n[github-mac-aarch64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-macos-aarch64.dmg\n\n[github-android]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-universal.apk\n\n[github-android-arm6…",
+          "downloadURL": "https://github.com/open-ani/animeko/releases/download/v6.5.1/ani-6.5.1.ipa",
+          "size": 49913460,
           "minOSVersion": "16.0",
-          "releaseTag": "v6.5.0",
-          "source": "https://github.com/open-ani/animeko/releases/tag/v6.5.0",
-          "assetUploadedAt": "2026-12-29T11:44:23Z",
-          "assetID": "964767093",
-          "assetDigest": "sha256:dbe25f7b37f16b726ccb114646fb2ffd77d13de95d3dc7fb3bf7199d4ad700ce"
+          "releaseTag": "v6.5.1",
+          "source": "https://github.com/open-ani/animeko/releases/tag/v6.5.1",
+          "assetUploadedAt": "2026-12-29T23:17:50Z",
+          "assetID": "968097793",
+          "assetDigest": "sha256:1535ad4fb2310c67d259ce3502862b7c1277a000097c69dfb8dc727a676f82fd"
         },
         {
           "version": "6.3.0",
@@ -760,11 +760,11 @@
           "assetDigest": "sha256:26c23902238298fd5e19ac62e3eeca9624f9f3e63f7fd5d63d1d0d0846a4e079"
         }
       ],
-      "version": "6.5.0",
-      "versionDate": "2026-12-29",
-      "versionDescription": "- 支持 DLNA 投屏到局域网电视，覆盖 Android 手机和平板、iOS 与桌面端，可遥控播放、自动切集，并在兼容设备上开启电视弹幕\n- 搜索支持关键词、番剧编号及番剧或剧集链接，并优化搜索建议 (#3503 by @rinnein)\n- Jellyfin 支持串流与转码播放，全平台支持外挂字幕并记住字幕选择 (#3726 by @chisaato)\n- 新增评论详情页和回复通知，可查看完整回复、从通知定位回复，并删除自己发布的评论\n- 新增弹幕质量筛选，可按评分切换弹幕档位，电视端支持使用遥控器调整 (#3774 by @GeneralK1ng)\n- 改进资源自动搜索与匹配，支持识别数据源使用的不同译名，以及收录在正篇页面中的 OVA\n\n----\n\n- 评论编辑器支持选中文字设置格式、批量上传图片和粘贴识别链接，图片以独立图片块显示，上传失败时可重试\n- 弹幕优先加载经过过滤的内容，各来源的弹幕加载完成后即可显示，减少等待 (#3754 by @GeneralK1ng)\n- 直接下载的视频文件在完成前增加可播放性检查，并明确提示无法播放的文件\n- 人物和角色详情支持复制姓名与基本信息，简介可选中文字，通过「显示更多」展开\n- 人物详情的参与作品支持显示配音作品与配音身份\n- 完善繁体中文台湾地区翻译 (#3670 by @monarchsofchaos004-gif)\n- 优化图片查看器的操作与关闭体验 (#3679 by @GeneralK1ng)\n- 手动查找资源时自动填入所选数据源的搜索关键词，并改善特殊符号、短词及剧场版等名称的关键词提取\n- 下载选源默认使用自…",
-      "downloadURL": "https://github.com/open-ani/animeko/releases/download/v6.5.0/ani-6.5.0.ipa",
-      "size": 49912940,
+      "version": "6.5.1",
+      "versionDate": "2026-12-30",
+      "versionDescription": "- 修复 macOS 13.3 至 15.3 系统上无法播放视频的问题\n\n----\n\nFull Changelog: https://github.com/open-ani/animeko/compare/v6.5.0...v6.5.1\n\n[//]: # (ANI-SERVER-MAGIC-SEPARATOR)\n\n[//]: # (注意: api server 依赖这个特殊分隔符)\n\n[//]: # (对于所有可用的变量列表, 参考 CI release.yml 的 step release-notes)\n\n[github-win-x64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-windows-x86_64.zip\n\n[github-win-aarch64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-windows-aarch64.zip\n\n[github-mac-aarch64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-macos-aarch64.dmg\n\n[github-android]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-universal.apk\n\n[github-android-arm6…",
+      "downloadURL": "https://github.com/open-ani/animeko/releases/download/v6.5.1/ani-6.5.1.ipa",
+      "size": 49913460,
       "minOSVersion": "16.0"
     },
     {
@@ -9817,7 +9817,7 @@
       "title": "源已建立",
       "identifier": "source-created",
       "caption": "收录 125 款应用，IPA 直连各项目发布地址。",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "tintColor": "#7C5CFF",
       "notify": false
     }
