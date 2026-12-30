@@ -1,6 +1,27 @@
 {
   "zxsos/HGhubX": [
     {
+      "tag": "v3.10.2",
+      "name": "v3.10.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-30",
+      "published_at": "2026-12-30T02:40:37Z",
+      "body": "# HGhubX v3.10.2\n\n本版是标准版继 `v3.10.0` 后的首次正式发布，整合跨平台原生播放引擎统一、液态玻璃视觉重构与分离式搜索底栏、跨源聚合搜索以及跨端局域网弹幕/代理同步：桌面端与 iOS 随包内置 LGPL 播放内核、HarmonyOS 接入原生播放器，移动端底栏升级为独立圆形搜索球与底部变形搜索栏并回归晶透液态玻璃与圆润胶囊几何，同时支持局域网加密双向同步弹幕服务器、网络代理与扩展播放偏好；覆盖标准版桌面端、移动端与 HarmonyOS（Android TV 同步独立发布 `tv-v3.10.2`）。\n\n## 新增与优化\n1. **跨端局域网加密同步弹幕、代理与扩展播放偏好（#800）**：在「设置 → 局域网互联」新增弹幕服务器与配置、可选网络代理（默认关闭、显式勾选才传输）以及跳过片头/片尾、HLS 去广告与自动连播的双向加密同步；同步升级扫码推送网页，支持免装客户端直推弹幕与代理给 TV 端。\n2. **液态玻璃 2.0 材质、圆润胶囊几何与设置页彩色语义图标回归（#798）**：统一全端圆润胶囊圆角与晶透液态玻璃表面，恢复移动端悬浮底栏斜向折射高光与发光选中液滴、顶栏切源与个人页双联毛玻璃胶囊、设置页 8 色语义图标底托与卡片分层、以及分类主视觉氛围光晕，同时维持视频上方与滚动列表零额外模糊开销。\n3. **直板移动端分离式搜索球与底部变形搜索栏（#794）**：直板移动端底栏将「搜索」独立为右侧圆形玻璃球，左侧主胶囊收拢为「首页 / 分类 / 我的」3 标签并保留跟手横滑与长按切源；列表下滑时平滑收拢对齐，进入「搜索」后右侧直接横向变形为底部实时搜索输入胶囊。\n4. **全平台统一原生播放引擎与硬/软解切换（#765、#766、#768、#780、#785、#787、#788、#789）**：Windows、macOS 与 Linux 随包内置 LGPL `libmpv`，iOS 接入 LGPL `MPVKit` 与原生 AVPlayer，HarmonyOS 接入原生 AVPlayer；统一支持多协议直连播放、硬件/软件解码切换、音轨/字幕/章节选择、媒体库浏览与播放进度同步及实时解码状态统计。\n5. **全部源与分组跨源聚合搜索（#778、#791、#792）**：搜索页支持在「当前源 / 全部源 / 置顶源 / 自定义分组」间切换并发聚合检索，新增搜索进度与失败源重试抽屉，并优化多源结果轮询混排与筛选体验。\n6. **视频源多分组管理与剧集自动连播（#772、#779）**：导入预览与「视频源管理」支持同一视频源归入多个自定义分组及批量整理；播放设置与播控抽屉新增可选自动连播模式并在片尾提供单次取消。\n7. **全端界面精简与前端性能优化（#783、#784、#786、#792、#793）**：移除旧版 MD3 与 Material You 动态取色，优化桌面播放器单行控栏、分类页宽屏层叠轮播、设置页分组层次与原生语言名展示，并消除播放热路径重渲染与冗余样式开销。\n\n## 修复\n1. **macOS 内置 LGPL `libmpv` 编译链接与图标留白修复（#762、#796）**：修复 macOS 构建 `libmpv` 缺少 `osdep/utils-mac.c` 导致的链接失败并加入严格动态链接校验；为 macOS 启动图标补齐 Apple HIG 标准外边距。\n2. **跨标签导航栈与窗口还原现场保留（#763、#775）**：在主标签与桌面侧栏间切换后再返回，保留原目标的页面栈、筛选状态、滚动位置与挂起播放进度；桌面窗口最小化还原后保持信息流位置并恢复视频画面渲染。\n3. **多宣言域名自动回退（#773）**：视频源初始化、测速与自动选线在首个域名不可达时自动尝试源声明的其他可用域名。\n4. **iOS 静音开关、Android 息屏播控与桌面快捷键恢复（#760、#770、#771、#785）**：修复 iOS 切换静音导致视频暂停的问题；修复 Android 息屏后系统媒体控件无法恢复播放的问题；修复桌面端鼠标拖动进度条后左右方向键失效的问题。\n5. **分类页横向漂移、触控轮播、多源筛选与启动图标杂边修复（#764、#777、#781、#782）**：修复分类页整页横向漂移与顶部轮播触控被误取消的问题；修复多源筛选、分页与无障碍回归及各缩放倍率下启动图标边缘杂边。\n\n## 安装与兼容提示\n- Windows 提供 NSIS 安装包（原地覆盖升级保留数据）与便携包 `HGhubX_3.10.2_x64_portable.zip`，Linux 提供 `HGhubX_3.10.2_amd64.deb` 与 `HGhubX_3.10.2_x86_64.rpm`，macOS 提供",
+      "ipas": [
+        {
+          "name": "HGhubX_3.10.2_ios.ipa",
+          "size": 21892661,
+          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.10.2/HGhubX_3.10.2_ios.ipa",
+          "id": 968945218,
+          "created_at": "2026-12-30T02:40:19Z",
+          "updated_at": "2026-12-30T02:40:20Z",
+          "digest": "sha256:9c0aa33abffaa60a946c2a734de78601129a9231ddbe284a4181008469320150",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "tv-v3.10.2",
       "name": "HGhubX TV tv-v3.10.2",
       "pre": false,
@@ -440,27 +461,6 @@
           "created_at": "2026-12-08T15:55:15Z",
           "updated_at": "2026-12-08T15:55:16Z",
           "digest": "sha256:57843829f5fff67399617cd183dd4dceeef894505ad0d3cc1b150483ae259ede",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v3.6.3",
-      "name": "v3.6.3",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-07",
-      "published_at": "2026-12-07T19:47:17Z",
-      "body": "# HGhubX v3.6.3\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），全面细化接口与播放报错编号及排查指引，新增按视频源自适应封面比例、桌面三端「窗口置顶」与全端更新加速镜像回退，并集中修复小米 HyperOS 应用内更新安装冲突、Android 从第三方应用导入 JSON 卡深蓝屏、浏览器模式 Cloudflare 验证窗与视频源空列表误报正常问题（Android TV 同步发布 `tv-v3.6.2`）。\n\n## 新增与优化\n1. **报错类型细化、专业编号与排查建议（#580）**：本地媒体代理新增脱敏结构化错误码响应头透传（不含 URL 或凭据），将接口与播放器原先笼统的 `SEC_POLICY` 与 `MEDIA_NET` 细分为 `SEC_POLICY_HTTPS_DOWNGRADE`/`SEC_POLICY_HTTPS_ONLY`/`SEC_POLICY_PRIVATE_ADDR`/`SEC_POLICY_ALLOWLIST`、`HTTP_401`–`HTTP_504`、`MEDIA_PLAYLIST_HTML`/`MEDIA_PLAYLIST_INVALID`/`MEDIA_UNWRAP_FAILED`/`MEDIA_KEY_ERROR`/`MEDIA_SEG_NET`/`MEDIA_CODEC`/`MEDIA_DECRYPT`/`MEDIA_TIMEOUT` 与 `NET_*` 等专业编号，并在界面直接展示对应的解决方式（同步三语词典）。\n2. **按视频源自适应封面卡片比例（#577）**：列表卡片、骨架屏、横滑货架、排行榜与详情封面不再固定为竖版 `3:4`，按视频源自动识别并持久化横版 `16:9`、竖版 `3:4` 或方图 `1:1` 档位（支持插件可选声明 `manifest.media.coverAspect`），消除横版封面源上下黑边。\n3. **桌面与 Android 应用内更新启用加速镜像回退（#576）**：Windows、macOS、Linux 与 Android 标准版下载更新包时统一接入官方直连与加速镜像候选回退（代理态优先官方直连、直连态优先加速镜像并回退官方直连），版本元数据、SHA-256 校验与桌面端内置公钥验签边界保持不变。\n4. **桌面三端「窗口置顶」按钮与全局快捷键（#573、#539）**：Windows、macOS 与 Linux 桌面端标题栏新增「窗口置顶」按钮与全局快捷键 `Ctrl/⌘+Shift+P`（支持快捷键面板查阅，仅当前会话生效；遇 Linux 原生 Wayland 合成器限制时明确提示而不假高亮）。\n\n## 修复\n1. **小米 HyperOS 等设备应用内更新误报「已安装更高版本」（#575）**：此前应用内更新缓存包固定写入 `hghubx-android-update.apk`，连续跨版本升级易命中系统安装器同 URI 缓存导致误报 -> 改为带版本号与短摘要的唯一文件名并在落盘前清理旧包，拉起系统安装器时补齐 `FLAG_ACTIVITY_NEW_TASK`、文件名 `ClipData` 与显式 URI 读授权。\n2. **Android 从 Telegram 等应用点开 JSON 唤起卡在深蓝屏且无法返回（#579）**：此前外部应用通过 `startActivityForResult` 唤起时会在调用方任务栈顶新建无 WebView 的第二个 `MainActivity` -> 新增轻量透明中转页承接外部 JSON 与 `hghubx://import` 深链，暂存后拉起唯一主任务派发导入并立即退出，同时为 `MainActivity` 补齐重复实例转发与兜底退出。\n3. **浏览器模式 Cloudflare 验证窗转圈、通过后复弹与闪现裸 HTML 乱码（#574）**：此前子帧白名单拦截验证沙箱、无感探测脚本被误判为验证页且关闭前曝光目标 HTML -> 放通验证子帧、收紧判定与快路径并发冷却，展示前预注入主题与仅挑战隔离并在离开验证页时 0ms 静默关闭，桌面/Android/iOS/HarmonyOS 统一收敛为紧凑主题验证卡片。\n4. **视频源上游 404 返回空数组时「测试源 / 一键检测」误报正常（#578）**：此前源插件吞错返回 `{ items: [] }` 时健康检查仍报「正常 · 0 条」 -> 非搜索类默认列表探测要求结果非空，空列表标作检测未通过并归入「检测未通过」与「清理未通过」。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的精装 NSIS 安装包与便携包（`x64`），保留既有应用内自动更新与本机数据；mac",
-      "ipas": [
-        {
-          "name": "HGhubX_3.6.3_ios.ipa",
-          "size": 6879812,
-          "url": "https://github.com/zxsos/HGhubX/releases/download/v3.6.3/HGhubX_3.6.3_ios.ipa",
-          "id": 847102520,
-          "created_at": "2026-12-07T19:47:16Z",
-          "updated_at": "2026-12-07T19:47:16Z",
-          "digest": "sha256:12d1e237b0ef70872dc8440029274fd9b1bee5c1be3af7426fe119a587796b1d",
           "state": "uploaded"
         }
       ]
@@ -26097,7 +26097,7 @@
       "draft": false,
       "date": "2026-12-30",
       "published_at": "2026-12-30T02:11:25Z",
-      "body": "Unsigned build — sign it with your own Apple ID before installing.\nhttps://github.com/ResistanceTo/MiniWatts#install\n\n\n## What's Changed\n* Add optional precise battery readings from a pairing file, and background updates while charging by @zhiqiang02 in https://github.com/ResistanceTo/MiniWatts/pull/42\n\n## New Contributors\n* @zhiqiang02 made their first contribution in https://github.com/ResistanceTo/MiniWatts/pull/42\n\n**Full Changelog**: https://github.com/ResistanceTo/MiniWatts/compare/v1.8.0...v1.9.0",
+      "body": "Unsigned build — sign it with your own Apple ID before installing.\nhttps://github.com/ResistanceTo/MiniWatts#install\n\n## 新功能\n\n- **精确电池读数（可选，默认关闭）。** 在 设置 → 精确电池读数 导入 [idevice_pair](https://github.com/jkcoxson/idevice_pair) 为本机导出的配对文件后，MiniWatts 可以读到 iOS 平时不给 App 的电量计数据：剩余电量（mAh）、健康度和循环次数。放电功率改用电量计的电流计算，不再靠电量百分比估算；充电预计时间按 mAh 的变化计算；无线充电时也能显示输入功率。感谢 @zhiqiang02 实现。(#42)\n  - **Lockdown 文件**：通过本机 Wi-Fi 直连，不需要 VPN。需要打开无线调试，并连接有 IPv4 的 Wi-Fi，只有蜂窝网络时不能用。\n  - **Remote Pairing 文件**：需要回环 VPN 或局域网网关，端口会自动查找。\n- **充电时在后台保持运行（可选，默认关闭）。** 在 设置 → 记录 打开后，MiniWatts 会播放静音，让读数和充电记录在后台或锁屏时继续。连接充电器后需要打开一次 MiniWatts 才会开始，拔下充电器后自动停止。\n\n## 改进\n\n- 在 Raw data 里复制的内容会隐藏电池和充电器的序列号，方便贴到公开的反馈里。\n\n## 注意\n\n- 配对文件相当于这台手机的钥匙，请不要分享给别人。它只保存在本机，不参与备份；读到的数据也不会上传。\n- Lockdown 直连只在 iPhone Air（iOS 27.3.1）上验证过，其他系统版本可能会拒绝连接。连接失败时，常规读数不受影响。\n- 在后台时，实时活动仍可能显示为已暂停：iOS 会拒绝只在播放音频的 App 更新它。需要在后台看到会动的数字，请用“悬浮读数”。\n- 如果锁屏一段时间后读数中断，请带上机型和系统版本反馈。\n\n---\n\n## New\n\n- **Precise battery readings (optional, off by default).** Import this device's pairing file from [idevice_pair](https://github.com/jkcoxson/idevice_pair) in Settings → Precise battery readings, and MiniWatts can read the battery gauge that iOS normally keeps from apps: charge left in mAh, health and cycle count. Power on battery is worked out from the gauge's current instead of estimated from the level, the charge forecast follows the mAh, and wireless charging shows its input power. Thanks to @zhiqiang02 for the implementation. (#42)\n  - **A Lockdown file** connects directly over this device's own Wi-Fi address, with no VPN. It needs wireless debugging on and a Wi-Fi network with IPv4; it does not work on cellular alone.\n  - **A Remote Pairing file** needs a loopback VPN or a local gateway. The port is found automatically.\n- **Keep running in the background while charging (optional, off by default).** Turn it on in Settings → Recording and MiniWatts plays silence, so the readings and the charge recording carry on in the background or with the screen locked. It starts",
       "ipas": [
         {
           "name": "MiniWatts-unsigned.ipa",
