@@ -13,8 +13,8 @@
 
 `com.sociart.fpsync` · [soci-art/3uFPSync-iOS](https://github.com/soci-art/3uFPSync-iOS)
 
-- 默认 `1.1.0`（构建 `7`） · iOS 15.0+ · 预发布 · [发行记录](https://github.com/soci-art/3uFPSync-iOS/releases/tag/v1.1.0-build7)
-- 最近匹配的预发布资产标签 `v1.1.0-build7`
+- 默认 `1.1.0`（构建 `8`） · iOS 15.0+ · 预发布 · [发行记录](https://github.com/soci-art/3uFPSync-iOS/releases/tag/v1.1.0-build8)
+- 最近匹配的预发布资产标签 `v1.1.0-build8`
 
 [回到本分类](#应用)
 
