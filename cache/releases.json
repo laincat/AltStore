@@ -5842,6 +5842,27 @@
   ],
   "open-ani/animeko": [
     {
+      "tag": "v6.6.0-beta01",
+      "name": "6.6.0-beta01",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-30",
+      "published_at": "2026-12-30T23:24:33Z",
+      "body": "- 新增从哔哩哔哩导入追番和观看进度，扫码登录后自动对应 Bangumi 条目，预览修改并确认后写入收藏 (#3824, #3825 by @leng-yue)\n- 桌面端画质增强新增「均衡」档，效果和性能开销介于「性能优先」与「最高质量」之间\n- 播放器的图标按钮在鼠标悬停或长按时显示功能提示\n- macOS 支持选择和播放带内封字幕的资源，不再将其标记为不支持播放\n- 修复播放页在后台刷新条目信息后重新查询数据源并重新加载视频的问题，暂停中的视频不会再自行开始播放\n\n----\n\n- 画质增强和画面比例菜单的标题与选项更易区分，当前选中项以主题色和对勾标出\n- 降低资源标题匹配时的内存开销 (#3787 by @zolicat)\n- 修复播放时后台查询数据源失败可能导致闪退的问题，动漫花园搜索到末页后不再继续请求下一页 (#3827 by @Mystery406)\n- 修复 iOS 打开选择数据源、弹幕列表、投屏、弹幕设置和「查看全部」等弹窗时可能闪退的问题\n- 修复宽屏下点击海报样式的搜索结果可能闪退的问题 (#3792 by @Claniel)\n- 修复宽屏搜索页已是列表布局时，选择被截断的搜索结果可能闪退的问题\n- 修复条目首次加载被中断后缺少剧集、无法选集播放的问题 (#3807 by @vaz1306011)\n- 修复收藏页和「继续观看」刷新中途被打断后，条目缺少剧集、无法选集播放的问题\n- 修复数据源订阅更新失败后要等一小时才重试的问题，新安装时网络尚未就绪也能很快获取在线数据源 (#3344 by @GrahamZen)\n- 修复 Windows 上缓存目录设在网络映射盘时，启动后被改回 C 盘的问题\n- 修复部分数据源中 sp02 等特殊剧集编号丢失的问题，并改进特殊剧集的排序 (#3833 by @ShiroKSH)\n- 修复缓存下载的播放链接过期后任务长时间停在 0 速度的问题，现在会直接显示下载失败 (#3828 by @huocai250)\n- 修复重新开始失败的下载任务后仍显示上次错误信息的问题 (#3790 by @zolicat)\n- 修复调整弹幕字号等设置或跳转进度后，本应显示的顶部和底部弹幕消失的问题 (#3789 by @zolicat)\n- 修复部分 Linux 系统无法打开默认浏览器，Bangumi 登录等授权页面只能手动复制链接的问题 (#3798 by @Mystery406)\n- 修复部分 Linux 桌面环境下 Dock 和应用切换器中缺少应用图标、名称显示异常的问题 (#3776 by @JingYu520626)\n- 桌面端打包时校验全部类的字节码，避免发布版打开部分界面时闪退 (#3826 by @leng-yue)\n- iOS 最低支持版本降至 15.1，不支持画质增强的旧设备自动使用原生播放\n- macOS 最低支持版本调整为 13.3\n\n**Full Changelog**: https://github.com/open-ani/animeko/compare/v6.5.0...v6.6.0-beta01\n\n[//]: # (ANI-SERVER-MAGIC-SEPARATOR)\n\n[//]: # (注意: api server 依赖这个特殊分隔符)\n\n[//]: # (对于所有可用的变量列表, 参考 CI release.yml 的 step release-notes)\n\n[github-win-x64]: https://github.com/open-ani/ani/releases/download/v6.6.0-beta01/ani-6.6.0-beta01-windows-x86_64.zip\n\n[github-win-aarch64]: https://github.com/open-ani/ani/releases/download/v6.6.0-beta01/ani-6.6.0-beta01-windows-aarch64.zip\n\n[github-mac-aarch64]: https://github.com/open-ani/ani/releases/download/v6.6.0-beta01/ani-6.6.0-beta01-macos-aarch64.dmg\n\n[github-android]: https://github.com/open-ani/ani/releases/download/v6.6.0-beta01/ani-6.6.0-beta01-universal.apk\n\n[github-android-arm64-v8a]: https://github.com/open-ani/ani/releases/downlo",
+      "ipas": [
+        {
+          "name": "ani-6.6.0-beta01.ipa",
+          "size": 50146247,
+          "url": "https://github.com/open-ani/animeko/releases/download/v6.6.0-beta01/ani-6.6.0-beta01.ipa",
+          "id": 974527567,
+          "created_at": "2026-12-30T22:50:57Z",
+          "updated_at": "2026-12-30T22:51:14Z",
+          "digest": "sha256:3deff7085e676ac2b6417683ec1386f4afd666bb668954420e9e80307e699163",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v6.5.1",
       "name": "6.5.1",
       "pre": false,
@@ -6446,27 +6467,6 @@
           "created_at": "2026-05-26T08:21:28Z",
           "updated_at": "2026-05-26T08:21:31Z",
           "digest": "sha256:c39ea796fa46e681972f6157ead1eb619fe2f1f3f0f4eecbce80d8ce9f31b87c",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v5.6.0-alpha01",
-      "name": "5.6.0-alpha01",
-      "pre": true,
-      "draft": false,
-      "date": "2026-05-25",
-      "published_at": "2026-05-25T09:12:18Z",
-      "body": "- 新增剧集评论表情回应，并优化回应区域的显示体验\r\n- 增强网页数据源的验证码检测能力\r\n- 尽快释放 CEF 资源, 减少播放时的占用\r\n\r\n----\r\n\r\n- 更多界面文案支持多语言显示 (#2930 by @Mystery406)\r\n- 搜索页键盘导航会限制选中范围，避免列表切换时选中项异常 (#3021 by @Mystery406)\r\n- macOS 桌面端退出后会保留窗口大小 (#3032 by @SakuraKy)\r\n\r\n**Full Changelog**: https://github.com/open-ani/animeko/compare/v5.5.1...v5.6.0-alpha01\r\n\r\n[//]: # (ANI-SERVER-MAGIC-SEPARATOR)\r\n\r\n[//]: # (注意: api server 依赖这个特殊分隔符)\r\n\r\n[//]: # (对于所有可用的变量列表, 参考 CI release.yml 的 step release-notes)\r\n\r\n[github-win-x64]: https://github.com/open-ani/ani/releases/download/v5.6.0-alpha01/ani-5.6.0-alpha01-windows-x86_64.zip\r\n\r\n[github-mac-x64]: https://github.com/open-ani/ani/releases/download/v5.6.0-alpha01/ani-5.6.0-alpha01-macos-x86_64.dmg\r\n\r\n[github-mac-aarch64]: https://github.com/open-ani/ani/releases/download/v5.6.0-alpha01/ani-5.6.0-alpha01-macos-aarch64.dmg\r\n\r\n[github-android]: https://github.com/open-ani/ani/releases/download/v5.6.0-alpha01/ani-5.6.0-alpha01-universal.apk\r\n\r\n[github-android-arm64-v8a]: https://github.com/open-ani/ani/releases/download/v5.6.0-alpha01/ani-5.6.0-alpha01-arm64-v8a.apk\r\n\r\n[github-android-armeabi-v7a]: https://github.com/open-ani/ani/releases/download/v5.6.0-alpha01/ani-5.6.0-alpha01-armeabi-v7a.apk\r\n\r\n[github-android-x86_64]: https://github.com/open-ani/ani/releases/download/v5.6.0-alpha01/ani-5.6.0-alpha01-x86_64.apk\r\n\r\n[cf-win-x64]: https://d.myani.org/v5.6.0-alpha01/ani-5.6.0-alpha01-windows-x86_64.zip\r\n\r\n[cf-linux-x64]: https://d.myani.org/v5.6.0-alpha01/ani-5.6.0-alpha01-linux-x86_64.appimage\r\n\r\n[cf-mac-x64]: https://d.myani.org/v5.6.0-alpha01/ani-5.6.0-alpha01-macos-x86_64.zip\r\n\r\n[cf-mac-aarch64]: https://d.myani.org/v5.6.0-alpha01/ani-5.6.0-alpha01-macos-aarch64.dmg\r\n\r\n[cf-ios]: https://d.myani.org/v5.6.0-alpha01/ani-5.6.0-alpha01.ipa\r\n\r\n[cf-android]: https://d.myani.org/v5.6.0-alpha01/ani-5.6.0-alpha01-universal.apk\r\n\r\n[cf-android-arm64-v8a]: https://d.myani.org/v5.6.0-alpha01/ani-5.6.0-alpha01-arm64-v8a.apk\r\n\r\n[cf-android-armeabi-v7a]: https://d.myani.org/v5.6.0-alpha01/ani-",
-      "ipas": [
-        {
-          "name": "ani-5.6.0-alpha01.ipa",
-          "size": 30360099,
-          "url": "https://github.com/open-ani/animeko/releases/download/v5.6.0-alpha01/ani-5.6.0-alpha01.ipa",
-          "id": 429028424,
-          "created_at": "2026-05-25T03:56:09Z",
-          "updated_at": "2026-05-25T03:56:13Z",
-          "digest": "sha256:6fd46590c43e379a1e4137af32f8e4cea88092cfb76860900331609b6632ab2d",
           "state": "uploaded"
         }
       ]

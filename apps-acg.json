@@ -373,7 +373,7 @@
       "developerName": "open-ani",
       "subtitle": "一站式弹幕追番平台",
       "localizedDescription": "集找番、追番、看番于一体的弹幕追番平台，支持 Bangumi 云收藏同步、离线缓存、BitTorrent 与弹幕云过滤。100% Kotlin / Compose Multiplatform 实现。\n\n开源协议：AGPL-3.0　·　项目主页：https://github.com/open-ani/animeko",
-      "iconURL": "https://raw.githubusercontent.com/open-ani/animeko/v6.5.1/app/ios/Animeko/Assets.xcassets/AppIcon.appiconset/1024.png",
+      "iconURL": "https://raw.githubusercontent.com/open-ani/animeko/v6.6.0-beta01/app/ios/Animeko/Assets.xcassets/AppIcon.appiconset/1024.png",
       "tintColor": "#3B82F6",
       "category": "entertainment",
       "appPermissions": {
@@ -385,22 +385,22 @@
           "track": "stable",
           "releases": [
             {
-              "version": "6.5.1",
+              "version": "6.6.0",
               "date": "2026-12-30",
-              "publishedAt": "2026-12-30T00:22:07Z",
-              "releasePublishedAt": "2026-12-30T00:22:07Z",
-              "prerelease": false,
-              "buildVersion": "6.5.199",
-              "buildNumber": "6.5.199",
-              "localizedDescription": "- 修复 macOS 13.3 至 15.3 系统上无法播放视频的问题\n\n----\n\nFull Changelog: https://github.com/open-ani/animeko/compare/v6.5.0...v6.5.1\n\n[//]: # (ANI-SERVER-MAGIC-SEPARATOR)\n\n[//]: # (注意: api server 依赖这个特殊分隔符)\n\n[//]: # (对于所有可用的变量列表, 参考 CI release.yml 的 step release-notes)\n\n[github-win-x64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-windows-x86_64.zip\n\n[github-win-aarch64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-windows-aarch64.zip\n\n[github-mac-aarch64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-macos-aarch64.dmg\n\n[github-android]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-universal.apk\n\n[github-android-arm6…",
-              "downloadURL": "https://github.com/open-ani/animeko/releases/download/v6.5.1/ani-6.5.1.ipa",
-              "size": 49913460,
-              "minOSVersion": "16.0",
-              "releaseTag": "v6.5.1",
-              "source": "https://github.com/open-ani/animeko/releases/tag/v6.5.1",
-              "assetUploadedAt": "2026-12-29T23:17:50Z",
-              "assetID": "968097793",
-              "assetDigest": "sha256:1535ad4fb2310c67d259ce3502862b7c1277a000097c69dfb8dc727a676f82fd"
+              "publishedAt": "2026-12-30T23:24:33Z",
+              "releasePublishedAt": "2026-12-30T23:24:33Z",
+              "prerelease": true,
+              "buildVersion": "6.6.31",
+              "buildNumber": "6.6.31",
+              "localizedDescription": "🧪 预发布 6.6.0-beta01（2026-12-30）\n\n- 新增从哔哩哔哩导入追番和观看进度，扫码登录后自动对应 Bangumi 条目，预览修改并确认后写入收藏 (#3824, #3825 by @leng-yue)\n- 桌面端画质增强新增「均衡」档，效果和性能开销介于「性能优先」与「最高质量」之间\n- 播放器的图标按钮在鼠标悬停或长按时显示功能提示\n- macOS 支持选择和播放带内封字幕的资源，不再将其标记为不支持播放\n- 修复播放页在后台刷新条目信息后重新查询数据源并重新加载视频的问题，暂停中的视频不会再自行开始播放\n\n----\n\n- 画质增强和画面比例菜单的标题与选项更易区分，当前选中项以主题色和对勾标出\n- 降低资源标题匹配时的内存开销 (#3787 by @zolicat)\n- 修复播放时后台查询数据源失败可能导致闪退的问题，动漫花园搜索到末页后不再继续请求下一页 (#3827 by @Mystery406)\n- 修复 iOS 打开选择数据源、弹幕列表、投屏、弹幕设置和「查看全部」等弹窗时可能闪退的问题\n- 修复宽屏下点击海报样式的搜索结果可能闪退的问题 (#3792 by @Claniel)\n- 修复宽屏搜索页已是列表布局时，选择被截断的搜索结果可能闪退的问题\n- 修复条目首次加载被中断后缺少剧集、无法选集播放的问题 (#3807 by @vaz1306011)\n- 修复收藏页和「继续观看」刷新中途被打断后，条目缺少剧集、无法选集播放的问题\n- 修复数据源订阅更新失败后要等一小时才重试的问题，新安装时网络尚未就绪也能很快获取在线数据源 (#3344 by @GrahamZen)\n- 修复 Windows 上缓存目录设在…",
+              "downloadURL": "https://github.com/open-ani/animeko/releases/download/v6.6.0-beta01/ani-6.6.0-beta01.ipa",
+              "size": 50146247,
+              "minOSVersion": "15.1",
+              "releaseTag": "v6.6.0-beta01",
+              "source": "https://github.com/open-ani/animeko/releases/tag/v6.6.0-beta01",
+              "assetUploadedAt": "2026-12-30T22:50:57Z",
+              "assetID": "974527567",
+              "assetDigest": "sha256:3deff7085e676ac2b6417683ec1386f4afd666bb668954420e9e80307e699163"
             },
             {
               "version": "6.3.0",
@@ -425,22 +425,22 @@
       ],
       "versions": [
         {
-          "version": "6.5.1",
+          "version": "6.6.0",
           "date": "2026-12-30",
-          "publishedAt": "2026-12-30T00:22:07Z",
-          "releasePublishedAt": "2026-12-30T00:22:07Z",
-          "prerelease": false,
-          "buildVersion": "6.5.199",
-          "buildNumber": "6.5.199",
-          "localizedDescription": "- 修复 macOS 13.3 至 15.3 系统上无法播放视频的问题\n\n----\n\nFull Changelog: https://github.com/open-ani/animeko/compare/v6.5.0...v6.5.1\n\n[//]: # (ANI-SERVER-MAGIC-SEPARATOR)\n\n[//]: # (注意: api server 依赖这个特殊分隔符)\n\n[//]: # (对于所有可用的变量列表, 参考 CI release.yml 的 step release-notes)\n\n[github-win-x64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-windows-x86_64.zip\n\n[github-win-aarch64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-windows-aarch64.zip\n\n[github-mac-aarch64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-macos-aarch64.dmg\n\n[github-android]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-universal.apk\n\n[github-android-arm6…",
-          "downloadURL": "https://github.com/open-ani/animeko/releases/download/v6.5.1/ani-6.5.1.ipa",
-          "size": 49913460,
-          "minOSVersion": "16.0",
-          "releaseTag": "v6.5.1",
-          "source": "https://github.com/open-ani/animeko/releases/tag/v6.5.1",
-          "assetUploadedAt": "2026-12-29T23:17:50Z",
-          "assetID": "968097793",
-          "assetDigest": "sha256:1535ad4fb2310c67d259ce3502862b7c1277a000097c69dfb8dc727a676f82fd"
+          "publishedAt": "2026-12-30T23:24:33Z",
+          "releasePublishedAt": "2026-12-30T23:24:33Z",
+          "prerelease": true,
+          "buildVersion": "6.6.31",
+          "buildNumber": "6.6.31",
+          "localizedDescription": "🧪 预发布 6.6.0-beta01（2026-12-30）\n\n- 新增从哔哩哔哩导入追番和观看进度，扫码登录后自动对应 Bangumi 条目，预览修改并确认后写入收藏 (#3824, #3825 by @leng-yue)\n- 桌面端画质增强新增「均衡」档，效果和性能开销介于「性能优先」与「最高质量」之间\n- 播放器的图标按钮在鼠标悬停或长按时显示功能提示\n- macOS 支持选择和播放带内封字幕的资源，不再将其标记为不支持播放\n- 修复播放页在后台刷新条目信息后重新查询数据源并重新加载视频的问题，暂停中的视频不会再自行开始播放\n\n----\n\n- 画质增强和画面比例菜单的标题与选项更易区分，当前选中项以主题色和对勾标出\n- 降低资源标题匹配时的内存开销 (#3787 by @zolicat)\n- 修复播放时后台查询数据源失败可能导致闪退的问题，动漫花园搜索到末页后不再继续请求下一页 (#3827 by @Mystery406)\n- 修复 iOS 打开选择数据源、弹幕列表、投屏、弹幕设置和「查看全部」等弹窗时可能闪退的问题\n- 修复宽屏下点击海报样式的搜索结果可能闪退的问题 (#3792 by @Claniel)\n- 修复宽屏搜索页已是列表布局时，选择被截断的搜索结果可能闪退的问题\n- 修复条目首次加载被中断后缺少剧集、无法选集播放的问题 (#3807 by @vaz1306011)\n- 修复收藏页和「继续观看」刷新中途被打断后，条目缺少剧集、无法选集播放的问题\n- 修复数据源订阅更新失败后要等一小时才重试的问题，新安装时网络尚未就绪也能很快获取在线数据源 (#3344 by @GrahamZen)\n- 修复 Windows 上缓存目录设在…",
+          "downloadURL": "https://github.com/open-ani/animeko/releases/download/v6.6.0-beta01/ani-6.6.0-beta01.ipa",
+          "size": 50146247,
+          "minOSVersion": "15.1",
+          "releaseTag": "v6.6.0-beta01",
+          "source": "https://github.com/open-ani/animeko/releases/tag/v6.6.0-beta01",
+          "assetUploadedAt": "2026-12-30T22:50:57Z",
+          "assetID": "974527567",
+          "assetDigest": "sha256:3deff7085e676ac2b6417683ec1386f4afd666bb668954420e9e80307e699163"
         },
         {
           "version": "6.3.0",
@@ -461,12 +461,13 @@
           "assetDigest": "sha256:26c23902238298fd5e19ac62e3eeca9624f9f3e63f7fd5d63d1d0d0846a4e079"
         }
       ],
-      "version": "6.5.1",
+      "version": "6.6.0",
       "versionDate": "2026-12-30",
-      "versionDescription": "- 修复 macOS 13.3 至 15.3 系统上无法播放视频的问题\n\n----\n\nFull Changelog: https://github.com/open-ani/animeko/compare/v6.5.0...v6.5.1\n\n[//]: # (ANI-SERVER-MAGIC-SEPARATOR)\n\n[//]: # (注意: api server 依赖这个特殊分隔符)\n\n[//]: # (对于所有可用的变量列表, 参考 CI release.yml 的 step release-notes)\n\n[github-win-x64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-windows-x86_64.zip\n\n[github-win-aarch64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-windows-aarch64.zip\n\n[github-mac-aarch64]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-macos-aarch64.dmg\n\n[github-android]: https://github.com/open-ani/ani/releases/download/v6.5.1/ani-6.5.1-universal.apk\n\n[github-android-arm6…",
-      "downloadURL": "https://github.com/open-ani/animeko/releases/download/v6.5.1/ani-6.5.1.ipa",
-      "size": 49913460,
-      "minOSVersion": "16.0"
+      "versionDescription": "🧪 预发布 6.6.0-beta01（2026-12-30）\n\n- 新增从哔哩哔哩导入追番和观看进度，扫码登录后自动对应 Bangumi 条目，预览修改并确认后写入收藏 (#3824, #3825 by @leng-yue)\n- 桌面端画质增强新增「均衡」档，效果和性能开销介于「性能优先」与「最高质量」之间\n- 播放器的图标按钮在鼠标悬停或长按时显示功能提示\n- macOS 支持选择和播放带内封字幕的资源，不再将其标记为不支持播放\n- 修复播放页在后台刷新条目信息后重新查询数据源并重新加载视频的问题，暂停中的视频不会再自行开始播放\n\n----\n\n- 画质增强和画面比例菜单的标题与选项更易区分，当前选中项以主题色和对勾标出\n- 降低资源标题匹配时的内存开销 (#3787 by @zolicat)\n- 修复播放时后台查询数据源失败可能导致闪退的问题，动漫花园搜索到末页后不再继续请求下一页 (#3827 by @Mystery406)\n- 修复 iOS 打开选择数据源、弹幕列表、投屏、弹幕设置和「查看全部」等弹窗时可能闪退的问题\n- 修复宽屏下点击海报样式的搜索结果可能闪退的问题 (#3792 by @Claniel)\n- 修复宽屏搜索页已是列表布局时，选择被截断的搜索结果可能闪退的问题\n- 修复条目首次加载被中断后缺少剧集、无法选集播放的问题 (#3807 by @vaz1306011)\n- 修复收藏页和「继续观看」刷新中途被打断后，条目缺少剧集、无法选集播放的问题\n- 修复数据源订阅更新失败后要等一小时才重试的问题，新安装时网络尚未就绪也能很快获取在线数据源 (#3344 by @GrahamZen)\n- 修复 Windows 上缓存目录设在…",
+      "downloadURL": "https://github.com/open-ani/animeko/releases/download/v6.6.0-beta01/ani-6.6.0-beta01.ipa",
+      "size": 50146247,
+      "minOSVersion": "15.1",
+      "beta": true
     },
     {
       "name": "Breeze",
