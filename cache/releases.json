@@ -44865,6 +44865,16 @@
   ],
   "Pilipala9919/MarcoMovie": [
     {
+      "tag": "windows-v0.7.13",
+      "name": "Marco Movie Windows x64 0.7.13",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-30",
+      "published_at": "2026-12-30T13:21:30Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/\n\n<!-- publish-after: 2026-12-30T12:38:57Z -->\n\n# Marco Movie Windows x64 0.7.13\n\n2026 年 12 月 27 日发布，构建号 90。支持 Windows 10 / 11 64 位，提供安装版与绿色便携版。应用不内置影视资源。\n\n## 弹幕播放与匹配\n\n- 减少切换弹幕开关时的重复写入，把 Windows 配置写盘和大批量弹幕解析移到后台。调整样式时保留已加载的弹幕。\n- 按屏幕刷新节奏滚动弹幕，减少密集场景下重复排版。滚动速度可选 0.5× 至 1.5×，调速时屏幕上的文字会从当前位置继续移动。\n- 识别片名末尾的来源标记，例如「心诉(2026)【国产剧】from iqiyi」。保留原始标题供核对，仍会检查剧集与季数。\n- 在播放栏弹幕按钮旁打开设置，或从「更多」进入「弹幕设置与手动匹配」，可以修改片名和集数，手动选择弹幕。普通模式会在加载成功后记住选择。\n\n## 模块管理\n\n- 修复 Windows 短暂占用文件导致模块下载完成后安装失败的问题。网络异常时可自动切换到 npmmirror 或阿里云镜像，所有安装包仍需通过内置 SHA-256 校验。\n- 区分网络、文件占用、权限与校验失败提示。安装 Python 扩展前，请先在「设置 → 模块管理」中安装并启用 Python。\n\n## 构建与校验\n\n- 构建提交 [96077d55](https://github.com/Pilipala9919/MarcoMovie/commit/96077d559d674026cf258b650f888d64559dc179)\n- 已在 Windows x64 验证 9 个模块安装与运行，主站不可用时也已通过备用源安装测试。\n\n| 文件 | 大小（字节） | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.7.13-windows-setup.exe` | 64354094 | `69aef2b6febc74a77c11d401c21f5a228c2c92e04d26f1579f1917c1e93551b9` |\n| `MarcoMovie-0.7.13-windows-x64-portable.zip` | 86023622 | `4abda8c0e7785249347c3eb275a93897b907e3e1e2281fb538d5985d4a61de30` |\n| `MarcoMovie-0.7.13-windows-x64-setup.exe` | 64354094 | `69aef2b6febc74a77c11d401c21f5a228c2c92e04d26f1579f1917c1e93551b9` |\n| `MarcoMovie-0.7.13-windows-x64.zip` | 86023622 | `4abda8c0e7785249347c3eb275a93897b907e3e1e2281fb538d5985d4a61de30` |\n| `MarcoMovie-windows-v0.7.13-source.zip` | 68918571 | `7847e88085432094408599c21c387ef7d70fd81f8df857dee7a626f37a63d9eb` |\n",
+      "ipas": []
+    },
+    {
       "tag": "ios-v0.9.4",
       "name": "Marco Movie iOS / iPadOS 0.9.4",
       "pre": false,
