@@ -42421,17 +42421,17 @@
       "pre": true,
       "draft": false,
       "date": "2026-12-30",
-      "published_at": "2026-12-30T07:44:29Z",
-      "body": "This is a nightly release [created automatically with GitHub Actions workflow](https://github.com/NearFrame/OpenParsec/actions/runs/52705242740/attempts/1).",
+      "published_at": "2026-12-30T07:47:11Z",
+      "body": "This is a nightly release [created automatically with GitHub Actions workflow](https://github.com/NearFrame/OpenParsec/actions/runs/52705546954/attempts/1).",
       "ipas": [
         {
           "name": "OpenParsec.ipa",
           "size": 2024848,
           "url": "https://github.com/NearFrame/OpenParsec/releases/download/nightly/OpenParsec.ipa",
-          "id": 970226588,
-          "created_at": "2026-12-30T07:44:29Z",
-          "updated_at": "2026-12-30T07:44:30Z",
-          "digest": "sha256:ecbc97dd7231e85d9f01e5f5ece14d004c05b8fc7aad9e6749b1c96bdfec0b5e",
+          "id": 970238738,
+          "created_at": "2026-12-30T07:47:11Z",
+          "updated_at": "2026-12-30T07:47:12Z",
+          "digest": "sha256:59ef0e1c9792d4c96951d0010ec0f42ab6650e5815f0dcef290dd3dd89ad3768",
           "state": "uploaded"
         }
       ]
@@ -67768,6 +67768,16 @@
   ],
   "margbug01/MyDouyin": [
     {
+      "tag": "v0.3.45",
+      "name": "MyDouyin v0.3.45",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-30",
+      "published_at": "2026-12-30T07:47:47Z",
+      "body": "> [!TIP]\n> **下载 Android（手机 / 平板 / TV `.apk`）或 iOS（侧载 `.ipa`）？**\n> 桌面端与移动端已拆分独立发版，本页仅包含桌面端（macOS / Windows / Linux）与 Linux 伴侣安装包。\n> **[点此直达移动端最新版（`mobile-latest`）下载 APK / IPA](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n>\n> **Looking for Android APKs or iOS IPA?** Mobile builds are published separately on **[`mobile-latest`](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)**.\n\n- **抖音合集连看、作者主页搜索与双击本地收藏** 点击左下角合集标签现在自动滚动居中定位当前集，合集打开期间滚轮、快捷键与连播直接在合集内上下切换并支持向上补载更早集数（#1821）；非最后一集时合集右侧新增「下一集」快捷按钮（#1822）；作者主页「作品」页新增「搜索 TA 的作品」关键词搜索与翻页（#1834）；「设置 › 各模式专属 › 抖音 › 双击视频画面」新增「加入本地收藏夹」选项（感谢 @ruthanngelhar-art，#1823、#1824）。\n- **YouTube 与 B 站体验全面补齐** YouTube 首页右上角补回「刷新」按钮，设置新增「隐藏 Shorts」「隐藏首页直播」与「剧场模式同时展开评论区」，剧场模式下点左上角回退一步直退视频，播放页顶栏新增一键退出 `X` 按钮（#1843）。B 站收藏夹改为仅按服务端抹空标题判断失效，彻底修复含额外标志位的「仅自己可见」私密视频仍被误判已失效（#1794）；同时含多 P 与合集的视频将分 P 列表固定在合集上方并支持折叠自由选 P（#1840）；全部线路超时后小窗不再卡在「正在解析 B 站播放流…」并补齐中文超时提示与代理诊断日志（#1831）。\n- **红果短剧、番茄小说与 MyLive 修复** 红果短剧双端详情页改接完整演职员列表并按演员账号查看全部作品（#1817），「我的追剧」与「最近观看」每部剧末尾补齐首次上线时间并持久缓存（#1833），取消本地 200 条与云端 2000 条观看记录上限（#1841）；番茄小说书城分类筛选新增「全部」题材并支持筛选翻页（#1818）；修复 MyLive 多标签页共享直播调度实例导致抖音直播发送弹幕报 `context canceled`（#1835）。\n- **插件生态与 Windows 缓存维护** 懂片帝插件（`0.1.8`）遇 CDN 地区 403 自动顺延回退至直连并给出清晰地区节点提示（#1847）；WebDAV 插件（`0.1.1`）目录支持图片浏览、同名海报与 Alist/OpenList 缩略图，宿主新增 `imageHeaders` 钩子仅向自配源站安全透传鉴权头（#1846）；插件选集支持 `locked` / `note` 未更新集置灰与连播/下载跳过（#1830）；Windows 启动前自动清理超过 200 MB 的 `EBWebView` 纯缓存（严格保留登录态），并在「设置 › 下载与媒体库」新增占用统计与手动下次启动清理（#1838）；Windows 分轨日志补记暂停前真实音画差值便于排查（#1829）。\n\n---\nmacOS 需要 13 Ventura 及以上（Apple Silicon 选 `arm64.dmg`，Intel 选 `amd64.dmg`；macOS 12 Monterey 及更早版本暂不支持）。\nmacOS 13 Ventura or later is required (Apple Silicon: `arm64.dmg`, Intel: `amd64.dmg`; macOS 12 Monterey and earlier are not supported yet).\n\n国内非 CF 备用直连镜像（无代理时可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/latest/download/`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 亦支持一键切换线路）\n\n喜欢 MyDouyin 的",
+      "ipas": []
+    },
+    {
       "tag": "v0.3.44",
       "name": "MyDouyin v0.3.44",
       "pre": false,
@@ -69250,16 +69260,6 @@
       "date": "2026-12-03",
       "published_at": "2026-12-03T08:52:22Z",
       "body": "- 修复红果刷剧全屏时换下一部会退出全屏（感谢 @CQ509，#62）：每换一部剧都会新建播放器，以前关掉旧播放器时顺手把全屏和网页全屏也退了。现在换剧不动全屏，只有返回、离开播放器时才退出。顺带修了窗口全屏时从列表点开一部剧也会被退出全屏。\n- 红果刷剧可以只刷漫剧或真人剧（感谢 @CQ509，#62）：刷剧画面顶上多了「全部 / 真人剧 / 漫剧」开关，选好后马上换成对应的一部，之后也只刷这一类，下次打开还记得。\n- 红果刷剧的选集面板不再每部都自动弹出（感谢 @CQ509，#62）：一开始不打开；点「选集」打开后，换下一部还保持打开，关掉就一直关着。\n- 红果刷剧可以选滚动和 ↑↓ 是换一部还是换一集（感谢 @CQ509 的室友，#62）：顶上「换一部 / 换一集」开关选「换一集」后，滚轮和 ↑↓ 在这部剧的集里切换，最后一集再往下换到下一部，第一集再往上回到上一部，选择会记住。\n- 抖音「我的 → 观看历史」加搜索框（感谢 @1145140079，#61）：输入标题或作者里的字按回车，就在整个观看历史里找看过的视频；多个词用空格隔开，会找同时包含这些词的；边找边显示，底部显示已找过多少条。点开搜到的视频后上下切换只在结果里走，返回后观看历史还停在原来的位置。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.2.70",
-      "name": "MyDouyin v0.2.70",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-03",
-      "published_at": "2026-12-03T08:22:44Z",
-      "body": "- 修复红果短剧在部分 Windows 电脑上装好 HEVC 扩展仍报「这集还是解不了」（感谢 @LZzZzZ0818，#52）：红果的 HEVC 把 Level 写成 6.2（8K 才用的级别），实际只有 1080p，有的显卡解码器（已知 AMD）会按这个级别拒绝。现在画面不超过 1080p 级、声明又高于 5.1 时，交给系统前改报 5.1；红果、DASH、TS/FLV 直播转 fMP4、MKV 都一样处理。MSI 实测改动只碰这 3 个字节，画面照常。如果还是解不了，提示里会带上系统给的错误码，方便连同显卡型号一起反馈。\n- 倍速菜单新增 1.75x、2.5x、3x（感谢 @artxia，#50）：抖音、TikTok、B 站、红果、YouTube 的播放器都能用。YouTube 倍速按钮和菜单不再把 1.25x、1.75x 显示成 1.2x、1.8x。\n- TikTok 评论可以翻译（感谢 @qiuzpx，#51）：评论下点「翻译」就地换成中文译文，再点「原文」换回来。\n- TikTok 作者主页和「TA的作品」被 TikTok 拦下时说明原因（感谢 @qiuzpx，#60 #51）：TikTok 标记某台设备后，作者作品接口只回空白，连 TikTok 自己的网页版也列不出作品，推荐和评论照常。以前这里显示一串英文报错，现在说明是 TikTok 那边的限制，请稍后再试。\n- 修复抖音分享时一直提示「找不到」要分享的人（感谢 @1145140079，#53）：分享列表改用抖音分享面板自己的那份名单，列出来的人都能真正分享过去；对方改过昵称、面板里还是旧名字时按头像认人，名单靠后的人会自动滚动去找。\n- 修复红果分类选过一项后退不回去（感谢 @CQ509，#55）：每一行分类最前面加了「全部主题 / 全部设定 / 全部背景…」，点一下就取消这一行的筛选。\n- 修复 Windows 深色模式下右上角的最小化、还原、关闭按钮看不见（感谢 @Esehop，#57；感谢 @INIAN914，#59）：启动时 App 的深浅色没来得及告诉窗口，按钮按系统的浅色画成黑色，落在黑底上就看不见了，要手动切一次主题才恢复。现在窗口一建好就同步，按钮颜色跟着 App 走。\n- 下载跟着系统「下载」文件夹走，下载时显示进度（感谢 @Esehop，#57）：Windows 上把「下载」文件夹挪到别的盘以后，文件会存到挪过去的位置，不再落在 C 盘。下载视频时底部显示「下载中 37%（共 33.1 MB）」，下完原地变成「已存到 下载/…」。\n- 抖音实况图只播一遍，播完回到清晰原图（感谢 @INIAN914，#59）：抖音网页只给一档 720p 的实况视频，取景也和原图不同。以前视频一直循环，大约 1.5 秒就跳回开头一下，画面也一直比原图软；现在播完一遍就停下、换回原图，暂停时一起停。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
       "ipas": []
     }
   ],
