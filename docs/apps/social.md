@@ -51,7 +51,7 @@
 
 `dev.infinityf4p.tiebapure` · [infinityf4p/TiebaPure-iOS](https://github.com/infinityf4p/TiebaPure-iOS)
 
-- 默认 `1.5.0`（构建 `60`） · iOS 16.4+ · [发行记录](https://github.com/infinityf4p/TiebaPure-iOS/releases/tag/v1.5.0)
+- 默认 `1.5.1`（构建 `65`） · iOS 16.4+ · [发行记录](https://github.com/infinityf4p/TiebaPure-iOS/releases/tag/v1.5.1)
 - 兼容 `1.0.2`（构建 `6`） · iOS 16.0+ · [发行记录](https://github.com/infinityf4p/TiebaPure-iOS/releases/tag/v1.0.2)
 
 [回到本分类](#应用)
