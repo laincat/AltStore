@@ -162,7 +162,7 @@
 
 `app.vesper` · [DjangoCustard225/Vesper](https://github.com/DjangoCustard225/Vesper)
 
-- 默认 `0.7`（构建 `83`） · iOS 27.0+ · [发行记录](https://github.com/DjangoCustard225/Vesper/releases/tag/v0.7)
+- 默认 `0.8`（构建 `116`） · iOS 27.0+ · [发行记录](https://github.com/DjangoCustard225/Vesper/releases/tag/v0.8)
 
 [回到本分类](#应用)
 
