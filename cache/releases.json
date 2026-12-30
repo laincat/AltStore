@@ -34700,6 +34700,26 @@
   ],
   "akinal5765-byte/Silverphase": [
     {
+      "tag": "v1.5.3",
+      "name": "Silverphase 1.5.3 — iOS",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-30",
+      "published_at": "2026-12-30T05:46:06Z",
+      "body": "## English\n\nSilverphase **1.5.3 (build 32)** for iPhone and iPad, iOS/iPadOS 18 or later. This GitHub tag identifies the corresponding source version, not an installer.\n\n- Improved camera auto-save and memory management for more reliable capture.\n- Improved camera recovery when returning to the app and recovery of interrupted saves.\n\n[App Store](https://apps.apple.com/app/id6829987567) · [Distribution record](https://github.com/akinal5765-byte/Silverphase/blob/v1.5.3/ios/APP-STORE.md#ios-153-build-32)\n\n---\n\n## 简体中文\n\nSilverphase **1.5.3（构建 32）**，适用于 iOS／iPadOS 18 或更高版本。此 GitHub 标签对应源码版本，不提供安装包。\n\n- 优化相机自动保存与内存调度，提高拍摄稳定性。\n- 改善切回前台时的相机恢复，并优化中断保存的恢复。\n\n[App Store](https://apps.apple.com/cn/app/id6829987567) · [分发记录](https://github.com/akinal5765-byte/Silverphase/blob/v1.5.3/ios/APP-STORE.zh-CN.md#ios-153-build-32)\n",
+      "ipas": []
+    },
+    {
+      "tag": "macos-v1.5.1",
+      "name": "Silverphase 1.5.1 — macOS",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-30",
+      "published_at": "2026-12-30T05:46:01Z",
+      "body": "## English\n\nSilverphase **1.5.1 (build 12)** for Apple silicon, macOS 15 or later.\n\n- Added 23 Negs film stocks in the Experimental category: 16 negatives and 7 reversal films, each with cover artwork and a Negs source badge. These are separate from the existing 29 Fotufilm profiles. See [profile sources and scope](https://github.com/akinal5765-byte/Silverphase/blob/macos-v1.5.1/engine/resources_product/NEGS-PROFILES-NOTICE.md).\n- Improved compatibility when choosing the RAW decoder on earlier macOS versions.\n\nDownload `Silverphase-1.5.1-macOS-arm64.dmg`, then check `SHA256SUMS.txt`. The binary is ad-hoc signed (no Developer ID or notarization). See the [installation guide](https://github.com/akinal5765-byte/Silverphase/blob/macos-v1.5.1/docs/BINARY-RELEASES.md).\n\n---\n\n## 简体中文\n\nSilverphase **1.5.1（构建 12）**，适用于 Apple 芯片 Mac，macOS 15 或更高版本。\n\n- 实验分类新增 23 款 Negs 胶片：16 款负片与 7 款反转片，均带封面及 Negs 来源角标，与已有的 29 款 Fotufilm 胶片区分。[配置来源与范围](https://github.com/akinal5765-byte/Silverphase/blob/macos-v1.5.1/engine/resources_product/NEGS-PROFILES-NOTICE.md)。\n- 改善较早 macOS 版本上的 RAW 解码器选择兼容性。\n\n下载 `Silverphase-1.5.1-macOS-arm64.dmg`，按 `SHA256SUMS.txt` 核对校验和。安装包为 ad-hoc 签名，未使用 Developer ID，未经 Apple 公证。见[安装指南](https://github.com/akinal5765-byte/Silverphase/blob/macos-v1.5.1/docs/BINARY-RELEASES.zh-CN.md)。\n",
+      "ipas": []
+    },
+    {
       "tag": "v1.5.1",
       "name": "Silverphase 1.5.1 — iOS",
       "pre": true,
