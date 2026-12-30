@@ -44632,6 +44632,27 @@
   ],
   "Darklessing/ReelFlow": [
     {
+      "tag": "v5.2.6+261230",
+      "name": "",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-30",
+      "published_at": "2026-12-30T12:28:49Z",
+      "body": "",
+      "ipas": [
+        {
+          "name": "ReelFlow-v5.2.6+261230-ios-unsigned.ipa",
+          "size": 80306488,
+          "url": "https://github.com/Darklessing/ReelFlow/releases/download/v5.2.6%2B261230/ReelFlow-v5.2.6%2B261230-ios-unsigned.ipa",
+          "id": 971562454,
+          "created_at": "2026-12-30T12:28:29Z",
+          "updated_at": "2026-12-30T12:28:42Z",
+          "digest": "sha256:2c26ecdba88458a850646f963de61ba12f2c177a3cad4a80b75543fa3c2151b8",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v5.2.5+261225",
       "name": "",
       "pre": false,
@@ -70308,6 +70329,16 @@
     }
   ],
   "soci-art/3uFPSync-iOS": [
+    {
+      "tag": "v1.1.0-build7",
+      "name": "3uFPSync-iOS v1.1.0 (build 7)",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-30",
+      "published_at": "2026-12-30T12:30:32Z",
+      "body": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.1.0-build7.en.md)\n\n> [!WARNING]\n> **此版本为针对 iOS 15/16 系统的修复版本，iOS 17 及以上系统可以忽略。**\n> 遇到问题请提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.1.0 (build 7)\n\n## 修复内容\n\n- 修复 iOS 15/16 授权时提示「无法取得 SecIdentity」导致授权失败的问题（issue #18）\n- iOS 15/16 安装阶段增加超时，不再无限等待\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径（内置回环或 LocalDevVPN，`10.7.0.1:62078` 可达）\n- iOS 17/18/26/27：RSD / RemotePairing；免 VPN 直连需 iOS 26.4+\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限（packet-tunnel-provider 与 allow-vpn）；无权限时请用 LocalDevVPN 或其它外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- iOS 15/16 的 classic 首次授权、TLS ATC 仍在真机验证中\n\n## 校验\n\nSHA-256（`3uFPSync-iOS-1.1.0-build7-unsigned.ipa`，build 7）：\n`cc6d747f14c9c632e9925f069a4f8a4acbd5b6de764c8b888732ab0b3d4f6b71`\n",
+      "ipas": []
+    },
     {
       "tag": "v1.1.0-build6",
       "name": "3uFPSync-iOS v1.1.0 (build 6)",
