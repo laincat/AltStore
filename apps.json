@@ -328,20 +328,20 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.3.4",
-              "date": "2026-12-10",
-              "publishedAt": "2026-12-10T13:00:00-04:00",
-              "releasePublishedAt": "2026-12-10T13:00:00-04:00",
+              "version": "2.3.5",
+              "date": "2026-12-30",
+              "publishedAt": "2026-12-30T12:00:00-06:00",
+              "releasePublishedAt": "2026-12-30T12:00:00-06:00",
               "prerelease": false,
-              "buildVersion": "76",
-              "buildNumber": "76",
-              "localizedDescription": "• Fixed installing apps with Remote AltServer when installed via AltStore PAL (thanks @pamplemouche!)\n• Fixed repeated 2FA prompts when using Remote AltServer (thanks @sshane & @ehfreema!)\n• Fixed 2FA failing for Apple IDs with Advanced Data Protection enabled (thanks @Daan-25!)\n• Fixed additional 503 errors when sideloading and refreshing apps with AltServer\n• Fixed \"A Mac with macOS version 10.13 or later is required\" error when signing in",
-              "downloadURL": "https://cdn.altstore.io/file/altstore/apps/altstore/2_3_4.ipa",
-              "size": 40617151,
+              "buildVersion": "80",
+              "buildNumber": "80",
+              "localizedDescription": "• Fixed “account information was entered incorrectly” (-20970) error\n• Fixed “possible environment mismatch” (-29004) error\n\n⚠️ You may need to manually install this update by re-installing AltStore with AltServer. You do NOT need to delete AltStore first.",
+              "downloadURL": "https://cdn.altstore.io/file/altstore/apps/altstore/2_3_5.ipa",
+              "size": 40617650,
               "minOSVersion": "17.4",
-              "releaseTag": "v2.3.4",
+              "releaseTag": "v2.3.5",
               "source": "https://apps.altstore.io/",
-              "assetDigest": "sha256:7ca9d0a62155dea2d5c34a6713483a70c50438a6406a05cff1981146c11151ac"
+              "assetDigest": "sha256:848fa936b2042ec8fc4eeef3f830fcbb6a2301b75f4edd4ffff9638939a4c020"
             },
             {
               "version": "2.2.2",
@@ -364,20 +364,20 @@
       ],
       "versions": [
         {
-          "version": "2.3.4",
-          "date": "2026-12-10",
-          "publishedAt": "2026-12-10T13:00:00-04:00",
-          "releasePublishedAt": "2026-12-10T13:00:00-04:00",
+          "version": "2.3.5",
+          "date": "2026-12-30",
+          "publishedAt": "2026-12-30T12:00:00-06:00",
+          "releasePublishedAt": "2026-12-30T12:00:00-06:00",
           "prerelease": false,
-          "buildVersion": "76",
-          "buildNumber": "76",
-          "localizedDescription": "• Fixed installing apps with Remote AltServer when installed via AltStore PAL (thanks @pamplemouche!)\n• Fixed repeated 2FA prompts when using Remote AltServer (thanks @sshane & @ehfreema!)\n• Fixed 2FA failing for Apple IDs with Advanced Data Protection enabled (thanks @Daan-25!)\n• Fixed additional 503 errors when sideloading and refreshing apps with AltServer\n• Fixed \"A Mac with macOS version 10.13 or later is required\" error when signing in",
-          "downloadURL": "https://cdn.altstore.io/file/altstore/apps/altstore/2_3_4.ipa",
-          "size": 40617151,
+          "buildVersion": "80",
+          "buildNumber": "80",
+          "localizedDescription": "• Fixed “account information was entered incorrectly” (-20970) error\n• Fixed “possible environment mismatch” (-29004) error\n\n⚠️ You may need to manually install this update by re-installing AltStore with AltServer. You do NOT need to delete AltStore first.",
+          "downloadURL": "https://cdn.altstore.io/file/altstore/apps/altstore/2_3_5.ipa",
+          "size": 40617650,
           "minOSVersion": "17.4",
-          "releaseTag": "v2.3.4",
+          "releaseTag": "v2.3.5",
           "source": "https://apps.altstore.io/",
-          "assetDigest": "sha256:7ca9d0a62155dea2d5c34a6713483a70c50438a6406a05cff1981146c11151ac"
+          "assetDigest": "sha256:848fa936b2042ec8fc4eeef3f830fcbb6a2301b75f4edd4ffff9638939a4c020"
         },
         {
           "version": "2.2.2",
@@ -396,11 +396,11 @@
           "assetDigest": "sha256:afa85752546e3f775aacb7dc747bb1d45764634cbb607f44e50570ee536ab6e7"
         }
       ],
-      "version": "2.3.4",
-      "versionDate": "2026-12-10",
-      "versionDescription": "• Fixed installing apps with Remote AltServer when installed via AltStore PAL (thanks @pamplemouche!)\n• Fixed repeated 2FA prompts when using Remote AltServer (thanks @sshane & @ehfreema!)\n• Fixed 2FA failing for Apple IDs with Advanced Data Protection enabled (thanks @Daan-25!)\n• Fixed additional 503 errors when sideloading and refreshing apps with AltServer\n• Fixed \"A Mac with macOS version 10.13 or later is required\" error when signing in",
-      "downloadURL": "https://cdn.altstore.io/file/altstore/apps/altstore/2_3_4.ipa",
-      "size": 40617151,
+      "version": "2.3.5",
+      "versionDate": "2026-12-30",
+      "versionDescription": "• Fixed “account information was entered incorrectly” (-20970) error\n• Fixed “possible environment mismatch” (-29004) error\n\n⚠️ You may need to manually install this update by re-installing AltStore with AltServer. You do NOT need to delete AltStore first.",
+      "downloadURL": "https://cdn.altstore.io/file/altstore/apps/altstore/2_3_5.ipa",
+      "size": 40617650,
       "minOSVersion": "17.4",
       "installNotes": "官方上游（altstoreio/AltStore），Bundle ID com.rileytestut.AltStore 属实，与已安装的官方 AltStore 同 ID。上游说明它是普通沙盒 App，不需特殊 entitlements。若设备上已装官方 AltStore，本条目会覆盖同一 ID。",
       "installNotesSource": "https://github.com/altstoreio/AltStore#minimum-project-requirements"

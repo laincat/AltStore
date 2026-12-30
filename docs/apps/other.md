@@ -32,7 +32,7 @@
 
 `com.rileytestut.AltStore` · [AltStore 官方源](https://apps.altstore.io/)
 
-- 默认 `2.3.4`（构建 `76`） · iOS 17.4+ · [发行记录](https://apps.altstore.io/)
+- 默认 `2.3.5`（构建 `80`） · iOS 17.4+ · [发行记录](https://apps.altstore.io/)
 - 兼容 `2.2.2`（构建 `54`） · iOS 14.0+ · [发行记录](https://apps.altstore.io/)
 
 [回到本分类](#应用)
