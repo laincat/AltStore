@@ -43,6 +43,16 @@
       ]
     },
     {
+      "tag": "tv-v3.10.3",
+      "name": "HGhubX TV tv-v3.10.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-30",
+      "published_at": "2026-12-30T10:48:19Z",
+      "body": "# HGhubX TV tv-v3.10.3\n\n本次更新面向 Android TV 独立版，重点加速视频源切换、冷启动与切源后的底层静默预热以及自动选线响应，并让 TV 切源弹窗首帧直出已加载源列表（标准版同步发布 `v3.10.4`）。\n\n## 新增与优化\n1. **TV 切源弹窗首帧直出与全链路切源加速（#806）**：在遥控器打开「切换视频源」弹窗时直接读取已加载的源列表快照，避免重复拉取与加载闪烁；图标状态改为按源精确订阅并按需读取缓存，底层源状态与线路配置常驻内存，冷启动与切源后静默预热当前视频源运行时（不发起额外网络请求）。\n2. **智能自动选线降噪与并发切源保护（#806）**：纯 HTTP 视频源切换跳过多余的内置浏览器清理，健康主线路下延迟探测镜像源减少无效开销；连续快速切源自动合并防抖选线请求，并在写入线路前复核当前活动源，防止旧源结果跨源写回。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.10.3_arm64.apk`、`HGhubX-TV_3.10.3_arm.apk`、`HGhubX-TV_3.10.3_x86_64.apk`（`com.hghubx.tv`，`versionCode=3010003`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.10.2` 及更早版本直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录与启动 PIN。\n\n## 验证\n- PR #806 合并前已通过 [TV CI #52728670659](https://github.com/zxsos/HGhubX/actions/runs/52728670659)（含 TV 构建、遥控器验收与 TV 专项回归）与 [CI #52728670550](https://github.com/zxsos/HGhubX/actions/runs/52728670550)。\n- 发布前已完成本地版本字段同步、文档链接、壳净度与体积预算核验；i18n 词典及三 ABI TV 正式安装包由 `tv-v3.10.3` TV Release workflow 构建签名发布。\n",
+      "ipas": []
+    },
+    {
       "tag": "tv-v3.10.2",
       "name": "HGhubX TV tv-v3.10.2",
       "pre": false,
@@ -453,16 +463,6 @@
       "date": "2026-12-08",
       "published_at": "2026-12-08T10:15:48Z",
       "body": "# HGhubX TV tv-v3.6.4\n\n本版面向 Android TV 独立版，重点优化视频起播流畅度并消除起播二次转圈与续播重拉首片，修复自定义路由器非 RFC1918 内网段的局域网互联识别，并同步扩充视频源插件加密、并发请求与媒体解包通用能力。\n\n## 新增与优化\n1. **视频源插件 `host.crypto` 扩充与并发 `host.fetchAsync`（#592）**：扩展 AES-128/192/256（CBC/ECB/CTR/GCM）、MD5/SHA-1/SHA-384/SHA-512 及 HMAC、PBKDF2/HKDF、有界 gzip/zlib/raw deflate 编解码与二进制安全工具，并新增单调用最多 8 路并发的 `host.fetchAsync`。\n2. **媒体层封面解密、伪装分片解包与内联 HLS 支持（#593）**：封面解密 `imageDecrypt` 扩展支持 AES-128/256 CBC/ECB、`xor`、去头与魔数扫描及受控 `/img` 防盗链头；`hlsUnwrap` 支持固定去头与 MPEG-TS `0x47` 同步扫描；支持安全 `Origin` 头与纯内存内联 HLS 清单及密钥，保持旧版插件签名完全兼容。\n3. **底层网络依赖统一至 `reqwest 0.13`（#590）**：移除双版本冗余依赖，保持预配置 `rustls(ring)` + `webpki-roots` 证书校验，规避 Android 平台校验器初始化风险。\n\n## 修复\n1. **播放起播二次转圈、续播/跳过片头中断首片与多码率预热脱靶（#594）**：此前起播与 TV 续播恢复提前清除加载态并二次触发 `hls.startLoad` 中断首片重拉，多码率切集错过预热档位 -> 保持 `onPlay`/`onPlaying` 语义分离、保护在途首片不被重复中断、修复视口分辨率首帧封顶与会话带宽延续，并补全 Rust `PL_CACHE` 命中与单子表主清单预热。\n2. **非 RFC1918 自定义路由器内网段被「局域网互联」丢弃（#588）**：此前仅放行 RFC1918 三段导致 `192.0.0.0/24` 等家庭路由器内网段无法识别 -> 改按网卡拓扑、网关与真实子网掩码动态识别并按活跃直连子网校验对端，继续拦截无关公网地址。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.6.4_arm64.apk`、`HGhubX-TV_3.6.4_arm.apk`、`HGhubX-TV_3.6.4_x86_64.apk`（`com.hghubx.tv`，`versionCode=3006004`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.6.3`/`tv-v3.6.2`/`tv-v3.6.1`/`tv-v3.6.0`/`tv-v3.5.x` 直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- `main` 合入后全量推送检查：[TV CI #48035365665](https://github.com/zxsos/HGhubX/actions/runs/48035365665) 与 [标准版 CI #48035365692](https://github.com/zxsos/HGhubX/actions/runs/48035365692) 全部通过。\n- 各单目标 PR TV CI 记录：[PR #594 TV CI #48034774248](https://github.com/zxsos/HGhubX/actions/runs/48034774248)、[PR #593 TV CI #48033835222](https://github.com/zxsos/HGhubX/actions/runs/48033835222)、[PR #592 TV CI #48033060821](https://github.com/zxsos/HGhubX/actions/runs/48033060821)、[PR #590 TV CI #48025607467](https://github.com/zxsos/HGhubX/actions/runs/48025607467)、[PR #588 TV CI #48021073015](https://github.com/zxsos/HGhubX/actions/runs/48021073015)。\n",
-      "ipas": []
-    },
-    {
-      "tag": "tv-v3.6.3",
-      "name": "HGhubX TV tv-v3.6.3",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-08",
-      "published_at": "2026-12-08T03:57:18Z",
-      "body": "# HGhubX TV tv-v3.6.3\n\n本版面向 Android TV 独立版，重点修复「局域网互联 / 扫码互传」在 Android 11+ 电视盒子与非典型路由器网段下无法识别本机局域网 IP 的问题，同步收紧播放诊断读取与亚秒级近片尾防误连播保护，并补充脱敏诊断摘要。\n\n## 新增与优化\n1. **脱敏局域网检测诊断摘要（#584）**：开启诊断日志后记录不含 IP、MAC 或 Wi-Fi 名称的 `lan.detect` 过滤计数摘要，便于定位复杂家庭网络下的设备发现异常。\n\n## 修复\n1. **Android TV 无法枚举本机 Wi-Fi / 以太网局域网 IP（#584）**：此前在 Android 11+ 电视与盒子上受 SELinux 限制导致底层网卡枚举为空 -> 接入 Android 官方 `ConnectivityManager` 桥接，从 `LinkProperties` 提取 `Wi-Fi`/`以太网` 私网 IPv4 并跳过 `VPN`/`蜂窝`，经 Rust 侧严格复验 RFC1918 边界后供局域网发现与互传使用。\n2. **非典型路由器网段（如 `192.168.8.0/24`）与虚拟网卡共存兜底失败（#584）**：此前路由兜底仅探测少量固定网关且易受已排除网卡干扰 -> 结合 `/proc/net/route` 与常用网关列表，未命中同网段时执行零发包全私网段路由表扫描，并按物理/软虚拟/硬排除分级筛选。\n3. **播放器元数据就绪前读取 `seekable` 与亚秒级伪时长误连播（#583）**：共享播放器与诊断快照改为仅在 `readyState >= 1` 后读取 `seekable`，并将近片尾兜底自动切集门槛收紧至 `duration > 1s`，避免首帧误触发连续跳集。\n\n## 安装与兼容提示\n- Android TV 按 ABI 分包提供 `HGhubX-TV_3.6.3_arm64.apk`、`HGhubX-TV_3.6.3_arm.apk`、`HGhubX-TV_3.6.3_x86_64.apk`（`com.hghubx.tv`，`versionCode=3006003`）。\n- 沿用与既有 `com.hghubx.tv` 相同的签名证书与单调递增 `versionCode`，支持从 `tv-v3.6.2`/`tv-v3.6.1`/`tv-v3.6.0`/`tv-v3.5.x` 直接覆盖升级，保留已导入视频源、本机片库、本机收藏、观看记录、语言包与启动 PIN。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- [PR #584 TV CI #47978233148](https://github.com/zxsos/HGhubX/actions/runs/47978233148)、[标准版 CI #47978233277](https://github.com/zxsos/HGhubX/actions/runs/47978233277) 与 [七平台原生编译预览 #47978248391](https://github.com/zxsos/HGhubX/actions/runs/47978248391)（含 Android TV `aarch64`/`armv7`/`x86_64` 三 ABI 实编与签名）全部通过。\n- [PR #583 TV CI #47975910248](https://github.com/zxsos/HGhubX/actions/runs/47975910248) 与 [PR #582 TV CI #47981051145](https://github.com/zxsos/HGhubX/actions/runs/47981051145) 全部通过。\n",
       "ipas": []
     }
   ],
@@ -70297,6 +70297,27 @@
     }
   ],
   "soci-art/3uFPSync-iOS": [
+    {
+      "tag": "v1.1.0-build6",
+      "name": "3uFPSync-iOS v1.1.0 (build 6)",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-30",
+      "published_at": "2026-12-30T10:59:28Z",
+      "body": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.1.0-build6.en.md)\n\n> [!WARNING]\n> **此版本为针对 iOS 15/16 系统的修复版本，iOS 17 及以上系统可以忽略。**\n> 遇到问题请提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.1.0 (build 6)\n\n## 修复内容\n\n- 修复 iOS 15/16 授权时授权服务返回空数据、提示「响应包被截断」导致授权失败的问题（issue #18）\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径（内置回环或 LocalDevVPN，`10.7.0.1:62078` 可达）\n- iOS 17/18/26/27：RSD / RemotePairing；免 VPN 直连需 iOS 26.4+\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限（packet-tunnel-provider 与 allow-vpn）；无权限时请用 LocalDevVPN 或其它外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- iOS 15/16 的 classic 首次授权、TLS ATC 仍在真机验证中\n\n## 校验\n\nSHA-256（`3uFPSync-iOS-1.1.0-build6-unsigned.ipa`，build 6）：\n`5322b618906df84488a5a054a22b6883225a1ef64935129fe74069cf4572f469`\n",
+      "ipas": [
+        {
+          "name": "3uFPSync-iOS-1.1.0-build6-unsigned.ipa",
+          "size": 9891722,
+          "url": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.1.0-build6/3uFPSync-iOS-1.1.0-build6-unsigned.ipa",
+          "id": 971141047,
+          "created_at": "2026-12-30T10:59:29Z",
+          "updated_at": "2026-12-30T10:59:48Z",
+          "digest": "sha256:5322b618906df84488a5a054a22b6883225a1ef64935129fe74069cf4572f469",
+          "state": "uploaded"
+        }
+      ]
+    },
     {
       "tag": "v1.1.0-build5",
       "name": "3uFPSync-iOS v1.1.0 (build 5)",
