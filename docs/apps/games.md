@@ -93,7 +93,7 @@
 `com.kuschqin.madeira.steamui` · [kuscholar/iDeck](https://github.com/kuscholar/iDeck)
 
 - 默认 `0.1.3`（构建 `793`） · iOS 26.0+ · 预发布 · [发行记录](https://github.com/kuscholar/iDeck/releases/tag/v0.1.3-alpha.8)
-- 最近匹配的预发布资产标签 `v0.1.3-alpha.8`
+- 最近匹配的预发布资产标签 `v0.2.0-beta.1`
 
 [回到本分类](#应用)
 

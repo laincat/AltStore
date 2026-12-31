@@ -19741,6 +19741,27 @@
   ],
   "kuscholar/iDeck": [
     {
+      "tag": "v0.2.0-beta.1",
+      "name": "iDeck v0.2.0-beta.1 — Build 810",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-31",
+      "published_at": "2026-12-31T06:01:52Z",
+      "body": "**[Download the Build 810 IPA](https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build810.ipa)** · [Checksums](https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/SHA256SUMS) · [Source guide](https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/SOURCE-ACCESS.md) · [Credits](https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/CREDITS.md)\n\nBeta 1 brings the native Steam backend to iDeck. The familiar Setup screen guides you through installing Steam, connecting LocalDevVPN, pairing the phone and enabling JIT.\n\n- The in-game controller uses iDeck’s 18-control layout, with four optional rear buttons.\n- Steam uses the active window size to reduce letterboxing on wider displays.\n- The Windows compatibility files are included. The installer downloads Steam from Valve and can resume interrupted downloads.\n\n## Before you install\n\nKeep your Alpha 8 installation and back up your saves. **Logins and saves do not transfer automatically.** If you have a free signing slot, use a separate app identity to keep both versions installed.\n\nThe IPA SHA-256 is `8bf532976711096fd1e30de62954c68ef866ac1cd575d276799cc17291e3f22e`.\n\n## Installation\n\nUse an iPhone running iOS 27 or later. Sign the app and its Unlock extension together with a compatible signing tool. Keep the Increased Memory Limit entitlement enabled.\n\nIn Setup, choose **Install Steam**. Connect LocalDevVPN, tap **Pair in iDeck** and allow local network access. Open **Settings → Privacy & Security → Developer Mode** and choose **Pair with DroidDeck**. The name comes from the pairing helper. If it does not appear after you first allow local network access, return to iDeck and tap **Pair in iDeck** again. Return to iDeck to enable JIT and launch Steam Big Picture.\n\nBuild 810 received a positive hands-on report after an in-place upgrade. A clean install and five consecutive game sessions have not been verified for this build.\n\n## Credits and licenses\n\nThanks t",
+      "ipas": [
+        {
+          "name": "iDeck-0.2.0-build810.ipa",
+          "size": 61517171,
+          "url": "https://github.com/kuscholar/iDeck/releases/download/v0.2.0-beta.1/iDeck-0.2.0-build810.ipa",
+          "id": 976284822,
+          "created_at": "2026-12-31T06:01:10Z",
+          "updated_at": "2026-12-31T06:01:16Z",
+          "digest": "sha256:8bf532976711096fd1e30de62954c68ef866ac1cd575d276799cc17291e3f22e",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.1.3-alpha.8",
       "name": "iDeck v0.1.3-alpha.8 — Build 793",
       "pre": true,
