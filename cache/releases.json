@@ -43842,6 +43842,27 @@
   ],
   "kbykb/CupO-X": [
     {
+      "tag": "v1.0.40",
+      "name": "CupO-X v1.0.40",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-31",
+      "published_at": "2026-12-31T02:35:57Z",
+      "body": "## 本版更新（v1.0.40+41）\n\n- **网盘合集按季过滤**：展开夸克 / UC / 百度 / 115 分享合集后，自动识别详情页标题与目录/文件中的单季标记（如 `第五季`、`S05`、`Season 5`），过滤混入的其他季度并保留无季标兜底。\n- **多清晰度按画质分组**：同一集存在多版本时自动拆分为独立画质线路（`4K 2160P` / `1080P` / `720P` / `480P` / `MP4` / `MKV` / `原画`），单版本分享保持原样。\n- **边界与续播加固**：\n  - 优先按文件名解析集号，跳过父目录区间名（如 `S05E01-E08`、`EP01-24`、`全24集`）并避免 `WALL-E.2008` 等连字符片名误提集号；\n  - 区分综艺上下期/加更/衍生分部，保留同画质档内多音轨（国/粤语等）与 DV/HDR/SDR 多版本，重复来源去重优先保留带外挂字幕版本；\n  - 多线路续播定位优先锁定原 `routeIndex`，仅在原线路不匹配时跨线路回退。\n\n感谢 @pydsl43 贡献社区 PR #13！\n\n**Full Changelog**: https://github.com/kbykb/CupO-X/compare/v1.0.39...v1.0.40\n",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.40-ios-unsigned.ipa",
+          "size": 17160326,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.40/CupO-X-v1.0.40-ios-unsigned.ipa",
+          "id": 975482784,
+          "created_at": "2026-12-31T02:35:40Z",
+          "updated_at": "2026-12-31T02:35:42Z",
+          "digest": "sha256:cb9ee98d24f19cb758e2b345a7eb007da1fe0ceb548552a0ede7707bb8d1aa2f",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.0.39",
       "name": "CupO-X v1.0.39",
       "pre": false,

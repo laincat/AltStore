@@ -31,7 +31,7 @@
 
 `com.cupo.x` · [kbykb/CupO-X](https://github.com/kbykb/CupO-X)
 
-- 默认 `1.0.39`（构建 `40`） · iOS 15.0+ · [发行记录](https://github.com/kbykb/CupO-X/releases/tag/v1.0.39)
+- 默认 `1.0.40`（构建 `41`） · iOS 15.0+ · [发行记录](https://github.com/kbykb/CupO-X/releases/tag/v1.0.40)
 
 [回到本分类](#应用)
 
