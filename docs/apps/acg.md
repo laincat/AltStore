@@ -2,11 +2,11 @@
 
 [应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
 
-动画、漫画、轻小说、插画与电子阅读应用，共 24 项。
+动画、漫画、轻小说、插画与电子阅读应用，共 25 项。
 
 ## 应用
 
-[Aidoku](#app-app.aidoku.aidoku) · [AniBaka](#app-ani.baka) · [AniBee](#app-com.toji.anibee) · [AniCh](#app-app.anich) · [AnimeFlow](#app-com.ligg.animeflow) · [Animeko](#app-org.animeko.animeko) · [Breeze](#app-com.zephyr.breeze) · [EhPanda](#app-app.ehpanda) · [HentaiPark](#app-com.hentaipark.hentaipark) · [Kazumi](#app-com.example.kazumi) · [Kazumi-Swift](#app-com.linkpass.kazumi) · [LightNovelShelf](#app-app.lightnovel.shelf) · [Nekularity](#app-com.laincat.nekularity) · [One](#app-com.ios151.one) · [Paperback](#app-dev.faizandurrani.moe.paperback.app) · [PicaComic](#app-com.github.pacalini.picacomic) · [PicaX](#app-moye.picax) · [PixAP](#app-com.duke486.pixez.ipad) · [Pixiv-SwiftUI](#app-org.eu.eslzzyl.pixiv-swiftui) · [Tsumiru](#app-com.suwayomi.tachidesksorayomi) · [Venera Prime](#app-com.github.wgh136.venera.prime) · [Venera-SSR](#app-com.github.kiastr.venera-ssr) · [VeneraNext](#app-com.github.cyrilpeng.veneranext) · [VeneraX](#app-io.github.kyosee.venera)
+[Aidoku](#app-app.aidoku.aidoku) · [AniBaka](#app-ani.baka) · [AniBee](#app-com.toji.anibee) · [AniCh](#app-app.anich) · [AnimeFlow](#app-com.ligg.animeflow) · [Animeko](#app-org.animeko.animeko) · [Breeze](#app-com.zephyr.breeze) · [EhPanda](#app-app.ehpanda) · [HentaiPark](#app-com.hentaipark.hentaipark) · [JHenTai](#app-top.jtmonster.jhentai) · [Kazumi](#app-com.example.kazumi) · [Kazumi-Swift](#app-com.linkpass.kazumi) · [LightNovelShelf](#app-app.lightnovel.shelf) · [Nekularity](#app-com.laincat.nekularity) · [One](#app-com.ios151.one) · [Paperback](#app-dev.faizandurrani.moe.paperback.app) · [PicaComic](#app-com.github.pacalini.picacomic) · [PicaX](#app-moye.picax) · [PixAP](#app-com.duke486.pixez.ipad) · [Pixiv-SwiftUI](#app-org.eu.eslzzyl.pixiv-swiftui) · [Tsumiru](#app-com.suwayomi.tachidesksorayomi) · [Venera Prime](#app-com.github.wgh136.venera.prime) · [Venera-SSR](#app-com.github.kiastr.venera-ssr) · [VeneraNext](#app-com.github.cyrilpeng.veneranext) · [VeneraX](#app-io.github.kyosee.venera)
 
 <a name="app-app.aidoku.aidoku"></a>
 ### Aidoku
@@ -95,6 +95,19 @@
 
 - 默认 `0.19.2`（构建 `107`） · iOS 15.0+ · [发行记录](https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.19.2)
 - 最近匹配的预发布资产标签 `v0.17.6`
+
+[回到本分类](#应用)
+
+<a name="app-top.jtmonster.jhentai"></a>
+### JHenTai
+
+`top.jtmonster.jhentai` · [jiangtian616/JHenTai](https://github.com/jiangtian616/JHenTai)
+
+- 默认 `8.0.18`（构建 `348`） · iOS 15.0+ · [发行记录](https://github.com/jiangtian616/JHenTai/releases/tag/v8.0.18+348)
+- 兼容 `8.0.18`（构建 `344`） · iOS 13.0+ · [发行记录](https://github.com/jiangtian616/JHenTai/releases/tag/v8.0.18)
+- 兼容 `8.0.14`（构建 `323`） · iOS 12.0+ · [发行记录](https://github.com/jiangtian616/JHenTai/releases/tag/v8.0.14+323)
+- 兼容 `7.4.12`（构建 `164`） · iOS 11.0+ · [发行记录](https://github.com/jiangtian616/JHenTai/releases/tag/v7.4.12+164)
+- 最近匹配的预发布资产标签 `v7.4.13+195`
 
 [回到本分类](#应用)
 

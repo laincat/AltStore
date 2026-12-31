@@ -70789,5 +70789,2107 @@
         }
       ]
     }
+  ],
+  "jiangtian616/JHenTai": [
+    {
+      "tag": "v8.0.18+348",
+      "name": "v8.0.18+348",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-26",
+      "published_at": "2026-12-26T05:09:08Z",
+      "body": "- 桌面端支持通过命令行参数（`-g` / `--gallery`）直接启动并打开指定画廊或单图页\n- 样式设置支持横竖屏分别配置不同布局，切换布局时自动保留并迁移已打开页面\n- 阅读页支持已下载画廊、归档及本地画廊在首尾页继续翻页切换到相邻画廊（阅读设置中可选开启）\n- 适配 iPhone Duo 折叠屏布局与安全区，iOS 改用 Xcode 27 构建（最低系统版本提升至 iOS 15.0），优化沉浸阅读状态栏隐藏与详情页显示\n- 平板/桌面端打开阅读设置抽屉时保持沉浸模式，避免系统栏闪烁抖动\n- 隐藏详情页评论列表时保留「查看全部评论」按钮入口\n- 修复桌面端系统代理已关闭时仍误用残留代理地址的问题\n- 修复 Android 外部链接打开画廊时因路由冲突导致详情页异常的问题\n- 修复 Android 系统导航栏蒙层与底部导航栏颜色不一致的问题\n- 修复扫描无法访问的本地画廊子目录（如 Windows 超长路径）导致应用启动卡死的问题\n- 修复下载设置与高级设置页面底部内容被系统导航栏遮挡的问题\n- 修复 EH 设置中重置图片配额失败及加载状态异常的问题\n- 修复启动后自动刷新画廊/归档标签时因单个异常画廊（token 无效或为空）导致整批失败及分页漏刷/重复刷新的问题\n- 修复 H@H 下载、取消归档及以图搜图因请求编码错误导致失败的问题\n\n--------------------\n\n- Support opening a gallery or image page directly via command-line arguments (`-g` / `--gallery`) on desktop\n- Support separate portrait and landscape layouts in style settings, preserving and migrating open pages when switching layouts\n- Support switching to adjacent downloaded galleries, archives, or local galleries by turning past the first/last page in the read page (optional in read settings)\n- Adapt layout and safe areas for iPhone Duo, build iOS with Xcode 27 (raising minimum iOS deployment target to 15.0), and fix immersive reading status bar hiding and details page layout\n- Keep immersive mode active when opening the read setting drawer on tablet/desktop to avoid system bar jitter\n- Keep the \"All Comments\" button accessible on the details page even when hiding the comment list\n- Fix desktop picking up stale system proxy settings when the system proxy is disabled\n- Fix Android deep link routing conflict that broke opening gallery details from external links\n- Fix Android system navigation bar scrim mismatching the bottom navigation bar color\n- Fix app startup hang when scanning inaccessible local gallery subdirectories (e.g. Windows MAX_PATH)\n- Fix bottom content in download and advanced settings being covered by the system navigation bar\n- Fix image quota reset failure and loading indicator state in EH settings\n- Fix batch failures (`type 'Null' is not a subtype ",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.18+348.ipa",
+          "size": 12906377,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.18%2B348/JHenTai_8.0.18%2B348.ipa",
+          "id": 944581345,
+          "created_at": "2026-12-26T05:09:27Z",
+          "updated_at": "2026-12-26T05:09:29Z",
+          "digest": "sha256:f81edb738ce5c5a162b416a0e20dccbc6b2e10dbe80d7337451a3607dbe66f87",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.18+347",
+      "name": "v8.0.18+347",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-26",
+      "published_at": "2026-12-26T04:31:07Z",
+      "body": "- 桌面端支持通过命令行参数（`-g` / `--gallery`）直接启动并打开指定画廊或单图页\n- 样式设置支持横竖屏分别配置不同布局，切换布局时自动保留并迁移已打开页面\n- 阅读页支持已下载画廊、归档及本地画廊在首尾页继续翻页切换到相邻画廊（阅读设置中可选开启）\n- 适配 iPhone Duo 折叠屏布局与安全区，iOS 改用 Xcode 27 构建（最低系统版本提升至 iOS 15.0），优化沉浸阅读状态栏隐藏与详情页显示\n- 平板/桌面端打开阅读设置抽屉时保持沉浸模式，避免系统栏闪烁抖动\n- 隐藏详情页评论列表时保留「查看全部评论」按钮入口\n- 修复桌面端系统代理已关闭时仍误用残留代理地址的问题\n- 修复 Android 外部链接打开画廊时因路由冲突导致详情页异常的问题\n- 修复 Android 系统导航栏蒙层与底部导航栏颜色不一致的问题\n- 修复扫描无法访问的本地画廊子目录（如 Windows 超长路径）导致应用启动卡死的问题\n- 修复下载设置与高级设置页面底部内容被系统导航栏遮挡的问题\n- 修复 EH 设置中重置图片配额失败及加载状态异常的问题\n- 修复启动后自动刷新画廊/归档标签时因单个异常画廊（token 无效或为空）导致整批失败及分页漏刷/重复刷新的问题\n\n--------------------\n\n- Support opening a gallery or image page directly via command-line arguments (`-g` / `--gallery`) on desktop\n- Support separate portrait and landscape layouts in style settings, preserving and migrating open pages when switching layouts\n- Support switching to adjacent downloaded galleries, archives, or local galleries by turning past the first/last page in the read page (optional in read settings)\n- Adapt layout and safe areas for iPhone Duo, build iOS with Xcode 27 (raising minimum iOS deployment target to 15.0), and fix immersive reading status bar hiding and details page layout\n- Keep immersive mode active when opening the read setting drawer on tablet/desktop to avoid system bar jitter\n- Keep the \"All Comments\" button accessible on the details page even when hiding the comment list\n- Fix desktop picking up stale system proxy settings when the system proxy is disabled\n- Fix Android deep link routing conflict that broke opening gallery details from external links\n- Fix Android system navigation bar scrim mismatching the bottom navigation bar color\n- Fix app startup hang when scanning inaccessible local gallery subdirectories (e.g. Windows MAX_PATH)\n- Fix bottom content in download and advanced settings being covered by the system navigation bar\n- Fix image quota reset failure and loading indicator state in EH settings\n- Fix batch failures (`type 'Null' is not a subtype of type 'List<dynamic>'`) and pagina",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.18+347.ipa",
+          "size": 12906193,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.18%2B347/JHenTai_8.0.18%2B347.ipa",
+          "id": 944447436,
+          "created_at": "2026-12-26T04:31:30Z",
+          "updated_at": "2026-12-26T04:31:31Z",
+          "digest": "sha256:30bc6f29740f973eff0a46631c3d65cd105eee3a699358f7d6e717f06329f91f",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.18",
+      "name": "v8.0.18",
+      "pre": false,
+      "draft": false,
+      "date": "2026-10-23",
+      "published_at": "2026-10-23T15:40:51Z",
+      "body": "- 修复解锁归档时出现卡解析Ⅰ的异常问题\r\n\r\n--------------------\r\n\r\n- Fix the bug that caused a parsing error I when unlocking archives.",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.18+344.ipa",
+          "size": 13027008,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.18/JHenTai_8.0.18%2B344.ipa",
+          "id": 694536780,
+          "created_at": "2026-10-31T06:04:59Z",
+          "updated_at": "2026-10-31T06:05:36Z",
+          "digest": "sha256:9da792f811e7a201adc96d281b5610915c1c9e28adc47d13a9bfef46cc4cc181",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.17+339",
+      "name": "v8.0.17+339",
+      "pre": false,
+      "draft": false,
+      "date": "2026-10-21",
+      "published_at": "2026-10-21T15:13:16Z",
+      "body": "- 修复解锁归档等操作时出现403的异常问题\n- 优化阅读页滚动时的手势识别\n\n--------------------\n\n- Fix the bug that caused a 403 error when unlocking archives and performing other operations.\n- Optimize gesture recognition when scrolling on the reading page.\n",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.17+338.ipa",
+          "size": 13025995,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.17%2B339/JHenTai_8.0.17%2B338.ipa",
+          "id": 662897821,
+          "created_at": "2026-10-21T15:13:22Z",
+          "updated_at": "2026-10-21T15:13:23Z",
+          "digest": "sha256:1ae1a93469d4d205658b11f3479d479f72fdb83b9c8df68a4f36133ab921572e",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.16+334",
+      "name": "v8.0.16+334",
+      "pre": false,
+      "draft": false,
+      "date": "2026-09-09",
+      "published_at": "2026-09-09T13:55:14Z",
+      "body": "- 优化在RTL阅读方向下对点击区域动作的语义处理 #825 \r\n- 修复恢复部分长标题画廊任务时标题读取错误的bug @snownico0722 \r\n- 降低详情页预载图片的数量 @sanxi33 \r\n\r\n--------------------\r\n\r\n- Fix the bug where modifying network settings did not update the UI\r\n",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.16+334.ipa",
+          "size": 13025015,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.16%2B334/JHenTai_8.0.16%2B334.ipa",
+          "id": 552869569,
+          "created_at": "2026-09-09T13:55:21Z",
+          "updated_at": "2026-09-09T13:55:21Z",
+          "digest": "sha256:fb2710240451a884d843bf2b3049937f15b7088d44443b0146ce9afb42abe236",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.16",
+      "name": "v8.0.16",
+      "pre": false,
+      "draft": false,
+      "date": "2026-09-02",
+      "published_at": "2026-09-02T12:15:03Z",
+      "body": "- 修复网络设置中修改设置未更新UI的bug\n\n--------------------\n\n- Fix the bug where modifying network settings did not update the UI\n",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.16+333.ipa",
+          "size": 13019846,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.16/JHenTai_8.0.16%2B333.ipa",
+          "id": 541130198,
+          "created_at": "2026-09-02T12:15:10Z",
+          "updated_at": "2026-09-02T12:15:11Z",
+          "digest": "sha256:f137bd35bbf84c3a4d0620b40d803c0178bee86c305b7d0f9caad55256d2e44b",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.15",
+      "name": "v8.0.15",
+      "pre": false,
+      "draft": false,
+      "date": "2026-09-02",
+      "published_at": "2026-09-02T08:43:17Z",
+      "body": "注意：本次更新后在启动时会优化本地下载索引，以解决部分画廊标题过长的画廊无法下载归档的bug，如下载内容较多可提前备份应用目录下db.sqlite文件\n\n- 升级Flutter 3.44.8(实验性)\n- 重构标签详情弹窗：操作按钮带文字说明，桌面端为居中弹窗，移动端为底部弹层\n- 重构画廊下载引擎(实验性)，旨在提升本地存在较多数量下载画廊时的应用启动速度并减缓内存压力\n- 重构登录页UI\n- 重构画廊详情页的标签弹窗UI\n- 重构我的标签页面的交互\n- 重构网络超时时间的交互\n- 优化阅读页双页布局下的跨页展示逻辑 #688\n- 设置中支持检测到webtoon画廊时自动应用连续阅读模式\n- 支持自定义阅读页手势区域\n- 目前屏蔽状态或者权重为负数的标签在画廊页展示的颜色会和官方预设保持一致\n- 安卓平台高级设置中支持展示刷新率设置\n- 标签弹窗中已关注的标签不再展示屏蔽按钮，已屏蔽的标签不再展示关注按钮\n- 详情页中点击已关注/已屏蔽标签的按钮，可直接修改标签的状态、权重和颜色\n- 我的标签页中点击标签可打开编辑弹窗，一次性修改状态、权重和颜色\n- 支持为已加入标签集的标签重新选择标签集，点击相同的标签集即可移除该标签\n- 标签集选择弹窗中会标注当前标签所在的标签集\n- 我的标签页支持搜索当前标签集中的标签，并支持自动补全\n- 我的标签页支持为标签集设置默认颜色\n- 支持撤销标签投票结果\n- 屏蔽/隐藏权重为负数的标签将使用隐藏标签的默认颜色\n- 优化画廊详情页屏蔽按钮的文案，屏蔽成功后提示去屏蔽规则中修改\n- 优化标签搜索建议的逻辑，识别\"-\"操作符\n- 桌面端阅读页支持自定义快捷键\n- 桌面端支持ctrl+鼠标滚轮缩放图片\n- ios支持音量键翻页，并优化翻页逻辑，增加音量为0或100时的提示\n- 移动端阅读页支持复制图片\n- 移动端支持为横屏和竖屏单独设置阅读方向\n- 移动端支持为横屏和竖屏单独设置图片宽度比例\n- 偏好设置中增加优先展示最近下载分组功能。 [@lliPtiL](https://github.com/lliPtiL)\n- 偏好设置中支持自定义首次进入下载页时默认展示的tab。\n- 偏好设置中支持为破坏性操作加入二次确认提示。\n- 资产展示里新增hath展示。\n- 优化阅读页动图的展示性能，未在屏幕内的动图将只展示静态帧(实验性)\n- 优化桌面端长按/右键唤起CupertinoActionSheet的逻辑，统一替换为在鼠标点击位置展示选项菜单。\n- 现在打开快速搜索列表时会记忆上一次打开时的偏移量\n- 优化网络设置中超时时间的修改交互\n- 去除EhArBot的自动签到功能。\n- 修复部分情况下修改标签信息时只有部分字段生效的bug\n- 修复部分设备上阅读页双击放大无效的bug。\n- 修复部分标题过长的画廊无法下载归档的bug\n- 修复iOS平台无法保存图片的bug\n\n--------------------\n\nAttention: After this update, the local download index will be optimized at startup to fix the bug where galleries with\noverly long titles could not download archives. If you have a lot of downloaded content, you can back up the db.sqlite\nfile in the application directory in advance.\n\n- Upgrade Flutter to 3.44.8 (experimental)\n- Redesign the tag detail dialog: action buttons now have text labels; centered dialog on desktop, bottom sheet on mobile\n- Refactor the gallery download engine (experimental) to improve application startup speed and reduce memory pressure when local content is plentiful\n- Refactor the login page UI\n- Refactor the gallery detail page tag dialog UI\n- Refactor the My Tags page UI\n- Refactor the timeout value interaction in network",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.15+333.ipa",
+          "size": 13020191,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.15/JHenTai_8.0.15%2B333.ipa",
+          "id": 540881794,
+          "created_at": "2026-09-02T08:43:24Z",
+          "updated_at": "2026-09-02T08:43:25Z",
+          "digest": "sha256:082d8434ca7f29d2d5e8ec6cf17ec38dfefd3627625db57bd1cad313ccdcd6ee",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.14+328",
+      "name": "v8.0.14+328",
+      "pre": false,
+      "draft": false,
+      "date": "2026-08-02",
+      "published_at": "2026-08-02T05:10:37Z",
+      "body": "- 升级Flutter 3.44.8(实验性)\n- 优化阅读页动图的展示性能，未在屏幕内的动图将只展示静态帧(实验性)\n- 优化ios音量键翻页的逻辑，增加音量为0或100时的提示。\n- 优化桌面端长按/右键唤起CupertinoActionSheet的逻辑，统一替换为在鼠标点击位置展示选项菜单。\n- 优化标签搜索建议的逻辑，识别\"-\"操作符。\n- 偏好设置中增加优先展示最近下载分组功能。 [@lliPtiL](https://github.com/lliPtiL)\n- 偏好设置中支持自定义首次进入下载页时默认展示的tab。\n- 偏好设置中支持为破坏性操作加入二次确认提示。\n- 资产展示里新增hath展示。\n- 去除EhArBot的自动签到功能。\n- 修复部分设备上阅读页双击放大无效的bug。\n\n--------------------\n\n- Upgrade Flutter to 3.44.8 (experimental)\n- Optimize animated image display performance on the reading page; animated images off-screen will only show their static frame (experimental)\n- Optimize the iOS volume-key page-turning logic and add a prompt when the volume is at 0 or 100\n- Optimize desktop long-press/right-click menu behavior; a context menu now appears at the mouse position instead of a bottom sheet\n- Optimize tag search suggestion logic to recognize the \"-\" operator\n- Add a preference to prioritize showing the most recently downloaded groups [@lliPtiL](https://github.com/lliPtiL)\n- Add a preference to customize the default tab shown when first entering the download page\n- Add a preference for a confirmation prompt before destructive actions\n- Add Hath display to the Assets view\n- Remove EhArBot's automatic check-in feature\n- Fix a bug where double-tap zoom doesn't work on the reading page on some devices",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.14+328.ipa",
+          "size": 12883787,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.14%2B328/JHenTai_8.0.14%2B328.ipa",
+          "id": 498583242,
+          "created_at": "2026-08-02T05:10:43Z",
+          "updated_at": "2026-08-02T05:10:44Z",
+          "digest": "sha256:2136b796bdcb4d211ca34bc481fbd1e0728dc5c518ba9267bc9264f2e59b672c",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.14+323",
+      "name": "v8.0.14+323",
+      "pre": false,
+      "draft": false,
+      "date": "2026-07-05",
+      "published_at": "2026-07-05T06:27:56Z",
+      "body": "注意：本次更新后在启动时会优化本地下载索引，以解决部分画廊标题过长的画廊无法下载归档的bug，如下载内容较多可提前备份应用目录下db.sqlite文件\n\n- 桌面端阅读页支持自定义快捷键\n- 桌面端支持ctrl+鼠标滚轮缩放图片\n- ios支持音量键翻页\n- 现在打开快速搜索列表时会记忆上一次打开时的偏移量\n- 移动端支持为横屏和竖屏单独设置阅读方向\n- 移动端支持为横屏和竖屏单独设置图片宽度比例\n- 移动端阅读页支持复制图片\n- 支持撤销标签投票结果\n- 修复部分标题过长的画廊无法下载归档的bug\n\n--------------------\n\nAttention: After this update, the local download index will be optimized at startup to fix the bug where galleries with\noverly long titles could not download archives. If you have a lot of downloaded content, you can back up the db.sqlite\nfile in the application directory in advance.\n\n- Desktop reading page supports customizable keyboard shortcuts\n- Desktop supports ctrl + mouse wheel to zoom images\n- iOS supports volume key page turning\n- Quick search list now remembers the scroll position from the last visit\n- Mobile now supports setting reading direction separately for landscape and portrait orientations\n- Mobile now supports setting image width ratio separately for landscape and portrait orientations\n- Mobile reading page supports copying images\n- Support undoing tag vote results\n- Fixed bug where galleries with overly long titles could not download archives",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.14+323.ipa",
+          "size": 15692732,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.14%2B323/JHenTai_8.0.14%2B323.ipa",
+          "id": 466939522,
+          "created_at": "2026-07-05T06:28:01Z",
+          "updated_at": "2026-07-05T06:28:02Z",
+          "digest": "sha256:f95896fc5d958bf86f3525e8120f670ce5855e0ce83cdcd5d36853a21c193d10",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.14",
+      "name": "v8.0.14",
+      "pre": false,
+      "draft": false,
+      "date": "2026-07-01",
+      "published_at": "2026-07-01T12:55:09Z",
+      "body": "- 修改桌面端阅读页右键菜单逻辑\n- 修改桌面端阅读页分享图片逻辑\n- 阅读页增加复制图片页链接功能\n- 优化注销弹窗UI展示\n- 桌面端部分按钮新增右键触发逻辑\n- 资产页面支持展示hath\n- 优化阅读页缩略图中展示webp动图的性能\n- 优化阅读页缩略图展示的逻辑\n- 优化cookie页面点击单项cookie的复制逻辑\n- 优化profile设置组件的展示\n- 优化桌面端阅读页打开阅读设置时的展示逻辑\n- 修复Linux下无法正确获取系统代理的bug\n\n--------------------\n\n- Modify the right-click menu logic on the desktop reading page\n- Modify the share image logic on the desktop reading page\n- Add the ability to copy the image page link on the reading page\n- Optimize the UI display of the logout pop-up window\n- Add right-click trigger logic to some buttons on the desktop side\n- Support displaying hath on the asset page\n- Optimize the performance of displaying webp animations in the thumbnail of the reading page\n- Optimize the logic of displaying thumbnails on the reading page\n- Optimize the logic of copying single cookies when clicking on the cookie page\n- Optimize the display of profile settings components\n- Optimize the display logic when opening reading settings on the desktop reading page\n- Fix the bug that prevents Linux from correctly obtaining the system proxy",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.14+317.ipa",
+          "size": 15767125,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.14/JHenTai_8.0.14%2B317.ipa",
+          "id": 463226186,
+          "created_at": "2026-07-01T12:55:14Z",
+          "updated_at": "2026-07-01T12:55:15Z",
+          "digest": "sha256:0da4b3532037e61620543eb61056da25b4647f2d1de479cbe79b864ac4a65165",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.13+312",
+      "name": "v8.0.13+312",
+      "pre": false,
+      "draft": false,
+      "date": "2026-06-04",
+      "published_at": "2026-06-04T02:10:52Z",
+      "body": "- 优化 [archive-at-home](https://t.me/ArchiveAtHome_bot)\n\n--------------------\n\n- Optimize [archive-at-home](https://t.me/ArchiveAtHome_bot)",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.13+312.ipa",
+          "size": 15744326,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.13%2B312/JHenTai_8.0.13%2B312.ipa",
+          "id": 437835303,
+          "created_at": "2026-06-04T02:10:57Z",
+          "updated_at": "2026-06-04T02:10:58Z",
+          "digest": "sha256:b7b781eeaeaea263ea64feb564d992560505f13f213a6159d3b8955c49fbb4ac",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.13",
+      "name": "v8.0.13",
+      "pre": false,
+      "draft": false,
+      "date": "2026-06-03",
+      "published_at": "2026-06-03T13:48:40Z",
+      "body": "- 支持 [archive-at-home](https://t.me/ArchiveAtHome_bot)\n\n--------------------\n\n- Support [archive-at-home](https://t.me/ArchiveAtHome_bot)",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.13+311.ipa",
+          "size": 15744223,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.13/JHenTai_8.0.13%2B311.ipa",
+          "id": 437310271,
+          "created_at": "2026-06-03T13:48:48Z",
+          "updated_at": "2026-06-03T13:48:49Z",
+          "digest": "sha256:dbfdb51b2d38a683815ad9b529c9a8b75c53085d448a75c3e873c631b5cd8dff",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.12+310",
+      "name": "v8.0.12+310",
+      "pre": false,
+      "draft": false,
+      "date": "2026-05-22",
+      "published_at": "2026-05-22T12:47:14Z",
+      "body": "- 修复画廊详情页部分场景下刷新页面后，缩略图无法正常全部加载的bug。\n\n--------------------\n\n- Fix a bug where thumbnails fail to fully load after refreshing the gallery detail page in certain scenarios.",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.12+310.ipa",
+          "size": 15745602,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.12%2B310/JHenTai_8.0.12%2B310.ipa",
+          "id": 427075513,
+          "created_at": "2026-05-22T12:47:18Z",
+          "updated_at": "2026-05-22T12:47:20Z",
+          "digest": "sha256:48cc54deb106a591fac123adc64e6519dce17927345459a77782716745b45d8e",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.12",
+      "name": "v8.0.12",
+      "pre": false,
+      "draft": false,
+      "date": "2026-02-24",
+      "published_at": "2026-02-24T12:24:17Z",
+      "body": "- 优化webview相关登录的表现\n\n--------------------\n\n- Optimize the performance of webview related login",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.12+308.ipa",
+          "size": 15739502,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.12/JHenTai_8.0.12%2B308.ipa",
+          "id": 361437530,
+          "created_at": "2026-02-24T12:24:21Z",
+          "updated_at": "2026-02-24T12:24:22Z",
+          "digest": "sha256:8f7ca2f93accd08383e888f887614205091b981a5f7f64c6d20eb4e3a4c09e8e",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.11+307",
+      "name": "v8.0.11+307",
+      "pre": false,
+      "draft": false,
+      "date": "2026-02-09",
+      "published_at": "2026-02-09T13:05:05Z",
+      "body": "- 修复iOS平台使用webview辅助cookie登录的问题\n\n--------------------\n\n- Fix issues with using webview to assist with cookie login on iOS platform",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.11+307.ipa",
+          "size": 15739546,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.11%2B307/JHenTai_8.0.11%2B307.ipa",
+          "id": 353086931,
+          "created_at": "2026-02-09T13:05:10Z",
+          "updated_at": "2026-02-09T13:05:11Z",
+          "digest": "sha256:8836a84074e8409743e34b106469e9110a100b99220e91e7a9e4523090804a97",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.11",
+      "name": "v8.0.11",
+      "pre": false,
+      "draft": false,
+      "date": "2026-02-08",
+      "published_at": "2026-02-08T07:40:14Z",
+      "body": "- 支持使用webview辅助cookie登录\n- 支持跳过cookie登录的用户名验证\n\n--------------------\n\n- Support using webView to assist with cookie login\n- Support skipping username verification for cookie login",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.11+306.ipa",
+          "size": 15739810,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.11/JHenTai_8.0.11%2B306.ipa",
+          "id": 352520061,
+          "created_at": "2026-02-08T07:40:17Z",
+          "updated_at": "2026-02-08T07:40:18Z",
+          "digest": "sha256:b5f322bc889cd89240dcedc41bb3bc6dd84c5c762ebb27e99a64b9ea1d4c83fb",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.10+305",
+      "name": "v8.0.10+305",
+      "pre": false,
+      "draft": false,
+      "date": "2026-01-04",
+      "published_at": "2026-01-04T03:07:32Z",
+      "body": "- 优化AltStore.json文件中的版本号问题\n\n--------------------\n\n- Optimize the version number issue in the AltStore.json file\n\n",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.10+305.ipa",
+          "size": 15701183,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.10%2B305/JHenTai_8.0.10%2B305.ipa",
+          "id": 336044126,
+          "created_at": "2026-01-04T03:07:36Z",
+          "updated_at": "2026-01-04T03:07:37Z",
+          "digest": "sha256:25d1eb4611ac026c510ba14ca6160643d10624318fa7c9d102180e16aa51137b",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.10+304",
+      "name": "v8.0.10+304",
+      "pre": false,
+      "draft": false,
+      "date": "2026-01-02",
+      "published_at": "2026-01-02T12:21:26Z",
+      "body": "- 兼容归档下载返回404的情况\n- 优化AltStore.json文件中的版本号问题\n\n--------------------\n\n- Fix the issue of returning 404 for archive downloads\n- Optimize the version number issue in the AltStore.json file\n\n",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.10+304.ipa",
+          "size": 15701166,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.10%2B304/JHenTai_8.0.10%2B304.ipa",
+          "id": 335499077,
+          "created_at": "2026-01-02T12:21:29Z",
+          "updated_at": "2026-01-02T12:21:30Z",
+          "digest": "sha256:5ee64f710ade07c5fb6327fb07b2b00b17f6b3abf66bc70663385265f94bfc1f",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.10+303",
+      "name": "v8.0.10+303",
+      "pre": false,
+      "draft": false,
+      "date": "2025-12-30",
+      "published_at": "2025-12-30T08:19:39Z",
+      "body": "- 修复macOS下web登录无法通过cf盾的问题\n\n--------------------\n\n- Fix the issue that web login on macOS cannot pass the Cloudflare. ",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.10+303.ipa",
+          "size": 15702563,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.10%2B303/JHenTai_8.0.10%2B303.ipa",
+          "id": 334407659,
+          "created_at": "2025-12-30T08:19:43Z",
+          "updated_at": "2025-12-30T08:19:43Z",
+          "digest": "sha256:d689bcc83872a92bf3656e68caeb4a8e3977cbac48d0937462c115c2470859c6",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.10+302",
+      "name": "v8.0.10+302",
+      "pre": false,
+      "draft": false,
+      "date": "2025-10-11",
+      "published_at": "2025-10-11T18:34:56Z",
+      "body": "- 修复空文件名图片会导致保存图片失败的bug\n\n--------------------\n\n- Fix the bug that saving images fails when the filename is empty.",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.10+302.ipa",
+          "size": 15698779,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.10%2B302/JHenTai_8.0.10%2B302.ipa",
+          "id": 303134287,
+          "created_at": "2025-10-11T18:35:02Z",
+          "updated_at": "2025-10-11T18:35:03Z",
+          "digest": "sha256:7d92624f76c76272f276545b2971d8274e7d9d685190e418673026ec27d829aa",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.10+299",
+      "name": "v8.0.10+299",
+      "pre": false,
+      "draft": false,
+      "date": "2025-09-09",
+      "published_at": "2025-09-09T12:07:21Z",
+      "body": "- 优化归档是否可下载的判断逻辑\n\n--------------------\n\n- Optimize the logic for determining whether an archive is downloadable",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.10+299.ipa",
+          "size": 15697654,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.10%2B299/JHenTai_8.0.10%2B299.ipa",
+          "id": 291329016,
+          "created_at": "2025-09-09T12:07:26Z",
+          "updated_at": "2025-09-09T12:07:27Z",
+          "digest": "sha256:5012f21196405f3815fc841360177307b2cd13d521a6b551e98a5f276bf7f70e",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.10",
+      "name": "v8.0.10",
+      "pre": false,
+      "draft": false,
+      "date": "2025-08-17",
+      "published_at": "2025-08-17T04:57:39Z",
+      "body": "- 支持Location标签展示\n- 修复重命名分组时，画廊元文件未更新分组的bug\n\n--------------------\n\n- Support location tag display.\n- Fix the bug where the gallery metadata is not updated when renaming a group.",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.10+297.ipa",
+          "size": 15702884,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.10/JHenTai_8.0.10%2B297.ipa",
+          "id": 283302092,
+          "created_at": "2025-08-17T04:57:42Z",
+          "updated_at": "2025-08-17T04:57:43Z",
+          "digest": "sha256:3df7ae9d97c3ea21b7c0b884e28e584e11cdf7a283a0bbc6e7d5cda462595e86",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.9",
+      "name": "v8.0.9",
+      "pre": false,
+      "draft": false,
+      "date": "2025-07-21",
+      "published_at": "2025-07-21T15:06:23Z",
+      "body": "- 更新内置host\r\n- 修复部分情况下本地画廊封面选取不正确的bug\r\n\r\n--------------------\r\n\r\n- Update built-in hosts\r\n- Fix bug that local gallery cover selection is incorrect in some cases",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.9+296.ipa",
+          "size": 15705595,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.9/JHenTai_8.0.9%2B296.ipa",
+          "id": 274948244,
+          "created_at": "2025-07-21T15:06:27Z",
+          "updated_at": "2025-07-21T15:06:28Z",
+          "digest": "sha256:5c799901c63e7f8f6584ad88630ea3de3d3794c21b6438c006e1e7a06fa72f00",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.8+295",
+      "name": "v8.0.8+295",
+      "pre": false,
+      "draft": false,
+      "date": "2025-06-23",
+      "published_at": "2025-06-23T17:49:42Z",
+      "body": "- 优化详情页缩略图的渲染分辨率与距离\n\n--------------------\n\n- Optimize thumbnail rendering resolution and distance. ",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.8+295.ipa",
+          "size": 15703144,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.8%2B295/JHenTai_8.0.8%2B295.ipa",
+          "id": 266550847,
+          "created_at": "2025-06-23T17:49:45Z",
+          "updated_at": "2025-06-23T17:49:46Z",
+          "digest": "sha256:d7f89dc926ada14e008ad5435071d2736e6d27d690bab95a2bb78fce9dc6e17d",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.8",
+      "name": "v8.0.8",
+      "pre": false,
+      "draft": false,
+      "date": "2025-06-23",
+      "published_at": "2025-06-23T15:19:32Z",
+      "body": "- 支持归档bot自动签到\r\n- 支持使用MPV加速画廊更新\r\n- 修复手机和平板模式下，在详情页中长按下载按钮跳转至下载页后无法返回的bug。\r\n- 修复部分情况下使用归档机器人无法下载归档的异常现象\r\n\r\n--------------------\r\n\r\n- Support archive bot automatic check-in\r\n- Support gallery updates accelerated by MPV\r\n- Fix the bug that the back button cannot return after long-pressing the download button on the details page in mobile\r\n  and tablet mode to jump to the download page.\r\n- Fix the abnormal phenomenon that cannot download archives in some cases when using archive bot.",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.8+294.ipa",
+          "size": 15702705,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.8/JHenTai_8.0.8%2B294.ipa",
+          "id": 266518723,
+          "created_at": "2025-06-23T15:19:35Z",
+          "updated_at": "2025-06-23T15:19:36Z",
+          "digest": "sha256:6851e0141fde0fea4783d0fadb241bef78bdcd6416228834315f0fa2e368d755",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.7+293",
+      "name": "v8.0.7+293",
+      "pre": false,
+      "draft": false,
+      "date": "2025-05-16",
+      "published_at": "2025-05-16T06:55:11Z",
+      "body": "- 优化MPV加速画廊更新\n\n--------------------\n\n- Optimize gallery update accelerated by MPV",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.7+293.ipa",
+          "size": 15704727,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.7%2B293/JHenTai_8.0.7%2B293.ipa",
+          "id": 255172762,
+          "created_at": "2025-05-16T06:55:14Z",
+          "updated_at": "2025-05-16T06:55:15Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.7+292",
+      "name": "v8.0.7+292",
+      "pre": false,
+      "draft": false,
+      "date": "2025-05-15",
+      "published_at": "2025-05-15T16:14:33Z",
+      "body": "- 支持使用MPV加速画廊更新\n\n--------------------\n\n- Support gallery updates accelerated by MPV",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.7+292.ipa",
+          "size": 15705628,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.7%2B292/JHenTai_8.0.7%2B292.ipa",
+          "id": 254966071,
+          "created_at": "2025-05-15T16:14:36Z",
+          "updated_at": "2025-05-15T16:14:37Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.7+291",
+      "name": "v8.0.7+291",
+      "pre": false,
+      "draft": false,
+      "date": "2025-05-09",
+      "published_at": "2025-05-09T16:27:57Z",
+      "body": "- 支持归档bot自动签到\n- 修复手机和平板模式下，在详情页中长按下载按钮跳转至下载页后无法返回的bug。\n\n--------------------\n\n- Support archive bot automatic check-in\n- Fix the bug that the back button cannot return after long-pressing the download button on the details page in mobile\n  and tablet mode to jump to the download page.",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.7+291.ipa",
+          "size": 15692448,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.7%2B291/JHenTai_8.0.7%2B291.ipa",
+          "id": 253248383,
+          "created_at": "2025-05-09T16:28:01Z",
+          "updated_at": "2025-05-09T16:28:02Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.7",
+      "name": "v8.0.7",
+      "pre": false,
+      "draft": false,
+      "date": "2025-04-25",
+      "published_at": "2025-04-25T03:22:18Z",
+      "body": "- 集成[归档bot](https://t.me/EH_ArBot)：[教程](https://github.com/jiangtian616/JHenTai/wiki/%E5%BD%92%E6%A1%A3%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95)\n- 增加Russian翻译，感谢[bropines](https://github.com/bropines)。\n- 优化部分错误文案的展示。\n- 内置屏蔽用户名单\n- 移除详情页统计按钮\n- 优化双击返回逻辑\n- 优化内置ip\n- 优化归档失败的兜底处理\n- 修复里站无法快速屏蔽评论区用户的bug\n- 修复收藏页切换排序方式时，筛选项失效的bug\n\n--------------------\n\n- Integrates [archive bot](https://t.me/EH_ArBot): [Tutorial](https://github.com/jiangtian616/JHenTai/wiki/Archive-Bot-Usage)\n- Add Russian translation, thanks to [bropines](https://github.com/bropines).\n- Optimize the display of some error messages.\n- Built-in block user list\n- Remove the statistics button on the details page\n- Optimize double-click return logic\n- Optimize built-in IP\n- Fix bug that can't block users from comments in EX site\n- Optimize the fallback processing of failed archiving\n- Fix bug that filter options are invalidated in favorite page when sorting order is changed",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.7+287.ipa",
+          "size": 15692338,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.7/JHenTai_8.0.7%2B287.ipa",
+          "id": 249337074,
+          "created_at": "2025-04-25T03:22:21Z",
+          "updated_at": "2025-04-25T03:22:22Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.6+279",
+      "name": "v8.0.6+279",
+      "pre": false,
+      "draft": false,
+      "date": "2025-04-16",
+      "published_at": "2025-04-16T16:18:31Z",
+      "body": "- 增加Russian翻译，感谢[bropines](https://github.com/bropines)。\n- 优化部分错误文案的展示。\n\n--------------------\n\n- Add Russian translation, thanks to [bropines](https://github.com/bropines).\n- Optimize the display of some error messages.",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.6+279.ipa",
+          "size": 15608131,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.6%2B279/JHenTai_8.0.6%2B279.ipa",
+          "id": 246954343,
+          "created_at": "2025-04-16T16:18:35Z",
+          "updated_at": "2025-04-16T16:18:35Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.6+277",
+      "name": "v8.0.6+277",
+      "pre": false,
+      "draft": false,
+      "date": "2025-02-15",
+      "published_at": "2025-02-15T04:29:02Z",
+      "body": "- 增加Linux-arm64打包\r\n- 优化归档失败的兜底处理\r\n- 修复收藏页切换排序方式时，筛选项失效的bug\r\n\r\n--------------------\r\n\r\n- Add Linux-arm64 package\r\n- Optimize the fallback processing of failed archiving\r\n- Fix bug that filter options are invalidated in favorite page when sorting order is changed",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.6+277.ipa",
+          "size": 15573224,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.6%2B277/JHenTai_8.0.6%2B277.ipa",
+          "id": 229331034,
+          "created_at": "2025-02-15T04:29:06Z",
+          "updated_at": "2025-02-15T04:29:08Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.6+274",
+      "name": "v8.0.6+274",
+      "pre": false,
+      "draft": false,
+      "date": "2025-01-03",
+      "published_at": "2025-01-03T15:51:01Z",
+      "body": "- 内置屏蔽用户名单\n- 优化内置ip\n- 修复里站无法快速屏蔽评论区用户的bug\n\n--------------------\n\n- Built-in block user list\n- Optimize built-in IP\n- Fix bug that can't block users from comments in EX site",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.6+274.ipa",
+          "size": 15843369,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.6%2B274/JHenTai_8.0.6%2B274.ipa",
+          "id": 217701280,
+          "created_at": "2025-01-03T15:51:04Z",
+          "updated_at": "2025-01-03T15:51:05Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.6+271",
+      "name": "v8.0.6+271",
+      "pre": false,
+      "draft": false,
+      "date": "2024-12-12",
+      "published_at": "2024-12-12T16:04:50Z",
+      "body": "- 优化双击返回逻辑\n\n--------------------\n\n- Optimize double-click return logic",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.6+271.ipa",
+          "size": 15838574,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.6%2B271/JHenTai_8.0.6%2B271.ipa",
+          "id": 212919669,
+          "created_at": "2024-12-12T16:04:54Z",
+          "updated_at": "2024-12-12T16:04:55Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.6",
+      "name": "v8.0.6",
+      "pre": false,
+      "draft": false,
+      "date": "2024-12-12",
+      "published_at": "2024-12-12T14:43:43Z",
+      "body": "- 更新繁體中文(台灣)翻译\r\n- 优化搜索标签提示\r\n- 适配E站不再能查看非本人上传画廊的排行数据的变动\r\n- 适配MPV\r\n- 优化从分享链接打开app的跳转逻辑\r\n- 修复移动端退出主路由的问题\r\n- 修复阅读页重载图片后，本地缓存未更新的bug\r\n- 修复阅读页切换为双列模式时页面渲染异常的bug\r\n- 修复无法自动更新已下载画廊标签的bug\r\n- 修复双列模式下本地阅读的bug\r\n\r\n--------------------\r\n\r\n- Update the Traditional Chinese (Taiwan) translation\r\n- Optimize the search tag prompt\r\n- Adapt to the change that users can no longer view the ranking data of galleries uploaded by others\r\n- Adapt to MPV\r\n- Optimize the jump logic from the shared link to open the app\r\n- Optimize the scrolling experience in read page\r\n- Fix the problem of exiting the main route on the mobile terminal\r\n- Fix the bug that the local cache is not updated after reloading the image on the reading page\r\n- Fix the bug that the page rendering is abnormal when switching to double-column mode on the reading page\r\n- Fix the bug that the tags of downloaded galleries cannot be automatically updated\r\n- Fix the bug of local reading in double-column mode",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.6+270.ipa",
+          "size": 15838852,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.6/JHenTai_8.0.6%2B270.ipa",
+          "id": 212903278,
+          "created_at": "2024-12-12T14:43:46Z",
+          "updated_at": "2024-12-12T14:43:47Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.5",
+      "name": "v8.0.5",
+      "pre": false,
+      "draft": false,
+      "date": "2024-10-25",
+      "published_at": "2024-10-25T17:06:23Z",
+      "body": "- 修复在详情页展示页码时解析错误的bug\n\n--------------------\n\n- Fix the bug of parsing error when displaying page number in detail page",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.5+264.ipa",
+          "size": 15784552,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.5/JHenTai_8.0.5%2B264.ipa",
+          "id": 201748704,
+          "created_at": "2024-10-25T17:06:26Z",
+          "updated_at": "2024-10-25T17:06:27Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.4+263",
+      "name": "v8.0.4+263",
+      "pre": false,
+      "draft": false,
+      "date": "2024-10-20",
+      "published_at": "2024-10-20T17:30:45Z",
+      "body": "- 提前适配webp格式图片\n\n--------------------\n\n- Adapt to the .webp images in advance",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.4+263.ipa",
+          "size": 15784705,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.4%2B263/JHenTai_8.0.4%2B263.ipa",
+          "id": 200453057,
+          "created_at": "2024-10-20T17:30:48Z",
+          "updated_at": "2024-10-20T17:30:49Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.4+262",
+      "name": "v8.0.4+262",
+      "pre": false,
+      "draft": false,
+      "date": "2024-10-16",
+      "published_at": "2024-10-16T17:22:55Z",
+      "body": "- 提前适配10.15日E站画廊详情页缩略图DOM变化\n\n--------------------\n\n- Adapt to the DOM changes of the gallery detail page thumbnails on E-Hentai as of October 15",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.4+262.ipa",
+          "size": 15784850,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.4%2B262/JHenTai_8.0.4%2B262.ipa",
+          "id": 199563633,
+          "created_at": "2024-10-16T17:22:57Z",
+          "updated_at": "2024-10-16T17:22:58Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.3",
+      "name": "v8.0.3",
+      "pre": false,
+      "draft": false,
+      "date": "2024-09-27",
+      "published_at": "2024-09-27T12:50:36Z",
+      "body": "- 移动端主页默认只展示nonH画廊\n- 修复重复导入本地屏蔽规则时重复添加的bug\n- 修复账密登录后cookie异常的bug\n\n--------------------\n\n- Only show non-H galleries on the mobile homepage by default\n- Fix the bug that local block rules are repeatedly added when imported repeatedly\n- Fix the bug that cookies are abnormal after logging in with account and password",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.3+260.ipa",
+          "size": 15783704,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.3/JHenTai_8.0.3%2B260.ipa",
+          "id": 195330774,
+          "created_at": "2024-09-27T12:50:39Z",
+          "updated_at": "2024-09-27T12:50:40Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.1+257",
+      "name": "v8.0.1+257",
+      "pre": false,
+      "draft": false,
+      "date": "2024-08-27",
+      "published_at": "2024-08-27T16:27:46Z",
+      "body": "- 修复本地屏蔽规则中无法以正则形式过滤评论内容的bug\n\n------------------------------------------------------------------------------------------\n\n- Fix bug that comments content cannot be filtered by regular expressions in local blocking rules",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.1+257.ipa",
+          "size": 15680225,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.1%2B257/JHenTai_8.0.1%2B257.ipa",
+          "id": 188650428,
+          "created_at": "2024-08-27T16:27:49Z",
+          "updated_at": "2024-08-27T16:27:50Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.1+256",
+      "name": "v8.0.1+256",
+      "pre": false,
+      "draft": false,
+      "date": "2024-08-14",
+      "published_at": "2024-08-14T16:55:22Z",
+      "body": "- 回滚内置hosts #493\n\n------------------------------------------------------------------------------------------\n\n- Roll back the built-in hosts #493",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.1+256.ipa",
+          "size": 15680673,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.1%2B256/JHenTai_8.0.1%2B256.ipa",
+          "id": 185964225,
+          "created_at": "2024-08-14T16:55:25Z",
+          "updated_at": "2024-08-14T16:55:26Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.1",
+      "name": "v8.0.1",
+      "pre": false,
+      "draft": false,
+      "date": "2024-08-12",
+      "published_at": "2024-08-12T14:16:37Z",
+      "body": "- 补充繁體中文(台灣)翻译 [kenny03211](https://github.com/kenny03211)\n- 更新内置hosts，供域名前置使用 #493\n- 优化新版本数据迁移\n- 优化桌面端详情页按钮区域手势\n- 优化tag补全\n- 优化日志记录\n- 修复在画廊有双标题时，下载后ComicInfo.xml路径错误的问题 #476\n- 修复评论中strong标签中的超链接显示错误的bug\n- 修复里站保存profile后，重启应用后会自动重置的bug\n- 修复历史页在瀑布流布局下的显示bug\n- 修复部分老版本升级时数据结构更新失败的bug\n- 修复安全设置在部分场景下的异常表现\n\n------------------------------------------------------------------------------------------\n\n- Update traditional chinese translation\n- Update the built-in hosts for domain fronting\n- Optimize the new version data migration\n- Optimize the gesture area of the button on the desktop details page\n- Optimize tag completion\n- Optimize log recording\n- Fix the issue that the path of ComicInfo.xml is incorrect after downloading when there are double titles in the gallery #476\n- Fix bug that links in strong tags in comments are displayed incorrectly\n- Fix the bug that the EX profile saved will be automatically reset after restarting the application\n- Fix the display bug of the history page in the waterfall layout\n- Fix the bug that the data structure update fails when upgrading some old versions\n- Fix the abnormal behavior of security settings in some scenarios",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.1+255.ipa",
+          "size": 15680943,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.1/JHenTai_8.0.1%2B255.ipa",
+          "id": 185471372,
+          "created_at": "2024-08-12T14:16:41Z",
+          "updated_at": "2024-08-12T14:16:42Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.0+254",
+      "name": "v8.0.0+254",
+      "pre": false,
+      "draft": false,
+      "date": "2024-08-04",
+      "published_at": "2024-08-04T03:28:54Z",
+      "body": "- 优化tag补全\n- \n------------------------------------------------------------------------------------------\n\n- Optimize tag completion",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.0+254.ipa",
+          "size": 15678510,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.0%2B254/JHenTai_8.0.0%2B254.ipa",
+          "id": 183755091,
+          "created_at": "2024-08-04T03:28:57Z",
+          "updated_at": "2024-08-04T03:28:58Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.0+253",
+      "name": "v8.0.0+253",
+      "pre": false,
+      "draft": false,
+      "date": "2024-08-03",
+      "published_at": "2024-08-03T12:14:01Z",
+      "body": "- 兼容降级应用后再次更新时无法启动的场景\n\n------------------------------------------------------------------------------------------\n\n- Fix the issue that the app cannot be started after updating again when downgrading the app",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.0+253.ipa",
+          "size": 15678579,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.0%2B253/JHenTai_8.0.0%2B253.ipa",
+          "id": 183639715,
+          "created_at": "2024-08-03T12:14:05Z",
+          "updated_at": "2024-08-03T12:14:05Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.0+252",
+      "name": "v8.0.0+252",
+      "pre": false,
+      "draft": false,
+      "date": "2024-08-03",
+      "published_at": "2024-08-03T10:31:54Z",
+      "body": "- 兼容降级应用后再次更新时无法启动的场景\n\n------------------------------------------------------------------------------------------\n\n- Fix the issue that the app cannot be started after updating again when downgrading the app",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.0+252.ipa",
+          "size": 15679043,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.0%2B252/JHenTai_8.0.0%2B252.ipa",
+          "id": 183631022,
+          "created_at": "2024-08-03T10:31:58Z",
+          "updated_at": "2024-08-03T10:31:59Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.0+251",
+      "name": "v8.0.0+251",
+      "pre": false,
+      "draft": false,
+      "date": "2024-08-02",
+      "published_at": "2024-08-02T16:45:13Z",
+      "body": "- 优化数据导出逻辑\n\n------------------------------------------------------------------------------------------\n\n- Optimize data export logic",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.0+251.ipa",
+          "size": 15681958,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.0%2B251/JHenTai_8.0.0%2B251.ipa",
+          "id": 183486168,
+          "created_at": "2024-08-02T16:45:17Z",
+          "updated_at": "2024-08-02T16:45:18Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.0+250",
+      "name": "v8.0.0+250",
+      "pre": false,
+      "draft": false,
+      "date": "2024-08-01",
+      "published_at": "2024-08-01T13:07:35Z",
+      "body": "- 优化数据迁移逻辑\n\n------------------------------------------------------------------------------------------\n\n- Optimize data migration logic",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.0+250.ipa",
+          "size": 15685097,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.0%2B250/JHenTai_8.0.0%2B250.ipa",
+          "id": 183213739,
+          "created_at": "2024-08-01T13:07:39Z",
+          "updated_at": "2024-08-01T13:07:40Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.0+249",
+      "name": "v8.0.0+249",
+      "pre": false,
+      "draft": false,
+      "date": "2024-08-01",
+      "published_at": "2024-08-01T02:47:28Z",
+      "body": "- 补充繁體中文(台灣)翻译 [kenny03211](https://github.com/kenny03211)\n- 优化桌面端详情页按钮区域手势\n- 修复安全设置在部分场景下的异常表现\n\n------------------------------------------------------------------------------------------\n\n- Update traditional chinese translation\n- Optimize the gesture area of the button on the desktop details page\n- Fix the abnormal behavior of security settings in some scenarios",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.0+249.ipa",
+          "size": 15683227,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.0%2B249/JHenTai_8.0.0%2B249.ipa",
+          "id": 183117613,
+          "created_at": "2024-08-01T02:47:31Z",
+          "updated_at": "2024-08-01T02:47:31Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.0+248",
+      "name": "v8.0.0+248",
+      "pre": false,
+      "draft": false,
+      "date": "2024-07-31",
+      "published_at": "2024-07-31T07:04:16Z",
+      "body": "- 修复v7.4.10前的老版本升级时数据结构更新失败的bug\r\n\r\n------------------------------------------------------------------------------------------\r\n\r\n- Fix the bug that the data structure update fails when upgrading some old versions",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.0+248.ipa",
+          "size": 15682072,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.0%2B248/JHenTai_8.0.0%2B248.ipa",
+          "id": 182921082,
+          "created_at": "2024-07-31T07:04:19Z",
+          "updated_at": "2024-07-31T07:04:20Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.0+247",
+      "name": "v8.0.0+247",
+      "pre": false,
+      "draft": false,
+      "date": "2024-07-30",
+      "published_at": "2024-07-30T16:55:35Z",
+      "body": "- 优化日志记录\n- 修复历史页在瀑布流布局下的显示bug\n\n------------------------------------------------------------------------------------------\n\n- Optimize log recording\n- Fix the display bug of the history page in the waterfall layout",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.0+247.ipa",
+          "size": 15683086,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.0%2B247/JHenTai_8.0.0%2B247.ipa",
+          "id": 182793618,
+          "created_at": "2024-07-30T16:55:40Z",
+          "updated_at": "2024-07-30T16:55:41Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.0+246",
+      "name": "v8.0.0+246",
+      "pre": false,
+      "draft": false,
+      "date": "2024-07-30",
+      "published_at": "2024-07-30T02:56:37Z",
+      "body": "- 修复里站保存profile后，重启应用后会自动重置的bug\n\n------------------------------------------------------------------------------------------\n\n- Fix the bug that the EX profile saved will be automatically reset after restarting the application",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.0+246.ipa",
+          "size": 15682139,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.0%2B246/JHenTai_8.0.0%2B246.ipa",
+          "id": 182671161,
+          "created_at": "2024-07-30T02:56:40Z",
+          "updated_at": "2024-07-30T02:56:40Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.0+245",
+      "name": "v8.0.0+245",
+      "pre": false,
+      "draft": false,
+      "date": "2024-07-29",
+      "published_at": "2024-07-29T16:48:31Z",
+      "body": "- 优化新版本数据迁移\n- 修复在画廊有双标题时，下载后ComicInfo.xml路径错误的问题 #476\n\n------------------------------------------------------------------------------------------\n\n- Optimize the new version data migration\n- Fix the issue that the path of ComicInfo.xml is incorrect after downloading when there are double titles in the gallery #476",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.0+245.ipa",
+          "size": 15681997,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.0%2B245/JHenTai_8.0.0%2B245.ipa",
+          "id": 182570372,
+          "created_at": "2024-07-29T16:48:34Z",
+          "updated_at": "2024-07-29T16:48:35Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v8.0.0",
+      "name": "v8.0.0",
+      "pre": false,
+      "draft": false,
+      "date": "2024-07-29",
+      "published_at": "2024-07-29T13:41:10Z",
+      "body": "- 优化本地配置的存储方式，更新后首次启动后台会自动迁移配置数据，可能会出现卡顿等现象；支持配置导入导出\n- 域名前置访问机制由单点改为轮询，以避免未来可能发生的[类似情况](https://forums.e-hentai.org/index.php?showtopic=244935&hl=round-robin)；域名前置开关默认关闭；不再支持修改host映射\n- 临时支持搜索已下载的画廊\n- 支持快捷本地屏蔽画廊上传者\n- 支持提示黎明之时与HV遭遇战事件，可在偏好设置中关闭\n- 支持预加载画廊封面，即使这些画廊还未在页面上显示，可在偏好设置中关闭\n- 支持切换显示画廊时间是否以UTC时间显示\n- 支持自定义图片缓存过期时间，应用启动时自动删除过期缓存\n- 现在搜索选项继承会应用于所有的搜索场景，而不再局限于点击标签搜索\n- 桌面模式搜索页下，点击联想标签后不再会丢失搜索框焦点\n- 当搜索时指定语言选项后，现在会将语言过滤条件拼在最前面而不是最后面，以解决部分短词组的搜索问题 #457\n- 手机与平板模式下，在搜索页面长按返回按钮可直接返回主页 #452\n- 本地评论屏蔽规则支持按内容过滤\n- 现在下载时会自动生成ComicInfo.xml元文件\n- 标签联想支持过滤-~前缀；修复部分场景下无法正确识别空格分隔的bug；优化结果排序\n- 优化评论区中的图片展示\n- 优化Extended布局下画廊列表的标签展示，将已关注标签提前\n- 优化历史记录的存储，减小存储大小（存量数据需要启动后等待后台自动处理完成）\n- 优化部分页面组件的鼠标拖动逻辑\n- 优化保存图片中断失败时的删除逻辑\n- 优化平板布局和桌面布局的下的snack样式\n- 优化更新dialog\n- 阅读页渲染添加些许延迟以优化UI渲染性能\n- 移除搜索设置中过时的选项\n- 修复在某些情况下E站原图无法加载时，保存图片闪退的bug\n- 修复部分场景下解析缩略图卡住的问题\n- 修复安卓端保存压缩图片时的内容发生变化的bug\n- 修复评论中的图链无法点击跳转的bug\n- 修复语言选项中缺少荷兰语和越南语的bug\n- 修复可以通过侧滑手势绕过安全认证的bug #449\n- 修复标签屏蔽规则中使用中文无效的bug\n- 修复部分场景下载图片失败时未正确提示的bug #462\n\n------------------------------------------------------------------------------------------\n\n- Optimize the storage method of local configuration, support configuration import and export\n- Change the domain fronting mechanism from single point to round-robin to avoid [similar issues]((https://forums.e-hentai.org/index.php?showtopic=244935&hl=round-robin)) in the future. The domain fronting switch is turned off by default. No longer support modifying host mapping\n- Support searching downloaded galleries temporarily\n- Support quick local blocking of gallery uploader\n- Support prompt for the event of the dawn and HV encounter, can be turned off in preferences setting\n- Support preloading gallery covers, even if these galleries are not yet displayed on the page, can be turned off in preferences setting\n- Support switching the display of gallery time to UTC time\n- Support custom image cache expiration time, automatically delete expired cache when the application starts\n- Now search options inheritance will be a",
+      "ipas": [
+        {
+          "name": "JHenTai_8.0.0+243.ipa",
+          "size": 15684436,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v8.0.0/JHenTai_8.0.0%2B243.ipa",
+          "id": 182539201,
+          "created_at": "2024-07-29T13:41:15Z",
+          "updated_at": "2024-07-29T13:41:16Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.5.5",
+      "name": "v7.5.5",
+      "pre": false,
+      "draft": false,
+      "date": "2024-05-21",
+      "published_at": "2024-05-21T14:27:48Z",
+      "body": "- 支持本地屏蔽系统，可屏蔽列表页中的画廊或者详情页中的评论，废弃旧本地屏蔽标签功能\r\n  - 评论页支持长按评论快速屏蔽\r\n- 支持添加收藏备注\r\n- 临时修改部分设置默认值（精简主页面开关默认开启、主页面默认只搜索NON-H）\r\n- 支持从单图链接跳转画廊详情页\r\n- 支持自定义阅读页菜单手势区域与翻页手势区域的宽度比例\r\n- 画廊排序改为自然排序\r\n- 部分评论发言过滤\r\n- 优化更新收藏标签的时机\r\n- 支持阅读页图片压缩\r\n- 修复文件搜索时的相关bug\r\n- 修复高版本安卓无法保存图片的bug\r\n- 修复部分画廊相似搜索时截取的标题不正确的bug\r\n- 修复阅读页翻页bug\r\n- 桌面端进入全屏模式时自动退出窗口最大化，以处理三方插件的全屏模式问题\r\n\r\n------------------------------------------------------------------------------------------\r\n\r\n- Support local blocking rule system, now you can block gallerys or comments by writing rules\r\n  - Support long press to block comment\r\n- Support add favorite note\r\n- Temporary change default value of some settings\r\n- Support jump to gallery detail page from single image link\r\n- Support custom the width ratio of reading page menu gesture area and page turning gesture area\r\n- Change gallery sort rule to natural sort\r\n- Filter some words for comments\r\n- Optimize refreshing watched tags\r\n- Support compress image on reading page\r\n- Fix bug with file search\r\n- Fix bug that can't save image on high version Android\r\n- Fix bug that search keyword is incorrect for some gallerys when do similar search\r\n- Fix bug for page turning in read page\r\n- Exit window maximize when enter full screen mode on desktop, fix full screen mode bug of third-party plugins",
+      "ipas": [
+        {
+          "name": "JHenTai_7.5.5+223.ipa",
+          "size": 15478603,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.5.5/JHenTai_7.5.5%2B223.ipa",
+          "id": 169213946,
+          "created_at": "2024-05-21T14:27:51Z",
+          "updated_at": "2024-05-21T14:27:52Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.5.4+222",
+      "name": "v7.5.4+222",
+      "pre": false,
+      "draft": false,
+      "date": "2024-05-21",
+      "published_at": "2024-05-21T13:00:48Z",
+      "body": "- 修复路由bug\r\n\r\n------------------------------------------------------------------------------------------\r\n\r\n- Fix route bug",
+      "ipas": [
+        {
+          "name": "JHenTai_7.5.4+222.ipa",
+          "size": 15476776,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.5.4%2B222/JHenTai_7.5.4%2B222.ipa",
+          "id": 169200093,
+          "created_at": "2024-05-21T13:00:50Z",
+          "updated_at": "2024-05-21T13:00:51Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.5.4+221",
+      "name": "v7.5.4+221",
+      "pre": false,
+      "draft": false,
+      "date": "2024-05-21",
+      "published_at": "2024-05-21T07:11:40Z",
+      "body": "- 修复评论解析、收藏解析\n\n------------------------------------------------------------------------------------------\n\n- Fix comment and favorites parsing",
+      "ipas": [
+        {
+          "name": "JHenTai_7.5.4+221.ipa",
+          "size": 15476844,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.5.4%2B221/JHenTai_7.5.4%2B221.ipa",
+          "id": 169144042,
+          "created_at": "2024-05-21T07:11:42Z",
+          "updated_at": "2024-05-21T07:11:43Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.5.3+212",
+      "name": "v7.5.3+212",
+      "pre": false,
+      "draft": false,
+      "date": "2024-05-13",
+      "published_at": "2024-05-13T15:01:02Z",
+      "body": "- 临时修改部分设置默认值（精简主页面开关默认开启、主页面默认只搜索NON-H）\n- 支持从单图链接跳转画廊详情页\n- 画廊排序改为自然排序\n- 部分评论发言过滤\n- 修复文件搜索时的相关bug\n- 修复高版本安卓无法保存图片的bug\n- 修复部分画廊相似搜索时截取的标题不正确的bug\n\n------------------------------------------------------------------------------------------\n\n- Temporary change default value of some settings\n- Support jump to gallery detail page from single image link\n- Change gallery sort rule to natural sort\n- Filter some words for comments\n- Fix bug with file search\n- Fix bug that can't save image on high version Android\n- Fix bug that search keyword is incorrect for some gallerys when do similar search",
+      "ipas": [
+        {
+          "name": "JHenTai_7.5.3+212.ipa",
+          "size": 15571733,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.5.3%2B212/JHenTai_7.5.3%2B212.ipa",
+          "id": 167652447,
+          "created_at": "2024-05-13T15:01:05Z",
+          "updated_at": "2024-05-13T15:01:06Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.5.3+208",
+      "name": "v7.5.3+208",
+      "pre": false,
+      "draft": false,
+      "date": "2024-05-04",
+      "published_at": "2024-05-04T08:16:31Z",
+      "body": "- 修复文件搜索时的相关bug\n\n------------------------------------------------------------------------------------------\n\n- Fix bug with file search",
+      "ipas": [
+        {
+          "name": "JHenTai_7.5.3+208.ipa",
+          "size": 15524621,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.5.3%2B208/JHenTai_7.5.3%2B208.ipa",
+          "id": 165936262,
+          "created_at": "2024-05-04T08:16:35Z",
+          "updated_at": "2024-05-04T08:16:36Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.5.3",
+      "name": "v7.5.3",
+      "pre": false,
+      "draft": false,
+      "date": "2024-04-24",
+      "published_at": "2024-04-24T14:14:02Z",
+      "body": "- 搜索页支持显示搜索结果数目\n- 支持为本地阅读设置预载图片数量\n- 下载页支持显示分组下画廊数量\n- Sad Panda异常支持直接跳转Wiki\n- 优化搜索弹窗category选择\n- 优化下载记录中日文标题的展示逻辑\n- 修复部分场景下下载图片错误的bug\n\n------------------------------------------------------------------------------------------\n\n- Search page supports displaying the number of search results\n- Support setting the number of preloaded images for local reading\n- Supports displaying the number of galleries in download group\n- Lead to Wiki when Sad Panda occurs\n- Optimize the category selection of the search dialog\n- Optimize the display logic of Japanese titles in download records\n- Fix bug that cannot download images in some scenarios",
+      "ipas": [
+        {
+          "name": "JHenTai_7.5.3+207.ipa",
+          "size": 15546165,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.5.3/JHenTai_7.5.3%2B207.ipa",
+          "id": 163983239,
+          "created_at": "2024-04-24T14:14:06Z",
+          "updated_at": "2024-04-24T14:14:07Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.5.2",
+      "name": "v7.5.2",
+      "pre": false,
+      "draft": false,
+      "date": "2024-04-20",
+      "published_at": "2024-04-20T14:05:19Z",
+      "body": "- 详情页显示评论投票状态\n- 修复未登录状态下部分场景无法解析阅读页面的bug\n\n------------------------------------------------------------------------------------------\n\n- Show comment vote status in detail page\n- Fix bug that cannot parse read page in some scenarios when not logged in",
+      "ipas": [
+        {
+          "name": "JHenTai_7.5.2+201.ipa",
+          "size": 15542329,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.5.2/JHenTai_7.5.2%2B201.ipa",
+          "id": 163251743,
+          "created_at": "2024-04-20T14:05:23Z",
+          "updated_at": "2024-04-20T14:05:24Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.5.1",
+      "name": "v7.5.1",
+      "pre": false,
+      "draft": false,
+      "date": "2024-04-17",
+      "published_at": "2024-04-17T07:47:25Z",
+      "body": "- 更新内置host处理域名前置问题\n------------------------------------------------------------------------------------------\n\n- Update built-in host",
+      "ipas": [
+        {
+          "name": "JHenTai_7.5.1+200.ipa",
+          "size": 15534752,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.5.1/JHenTai_7.5.1%2B200.ipa",
+          "id": 162583344,
+          "created_at": "2024-04-17T07:47:28Z",
+          "updated_at": "2024-04-17T07:47:28Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.5.0",
+      "name": "v7.5.0",
+      "pre": false,
+      "draft": false,
+      "date": "2024-04-16",
+      "published_at": "2024-04-16T11:28:48Z",
+      "body": "- 归档下载支持多线程下载\n- 支持自定义归档下载线程数\n- 归档多线程下载支持控制并发度，在下载线程不足时会自动进入等待状态\n- 详情页标签上色适配金星账号的多标签集\n- 标签设置适配标签集默认颜色\n- 桌面端支持webview登录\n- 优化删除标签时的UI\n- 优化高级设置页面加载逻辑\n- 优化相似搜索\n- 优化iOS后台模糊颜色\n- 修复某些场景下请求重定向的问题\n- 修复部分场景下无法投票评论、新增评论的bug\n- 修复socks5代理无法应用用户名密码认证的bug\n\n------------------------------------------------------------------------------------------\n\n- Support multi-thread download for archive download\n- Support customize archive download thread count\n- Support control concurrency for multi-thread archive downloading, it will wait until threads is enough\n- Add support for multiple tag set for gold star account\n- Add support for default color of tag set in tag settings\n- Support webview login on desktop\n- Optimize the UI when deleting tags\n- Optimize the loading logic of the advanced settings page\n- Optimize similar search\n- Optimize the blur color in the background of iOS\n- Fix the problem of request redirection in some scenarios\n- Fix the bug that cannot vote or add comments in some scenarios\n- Fix bug that socks5 proxy cannot apply username and password authentication",
+      "ipas": [
+        {
+          "name": "JHenTai_7.5.0+198.ipa",
+          "size": 15531176,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.5.0/JHenTai_7.5.0%2B198.ipa",
+          "id": 162388511,
+          "created_at": "2024-04-16T11:28:52Z",
+          "updated_at": "2024-04-16T11:28:53Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.4.13+195",
+      "name": "v7.4.13+195",
+      "pre": true,
+      "draft": false,
+      "date": "2024-04-09",
+      "published_at": "2024-04-09T16:20:45Z",
+      "body": "- 修复socks5代理无法应用用户名密码认证的bug\r\n\r\n------------------------------------------------------------------------------------------\r\n\r\n- Fix bug that socks5 proxy cannot apply username and password authentication",
+      "ipas": [
+        {
+          "name": "JHenTai_7.4.13+195.ipa",
+          "size": 15533706,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.4.13%2B195/JHenTai_7.4.13%2B195.ipa",
+          "id": 161166991,
+          "created_at": "2024-04-09T16:20:49Z",
+          "updated_at": "2024-04-09T16:20:50Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.4.13+194",
+      "name": "v7.4.13+194",
+      "pre": true,
+      "draft": false,
+      "date": "2024-04-06",
+      "published_at": "2024-04-06T05:38:39Z",
+      "body": "- 修复修改代理设置后未同步至归档下载的bug\r\n- 修复移动端获取代理配置的bug\r\n\r\n------------------------------------------------------------------------------------------\r\n\r\n- Fix bug that proxy settings are not synchronized to the archive download after modification\r\n- Fix bug with archive download of proxy settings on mobile",
+      "ipas": [
+        {
+          "name": "JHenTai_7.4.13+194.ipa",
+          "size": 15534793,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.4.13%2B194/JHenTai_7.4.13%2B194.ipa",
+          "id": 160609087,
+          "created_at": "2024-04-06T05:38:44Z",
+          "updated_at": "2024-04-06T05:38:45Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.4.13+193",
+      "name": "v7.4.13+193",
+      "pre": true,
+      "draft": false,
+      "date": "2024-04-04",
+      "published_at": "2024-04-04T15:25:54Z",
+      "body": "- 桌面端支持webview登录\r\n- 归档多线程下载支持读取代理配置\r\n- 归档多线程下载支持控制并发度，在下载线程不足时会自动进入等待状态\r\n- 优化归档多线程时出现410、429时的提示\r\n- 修复归档多线程下载时的若干bug\r\n\r\n------------------------------------------------------------------------------------------\r\n\r\n- Support webview login on desktop\r\n- Support load proxy config for multi-thread archive downloading\r\n- Support control concurrency for multi-thread archive downloading, it will wait until threads is enough\r\n- Optimized hints when 410、429 error occurs for multi-thread archive downloading\r\n- Fix several bugs for multi-thread archive downloading",
+      "ipas": [
+        {
+          "name": "JHenTai_7.4.13+193.ipa",
+          "size": 15525511,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.4.13%2B193/JHenTai_7.4.13%2B193.ipa",
+          "id": 160308495,
+          "created_at": "2024-04-04T15:25:57Z",
+          "updated_at": "2024-04-04T15:25:58Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.4.13+190",
+      "name": "v7.4.13+190",
+      "pre": true,
+      "draft": false,
+      "date": "2024-04-01",
+      "published_at": "2024-04-01T17:37:10Z",
+      "body": "- 支持自定义归档下载线程数\r\n- 修复归档多线程下载时部分情况下文件操作失败的bug\r\n- 修复归档多线程下载时部分情况下无法删除本地已下载文件的bug\r\n\r\n------------------------------------------------------------------------------------------\r\n\r\n- Support customize archive download thread count\r\n- Fix the bug that file operation fails in some cases when downloading archive\r\n- Fix the bug that file deletion fails in some cases when downloading archive",
+      "ipas": [
+        {
+          "name": "JHenTai_7.4.13+190.ipa",
+          "size": 15516550,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.4.13%2B190/JHenTai_7.4.13%2B190.ipa",
+          "id": 159728008,
+          "created_at": "2024-04-01T17:37:13Z",
+          "updated_at": "2024-04-01T17:37:14Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.4.13+188",
+      "name": "v7.4.13+188",
+      "pre": true,
+      "draft": false,
+      "date": "2024-03-30",
+      "published_at": "2024-03-30T19:02:34Z",
+      "body": "- 归档下载切换为4线程下载\r\n- 详情页标签上色适配金星账号的多标签集\r\n- 标签设置适配标签集默认颜色\r\n- 优化删除标签时的UI\r\n- 优化高级设置页面加载逻辑\r\n- 优化相似搜索\r\n- 优化iOS后台模糊颜色\r\n- 修复某些场景下请求重定向的问题\r\n\r\n------------------------------------------------------------------------------------------\r\n\r\n- Support 4-thread download for archive download\r\n- Add support for multiple tag set for gold star account\r\n- Add support for default color of tag set in tag settings\r\n- Optimize the UI when deleting tags\r\n- Optimize the loading logic of the advanced settings page\r\n- Optimize similar search\r\n- Optimize the blur color in the background of iOS\r\n- Fix the problem of request redirection in some scenarios",
+      "ipas": [
+        {
+          "name": "JHenTai_7.4.13+188.ipa",
+          "size": 15505598,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.4.13%2B188/JHenTai_7.4.13%2B188.ipa",
+          "id": 159449703,
+          "created_at": "2024-03-30T19:02:40Z",
+          "updated_at": "2024-03-30T19:02:41Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.4.13+176",
+      "name": "v7.4.13+176",
+      "pre": false,
+      "draft": false,
+      "date": "2024-03-11",
+      "published_at": "2024-03-11T16:43:31Z",
+      "body": "- 修复部分场景下无法投票评论、新增评论的bug\r\n\r\n------------------------------------------------------------------------------------------\r\n\r\n- Fix the bug that cannot vote or add comments in some scenarios",
+      "ipas": [
+        {
+          "name": "JHenTai_7.4.13+176.ipa",
+          "size": 15469527,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.4.13%2B176/JHenTai_7.4.13%2B176.ipa",
+          "id": 156112053,
+          "created_at": "2024-03-11T16:43:36Z",
+          "updated_at": "2024-03-11T16:43:37Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.4.13",
+      "name": "v7.4.13",
+      "pre": false,
+      "draft": false,
+      "date": "2024-03-09",
+      "published_at": "2024-03-09T16:08:50Z",
+      "body": "- 支持隐藏快速回顶按钮\n- 支持标记出已过期的画廊种子\n- 现在画廊图片加载失败时，会自动尝试重新解析其他节点\n- 优化标签评分的状态更新逻辑\n- 优化详情页标题\n- 优化部分网络错误的提示文案\n- 优化日志页的显示\n- 优化标签搜索\n- 优化历史记录读取性能\n- 优化下载页列表布局的性能，支持取消列表动画\n- 下载时优先使用列表页的标题\n- 修复评分画廊后UI状态未更新的bug\n- 修复详情页刷新时的UI bug\n- 修复部分场景下删除本地画廊时的bug\n- 修复无法删除超分图片的bug\n- 修复部分情况下无法超分图片的bug\n- 修复在关闭标签搜索继承时点击tag搜索时的路由bug\n- 修复下载页列表布局下暂停时进度条颜色显示不正确的bug\n- 修复部分情况下509识别错误的bug\n- 修复瀑布流布局下，历史页面无法删除单条历史记录的bug\n\n------------------------------------------------------------------------------------------\n\n- Support hiding the quick back to top FAB\n- Support marking outdated gallery torrents\n- Now when the gallery image fails to load, it will automatically try to reparse other nodes\n- Optimize the status update logic of tag rating\n- Optimize gallery title in details page\n- Optimized some network error information\n- Optimize the display of log page\n- Optimize tag search\n- Optimize history record reading performance\n- Optimize the performance of the download page list layout, support disable list animation\n- Use gallery title in list page for download\n- Fix the bug that the status is not updated after rating\n- Fix UI bug when refreshing the details page\n- Fix the bug of deleting local gallery in some scenarios\n- Fix the bug that super-resolution images cannot be deleted\n- Fix the bug that super-resolution images cannot be generated in some cases\n- Fix the routing bug when clicking tag search when closing tag search inheritance\n- Fix the bug that the progress bar color is displayed incorrectly when pausing in the download page list layout\n- Fix the bug of 509 recognition error in some cases\n- Fix the bug that the history page cannot delete a single history record in the waterfall flow layout",
+      "ipas": [
+        {
+          "name": "JHenTai_7.4.13+175.ipa",
+          "size": 15468099,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.4.13/JHenTai_7.4.13%2B175.ipa",
+          "id": 155791148,
+          "created_at": "2024-03-09T16:08:55Z",
+          "updated_at": "2024-03-09T16:08:56Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.4.12+172",
+      "name": "v7.4.12+172",
+      "pre": false,
+      "draft": false,
+      "date": "2024-03-09",
+      "published_at": "2024-03-09T07:49:45Z",
+      "body": "- 修复部分情况下509识别错误的bug\n\n------------------------------------------------------------------------------------------\n\n- Fix the bug of 509 recognition error in some cases",
+      "ipas": [
+        {
+          "name": "JHenTai_7.4.12+172.ipa",
+          "size": 15457064,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.4.12%2B172/JHenTai_7.4.12%2B172.ipa",
+          "id": 155752732,
+          "created_at": "2024-03-09T07:49:48Z",
+          "updated_at": "2024-03-09T07:49:48Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.4.12+164",
+      "name": "v7.4.12+164",
+      "pre": false,
+      "draft": false,
+      "date": "2024-02-28",
+      "published_at": "2024-02-28T13:35:07Z",
+      "body": "- 优化部分网络错误的提示文案\n------------------------------------------------------------------------------------------\n\n- Optimized some network error information",
+      "ipas": [
+        {
+          "name": "JHenTai_7.4.12+164.ipa",
+          "size": 15401311,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.4.12%2B164/JHenTai_7.4.12%2B164.ipa",
+          "id": 154005440,
+          "created_at": "2024-02-28T13:35:10Z",
+          "updated_at": "2024-02-28T13:35:11Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.4.12+163",
+      "name": "v7.4.12+163",
+      "pre": false,
+      "draft": false,
+      "date": "2024-02-28",
+      "published_at": "2024-02-28T13:17:38Z",
+      "body": "- 支持隐藏快速回顶按钮\n------------------------------------------------------------------------------------------\n\n- Support hiding the quick back to top FAB",
+      "ipas": [
+        {
+          "name": "JHenTai_7.4.12+163.ipa",
+          "size": 15401167,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.4.12%2B163/JHenTai_7.4.12%2B163.ipa",
+          "id": 154002504,
+          "created_at": "2024-02-28T13:17:42Z",
+          "updated_at": "2024-02-28T13:17:43Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.4.12+162",
+      "name": "v7.4.12+162",
+      "pre": false,
+      "draft": false,
+      "date": "2024-02-27",
+      "published_at": "2024-02-27T09:42:12Z",
+      "body": "- 优化详情页标题\n------------------------------------------------------------------------------------------\n\n- Optimize gallery title in details page",
+      "ipas": [
+        {
+          "name": "JHenTai_7.4.12+162.ipa",
+          "size": 15399939,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.4.12%2B162/JHenTai_7.4.12%2B162.ipa",
+          "id": 153779327,
+          "created_at": "2024-02-27T09:42:17Z",
+          "updated_at": "2024-02-27T09:42:18Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.4.12+160",
+      "name": "v7.4.12+160",
+      "pre": false,
+      "draft": false,
+      "date": "2024-02-27",
+      "published_at": "2024-02-27T03:35:22Z",
+      "body": "- 优化标签评分的状态更新逻辑\n- 修复评分画廊后UI状态未更新的bug\n- 修复详情页刷新时的UI bug\n\n------------------------------------------------------------------------------------------\n\n- Optimize the status update logic of tag rating\n- Fix the bug that the status is not updated after rating\n- Fix UI bug when refreshing the details page",
+      "ipas": [
+        {
+          "name": "JHenTai_7.4.12+160.ipa",
+          "size": 15400467,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.4.12%2B160/JHenTai_7.4.12%2B160.ipa",
+          "id": 153740666,
+          "created_at": "2024-02-27T03:35:27Z",
+          "updated_at": "2024-02-27T03:35:28Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.4.12",
+      "name": "v7.4.12",
+      "pre": false,
+      "draft": false,
+      "date": "2024-02-26",
+      "published_at": "2024-02-26T11:59:07Z",
+      "body": "- 移动端从上至下阅读方向下支持预留顶部刘海区域\n- 修复收藏画廊后UI状态未更新的bug\n\n------------------------------------------------------------------------------------------\n\n- Support adding padding before first image to avoid notch and status bar on mobile with top-to-bottom read direction\n- Fix the bug that the status is not updated after favorite",
+      "ipas": [
+        {
+          "name": "JHenTai_7.4.12+159.ipa",
+          "size": 15399994,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.4.12/JHenTai_7.4.12%2B159.ipa",
+          "id": 153612590,
+          "created_at": "2024-02-26T11:59:12Z",
+          "updated_at": "2024-02-26T11:59:13Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.4.11",
+      "name": "v7.4.11",
+      "pre": false,
+      "draft": false,
+      "date": "2024-02-25",
+      "published_at": "2024-02-25T15:11:12Z",
+      "body": "- 偏好设置中支持搜索时将中文标签搜索结果按热度排序。感谢[e-hentai-db](https://github.com/ccloli/e-hentai-db)\r\n  和[e-hentai-tag-count](https://github.com/poly000/e-hentai-tag-count)\r\n- Linux发布产物改为.deb与.AppImage文件。感谢[madoka773](https://github.com/madoka773)\r\n- 重新添加自动重定向至表站的设置，以应对部分ip无法访问表站的问题\r\n- 支持自动创建.nomedia文件\r\n- 支持处理下载原图时GP不足的情况\r\n- 画廊详情页支持双标题\r\n- 平板布局和桌面布局下，使用系统返回键返回时，会优先弹出右侧页面\r\n- 阅读页支持去除滚动条\r\n- 优化桌面端拖动文本框的逻辑\r\n- 在添加快速搜索项时，会检查是否已有完全相同的项\r\n- 画廊详情页不再展示.ehviewer信息\r\n- 网络超时提示文本本地化\r\n- 瀑布流布局下，增加图片最大长度限制\r\n- 现在在访问被版权删除的画廊时，会兜底请求元数据进行展示\r\n- 支持在应用启动时自动恢复下载任务\r\n- 关注标签支持选择标签集\r\n- 详情页支持显示标签投票状态（需要手动开启）\r\n- 优化画廊详情信息UI\r\n- 优化本地画廊图片的排序逻辑\r\n- 优化下载归档时E站服务器崩溃时的处理逻辑\r\n- 修复在某些情况下，下载画廊部分图片状态错误的bug\r\n- 修复瀑布流大布局中，画廊标题和标签居中的bug\r\n- 修复E站更新后无法重置图片配额的bug\r\n- 修复保存原图时未删除缓存的bug\r\n- 修复桌面端阅读页在水平列表布局下，放大图片后无法垂直拖动图片的bug\r\n- 修复部分输入框会吊起安全键盘的问题\r\n- 修复iOS下更新版本后保存原图失败的bug\r\n- 修复手动重新下载的状态bug\r\n- 修复瀑布流布局下图片周围存在空白区域的bug\r\n- 修复在未选择显示标签的画廊列表布局时，详情页画廊语言展示错误的bug\r\n- 修复详情页跳页后缩略图列数错误的bug\r\n- 修复图片超分时对于gif图片的处理逻辑bug\r\n- 修复重新下载后UI状态不正确的bug\r\n- 升级数据库组件、网络组件、缓存组件、cookie组件\r\n\r\n------------------------------------------------------------------------------------------\r\n\r\n- Support sorting Chinese tag search results by popularity when searching.\r\n  Thanks to [e-hentai-db](https://github.com/ccloli/e-hentai-db)\r\n  and [e-hentai-tag-count](https://github.com/poly000/e-hentai-tag-count)\r\n- Add back the setting of automatically redirecting to the EH site to deal with the problem that some IPs cannot\r\n  access the EH site\r\n- Support to create .nomedia file automatically\r\n- Support to process the situation of insufficient GP when downloading the original image\r\n- Support display original and japanese title in gallery details page\r\n- Under the tablet layout and desktop layout, when using the system return key to return, the right page will be\r\n  popped up first\r\n- The reading page supports removing the scroll bar\r\n- Optimize the logic of dragging text boxes on the desktop\r\n- When adding a quick search item, check whether there is a completely identical item\r\n- The gallery details ",
+      "ipas": [
+        {
+          "name": "JHenTai_7.4.11+157.ipa",
+          "size": 15399263,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.4.11/JHenTai_7.4.11%2B157.ipa",
+          "id": 153478635,
+          "created_at": "2024-02-25T15:11:14Z",
+          "updated_at": "2024-02-25T15:11:15Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.4.10+149",
+      "name": "v7.4.10+149",
+      "pre": false,
+      "draft": false,
+      "date": "2023-12-31",
+      "published_at": "2023-12-31T19:18:09Z",
+      "body": "- 修复v7.4.8中引入的里站访问bug\n\n------------------------------------------------------------------------------------------\n\n- Fix the bug of accessing the EX site introduced in v7.4.8",
+      "ipas": [
+        {
+          "name": "JHenTai_7.4.10+149.ipa",
+          "size": 15977448,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.4.10%2B149/JHenTai_7.4.10%2B149.ipa",
+          "id": 143176222,
+          "created_at": "2023-12-31T19:18:13Z",
+          "updated_at": "2023-12-31T19:18:14Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.4.9+148",
+      "name": "v7.4.9+148",
+      "pre": false,
+      "draft": false,
+      "date": "2023-12-31",
+      "published_at": "2023-12-31T17:59:56Z",
+      "body": "- 修复v7.4.8中引入的下载超时bug\n\n------------------------------------------------------------------------------------------\n\n- Fix the download timeout bug introduced in v7.4.8",
+      "ipas": [
+        {
+          "name": "JHenTai_7.4.9+148.ipa",
+          "size": 15974866,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.4.9%2B148/JHenTai_7.4.9%2B148.ipa",
+          "id": 143170362,
+          "created_at": "2023-12-31T17:59:59Z",
+          "updated_at": "2023-12-31T18:00:00Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.4.8+147",
+      "name": "v7.4.8+147",
+      "pre": false,
+      "draft": false,
+      "date": "2023-12-31",
+      "published_at": "2023-12-31T17:24:57Z",
+      "body": "- 移动端支持自定义阅读页亮度\r\n- 现在所有平台和布局模式下均可以自定义鼠标滚轮滚动速度\r\n- 阅读页在从上至下布局模式下，现在可以支持自定义图片区域宽度\r\n- 下载设置中支持自定义默认下载分组\r\n- 单页和双列阅读方向下，支持鼠标滚轮翻页\r\n- 桌面布局下，所有右侧页面支持侧键返回与esc返回\r\n- 现在阅读页在滚动时会强制禁用点击翻页手势，防止误触\r\n- 支持关闭阅读页点击翻页手势\r\n- 现在详情页点击标题时不再自动搜索标题，但支持选中后搜索\r\n- 详情页支持查看当前画廊的父子画廊\r\n- 优化保存图片时的图片命名规则\r\n- 优化解压归档时的icon显示\r\n- 优化列表页部分UI展示，现在会显示画廊是否已下载\r\n- 收藏页和关注页搜索不再继承关键字\r\n- 去除自动重定向至表站的设置，现在会强制优先访问表站画廊链接\r\n- 去除下载超时设置，现在下载图片不会超时中断\r\n- 支持自定义详情页缩略图列数\r\n- 不再支持自动创建Profile，改为自行选择要在应用内使用的Profile\r\n- 现在改变下载路径时只会自动复制由JHenTai下载的画廊图片，不再移动其他文件\r\n- 修复下载已被版权删除的画廊时，不会自动停止下载的bug\r\n- 修复在部分场景下，自动阅读模式无法滚动到末尾的bug\r\n- 修复阅读页修改图片间隔时，无法立即生效的bug\r\n- **修复手机端在切换左侧Tab后，原Tab下的列表滚动进度丢失的bug**\r\n\r\n------------------------------------------------------------------------------------------\r\n\r\n- Support customizing the brightness of the reading page on the mobile terminal\r\n- Now you can customize the mouse wheel scrolling speed in all platforms and layout modes\r\n- In the top to bottom layout mode, the reading page can now support customizing the width of the image area\r\n- The download settings support customizing the default download group\r\n- In the single page and double column reading direction, support mouse wheel page turning\r\n- In the desktop layout, all right pages support side key return and esc return\r\n- Now the reading page will forcibly disable the click page turning gesture when scrolling to prevent misoperation\r\n- Support turning off the click page turning gesture on the reading page\r\n- Now when clicking the title on the details page, it will no longer automatically search the title, but support searching after selecting\r\n- The details page supports viewing the parent and child galleries of the current gallery\r\n- Optimize the toast message when canceling favorites\r\n- Optimize the image naming rules when saving images\r\n- Optimize the icon display when decompressing archives\r\n- Optimize the UI display of some list pages, now it will show whether the gallery has been downloaded\r\n- The search in favorites and following page no longer inherits ke",
+      "ipas": [
+        {
+          "name": "JHenTai_7.4.8+147.ipa",
+          "size": 15974825,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.4.8%2B147/JHenTai_7.4.8%2B147.ipa",
+          "id": 143168380,
+          "created_at": "2023-12-31T17:25:00Z",
+          "updated_at": "2023-12-31T17:25:01Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.4.7+146",
+      "name": "v7.4.7+146",
+      "pre": false,
+      "draft": false,
+      "date": "2023-11-26",
+      "published_at": "2023-11-26T16:13:46Z",
+      "body": "- 修复v7.4.6版本，部分windows端用户无法打开应用的bug\n- 优化启动时读取已下载画廊的速度\n- 优化桌面端保存至图库时的图片命名规则\n- 桌面端使用新的窗口组件(Linux和macOS系统未深入优化，若有体验问题可反馈)\n- 桌面端支持F11全屏\n- 桌面端支持在偏好设置中配置以全屏模式启动\n- 现在单张图片若下载超时时未下载到任何字节，将直接进行重新解析而不是重试下载，从而快速解决无法访问部分H@H节点的问题\n- 修复样式设置里网格布局列数修改为自动不生效的bug\n- 修复里站无法正确解析原图链接的bug\n\n------------------------------------------------------------------------------------------\n\n- Fix the bug that some Windows users cannot open the application in v7.4.6\n- Optimize the speed of scanning downloaded galleries when launching\n- Optimize the naming rule of images when saving on desktop\n- Use new window component on desktop(you can open a issue if you meet problem on Linux and macOS)\n- Support F11 to toggle full screen mode on desktop\n- Support to launch in full screen mode on desktop\n- Now if a single image fails to download due to timeout, it will be reparsed directly instead of retrying to download, to quickly solve the problem of being unable to access some H@H nodes\n- Fix the bug that the number of columns of grid layout in style settings does not take effect when modified to auto\n- Fix the bug that the original image link cannot be parsed correctly on EX site",
+      "ipas": [
+        {
+          "name": "JHenTai_7.4.7+146.ipa",
+          "size": 15864085,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.4.7%2B146/JHenTai_7.4.7%2B146.ipa",
+          "id": 137522321,
+          "created_at": "2023-11-26T16:13:51Z",
+          "updated_at": "2023-11-26T16:13:52Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.4.6+145",
+      "name": "v7.4.6+145",
+      "pre": false,
+      "draft": false,
+      "date": "2023-11-02",
+      "published_at": "2023-11-02T15:25:34Z",
+      "body": "- 阅读页支持反转翻页方向\n- 图片超分支持选择gpu-id\n- 图片超分支持realcugan(相关设置已恢复默认)\n- 优化删除搜索记录的逻辑，支持删除单条搜索记录\n- 优化高级设置页面读取日志大小的逻辑\n- 阅读页支持滚动时禁用手势，用于解决想点击屏幕让滚动停止时，容易误触翻页的问题\n- 修复本地画廊在某些情况下图片顺序错误的bug\n- 修复关注页下筛选项失效的bug\n- 修复里站评论区图片无法显示的bug\n- 下载归档时部分场景下增加提示信息\n- 修复macOS下不能重置下载路径的bug\n- 修复访问统计无法解析的bug\n\n------------------------------------------------------------------------------------------\n\n- Support to reverse page turning direction in reading page\n- Support to select gpu-id in image super resolution\n- Support realcugan in image super resolution(related settings have been reset to default)\n- Optimize the logic of deleting search history, support to delete single search history\n- Optimize the logic of reading log size in advanced settings page\n- Support to disable gesture when scrolling in reading page\n- Fix a bug that local gallery may show images in wrong order in some cases\n- Fix a bug that filter options in watched page may not work\n- Fix a bug that images in comment may not show in EX site\n- Add some tips when downloading archive\n- Fix a bug that download path cannot be reset on macOS\n- Fix a bug that access statistics cannot be parsed",
+      "ipas": [
+        {
+          "name": "JHenTai_7.4.6+145.ipa",
+          "size": 15820890,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.4.6%2B145/JHenTai_7.4.6%2B145.ipa",
+          "id": 133610620,
+          "created_at": "2023-11-02T15:25:37Z",
+          "updated_at": "2023-11-02T15:25:38Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.4.5+144",
+      "name": "v7.4.5+144",
+      "pre": false,
+      "draft": false,
+      "date": "2023-10-27",
+      "published_at": "2023-10-27T15:22:42Z",
+      "body": "1. 补充适配原图保存与下载逻辑\n\n------------------------------------------------------------------------------------------\n\n1. Fix the problem with reading or download original image",
+      "ipas": [
+        {
+          "name": "JHenTai_7.4.5+144.ipa",
+          "size": 15814077,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.4.5%2B144/JHenTai_7.4.5%2B144.ipa",
+          "id": 132669236,
+          "created_at": "2023-10-27T15:22:48Z",
+          "updated_at": "2023-10-27T15:22:49Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.4.4+143",
+      "name": "v7.4.4+143",
+      "pre": false,
+      "draft": false,
+      "date": "2023-10-27",
+      "published_at": "2023-10-27T13:03:44Z",
+      "body": "1. Fix the problem that online reading or downloading is not available due to the update of E-Hentai on 10.27\r\n\r\n------------------------------------------------------------------------------------------\r\n\r\n1. 适配10.27日E站更新导致无法阅读&下载的问题",
+      "ipas": [
+        {
+          "name": "JHenTai_7.4.4+143.ipa",
+          "size": 15813907,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.4.4%2B143/JHenTai_7.4.4%2B143.ipa",
+          "id": 132649101,
+          "created_at": "2023-10-27T13:03:49Z",
+          "updated_at": "2023-10-27T13:03:50Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.4.3+142",
+      "name": "v7.4.3+142",
+      "pre": false,
+      "draft": false,
+      "date": "2023-09-17",
+      "published_at": "2023-09-17T08:26:37Z",
+      "body": "1. 手机布局下支持在偏好设置中关闭排行榜和热门模块（可在偏好设置中更改）\n2. 搜索框内输入画廊链接时支持直接跳转至详情页\n3. 默认向下滚动时隐藏FAB（可在偏好设置中更改）\n4. 添加阅读方向类型\n5. 处理强杀App时无法记录阅读进度的问题\n6. 详情页点击标签搜索时 支持不继承上一次搜索配置（可在偏好设置中更改）\n7. 兜底处理修改详情页缩略图数量后，加载缩略图卡住的bug\n8. 现在下载会强制优先下载最老的画廊\n9. 支持同时下载同一优先级下的所有画廊\n10. 修复部分场景下下载顺序错误的bug\n11. 修复重新下载已经完成的画廊时，页面显示错误的bug\n12. 修复无法分享至应用的bug\n13. 修复部分归档画廊阅读时顺序错误的bug，如第41页在第5页之前\n14. 修复H@H Dialog中GP和Credit顺序错误的bug\n15. 修复某些场景下，读取本地归档图片失败的bug\n\n------------------------------------------------------------------------------------------\n\n1. Support remove ranklist and popular modules in mobile layout(can be changed in preference setting)\n2. Support jumping to detail page when input gallery link in search bar\n3. Hide FAB when scrolling down by default(can be changed in preference setting)\n4. Add a new reading direction type\n5. Fix the problem that the reading progress cannot be recorded when the app is killed\n6. Support not inheriting the last search options for tag search in detail page(can be changed in preference setting)\n7. Fix the bug with thumbnail loading in some extreme cases\n8. Now the oldest gallery will be downloaded first\n9. Support downloading all galleries with same priority simultaneously\n10. Fix the bug with wrong download order in some cases\n11. Fix a bug with re-downloading gallery if we have already downloaded it\n12. Fix a bug with wrong image order for some archives\n13. Fix a bug with sharing\n14. Fix a bug with GP and Credit order in H@H Dialog\n15. Fix a bug that local archive images cannot be loaded in some cases",
+      "ipas": [
+        {
+          "name": "JHenTai_7.4.3+142.ipa",
+          "size": 15815028,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.4.3%2B142/JHenTai_7.4.3%2B142.ipa",
+          "id": 126425120,
+          "created_at": "2023-09-17T08:26:41Z",
+          "updated_at": "2023-09-17T08:26:42Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.4.1+140",
+      "name": "v7.4.1+140",
+      "pre": false,
+      "draft": false,
+      "date": "2023-07-27",
+      "published_at": "2023-07-27T13:34:19Z",
+      "body": "1. 现在给画廊标签投票并刷新页面后，会显示标签的投票状态\n2. 支持默认收藏夹\n3. 优化阅读方向的展示\n4. 优化移动端阅读页UI\n\n------------------------------------------------------------------------------------------\n\n1. Display own vote status of gallery tag\n2. Support default favorite selection\n3. Optimize reading direction\n4. Optimize reading page UI on mobile",
+      "ipas": [
+        {
+          "name": "JHenTai_7.4.1+140.ipa",
+          "size": 16077607,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.4.1%2B140/JHenTai_7.4.1%2B140.ipa",
+          "id": 118901183,
+          "created_at": "2023-07-27T13:34:22Z",
+          "updated_at": "2023-07-27T13:34:23Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.4.0+139",
+      "name": "v7.4.0+139",
+      "pre": false,
+      "draft": false,
+      "date": "2023-07-23",
+      "published_at": "2023-07-23T15:55:40Z",
+      "body": "1. 阅读页支持锁定屏幕方向\r\n2. 支持关闭音量键翻页功能\r\n3. 支持自定义手机布局下左右两侧抽屉菜单的手势区域宽度\r\n4. 手机布局下从主页进入排行榜和热门时不再新建路由页面\r\n5. 详情页右上角按钮布局优化\r\n6. 支持手动为画廊增加标签\r\n7. 将原来的双击放大手势和单击后拖拽放大手势分离，可在设置中分别开启\r\n8. 支持设置启动时的默认菜单\r\n9. 修复在双列阅读模式下放大后无法左右移动图片的bug\r\n\r\n------------------------------------------------------------------------------------------\r\n\r\n1. Support lock screen orientation in reading page\r\n2. Support disable volume key page turning\r\n3. Support customizing drawer gesture edge width\r\n4. Don't create new route page when entering ranklist and popular page from home dashboard page in mobile layout\r\n5. Optimize top right button layout in detail page\r\n6. Support manually adding tags for gallery\r\n7. Separate double tap zoom gesture and tap drag zoom gesture, they can be enabled separately in settings now\r\n8. Support setting default tab when app starts\r\n9. Fix the bug that can't drag image in double column read mode",
+      "ipas": [
+        {
+          "name": "JHenTai_7.4.0+139.ipa",
+          "size": 16077650,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.4.0%2B139/JHenTai_7.4.0%2B139.ipa",
+          "id": 118251933,
+          "created_at": "2023-07-23T15:55:43Z",
+          "updated_at": "2023-07-23T15:55:44Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.3.5+138",
+      "name": "v7.3.5+138",
+      "pre": false,
+      "draft": false,
+      "date": "2023-07-16",
+      "published_at": "2023-07-16T06:54:45Z",
+      "body": "1. 详情页布局优化\n2. 支持修改收藏页排序条件\n3. 支持在详情页直接删除当前画廊的下载文件\n4. 手机布局下左侧菜单支持上下滚动\n5. 在线阅读模式下支持重新加载图片\n\n------------------------------------------------------------------------------------------\n\n1. Optimize the layout of detail page\n2. Support changing the sort condition in favorite page\n3. Support deleting downloaded files of current gallery in detail page\n4. Make left menu scrollable in mobile layout\n5. Support reloading images in online reading",
+      "ipas": [
+        {
+          "name": "JHenTai_7.3.5+138.ipa",
+          "size": 16059782,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.3.5%2B138/JHenTai_7.3.5%2B138.ipa",
+          "id": 117215156,
+          "created_at": "2023-07-16T06:54:51Z",
+          "updated_at": "2023-07-16T06:54:52Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.3.4+137",
+      "name": "v7.3.4+137",
+      "pre": false,
+      "draft": false,
+      "date": "2023-07-11",
+      "published_at": "2023-07-11T07:15:29Z",
+      "body": "1. 支持隐藏评论、显示所有评论\n2. `本地标签设置`移到`偏好设置`下\n3. 修复应用启动时未自动更新标签翻译数据的bug\n4. 修复账号密码登录失败时解析失败的bug\n5. 修复部分npe\n\n------------------------------------------------------------------------------------------\n\n1. Support hide comments and show all comments\n2. Move `Local Tag Setting` to `Preference Setting`\n3. Fix the bug with password login\n4. Fix some npe",
+      "ipas": [
+        {
+          "name": "JHenTai_7.3.4+137.ipa",
+          "size": 16054258,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.3.4%2B137/JHenTai_7.3.4%2B137.ipa",
+          "id": 116474074,
+          "created_at": "2023-07-11T07:15:34Z",
+          "updated_at": "2023-07-11T07:15:35Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.3.3+136",
+      "name": "v7.3.3+136",
+      "pre": false,
+      "draft": false,
+      "date": "2023-07-07",
+      "published_at": "2023-07-07T13:27:05Z",
+      "body": "1. 多线程优化\n2. 现在更新画廊时也会同步迁移原画廊已AI放大过的图片数据\n3. 修复在线阅读在双页模式下，图片大小异常的bug\n4. 修复在双页模式下，AI放大后的图片布局异常的bug\n\n------------------------------------------------------------------------------------------\n\n1. Multi-thread optimization\n2. When updating the gallery, the AI-upscaled image data from the original gallery will also be synchronously migrated\n3. Fix the bug with image size in online reading in double column mode\n4. Fix the bug that the wrong layout of AI-upscaled images in double column mode",
+      "ipas": [
+        {
+          "name": "JHenTai_7.3.3+136.ipa",
+          "size": 16045020,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.3.3%2B136/JHenTai_7.3.3%2B136.ipa",
+          "id": 115980300,
+          "created_at": "2023-07-07T13:27:11Z",
+          "updated_at": "2023-07-07T13:27:12Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.3.1+134",
+      "name": "v7.3.1+134",
+      "pre": false,
+      "draft": false,
+      "date": "2023-07-06",
+      "published_at": "2023-07-06T13:29:47Z",
+      "body": "1. 优化多线程相关\n\n------------------------------------------------------------------------------------------\n\n1. Fix bug with thread",
+      "ipas": [
+        {
+          "name": "JHenTai_7.3.1+134.ipa",
+          "size": 16040564,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.3.1%2B134/JHenTai_7.3.1%2B134.ipa",
+          "id": 115830167,
+          "created_at": "2023-07-06T13:29:53Z",
+          "updated_at": "2023-07-06T13:29:54Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.3.0+133",
+      "name": "v7.3.0+133",
+      "pre": false,
+      "draft": false,
+      "date": "2023-07-06",
+      "published_at": "2023-07-06T11:50:25Z",
+      "body": "1. 双页阅读模式下，自动识别跨页（宽度>长度）并单独显示\n2. Linux系统下应用目录由`~/Documents`改为`~/.local/share/jhentai`\n3. 下载时利用缓存加速\n4. 优化桌面端多线程解析的性能\n5. 现在被本地标签过滤的画廊会直接不显示\n6. 修复手机布局下主页排行榜和热门部分的画廊未应用本地标签屏蔽的问题\n7. 修复一些取消下载后的报错\n\n------------------------------------------------------------------------------------------\n\n1. Recognize spread page in double-column read mode and display spread page in a single page\n2. Change application directory from `~/Documents` to `~/.local/share/jhentai` in Linux\n3. Use cache to speed up download\n4. Optimize the performance of multi-threaded parsing in desktop layout\n5. Now galleries filtered by local tags will not be displayed\n6. Fix the bug that galleries are not filtered by local tags at home page in mobile layout\n7. Fix some errors after canceling download",
+      "ipas": [
+        {
+          "name": "JHenTai_7.3.0+133.ipa",
+          "size": 16045734,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.3.0%2B133/JHenTai_7.3.0%2B133.ipa",
+          "id": 115817844,
+          "created_at": "2023-07-06T11:50:29Z",
+          "updated_at": "2023-07-06T11:50:30Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.2.3+132",
+      "name": "v7.2.3+132",
+      "pre": false,
+      "draft": false,
+      "date": "2023-06-27",
+      "published_at": "2023-06-27T15:29:43Z",
+      "body": "1. iOS和macOS现在也可以自定义本地画廊扫描路径了\n2. 支持修改标签颜色\n3. 阅读页限制缩略图分辨率大小，移动端额外会限制图片分辨率大小\n4. 修复修改标签权重时，无法设置为负数的bug\n5. 修复修改下载设置的bug\n\n------------------------------------------------------------------------------------------\n\n1. iOS and macOS can now customize the local gallery scan path\n2. Add support to customize tag color\n3. Add limit to image resolution in read page\n4. Fix the bug that the tag weight cannot be set to a negative number\n5. Fix the bug with download setting",
+      "ipas": [
+        {
+          "name": "JHenTai_7.2.3+132.ipa",
+          "size": 16007553,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.2.3%2B132/JHenTai_7.2.3%2B132.ipa",
+          "id": 114573127,
+          "created_at": "2023-06-27T15:29:47Z",
+          "updated_at": "2023-06-27T15:29:47Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.2.2+131",
+      "name": "v7.2.2+131",
+      "pre": false,
+      "draft": false,
+      "date": "2023-06-22",
+      "published_at": "2023-06-22T07:32:30Z",
+      "body": "1. 支持自定义Host映射，间接解决直连问题\n2. 双页阅读模式下支持偏移首页\n3. -邮箱 +telegram\n------------------------------------------------------------------------------------------\n\n1. Support custom host mapping\n2. Support displaying first page along in double column reading mode\n3. -Email +Telegram",
+      "ipas": [
+        {
+          "name": "JHenTai_7.2.2+131.ipa",
+          "size": 16009349,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.2.2%2B131/JHenTai_7.2.2%2B131.ipa",
+          "id": 113843539,
+          "created_at": "2023-06-22T07:32:34Z",
+          "updated_at": "2023-06-22T07:32:34Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.2.1+130",
+      "name": "v7.2.1+130",
+      "pre": false,
+      "draft": false,
+      "date": "2023-06-18",
+      "published_at": "2023-06-18T03:25:16Z",
+      "body": "1. 支持本地标签屏蔽\n2. 优化画廊扫描速度，现在本地画廊路径默认为`{JHentai}/local_gallery`\n3. 修复部分加载失败的场景下无法重试的bug\n4. 修复安全认证的bug\n\n------------------------------------------------------------------------------------------\n\n1. Support filtering tags locally\n2. Optimize gallery scanning speed, now the default local gallery path is `{JHentai}/local_gallery`\n3. Fix the bug that some loading failures cannot be retried\n4. Fix bug with security authentication",
+      "ipas": [
+        {
+          "name": "JHenTai_7.2.1+130.ipa",
+          "size": 16005802,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.2.1%2B130/JHenTai_7.2.1%2B130.ipa",
+          "id": 113241821,
+          "created_at": "2023-06-18T03:25:20Z",
+          "updated_at": "2023-06-18T03:25:21Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.2.0+129",
+      "name": "v7.2.0+129",
+      "pre": false,
+      "draft": false,
+      "date": "2023-05-30",
+      "published_at": "2023-05-30T16:59:12Z",
+      "body": "1. 下载页支持多选操作\n2. 修复部分操作错误信息未翻译的bug\n3. 修复下载页排序的bug\n\n------------------------------------------------------------------------------------------\n\n1. Support batch operation in download page\n2. Fix untranslated error message in some cases\n3. Fix the bug of sorting in download page",
+      "ipas": [
+        {
+          "name": "JHenTai_7.2.0+129.ipa",
+          "size": 16006704,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.2.0%2B129/JHenTai_7.2.0%2B129.ipa",
+          "id": 110490475,
+          "created_at": "2023-05-30T16:59:16Z",
+          "updated_at": "2023-05-30T16:59:17Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.1.3+128",
+      "name": "v7.1.3+128",
+      "pre": false,
+      "draft": false,
+      "date": "2023-05-27",
+      "published_at": "2023-05-27T06:11:24Z",
+      "body": "1. 大幅优化页面渲染性能，缓解UI卡顿\n2. 新增瀑布流（中）布局\n3. 阅读设置页现在不会应用沉浸模式\n4. 修复设置页尾部文字颜色的bug\n5. 修复浏览过的表站画廊被移入里站后显示被删除的bug\n6. 优化iOS和macOS上本地画廊的帮助信息\n7. 修复在访问被版权保护的画廊时，版权作者显示错误的bug\n\n------------------------------------------------------------------------------------------\n\n1. Optimize the performance of page rendering greatly\n2. Add a new layout: WaterFallFlow (medium)\n3. The immersive mode is no longer applied in read setting page\n4. Fix the bug with font color in setting page\n5. Fix the bug where previously viewed gallery is shown as deleted after being moved into the EX site\n6. Optimize help information for local gallery on iOS and macOS\n7. Fix the bug with information displayed when accessing a gallery that is protected by copyright",
+      "ipas": [
+        {
+          "name": "JHenTai_7.1.3+128.ipa",
+          "size": 15994484,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.1.3%2B128/JHenTai_7.1.3%2B128.ipa",
+          "id": 110050415,
+          "created_at": "2023-05-27T06:11:28Z",
+          "updated_at": "2023-05-27T06:11:29Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.1.2+127",
+      "name": "v7.1.2+127",
+      "pre": false,
+      "draft": false,
+      "date": "2023-05-16",
+      "published_at": "2023-05-16T12:58:52Z",
+      "body": "1. 修复里站画廊封面无法显示的问题\n2. EH设置页中支持查看当前资产余额\n3. EH设置页中支持重置图片配额\n4. 搜索历史现在只会展示最多50条\n5. Cookie登录优化，若igneous有效则自动切换至里站\n6. 修复归档dialog中gp和credit显示错误的bug\n7. 正确处理在下载过程中画廊被删除的情况\n8. 修复超分辨率图片初始化的bug\n\n------------------------------------------------------------------------------------------\n\n1. Fix the bug that fail to load gallery cover\n2. Display your credits and GP in EH Setting page\n3. Support resetting image limit in EH Setting page\n4. Search history now only displays up to 50 records\n5. Optimization of Cookie login: if the igneous cookie is valid, automatically switch to EX site.\n6. Fix the bug with gp & credit display in archive dialog\n7. Fix the bug when a gallery is deleted while being downloaded\n8. Fix the bug with super resolution",
+      "ipas": [
+        {
+          "name": "JHenTai_7.1.2+127.ipa",
+          "size": 15721702,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.1.2%2B127/JHenTai_7.1.2%2B127.ipa",
+          "id": 108406416,
+          "created_at": "2023-05-16T12:58:58Z",
+          "updated_at": "2023-05-16T12:58:59Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.1.1+126",
+      "name": "v7.1.1+126",
+      "pre": false,
+      "draft": false,
+      "date": "2023-04-18",
+      "published_at": "2023-04-18T15:43:06Z",
+      "body": "1. 安卓端支持通过网页分享打开app\n2. 安卓12+支持在高级设置中手动添加验证链接，以在其他应用中可通过点击链接唤起JHenTai\n3. 优化移动端SnackBar\n4. 阅读页展示本地图片时采用更优的采样方法\n5. 修复在刚登录后或刚启动应用时无法查看cookie的bug\n6. 修复下载页无画廊时排序的bug\n7. 修复手机布局下下载页使用网格布局的bug\n8. 修复手机布局下下载页的显示bug\n\n------------------------------------------------------------------------------------------\n\n1. Support opening app via sharing in browser\n2. Support manually add link to verified links in `Advanced Setting` in order to open JHenTai in 3-rd apps\n3. Use better sampling method to display local images in read page\n4. Optimize SnackBar for mobile\n5. Fix a bug that prevents viewing cookies when logging in or launching the app.\n6. Fix a bug with sorting in download page when no gallerys exists\n7. Fix a bug with grid layout in download page for mobile\n8. Fix a bug with gallery display in download page for mobile\n",
+      "ipas": [
+        {
+          "name": "JHenTai_7.1.1+126.ipa",
+          "size": 15704782,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.1.1%2B126/JHenTai_7.1.1%2B126.ipa",
+          "id": 104243037,
+          "created_at": "2023-04-18T15:43:12Z",
+          "updated_at": "2023-04-18T15:43:13Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.1.0+125",
+      "name": "v7.1.0+125",
+      "pre": false,
+      "draft": false,
+      "date": "2023-04-13",
+      "published_at": "2023-04-13T14:45:58Z",
+      "body": "0. 破坏性改动较多，若出现问题请提issue或回滚\r\n1. （实验性）桌面端支持对画廊图片进行超分辨率放大，详情可在更新后高级设置页面查看。[使用方法](https://github.com/jiangtian616/JHenTai/wiki/AI%E5%9B%BE%E7%89%87%E6%94%BE%E5%A4%A7%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95)\r\n2. 优化Cookie登录方式\r\n3. 重写优化阅读页手势，（实验性）支持单手双击拖动缩放手势（需要在设置中打开开关），修复在缩放状态下翻页的bug\r\n4. 兜底处理部分Linux系统无法获取DOCUMENTS目录的问题\r\n5. 兜底处理添加关注标签时达到上限的情况\r\n\r\n------------------------------------------------------------------------------------------\r\n\r\n0. This is a breaking update, submit issues and rollback if you meet bugs\r\n1. (Experimental) Support image super resolution for desktop platform. [Usage](https://github.com/jiangtian616/JHenTai/wiki/AI-Image-Super-Resolution-Usage)\r\n2. Optimize cookie login\r\n3. Rewrite gestures recognition in read page,(Experimental) support double `tap then drag to zoom in/out` (need to turn on the switch in settings), fix a bug with turning page when image is zoomed in\r\n4. Fix a bug that some Linux system doesn't have DOCUMENTS directory\r\n5. Toast when you reach the limit of watching tags\r\n",
+      "ipas": [
+        {
+          "name": "JHenTai_7.1.0+125.ipa",
+          "size": 15697127,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.1.0%2B125/JHenTai_7.1.0%2B125.ipa",
+          "id": 103545661,
+          "created_at": "2023-04-13T16:26:04Z",
+          "updated_at": "2023-04-13T16:32:24Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v7.0.0+124",
+      "name": "v7.0.0+124",
+      "pre": false,
+      "draft": false,
+      "date": "2023-03-28",
+      "published_at": "2023-03-28T14:09:32Z",
+      "body": "1. 优化主题配色，支持自定义主题色\r\n2. 拦截__utmp cookie\r\n\r\n------------------------------------------------------------------------------------------\r\n\r\n1. Update theme performance, support custom theme color\r\n2. Intercept __utmp cookie\r\n\r\n\r\n<image src=\"https://user-images.githubusercontent.com/43414462/228265843-afb9c779-4caa-4735-84c9-f8e2a1eadb85.jpg\" height =600 width = 300>\r\n",
+      "ipas": [
+        {
+          "name": "JHenTai_7.0.0+124.ipa",
+          "size": 15653411,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v7.0.0%2B124/JHenTai_7.0.0%2B124.ipa",
+          "id": 101306011,
+          "created_at": "2023-03-28T14:09:39Z",
+          "updated_at": "2023-03-28T14:09:40Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "v6.6.5+122",
+      "name": "v6.6.5+122",
+      "pre": false,
+      "draft": false,
+      "date": "2023-03-08",
+      "published_at": "2023-03-08T15:16:05Z",
+      "body": "1. 使用后台线程解压归档压缩包，优化解压时UI卡顿的问题\r\n2. 修复解锁页面可以通过左滑手势绕过认证的bug\r\n3. 优化里站BT种子下载\r\n4. 优化里站归档dialog按钮布局\r\n\r\n------------------------------------------------------------------------------------------\r\n\r\n1. Use isolate thread to unzip archive file, optimize UI freeze when unzipping\r\n2. Fix a bug that you can bypass authentication with swipe back gesture\r\n3. Improve BT download in EX site\r\n4. Optimize archive dialog for EX site\r\n",
+      "ipas": [
+        {
+          "name": "JHenTai_6.6.5+122.ipa",
+          "size": 15456962,
+          "url": "https://github.com/jiangtian616/JHenTai/releases/download/v6.6.5%2B122/JHenTai_6.6.5%2B122.ipa",
+          "id": 98554298,
+          "created_at": "2023-03-08T15:16:10Z",
+          "updated_at": "2023-03-08T15:16:11Z",
+          "digest": null,
+          "state": "uploaded"
+        }
+      ]
+    }
   ]
 }

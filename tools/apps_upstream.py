@@ -1654,4 +1654,23 @@ UPSTREAM_APPS = [
         "installNotesSource": 'https://github.com/soci-art/3uFPSync-iOS#ipa-安装与签名',
         "description": 'iOS 上的 3uFPSync 客户端，提供无线或配对文件配对、内置 packet-tunnel 回环、3u AirFair 授权同步和 3u/c1f2 加密 IPA 安装。功能涉及本地网络、Network Extension、钥匙串中的本地源凭证以及用户导入的配对文件和 IPA。无线自配对等能力按上游说明依赖 iOS 27，安装包本身最低系统以包内元数据为准。\n\n上游项目：https://github.com/soci-art/3uFPSync-iOS\nIPA 直连该项目 GitHub Release 官方未签名资产，需自行签名安装。',
     },
+    {
+        "bundleIdentifier": 'top.jtmonster.jhentai',
+        "repo": 'jiangtian616/JHenTai',
+        "asset": lambda n: re.match('^JHenTai_[0-9]+\\.[0-9]+\\.[0-9]+\\+[0-9]+\\.ipa$', n) is not None,
+        "name": 'JHenTai',
+        "developerName": 'jiangtian616',
+        "subtitle": '阅读 · 上游 jiangtian616',
+        "category": 'books',
+        "sourceGroup": 'acg',
+        "tintColor": '#4E8DF5',
+        "iconURL": 'https://raw.githubusercontent.com/jiangtian616/JHenTai/master/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png',
+        "installNotes": '由收录请求 #35 自动添加。Bundle ID top.jtmonster.jhentai 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS / iPadOS 15.0，源里的真实值以 IPA 内 Info.plist 为准。',
+        "installNotesSource": 'https://github.com/jiangtian616/JHenTai',
+        "description": (
+            '一款由Flutter构建、专为E-Hentai与ExHentai打造的跨平台漫画应用'
+            "\n\n上游项目：https://github.com/jiangtian616/JHenTai"
+            "\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。"
+        ),
+    },
 ]
