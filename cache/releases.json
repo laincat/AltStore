@@ -7942,6 +7942,27 @@
   ],
   "CyrilPeng/Venera-Next": [
     {
+      "tag": "v1.22.0",
+      "name": "v1.22.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-31",
+      "published_at": "2026-12-31T16:01:29Z",
+      "body": "# 以此版本作别 2026，祝各位新的一年万事顺遂。\n# *Signing off 2026 with this release. Wishing you smooth sailing into 2027.*\n\n## v1.22.0\n\n### 新增\n\n- 本地漫画支持外挂字幕（实验），默认关闭。在「设置 → 阅读」开启后，可从阅读器顶栏载入本章的 ACBF 字幕、切换译文，或用原文和译文跨章搜索对白。\n- 历史记录可切换为画廊，单独设置列数，也可多选漫画加入本地收藏夹（#325）。\n- 漫画源可以给评论中的单张图片或 GIF 加上剧透遮罩，点击揭开后才加载图片（#305）。\n- 可在阅读页顶栏的「设置」中单独关闭当前漫画源的图片自动重试。关闭后，仍可点「重试」或用顶栏刷新补图（#301）。\n\n### 字幕制作\n\n阅读器可离线显示已有字幕，不会自动识字或翻译。项目仓库另提供 Windows 桌面制作工具，可在本地识字和校对，也可自行配置外部翻译服务。\n\n### 修复\n\n- 修复阅读时因连接中断或服务器迟迟不响应而长时间白屏的问题。重试时优先加载当前屏幕上的图片，并显示排队和重试进度。\n- 修复部分 Android TV 设备按一次返回会连续关闭两层弹窗的问题。查看本页对白时，按返回先回到字幕面板，再回到阅读器。\n- 竖向连续和瀑布流模式下，保存、分享和收藏优先选中屏幕中央的图片（#335）。\n- 减少滚动阅读时收藏图标闪烁、页码反复出现的问题（#337）。\n- 修复操作提示和归档文件名挡住滚轮或手指滑动的问题（#336）。\n- 修复 Linux 桌面版在部分 Wayland/X11 环境下窗口外围出现黑色边框的问题（#333）。\n- 修复漫画封面上的阅读进度、收藏和更新标签在不同字号下边缘错位的问题（#343）。\n- 从首页、探索或分类切回大型本地收藏夹时，列表会恢复原来的位置。收藏没有变化时，不再整页重新加载（#317）。\n- 搜索结果页确认筛选后才重新搜索。切换漫画源时使用输入框里最新的关键词，不再带入原源自动添加的语言条件。返回可恢复原来的结果和筛选状态（#324）。\n- 调整搜索源顺序后，首页「漫画源」卡片与「已安装」列表的顺序保持一致（#297）。\n- 修复部分漫画源无法从网页中读取链接和文字的问题。\n- 更新包下载失败时，保留最初的错误原因，方便排查。\n\n## Windows\n\n本版 Windows 主程序和安装器未签名。请从本页下载，可在附件列表核对 SHA-256。\n\nThe Windows app and installer are unsigned for this release. Download them here and check the SHA-256 digests under Assets.\n\n[代码签名政策 / Code signing policy](https://cyrilpeng.github.io/Venera-Next/code-signing/)\n",
+      "ipas": [
+        {
+          "name": "VeneraNext-ios-1.22.0+261.ipa",
+          "size": 22421966,
+          "url": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.22.0/VeneraNext-ios-1.22.0%2B261.ipa",
+          "id": 978918680,
+          "created_at": "2026-12-31T15:59:24Z",
+          "updated_at": "2026-12-31T15:59:26Z",
+          "digest": "sha256:e6bf1f3274734999f8261b117c8817cd899eb3e362b88c291235c75275829cfe",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.21.0",
       "name": "v1.21.0",
       "pre": false,
@@ -8546,27 +8567,6 @@
           "created_at": "2026-07-17T01:52:40Z",
           "updated_at": "2026-07-17T01:52:42Z",
           "digest": "sha256:4dd6ae00cea89dd7fdc8acaa1f78512170ab77b948b91f8e035ffd1a1e347672",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v1.11.0",
-      "name": "v1.11.0",
-      "pre": false,
-      "draft": false,
-      "date": "2026-07-12",
-      "published_at": "2026-07-12T02:01:42Z",
-      "body": "### 新增\n\n- 为纵向连续和瀑布流阅读模式增加拆分双页功能，可将横向双页图按阅读顺序拆成上下排列，并支持交换拆分顺序。\n- 本地漫画 CBZ/ZIP/7Z 导入支持顶层目录下的章节子目录结构，便于导入整部漫画打包后的单文件归档。\n- 新增 WebDAV 漫画库在线阅读渠道，仅支持远端目录图片结构按需加载；CBZ/ZIP/7Z 继续作为导入导出、归档和分发格式，不用于在线预览。\n\n### 修复\n\n- 修复瀑布流和纵向连续阅读到章节末尾时，阅读记录可能仍显示剩余 1-2 张图片未读的问题。\n- 修复多个 toast 连续出现时位置重叠，导致下方提示被遮挡的问题。\n- 修复部分 CBZ/ZIP 使用非 UTF-8 文件名编码时，本地导入可能抛出 `FormatException: Missing extension byte` 的问题。\n- 修复部分 Windows 压缩得到的 CBZ/ZIP 在原生解压器和 7z 均失败时，导入提示 `Failed to open archive` 的问题。\n- 修复 WebDAV 漫画库读取中文目录或不可变目录列表时，可能显示 `unsupported operation: cannot remove from an unmodifiable list`，以及详情页章节长时间加载的问题。\n\n### 文档\n\n- 按文档类型整理 `doc/` 分类目录，补充中英文文档索引、漫画源开发中文说明和图片增强实验设计记录。\n- 扩充 README 使用说明，细化本分支特色、本地漫画导入、CBZ 分发归档、WebDAV 在线漫画库和 WebDAV 数据同步/归档配置区别。\n- 明确区分本地漫画压缩包导入导出、WebDAV CBZ 归档和 WebDAV 漫画库在线阅读三类能力。\n",
-      "ipas": [
-        {
-          "name": "VeneraNext-ios-1.11.0+210.ipa",
-          "size": 15954623,
-          "url": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.11.0/VeneraNext-ios-1.11.0%2B210.ipa",
-          "id": 473980195,
-          "created_at": "2026-07-12T02:01:38Z",
-          "updated_at": "2026-07-12T02:01:40Z",
-          "digest": "sha256:f3e367df2f9cd33d46db0d65f7ab5f2bb38e480aeac080d720e209d5f34b85e1",
           "state": "uploaded"
         }
       ]
