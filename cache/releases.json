@@ -67935,6 +67935,37 @@
   ],
   "margbug01/MyDouyin": [
     {
+      "tag": "v0.3.46",
+      "name": "MyDouyin v0.3.46",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-31",
+      "published_at": "2026-12-31T05:43:14Z",
+      "body": "> [!TIP]\n> **下载 Android（手机 / 平板 / TV `.apk`）或 iOS（侧载 `.ipa`）？**\n> 桌面端与移动端已拆分独立发版，本页仅包含桌面端（macOS / Windows / Linux）与 Linux 伴侣安装包。\n> **[点此直达移动端最新版（`mobile-latest`）下载 APK / IPA](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n>\n> **Looking for Android APKs or iOS IPA?** Mobile builds are published separately on **[`mobile-latest`](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)**.\n\n- **MyLive 聚合直播录制、六/九宫格、独立窗口沉浸与 PandaTV** 新增按直播间录制 FLV / HLS 流，支持自定义录制画质与本机目录（#1870）；新增六宫格（2×3）与九宫格（3×3）布局且窄窗自动收成下拉（#1872），手动选定的多宫格关闭直播间后保留原格局空位不再塌缩（#1871）；独立窗口标题栏融入画面并自动隐藏，新增「屏幕尺寸」菜单与 PotPlayer 风格快捷键（#1874）；单格底栏接入独立旋转按钮并支持快捷键（感谢 @GoyuSung，#1892）；接入韩国 **PandaTV** 聚合直播，并在自动代理出口受限时自动直连重试（#1770）。\n- **抖音多账号标签页、链接直达、直播弹幕补齐与大幅降内存** 浏览器标签页支持抖音多账号独立登录并存（#1384）；搜索框粘贴或输入 `www.douyin.com/*` / `v.douyin.com/*` 或分享文本回车直达对应视频/主页（#1880）；「App 推荐」与「同城」刷到的直播间补齐飘动弹幕、弹幕开关与右侧聊天室；小屏与隐身模式下鼠标停在视频上半部分自动隐藏指针与底部信息（#1848）；修复左侧竖向标签栏打开时搜索框遮挡右侧功能键（#1879），全局搜索遵循平台显隐设置（#1876）。重构桌面端抖音读链路：搜索、匿名评论/回复与观看历史/统计上报优先走纯 Go 直连，隐藏 WebView 空闲释放并阻断后台媒体，大幅消除切窗口内存飙升；「我的 喜欢 / 收藏 / 稍后再看」写操作或外部更新后即时刷新；HTTP/2 空闲断连自动重试（#1882）。\n- **插件体系升级、内置「看剧AI」与 MyTwitter / MyWebDAV 体验优化** 新增内置影视插件 **「看剧AI」（`kanju 0.1.0`）**，支持追番周表、多线路播放与弹幕（#1604）；插件架构升级为按名能力协商（`hostFeatures`）与共享脚本库 `mydouyin:kit/*`，插件市场下载前自动校验所需能力与最低客户端版本并在卡片标明「需升级」（#1902、#1907），同时隔离官方插件并强化第三方安装确认。**MyTwitter（`0.1.6`）** 正文内推文链接渲染成引用卡、对话串合并为带头像连线的单张卡片并去冗余回复行、点开帖子复用大图告别闪烁，并修复分屏异色主题详情底板错色；**MyWebDAV** 海报墙支持 `.nomedia` 排除目录（文件夹页仍可浏览，#1856）并补齐卡片缩略图（#1846）。\n- **繁體中文、YouTube DVR 回看与红果 / B 站 / MyTV / Windows 修复** 全窗口界面与阅读器新增 **繁體中文** 语言支持（#1866）；新增重启应用后接着刚才看与红果软件解码选项。**YouTube** 直播在 macOS 与 Windows 同步支持「从头播放」与 DVR 进度条回看（#1863），订阅页按创作者分组且不再重复重载封面；**MyTV** 影视直播选台改为「左分组、右频道」竖版菜单（#1884），支持影视仓 `storeHouse` 多仓切换（#1849）。**红果短剧**「我的追剧」与「最近观看」新增自动统计的「今日观看 / 累计观看」时长（#1903）并在漫剧/多季封面补齐出品方标识（#1855），短剧详情页将「相关推荐」移至剧评上方（#1888），临近片尾返回后「继续观看」保留原进度续播（#1895），隐藏控制栏时在弹幕框打字不再收起底栏（#1905）。**B 站**「加速」CDN 开关跨重启持久保存并在设置页展示（#1868），补齐详情页标题下方",
+      "ipas": []
+    },
+    {
+      "tag": "mobile-v0.4.25",
+      "name": "MyDouyin Mobile v0.4.25",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-31",
+      "published_at": "2026-12-31T05:55:41Z",
+      "body": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.25-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.25-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **抖音「我的」主页、「同城」、同音乐作品、保存命名模板与听抖音省电（Android & iOS）** Android 新增抖音 / TikTok「我的」个人主页，支持编辑个人资料与作品隐私权限（#1702）；新增抖音「同城」频道，支持 IP 定位与手动切换城市（#1860）；短视频补齐精确到秒的发布时间与 IP 属地（#1865），修复搜索页视频弹幕与顶栏重叠（#1864）；右下角音乐新增「查看同音乐作品」并支持连续上下滑刷看（#1886）；抖音 / Twitter / 插件保存视频、图片与封面支持自定义命名模板（#1890）；修复浅色主题首页封面未加载时闪近白底（#1881）。修复「听抖音」（及番茄 / 喜马拉雅音频通道）暂停后前台服务与定时器未退出导致后台持续耗电（#1899），并优化手机息屏与后台无用轮询。\n- **红果家庭多账号、MyTV 竖版选台、央视直播花屏修复与 TV 遥控体验（Android & Android TV）** **红果短剧** 支持家庭多账号保存与切换，追剧、收藏、续播进度与云端回写按账号完全隔离（#1885）；安卓 / TV 短剧播放器面板内置倍速切换（#1852），同步对齐临近片尾原进度续播（#1895）与漫剧出品方标识（#1855）。**Android TV** 各模式从右侧按左键返回侧栏时精准回到当前频道不再乱跳（#1897），修复客厅伴侣配对输入配对码重复吞字与删除（#1861）。**MyTV** 手机 / 平板影视直播选台改为「左分组、右频道」竖版双栏菜单（#1884），手机端源列表直接提供内置本地 T3 引擎（#1875），支持影视仓多仓切换（#1849）并修复 T3 初始化失败崩溃（#1862）；修复 **央视直播（MyTVLive）** 手机与电视端 H5E 加密流斜条纹花屏（#1877）。\n- **本机直接网页/扫码登录、插件快捷安装卸载与平台补齐（Android & iOS）** Android 与 iOS 全面支持按内核声明在本机完成各平台网页登录，并新增虎牙、斗鱼扫码登录与经海外代理打开 YouTube 登录页；Android 手机端「切换平台」面板新增「+ 安装插件」快捷入口，支持长按插件拖至顶部垃圾桶二次确认卸载（#1908），知乎问题详情页每个回答的赞同/收藏/评论操作栏改为固定在对应回答底部不再随页面滚动悬浮（#1909）。Android 与 iOS 接入 YouTube 直播 DVR 进度条回看（#1863）；iOS 修复人人视频播完自动切下一集（#1854）；Android 封面加载不再阻塞等待 HEIF 探测（#1873），系统密钥库或解码器无响应时内核照常启动（#1878），全局搜索不再显示已隐藏平台（#1876）。\n- **共享核心升级（Android & iOS）** 内置 **看剧AI（`kanju 0.1.0`）**（#1604）、**PandaTV** 聚合直播与直连重试（#1770）、**MyTwitter 0.1.6**、**MyWebDAV `.nomedia`（#1856）** 与缩略图（#1846）、插件市场下载前能力/版本校验（#1902、#1907）、B 站 CDN 加速开关持久保存（#1868）与人人收藏完整展示（#1850）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nSideStore Source：`https://mydouyin.pages.dev/mydouyin/sidestore-source.json`\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/re",
+      "ipas": [
+        {
+          "name": "mydouyin-ios-0.4.25-unsigned.ipa",
+          "size": 23171093,
+          "url": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.25/mydouyin-ios-0.4.25-unsigned.ipa",
+          "id": 976261414,
+          "created_at": "2026-12-31T05:55:25Z",
+          "updated_at": "2026-12-31T05:55:35Z",
+          "digest": "sha256:9c73e90de64ba1cfbc99f81bbb1dd7934b9e2296a4921ac4311057850056760c",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.3.45",
       "name": "MyDouyin v0.3.45",
       "pre": false,
@@ -68731,12 +68762,12 @@
     },
     {
       "tag": "mobile-latest",
-      "name": "MyDouyin Mobile Latest (v0.4.24)",
+      "name": "MyDouyin Mobile Latest (v0.4.25)",
       "pre": false,
       "draft": false,
       "date": "2026-12-16",
       "published_at": "2026-12-16T15:08:39Z",
-      "body": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.24-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.24-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\nRolling mirror of latest MyDouyin Mobile release (`mobile-v0.4.24`).\n\n- **插件生态大升级：短剧播放器对齐红果与第三方插件订阅（Android）** Android 竖屏刷剧播放器不再硬编码绑定红果，懂片帝及第三方短剧插件均可使用选集、倍速、画质、下载、弹幕、上下滑切集与自动连播（#1825）；手机端「设置 › 插件市场 › 插件订阅」支持添加、删除、导入/导出订阅链接及单源一键安装/更新/卸载，并向第三方插件开放首页大屏轮播（`type: \"hero\"`）、榜单（`type: \"top10\"`）与影视详情版式，同时防止订阅源冒充或一键顶替官方插件（#1828）；Android TV 放开所有声明 `reader` 能力的第三方插件进入电视阅读器（#1832）。\n- **抖音原生动态照片保存、播完暂停、精简右侧栏与手势修复（Android）** 抖音「分享和更多 › 保存实况」升级为标准原生 Motion Photo（无损转封装短片并混入 AAC 配乐拼成单张 `_1MP.jpg`，适配 Google 相册 / 小米 / OPPO / vivo，#1837）；新增「播完暂停」开关（设置与更多面板均可切，优先于自动连播，#1820）；新增默认关闭的可选「精简右侧栏」4 键模式（聚合点赞/收藏/听抖音，#1845）；修复从作者名及左下角可点区起手上下滑无法切视频（#1844）。\n- **红果冷启动秒开、封面持久缓存、番茄听书后台保活与 B 站最常访问（Android & Android TV）** 修复 Android 封面磁盘缓存因含启动端口/token 与 CDN 签名导致每次重启全部重下的问题（全平台封面受益），叠加红果本地记录首刷免等云同步，冷启动秒出列表（#1819）；红果刷剧页修复右侧「分享」误开播放设置并在爱心上方补齐出品方头像入口（#1826），双端演职员与演员作品页对齐（#1817）；B 站「动态」顶部新增「最常访问」UP 主头像横排（#1827）；番茄官方听书接入前台服务与换章唤醒锁修复锁屏自动换章连不上内核报错，并修复书架更新检查超时误标已查（#1839）；Android TV 修复抖音上下键呼出面板不生效（补上一个/下一个按钮）、红果长按菜单误触发立即播放、返回主界面焦点跳搜索栏，并将「音量均衡」与「默认播放倍速」拆为独立两行（#1836）。\n- **共享核心升级（Android & iOS）** 红果取消本地/云端观看记录上限（#1841）；B 站收藏夹仅按抹空标题判失效彻底放行私密视频（#1794）；懂片帝 403 自动回退直连（#1847）；WebDAV 缩略图与 `imageHeaders`（#1846）；插件选集 `locked` 透传与下一集跳过（#1830）；番茄书城「全部」题材（#1818）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nSideStore Source：`https://mydouyin.pages.dev/mydouyin/sidestore-source.json`\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.24-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）\n",
+      "body": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.25-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.25-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\nRolling mirror of latest MyDouyin Mobile release (`mobile-v0.4.25`).\n\n- **抖音「我的」主页、「同城」、同音乐作品、保存命名模板与听抖音省电（Android & iOS）** Android 新增抖音 / TikTok「我的」个人主页，支持编辑个人资料与作品隐私权限（#1702）；新增抖音「同城」频道，支持 IP 定位与手动切换城市（#1860）；短视频补齐精确到秒的发布时间与 IP 属地（#1865），修复搜索页视频弹幕与顶栏重叠（#1864）；右下角音乐新增「查看同音乐作品」并支持连续上下滑刷看（#1886）；抖音 / Twitter / 插件保存视频、图片与封面支持自定义命名模板（#1890）；修复浅色主题首页封面未加载时闪近白底（#1881）。修复「听抖音」（及番茄 / 喜马拉雅音频通道）暂停后前台服务与定时器未退出导致后台持续耗电（#1899），并优化手机息屏与后台无用轮询。\n- **红果家庭多账号、MyTV 竖版选台、央视直播花屏修复与 TV 遥控体验（Android & Android TV）** **红果短剧** 支持家庭多账号保存与切换，追剧、收藏、续播进度与云端回写按账号完全隔离（#1885）；安卓 / TV 短剧播放器面板内置倍速切换（#1852），同步对齐临近片尾原进度续播（#1895）与漫剧出品方标识（#1855）。**Android TV** 各模式从右侧按左键返回侧栏时精准回到当前频道不再乱跳（#1897），修复客厅伴侣配对输入配对码重复吞字与删除（#1861）。**MyTV** 手机 / 平板影视直播选台改为「左分组、右频道」竖版双栏菜单（#1884），手机端源列表直接提供内置本地 T3 引擎（#1875），支持影视仓多仓切换（#1849）并修复 T3 初始化失败崩溃（#1862）；修复 **央视直播（MyTVLive）** 手机与电视端 H5E 加密流斜条纹花屏（#1877）。\n- **本机直接网页/扫码登录、插件快捷安装卸载与平台补齐（Android & iOS）** Android 与 iOS 全面支持按内核声明在本机完成各平台网页登录，并新增虎牙、斗鱼扫码登录与经海外代理打开 YouTube 登录页；Android 手机端「切换平台」面板新增「+ 安装插件」快捷入口，支持长按插件拖至顶部垃圾桶二次确认卸载（#1908），知乎问题详情页每个回答的赞同/收藏/评论操作栏改为固定在对应回答底部不再随页面滚动悬浮（#1909）。Android 与 iOS 接入 YouTube 直播 DVR 进度条回看（#1863）；iOS 修复人人视频播完自动切下一集（#1854）；Android 封面加载不再阻塞等待 HEIF 探测（#1873），系统密钥库或解码器无响应时内核照常启动（#1878），全局搜索不再显示已隐藏平台（#1876）。\n- **共享核心升级（Android & iOS）** 内置 **看剧AI（`kanju 0.1.0`）**（#1604）、**PandaTV** 聚合直播与直连重试（#1770）、**MyTwitter 0.1.6**、**MyWebDAV `.nomedia`（#1856）** 与缩略图（#1846）、插件市场下载前能力/版本校验（#1902、#1907）、B 站 CDN 加速开关持久保存（#1868）与人人收藏完整展示（#1850）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nSideStore Source：`https://mydouyin.pages.dev/mydouyin/sidestore-source.json`\n国内非 CF",
       "ipas": [
         {
           "name": "mydouyin-ios-0.4.1-unsigned.ipa",
@@ -68906,6 +68937,16 @@
           "created_at": "2026-12-30T08:05:32Z",
           "updated_at": "2026-12-30T08:05:42Z",
           "digest": "sha256:8137e048c2990a47761a05908b7adac20ed6b166f3ffe62d4c2af159460e9e85",
+          "state": "uploaded"
+        },
+        {
+          "name": "mydouyin-ios-0.4.25-unsigned.ipa",
+          "size": 23171093,
+          "url": "https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-ios-0.4.25-unsigned.ipa",
+          "id": 976263952,
+          "created_at": "2026-12-31T05:56:06Z",
+          "updated_at": "2026-12-31T05:56:29Z",
+          "digest": "sha256:9c73e90de64ba1cfbc99f81bbb1dd7934b9e2296a4921ac4311057850056760c",
           "state": "uploaded"
         },
         {
@@ -69428,26 +69469,6 @@
       "date": "2026-12-03",
       "published_at": "2026-12-03T15:33:01Z",
       "body": "- 修复红果在 Windows 上报「Media Foundation 错误 4，0xc00db3b3」放不了（感谢 @yxa512，#84）：这是装着的 HEVC 视频扩展没通过 Windows 授权校验，多半是从第三方网站下载的付费版。以前只提示「请重试」，「一键安装」还把付费版当成已经装好的免费版，什么都不做。现在会说明原因，按钮变成「一键修复」：卸掉它，换装微软免费的设备制造商版，装好自动接着播。影视（MyTV）的播放器同样适用。\n- 红果在 Windows 上某一档清晰度解码器不认时，会接着试下一档，不再直接停下（#52）。\n- Windows 上抖音倍速播放保持原来的音调（感谢 @0as1kanu0-arch，#78）：系统播放器改倍速时声音直接快放，音调会变尖。现在抖音普通视频的声音由 MyDouyin 自己播，变速不变调，长按 → 切 2 倍速也不再顿一下（#33）。红果、B 站、YouTube、影视，以及 6 分钟以上的长视频暂时仍会变调，后续处理。\n- 修复 MyTV 每换一个仓库就闪退（感谢 @aovwor，#87）：点仓库按钮后，配置被清空，同一帧里后面的按钮还在读它，程序直接退出。\n- 安卓源引擎升级到 1.3.2（#87）：有些爬虫把 `HashMap` 这类字段的初值写成字符串，安卓上能跑，电脑上的 Java 却拒绝加载，报「ClassFormatError: Bad string initial value」，整个仓库的站点都用不了。现在转换时会修掉这类初值，「⭕剧圈丨蓝光秒播」等站能正常打开了。已装过引擎的，在「设置 → MyTV」点一下「**更新引擎**」。\n- 电视版：横屏短剧铺满整个屏幕，侧边信息栏在播放 4 秒后自动收起，按遥控器、换集或暂停时再出来；按菜单键能正常看到点赞、收藏、清屏（感谢 @spnChen，#86）。\n- 电视版：README 写明 TCL / 雷鸟国行电视 adb 安装被系统拦截时怎么装（感谢 @llm147369，#93）。\n- 抖音：左键按住画面上下拖，可以切换上一条 / 下一条（感谢 @2747117，#75）。\n- 抖音：收藏可以勾选多个收藏夹，也能新建收藏夹（感谢 @Taicxxx，#71）。\n- 抖音推荐页补上「不感兴趣」和「推荐」（感谢 @Umarles，#72）；红果短剧搜索的分类筛选修好了（感谢 @xuexinxs，#73）。\n- 抖音：主页选片不再被过期的连播顶掉；评论大图可以用滚轮缩放、按住拖动；直播间的关注状态显示正确，从别的入口取消关注也能同步（感谢 @Eryue9527 @W-RMSL，#33）。\n- 用 H.264 恢复点的 TS 直播能播了，Windows 上这类直播的 MP2 声音也恢复了（感谢 @ge6bu6，#30）。MP3 音频的直播和 FLV 也能原生播放（感谢 @Kian0-cell，#74）。\n- MyTikTok 直播列表又能刷了，只有 FLV 的房间也能播（感谢 @aiwenhan2012-star，#42）。\n- MyYouTube 遇到 HDR 播不了时自动换 SDR，修复视频层闪退。\n- 观看历史新增「继续观看」筛选，可以单独删掉某一条（感谢 @Kian0-cell，#80）；B 站、YouTube、红果的观看进度跨模式同步更准，往回拖进度会如实记下（#79）；红果快速切剧不再丢云端进度（#83）；历史写盘不再并发丢更新（#88）。\n- 播放器：字幕菜单会自动收起，Esc 能关掉浮层，快进快退有提示（感谢 @Kian0-cell，#81）；图文里的下一张实况提前加载（#82）。\n- 安全：本地播放代理校验转发目标的签名，拦截公网播放列表指向内网的地址（感谢 @Kian0-cell，#85）；MyTV 的 `https://` 网盘带账号密码或 Token 的请求不再悄悄降级成明文 HTTP（感谢 @Usernames686，#94）；YouTube 退出登录后，在途的刷新不会再把旧账号写回来（感谢 @Usernames686，#95）。\n- 新增「设置 → 更新 → 诊断信息」：一键复制版本、系统、显卡驱动、HEVC 状态、最近的日志和上次闪退的记录，反馈问题时贴上就行。日志存在配置目录的 `logs/` 里。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.2.73",
-      "name": "MyDouyin v0.2.73",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-03",
-      "published_at": "2026-12-03T11:57:35Z",
-      "body": "- 新增 Linux 版（实验性，感谢 @Wishing，#70 #67）：界面原生绘制，视频走系统 GStreamer，自动用 VA-API / NVDEC 硬件解码，抖音等登录走 WebKitGTK，不需要 Wine。提供 x86_64 的 .deb、.rpm 和 .tar.gz，需要系统装好 GTK3、WebKitGTK 4.1 和 GStreamer 插件（见 README）。只在 CachyOS + Wayland + AMD 780M 上实测过，其他发行版欢迎反馈。\n- 新增 Android TV 版（实验性）：电视上用遥控器看影视（MyTV）、B 站、红果、人人视频、YouTube、抖音和 TikTok，播放走电视自己的硬件解码。提供 arm64-v8a、armeabi-v7a 和通用三种 APK，不确定选哪个就装通用版。\n- 电脑版新增「客厅伴侣服务」（设置 → 客厅电视）：打开后，同一局域网里的 MyDouyin 电视版输入配对码就能同步这台电脑的订阅、登录和观看记录，YouTube、抖音、TikTok 的签名也由电脑代算；电脑上看到一半的影视可以发到电视上接着播。\n- 修复抖音私信一条消息显示 10 遍（感谢 @CQ509，#68）：私信列表翻页时「下一页」的位置发错了地方，同一页被拉了 10 遍，会话多时后面的会话也会丢。现在每条只显示一次，会话都能拉全。\n- 抖音私信里分享的视频、图文、评论能看了（感谢 @CQ509，#68）：照抖音网页版画成封面卡片，带作者头像和名字；分享的评论显示「分享 @某人 的评论」和来自哪个视频。点一下直接在 App 里播放。发给自己的会话也有名字和头像了。直播间、名片、商品等分享仍显示「请在抖音里查看」。\n- 抖音通知里点赞、评论、回复下面多了「查看视频」（感谢 @CQ509，#68），点了打开原视频。\n- 修复图文里的实况一闪而过（感谢 @INIAN914，#69）：实况停留多久以前从图片出现就开始算，实况要先下载才开始播，网络慢时 3 秒的实况可能只露出 1 秒。现在从实况真正开始播算起，播完再翻下一张；还在加载时先显示原图。\n- 图文里的实况可以再看一遍（#69）：点左上角的「实况」标签从头再播，暂停时也能点，播完回到原图。\n- MyYouTube 在 Windows 上也能选 2K、4K 了（需要支持 AV1 硬解的显卡并装好 AV1 视频扩展），下载也跟着清晰度走，最高存 4K。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.2.72",
-      "name": "MyDouyin v0.2.72",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-03",
-      "published_at": "2026-12-03T09:54:09Z",
-      "body": "- YouTube 视频可以下载了（感谢 @Alex0zeng，#58）：播放页下方「稍后观看」旁边多了「下载」，点了把画面和声音合成一个 MP4 存到「下载」文件夹，文件名是「YouTube-频道-视频ID.mp4」，提示条显示进度。最高 1080p（H.264，QuickTime 和 Windows 自带播放器都能直接放）；下载时关掉播放页不影响。直播、会员和受 DRM 保护的视频下不了，点了会提示。\n- MyTikTok 图片帖能看了（感谢 @aiwenhan2012-star，#42）：喜欢、收藏、推荐、作者主页里的图片帖不再被漏掉，用图文播放器左右翻，配乐有声音。\n- MyTikTok 收藏真的能收上了（感谢 @aiwenhan2012-star，#42）：改走 TikTok 网页版现在用的接口，收藏和取消收藏都能同步到手机。\n- MyTikTok 点赞、收藏、关注没成功时会如实提示（感谢 @aiwenhan2012-star，#42）：TikTok 回「接口不存在」或把操作丢弃时，以前也显示成功，现在会提示失败；关注还会核对 TikTok 回的关注状态。关注目前仍会被 TikTok 当成机器人拒绝，点赞是账号风控，这两项 App 这边还修不了。\n- MyTikTok 直播页说明原因（#42）：TikTok 网页版已经没有直播列表的接口，以前显示「没有结果」，现在说明原因，也不再反复请求。\n- MyTikTok「我的」里不再显示点了没反应的「观看历史」「稍后再看」（感谢 @aiwenhan2012-star，#42）；TikTok 模式下底栏的「稍后再看」按钮和 L 键也不再把 TikTok 的视频写进抖音的稍后再看，看过的视频不再报给抖音的观看历史。\n- MyTikTok 从信息流、评论、搜索点进作者主页，资料接口回空时也能显示头像、简介和粉丝数（感谢 @Kian0-cell，#65）。\n- 抖音「直播」页能搜直播间了：在直播页或直播搜索结果里搜索，结果是能直接进的直播间。直播列表也不再刷几页就到底，以前最多约 160 个，现在连续 3 页没有新房间才停。\n- Windows 上 MyTV 连接被拒、超时、网络不可达时显示中文提示，不再是一串「connectex: errno 10061」（感谢 @Kian0-cell，#63）。\n- Windows 上 MyTV 片源写成「file://C:/…」时不再丢掉盘符（感谢 @Kian0-cell，#64）。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
       "ipas": []
     }
   ],
