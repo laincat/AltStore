@@ -4070,6 +4070,16 @@
   ],
   "ARMSX2/ARMSX3": [
     {
+      "tag": "1.10.5",
+      "name": "1.10.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-31",
+      "published_at": "2026-12-31T16:45:30Z",
+      "body": "# ARMSX3 1.10.5\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/51bec0fb-a93a-4ad3-a5f2-e0a802a9dada\" />\r\n\r\n## Games\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/e32be710-c5c9-498a-844f-9d05b962b1ce\" />\r\n\r\n- **Bayonetta** (US disc): her cape and hair ribbon no longer jump out of place for a moment.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/7246a3ab-2111-4ddd-946e-4d4d58cad99d\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/fcc4802d-e49c-4909-8955-21573774fda9\" />\r\n\r\n- **Minecraft**: fixed the RPCS3 issue of flickering in big worlds, where black shapes or pieces of the map showed up in the wrong place for a moment. It also runs faster, up to a steady 60 fps in places that sat around 55.\r\n\r\n<img width=\"2570\" height=\"720\" alt=\"image\" src=\"https://github.com/user-attachments/assets/7cca7b45-887e-4a38-a39c-83880447fdeb\" />\r\n\r\n<img width=\"2892\" height=\"892\" alt=\"image\" src=\"https://github.com/user-attachments/assets/a86746ff-450d-40aa-a964-19683676334a\" />\r\n\r\n- **Faster loading**: games and homebrew that check for free space get their answer right away. With many games installed, this could be a black screen of up to 45 seconds, now 0.002 seconds.\r\n\r\n<img width=\"800\" height=\"450\" alt=\"image\" src=\"https://github.com/user-attachments/assets/b4b35cef-f896-4d10-b954-7a90a58b1c55\" />\r\n\r\n## App\r\n\r\n- **Play Store version**: the ARMSX3 folder opens in the Files app, so you can copy games in, and changes show up right away.\r\n\r\n- **Game launchers**: an app that starts your games can now tell ARMSX3 which controller is player 1, 2 and so on. It counts for that game only, and your own controller settings stay as they are. \r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/c5857b77-302b-4c97-82e5-147a600e2dc2\" />\r\n\r\n- **Sticks**: controllers w",
+      "ipas": []
+    },
+    {
       "tag": "1.10.4",
       "name": "ARMSX3 1.10.3",
       "pre": false,
@@ -4413,16 +4423,6 @@
           "state": "uploaded"
         }
       ]
-    },
-    {
-      "tag": "1.6.6",
-      "name": "ARMSX3 1.6.6 ",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-07",
-      "published_at": "2026-11-07T19:37:59Z",
-      "body": "# ARMSX3 1.6.6\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/9f1a170a-6148-4684-b11f-4f9972c0cc26\" />\r\n\r\n## New\r\n\r\n- **Cardboard VR**: Settings > Graphics shows the game twice, side by side, one picture for each eye, for a phone in a Cardboard-style VR or similar. Picture size, eye spacing and height are adjustable live and per game, from the in-game menu too. Games with stereo 3D give each eye its own view (turn on 3D Display Enabled in All Core Settings, with the PS3 resolution at 1280x720).\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/c76c810b-16a8-46e8-b218-50fc772a4a99\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/f8921c77-bc50-468c-a655-25a659749045\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/860f55dd-803b-4126-bfdb-25827bdb13ae\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/b70a9def-bf2d-4b37-85b9-cc80ad994ab0\" />\r\n\r\n(Coming to ARMSX2 as well, don't worry). \r\n\r\n- **Stick travel**: Controls > On-screen controls sets how far your thumb moves for full tilt on every touch stick. At 150 to 200%, walking and slow aiming are easier. Also on the in-game Controls page. Also coming to ARMSX2.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/433eb2aa-bd2e-4ce0-a2af-bdf446d88bf3\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/b7ecefdc-02f7-4e7c-b08a-73c9ff4a60d8\" />\r\n\r\n## Games\r\n\r\n- **God of War III's cutscenes render correctly**: SPU XFloat Accuracy comes set to Relaxed for it in every region, which fixes some garbage graphics during early cutscenes.\r\n\r\n<img width=\"1900\" height=\"1506\" alt=\"image\" src=\"https://github.com/user-attachments/assets/2b73f83a-c7d4-4217-834b-09fed50a4b1c\" />\r\n\r\n- **Games that check their install",
-      "ipas": []
     }
   ],
   "Mak5er/AirCard-iOS": [
@@ -7948,7 +7948,7 @@
       "draft": false,
       "date": "2026-12-31",
       "published_at": "2026-12-31T16:01:29Z",
-      "body": "# 以此版本作别 2026，祝各位新的一年万事顺遂。\n# *Signing off 2026 with this release. Wishing you smooth sailing into 2027.*\n\n## v1.22.0\n\n### 新增\n\n- 本地漫画支持外挂字幕（实验），默认关闭。在「设置 → 阅读」开启后，可从阅读器顶栏载入本章的 ACBF 字幕、切换译文，或用原文和译文跨章搜索对白。\n- 历史记录可切换为画廊，单独设置列数，也可多选漫画加入本地收藏夹（#325）。\n- 漫画源可以给评论中的单张图片或 GIF 加上剧透遮罩，点击揭开后才加载图片（#305）。\n- 可在阅读页顶栏的「设置」中单独关闭当前漫画源的图片自动重试。关闭后，仍可点「重试」或用顶栏刷新补图（#301）。\n\n### 字幕制作\n\n阅读器可离线显示已有字幕，不会自动识字或翻译。项目仓库另提供 Windows 桌面制作工具，可在本地识字和校对，也可自行配置外部翻译服务。\n\n### 修复\n\n- 修复阅读时因连接中断或服务器迟迟不响应而长时间白屏的问题。重试时优先加载当前屏幕上的图片，并显示排队和重试进度。\n- 修复部分 Android TV 设备按一次返回会连续关闭两层弹窗的问题。查看本页对白时，按返回先回到字幕面板，再回到阅读器。\n- 竖向连续和瀑布流模式下，保存、分享和收藏优先选中屏幕中央的图片（#335）。\n- 减少滚动阅读时收藏图标闪烁、页码反复出现的问题（#337）。\n- 修复操作提示和归档文件名挡住滚轮或手指滑动的问题（#336）。\n- 修复 Linux 桌面版在部分 Wayland/X11 环境下窗口外围出现黑色边框的问题（#333）。\n- 修复漫画封面上的阅读进度、收藏和更新标签在不同字号下边缘错位的问题（#343）。\n- 从首页、探索或分类切回大型本地收藏夹时，列表会恢复原来的位置。收藏没有变化时，不再整页重新加载（#317）。\n- 搜索结果页确认筛选后才重新搜索。切换漫画源时使用输入框里最新的关键词，不再带入原源自动添加的语言条件。返回可恢复原来的结果和筛选状态（#324）。\n- 调整搜索源顺序后，首页「漫画源」卡片与「已安装」列表的顺序保持一致（#297）。\n- 修复部分漫画源无法从网页中读取链接和文字的问题。\n- 更新包下载失败时，保留最初的错误原因，方便排查。\n\n## Windows\n\n本版 Windows 主程序和安装器未签名。请从本页下载，可在附件列表核对 SHA-256。\n\nThe Windows app and installer are unsigned for this release. Download them here and check the SHA-256 digests under Assets.\n\n[代码签名政策 / Code signing policy](https://cyrilpeng.github.io/Venera-Next/code-signing/)\n",
+      "body": "<!-- VeneraNext: release greeting\n## v1.22.0 -->\n# 以此版本作别 2026，祝各位新的一年万事顺遂。\n# Signing off 2026 with this release. Wishing you smooth sailing into 2027.\n\n### 新增\n\n- 本地漫画支持外挂字幕（实验），默认关闭。在「设置 → 阅读器 → 外挂漫画字幕（实验）」开启后，可从阅读器顶栏载入本章的 ACBF 字幕、切换译文，或用原文和译文跨章搜索对白。\n- 历史记录可切换为画廊，单独设置列数，也可多选漫画加入本地收藏夹（#325）。\n- 漫画源可以给评论中的单张图片或 GIF 加上剧透遮罩，点击揭开后才加载图片（#305）。\n- 可在阅读页顶栏的「设置」中单独关闭当前漫画源的图片自动重试。关闭后，仍可点「重试」或用顶栏刷新补图（#301）。\n\n### 字幕制作\n\n阅读器可离线显示已有字幕，不会自动识字或翻译。项目仓库另提供 Windows 桌面制作工具，可在本地识字和校对，也可自行配置外部翻译服务。\n\n### 修复\n\n- 修复阅读时因连接中断或服务器迟迟不响应而长时间白屏的问题。重试时优先加载当前屏幕上的图片，并显示排队和重试进度。\n- 修复部分 Android TV 设备按一次返回会连续关闭两层弹窗的问题。查看本页对白时，按返回先回到字幕面板，再回到阅读器。\n- 竖向连续和瀑布流模式下，保存、分享和收藏优先选中屏幕中央的图片（#335）。\n- 减少滚动阅读时收藏图标闪烁、页码反复出现的问题（#337）。\n- 修复操作提示和归档文件名挡住滚轮或手指滑动的问题（#336）。\n- 修复 Linux 桌面版在部分 Wayland/X11 环境下窗口外围出现黑色边框的问题（#333）。\n- 修复漫画封面上的阅读进度、收藏和更新标签在不同字号下边缘错位的问题（#343）。\n- 从首页、探索或分类切回大型本地收藏夹时，列表会恢复原来的位置。收藏没有变化时，不再整页重新加载（#317）。\n- 搜索结果页确认筛选后才重新搜索。切换漫画源时使用输入框里最新的关键词，不再带入原源自动添加的语言条件。返回可恢复原来的结果和筛选状态（#324）。\n- 调整搜索源顺序后，首页「漫画源」卡片与「已安装」列表的顺序保持一致（#297）。\n- 修复部分漫画源无法从网页中读取链接和文字的问题。\n- 更新包下载失败时，保留最初的错误原因，方便排查。\n\n## Windows\n\n本版 Windows 主程序和安装器未签名。请从本页下载，可在附件列表核对 SHA-256。\n\nThe Windows app and installer are unsigned for this release. Download them here and check the SHA-256 digests under Assets.\n\n[代码签名政策 / Code signing policy](https://cyrilpeng.github.io/Venera-Next/code-signing/)\n",
       "ipas": [
         {
           "name": "VeneraNext-ios-1.22.0+261.ipa",
@@ -26641,32 +26641,32 @@
       "ipas": [
         {
           "name": "MoviePilot-2.2.2-ios-legacy-unsigned.ipa",
-          "size": 31688899,
+          "size": 31811294,
           "url": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.2.2/MoviePilot-2.2.2-ios-legacy-unsigned.ipa",
-          "id": 968203450,
-          "created_at": "2026-12-29T23:43:22Z",
-          "updated_at": "2026-12-29T23:43:53Z",
-          "digest": "sha256:862c0e404505bbdf704482737494dead38e3f2e46958d30989068b03d1f90fc5",
+          "id": 979119494,
+          "created_at": "2026-12-31T16:43:22Z",
+          "updated_at": "2026-12-31T16:43:25Z",
+          "digest": "sha256:321429e78a72a12bb21c5a0996fe3001b363cf4df4543ecdadd56f32d331523c",
           "state": "uploaded"
         },
         {
           "name": "MoviePilot-2.2.2-ios-unsigned.ipa",
-          "size": 34962986,
+          "size": 35094180,
           "url": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.2.2/MoviePilot-2.2.2-ios-unsigned.ipa",
-          "id": 968203629,
-          "created_at": "2026-12-29T23:43:25Z",
-          "updated_at": "2026-12-29T23:43:59Z",
-          "digest": "sha256:a493a5a7d65664609d5b1e27f1ff17a8434c5731e34cce5120af49ef2ce62971",
+          "id": 979119767,
+          "created_at": "2026-12-31T16:43:26Z",
+          "updated_at": "2026-12-31T16:43:31Z",
+          "digest": "sha256:956561d201e3ea55a2169de369f9c64ee9f2e834a462563f098e8c4d46a6ed75",
           "state": "uploaded"
         },
         {
           "name": "MoviePilot-2.2.2-tvos-unsigned.ipa",
-          "size": 14520520,
+          "size": 14601882,
           "url": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.2.2/MoviePilot-2.2.2-tvos-unsigned.ipa",
-          "id": 968203836,
-          "created_at": "2026-12-29T23:43:29Z",
-          "updated_at": "2026-12-29T23:43:38Z",
-          "digest": "sha256:05fbd1fce12f640e2fb445070685a52e7595c2dae75f8a79581bf35234cdef0c",
+          "id": 979119913,
+          "created_at": "2026-12-31T16:43:28Z",
+          "updated_at": "2026-12-31T16:43:30Z",
+          "digest": "sha256:7d04c5ea22326ee372aa23926eb618fffa073b067cf75105139f2dc5561c4fe8",
           "state": "uploaded"
         }
       ]
