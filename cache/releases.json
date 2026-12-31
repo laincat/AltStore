@@ -43084,47 +43084,6 @@
   ],
   "Provenance-Emu/Provenance": [
     {
-      "tag": "alpha",
-      "name": "Provenance Alpha (fb96238)",
-      "pre": true,
-      "draft": false,
-      "date": "2026-12-31",
-      "published_at": "2026-12-31T05:00:31Z",
-      "body": "## Alpha Build `fb96238`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`fb96238`](https://github.com/Provenance-Emu/Provenance/commit/fb962385d2d5d86cfbb4ab93f1e54d11e4ab49df) |\n| **Built** | 2026-12-31 04:58 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/52901485051) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\nfb962385d [Agent] fix: prevent duplicate SwiftPM framework identifiers in focused apps (#4220)\n```\n\n### Merged PRs\n- #4220: [Agent] fix: prevent duplicate SwiftPM framework identifiers in focused apps\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid developer account or want the extensions.\n\n> This release is automatically updated on every successful develop push.\n\n<details><summary><b>Embedded cores</b> (per-IPA sizes)</summary>\n\n\nCores found inside each built IPA, with their installed size. A core that failed to build usually",
-      "ipas": [
-        {
-          "name": "Provenance-iOS-NoExtensions.ipa",
-          "size": 828006391,
-          "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
-          "id": 976044354,
-          "created_at": "2026-12-31T04:58:52Z",
-          "updated_at": "2026-12-31T05:00:01Z",
-          "digest": "sha256:bc51176fb5f50ec63cdad90a27c0ea5edcb674818954c58118f1be8a48801614",
-          "state": "uploaded"
-        },
-        {
-          "name": "Provenance-iOS.ipa",
-          "size": 1239588140,
-          "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS.ipa",
-          "id": 976044348,
-          "created_at": "2026-12-31T04:58:52Z",
-          "updated_at": "2026-12-31T05:00:31Z",
-          "digest": "sha256:f930f873dbac0dcb924dc1b34a3405d1ffb38bae6827e7272d94fb5cefd0b15c",
-          "state": "uploaded"
-        },
-        {
-          "name": "Provenance-tvOS.ipa",
-          "size": 759138157,
-          "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-tvOS.ipa",
-          "id": 976044353,
-          "created_at": "2026-12-31T04:58:52Z",
-          "updated_at": "2026-12-31T05:00:26Z",
-          "digest": "sha256:a8dd1eb4a335ae8ef583344645c35028ddc91ba97d763c8534029ef72f57b81c",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
       "tag": "ppsspp-engine-1.20.4-pv1",
       "name": "ppsspp-engine-1.20.4-pv1",
       "pre": false,
@@ -43880,7 +43839,7 @@
       "draft": false,
       "date": "2026-12-31",
       "published_at": "2026-12-31T06:33:12Z",
-      "body": "**Full Changelog**: https://github.com/kbykb/CupO-X/compare/v1.0.40...v1.0.41",
+      "body": "## 本版更新（v1.0.41+42）\n\n- **TV 列表平滑滚动与醒目焦点**：统一焦点遍历平滑滚动策略，首页、片库与详情页方向键逐行顺滑移动不跳页、不漏行，海报卡焦点外发光高亮框一眼清晰可见。\n- **播放页全键遥控器直达**：点播播控栏支持方向键从左下角顺畅走遍右下角全部按钮（线路、倍速、杜比校色、音轨/字幕、自适应、选集），按上键直达顶栏返回与右上角画质/线路按钮（不再误关播控栏）且按 OK 直接弹出切换面板。\n- **选集面板自动定位当前集**：打开播放页「选集」面板时自动滚动至当前播放集数并直接获焦高亮，支持长剧集与长标题双模式。\n- **低内存 TV 代理保护与性能优化**：恢复低内存 Android TV 代理内存/并发上限保护，封堵 DoH 与定时器连接泄漏，优化高频存储路径缓存。\n- **架构全面瘦身（3 波重构）**：统一夸克/UC 云盘底座、网盘元数据与网络接口，拆分 `PlayerPage` / `LocalStreamProxy` / `SearchPage` / `SettingsPage` / `CatVodJsEngine` 核心子模块，大幅降低单文件复杂度。\n\n**Full Changelog**: https://github.com/kbykb/CupO-X/compare/v1.0.40...v1.0.41\n",
       "ipas": [
         {
           "name": "CupO-X-v1.0.41-ios-unsigned.ipa",
