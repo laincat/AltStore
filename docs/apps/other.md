@@ -403,6 +403,6 @@
 
 `com.huami.wclab` · [huami1314/WCLab](https://github.com/huami1314/WCLab)
 
-- 默认 `2.0.5`（构建 `12161641`） · iOS 16.0+ · [发行记录](https://github.com/huami1314/WCLab/releases/tag/v2.0.5)
+- 默认 `2.0.6`（构建 `12311621`） · iOS 16.0+ · [发行记录](https://github.com/huami1314/WCLab/releases/tag/v2.0.6)
 
 [回到本分类](#应用)
