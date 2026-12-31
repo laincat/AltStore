@@ -13376,6 +13376,27 @@
   ],
   "twobirdsfly/Hentai-Park": [
     {
+      "tag": "v0.20.0",
+      "name": "HentaiPark v0.20.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-31",
+      "published_at": "2026-12-31T19:03:11Z",
+      "body": "## 中文\n\n### 新功能\n\n- 在设置页搜索功能名称，点击结果即可跳到对应设置。\n- Apple、Windows 和 Linux 可在设置中检查软件更新，下载适用的安装包。Windows 便携版更新会保留数据目录，macOS 新增 PKG 安装包。\n- Web 可提醒软件和插件更新。管理员配置宿主机升级任务后，可从网页发起升级，服务会暂停并备份数据。\n- Android 和 Apple 设备可批量检测所选站点，按结果筛选并手动停用。Apple 设备也可以从仓库批量审阅和安装站点。\n- 点击短视频卡片即可从所选视频开始播放。默认循环当前视频，打开“自动连播”后按列表顺序播放。短剧支持上下滑动切集。\n- Linux 阅读器支持章内搜索、分页翻阅和从当前位置朗读，在线阅读和离线阅读都能从目录切章。\n- Web 服务端可在“隐私与安全”中设置实例账号和密码，在“网络”中调整代理、自定义 DoH 和内网模型访问权限。\n\n### 改进\n\n- Web 端从下载列表打开作品时，可在已下载的章节间切换，查看离线字幕并从上次的位置继续播放。\n- Windows 和 Linux 可调整双击快进或快退的秒数和长按播放倍速。Windows 支持在图文详情中连续浏览图片和视频。\n- 双页阅读漫画时，宽页可以独占一屏。Apple、Windows 和 Linux 的本地漫画阅读也支持双页显示。\n- Windows 发现页和站点页可更早显示首批作品。鼠标停在横向列表上时，滚轮上下滚动页面，按住 Shift 再滚动可横移列表。\n- Windows 支持按标签页记录返回与前进，侧栏将“发现”与“全部域”分开，发现页筛选条和域标签支持按窗口宽度换行与翻页。\n- 优化各端首页和站点列表的分页加载与导航布局，Linux 普通浏览支持滚动自动加载，打开设置时不再自动聚焦搜索框。\n- Windows 漫画阅读器可用工具栏或 Ctrl 加滚轮缩放，点击百分比恢复原始大小。\n- 酒馆可连接可信内网中的模型服务。使用 HTTP 时不能发送 API 密钥，对话内容会以明文传输。\n- 漫画导出会缩短过长的文件名，保留已有的同名文件。导出失败时会提示检查存储空间、写入权限或下载内容。\n\n### 修复\n\n- 修复了从本地文件安装站点插件后，恢复备份时可能误报文件无效的问题。\n- 修复了漫画末页仅预加载或加载失败时，章节可能被提前标为已读的问题。回看前页时会保留章节已读状态。\n- 修复了检查插件更新时，可能把暂不兼容的插件误判为已撤回的问题。\n- 修复了调整字号、重新排版或切换章节后，小说阅读进度可能跳到错误位置的问题。\n- 修复了站点检测结果刷新时，正在进行的插件安装或更新可能中断的问题。\n- 修复了 Windows 设置搜索框使用输入法时，候选词尚未确认就触发搜索的问题。\n\n### 插件更新\n\n- Pixiv 0.0.19 支持浏览、搜索和阅读小说。Web、macOS、Linux 和 Windows 还可搜索作者并浏览作者主页。\n- MissAV 0.0.21 保留首次访问时的站点验证入口，方便验证后重试原请求。\n- E-Hentai 0.0.30、PixiBB 0.0.14、秀人网 0.0.12、CosplayTele 0.0.9 和 NudeCosplay 0.0.9 支持在 Windows 上分批显示首页作品。\n- myfans.jp 0.0.16 和 SinParty 0.0.8 可在 Windows 上先显示已加载的动态和已确认开播的直播间。\n\n### 注意事项\n\n- Web 旧实例如使用环境变量配置代理、DoH、Fake-IP 或本地模型，请先保留原 Compose 文件和变量启动新版，确认网络设置后再换用新模板。\n- 设置或更改 Web 实例账号后，所有设备都需重新登录。初始凭据随即失效，请妥善保存新账号和密码。\n\n## English\n\n### New\n\n- Search for a feature in Settings and select a result to jump to the corresponding control.\n- On Apple devices, Windows and Linux, check for updates in Settings and download the right package for your device. Windows portable updates preserve the data folder. macOS now offers a PKG installer.\n- Web can notify you of app and plugin updates. When an administrat",
+      "ipas": [
+        {
+          "name": "HentaiPark-0.20.0-109-ios-arm64-unsigned.ipa",
+          "size": 23413798,
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.20.0/HentaiPark-0.20.0-109-ios-arm64-unsigned.ipa",
+          "id": 979724738,
+          "created_at": "2026-12-31T19:02:36Z",
+          "updated_at": "2026-12-31T19:02:50Z",
+          "digest": "sha256:5caf7ab2f7119016a7338b8307eb771ea31a8b2678323a029e7ed7bfb40bc0ea",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.19.2",
       "name": "HentaiPark v0.19.2",
       "pre": false,
@@ -13949,16 +13970,6 @@
       "date": "2026-11-17",
       "published_at": "2026-11-17T05:28:39Z",
       "body": "## 中文\n\n### 新功能\n- 酒馆对话支持回滚，增强分支入口与历史预览；重新打开角色卡时可继续已有会话。\n- 酒馆 AI 配置支持系统 Prompt，默认要求使用当前界面语言回复。\n\n### 改进\n- 酒馆自动保存输入草稿与生成中的回复，退出时可停止生成并保存；默认上下文提高至 65,536 Token，输出提高至 4,096 Token。\n- 调整发现页顶部按钮间距，搜图入口使用更简洁的名称。\n- 酒馆 AI 配置增加 API Key 示例提示，移除清除已保存密钥的开关；获取模型入口整合到模型输入栏。\n\n### 修复\n- 修复酒馆角色消息未参与自动内容翻译的问题。\n\n## English\n\n### New\n- Add Tavern conversation rollback, clearer branching and history previews, and options to resume previous conversations from a character card.\n- Add a configurable Tavern system prompt that defaults to replies in the current interface language.\n\n### Improvements\n- Automatically save Tavern input drafts and replies during generation, save received content on exit, and raise defaults to 65,536 context tokens and 4,096 output tokens.\n- Refine discovery header spacing and use a shorter label for image search.\n- Add an API key example in Tavern AI settings, remove the saved-key clearing switch, and place model retrieval inside the model field.\n\n### Fixes\n- Fix automatic content translation not applying to Tavern character messages.\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.14.5",
-      "name": "HentaiPark v0.14.5",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-17",
-      "published_at": "2026-11-17T03:47:19Z",
-      "body": "## 中文\n\n### 新功能\n- 酒馆设置支持获取服务提供的模型列表并选择模型。\n\n### 改进\n- 优化酒馆消息气泡、续写、重新生成和候选回复操作，并增加回到底部入口。\n- 集中展示酒馆生成、保存、无痕模式及上下文用量状态。\n- 优化发现页标题栏和内容筛选，改善窄屏与大字体布局。\n\n## English\n\n### New\n- Fetch the model list from your AI service and select a model in Tavern settings.\n\n### Improvements\n- Improve Tavern message bubbles and controls for continuing, regenerating and switching replies, with a jump-to-bottom action.\n- Group Tavern generation, save, incognito and context usage statuses in one place.\n- Improve the discovery header and content filters for narrow screens and larger text.\n",
       "ipas": []
     }
   ],
