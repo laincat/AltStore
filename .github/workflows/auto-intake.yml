@@ -58,7 +58,7 @@ jobs:
       - name: 准备 Python
         uses: actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d # main
         with:
-          python-version: "3.13"
+          python-version: "3.15"
 
       - name: 确保四个 label 存在
         env:

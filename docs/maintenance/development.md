@@ -30,4 +30,4 @@ python -m compileall -q tools tests .github/scripts
 
 ## 依赖
 
-Python 工具仅用标准库，CI 使用 Python 3.13。Actions 固定至完整 SHA，Worker 依赖由 `watch/package-lock.json` 固定。Dependabot 的 minor 和 patch 通过同一提交的回归后可自动合并，major 单独审核。VeneraCat 家族的依赖更新保持人工审核。
+Python 工具仅用标准库，CI 使用 Python 3.15。Actions 固定至完整 SHA，Worker 依赖由 `watch/package-lock.json` 固定。Dependabot 的 minor 和 patch 通过同一提交的回归后可自动合并，major 单独审核。VeneraCat 家族的依赖更新保持人工审核。
