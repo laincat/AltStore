@@ -43084,6 +43084,47 @@
   ],
   "Provenance-Emu/Provenance": [
     {
+      "tag": "alpha",
+      "name": "Provenance Alpha (bd08c6c)",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-31",
+      "published_at": "2026-12-31T07:23:25Z",
+      "body": "## Alpha Build `bd08c6c`\n\n**Automated alpha build from `develop` branch**\n\n| | |\n|---|---|\n| **Commit** | [`bd08c6c`](https://github.com/Provenance-Emu/Provenance/commit/bd08c6c92dafa80392ac9fece67f7146583914f7) |\n| **Built** | 2026-12-31 07:19 UTC |\n| **CI Run** | [View build log](https://github.com/Provenance-Emu/Provenance/actions/runs/52919491894) |\n| **Bundle ID** | `org.provenance-emu.provenance.alpha` |\n\n> **Note:** This alpha build uses a separate bundle ID so it can be installed alongside the stable release.\n\n### Commits since last alpha\n```\nbd08c6c92 feat: adopt the redesigned PVUI settings catalogs and palettes (#4221)\n```\n\n### Merged PRs\n- #4221: feat: adopt the redesigned PVUI settings catalogs and palettes\n\n\n---\nThese builds are unsigned and intended for sideloading via AltStore/SideStore.\nInstall the **Provenance Alpha** app (separate from stable) by adding the\n[sideload feed](https://provenance-emu.com/apps.json) — or tap\n[Add to AltStore](https://provenance-emu.com/altstore) /\n[Add to SideStore](https://provenance-emu.com/sidestore) on your device to add it directly.\n\n### Which iOS IPA?\n\n| File | App IDs used | Trade-off |\n|---|---|---|\n| `Provenance-iOS-NoExtensions.ipa` | **1** | No widgets, Spotlight, QuickLook, stickers, or Files.app ROM provider. Import ROMs via the built-in web server. |\n| `Provenance-iOS.ipa` | **~9** | Everything included. |\n\nA free Apple ID can register only **10 App IDs per 7 days**, and every\nembedded extension consumes one — so the full build can use up almost\nyour entire weekly quota in a single install. **The sideload feed serves\nthe NoExtensions build** for that reason; grab the full IPA above if you\nhave a paid developer account or want the extensions.\n\n> This release is automatically updated on every successful develop push.\n\n<details><summary><b>Embedded cores</b> (per-IPA sizes)</summary>\n\n\nCores found inside each built IPA, with their installed size. A core that failed to build usually still ships a framework, so",
+      "ipas": [
+        {
+          "name": "Provenance-iOS-NoExtensions.ipa",
+          "size": 828083125,
+          "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS-NoExtensions.ipa",
+          "id": 976601390,
+          "created_at": "2026-12-31T07:19:46Z",
+          "updated_at": "2026-12-31T07:20:50Z",
+          "digest": "sha256:03c4792ea77909ad65d7f237ff417a7aa5cb3695ca491690a415397190e6e54a",
+          "state": "uploaded"
+        },
+        {
+          "name": "Provenance-iOS.ipa",
+          "size": 1239664933,
+          "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-iOS.ipa",
+          "id": 976601386,
+          "created_at": "2026-12-31T07:19:46Z",
+          "updated_at": "2026-12-31T07:23:24Z",
+          "digest": "sha256:ea95cdae402d3bf87dbda885f7543554361e5806defa5d9fc64e29973f04f6c8",
+          "state": "uploaded"
+        },
+        {
+          "name": "Provenance-tvOS.ipa",
+          "size": 759153429,
+          "url": "https://github.com/Provenance-Emu/Provenance/releases/download/alpha/Provenance-tvOS.ipa",
+          "id": 976601375,
+          "created_at": "2026-12-31T07:19:46Z",
+          "updated_at": "2026-12-31T07:20:57Z",
+          "digest": "sha256:df158484954c2ff6eadfd54cd90d3a1932faf3d39e66f6dbe9d30b02246e3991",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "ppsspp-engine-1.20.4-pv1",
       "name": "ppsspp-engine-1.20.4-pv1",
       "pre": false,
