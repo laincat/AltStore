@@ -2207,6 +2207,16 @@
   ],
   "Xanerix/guoapp": [
     {
+      "tag": "test-395-surface-texture-2",
+      "name": "小果影视 2.0.7+119 · Android 硬解绿边专项测试 2（#395）",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-31",
+      "published_at": "2026-12-31T09:31:38Z",
+      "body": "供 [#395](https://github.com/Xanerix/guoapp/issues/395) 海精灵 S1（全志 H726）复测。开发快照，其他设备请继续使用正常版本。\n\n**本次变化**：保留第一版的 ExoPlayer 硬解输出调整，给 mpv「硬解（直通）」也启用 `SurfaceTexture`。仍使用 MediaCodec 直通，原机绿边效果待确认。\n\n**安装**：下载下方 `guoapp-395-surface-texture-2.apk`。包名 `com.guoapp.exo395`，可直接覆盖第一版专项包，与正常版本独立。支持 ARM64、ARMv7、x86_64。\n\n**复测**\n\n1. 在「设置 → 播放」选择 **mpv（兼容）→ 硬解（直通）**，保持「兼容渲染」和画面比例不变。用第一版出现绿线的横屏剧，选同一站源、同一集和清晰度播放至少 10 秒，观察底边。\n2. 再用 **ExoPlayer → 默认（硬解优先）** 播放同一集，确认绿线是否仍然消失。方便的话试一下竖屏剧、切集、暂停恢复和切后台再回来。\n3. 请在 [#395](https://github.com/Xanerix/guoapp/issues/395) 分别反馈两种模式的结果、站源、剧名、集数及清晰度。若仍有绿线、黑屏或卡顿，请附照片和「设置 → 关于 → 应用日志」里包含 `surface=SurfaceTexture`、`backend=mpv` 或 `backend=exoplayer` 的相关几行，无需上传完整诊断包。\n\nSHA-256：`37f120029bf1a6f0317f8d681e9c86ff110bf30833b10a27dd79ac6de853ad5b`\n",
+      "ipas": []
+    },
+    {
       "tag": "test-395-surface-texture-1",
       "name": "小果影视 2.0.7+119 · Android 硬解绿边专项测试 1（#395）",
       "pre": true,
@@ -2937,37 +2947,6 @@
           "created_at": "2026-10-16T15:46:52Z",
           "updated_at": "2026-10-16T15:46:54Z",
           "digest": "sha256:69f8d3df2a5ea25da674499435cbfc90e01c84ffd58871aea04ba8b1bb072b87",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "app-v0.2.73-83",
-      "name": "红果鉴 / 真果鉴 0.2.73+83",
-      "pre": false,
-      "draft": false,
-      "date": "2026-10-16",
-      "published_at": "2026-10-16T12:13:20Z",
-      "body": "更新内容：\n\n- 剧库启动更快：同一份站源缓存只读取一次，启动时不再因上一次已完成的更新而重复加载整个剧库，剧集数据的 JSON 解析移到后台 isolate，本地追剧数据也不再重复刷新。\n- 海报加载更快：HEIC 海报改为最多 3 张同时转码，并优先处理当前屏幕上的海报；缓存清理改为后台节流执行，转码缓存上限调整为 1000 张 / 96MB；已加载过的海报再次出现时直接使用本地文件。\n- 首页剧库改为每次展示 60 部，滚到底部再展开下一批；快速滑动或拖动滚动条时，只为停留在屏幕上的海报发起加载，划过的海报会撤销尚未开始的请求。\n- 红果剧库首次加载（或清空缓存后）不再一次翻完几十页才显示，首屏只取约 160 部，其余随滚动继续加载；后台更新剧库仍按原来的页数补全。\n- 红果剧库和推荐页每次请求从 18 部提高到 54 部，加载同样多的剧，请求数减为原来的三分之一。\n- 追剧提醒不再依赖剧库是否完整：启动 30 秒后开始，每 30 分钟在后台检查一批在看或已看的追剧（每轮最多 10 部，同一部剧 6 小时内不重复检查，失败后间隔逐次加倍），发现新集会更新「N 集更新」提醒；想看、手动标记为已看和已完结的剧不检查，已关闭的站源不检查。（开发快照，未经真机验证）\n- 播放页选集标题显示剧集状态（已完结 / 连载中），状态未知时不显示。\n- 修复野果站源改版后无法加载（「野果页面未提供有效的接口入口」）：页面不再提供接口地址时，改从站点脚本中读取。\n- 野果更新中转站地址并识别新的备用线路，主线路不可用时可自动切换。\n- 修复版本号显示过时：诊断日志不再写死旧版本号，Windows 和 iOS 的「关于」页面也改为读取安装包里的实际版本。（开发快照，iOS 未经真机验证）\n\n版本 0.2.73+83。两个版本功能相同，区别只在站源范围，按需选择：\n\n- 红果鉴 hongguojian：仅红果站源\n- 真果鉴 zhenguojian：全部站源\n\nAndroid：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：适用于较老的安卓设备，电视推荐使用此版本\n- *-x86_64.apk：适用于模拟器\n\niOS：\n- *-ios-unsigned.ipa：未签名 IPA，可用相关工具安装\n\nWindows：\n- *-windows-x64.zip：解压后运行 hongguojian.exe 或 zhenguojian.exe\n\n签名证书 SHA-256：f819175143d1bff5b06c9bfdb4c2f6001ae73077cc8e35ce2adb43bd3f9aed92\n",
-      "ipas": [
-        {
-          "name": "hongguojian-0.2.73+83-ios-unsigned.ipa",
-          "size": 30431899,
-          "url": "https://github.com/Xanerix/guoapp/releases/download/app-v0.2.73-83/hongguojian-0.2.73%2B83-ios-unsigned.ipa",
-          "id": 647231209,
-          "created_at": "2026-10-16T12:13:11Z",
-          "updated_at": "2026-10-16T12:13:13Z",
-          "digest": "sha256:770ddab3c3376f2957ff935a450b6aade2847d13b767ab29f389eab9852d31a2",
-          "state": "uploaded"
-        },
-        {
-          "name": "zhenguojian-0.2.73+83-ios-unsigned.ipa",
-          "size": 30433034,
-          "url": "https://github.com/Xanerix/guoapp/releases/download/app-v0.2.73-83/zhenguojian-0.2.73%2B83-ios-unsigned.ipa",
-          "id": 647231324,
-          "created_at": "2026-10-16T12:13:14Z",
-          "updated_at": "2026-10-16T12:13:16Z",
-          "digest": "sha256:958c14f87c4e5d6f11cf1da31260a0752b50f27da2bf64fd6b03afa53fd50bf1",
           "state": "uploaded"
         }
       ]
