@@ -9934,6 +9934,27 @@
   ],
   "ccbkv/PicaComic": [
     {
+      "tag": "5.1.5",
+      "name": "5.1.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-31",
+      "published_at": "2026-12-31T15:22:32Z",
+      "body": "# 5.1.5 (2026-12-31)\r\n**更新说明**\r\n Fix by @bainiao0706 in https://github.com/ccbkv/PicaComic/pull/185\r\n- 增加6 个可选漫画源\r\n- 修复漫画源NoyAcg （需更新漫画源配合本版本）,修复漫画源（JM）域名、API 与签到修复\r\n- 下载续传与大量下载崩溃修复\r\n- 修复 搜索、探索页与历史记录,修复 JS 引擎、插件桥接与内置插件 UI \r\n- 欢迎提issues\r\n- ios用livecontainer装的这app想用本地导入外部漫画，要在livecontainer里长按你装的app，点设置，下滑看见（旧方法) 修复文件导入，打开它，然后就可以了\r\n**安装&更新**\r\n1.  (Android) 安装时不会覆盖 4.2.81 及之前的版本。用户数据通用，请在设置中手动迁移。用户数据通用,请先备份\r\nIOS、MacOS 版本未经任何实机测试，Linux  版本未经任何测试，不受任何支持.\r\n## New Contributors\r\n* @bainiao0706 made their first contribution in https://github.com/ccbkv/PicaComic/pull/185\r\n**Full Changelog**: https://github.com/ccbkv/PicaComic/compare/5.1.3...5.1.5",
+      "ipas": [
+        {
+          "name": "PicaComic-5.1.5-app-ios-build_no_sign.ipa",
+          "size": 31893241,
+          "url": "https://github.com/ccbkv/PicaComic/releases/download/5.1.5/PicaComic-5.1.5-app-ios-build_no_sign.ipa",
+          "id": 978719676,
+          "created_at": "2026-12-31T15:17:13Z",
+          "updated_at": "2026-12-31T15:17:19Z",
+          "digest": "sha256:9a16697eaa429afb78110aba71a720ee14bd23b991d869ac72b08881e43df91f",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "5.1.3",
       "name": "5.1.3",
       "pre": false,
@@ -10527,27 +10548,6 @@
           "created_at": "2026-03-19T18:16:20Z",
           "updated_at": "2026-03-19T18:16:21Z",
           "digest": "sha256:edc48ab50fc318a2e3fedd063cc5682be2fd5be97a5fbc140655ab5f70e90cf9",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "4.5.1",
-      "name": "4.5.1",
-      "pre": false,
-      "draft": false,
-      "date": "2026-03-16",
-      "published_at": "2026-03-16T16:09:17Z",
-      "body": "# 4.5.1 (2026-03-17)\r\n\r\n- \r\n\r\n\r\n**更新说明**\r\n\r\n-  1修复漫画下载键消失的bug,修改下载漫画的选择器的样子\r\n-  2.加上可直接用部分venera的漫画源,更新和增加漫画源, 修复部分ui\r\n**安装&更新**\r\n1.  (Android) 安装时不会覆盖 4.2.81 及之前的版本。用户数据通用，请在设置中手动迁移。用户数据通用,请先备份\r\nIOS、MacOS 版本未经任何测试，不受任何支持.\r\n3.  Full Changelog: [4.4.0...4.5.1](https://github.com/ccbkv/PicaComic/compare/4.4.5...4.5.1)",
-      "ipas": [
-        {
-          "name": "PicaComic-4.5.1-app-ios-build.ipa",
-          "size": 15790581,
-          "url": "https://github.com/ccbkv/PicaComic/releases/download/4.5.1/PicaComic-4.5.1-app-ios-build.ipa",
-          "id": 375089166,
-          "created_at": "2026-03-16T16:09:03Z",
-          "updated_at": "2026-03-16T16:09:05Z",
-          "digest": "sha256:a0ffeff643b9722ab2fe39dda5830b4d27d27d08c98f49bbe93e72e4cb7064dd",
           "state": "uploaded"
         }
       ]

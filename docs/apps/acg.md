@@ -162,7 +162,7 @@
 
 `com.github.pacalini.picaComic` · [ccbkv/PicaComic](https://github.com/ccbkv/PicaComic)
 
-- 默认 `5.1.3`（构建 `46208`） · iOS 15.1+ · [发行记录](https://github.com/ccbkv/PicaComic/releases/tag/5.1.3)
+- 默认 `5.1.5`（构建 `46209`） · iOS 15.1+ · [发行记录](https://github.com/ccbkv/PicaComic/releases/tag/5.1.5)
 - 兼容 `5.0.5`（构建 `46201`） · iOS 15.0+ · [发行记录](https://github.com/ccbkv/PicaComic/releases/tag/5.0.5)
 - 兼容 `4.8.2`（构建 `46182`） · iOS 13.0+ · [发行记录](https://github.com/ccbkv/PicaComic/releases/tag/4.8.2)
 
