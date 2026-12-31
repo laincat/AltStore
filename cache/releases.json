@@ -13418,6 +13418,27 @@
   ],
   "twobirdsfly/Hentai-Park": [
     {
+      "tag": "v0.19.2",
+      "name": "HentaiPark v0.19.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-31",
+      "published_at": "2026-12-31T02:48:13Z",
+      "body": "## 中文\n\n### 新功能\n\n- 最近的收藏和屏蔽操作可以逐项撤销。连续操作多部作品时，也可以一次撤销整组更改。\n- Android 和 Linux 恢复备份前可先预览内容，确认哪些数据会合并、哪些设置和站点登录状态可能被替换。\n- Android 支持从仓库批量安装站点。可以按分类和关键词筛选，安装前统一核对版本和访问范围。\n- Web 服务端可同时开放 HTTPS 代理和可信局域网 HTTP 直连。两个入口共用书库，分别登录和退出。\n\n### 改进\n\n- 内容翻译会保留已完成的译文，重新打开时可以直接阅读。小说按阅读位置逐段翻译，网络中断时仍可阅读原文。无痕模式不会保存新译文。\n- 以图搜图时可以拖动选区或输入四条边界的像素值，上传前能更精确地裁剪图片。\n- 聚合搜索可以单独重试加载失败的站点。添加订阅时会根据站点和订阅类型提示应填写的内容。\n- 调整了作品详情页的阅读、播放和目录入口，窄屏和大字号下更容易找到常用操作。\n- Apple 设备开启隐私遮罩后，弹窗也会随主窗口隐藏内容。返回书库时更容易回到上次浏览的位置。\n- 酒馆回复保存失败时可以重试或复制未保存的内容。生成会话摘要时可以选择纳入最近多少条消息。\n\n### 修复\n\n- 修复了在一个窗口确认删除历史记录时，另一个窗口刚更新的进度也可能被删除的问题。\n- 修复了小说译文与原文字数不同时，切换显示语言后阅读位置可能偏移的问题。\n- 修复了 Apple 设备在短视频列表加载下一页时点击下一条，加载完成后仍停留在原视频的问题。\n- 修复了 Apple 设备完成站点验证后，应用仍可能提示验证未完成的问题。\n\n### 插件更新\n\n- MissAV 0.0.20 改用 missav.live 为主站，保留 missav.ai 作为备用站，兼容两个域名的作品链接。\n\n## English\n\n### New\n\n- You can undo recent changes to favorites and blocked items individually or undo a group of changes made in quick succession.\n- On Android and Linux, preview a backup before restoring it to see which data will merge and which settings and site sign-ins may be replaced.\n- Android can install multiple sites from a repository at once. Filter by category or keyword and review versions and permissions before installing.\n- A Web server can now accept both HTTPS proxy connections and direct HTTP connections on a trusted local network. The two addresses share a library but have separate sign-ins.\n\n### Improvements\n\n- Completed translations are saved for the next time you open a work. Novels are translated paragraph by paragraph as you read, and the original text remains available if you lose your connection. Private browsing saves no new translations.\n- For reverse image searches, drag the selection or enter pixel coordinates for all four edges to fine-tune the crop before uploading.\n- You can retry just the sites that failed in a multi-site search. Subscription forms now show what to enter for the selected site and subscription type.\n- Read, play and chapter list controls are easier to find on",
+      "ipas": [
+        {
+          "name": "HentaiPark-0.19.2-107-ios-arm64-unsigned.ipa",
+          "size": 22833955,
+          "url": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.19.2/HentaiPark-0.19.2-107-ios-arm64-unsigned.ipa",
+          "id": 975527882,
+          "created_at": "2026-12-31T02:47:52Z",
+          "updated_at": "2026-12-31T02:47:54Z",
+          "digest": "sha256:05744474aa1f91e972c18ecee0b795bcd05594d26cb5045036d18ceb005c52d7",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.19.1",
       "name": "HentaiPark v0.19.1",
       "pre": false,
@@ -13980,16 +14001,6 @@
       "date": "2026-11-17",
       "published_at": "2026-11-17T03:47:19Z",
       "body": "## 中文\n\n### 新功能\n- 酒馆设置支持获取服务提供的模型列表并选择模型。\n\n### 改进\n- 优化酒馆消息气泡、续写、重新生成和候选回复操作，并增加回到底部入口。\n- 集中展示酒馆生成、保存、无痕模式及上下文用量状态。\n- 优化发现页标题栏和内容筛选，改善窄屏与大字体布局。\n\n## English\n\n### New\n- Fetch the model list from your AI service and select a model in Tavern settings.\n\n### Improvements\n- Improve Tavern message bubbles and controls for continuing, regenerating and switching replies, with a jump-to-bottom action.\n- Group Tavern generation, save, incognito and context usage statuses in one place.\n- Improve the discovery header and content filters for narrow screens and larger text.\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.14.4",
-      "name": "HentaiPark v0.14.4",
-      "pre": false,
-      "draft": false,
-      "date": "2026-11-14",
-      "published_at": "2026-11-14T15:14:52Z",
-      "body": "## 中文\n\n### 新功能\n- 新增音声整部作品、目录与文件下载，并保存关联字幕。\n- 新增短视频下载，以及订阅帖子和吃瓜文章正文与媒体附件的离线保存。\n- 新增音画分离 HLS 视频的下载、离线播放与完整打包导出。\n\n### 改进\n- 下载页支持重新选择未完成视频的下载线路，并保留已完成分集。\n- 改善 Android 长 HLS 视频的启动与跳转流畅度。\n\n### 修复\n- 修复同清晰度或零清晰度线路下载时可能选错线路的问题。\n\n## English\n\n### New\n- Download whole audio works, folders or individual files with associated subtitles.\n- Download short videos and save subscription posts and articles with their text and media attachments for offline access.\n- Download, play offline and export complete HLS videos with separate audio and video tracks.\n\n### Improvements\n- Choose another source for unfinished video downloads while keeping completed episodes.\n- Improve startup and seeking smoothness for long HLS videos on Android.\n\n### Fixes\n- Fixed downloads selecting the wrong source when sources share a resolution or report no resolution.\n",
       "ipas": []
     }
   ],
