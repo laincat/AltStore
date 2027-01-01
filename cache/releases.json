@@ -61158,6 +61158,27 @@
   ],
   "gunnerkidBT/TwitchAdBlock": [
     {
+      "tag": "test-0.1.41-test2",
+      "name": "Test build 0.1.41-test2 (issue #48)",
+      "pre": true,
+      "draft": false,
+      "date": "2027-01-01",
+      "published_at": "2027-01-01T15:19:40Z",
+      "body": "Test build, not a release. For Twitch 32.5 (included in the IPA). Includes everything in 0.1.41.\n\n- Fixed: tapping the shared chat banner did nothing with Hide Channel Bar on (#48)\n- Show Chat When Banned: read chat in channels where you're banned (#47)\n- Fixed: some sub-only past broadcasts that wouldn't play\n- New setting: Play on External Display (TwitchMods settings → Playback, off by default). Connect a TV or monitor with a cable, and the stream fills it while your phone keeps chat and the controls. Made for iOS 27; it may not work on older versions, so reports from iOS 26 and earlier are welcome\n- The minimize button on past broadcasts is easier to hit\n",
+      "ipas": [
+        {
+          "name": "TwitchMods-0.1.41-test2.ipa",
+          "size": 200881294,
+          "url": "https://github.com/gunnerkidBT/TwitchAdBlock/releases/download/test-0.1.41-test2/TwitchMods-0.1.41-test2.ipa",
+          "id": 984390804,
+          "created_at": "2027-01-01T15:19:18Z",
+          "updated_at": "2027-01-01T15:19:39Z",
+          "digest": "sha256:3a9496dff26a5d406be403b6f94f9d7f2a9dfd6f94437f70b8fdec69ac300588",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v32.5-0.1.41",
       "name": "TwitchMods 0.1.41 for Twitch 32.5",
       "pre": false,
