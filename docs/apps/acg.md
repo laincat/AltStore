@@ -127,7 +127,7 @@
 
 `com.linkpass.kazumi` · [LinkPass888/Kazumi-Swift](https://github.com/LinkPass888/Kazumi-Swift)
 
-- 默认 `3.2.3`（构建 `30203`） · iOS 26.0+ · [发行记录](https://github.com/LinkPass888/Kazumi-Swift/releases/tag/v3.2.3)
+- 默认 `3.2.4`（构建 `30204`） · iOS 26.0+ · [发行记录](https://github.com/LinkPass888/Kazumi-Swift/releases/tag/v3.2.4)
 
 [回到本分类](#应用)
 
