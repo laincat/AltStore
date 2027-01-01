@@ -3767,6 +3767,16 @@
       ]
     },
     {
+      "tag": "nightly-20270101",
+      "name": "ARMSX2 nightly 20270101 (962e9eb242)",
+      "pre": true,
+      "draft": false,
+      "date": "2027-01-01",
+      "published_at": "2027-01-01T17:26:07Z",
+      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- iOS: build 270\n- iOS: favourites first in folders\n- iOS: open and share save states\n- iOS: Button Skin page, and buttons on full skins\n- iOS: hold screens still with Reduce Motion\n- iOS: clearer grey text in menus\n- iOS: Dark Game Menus\n- GIF, VIF: keep the real wait for a second SIGNAL with EE Timing Hack\n- GS: group draws that go back and forth between two targets\n- Android: scan cover folders off the pause menu thread and share the results across rows\n- Android: keep the cheat cursor in view when switching from touch to gamepad\n- Android: let the paused interface use the full CPU set and restore placement on resume\n- Android: compose visible patch rows and navigate large lists with one cursor\n\nFull changelog: https://github.com/ARMSX2/ARMSX2/compare/nightly-20261231...962e9eb242d2135ebd21faa61737987c9fe76dcb",
+      "ipas": []
+    },
+    {
       "tag": "nightly-20261231",
       "name": "ARMSX2 nightly 20261231 (f02f7ba90b)",
       "pre": true,
@@ -3844,16 +3854,6 @@
       "date": "2026-12-24",
       "published_at": "2026-12-24T18:19:05Z",
       "body": "# ARMSX2 3.0.6\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/a9624f05-756c-4ac2-8cca-11a377a6362e\" />\r\n\r\n## A new pause menu and settings\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/8c7967b2-eb29-42f0-b33d-f6c4056d2698\" />\r\n\r\nThe pause menu and settings are reorganized by task: what you need in the middle of a game is right in front of you, and everything else is easy to find. Quick Save and Quick Load are front and center on the Game tab now, with a picture of the state and when it was made. Step through the slots or pick one from the list. Choose Rotate, and quick saves keep a history of their own beside your numbered slots. done by @bmdhacks\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/d508768e-ed3c-49e9-9f28-a1d300185395\" />\r\n\r\n**Tabs for what you do.** Game, Display, Fixes, Speed, Controls and Features each hold the live actions for that job. Switch between them with a tap, a swipe or your controller.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/621f6ad9-2afc-4ef2-bc1f-75f5f9ae4f40\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/957ff8be-a516-4139-bca3-a0ccc4cf727c\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/935cf49b-0ab3-4def-b877-a69b3d3f435f\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/53992ac1-5593-4f03-b754-be80319f8df8\" />\r\n\r\n**Features.** Texture packs, Discord, Remote Play, network play, the second screen, TV mode and 3D / Cardboard Mode now share one home, with their setup and status right there.\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/346c8063-f7b1-44a8-bd22-be470d2accff\" />\r\n\r\n<img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com",
-      "ipas": []
-    },
-    {
-      "tag": "nightly-20261224",
-      "name": "ARMSX2 nightly 20261224 (731def87a5)",
-      "pre": true,
-      "draft": false,
-      "date": "2026-12-24",
-      "published_at": "2026-12-24T16:28:49Z",
-      "body": "Automated nightly build for community testing (unsigned).\n\nEvery download is named `ARMSX2-nightly-DATE-COMMIT-PLATFORM`, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n- macOS arm64: macOS-arm64.tar.xz\n- Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n- Windows arm64: Windows-arm64.zip\n- RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n- Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n- Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n- iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n- Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n- iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\n## What's new\n- Android: regenerate the PGO profile on the code review fixes\n- Offer malisx2 on the Mali-G725 and G925\n- GS: a scratch copy drawn late says what alpha it wrote\n- Android: a comment names the function that says whether there is a malisx2 release\n- Android: Exit says when it stays open because of a backup or an import\n- Android: a setup that could not offer malisx2 leaves it to the library\n- Android: closing a game during its opening keeps the player's autosave\n- Android: a state loaded by hand stays when a game has just started\n- Android: Boot BIOS says why it does not start during a backup or an import\n- Android: Exit does not cut off the import of a memory card\n- Android: leaving during a game's opening no longer costs the player's place\n- Android: malisx2 is not advertised on a GPU that has no release of it yet\n- A Mali-G720 is offered malisx2 from release 0.7.4 ",
       "ipas": []
     },
     {
@@ -68204,6 +68204,37 @@
   ],
   "margbug01/MyDouyin": [
     {
+      "tag": "v0.3.48",
+      "name": "MyDouyin v0.3.48",
+      "pre": false,
+      "draft": false,
+      "date": "2027-01-01",
+      "published_at": "2027-01-01T17:43:37Z",
+      "body": "> [!TIP]\n> **下载 Android（手机 / 平板 / TV `.apk`）或 iOS（侧载 `.ipa`）？**\n> 桌面端与移动端已拆分独立发版，本页仅包含桌面端（macOS / Windows / Linux）与 Linux 伴侣安装包。\n> **[点此直达移动端最新版（`mobile-latest`）下载 APK / IPA](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n>\n> **Looking for Android APKs or iOS IPA?** Mobile builds are published separately on **[`mobile-latest`](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)**.\n\n- **全应用独立主题色、顶栏下载浮层与窗口/播放丝滑体验** 「设置 → 外观与窗口 → 按应用设置主题」现可为 10 个内置应用分别指定跟随全局 / 浅色 / 深色外观及 6 种主题色，多窗口与独立播放窗实时联动并随备份导出导入（#2011）。顶栏「下载列表」新增进行中数量徽标，点开在按钮正下方展示多任务进度条、精准剩余时间与逐条取消，网页全屏与全屏自动隐藏（感谢 @yinshaoqian，PR #1964 / #1968）。浏览器标签页切走时自动暂停视频、切回接着播（#1948）；重启后首次打开历史记录优先秒出本机记录不再阻塞等待各站接口（#1984）；长视频与直播播放页支持按 `↑` / `↓` 直接调节音量并短暂提示（#1953）。修复 **Windows** 无边框窗口单击标题栏空白处导致在播画面与弹幕停顿约 1 秒的问题（#2006）。\n- **B 站全面升级：顶栏个人导航、底栏选集自定义、小窗画质旋转与「仅音频」秒出声** 登录 B 站后顶栏账户左侧新增「动态 / 收藏 / 历史 / 空间」直达入口（窄窗自动收成「个人」下拉，#2010）；「设置 → 哔哩哔哩」新增「播放时保留顶栏与标签页」开关，沉浸布局与网页全屏均适用（#1957）。播放页底栏新增「选集」弹层并可在设置里自由开关与调整底栏按钮顺序（#1961）；合集顺序与发布时间不一致时询问重排且选集栏支持随时切换（#1965），侧栏选集顶部新增「订阅合集」（#1972）；小窗（PiP）新增画质切换与旋转并优化极小窗排版（#1981）；播放页标题下小字对比度统一加深至 4.5:1 以上（#1970）；评论区大图右键「图片另存为」自动按 `标题_评论图1/2` 递增命名（#2035）。修复 **Windows** 播放 B 站长视频切「仅音频」时因忽略 `sidx` 分段索引导致长达数十秒静音的问题，现直接按进度定位秒出声（#2033）。\n- **抖音推荐流直播外预览、合集倒序、多行评论框、小窗快捷键 `U` 与异步「不感兴趣」** 抖音推荐、App 推荐与同城刷到直播间时先在推荐流外层预览（画面声音照播、上下切换流畅），点击画面或「点击进入直播间」后再无缝入房连弹幕与互动栏（#1967）。合集面板头部新增「顺序播放／倒序播放」一键切换并修复推荐流旁倒序首集反跳（#2024）；播放栏按空间优先保留弹幕框、倒序与清屏并精简章节按钮为「第 X 章」（#2028）；评论与回复输入框改为自动换行增高（最多 4 行，#2015）；按 `U` 键一键切换小窗/恢复大窗（#2036）；标记「不感兴趣」改为前台立刻跳过、请求后台异步完成不卡等待（#2016）；作者主页简介 `@其他作者` 点开直达对方主页并调深浅色小字（#1978）。\n- **红果短剧与聚合直播多项硬核修复，外加看剧AI 与插件登录增强** **红果短剧**：修复高清漫剧软解 2 倍速来回掉速（#1992）、去广告 DNS 下匿名设备注册与扫码登录失败（#1996）、Windows 暂停/拖动后等 CDN 反复停顿与软解关闭泄漏（#1997），以及 Windows 解码器报 `0xc00d3e8c` 时的单集内置解码器自动兜底（#2021）；追剧卡片准确展示在看季与最新季（#1920），点击「已看完」记录完成日期时间（#1985）。**MyLive 聚合直播**：支持关闭不用的直播平台（#1945）、开播时间带上年月日且宫格顶栏更紧凑（#1950）、历史记录新开直播间自动置顶（#1952）；**PandaTV** 支持搜到 19+ 与未开播主播（#2014），**SOOP** 与 **",
+      "ipas": []
+    },
+    {
+      "tag": "mobile-v0.4.27",
+      "name": "MyDouyin Mobile v0.4.27",
+      "pre": false,
+      "draft": false,
+      "date": "2027-01-01",
+      "published_at": "2027-01-01T17:52:11Z",
+      "body": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.27-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.0 / 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.27-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\n- **双端「我的」个人中心体系、红果个人中心与 iOS 离线下载归组管理（Android & iOS）** 手机底栏「我的」现自动跟随当前浏览平台切换，**iOS（含 iPad 侧栏）** 同步从零补齐全新「我的」底栏入口（#2009）；抖音「我的」支持点击获赞弹层、关注与粉丝列表（关注中正在直播的主播自动置顶标红直达直播间）并新增「观看历史」（#1986）；新增 **红果短剧「我的」个人中心**，补齐历史 / 收藏 / 追更 / 预约 / 出品方五大分栏、看完筛选、列表搜索与多选删历史（#1987）。**iOS 离线下载** 支持按剧归组、跳过失败集本地连播与多选批量删除/取消/重试/导出（感谢 @dowevip，PR #2000）。\n- **抖音双端全方位补齐：评论点赞、连麦主播跳转、相对日期、单视频循环与同音乐增强（Android & iOS）** 接通抖音、TikTok 与 YouTube（网页登录）评论点赞并在不支持的站点隐藏红心（同时修复 iOS 短视频评论点赞未发请求，#2017）；多人连麦直播间在各副主播窗口右下角标出名字并支持点击直达对方直播间（#1973）；短视频发布时间改为小红书同款自然日相对时间并补全 App 推荐流 IP 属地（#1966）；作者主页补齐简介 `@账户` 点击跳转与性别·年龄/地区/学校/认证标签（#1977、#1979）；新增「单视频循环」（#1974）与「暂停时显示居中播放图标」开关（#1960）；抖音「同音乐作品」新增热门/最新切换、无时间限制页内搜索与滑到底自动出同类型推荐，**iOS** 同步补齐整页（#2019）。修复抖音直播断流几秒误报中断降档及原画/超清同亮（#1959）、刷到直播间误显评论按钮（#1969）、从作者页返回刷视频重加载（#1975）、切后台丢作者作品列表（#1976）、iOS 抖音连播不生效与分享好友排队延迟（#1962）以及 Instagram 内置网页登录验证框跳登录页（#1983）。\n- **红果双端交互、桌面快捷方式、蓝牙耳机按键与 B 站/搜索/MyLive 双端对齐（Android & iOS）** 红果短剧拆出独立的「红果短剧自动连播下一集」开关（#2027），刷剧页新增「看完整 · 共 N 集」直达详情（#2031），竖屏控制栏上方显示当前时间与电量（#2034），修复暂停态点击屏幕中央三角无法恢复播放（#2030）。**桌面快捷方式**：Android 支持为各内置平台及插件一键添加手机桌面直达图标，iOS 支持长按图标直达最近 4 个平台并可复制 `mydouyin://` 深链配合快捷指令（#1998）。双端前台视频、直播与听书全部接入蓝牙耳机暂停/播放按键（#1999）；「设置 → 平台与账号」新增「搜索默认范围（全局 / 当前平台）」（#2026），从其他 Tab 切回搜索自动清空且从结果返回保持原位置（#1954），新增隐藏 B 站首页顶部推荐/继续观看与全平台搜索热搜开关（#1956）；B 站直播间显示主播名与房间号、可进 UP 主页、只分享地址并新增每秒刷新的「直播信息」（#1944）；MyLive 手机端双列展示并支持直接取消关注未开播主播（#1958）。\n- **Android TV 老电视全面兼容：Android 5.0 (API 21)、央视纯 Go 解密、Amlogic 硬解与编码信息（Android TV）** 老电视版（legacy）`minSdk` 与 Go/FFmpeg 原生库降至 **Android 5.0 (API 21)**，并为老酷开桌面提供真实 `.MainActivity` 启动入口（#2018）；在老 WebView（Chrome < 66，如斐讯 N1 等 64 位盒子）上为央视加密直播接入纯 Go `moejs` 探测 + `wa",
+      "ipas": [
+        {
+          "name": "mydouyin-ios-0.4.27-unsigned.ipa",
+          "size": 23492164,
+          "url": "https://github.com/margbug01/MyDouyin/releases/download/mobile-v0.4.27/mydouyin-ios-0.4.27-unsigned.ipa",
+          "id": 985069809,
+          "created_at": "2027-01-01T17:52:04Z",
+          "updated_at": "2027-01-01T17:52:09Z",
+          "digest": "sha256:8fd986c247b8f1cf534fc7844980c971d4b731fcfaac7c0c64f0f755dee2e430",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.3.47",
       "name": "MyDouyin v0.3.47",
       "pre": false,
@@ -69062,12 +69093,12 @@
     },
     {
       "tag": "mobile-latest",
-      "name": "MyDouyin Mobile Latest (v0.4.26)",
+      "name": "MyDouyin Mobile Latest (v0.4.27)",
       "pre": false,
       "draft": false,
       "date": "2026-12-16",
       "published_at": "2026-12-16T15:08:39Z",
-      "body": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.26-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.26-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\nRolling mirror of latest MyDouyin Mobile release (`mobile-v0.4.26`).\n\n- **Android TV 远距离大字模式、遥控器网页登录、红果预约提醒与抖音合集（Android TV）** TV「设置 → 通用与播放 → 外观」新增「观看距离（标准 / 远距离）」与独立「界面字号（100% / 125% / 150%）」，1080p 海报网格自动 6 列转 4 列并支持两行/聚焦展三行片名，完全不影响视频画幅与字幕/弹幕字号（#1941）；网页登录、平台验证与漫源登录窗口统一支持遥控器按返回切到底部「关闭 / 完成登录」并保留输入进度（#1940）；TV 端红果短剧详情页与列表支持遥控器直接预约待上线剧集/新一季并在上线时弹窗提醒直达播放（#1942）；TV 端抖音刷到合集视频长按 OK 面板新增「合集列表」选集连播（#1927）。\n- **本机 T3 透明宿主支持免伴侣扫码弹窗（Android TV & 手机）** 在本机 T3 引擎进程 `:tvbox_dex` 内新增按需拉起的透明 `SpiderActivity` 宿主，不配桌面伴侣时夸克等网盘 T3 片源也能直接在电视与手机上弹出扫码框和 WebView 登录窗（#1943、#1875）。\n- **平板横屏左右分栏、全屏歌词、MyLive 平台分类与抖音/红果修复（Android & iOS）** Android 平板横屏（≥700dp）播放 B 站等长视频自动启用「左视频 + 右简介/选集/评论」左右分栏，与 iPadOS 保持一致（#1937）；音频插件带歌词轨（VTT/SRT/LRC）时在 TV 与手机/平板横屏展示居中高亮同步滚动歌词（#1918）；MyLive 聚合直播顶部改为「关注 + 各平台」并接入 7 大平台真实分类分区（#1934）。修复安卓手机抖音推荐流从第 2 条起单击暂停不显示居中暂停图标（#1933）、刷过直播间后文案与按键一直消失（#1930）、红果追剧多季未合并为单张卡片（#1920）、临近片尾剩 3 秒返回重播（#1921）以及移动端 YouTube 评论总数停在 20（#1863）。同步升级内置插件 `kanju 0.1.1`、`webdav 0.1.5`、`xhs 0.2.16` 及斗鱼多端口弹幕（#1938）、虎牙官方签名（#1919）。\n\n---\niOS 未签名 `.ipa` 适用于 TrollStore / SideStore / AltStore / Sideloadly 侧载安装。\nSideStore Source：`https://mydouyin.pages.dev/mydouyin/sidestore-source.json`\n国内非 CF 备用直连（无代理可用）：`https://wget.la/https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-tv-0.4.26-universal.apk`（官网 [多线路下载](https://mydouyin.pages.dev/#install) 支持一键切换）\n",
+      "body": "> [!TIP]\n> **选包速查**：Android 手机 / 平板 / TV 不确定位数请直接下载 `mydouyin-tv-0.4.27-universal.apk`（Android 6.0+）；确认架构可选更小的 `arm64-v8a`（64 位）或 `armeabi-v7a`（32 位）；Android 5.0 / 5.1 老电视选 `api22`；iOS 侧载选 `mydouyin-ios-0.4.27-unsigned.ipa`。\n> 找 **macOS / Windows / Linux 桌面端**？**[点此前往桌面端最新版](https://github.com/margbug01/MyDouyin/releases/latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n\nRolling mirror of latest MyDouyin Mobile release (`mobile-v0.4.27`).\n\n- **双端「我的」个人中心体系、红果个人中心与 iOS 离线下载归组管理（Android & iOS）** 手机底栏「我的」现自动跟随当前浏览平台切换，**iOS（含 iPad 侧栏）** 同步从零补齐全新「我的」底栏入口（#2009）；抖音「我的」支持点击获赞弹层、关注与粉丝列表（关注中正在直播的主播自动置顶标红直达直播间）并新增「观看历史」（#1986）；新增 **红果短剧「我的」个人中心**，补齐历史 / 收藏 / 追更 / 预约 / 出品方五大分栏、看完筛选、列表搜索与多选删历史（#1987）。**iOS 离线下载** 支持按剧归组、跳过失败集本地连播与多选批量删除/取消/重试/导出（感谢 @dowevip，PR #2000）。\n- **抖音双端全方位补齐：评论点赞、连麦主播跳转、相对日期、单视频循环与同音乐增强（Android & iOS）** 接通抖音、TikTok 与 YouTube（网页登录）评论点赞并在不支持的站点隐藏红心（同时修复 iOS 短视频评论点赞未发请求，#2017）；多人连麦直播间在各副主播窗口右下角标出名字并支持点击直达对方直播间（#1973）；短视频发布时间改为小红书同款自然日相对时间并补全 App 推荐流 IP 属地（#1966）；作者主页补齐简介 `@账户` 点击跳转与性别·年龄/地区/学校/认证标签（#1977、#1979）；新增「单视频循环」（#1974）与「暂停时显示居中播放图标」开关（#1960）；抖音「同音乐作品」新增热门/最新切换、无时间限制页内搜索与滑到底自动出同类型推荐，**iOS** 同步补齐整页（#2019）。修复抖音直播断流几秒误报中断降档及原画/超清同亮（#1959）、刷到直播间误显评论按钮（#1969）、从作者页返回刷视频重加载（#1975）、切后台丢作者作品列表（#1976）、iOS 抖音连播不生效与分享好友排队延迟（#1962）以及 Instagram 内置网页登录验证框跳登录页（#1983）。\n- **红果双端交互、桌面快捷方式、蓝牙耳机按键与 B 站/搜索/MyLive 双端对齐（Android & iOS）** 红果短剧拆出独立的「红果短剧自动连播下一集」开关（#2027），刷剧页新增「看完整 · 共 N 集」直达详情（#2031），竖屏控制栏上方显示当前时间与电量（#2034），修复暂停态点击屏幕中央三角无法恢复播放（#2030）。**桌面快捷方式**：Android 支持为各内置平台及插件一键添加手机桌面直达图标，iOS 支持长按图标直达最近 4 个平台并可复制 `mydouyin://` 深链配合快捷指令（#1998）。双端前台视频、直播与听书全部接入蓝牙耳机暂停/播放按键（#1999）；「设置 → 平台与账号」新增「搜索默认范围（全局 / 当前平台）」（#2026），从其他 Tab 切回搜索自动清空且从结果返回保持原位置（#1954），新增隐藏 B 站首页顶部推荐/继续观看与全平台搜索热搜开关（#1956）；B 站直播间显示主播名与房间号、可进 UP 主页、只分享地址并新增每秒刷新的「直播信息」（#1944）；MyLive 手机端双列展示并支持直接取消关注未开播主播（#1958）。\n- **Android TV 老电视全面兼容：Android 5.0 (API 21)、央视纯 Go 解密、Amlogic 硬解与编码信息（Android TV）** 老电视版（legacy）`minSdk` 与 Go/FFmpeg 原生库降至 **Android 5.0 (API 21)**，并为老酷开桌面提供真实 `.MainActivity` 启动入口（#2018）；",
       "ipas": [
         {
           "name": "mydouyin-ios-0.4.1-unsigned.ipa",
@@ -69257,6 +69288,16 @@
           "created_at": "2026-12-31T15:17:09Z",
           "updated_at": "2026-12-31T15:17:23Z",
           "digest": "sha256:4b00aa3a1bc3f75473e88fe27cdfb8c0c14c8311fbbc1c1e1d5f7c2a5d27c27e",
+          "state": "uploaded"
+        },
+        {
+          "name": "mydouyin-ios-0.4.27-unsigned.ipa",
+          "size": 23492164,
+          "url": "https://github.com/margbug01/MyDouyin/releases/download/mobile-latest/mydouyin-ios-0.4.27-unsigned.ipa",
+          "id": 985072010,
+          "created_at": "2027-01-01T17:52:32Z",
+          "updated_at": "2027-01-01T17:52:41Z",
+          "digest": "sha256:8fd986c247b8f1cf534fc7844980c971d4b731fcfaac7c0c64f0f755dee2e430",
           "state": "uploaded"
         },
         {
@@ -69739,26 +69780,6 @@
       "date": "2026-12-04",
       "published_at": "2026-12-04T04:06:47Z",
       "body": "- 不挂代理也能检查和下载更新了（感谢 @aovwor，#87）：部分网络连更新服务器会被断开，报「An existing connection was forcibly closed by the remote host」。现在连不上时自动改从 GitHub 下载同一个文件，签名照常校验。MyTV「更新引擎」也一样。\n- 安卓源引擎升级到 1.3.3（#87）：「🏵️天堂｜蓝光秒播」这类带 protobuf 的爬虫不再报「ClassFormatError … illegal modifiers: 0x1041」；「💯快映｜4K臻享」播放网盘线路时不再报 `ViewTreeObserver$OnDrawListener`，会弹出网盘扫码登录。已装过引擎的，在「设置 → MyTV」点一下「**更新引擎**」。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.2.77",
-      "name": "MyDouyin v0.2.77",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-04",
-      "published_at": "2026-12-04T03:14:24Z",
-      "body": "- 抖音播放时，默认按 `F` 在右侧打开或收起「TA 的作品」，按 `X` 切换评论，视频继续播放。两个键都能在「设置 → 快捷键」里修改，已有的全屏绑键会保留（#97）。搜索框和弹窗取得焦点时，上下键、空格不会再切换或暂停短视频（#109）。\n- Windows 抖音按需读取较大 MP4 的索引，修复部分推荐视频按住或松开倍速键时声音消失的问题（#110）。红果同步修正 HEVC 视频帧与初始化信息里的 Level，改善部分显卡的解码兼容性（#52）。\n- YouTube 拖动进度后，即使播放器落在较远的关键帧，进度也会继续更新（#108）。分片一到即可交给播放器，相同字幕请求会合并。\n- MyTV 搜索投屏设备时会核对响应设备的地址，并限制同时发出的探测请求（#107）。从电脑把剧集投到客厅电视时，电视会打开选中的那一集（#98）。\n- 电视版红果播放时，左键或菜单键会显示「收藏、清屏」，默认聚焦收藏。长按菜单键只切换一次（#112）。\n- 调整封面加载、网格绘制、观看记录写盘和媒体分片处理；电视端按播放进度获取弹幕分段。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.2.76",
-      "name": "MyDouyin v0.2.76",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-03",
-      "published_at": "2026-12-03T17:08:03Z",
-      "body": "- 抖音「关注」页把正在直播的账号放在前面，点头像进直播间，点昵称进个人主页。主播的个人主页也能点「直播中」直接观看。\n- 修复普通视频误显示「已推荐」（感谢 @Umarles，#72）。默认按 `P` 推荐或取消推荐。按 `R` 立即显示正在标记不感兴趣，抖音确认后切到下一条。两项操作的结果都在画面中间显示，颜色跟随浅色和深色主题。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
       "ipas": []
     }
   ],
