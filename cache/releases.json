@@ -2207,26 +2207,6 @@
   ],
   "Xanerix/guoapp": [
     {
-      "tag": "test-395-surface-texture-2",
-      "name": "小果影视 2.0.7+119 · Android 硬解绿边专项测试 2（#395）",
-      "pre": true,
-      "draft": false,
-      "date": "2026-12-31",
-      "published_at": "2026-12-31T09:31:38Z",
-      "body": "供 [#395](https://github.com/Xanerix/guoapp/issues/395) 海精灵 S1（全志 H726）复测。开发快照，其他设备请继续使用正常版本。\n\n**本次变化**：保留第一版的 ExoPlayer 硬解输出调整，给 mpv「硬解（直通）」也启用 `SurfaceTexture`。仍使用 MediaCodec 直通，原机绿边效果待确认。\n\n**安装**：下载下方 `guoapp-395-surface-texture-2.apk`。包名 `com.guoapp.exo395`，可直接覆盖第一版专项包，与正常版本独立。支持 ARM64、ARMv7、x86_64。\n\n**复测**\n\n1. 在「设置 → 播放」选择 **mpv（兼容）→ 硬解（直通）**，保持「兼容渲染」和画面比例不变。用第一版出现绿线的横屏剧，选同一站源、同一集和清晰度播放至少 10 秒，观察底边。\n2. 再用 **ExoPlayer → 默认（硬解优先）** 播放同一集，确认绿线是否仍然消失。方便的话试一下竖屏剧、切集、暂停恢复和切后台再回来。\n3. 请在 [#395](https://github.com/Xanerix/guoapp/issues/395) 分别反馈两种模式的结果、站源、剧名、集数及清晰度。若仍有绿线、黑屏或卡顿，请附照片和「设置 → 关于 → 应用日志」里包含 `surface=SurfaceTexture`、`backend=mpv` 或 `backend=exoplayer` 的相关几行，无需上传完整诊断包。\n\nSHA-256：`37f120029bf1a6f0317f8d681e9c86ff110bf30833b10a27dd79ac6de853ad5b`\n",
-      "ipas": []
-    },
-    {
-      "tag": "test-395-surface-texture-1",
-      "name": "小果影视 2.0.7+119 · Android 硬解绿边专项测试 1（#395）",
-      "pre": true,
-      "draft": false,
-      "date": "2026-12-31",
-      "published_at": "2026-12-31T08:00:31Z",
-      "body": "供 [#395](https://github.com/Xanerix/guoapp/issues/395) 海精灵 S1（全志 H726）复测。开发快照，原机效果待确认。其他设备请继续使用正常版本。\n\n**安装**：下载下方 `guoapp-395-surface-texture.apk`，支持 ARM64、ARMv7、x86_64。测试包包名为 `com.guoapp.exo395`，与原版独立，设置和记录不互通。请保留原版，安装后直接打开测试包。\n\n**复测步骤**\n\n1. 在「设置 → 播放」选择 `ExoPlayer（默认）` 和「默认（硬解优先）」。保持「兼容渲染」和画面比例与原版一致。测试包会自动使用 `SurfaceTexture`，无需另外开启。\n2. 选择原版稳定出现绿线的横屏剧，使用相同站源、集数和清晰度播放至少 10 秒，观察底边。再试竖屏剧，检查右侧和底边，并试一次切集和切后台后回来。\n3. 请在 #395 告知站源、剧名、集数、清晰度、绿线是否消失，以及有无黑屏、画面变形或卡顿。方便的话请附对比照片和「设置 → 关于 → 应用日志」中包含 `surface=SurfaceTexture` 或 `backend=exoplayer` 的几行，无需上传整个诊断包。\n\nSHA-256：`90d180bdcb57c308d97185812dcde978382b82539e93621efedd2c393bb0aacc`\n",
-      "ipas": []
-    },
-    {
       "tag": "app-pre-release",
       "name": "小果影视 2.0.7+119 每夜测试版（20270101）",
       "pre": true,
@@ -2246,6 +2226,26 @@
           "state": "uploaded"
         }
       ]
+    },
+    {
+      "tag": "test-395-surface-texture-2",
+      "name": "小果影视 2.0.7+119 · Android 硬解绿边专项测试 2（#395）",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-31",
+      "published_at": "2026-12-31T09:31:38Z",
+      "body": "供 [#395](https://github.com/Xanerix/guoapp/issues/395) 海精灵 S1（全志 H726）复测。开发快照，其他设备请继续使用正常版本。\n\n**本次变化**：保留第一版的 ExoPlayer 硬解输出调整，给 mpv「硬解（直通）」也启用 `SurfaceTexture`。仍使用 MediaCodec 直通，原机绿边效果待确认。\n\n**安装**：下载下方 `guoapp-395-surface-texture-2.apk`。包名 `com.guoapp.exo395`，可直接覆盖第一版专项包，与正常版本独立。支持 ARM64、ARMv7、x86_64。\n\n**复测**\n\n1. 在「设置 → 播放」选择 **mpv（兼容）→ 硬解（直通）**，保持「兼容渲染」和画面比例不变。用第一版出现绿线的横屏剧，选同一站源、同一集和清晰度播放至少 10 秒，观察底边。\n2. 再用 **ExoPlayer → 默认（硬解优先）** 播放同一集，确认绿线是否仍然消失。方便的话试一下竖屏剧、切集、暂停恢复和切后台再回来。\n3. 请在 [#395](https://github.com/Xanerix/guoapp/issues/395) 分别反馈两种模式的结果、站源、剧名、集数及清晰度。若仍有绿线、黑屏或卡顿，请附照片和「设置 → 关于 → 应用日志」里包含 `surface=SurfaceTexture`、`backend=mpv` 或 `backend=exoplayer` 的相关几行，无需上传完整诊断包。\n\nSHA-256：`37f120029bf1a6f0317f8d681e9c86ff110bf30833b10a27dd79ac6de853ad5b`\n",
+      "ipas": []
+    },
+    {
+      "tag": "test-395-surface-texture-1",
+      "name": "小果影视 2.0.7+119 · Android 硬解绿边专项测试 1（#395）",
+      "pre": true,
+      "draft": false,
+      "date": "2026-12-31",
+      "published_at": "2026-12-31T08:00:31Z",
+      "body": "供 [#395](https://github.com/Xanerix/guoapp/issues/395) 海精灵 S1（全志 H726）复测。开发快照，原机效果待确认。其他设备请继续使用正常版本。\n\n**安装**：下载下方 `guoapp-395-surface-texture.apk`，支持 ARM64、ARMv7、x86_64。测试包包名为 `com.guoapp.exo395`，与原版独立，设置和记录不互通。请保留原版，安装后直接打开测试包。\n\n**复测步骤**\n\n1. 在「设置 → 播放」选择 `ExoPlayer（默认）` 和「默认（硬解优先）」。保持「兼容渲染」和画面比例与原版一致。测试包会自动使用 `SurfaceTexture`，无需另外开启。\n2. 选择原版稳定出现绿线的横屏剧，使用相同站源、集数和清晰度播放至少 10 秒，观察底边。再试竖屏剧，检查右侧和底边，并试一次切集和切后台后回来。\n3. 请在 #395 告知站源、剧名、集数、清晰度、绿线是否消失，以及有无黑屏、画面变形或卡顿。方便的话请附对比照片和「设置 → 关于 → 应用日志」中包含 `surface=SurfaceTexture` 或 `backend=exoplayer` 的几行，无需上传整个诊断包。\n\nSHA-256：`90d180bdcb57c308d97185812dcde978382b82539e93621efedd2c393bb0aacc`\n",
+      "ipas": []
     },
     {
       "tag": "linux-native-deps",
