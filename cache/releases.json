@@ -44080,6 +44080,27 @@
   ],
   "kbykb/CupO-X": [
     {
+      "tag": "v1.0.42",
+      "name": "CupO-X v1.0.42",
+      "pre": false,
+      "draft": false,
+      "date": "2027-01-01",
+      "published_at": "2027-01-01T18:09:31Z",
+      "body": "## CupO-X v1.0.42\n\n### 本次更新\n- **五端跨平台 TVBox JAR 源智能兼容提取**：\n  - 导入含 `csp_*`（`type: 3`）的 TVBox 订阅时，自动从 `ext`（直接 URL、`$$$` 拼接、内联 JSON 及在线有界并发拉取的远程 `.json`/`.txt` 配置）提取有效网盘目录站与苹果 CMS 站，原地转为全平台原生站源，并过滤图片/脚本/网盘分享页/鉴权及私有地址、按域名与接口自动去重。\n  - 新增纯 Dart 原生 `AppYsV2`（`api.php/app`、`xgapp.php/v1~v3`、`v1.vod`）与 `XBPQ` 规则引擎，无需 Android 运行时即可在 macOS / Windows / iOS / Android / Android TV 五端直接浏览、搜索与播放。\n  - 导入/切仓/扫码推送命中 JAR 源完成兼容处理时，统一以短暂轻提示「检测到 JAR 源，已做兼容处理」反馈，不弹窗打断；全闭源不可提取线路继续安全兜底并保留原有片源列表。\n- **TV 遥控器切站与订阅显示优化**：\n  - 设置页「已导入站源」列表升级为整卡可聚焦交互，TV 遥控器方向键定位后按 OK 即可直接切换站源。\n  - 自动将 Punycode（`xn--`）中文域名还原为可读中文显示，并在「切换当前片源」弹窗展示当前订阅来源，方便快速辨识当前片源仓库。\n\n### 平台产物（SHA-256 见 `SHA256SUMS.txt`）\n- **macOS (Apple Silicon)**：`CupO-X-v1.0.42-macos-arm64.dmg`\n- **Windows (x64 绿色便携版)**：`CupO-X-v1.0.42-windows-x64.zip`\n- **Android / Android TV**：`CupO-X-v1.0.42-android-arm64_v8a.apk`（64 位）、`CupO-X-v1.0.42-android-armeabi_v7a.apk`（32 位老旧电视/盒子），支持固定签名无缝覆盖升级\n- **iOS (未签名 IPA)**：`CupO-X-v1.0.42-ios-unsigned.ipa`\n",
+      "ipas": [
+        {
+          "name": "CupO-X-v1.0.42-ios-unsigned.ipa",
+          "size": 17198680,
+          "url": "https://github.com/kbykb/CupO-X/releases/download/v1.0.42/CupO-X-v1.0.42-ios-unsigned.ipa",
+          "id": 985142098,
+          "created_at": "2027-01-01T18:09:15Z",
+          "updated_at": "2027-01-01T18:09:18Z",
+          "digest": "sha256:05e4770d478bda60890c60eb0a611c3d3636649c65d233a86fea8a48aa96b860",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.0.41",
       "name": "CupO-X v1.0.41",
       "pre": false,
