@@ -40,7 +40,7 @@
 
 `com.zarz.mornye` · [mornyeapp/Mornye](https://github.com/mornyeapp/Mornye)
 
-- 默认 `5.6.1`（构建 `185`） · iOS 15.0+ · [发行记录](https://github.com/mornyeapp/Mornye/releases/tag/v5.6.1)
+- 默认 `5.6.7`（构建 `187`） · iOS 15.0+ · [发行记录](https://github.com/mornyeapp/Mornye/releases/tag/v5.6.7)
 
 [回到本分类](#应用)
 
