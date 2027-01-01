@@ -25538,6 +25538,16 @@
   ],
   "youshen2/MeloX": [
     {
+      "tag": "v0.7.0_mac",
+      "name": "MeloX macOS v0.7.0_mac",
+      "pre": false,
+      "draft": false,
+      "date": "2027-01-01",
+      "published_at": "2027-01-01T09:01:31Z",
+      "body": "## English\n\nThis MeloX macOS release was built automatically by GitHub Actions.\n\n### MeloX Website\n\nVisit the [MeloX website](https://melox.luoxe.cn/) for project information, notarized downloads, and the latest news.\n\n### Downloads\n\n- `MeloX-macOS-Apple-Silicon.dmg`: unsigned image for Apple silicon (M-series, `arm64`)\n- `MeloX-macOS-Intel.dmg`: unsigned image for Intel Macs (`x86_64`)\n\n### Installation\n\nDrag MeloX Desktop into Applications. These GitHub Actions builds are neither Developer ID signed nor notarized by Apple.\n\nIf macOS reports that the app is damaged or cannot verify its developer, open Terminal and run:\n\n```bash\nxattr -dr com.apple.quarantine \"/Applications/MeloX Desktop.app\"\n```\n\nReopen MeloX Desktop afterward. Only run this command for files downloaded from this project's official Releases or website links.\n\n### Build Information\n\n- Version: `v0.7.0_mac`\n- Commit: `318d06db4c00a8bb8e697e1fb9027cb607059813`\n- Build: `226`\n\n## 简体中文\n\n这是由 GitHub Actions 自动构建的 MeloX macOS 发行版本。\n\n### MeloX 官网\n\n访问 [MeloX 官网](https://melox.luoxe.cn/) 了解项目、获取已公证版本与查看最新动态。\n\n### 下载说明\n\n- `MeloX-macOS-Apple-Silicon.dmg`：Apple 芯片（M 系列，`arm64`）未签名安装镜像\n- `MeloX-macOS-Intel.dmg`：Intel（`x86_64`）未签名安装镜像\n\n### 安装说明\n\n将 MeloX Desktop 拖入“应用程序”。该 GitHub Actions 构建未使用 Developer ID 签名，也未经 Apple 公证。\n\n如果 macOS 提示应用“已损坏”或无法验证开发者，请打开“终端”并运行：\n\n```bash\nxattr -dr com.apple.quarantine \"/Applications/MeloX Desktop.app\"\n```\n\n运行后重新打开 MeloX Desktop。只有从本项目官方 Release 或官网链接下载时才应执行该命令。\n\n### 版本信息\n\n- 版本：`v0.7.0_mac`\n- Commit：`318d06db4c00a8bb8e697e1fb9027cb607059813`\n- 构建编号：`226`\n\n## What's New / 更新内容\n\n## 简体中文\n\n- 新增图片和音频磁盘缓存，可分别管理和清理（感谢 @zeyugao）\n- 底部播放栏新增 AirPlay 设备选择和加载提示，优化了音量条伸缩动画（感谢 @zeyugao）\n- 可在「设置 → 歌词 → 扩展」开启菜单栏歌词，调整宽度、字体和对齐方式，并从菜单控制播放（感谢 @RichardLiuda）\n- 新增「按日语读音对齐」开关，默认按词语读音对齐罗马音，促音与后续假名一起高亮（感谢 @RichardLiuda）\n- Mac 应用图标支持系统深色外观\n- 扩大了列表播放按钮的点击区域，支持多选曲目并从歌单中批量移除（感谢 @ZihaoZhou）\n- 可在评论下直接展开和收起回复，查看回复对象和原文（感谢 @zeyugao）\n- 加快了曲库加载，支持刷新其他设备上的收藏变更（感谢 @ZihaoZhou）\n- 播放大歌单时先播放已加载的歌曲，再在后台补齐队列，缩短点歌后的等待时间（感谢 @ze",
+      "ipas": []
+    },
+    {
       "tag": "v1.6.1",
       "name": "MeloX iOS + Apple Watch v1.6.1",
       "pre": false,
