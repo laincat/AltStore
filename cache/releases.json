@@ -7164,6 +7164,27 @@
   ],
   "Kyosee/VeneraX": [
     {
+      "tag": "v3.0.8",
+      "name": "v3.0.8",
+      "pre": false,
+      "draft": false,
+      "date": "2027-01-01",
+      "published_at": "2027-01-01T01:48:12Z",
+      "body": "## 下载安装 / Downloads\n\n**手动安装或更新请从下表选择完整安装包。** 不确定 Android 架构时请选择通用 APK。\n**For manual installs or updates, choose a full package below.** Use the universal APK if unsure of your Android architecture.\n\n> `.patch` 和 `update-manifest.json` 仅供应用自动更新使用，无法直接安装，无需手动下载。\n> `.patch` files and `update-manifest.json` are for in-app updates only. They cannot be installed manually.\n\n| 平台 / Platform | 安装包 / Package | 其他版本 / Alternatives |\n| --- | --- | --- |\n| Android | [通用 APK / Universal](https://github.com/Kyosee/VeneraX/releases/download/v3.0.8/VeneraX-3.0.8.apk) | [ARM64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.8/VeneraX-3.0.8-arm64-v8a.apk) · [ARMv7](https://github.com/Kyosee/VeneraX/releases/download/v3.0.8/VeneraX-3.0.8-armeabi-v7a.apk) · [x86_64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.8/VeneraX-3.0.8-x86_64.apk) |\n| Windows | [安装版 / Installer](https://github.com/Kyosee/VeneraX/releases/download/v3.0.8/VeneraX-3.0.8-windows-installer.exe) | [便携版 / Portable ZIP](https://github.com/Kyosee/VeneraX/releases/download/v3.0.8/VeneraX-3.0.8-windows.zip) |\n| macOS | [DMG](https://github.com/Kyosee/VeneraX/releases/download/v3.0.8/VeneraX-3.0.8%2B275.dmg) | — |\n| iOS | [未签名 IPA / Unsigned](https://github.com/Kyosee/VeneraX/releases/download/v3.0.8/VeneraX-ios-3.0.8%2B275.ipa) | — |\n| Linux | [AppImage x86_64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.8/VeneraX-3.0.8-x86_64.AppImage) · [AppImage ARM64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.8/VeneraX-3.0.8-aarch64.AppImage) | [Debian x86_64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.8/VeneraX-3.0.8-amd64.deb) · [Debian ARM64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.8/VeneraX-3.0.8-arm64.deb) · [RPM x86_64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.8/VeneraX-3.0.8-x86_64.rpm) · [RPM ARM64](https://github.com/Kyosee/VeneraX/releases/download/v3.0.8/VeneraX-3.0.8-aarch64.rpm) · [Arch x86_64](https://github.com/Kyosee/VeneraX/",
+      "ipas": [
+        {
+          "name": "VeneraX-ios-3.0.8+275.ipa",
+          "size": 41659033,
+          "url": "https://github.com/Kyosee/VeneraX/releases/download/v3.0.8/VeneraX-ios-3.0.8%2B275.ipa",
+          "id": 981242462,
+          "created_at": "2027-01-01T01:47:41Z",
+          "updated_at": "2027-01-01T01:47:56Z",
+          "digest": "sha256:7a61a4f52b1a49d148692ed4b81ac25858f6820fc94568adf6b28967ac287e29",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v3.0.8-beta.1",
       "name": "v3.0.8 Beta 1 (Android, HarmonyOS, iOS, Windows, macOS & Linux)",
       "pre": true,
@@ -7702,27 +7723,6 @@
           "created_at": "2026-08-29T01:39:31Z",
           "updated_at": "2026-08-29T01:39:34Z",
           "digest": "sha256:e2dff900d58ed1daf31b2244978c706964ddeb385d1024da65a458e3f20e9021",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v2.2.11",
-      "name": "v2.2.11",
-      "pre": false,
-      "draft": false,
-      "date": "2026-08-28",
-      "published_at": "2026-08-28T01:56:25Z",
-      "body": "> **Language / 语言**: [English](https://github.com/Kyosee/VeneraX/blob/v2.2.11/release-notes/v2.2.11.en.md) · [简体中文](https://github.com/Kyosee/VeneraX/blob/v2.2.11/release-notes/v2.2.11.zh-CN.md)\n\n## What's Changed\n\n### Fixed\n- Chewed through a few bugs\n\n**Full Changelog**: https://github.com/Kyosee/VeneraX/compare/v2.2.10...v2.2.11\n",
-      "ipas": [
-        {
-          "name": "VeneraX-ios-2.2.11+241.ipa",
-          "size": 35251962,
-          "url": "https://github.com/Kyosee/VeneraX/releases/download/v2.2.11/VeneraX-ios-2.2.11%2B241.ipa",
-          "id": 533118572,
-          "created_at": "2026-08-28T01:56:18Z",
-          "updated_at": "2026-08-28T01:56:20Z",
-          "digest": "sha256:754faebaa88585e1d4669c384f7e3c0954f7b45a63a2f8d0d237c640a76367bd",
           "state": "uploaded"
         }
       ]
