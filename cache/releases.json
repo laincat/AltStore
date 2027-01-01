@@ -21365,7 +21365,7 @@
       "draft": false,
       "date": "2027-01-01",
       "published_at": "2027-01-01T12:35:37Z",
-      "body": "\n### 新增\n\n- 新增宽屏 / iPhone 横屏双栏设置，支持设置分类搜索与液态玻璃前进/后退按钮；竖屏设置首页支持下拉搜索\n\n### 优化\n\n- 优化大屏及窗口缩放时的播放器画面实时适配，切换全屏不再重建画面\n- 调整弹幕相关图标的线条粗细与尺寸，更贴近系统图标风格\n- 压暗 11 个系统主题色的明度与饱和度，深色模式下更沉稳耐看；Mac 端隐藏「上滑时缩小底部标签栏」开关\n\n### 已知问题\n\n- 番剧详情页的侧滑退出无法打断。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n- 评论仍直连官方，官方域名不可达时评论加载不了\n\n**安装：** 在 AltStore / SideStore / Feather 中添加软件源 `https://linkpass888.github.io/Sideload/source.json`，即可直接安装与更新，无需手动下载 IPA。入口页 <https://linkpass888.github.io/Sideload/>\n\n**交流群：** <https://t.me/kazumiswift>\n\n",
+      "body": "\n### 新增\n\n- 新增宽屏 / iPhone 横屏双栏设置，支持设置分类搜索与液态玻璃前进/后退按钮；竖屏设置首页支持下拉搜索\n\n### 优化\n\n- 优化大屏及窗口缩放时的播放器画面实时适配，切换全屏不再重建画面\n- 更换弹幕相关图标，更贴近系统图标风格\n- 压暗 11 个系统主题色的明度与饱和度，深色模式下更沉稳耐看；Mac 端隐藏「上滑时缩小底部标签栏」开关\n\n### 已知问题\n\n- 番剧详情页的侧滑退出无法打断。这是 SwiftUI 原生转场机制的限制，暂时没有优化计划\n- 评论仍直连官方，官方域名不可达时评论加载不了\n\n**安装：** 在 AltStore / SideStore / Feather 中添加软件源 `https://linkpass888.github.io/Sideload/source.json`，即可直接安装与更新，无需手动下载 IPA。入口页 <https://linkpass888.github.io/Sideload/>\n\n**交流群：** <https://t.me/kazumiswift>\n\n",
       "ipas": [
         {
           "name": "Kazumi_ios_v3.2.4_no_sign.ipa",
@@ -70717,16 +70717,16 @@
       "draft": false,
       "date": "2026-12-28",
       "published_at": "2026-12-28T13:10:01Z",
-      "body": "## Helix 3.0.3 + HelixHub (beta)\n\n⚠️ **Beta, for testers.** This is Helix 3.0.3 with **HelixHub** built in: SideStore, stripped down and restyled to match Helix, so you don't need a separate SideStore app. It isn't in the Helix SideStore source, and the normal [Helix release](https://github.com/E5N97/helix/releases/latest) is unchanged.\n\n### Updated 29 December\n\nIf the first lines of HelixHub's **Copy details** don't mention \"serial number\", you have an older download: download it again and install it with iloader, on each device you use it on. It updates Helix in place, so your games stay, but back up first as always.\n\n- **Sign-in gets past -29004 first time.** Apple now refuses most new sign-ins from a made-up Mac without a serial number. HelixHub gives each new one a Mac serial number, so Apple accepts the first. If you're already signed in, nothing changes.\n- **Two devices on one iCloud account no longer undo each other.** SideStore kept the sign-in in the iCloud keychain, so an iPhone and iPad on the same account shared it and kept replacing each other's. HelixHub now keeps it on each device. Sign in once on each, one device at a time.\n- **Far fewer \"Apple is busy\" errors.** Apple sets up each sign-in identity only once. HelixHub now checks a sign-in server is ready before asking Apple, and if a server fails halfway or Apple refuses, it moves on with a new identity instead of asking Apple the same thing again. iloader's server comes first.\n- **A sign-in server being down no longer costs you your sign-in.** Before, HelixHub threw away the device's working sign-in when it moved to another server, which sent it back to Apple to set up from scratch.\n- **\"Apple is busy\" instead of a wall of errors.** When Apple's own sign-in service is overloaded (HTTP 503), every server fails the same way. HelixHub now stops at the first one, says so, and leaves Apple alone for a few minutes instead of trying everything four times in a row.\n\nFull guide, with the pairing file steps ",
+      "body": "## Helix 3.0.3 + HelixHub (beta)\n\n⚠️ **Beta, for testers.** This is Helix 3.0.3 with **HelixHub** built in: SideStore, stripped down and restyled to match Helix, so you don't need a separate SideStore app. It isn't in the Helix SideStore source, and the normal [Helix release](https://github.com/E5N97/helix/releases/latest) is unchanged.\n\n### Updated 1 January\n\nDownload it again and install it with iloader, on each device you use it on. It updates Helix in place, so your games stay, but back up first as always.\n\n- **Sign-in works again after Apple's -20970 change of 1 January.** Apple started refusing the sign-in details HelixHub (and iloader until its 2.4.9) sent, with -20970 \"account information was entered incorrectly\". HelixHub now sends the same details as iloader 2.4.9. It was never your password.\n- **Signing in on one device no longer ends the other's sign-in.** Apple's sign-in token was still shared through the iCloud keychain, so after signing in on your iPhone, your iPad got \"Your session has expired\". Each device now keeps its own. If a refresh hits an expired sign-in, HelixHub signs in again by itself with your saved password (Apple may send a code).\n- **\"install Status is not an unsigned integer\" now says why.** When iOS refuses an app's new profile, HelixHub shows iOS's code and what it means, instead of an error nobody could read (SideStore and other tools show the same unreadable error on iOS 27.2).\n- **No more false \"make a new pairing file\".** A refused profile sent HelixHub off restarting the connection, and it then blamed the pairing file. HelixHub now only asks for a new pairing file if the iPhone refuses it twice, with the connection started afresh in between.\n- **The widget's Refresh button works.** It opens HelixHub and refreshes, like the Lock Screen control.\n\n<details>\n<summary>Earlier: 29 December</summary>\n\n- **Sign-in gets past -29004 first time.** HelixHub gives each new sign-in identity a Mac serial number, so Apple accepts the first.\n-",
       "ipas": [
         {
           "name": "Helix-HelixHub-beta.ipa",
-          "size": 45999005,
+          "size": 46004176,
           "url": "https://github.com/E5N97/helix/releases/download/helixhub-beta/Helix-HelixHub-beta.ipa",
-          "id": 966969281,
-          "created_at": "2026-12-29T19:12:10Z",
-          "updated_at": "2026-12-29T19:12:14Z",
-          "digest": "sha256:20aae9245c5ab5bfe5232f12109080317aec5ea5e5715d1ddcd39ec28b8a0ed2",
+          "id": 984061837,
+          "created_at": "2027-01-01T14:05:40Z",
+          "updated_at": "2027-01-01T14:05:45Z",
+          "digest": "sha256:ada81528d0b5716fac189949c10a59d3e5cce74a73ecc591b4edd4b4841a4d10",
           "state": "uploaded"
         }
       ]
