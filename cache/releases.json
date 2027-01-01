@@ -2208,21 +2208,21 @@
   "Xanerix/guoapp": [
     {
       "tag": "app-pre-release",
-      "name": "小果影视 2.0.7+119 每夜测试版（20270101）",
+      "name": "小果影视 2.0.7+119 每夜测试版（20270102）",
       "pre": true,
       "draft": false,
       "date": "2026-12-02",
       "published_at": "2026-12-02T17:48:08Z",
-      "body": "相对正式版 `app-v2.0.6-118` 的近期提交：\n\n- 6a792c4 feat(downloads): 支持下载后并行处理文件并独立设置任务数（#355）\n- 3190df4 fix(modules): 仓库索引无效时提示检查订阅地址（#396）\n- 092ed21 feat(tv): 支持多选下载、任务管理和离线播放，修复悬停遮盖焦点色（#379）\n- a608197 fix(playback): 红果线路缺少 ETag 时按文件版本复用视频缓存（#393）\n- 6f05a83 feat(player): Windows 播放器和迷你窗口支持调节窗口不透明度（#357）\n- f37722b feat(modules): 支持订阅第三方模块仓库、镜像回退和按来源更新恢复（#364）\n- 4579cd6 feat(player): 竖屏播放支持两侧滑动调节亮度和音量，中间滑动切集（#377）\n- f5e8b2c fix(playback): 复用红果切集换线路后的已验证缓存，减少无 ETag 时的重复读取（#393）\n- ea8dbbe fix(webdav): 兼容坚果云裸 ETag，处理同步时的 409 和 412 冲突（#394）\n- 4975a50 feat(desktop): 支持用老板键恢复窗口时自动继续播放（#390）\n- 0bb319b feat(windows): 将普通窗口最小尺寸调整为 720 × 480（#391）\n- d387f1e feat(playback): 支持全平台视频磁盘缓存和容量设置，减少回看与拖动时的重复下载（#393）\n- 527978d fix(webdav): 兼容部分网盘同步时返回的 HTTP 409，保留条件写入保护（#394）\n- 92f5b0f fix(android): 改用支持主动取消请求的 OkHttp 播放数据源，规避系统 Cronet 闪退（#387）\n- 24b052b fix(playback): 优化 ExoPlayer 连播预加载复用和队列切集起播恢复（#379）\n- 524ada3 feat(desktop): 支持在外观设置中调整视频卡片大小（#383）\n- 4bdff28 feat(catalog): 支持站源二级分类，保留分页和滚动位置并更新开发文档与示例（#385）\n- 6ed6c99 fix(player): 支持 Windows 竖屏比例调窗，优化桌面小窗控件布局与自动隐藏（#388、#389）\n- f60b1b6 fix(network): 改善多端切网恢复和双栈 DNS 回退，避免请求重复提交（#386）\n- f52e43e feat(diagnostics): 统一多端应用日志，支持异常退出诊断与诊断包导出（#387）\n- 9160519 feat(android): 在外观设置中支持调整界面缩放（#375）\n- dd63e40 fix(android): 改善车机列表拖动和平板播放手势，增加持续刷新选项（#376）\n- e84329d feat(hls): 支持站源模块声明 PNG 包装的清单与分片处理规则（#366、#378）\n- 750ca62 fix(i18n): 统一各平台界面与弹幕字体并补全英文翻译（#358）\n- 626fad5 fix(network): 及时同步 Android 系统代理并在备用地址连接失败后重试原始域名（#363）\n- 5d449b2 fix(modules): 为内置站源云更新增加失败重试、重装复查和手动检查（#369）\n- 4b204cd fix(desktop): 设置窗口响应纯黑开关并突出主题色选中态（#384）\n- e6a8d2c fix(playback): 丢弃失效的预开结果并在切集未起播时刷新地址（#368）\n- f064493 fix(webdav): 保护同步中断时的云端文件并在桌面退出时等待同步（#372）\n- e7b3c48 perf: 优化 Android 起播与切集、剧库缓存和本地数据读写\n\n由 `main` 分支构建的滚动测试版（版本基线 2.0.7+119，日期 20270101，提交 `6a792c4`）。\n与正式版使用相同包名和签名证书，可直接覆盖正式版或旧测试版安装；若需回退到低构建号正式版请先卸载或等待下一个正式版发布。\n安装包只内置红果站源。其他站源请在「我的 › 模块」中订阅可信仓库或手动安装。\n\nAndroid：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：适用于较老的安卓设备，电视推荐使用此版本\n- *-x86_64.apk：适用于模拟器\n\niOS：\n- *-ios-unsigned.ip",
+      "body": "相对正式版 `app-v2.0.6-118` 的近期提交：\n\n- 94fd357 fix(android): 新增视频输出方式，解决 ExoPlayer 和 mpv 硬解绿边（#395）\n- fe3db47 feat(playback): 支持红果同次播放期间断网回看缓存，缺片时提示联网重试（#393）\n- 614378b feat(playback): 支持自定义视频缓存上限、动态预载下一集并精简竖屏切集提示（#393）\n- 6a792c4 feat(downloads): 支持下载后并行处理文件并独立设置任务数（#355）\n- 3190df4 fix(modules): 仓库索引无效时提示检查订阅地址（#396）\n- 092ed21 feat(tv): 支持多选下载、任务管理和离线播放，修复悬停遮盖焦点色（#379）\n- a608197 fix(playback): 红果线路缺少 ETag 时按文件版本复用视频缓存（#393）\n- 6f05a83 feat(player): Windows 播放器和迷你窗口支持调节窗口不透明度（#357）\n- f37722b feat(modules): 支持订阅第三方模块仓库、镜像回退和按来源更新恢复（#364）\n- 4579cd6 feat(player): 竖屏播放支持两侧滑动调节亮度和音量，中间滑动切集（#377）\n- f5e8b2c fix(playback): 复用红果切集换线路后的已验证缓存，减少无 ETag 时的重复读取（#393）\n- ea8dbbe fix(webdav): 兼容坚果云裸 ETag，处理同步时的 409 和 412 冲突（#394）\n- 4975a50 feat(desktop): 支持用老板键恢复窗口时自动继续播放（#390）\n- 0bb319b feat(windows): 将普通窗口最小尺寸调整为 720 × 480（#391）\n- d387f1e feat(playback): 支持全平台视频磁盘缓存和容量设置，减少回看与拖动时的重复下载（#393）\n- 527978d fix(webdav): 兼容部分网盘同步时返回的 HTTP 409，保留条件写入保护（#394）\n- 92f5b0f fix(android): 改用支持主动取消请求的 OkHttp 播放数据源，规避系统 Cronet 闪退（#387）\n- 24b052b fix(playback): 优化 ExoPlayer 连播预加载复用和队列切集起播恢复（#379）\n- 524ada3 feat(desktop): 支持在外观设置中调整视频卡片大小（#383）\n- 4bdff28 feat(catalog): 支持站源二级分类，保留分页和滚动位置并更新开发文档与示例（#385）\n- 6ed6c99 fix(player): 支持 Windows 竖屏比例调窗，优化桌面小窗控件布局与自动隐藏（#388、#389）\n- f60b1b6 fix(network): 改善多端切网恢复和双栈 DNS 回退，避免请求重复提交（#386）\n- f52e43e feat(diagnostics): 统一多端应用日志，支持异常退出诊断与诊断包导出（#387）\n- 9160519 feat(android): 在外观设置中支持调整界面缩放（#375）\n- dd63e40 fix(android): 改善车机列表拖动和平板播放手势，增加持续刷新选项（#376）\n- e84329d feat(hls): 支持站源模块声明 PNG 包装的清单与分片处理规则（#366、#378）\n- 750ca62 fix(i18n): 统一各平台界面与弹幕字体并补全英文翻译（#358）\n- 626fad5 fix(network): 及时同步 Android 系统代理并在备用地址连接失败后重试原始域名（#363）\n- 5d449b2 fix(modules): 为内置站源云更新增加失败重试、重装复查和手动检查（#369）\n- 4b204cd fix(desktop): 设置窗口响应纯黑开关并突出主题色选中态（#384）\n\n由 `main` 分支构建的滚动测试版（版本基线 2.0.7+119，日期 20270102，提交 `94fd357`）。\n与正式版使用相同包名和签名证书，可直接覆盖正式版或旧测试版安装；若需回退到低构建号正式版请先卸载或等待下一个正式版发布。\n安装包只内置红果站源。其他站源请在「我的 › 模块」中订阅可信仓库或手动安装。\n\nAndroid：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：适用于较老的安卓设备，电视推荐使用此版本\n- *-x86_64.apk：",
       "ipas": [
         {
-          "name": "guoapp-2.0.7+119-pre.20270101.6a792c4-ios-unsigned.ipa",
-          "size": 56330462,
-          "url": "https://github.com/Xanerix/guoapp/releases/download/app-pre-release/guoapp-2.0.7%2B119-pre.20270101.6a792c4-ios-unsigned.ipa",
-          "id": 980001792,
-          "created_at": "2026-12-31T20:10:30Z",
-          "updated_at": "2026-12-31T20:10:44Z",
-          "digest": "sha256:be56fcec65e9b011e98cde029466bda0ed9e4c9a31f527110dd765e42520bf5d",
+          "name": "guoapp-2.0.7+119-pre.20270102.94fd357-ios-unsigned.ipa",
+          "size": 56375613,
+          "url": "https://github.com/Xanerix/guoapp/releases/download/app-pre-release/guoapp-2.0.7%2B119-pre.20270102.94fd357-ios-unsigned.ipa",
+          "id": 985663068,
+          "created_at": "2027-01-01T20:11:22Z",
+          "updated_at": "2027-01-01T20:11:25Z",
+          "digest": "sha256:d386a4cc002947cfbb3207a5343d8345f8418652d774e7cb2724ed2af68028d2",
           "state": "uploaded"
         }
       ]
