@@ -121,7 +121,7 @@
 
 `com.aoshuang.manicemu` · [Manic-EMU/ManicEMU](https://github.com/Manic-EMU/ManicEMU)
 
-- 默认 `2.1.0`（构建 `9`） · iOS 15.0+ · [发行记录](https://github.com/Manic-EMU/ManicEMU/releases/tag/v2.1.0)
+- 默认 `2.1.1`（构建 `5`） · iOS 15.0+ · [发行记录](https://github.com/Manic-EMU/ManicEMU/releases/tag/v2.1.1)
 
 [回到本分类](#应用)
 

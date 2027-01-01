@@ -25019,6 +25019,47 @@
   ],
   "Manic-EMU/ManicEMU": [
     {
+      "tag": "v2.1.1",
+      "name": "v2.1.1",
+      "pre": false,
+      "draft": false,
+      "date": "2027-01-01",
+      "published_at": "2027-01-01T04:44:58Z",
+      "body": "New MeloCafe core: Wii U on iPhone, iPad, Apple TV\r\n- WUA, WUD, WUX, WUHB, RPX\r\n- Faster interpreter: instruction fusion, caching, multithreading\r\n- Auto mode uses 3 threads for Disney Infinity 3.0, LEGO Dimensions, and Skylanders Giants\r\n- New Wii U skins: dual screen in portrait, single in landscape; swap screens and resize the GamePad\r\n- GamePad touch, motion, external controllers, local multiplayer for up to 8\r\n- JIT, multicore emulation, async shaders, dynamic memory\r\n- Community patches match each game to cut crashes, glitches, instability\r\n- Per-game settings: resolution, filters, language, dual-screen volume, overlay\r\n- Import key files and save guidance\r\n- Apple TV layouts; pointer control for the GamePad\r\n- Import folder ROMs and DLC; delete DLC or the local game separately\r\n\r\nNew Pokéwalker\r\nTake a Pokémon for a stroll on iPhone and Apple Watch.\r\n- Works with melonDS, DeSmuME, and PokeDaisyDS\r\n- Earn Watts from real steps, catch Pokémon, find items, bring rewards back\r\n- Classic LCD, buttons, and controls\r\n- Enhanced Mode: touch, LCD colors, daily goal, stroll history\r\n- Apple Watch: Digital Crown controls, syncs with iPhone games\r\n- Manage multiple Pokéwalkers and switch partners\r\n\r\nPokeDaisy core update\r\n- Version 1.7.2\r\n- New dedicated skins\r\n- Shiny helper, spoiler-free mode, Pokémon following\r\n- Battle undo and boss retry in some games\r\n- Better party, Pokédex, map, bag, and guide screens\r\n- Clearer layout, touch, and companion text\r\n- More ROM hacks; compatibility and stability fixes\r\n- iOS and tvOS cores, LCD filters, and overlay updated\r\n\r\nPSV core improvements\r\n- Fixed crashes and visual errors in some games\r\n- Import folder ROMs\r\n\r\nPSP core update\r\n- PPSSPP 2.0.1: compatibility, performance, stability\r\n- ARM64 JIT tuning, with JIT kept on iOS 26 and later\r\n- Improved Vulkan rendering\r\n- Font fallback fixes missing text and keeps the original style\r\n- iOS and tvOS cores updated\r\n\r\nPS2 core improvements\r\n- Fixed loading of .cue/.bin ROMs\r\n- Added ",
+      "ipas": [
+        {
+          "name": "ManicEMU.v2.1.1.SideloadJIT.ipa",
+          "size": 354438899,
+          "url": "https://github.com/Manic-EMU/ManicEMU/releases/download/v2.1.1/ManicEMU.v2.1.1.SideloadJIT.ipa",
+          "id": 981750850,
+          "created_at": "2027-01-01T04:09:04Z",
+          "updated_at": "2027-01-01T04:09:56Z",
+          "digest": "sha256:e39a938f44f27a2e10934624ad36ad4432ec78c527bc2315046660aed29570b2",
+          "state": "uploaded"
+        },
+        {
+          "name": "ManicEMU.v2.1.1.SideloadJIT.WithWatchOS.ipa",
+          "size": 361705607,
+          "url": "https://github.com/Manic-EMU/ManicEMU/releases/download/v2.1.1/ManicEMU.v2.1.1.SideloadJIT.WithWatchOS.ipa",
+          "id": 981747201,
+          "created_at": "2027-01-01T04:07:59Z",
+          "updated_at": "2027-01-01T04:09:04Z",
+          "digest": "sha256:d5b1c652d39e2ed93f88c38fdba8d14551ede1508c97220b4cae8bb55898aa97",
+          "state": "uploaded"
+        },
+        {
+          "name": "ManicEMUTV.v2.1.1.SideloadJIT.ipa",
+          "size": 267040683,
+          "url": "https://github.com/Manic-EMU/ManicEMU/releases/download/v2.1.1/ManicEMUTV.v2.1.1.SideloadJIT.ipa",
+          "id": 981754460,
+          "created_at": "2027-01-01T04:09:56Z",
+          "updated_at": "2027-01-01T04:10:49Z",
+          "digest": "sha256:dd5510c21a7ba6701c9a6258424d53a175b4f68f80c1adad762bc65ddc2f0743",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v2.1.0",
       "name": "v2.1.0",
       "pre": false,
