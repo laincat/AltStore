@@ -35315,6 +35315,27 @@
   ],
   "infinityf4p/TiebaPure-iOS": [
     {
+      "tag": "v1.5.2",
+      "name": "TiebaPure-iOS v1.5.2",
+      "pre": false,
+      "draft": false,
+      "date": "2027-01-01",
+      "published_at": "2027-01-01T15:01:21Z",
+      "body": "## 我的回帖和草稿\n\n- 在「我的 → 我的回帖」点一条回复，可以回到原帖并定位到那一楼。回复在楼中楼里时，应用会打开父楼层，继续查找目标回复。翻页失败可以原地重试。\n- 删除回帖前会显示内容供你确认。如果贴吧没有明确返回结果，先刷新列表核对，避免重复删除。切换账号后，原来的删除操作会失效。\n- 「我的草稿」列出当前账号在这台设备上保存的草稿。点一条草稿就能回到对应的吧或帖子。重新保存后，旧的删除确认不会删掉新内容。\n\n## 阅读和编辑\n\n- 在 iPhone 12 mini 上使用标准字号时，回复筛选和排序现在能排在同一行。字号较大时会按可用空间分行。滑动楼中楼时，头像和昵称保持正常显示。\n- 改善他人主页的加载。资料缺失时，应用会用头像标识重试并核对作者身份。仍然读不到完整资料时，可以查看对方公开的帖子并重试。隐藏的帖子仍然不可见。\n- 修复快速编辑标题或正文时偶尔漏字的问题。刷新推荐列表后不再混入旧列表的尾部，翻页遇到重复内容会继续查找新帖。\n- 改善关注吧头像的显示，统一登录和获取操作凭据的请求。\n\n感谢 [IamNewHands](https://github.com/IamNewHands) 提交的 [#102](https://github.com/infinityf4p/TiebaPure-iOS/pull/102) 和 [#103](https://github.com/infinityf4p/TiebaPure-iOS/pull/103)，也感谢 [#104](https://github.com/infinityf4p/TiebaPure-iOS/issues/104) 和 [#105](https://github.com/infinityf4p/TiebaPure-iOS/issues/105) 的反馈。\n\n## 安装与校验\n\n适用于 iOS 16.4 及以上系统。下载 **TiebaPure-v1.5.2-unsigned.ipa** 后需自行签名。构建号 66，使用 Xcode 27.3 构建。\n\n发帖、回帖和删除等操作使用非官方接口，可能存在账号风险。此次线上验证仅涉及读取，写操作使用离线测试数据。\n\nSHA-256 为 `3cfb24663d7549d5cdf85ba423e2c09dad4e0e1af0a1d6de93c5844a42c32db2`。\n\n[全部代码变更](https://github.com/infinityf4p/TiebaPure-iOS/compare/v1.5.1...v1.5.2)\n",
+      "ipas": [
+        {
+          "name": "TiebaPure-v1.5.2-unsigned.ipa",
+          "size": 9727719,
+          "url": "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.5.2/TiebaPure-v1.5.2-unsigned.ipa",
+          "id": 984311704,
+          "created_at": "2027-01-01T15:01:14Z",
+          "updated_at": "2027-01-01T15:01:20Z",
+          "digest": "sha256:3cfb24663d7549d5cdf85ba423e2c09dad4e0e1af0a1d6de93c5844a42c32db2",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.5.1",
       "name": "TiebaPure-iOS v1.5.1",
       "pre": false,
