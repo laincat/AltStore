@@ -144,6 +144,7 @@ BASE_APPS = [
     {
         "repo": "Kyosee/VeneraX",
         "compatTag": "v2.1.11",  # verified iOS 14 build
+        "supersedeNumberedBetas": True,  # vX.Y.Z-beta.N uses bundle version X.Y.Z.N
         "asset": lambda n: "-ios-" in n and n.endswith(".ipa"),
         "name": "VeneraX",
         "developerName": "Kyosee",
@@ -1719,7 +1720,37 @@ def collect(rels, cfg):
             and a["name"].lower().endswith(".ipa") and cfg["asset"](a["name"])]
 
 
-def ranked_versions(versions, previous):
+def without_superseded_numbered_betas(versions):
+    """VeneraX: remove a numbered beta only when a verified same-family final supersedes it.
+
+    Keep the real Info.plist version/build in all output fields. A newer
+    unrelated beta, a higher-build beta, or a beta with a lower OS floor
+    must not be discarded merely because a final exists.
+    """
+    finals = {}
+    for v in versions:
+        if (v.get("prerelease") is False
+                and re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", v.get("releaseTag") or "")
+                and v.get("version") == v["releaseTag"][1:]
+                and re.fullmatch(r"[0-9]+", v.get("buildVersion") or "")):
+            finals.setdefault(v["version"], []).append(v)
+
+    def superseded(v):
+        tag = re.fullmatch(r"v([0-9]+\.[0-9]+\.[0-9]+)-beta\.([0-9]+)", v.get("releaseTag") or "")
+        if (v.get("prerelease") is not True or not tag
+                or v.get("version") != f"{tag[1]}.{tag[2]}"
+                or not re.fullmatch(r"[0-9]+", v.get("buildVersion") or "")):
+            return False
+        return any(int(final["buildVersion"]) > int(v["buildVersion"])
+                   and numeric_key(final["minOSVersion"]) <= numeric_key(v["minOSVersion"])
+                   for final in finals.get(tag[1], ()))
+
+    return [v for v in versions if not superseded(v)]
+
+
+def ranked_versions(versions, previous, cfg=None):
+    if cfg and cfg.get("supersedeNumberedBetas"):
+        versions = without_superseded_numbered_betas(versions)
     # Prefer an already-published URL when multiple assets contain identical bytes.
     known_urls = {v["downloadURL"] for v in previous}
     ordered = sorted(versions, key=lambda v: v["downloadURL"] not in known_urls)
@@ -1798,7 +1829,7 @@ def restore_previous(previous, current, failed, bundle_id, cfg=None):
             continue
         floor = numeric_key(prior["minOSVersion"])
         compatible = [v for v in (*current, *restored) if numeric_key(v["minOSVersion"]) <= floor]
-        comparison = ranked_versions([*compatible, prior], previous["versions"])
+        comparison = ranked_versions([*compatible, prior], previous["versions"], cfg)
         if comparison[0]["downloadURL"] != url:
             continue
         if url not in failed:
@@ -1945,7 +1976,7 @@ def build_catalog(per_app, refresh, reprobe, prev_path):
         if restored:
             carried.append(cfg["name"])
             print("  ↺ %s 保留已核验版本：%s" % (cfg["name"], [v["buildVersion"] for v in restored]))
-        ranked = unique_client_versions(ranked_versions(versions + restored, prior))
+        ranked = unique_client_versions(ranked_versions(versions + restored, prior, cfg))
         if not ranked:
             if any(not selected_previous_asset(v, cfg) for v in prior):
                 raise ValueError(f"{cfg['name']}: no verified selected IPA; cannot carry excluded variant")

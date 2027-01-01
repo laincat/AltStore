@@ -531,6 +531,58 @@ class BuildSelectionTests(unittest.TestCase):
         self.assertEqual(v.validate(source), [])
         return source['apps'][0], carried
 
+    def test_venerax_verified_final_supersedes_numbered_beta_only_in_same_family(self):
+        cfg = next(c for c in b.APPS if c["repo"] == "Kyosee/VeneraX")
+        settings = {key: cfg[key] for key in ("supersedeNumberedBetas", "compatTag")}
+        beta = self.release('v3.0.8-beta.1', '2026-12-29', ['beta'], prerelease=True)
+        final = self.release('v3.0.8', '2027-01-01', ['final'], prerelease=False)
+        compat = self.release('v2.1.11', '2026-07-01', ['compat'], prerelease=False)
+        metadata = {'beta.ipa': self.metadata('3.0.8.1', '274', min_os='15.1'),
+                    'final.ipa': self.metadata('3.0.8', '275', min_os='15.1'),
+                    'compat.ipa': self.metadata('2.1.11', '227', min_os='14.0')}
+        previous, _ = self.generate([beta, compat], metadata, **settings)
+        self.assertEqual(previous['version'], '3.0.8.1')
+        baseline, _ = self.generate([final, beta, compat], metadata, previous=previous)
+        self.assertEqual(baseline['version'], '3.0.8.1')
+        app, _ = self.generate([final, beta, compat], metadata, previous=previous, **settings)
+        self.assertEqual([(r['version'], r['buildVersion']) for r in app['versions']],
+                         [('3.0.8', '275'), ('2.1.11', '227')])
+        self.assertEqual(app['releaseChannels'][0]['releases'], app['versions'])
+        self.assertEqual(app['versions'][1], previous['versions'][1])
+        self.assertEqual(app['versions'][0]['downloadURL'], final['assets'][0]['browser_download_url'])
+        self.assertFalse(app.get('beta'))
+        from simulate_client import resolve_altstore, resolve_sidestore, resolve_livecontainer
+        for ios, build in [('15.1', '275'), ('14.0', '227')]:
+            self.assertEqual(resolve_altstore(app, ios)['buildVersion'], build)
+            for enabled in (False, True):
+                self.assertEqual(resolve_sidestore(app, enabled, ios=ios)[0][0]['buildVersion'], build)
+        self.assertEqual(resolve_livecontainer(app)[0]['buildNumber'], '275')
+        future = self.release('v3.0.9-beta.1', '2027-01-02', ['future'], prerelease=True)
+        future_meta = dict(metadata, **{'future.ipa': self.metadata('3.0.9.1', '276', min_os='15.1')})
+        newer, _ = self.generate([future, final, beta, compat], future_meta, **settings)
+        self.assertEqual(newer['version'], '3.0.9.1')
+        self.assertTrue(newer['beta'])
+
+        # A higher/equal-build beta, incompatible final, differently named final,
+        # or failed final probe provides no valid supersession evidence.
+        for replacement in (self.metadata('3.0.8', '274', min_os='15.1'),
+                            self.metadata('3.0.8', '273', min_os='15.1'),
+                            self.metadata('3.0.8', '275', min_os='16.0'),
+                            self.metadata('3.0.8.0', '275', min_os='15.1'),
+                            TimeoutError('temporary'), b.InvalidIPA('bad package')):
+            with self.subTest(replacement=replacement):
+                still_beta, _ = self.generate([final, beta, compat], dict(metadata, **{
+                    'final.ipa': replacement}), **settings)
+                self.assertEqual(still_beta['version'], '3.0.8.1')
+        # A transient final probe failure must not switch a published verified
+        # final back to its old beta, nor revive a rejected predecessor.
+        restored, _ = self.generate([final, beta, compat], dict(metadata, **{
+            'final.ipa': TimeoutError('temporary')}), previous=app, **settings)
+        self.assertEqual(restored, app)
+        restored, _ = self.generate([final, compat], dict(metadata, **{
+            'beta.ipa': TimeoutError('temporary')}), previous=previous, **settings)
+        self.assertEqual(restored, app)
+
     def test_madeira_cautions_survive_summary_cutoff_only_for_build_233(self):
         cfg = next(c for c in b.APPS if c["name"] == "Madeira")
         settings = {"releaseNotePrefixes": cfg["releaseNotePrefixes"]}
