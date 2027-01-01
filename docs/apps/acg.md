@@ -256,7 +256,7 @@
 
 `io.github.kyosee.venera` · [Kyosee/VeneraX](https://github.com/Kyosee/VeneraX)
 
-- 默认 `3.0.8.1`（构建 `274`） · iOS 15.1+ · 预发布 · [发行记录](https://github.com/Kyosee/VeneraX/releases/tag/v3.0.8-beta.1)
+- 默认 `3.0.8`（构建 `275`） · iOS 15.1+ · [发行记录](https://github.com/Kyosee/VeneraX/releases/tag/v3.0.8)
 - 兼容 `2.1.11`（构建 `227`） · iOS 14.0+ · [发行记录](https://github.com/Kyosee/VeneraX/releases/tag/v2.1.11)
 - 最近匹配的预发布资产标签 `v3.0.8-beta.1`
 
