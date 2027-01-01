@@ -34845,6 +34845,26 @@
   ],
   "akinal5765-byte/Silverphase": [
     {
+      "tag": "v1.5.4",
+      "name": "Silverphase 1.5.4 — iOS",
+      "pre": true,
+      "draft": false,
+      "date": "2027-01-01",
+      "published_at": "2027-01-01T07:44:35Z",
+      "body": "## English\n\nSilverphase **1.5.4 (build 33)** for iPhone and iPad, iOS/iPadOS 18 or later. The GitHub version tag identifies the corresponding source, not an installer.\n\n- Redesigned the in-app camera controls and interactive status bar. Adjust output aspect, film format, metering, exposure, halation, grain and diffusion through a unified panel. Flash remembers its setting.\n- Refined the camera layout and film picker for iPhone Duo in folded and unfolded use. Rear portrait mode offers the focal lengths supported by the active depth camera; hardware variable aperture is integrated on compatible devices.\n- Added five experimental Negs cinema print stocks in Optical Print → Paper → Experimental: Fujifilm Eterna-CP 3513DI, 3514DI, 3521XD, 3523XD and Agfa Print CP30. They include cover artwork and a source badge; existing default film/print pairings are unchanged. See [material provenance and calibration scope](https://github.com/akinal5765-byte/Silverphase/blob/v1.5.4/engine/resources_product/NEGS-PROFILES-NOTICE.md#experimental-cinema-print-films).\n- Improved interactive RAW white-balance previews and camera-preview brightness matching, reducing redundant decoding and keeping the last committed edit consistent.\n- Refined the iPhone library toolbar and camera preference handoff, and improved stability.\n\nThe cinema print profiles are experimental datasheet fits, not certified matches to physical prints. Rear portrait focal lengths and hardware aperture depend on the camera capabilities; the virtual camera may select another constituent lens when needed. The main app, control-center camera control and locked-camera extension share version 1.5.4 (33).\n\n[App Store](https://apps.apple.com/app/id6829987567) · [Distribution record](https://github.com/akinal5765-byte/Silverphase/blob/v1.5.4/ios/APP-STORE.md#ios-154-build-33)\n\n---\n\n## 简体中文\n\nSilverphase **1.5.4（构建 33）**，适用于 iOS／iPadOS 18 或更高版本。GitHub 版本标签对应源码，不提供安装包。\n\n- 重新设计应用内拍摄控制与可交互的顶部状态栏，统一调整直出比例、胶片规格、测光、曝光、胶片光晕、颗粒与柔光镜；闪光灯设置支持",
+      "ipas": []
+    },
+    {
+      "tag": "macos-v1.5.2",
+      "name": "Silverphase 1.5.2 — macOS",
+      "pre": false,
+      "draft": false,
+      "date": "2027-01-01",
+      "published_at": "2027-01-01T07:43:55Z",
+      "body": "## English\n\nSilverphase **1.5.2 (build 13)** for Apple silicon, macOS 15 or later.\n\n- Drop photos or folders into an open editing session to append them to the current sequence without replacing the selected photos or their edits. File → Open still starts a new sequence.\n- Improved interactive RAW white-balance previews, reusing decoding and metering inputs where possible to reduce redundant work.\n- Fixed camera-preview brightness matching on initial import, white-balance adjustments and pasted edits; improved RAW preview reuse and recovery from failed updates.\n- Added five experimental Negs cinema print stocks in Optical Print → Paper → Experimental: Fujifilm Eterna-CP 3513DI, 3514DI, 3521XD, 3523XD and Agfa Print CP30, with cover artwork and source badges. Existing default film/print pairings are unchanged. See [material provenance and calibration scope](https://github.com/akinal5765-byte/Silverphase/blob/macos-v1.5.2/engine/resources_product/NEGS-PROFILES-NOTICE.md#experimental-cinema-print-films). These are experimental datasheet fits, not certified matches to physical prints.\n\nDownload `Silverphase-1.5.2-macOS-arm64.dmg`, then check `SHA256SUMS.txt`. The binary is ad-hoc signed (no Developer ID or notarization). See the [installation guide](https://github.com/akinal5765-byte/Silverphase/blob/macos-v1.5.2/docs/BINARY-RELEASES.md).\n\n---\n\n## 简体中文\n\nSilverphase **1.5.2（构建 13）**，适用于 Apple 芯片 Mac，macOS 15 或更高版本。\n\n- 支持将照片或文件夹拖入已打开的编辑会话，追加至当前序列并保留所选照片及编辑状态；「文件 → 打开」仍可新建序列。\n- 优化 RAW 白平衡交互预览，复用可共享的解码与测光输入，减少重复计算。\n- 修复首次导入、白平衡调整及粘贴编辑参数时的原片亮度匹配问题，优化 RAW 预览复用及更新失败后的恢复。\n- 光学印放 → 相纸 → 实验新增 5 款 Negs 电影印片：Fujifilm Eterna-CP 3513DI、3514DI、3521XD、3523XD 和 Agfa Print CP30，均有封面及来源角标，原有默认胶片与印片搭配不变。[材料来源及校准范围](https://github.com/akinal5765-byte/Silverphase/blob/macos-v1.5.2/engine/resources_product/NEGS-PROFILES-NOTICE.md#experimental-cinema-print-films)。新增印片为基于数据表拟合的实验材料，并非实物印片的认证匹配。\n\n下载 `Silverphase-1.5.2-macOS-arm64.dmg`，按 `SHA256SUMS.txt` 核对校验和。安装包为 ad-hoc 签名，未使用 Developer ID，未经 A",
+      "ipas": []
+    },
+    {
       "tag": "v1.5.3",
       "name": "Silverphase 1.5.3 — iOS",
       "pre": true,
