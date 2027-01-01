@@ -13997,6 +13997,37 @@
   ],
   "Apollo-Reborn/Apollo-Reborn": [
     {
+      "tag": "v1.15.11_4.3.1",
+      "name": "v4.3.1 - New Year's fireworks, colorful saved categories, three new app icons, message threads that stay open on iPhone Duo, straight to YouTube and crash fixes",
+      "pre": false,
+      "draft": false,
+      "date": "2027-01-01",
+      "published_at": "2027-01-01T05:39:28Z",
+      "body": "### Features\n\n- Give each **saved category** a color and a symbol under Settings → Apollo Reborn → Saved Categories, and see them on the saved triangle of posts and comments (#1978, #1982: @DeltAndy123, @icpryde)\n  - A saved item's ••• and hold menus have **Categories** to change where it's filed; before, you could only pick one right after saving. In the comments, hold the save button for the same list\n  - With All Items showing, the Saved page names each item's category\n- Add three **app icons**: Glitch.exe and Blueprint in Helios, and Duo in Concepts (#2000: @IllIIllIllIllII)\n\n### Fixes\n\n- Fix **Pixel Pals** crashing Apollo, or losing the ball, when you fed your pet or started a game while another game was still going (#2001: @icpryde)\n- Fix a crash while a **picture** was loading and there wasn't enough memory to draw its blurry preview (#2001: @icpryde)\n- Open links written as **app://** on their web page, instead of a tap doing nothing and Open in Safari crashing Apollo (#1981: @EricKirschenmann)\n- Go straight to YouTube when it won't play a video in the post, such as an age-restricted one, with **YouTube** set to Play in Post, instead of stopping at an error in the classic player first (#1980: @icpryde)\n- Keep a **message thread** open on the same message when you fold, unfold or turn the **iPhone Duo**, along with what you're typing, instead of closing the phone taking you back to Boxes (#2003: @icpryde)\n  - On any iPhone with Liquid Glass off, tapping the message box no longer leaves the conversation blank until you scroll\n- Stop the picture covering a post's **NSFW** or **Spoiler** tag when its flair is longer than its title, and stop cutting those flairs short (#1986: @icpryde)\n- Keep the **search bar** when you come back from a subreddit's search results with Subreddit Headers on and Liquid Glass, instead of it going away while the list was still filtered, and clear the search with one tap of its ⊗ (#1988: @icpryde)\n  - On an open **iPhone Duo** in lands",
+      "ipas": [
+        {
+          "name": "Apollo-Reborn-4.3.1-NOEXTENSIONS.ipa",
+          "size": 132359967,
+          "url": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.3.1/Apollo-Reborn-4.3.1-NOEXTENSIONS.ipa",
+          "id": 982055974,
+          "created_at": "2027-01-01T05:38:05Z",
+          "updated_at": "2027-01-01T05:38:21Z",
+          "digest": "sha256:8ff6d052fc0a7f03d4683ff907833519926d45d1856b20511a62cf7e0fa3155f",
+          "state": "uploaded"
+        },
+        {
+          "name": "Apollo-Reborn-4.3.1.ipa",
+          "size": 142642683,
+          "url": "https://github.com/Apollo-Reborn/Apollo-Reborn/releases/download/v1.15.11_4.3.1/Apollo-Reborn-4.3.1.ipa",
+          "id": 982056022,
+          "created_at": "2027-01-01T05:38:06Z",
+          "updated_at": "2027-01-01T05:38:28Z",
+          "digest": "sha256:51f87ce6e00041780da70eb4efb17882de81a9b62f444ececf4f98a9ab41cb7f",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v1.15.11_4.3.0",
       "name": "v4.3.0 - Holiday extras in one place, Apollo in your language, YouTube in the post, Anime Lookup, Picture in Picture from any feed video, subreddits in Floating Tabs and lots of fixes",
       "pre": false,
