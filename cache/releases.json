@@ -24744,6 +24744,27 @@
   ],
   "willfaust/Madeira": [
     {
+      "tag": "v0.3.35",
+      "name": "Madeira 0.3.35",
+      "pre": false,
+      "draft": false,
+      "date": "2027-01-02",
+      "published_at": "2027-01-02T10:05:27Z",
+      "body": "<!-- news: Madeira 0.3.35 fixes Hi-Fi RUSH, Tomb Raider, Resident Evil movies and more, and can repair Steam games by itself. -->\n## Madeira 0.3.35\n\nEverything new since 0.3.31.\n\n**Games this should fix**\n- Hi-Fi RUSH (Xbox): closing by itself after a few seconds\n- Fallout 76 (Xbox): the store check when you press Play\n- Rise and Shadow of the Tomb Raider: closing because they found no screen\n- Resident Evil 2, 3, 4, 7 and Village, and the Monster Hunter Stories 3 trial: stopping at movies\n- Devil May Cry HD Collection: its WebM movies\n- Quake (2021): starts with Direct3D 11 when Vulkan is off\n- Call of Duty 4 multiplayer: the crash without a microphone\n- LEGO City Undercover: recommended settings\n- Yakuza 5 Remastered: controller input\n- Black Ops, Spec Ops: The Line and Deadpool on Steam: error code 55\n- Assetto Corsa: a stop while loading textures\n- Satisfactory on A16 and older chips: a graphics crash\n- REANIMAL: stopping after a few seconds\n- Stronghold Crusader and other old network games: the \"unable to map static data\" error\n- Star Trek: Bridge Commander: missing 16-bit and 8-bit screen modes\n- Minecraft Launcher (Xbox): new settings for its start crash\n- Overwatch: new settings from an outside contribution; it may take more than one try\n\n**More fixes**\n- Black or missing parts in some Direct3D 12 games, such as FINAL FANTASY VII REMAKE INTERGRADE, Ghost of Tsushima and Five Nights at Freddy's: Security Breach\n- More Unity games start on devices with less address space\n- AVI and WebM movies play in more games\n- Games that ask for vkd3d-proton without a driver it can use stay on Madeira's own Direct3D 12\n\n**New in the app**\n- If Steam says a game is missing files, Madeira can repair it by itself\n- EA games from Steam: Madeira installs the EA app, or tells you when it's missing\n- After iOS closes a game for memory, Madeira tries a memory fix on the next start\n- Adding an external drive works with more signing methods\n- You can slide between touch buttons, and ",
+      "ipas": [
+        {
+          "name": "Madeira-0.3.35.ipa",
+          "size": 438118744,
+          "url": "https://github.com/willfaust/Madeira/releases/download/v0.3.35/Madeira-0.3.35.ipa",
+          "id": 988886983,
+          "created_at": "2027-01-02T09:56:14Z",
+          "updated_at": "2027-01-02T10:00:52Z",
+          "digest": "sha256:8a10333959cba5a9bc7c9cfa13e03206fefa7e45062964a0d5aca175378c6d92",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.3.31",
       "name": "Madeira 0.3.31",
       "pre": false,
@@ -24760,27 +24781,6 @@
           "created_at": "2026-12-29T06:28:27Z",
           "updated_at": "2026-12-29T06:30:35Z",
           "digest": "sha256:ef0e22d08af3a2d11727ac6c492fc15bf927467ee806b36224d6d8c3c3e1c1bc",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "untagged-d8a3fc0a15cde397ac28",
-      "name": "Madeira 0.3.35",
-      "pre": false,
-      "draft": false,
-      "date": "2027-01-02",
-      "published_at": "2027-01-02T10:05:27Z",
-      "body": "<!-- news: Madeira 0.3.35 fixes Hi-Fi RUSH, Tomb Raider, Resident Evil movies and more, and can repair Steam games by itself. -->\n## Madeira 0.3.35\n\nEverything new since 0.3.31.\n\n**Games this should fix**\n- Hi-Fi RUSH (Xbox): closing by itself after a few seconds\n- Fallout 76 (Xbox): the store check when you press Play\n- Rise and Shadow of the Tomb Raider: closing because they found no screen\n- Resident Evil 2, 3, 4, 7 and Village, and the Monster Hunter Stories 3 trial: stopping at movies\n- Devil May Cry HD Collection: its WebM movies\n- Quake (2021): starts with Direct3D 11 when Vulkan is off\n- Call of Duty 4 multiplayer: the crash without a microphone\n- LEGO City Undercover: recommended settings\n- Yakuza 5 Remastered: controller input\n- Black Ops, Spec Ops: The Line and Deadpool on Steam: error code 55\n- Assetto Corsa: a stop while loading textures\n- Satisfactory on A16 and older chips: a graphics crash\n- REANIMAL: stopping after a few seconds\n- Stronghold Crusader and other old network games: the \"unable to map static data\" error\n- Star Trek: Bridge Commander: missing 16-bit and 8-bit screen modes\n- Minecraft Launcher (Xbox): new settings for its start crash\n- Overwatch: new settings from an outside contribution; it may take more than one try\n\n**More fixes**\n- Black or missing parts in some Direct3D 12 games, such as FINAL FANTASY VII REMAKE INTERGRADE, Ghost of Tsushima and Five Nights at Freddy's: Security Breach\n- More Unity games start on devices with less address space\n- AVI and WebM movies play in more games\n- Games that ask for vkd3d-proton without a driver it can use stay on Madeira's own Direct3D 12\n\n**New in the app**\n- If Steam says a game is missing files, Madeira can repair it by itself\n- EA games from Steam: Madeira installs the EA app, or tells you when it's missing\n- After iOS closes a game for memory, Madeira tries a memory fix on the next start\n- Adding an external drive works with more signing methods\n- You can slide between touch buttons, and ",
-      "ipas": [
-        {
-          "name": "Madeira-0.3.35.ipa",
-          "size": 438118744,
-          "url": "https://github.com/willfaust/Madeira/releases/download/untagged-d8a3fc0a15cde397ac28/Madeira-0.3.35.ipa",
-          "id": 988886983,
-          "created_at": "2027-01-02T09:56:14Z",
-          "updated_at": "2027-01-02T10:00:52Z",
-          "digest": "sha256:8a10333959cba5a9bc7c9cfa13e03206fefa7e45062964a0d5aca175378c6d92",
           "state": "uploaded"
         }
       ]
