@@ -73202,5 +73202,338 @@
         }
       ]
     }
+  ],
+  "ARMSX2/ARMSX1": [
+    {
+      "tag": "ios-0.4.0",
+      "name": "ARMSX1 for iOS and Apple TV 0.4.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-29",
+      "published_at": "2026-12-29T14:59:53Z",
+      "body": "The first release of ARMSX1 for iPhone, iPad and Apple TV, with the new Big Picture mode.\n\n## Download\n- **iPhone and iPad** (iOS / iPadOS 16 or later): `ArmSX1-unsigned.ipa`\n- **Apple TV** (tvOS 17 or later): `ArmSX1-tvOS-unsigned.ipa`\n\nBoth files are unsigned, so they have to be signed before they install. On iPhone and iPad, use Sideloadly (Windows or Mac), AltStore or TrollStore. On Apple TV, use Sideloadly.\n\nYou need your own PlayStation BIOS and games. On iPhone and iPad, import them from the ☰ menu. On Apple TV, choose Add Files from a Computer and upload them from a browser on the same network.\n\n## Big Picture\nThe full-screen controller library from the Android version. Open it from the ☰ menu.\n- Four views: carousel, wheel on either side, and row\n- 14 looks with moving backgrounds and their own music, including holiday looks\n- Game logos and disc pictures\n- Its settings and each game's settings work with a controller\n- X changes the view, Y opens the game's settings, Start opens the settings, L1 / R1 change the look and L2 / R2 jump by letter\n\n## Playing\n- CPU overclock from 100% to 400%, for all games or per game\n- Frame generation: 2x, 3x, 4x or Max, for all games or per game\n- PlayStation Mouse on iPad, GunCon light gun and neGcon support\n- Vibration on controllers, and on iPhone with the touch controls\n- Save states, and multitap for games that support it\n\n## Library\n- A–Z bar: tap or drag to a letter, or use R1 for the next letter and L1 to go back\n- CHD, CUE/BIN, ISO, PBP and M3U games, with box art\n\n## Good to know\n- iOS and tvOS don't allow the faster CPU recompiler used on Android, so demanding games and high overclock settings need a newer device\n- Big Picture is new here, so please report anything that looks or works differently from Android\n",
+      "ipas": [
+        {
+          "name": "ArmSX1-tvOS-unsigned.ipa",
+          "size": 2925185,
+          "url": "https://github.com/ARMSX2/ARMSX1/releases/download/ios-0.4.0/ArmSX1-tvOS-unsigned.ipa",
+          "id": 965721604,
+          "created_at": "2026-12-29T14:59:46Z",
+          "updated_at": "2026-12-29T14:59:49Z",
+          "digest": "sha256:b5d3ba2652923db05bd06de0c1b1f0738e049d8ce92421f1d7c6f1eadfc40ed5",
+          "state": "uploaded"
+        },
+        {
+          "name": "ArmSX1-unsigned.ipa",
+          "size": 2987959,
+          "url": "https://github.com/ARMSX2/ARMSX1/releases/download/ios-0.4.0/ArmSX1-unsigned.ipa",
+          "id": 965721607,
+          "created_at": "2026-12-29T14:59:46Z",
+          "updated_at": "2026-12-29T14:59:51Z",
+          "digest": "sha256:7cdacdd95451d667bf2731998fc1afbc78f65bbc5c2ac6ef6ba483dda7d36a88",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
+      "tag": "0.7.2",
+      "name": "ARMSX1 0.7.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-28",
+      "published_at": "2026-12-28T13:30:20Z",
+      "body": "New features, faster menus and bug fixes since 0.7.1.\n\n## Changed buttons in the library\n- L1 jumps to the first game of the next letter. R1 goes back to the first game of the current letter, then to earlier letters\n- X changes the layout (grid, list, shelf). This used to be R1\n- Y opens the game menu. A game's settings now open from that menu instead of with X\n- The sort order is now in the library's ⋮ menu\n\n## New\n- A–Z bar beside the game library: tap or drag a letter to jump to it. It can be turned off in the App settings\n- Frame generation slider: 2x, 3x, 4x or Max, saved per game. What you get depends on your display's refresh rate\n- Side-by-side 3D output for AR glasses, with depth and pop-out settings. Off by default; needs the Vulkan renderer. Found on the Video tab and in the in-game menu\n- Fire TV and Android TV support: the app can be installed on a TV, shows on its home screen and works with the remote\n- Position setting for the performance overlay: Auto, Top left, Top centre or Top right\n- The game menu now lifts the game's cover to the middle of the screen and slides out beside it\n\n## Game fixes\n- Silent Hill and other games slowing down or misbehaving with cheats on: cheat lists made for another region's disc are now blocked, and unproven ones ask first. Wrong ones already installed are switched off once\n- Added Silent Hill (USA) health and ammo cheats\n- Fixed low speed on some phones in games that read the picture back every frame, reported on a Galaxy A55\n- Fixed the placement of PAL movies\n- Nage Libre: removed the blue bar at the top of the story screens\n- The Small overscan crop now trims the full 8 lines at the top and bottom\n\n## Playlists (M3U)\n- Discs can be kept in a different game folder from the playlist, and are hidden from the library\n- CHD and PBP discs start without being copied first\n- If no disc can be opened, the message names the missing disc\n\n## Other fixes\n- Save states made with older versions load again\n- A game's touch layout ",
+      "ipas": []
+    },
+    {
+      "tag": "retroarch-core-0.1.0",
+      "name": "ARMSX1 RetroArch core 0.1.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-28",
+      "published_at": "2026-12-28T13:37:19Z",
+      "body": "First release of ARMSX1's own PlayStation engine as a RetroArch core. It is an early, experimental version.\n\n## Install\n**Android (64-bit ARM: AYN Odin, Thor, Retroid and most phones)**\n1. Download `armsx1_libretro_android.so.zip`\n2. In RetroArch: Load Core > Install or Restore a Core, then pick the zip\n\n**Windows (64-bit)**\n1. Unzip `armsx1_libretro.dll.zip` into RetroArch's `cores` folder\n2. Copy `armsx1_libretro.info` into RetroArch's `info` folder, so the core's name and BIOS list show\n\nYou need your own PlayStation BIOS in RetroArch's `system` folder: `scph5501.bin` (US), `scph5502.bin` (Europe) or `scph5500.bin` (Japan).\n\n## What works\n- CHD, PBP, CUE/BIN, ISO and IMG games, and M3U playlists with disc swapping\n- Memory card 1 as RetroArch's save file, and save states\n- DualShock and digital controllers on both ports\n- CPU overclock and TV border crop in the core options\n- A fast ARM64 recompiler on Android\n\n## Not in this version\nUpscaling and hardware rendering, widescreen, PGXP, cheats, rumble, memory card 2, multitap and frame generation.\n\nSave states from the app and the core can't be swapped.\n",
+      "ipas": []
+    },
+    {
+      "tag": "0.7.1",
+      "name": "ARMSX1 0.7.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T20:46:41Z",
+      "body": "Bug fixes and improvements since 0.7.0.\n\n## Game fixes\n- Graphics DMA lists now finish with timing closer to the real console, which Valkyrie Profile's battles rely on\n- Unknown graphics commands are now ignored instead of ending the game\n- Fixed stutter when the audio had run ahead of the game\n\n## Dual screen (AYN Thor and other two-screen devices)\n- New dashboard on the other screen during a game: time, battery, box art, frame rate, play time and achievement progress, with touch buttons for save, load, fast-forward, pause, screenshot and the menu\n- The dashboard is on by default on handhelds with a built-in second screen; a mode you already picked is kept\n- Fixed the touch controls not showing on the second screen, and disappearing when a button was pressed or the in-game menu was open\n- All the Dual screen choices are now visible at once\n- The settings text on the second screen is centred\n\n## Settings\n- The top bar is back on every settings screen, with a back button. To hide it: Settings > Customisation > Windows > Settings top bar\n- The search button is back. Search now covers many more settings, opens the section a setting is in and highlights it\n- HD 5x added to the HD rendering preset in the global settings\n- Frame generation is now the first row on the Performance tab\n- Removed the line detection row, which did nothing\n- First-time setup can turn on Big Picture and dual screen\n\n## Big Picture\n- The button hints can be tapped, so it can be used without a controller, and they wrap in portrait\n- Fixed the L2 and R2 triggers acting on the games while a menu was open over them\n- Fixed layout, game launch, saved settings and navigation problems\n- A look you pick by hand during a holiday is kept after a restart\n- Fixed the library music not coming back after leaving Big Picture\n- The music switch and volume are now on the Themes page\n- Lighter animated backgrounds, and less work while the music is paused\n\n## Other fixes\n- Custom Vulkan drivers picked in the driver",
+      "ipas": []
+    },
+    {
+      "tag": "0.7.0",
+      "name": "ARMSX1 0.7.0",
+      "pre": false,
+      "draft": false,
+      "date": "2026-12-06",
+      "published_at": "2026-12-06T19:13:40Z",
+      "body": "Everything since 0.3.6 (16 October 2026).\n\n## New emulator engine\n- Replaced the SwanStation backend with the original PSX Lab engine\n- Native Vulkan rendering, falling back to OpenGL ES automatically where needed\n- Hardware rendering is now the default, with the software renderer as a fallback\n- Vulkan is the default display backend; renderers are listed Vulkan, OpenGL, ANGLE, SDL, Software\n- Threaded rendering and ARM64 optimisations on by default\n- Faster ARM64 recompiler: longer compiled blocks, smaller code, recompiling spread across frames\n- Added the ArmSX1 libretro core\n\n## Compatibility fixes\n- CUE/BIN mounting and multi-track CD audio fixed\n- CD audio tracks now play from CHD images\n- PBP support (unencrypted), including launching PBPs in place without copying them\n- Disc swapping fixed for disc images, playlists and PBP\n- LibCrypt PAL discs pass their protection check with SBI files\n- FIFA intro restored (CD command timing)\n- Gran Turismo 2 no longer aborts at boot\n- Tekken DMA lists no longer stop the game\n- Ridge Racer serial-link (SIO1) support\n- Movie (MDEC) playback fixes, including 24-bit movies at native resolution and faster decoding\n- Many CD, DMA, SPU, timer and GPU accuracy fixes\n- CPU execution mode is honoured at start-up\n- Fast boot keeps the BIOS hand-off intact\n\n## Graphics\n- HD rendering: sharper textures from an HD copy of VRAM, fixed texture seams on mirrored sprites, better texture feedback effects\n- Widescreen: GTE widescreen projection, geometry matched to the chosen aspect ratio\n- Aspect ratio, stretch and integer scaling work with every renderer\n- Overscan crop\n- Shader presets: browse by folder, Vulkan shader chains, shader subframes and black-frame insertion for high-refresh screens\n- Global shaders reapplied at every game launch\n- Resolution changes apply to the running game\n- Motion-compensated frame generation for every renderer\n- The display stays at the chosen refresh rate during play\n- Smoother frame pacing (fewer periodic ",
+      "ipas": []
+    },
+    {
+      "tag": "0.1.4",
+      "name": "0.1.4",
+      "pre": false,
+      "draft": false,
+      "date": "2026-09-25",
+      "published_at": "2026-09-25T09:31:53Z",
+      "body": "this update includes a huge lot of fixes thanks to our testers and contributors! Read our discord for the full list of fixes ",
+      "ipas": []
+    },
+    {
+      "tag": "0.3.6",
+      "name": "ARMSX1 0.3.6",
+      "pre": false,
+      "draft": false,
+      "date": "2026-10-16",
+      "published_at": "2026-10-16T22:04:05Z",
+      "body": "updated with latest bug fixes\r\n\r\n\r\nHi all,\r\nJust a small release with bug fixes\r\n\r\nFixed online updater not finding latest released updates\r\n\r\nFixed profiles not saving over existing one\r\n\r\nFixed SBI not loading with the matching CHD forcing it to crash\r\n\r\n\r\nFixed Retroacheivements library list.\r\n\r\n\r\nFixed artwork not fetching the donwloaded media\r\n\r\n\r\nFixed the performance overlay not displahying on some devices.\r\n\r\n\r\nFeature - added virtual gamepad L1 and R1 triggers to move closer to R2 and L2 leaving it off by default\r\n\r\nYou can turn this on under settings-gamepad-on-screen controls\r\n\r\n\r\n\r\n",
+      "ipas": []
+    },
+    {
+      "tag": "0.2.6",
+      "name": "ARMSX1 0.2.6",
+      "pre": false,
+      "draft": false,
+      "date": "2026-10-15",
+      "published_at": "2026-10-15T14:09:06Z",
+      "body": "Hi all,\r\n\r\nAs promised I have fixed the following bugs\r\n\r\nFixed shaders failing to load\r\n\r\nFixed internal log feature \r\n\r\nFixed front end launching exiting to the emulator instead going back to the launcher\r\n\r\nFixed virtual buttons not saving when rearranging them.\r\n\r\nFixed bios audio crackle buffering\r\n\r\nFixed OCB layout and cleaned it up and changed it to be off by default and added a per game or global to toggle on or off in the quick menu.\r\n\r\nFeatures\r\n\r\nAdded hiding multi disc games when an M3u file is detected with the same game name\r\n\r\n\r\nAdded a PS one theme under backgrounds to be off by default\r\n\r\n\r\n\r\n\r\n\r\n",
+      "ipas": []
+    },
+    {
+      "tag": "0.1.6",
+      "name": "ARMSX1 0.1.6",
+      "pre": false,
+      "draft": false,
+      "date": "2026-10-14",
+      "published_at": "2026-10-14T14:44:24Z",
+      "body": "Hi All,\r\nThank you for your patience,\r\n\r\nARMSX1 0.1.6 has been released\r\n\r\nPlease read below the following changes\r\n\r\nBug Fixes\r\nAdding a new backend core has fixed the below\r\n\r\nDevice testing will be needed but should have fixed the below\r\n\r\nNo more FPS drops and runs at a full 60fps\r\n\r\nM3U now swaps disc correctly rather than opening up the file browser\r\n\r\nFixed FPS slow down on all resolutions settings\r\n\r\nRunahead now runs a full 60fps\r\n\r\nFixed button scrolling within the UI\r\n\r\nFixed Slow Rom Scanning\r\n\r\n\r\nFeatures\r\n\r\nAdded HD support for all games under video - HD 2, HD 3 and HD 4 (HD 3 is the recemended setting)\r\n\r\nAdded a M3u Hotkey mapping assignment for swapping discs from M3u files or disc files themselves.\r\n\r\n\r\nAdded Dual Screen support for Crash Team Racing fans (more games to be added later)\r\n\r\n\r\nAdded a Cheat Database within the UI so you can toggle cheats on and off  \r\n\r\nAdded a Cheats download button for when I add more rather than waiting for an app update.\r\n\r\nAdded a cheats hotkey button assignment to use while in the game.\r\n\r\nImportant to know the below\r\n\r\nI have tested these fixes on 2 devices so please report any bugs in the armsx1 channel\r\n\r\nI have created a couple of my own cheats labeled experimental but that is because the whole game hasn't been tested so it is still uncertain if they stay active for the all the maps - game for this is Tony Hawk Pro Skater first one.\r\nThey are very safe to use and they will not harm your device.\r\n\r\nFYI - I am going to add more custom cheats to more game (offline play only) so please let me know if you want any certain ones that are not already in the cheat database.\r\n\r\nLast thing that you need to know about is that the HD setting you change it to also changes the dispay resolution as well as both settings are setup as one for better compatibility.\r\n\r\nSee changlog here https://github.com/ARMSX2/ARMSX1/commits/android-compose/\r\n\r\n\r\n\r\nThanks again and I hope you enjoy this release.\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n",
+      "ipas": []
+    },
+    {
+      "tag": "0.1.5",
+      "name": "ARMSX1 0.1.5",
+      "pre": false,
+      "draft": false,
+      "date": "2026-10-03",
+      "published_at": "2026-10-03T15:42:25Z",
+      "body": "Welcome All to this new Release.\r\n\r\n\r\nPlease below the following changes as there a lot.\r\n\r\nFirst of all the bug fixes are below\r\n\r\nRunahead and 2 and 3x resolution now work.\r\n\r\nBoxart downloading has been improved and finds more games.\r\n\r\nFixed Mali GPUs slow down and are now running at 60fps with a few drops to 55fps which should be fixed in the next update.\r\n\r\nFixed NPC interaction stutter.\r\n\r\nFixed Crashes on later Android version devices.\r\n\r\nFixed memory card not saving when trying to save your game.\r\n\r\nFeatures added.\r\n\r\nGeneral UI\r\n\r\nCustom collections have been added - press and hold A to move and press A to drop and b to cancel move.\r\n\r\nadd your own custom images or boxart to the custom collection sections\r\n\r\nMoving menu tiles - tap Y to move the menus around and have them in the order you would like.\r\n\r\n\r\nHotkeys - added the ability to have a double button mapped hotkey for all options in that section.\r\n\r\n\r\n\r\n\r\nGame menu changes once the game is launched\r\n\r\nAdded the ability to move the quick menu tabs and setting options around - you can do this by holding A and A to drop while b is to cancel.\r\n\r\nMoved discord integration button from the top right to the rest of the settings menu.\r\n\r\nAdded the hotkeys to the controller quick tab menu\r\n\r\n\r\n\r\nFor all the other changes please go to the changelog here\r\n\r\n**Full Changelog**: https://github.com/ARMSX2/ARMSX1/commits/android-compose/",
+      "ipas": []
+    },
+    {
+      "tag": "nightly-20260920.18",
+      "name": "ARMSX1 nightly-20260920.18",
+      "pre": true,
+      "draft": false,
+      "date": "2026-09-20",
+      "published_at": "2026-09-20T13:02:12Z",
+      "body": "Automated nightly build from cb53534d0733462d46c98e61aab134d6e1c4d026.",
+      "ipas": []
+    },
+    {
+      "tag": "nightly-20260919.17",
+      "name": "ARMSX1 nightly-20260919.17",
+      "pre": true,
+      "draft": false,
+      "date": "2026-09-19",
+      "published_at": "2026-09-19T12:26:10Z",
+      "body": "Automated nightly build from cb53534d0733462d46c98e61aab134d6e1c4d026.",
+      "ipas": []
+    },
+    {
+      "tag": "nightly-20260918.15",
+      "name": "ARMSX1 nightly-20260918.15",
+      "pre": true,
+      "draft": false,
+      "date": "2026-09-18",
+      "published_at": "2026-09-18T12:51:31Z",
+      "body": "Automated nightly build from cb53534d0733462d46c98e61aab134d6e1c4d026.",
+      "ipas": []
+    },
+    {
+      "tag": "nightly-20260917.14",
+      "name": "ARMSX1 nightly-20260917.14",
+      "pre": true,
+      "draft": false,
+      "date": "2026-09-17",
+      "published_at": "2026-09-17T13:14:14Z",
+      "body": "Automated nightly build from cb53534d0733462d46c98e61aab134d6e1c4d026.",
+      "ipas": []
+    },
+    {
+      "tag": "nightly-20260916.13",
+      "name": "ARMSX1 nightly-20260916.13",
+      "pre": true,
+      "draft": false,
+      "date": "2026-09-16",
+      "published_at": "2026-09-16T13:18:41Z",
+      "body": "Automated nightly build from cb53534d0733462d46c98e61aab134d6e1c4d026.",
+      "ipas": []
+    },
+    {
+      "tag": "nightly-20260915.12",
+      "name": "ARMSX1 nightly-20260915.12",
+      "pre": true,
+      "draft": false,
+      "date": "2026-09-15",
+      "published_at": "2026-09-15T13:20:43Z",
+      "body": "Automated nightly build from cb53534d0733462d46c98e61aab134d6e1c4d026.",
+      "ipas": []
+    },
+    {
+      "tag": "nightly-20260914.11",
+      "name": "ARMSX1 nightly-20260914.11",
+      "pre": true,
+      "draft": false,
+      "date": "2026-09-14",
+      "published_at": "2026-09-14T14:54:56Z",
+      "body": "Automated nightly build from cb53534d0733462d46c98e61aab134d6e1c4d026.",
+      "ipas": []
+    },
+    {
+      "tag": "nightly-20260913.10",
+      "name": "ARMSX1 nightly-20260913.10",
+      "pre": true,
+      "draft": false,
+      "date": "2026-09-13",
+      "published_at": "2026-09-13T13:15:40Z",
+      "body": "Automated nightly build from cb53534d0733462d46c98e61aab134d6e1c4d026.",
+      "ipas": []
+    },
+    {
+      "tag": "nightly-20260912.9",
+      "name": "ARMSX1 nightly-20260912.9",
+      "pre": true,
+      "draft": false,
+      "date": "2026-09-12",
+      "published_at": "2026-09-12T12:07:05Z",
+      "body": "Automated nightly build from cb53534d0733462d46c98e61aab134d6e1c4d026.",
+      "ipas": []
+    },
+    {
+      "tag": "nightly-20260911.8",
+      "name": "ARMSX1 nightly-20260911.8",
+      "pre": true,
+      "draft": false,
+      "date": "2026-09-11",
+      "published_at": "2026-09-11T12:46:26Z",
+      "body": "Automated nightly build from cb53534d0733462d46c98e61aab134d6e1c4d026.",
+      "ipas": []
+    },
+    {
+      "tag": "nightly-20260910.7",
+      "name": "ARMSX1 nightly-20260910.7",
+      "pre": true,
+      "draft": false,
+      "date": "2026-09-10",
+      "published_at": "2026-09-10T12:52:36Z",
+      "body": "Automated nightly build from cb53534d0733462d46c98e61aab134d6e1c4d026.",
+      "ipas": []
+    },
+    {
+      "tag": "nightly-20260909.6",
+      "name": "ARMSX1 nightly-20260909.6",
+      "pre": true,
+      "draft": false,
+      "date": "2026-09-09",
+      "published_at": "2026-09-09T12:54:09Z",
+      "body": "Automated nightly build from cb53534d0733462d46c98e61aab134d6e1c4d026.",
+      "ipas": []
+    },
+    {
+      "tag": "nightly-20260908.5",
+      "name": "ARMSX1 nightly-20260908.5",
+      "pre": true,
+      "draft": false,
+      "date": "2026-09-08",
+      "published_at": "2026-09-08T12:46:40Z",
+      "body": "Automated nightly build from cb53534d0733462d46c98e61aab134d6e1c4d026.",
+      "ipas": []
+    },
+    {
+      "tag": "nightly-20260907.4",
+      "name": "ARMSX1 nightly-20260907.4",
+      "pre": true,
+      "draft": false,
+      "date": "2026-09-07",
+      "published_at": "2026-09-07T14:09:39Z",
+      "body": "Automated nightly build from cb53534d0733462d46c98e61aab134d6e1c4d026.",
+      "ipas": []
+    },
+    {
+      "tag": "nightly-20260906.3",
+      "name": "ARMSX1 nightly-20260906.3",
+      "pre": true,
+      "draft": false,
+      "date": "2026-09-06",
+      "published_at": "2026-09-06T12:06:08Z",
+      "body": "Automated nightly build from cb53534d0733462d46c98e61aab134d6e1c4d026.",
+      "ipas": []
+    },
+    {
+      "tag": "nightly-20260905.2",
+      "name": "ARMSX1 nightly-20260905.2",
+      "pre": true,
+      "draft": false,
+      "date": "2026-09-05",
+      "published_at": "2026-09-05T21:39:34Z",
+      "body": "Automated nightly build from cb53534d0733462d46c98e61aab134d6e1c4d026.",
+      "ipas": []
+    },
+    {
+      "tag": "nightly-20260905.1",
+      "name": "ARMSX1 nightly-20260905.1",
+      "pre": true,
+      "draft": false,
+      "date": "2026-09-05",
+      "published_at": "2026-09-05T21:28:26Z",
+      "body": "Automated nightly build from 67fc1fd2480a3a759f8399fee46d3eec16557fa0.",
+      "ipas": []
+    },
+    {
+      "tag": "0.1.3",
+      "name": "ARMSX1 0.1.3",
+      "pre": false,
+      "draft": false,
+      "date": "2026-08-05",
+      "published_at": "2026-08-05T22:50:44Z",
+      "body": "ARMSX1 0.1.3\r\n\r\nfixes crashes and bugs",
+      "ipas": []
+    },
+    {
+      "tag": "0.1.2",
+      "name": "ARMSX1 0.1.2",
+      "pre": false,
+      "draft": false,
+      "date": "2026-08-04",
+      "published_at": "2026-08-04T22:38:59Z",
+      "body": "ARMSX1 0.1.2\n\n**Storage — game folders now really work through Android's own folder picker**\n\n- Folders added through the system picker are scanned directly through Android's DocumentsProvider, so the library fills without \"All files access\" — including on Android 14+ devices (Oppo/Samsung) where even granting it left the library empty.\n- Games in those folders launch through a per-session file descriptor instead of a guessed `/storage` path, so folders on SD cards and USB drives work under scoped storage.\n- Games in those folders are identified off the disc itself at scan time, so they show their real cover art and keep per-game settings, play-time tracking and RetroAchievements identity — `.chd`, `.pbp`, cue+bin and multi-disc playlists included.\n- \"Download cover art\" no longer silently skips games living in picker-added folders, and fetches exactly the art the library grid shows.\n- A game that failed to identify once is retried on a later start instead of keeping a blank tile forever.\n- \"All files access\" is now only about the optional custom data folder; the Play build does not request it at all.\n\n**Rendering**\n\n- Fixed rendering breaking when the emulator surface is recreated (rotation, leaving and re-entering a game): surface callbacks carry an ownership token, so a stale surface can no longer be presented into.\n- The in-game renderer indicator no longer sticks on \"Unknown\" when it is read before the renderer finishes starting.\n- GPU identification also reads the board properties Android itself reports, which matters on MediaTek devices whose GL strings omit the model.\n\n**Audio**\n\n- The default audio buffer is one PAL frame (20 ms) instead of 13 ms, matching the core's cadence; a hand-edited value that is not on the settings list now falls back to the native default instead of 5 ms.\n\n---\n\n**Updating from 0.1.1:** this build is signed with a different key than the 0.1.1 download. If installing the update fails, uninstall 0.1.1 first and then install 0.1.2 — ga",
+      "ipas": []
+    },
+    {
+      "tag": "0.1.1",
+      "name": "ARMSX1 0.1.1",
+      "pre": false,
+      "draft": false,
+      "date": "2026-08-03",
+      "published_at": "2026-08-03T18:11:11Z",
+      "body": "ARMSX1 0.1.1\r\n\r\nFixed an empty library on a fresh install. ARMSX1 needs \"All files access\" to read a game folder, but only ever asked for it if you picked a custom app data folder, so anyone who skipped that step ended up with no games listed, wherever their ROMs were. Adding a game folder now asks at the point it's needed.\r\n\r\nFixed the BIOS you pick during first-time setup not being saved. The wizard said it worked, but the emulator never received it, so every game refused to start with \"No BIOS could be resolved\". Picking a BIOS from Settings always worked, this only affected first-time setup.\r\n\r\nThe BIOS picker now checks a file really is a PlayStation 1 BIOS. It used to accept anything roughly the right size, so pointing it at a PS2 BIOS folder appeared to succeed and then failed to boot with no explanation.\r\n\r\nSkip BIOS is now off by default, it breaks some games. Turn it on in Settings if you want to skip the startup animation.\r\n\r\nPBP support\r\n\r\nNew: Settings --> App --> \"Download cover art\" fetches box art for your whole library at once and keeps it on disk, so covers appear immediately and work offline.\r\n\r\nCHD games now show their real cover art. ARMSX1 couldn't read the disc serial out of a compressed .chd, and the serial is what art is looked up by,  so most CHD libraries showed blank tiles. The serial is now read with the same disc reader that plays the game, so a .chd identifies itself exactly like a .bin or .cue. This also gives CHDs RetroAchievements identification, play-time tracking and per-game settings.",
+      "ipas": []
+    },
+    {
+      "tag": "0.1",
+      "name": "ARMSX1 0.1 Android",
+      "pre": false,
+      "draft": false,
+      "date": "2026-08-03",
+      "published_at": "2026-08-03T15:36:43Z",
+      "body": "A new PlayStation 1 emulator for Android, iOS, MacOS, Windows, Linux, Web, PSVita, and more! built on @allkern psxe core with a completely new Android frontend. A first early release, keep in mind this emulator is NEW and experimental, and may not be \"perfect\". The goal was to offer an open source PS1 emulator that can be built up over time, similar to ARMSX2. \r\n\r\nInterface:\r\n\r\nBrand-new interface built in Jetpack Compose, shared with ARMSX2 \r\nLibrary with grid and shelf views, automatic cover art, and folder support\r\nThemes, accent colours and custom backgrounds\r\nGuided first-run setup for BIOS and game folders\r\nOn-screen touch layout editor,  move, resize and restyle every control\r\nMemory card manager and in-app keyboard\r\nLive language switching, no restart needed\r\nDetailed on-screen display: FPS, CPU/GPU load, frame timing, DMA, SPU and more\r\n\r\nDone by @jpolo1224 \r\n\r\nGraphics\r\n\r\nHardware rasteriser with internal resolution upscaling up to 8×\r\nOpenGL ES and Vulkan presentation paths, GLES is the default\r\nPGXP (experimental) to reduce the PlayStation's polygon wobble\r\nAspect ratio options including a fully custom mode, plus a widescreen hack\r\nTexture replacement, load your own upscaled textures\r\nFixed visible seams along polygon edges when upscaling\r\nCustom GPU drivers,  load custom Vulkan drivers (Turnip and friends) via adrenotools\r\n\r\nDone by @jpolo1224 \r\n\r\nShaders:  librashader support for RetroArch shader presets including CRT filters, with full parameter editing and your own saved presets @jpolo1224 \r\n\r\nRetroAchievements:  sign in and earn achievements, with profile, stats and unlock notifications in game @jpolo1224  (no hardcore for now, emulator is still new). \r\n\r\nExtras\r\n\r\nSave states with thumbnails, plus a warning when a save state and memory card have drifted out of sync @jpolo1224 \r\n\r\nCheats (GameShark .cht), per game @jpolo1224 \r\n\r\nFull physical controller support with remappable buttons and sticks @jpolo1224 \r\n\r\nSkip BIOS for faster boots @jpolo1224 \r",
+      "ipas": []
+    }
   ]
 }
