@@ -69,7 +69,7 @@
 
 `com.pilipala.marcoMovie` · [Pilipala9919/MarcoMovie](https://github.com/Pilipala9919/MarcoMovie)
 
-- 默认 `0.9.4`（构建 `132`） · iOS 15.0+ · [发行记录](https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.9.4)
+- 默认 `0.9.6`（构建 `133`） · iOS 15.0+ · [发行记录](https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.9.6)
 
 [回到本分类](#应用)
 
