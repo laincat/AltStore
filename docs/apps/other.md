@@ -445,7 +445,7 @@
 
 `com.twindesk.ios` · [InukaAsith/TwinDesk](https://github.com/InukaAsith/TwinDesk)
 
-- 默认 `4.0.0`（构建 `243`） · iOS 16.0+ · [发行记录](https://github.com/InukaAsith/TwinDesk/releases/tag/v4.0.0)
+- 默认 `4.0.1`（构建 `244`） · iOS 16.0+ · [发行记录](https://github.com/InukaAsith/TwinDesk/releases/tag/v4.0.1)
 
 [回到本分类](#应用)
 
