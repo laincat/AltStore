@@ -26787,6 +26787,47 @@
   ],
   "jxxghp/MoviePilot-App": [
     {
+      "tag": "v2.3.0",
+      "name": "MoviePilot 2.3.0",
+      "pre": false,
+      "draft": false,
+      "date": "2027-01-02",
+      "published_at": "2027-01-02T09:50:25Z",
+      "body": "MoviePilot **2.3.0** 全面升级移动、平板、折叠屏与客厅大屏六端体验，统一同设备类型三端交互与视觉细节，补齐多语言、无障碍与高阶运维闭环。\n\n### 本次更新\n\n- **详情播放界面与操作区焕新**：媒体详情页与媒体库项目详情页统一升级为居中影院级海报信息排版、内嵌观看进度填充的白色主播放胶囊（支持 `HH:MM:SS` 续播时间码展示），以及下方居中的极简图标操作栏（支持一键从头播放、标记已观看、心形收藏、订阅/洗版与资源检索），低频操作统一收拢至右上角 `···` 菜单，三大电视端同步支持播放胶囊进度填充与从头播放快捷圆钮。\n- **客厅大屏三端（Apple TV / Android TV / 鸿蒙智慧屏）体验闭环**：修复音乐专辑详情曲目展示与全屏歌词播控路由，支持音乐返回后台迷你胶囊续播、多段 `parts` 自动连播、演职员点击关联检索、剧集智能续播与未入库相似推荐、热门订阅发现墙与操作二次确认；修复 Apple TV `Top Shelf` 桌面海报渲染，补齐鸿蒙智慧屏 mDNS 局域网发现、中文扫码配对兼容、遥控焦点隔离及网页账密登录兜底，修复 Android TV 片库二级页返回焦点与滚动记忆。\n- **移动与平板三端界面、对比度与自适应布局升级**：统一接入共享 Design Tokens 断点、圆角与语义色阶，支持系统大字号自动减列与减弱动态效果；修复浅色模式 Hero 白色台标投影、徽章与顶栏对比度、AMOLED 纯黑卡片底色及底部多浮层（底栏、迷你音乐条、AI 桌宠、插件胶囊）动态避让；拓展平板与折叠屏在插件市场、资源搜索、站点、下载与追剧日历上的多列布局。\n- **订阅、媒体浏览、播放器与工作流体验增强**：卡片统一提供可见 `···` 快捷菜单入口，订阅规则编辑器与工作流画布增加未保存返回拦截、节点删除 5 秒撤销与一键居中适配；补齐分库动态筛选、音乐探索分页续载、`A-Z` 索引条标准触控热区、视频手势调节与非阻塞续播提示、文件管理多选批量底栏。\n- **运维诊断、插件容器、小组件与权限体验完善**：重构 Android 与鸿蒙结构化集数识别词表编辑器（无损保留既有规则元数据），优化实时日志虚拟列表与一键复制，放开家庭成员个人渠道授权入口，向受控插件容器注入真实账号权限、语言与安全区，升级桌面小组件/服务卡片后台控制与矢量图标渲染，并补齐包含鸿蒙智慧屏在内的六端三语词条。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS 标准包** | `2.3.0` | `MoviePilot-2.3.0-ios-unsigned.ipa` | iOS / iPadOS 17.4+，使用 AetherEngine 7.83.1。下载后重签安装。 |\n| **iOS / iPadOS 兼容包** | `2.3.0` | `MoviePilot-2.3.0-ios-legacy-unsigned.ipa` | iOS / iPadOS 16–17.3，使用 AetherEngine 6.89.1。小组件需 iOS 17，重签时保持 App Groups 一致。 |\n| **Apple TV（tvOS）** | `2.3.0` | `MoviePilot-2.3.0-tvos-unsigned.ipa` | tvOS 17.4+，使用 AetherEngine 7.83.1，含 Top Shelf 扩展。下载后重签安装，重签时保持 App Groups（`group.com.moviepilot.app.tv`）一致。 |\n| **Android 手机/平板（推荐）** | `2.3.0` | `MoviePilot-2.3.0-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android 手机/平板（通用）** | `2.3.0` | `MoviePilot-2.3.0-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备与桌面模拟器。 |\n| **Android TV（推荐）** | `2.3.0` | `MoviePilot-2.3.0-android-tv-arm64-v8a.apk` | 独立电视端（`com.moviepilot.app.tv`），适用于 64 位 ARM Android TV / 智能电视与主流电",
+      "ipas": [
+        {
+          "name": "MoviePilot-2.3.0-ios-legacy-unsigned.ipa",
+          "size": 31959645,
+          "url": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.3.0/MoviePilot-2.3.0-ios-legacy-unsigned.ipa",
+          "id": 988861716,
+          "created_at": "2027-01-02T09:50:10Z",
+          "updated_at": "2027-01-02T09:50:23Z",
+          "digest": "sha256:a6fddfe759cfe9cf0368b7fcc332c8beccf1ccf282c1a7d57d9fae3b2225f86a",
+          "state": "uploaded"
+        },
+        {
+          "name": "MoviePilot-2.3.0-ios-unsigned.ipa",
+          "size": 35191537,
+          "url": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.3.0/MoviePilot-2.3.0-ios-unsigned.ipa",
+          "id": 988862299,
+          "created_at": "2027-01-02T09:50:20Z",
+          "updated_at": "2027-01-02T09:50:22Z",
+          "digest": "sha256:a84a0e5cac78f260c58d7365d134f9d8fb4610ecf5d55010bd5908837d2df636",
+          "state": "uploaded"
+        },
+        {
+          "name": "MoviePilot-2.3.0-tvos-unsigned.ipa",
+          "size": 14720844,
+          "url": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.3.0/MoviePilot-2.3.0-tvos-unsigned.ipa",
+          "id": 988862362,
+          "created_at": "2027-01-02T09:50:21Z",
+          "updated_at": "2027-01-02T09:50:22Z",
+          "digest": "sha256:bca321ae1d70eebe9f30bcac3f3b22cf9b7aef1908a412dc83953f427641b3d1",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v2.2.3",
       "name": "MoviePilot 2.2.3",
       "pre": false,
