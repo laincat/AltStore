@@ -1,0 +1,429 @@
+{
+  "name": "Laincat 工具箱 · 工具与其他 · 扩展",
+  "identifier": "com.acgtoolbox.source.tools",
+  "iconURL": "https://github.com/laincat.png?size=512",
+  "subtitle": "工具与其他 · 扩展",
+  "description": "收录 6 款 iOS 应用，涵盖新增实用工具、服务器管理、远程访问及其他工具；原工具源保持原条目。",
+  "tintColor": "#7C5CFF",
+  "apps": [
+    {
+      "name": "DSMgr",
+      "bundleIdentifier": "com.iky.dsmgr",
+      "developerName": "kuroyukihime0",
+      "subtitle": "群晖 NAS 管理",
+      "localizedDescription": "面向 Synology DSM 的跨平台 NAS 管理客户端，支持文件、照片、容器和服务器状态。\n\n上游项目：https://github.com/kuroyukihime0/DSMgr\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/kuroyukihime0.png?size=460",
+      "tintColor": "#4E8DF5",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.8.10",
+              "date": "2026-12-25",
+              "publishedAt": "2026-12-25T11:03:50Z",
+              "releasePublishedAt": "2026-12-25T11:03:50Z",
+              "prerelease": false,
+              "buildVersion": "60",
+              "buildNumber": "60",
+              "localizedDescription": "修复 ghcr.io 等第三方镜像更新 1050 失败与错误提示被吞问题\n- 第三方镜像源自动无缝回退至托管宿主机终端 docker pull：\n  - 针对 DSM Container Manager 原生 SYNO.Docker.Image 拒绝未登记第三方注册表（ghcr.io、lscr.io、quay.io 等返回错误码 1050）的系统限制，在 ContainerRepository 中实现自动兜底机制：检测到已安装托管「宿主机终端」时自动通过租赁机制唤醒执行原生 docker pull（兼容 Container Manager 与旧版 Docker 套件路径），实时将下载进度推送至更新弹窗，拉取完成后无缝衔接 Compose 项目（clean_stream → build_stream）与单容器重建；未安装托管终端时给出清晰引导提示；\n  - 抽离通用非交互终端执行器 TerminalCommandExecutor，完善跨分片 \\r\\n / \\r 规范化（避免常规输出出现双倍空行同时保留拉取进度行刷新）、stty -echo 消除 PTY 80 列回显污染、OccupiedByOtherClient 快速失败，以及取消/超时自动发送 Ctrl-C 并在 NonCancellable 块中可靠关闭会话与释放租赁；\n  - 强化安全与权限边界：AI 镜像工具（update_docker_image / manage_docker_image / create_container）严格遵循「允许 AI 使用宿主机终端」开关，排除本地 10 分钟轮询超时与会话过期/网络错误…",
+              "downloadURL": "https://github.com/kuroyukihime0/DSMgr/releases/download/v1.8.10/DSMgr-1.8.10.ipa",
+              "size": 16631154,
+              "minOSVersion": "15.0",
+              "releaseTag": "v1.8.10",
+              "source": "https://github.com/kuroyukihime0/DSMgr/releases/tag/v1.8.10",
+              "assetUploadedAt": "2026-12-25T11:03:34Z",
+              "assetID": "940147205",
+              "assetDigest": "sha256:916cdec0f46f2ae490e3d68a09d47c3bb6628578e1418264ae57f44537861bd0"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.8.10",
+          "date": "2026-12-25",
+          "publishedAt": "2026-12-25T11:03:50Z",
+          "releasePublishedAt": "2026-12-25T11:03:50Z",
+          "prerelease": false,
+          "buildVersion": "60",
+          "buildNumber": "60",
+          "localizedDescription": "修复 ghcr.io 等第三方镜像更新 1050 失败与错误提示被吞问题\n- 第三方镜像源自动无缝回退至托管宿主机终端 docker pull：\n  - 针对 DSM Container Manager 原生 SYNO.Docker.Image 拒绝未登记第三方注册表（ghcr.io、lscr.io、quay.io 等返回错误码 1050）的系统限制，在 ContainerRepository 中实现自动兜底机制：检测到已安装托管「宿主机终端」时自动通过租赁机制唤醒执行原生 docker pull（兼容 Container Manager 与旧版 Docker 套件路径），实时将下载进度推送至更新弹窗，拉取完成后无缝衔接 Compose 项目（clean_stream → build_stream）与单容器重建；未安装托管终端时给出清晰引导提示；\n  - 抽离通用非交互终端执行器 TerminalCommandExecutor，完善跨分片 \\r\\n / \\r 规范化（避免常规输出出现双倍空行同时保留拉取进度行刷新）、stty -echo 消除 PTY 80 列回显污染、OccupiedByOtherClient 快速失败，以及取消/超时自动发送 Ctrl-C 并在 NonCancellable 块中可靠关闭会话与释放租赁；\n  - 强化安全与权限边界：AI 镜像工具（update_docker_image / manage_docker_image / create_container）严格遵循「允许 AI 使用宿主机终端」开关，排除本地 10 分钟轮询超时与会话过期/网络错误…",
+          "downloadURL": "https://github.com/kuroyukihime0/DSMgr/releases/download/v1.8.10/DSMgr-1.8.10.ipa",
+          "size": 16631154,
+          "minOSVersion": "15.0",
+          "releaseTag": "v1.8.10",
+          "source": "https://github.com/kuroyukihime0/DSMgr/releases/tag/v1.8.10",
+          "assetUploadedAt": "2026-12-25T11:03:34Z",
+          "assetID": "940147205",
+          "assetDigest": "sha256:916cdec0f46f2ae490e3d68a09d47c3bb6628578e1418264ae57f44537861bd0"
+        }
+      ],
+      "version": "1.8.10",
+      "versionDate": "2026-12-25",
+      "versionDescription": "修复 ghcr.io 等第三方镜像更新 1050 失败与错误提示被吞问题\n- 第三方镜像源自动无缝回退至托管宿主机终端 docker pull：\n  - 针对 DSM Container Manager 原生 SYNO.Docker.Image 拒绝未登记第三方注册表（ghcr.io、lscr.io、quay.io 等返回错误码 1050）的系统限制，在 ContainerRepository 中实现自动兜底机制：检测到已安装托管「宿主机终端」时自动通过租赁机制唤醒执行原生 docker pull（兼容 Container Manager 与旧版 Docker 套件路径），实时将下载进度推送至更新弹窗，拉取完成后无缝衔接 Compose 项目（clean_stream → build_stream）与单容器重建；未安装托管终端时给出清晰引导提示；\n  - 抽离通用非交互终端执行器 TerminalCommandExecutor，完善跨分片 \\r\\n / \\r 规范化（避免常规输出出现双倍空行同时保留拉取进度行刷新）、stty -echo 消除 PTY 80 列回显污染、OccupiedByOtherClient 快速失败，以及取消/超时自动发送 Ctrl-C 并在 NonCancellable 块中可靠关闭会话与释放租赁；\n  - 强化安全与权限边界：AI 镜像工具（update_docker_image / manage_docker_image / create_container）严格遵循「允许 AI 使用宿主机终端」开关，排除本地 10 分钟轮询超时与会话过期/网络错误…",
+      "downloadURL": "https://github.com/kuroyukihime0/DSMgr/releases/download/v1.8.10/DSMgr-1.8.10.ipa",
+      "size": 16631154,
+      "minOSVersion": "15.0",
+      "sourceGroup": "tools",
+      "installNotes": "官方未签名 IPA；仅连接自己有权管理的 NAS，妥善保护管理员凭据。",
+      "installNotesSource": "https://github.com/kuroyukihime0/DSMgr/releases/tag/v1.8.10"
+    },
+    {
+      "name": "Getipa",
+      "bundleIdentifier": "com.sngx.getipa",
+      "developerName": "sngxpro3",
+      "subtitle": "IPA 发行浏览",
+      "localizedDescription": "从 GitHub Release 浏览并下载 IPA、跟踪更新。\n\n上游项目：https://github.com/sngxpro3/Getipa\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/sngxpro3.png?size=460",
+      "tintColor": "#CFA94A",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.5.9",
+              "date": "2026-12-24",
+              "publishedAt": "2026-12-24T14:54:29Z",
+              "releasePublishedAt": "2026-12-24T14:54:28Z",
+              "prerelease": false,
+              "buildVersion": "41",
+              "buildNumber": "41",
+              "localizedDescription": "Getipa v1.5.9 未签名 IPA。\n\n本 .ipa 为未签名包：请在 iPhone 上用 LCSign 以你自己的开发者证书（.p12 + .mobileprovision）签名后安装，并在「设置 > 通用 > VPN 与设备管理」中信任开发者 App。\n\n开发者：公众号少年歌行pro",
+              "downloadURL": "https://github.com/sngxpro3/Getipa/releases/download/v1.5.9/Getipa-unsigned.ipa",
+              "size": 3355627,
+              "minOSVersion": "16.0",
+              "releaseTag": "v1.5.9",
+              "source": "https://github.com/sngxpro3/Getipa/releases/tag/v1.5.9",
+              "assetUploadedAt": "2026-12-24T14:54:29Z",
+              "assetID": "935093812",
+              "assetDigest": "sha256:5a4323599b7a3e6870bb86450da0ddac0ae04e53e7029b89b18eb327a1a44153"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.5.9",
+          "date": "2026-12-24",
+          "publishedAt": "2026-12-24T14:54:29Z",
+          "releasePublishedAt": "2026-12-24T14:54:28Z",
+          "prerelease": false,
+          "buildVersion": "41",
+          "buildNumber": "41",
+          "localizedDescription": "Getipa v1.5.9 未签名 IPA。\n\n本 .ipa 为未签名包：请在 iPhone 上用 LCSign 以你自己的开发者证书（.p12 + .mobileprovision）签名后安装，并在「设置 > 通用 > VPN 与设备管理」中信任开发者 App。\n\n开发者：公众号少年歌行pro",
+          "downloadURL": "https://github.com/sngxpro3/Getipa/releases/download/v1.5.9/Getipa-unsigned.ipa",
+          "size": 3355627,
+          "minOSVersion": "16.0",
+          "releaseTag": "v1.5.9",
+          "source": "https://github.com/sngxpro3/Getipa/releases/tag/v1.5.9",
+          "assetUploadedAt": "2026-12-24T14:54:29Z",
+          "assetID": "935093812",
+          "assetDigest": "sha256:5a4323599b7a3e6870bb86450da0ddac0ae04e53e7029b89b18eb327a1a44153"
+        }
+      ],
+      "version": "1.5.9",
+      "versionDate": "2026-12-24",
+      "versionDescription": "Getipa v1.5.9 未签名 IPA。\n\n本 .ipa 为未签名包：请在 iPhone 上用 LCSign 以你自己的开发者证书（.p12 + .mobileprovision）签名后安装，并在「设置 > 通用 > VPN 与设备管理」中信任开发者 App。\n\n开发者：公众号少年歌行pro",
+      "downloadURL": "https://github.com/sngxpro3/Getipa/releases/download/v1.5.9/Getipa-unsigned.ipa",
+      "size": 3355627,
+      "minOSVersion": "16.0",
+      "sourceGroup": "tools",
+      "installNotes": "上游提供未签名 IPA；第三方下载与签名工具的来源及权限需自行核对。",
+      "installNotesSource": "https://github.com/sngxpro3/Getipa/releases/tag/v1.5.9"
+    },
+    {
+      "name": "Open Screen Sharing",
+      "bundleIdentifier": "io.nekohasekai.screensharing",
+      "developerName": "nekohasekai",
+      "subtitle": "远程桌面客户端",
+      "localizedDescription": "跨平台远程桌面及屏幕共享客户端。\n\n上游项目：https://github.com/nekohasekai/open-screen-sharing\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/nekohasekai.png?size=460",
+      "tintColor": "#B655CE",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.1.1",
+              "date": "2026-12-26",
+              "publishedAt": "2026-12-26T03:46:00Z",
+              "releasePublishedAt": "2026-12-26T03:46:00Z",
+              "prerelease": false,
+              "buildVersion": "109",
+              "buildNumber": "109",
+              "localizedDescription": "* Make laptop mode optional\n* Fixes and improvements",
+              "downloadURL": "https://github.com/nekohasekai/open-screen-sharing/releases/download/v1.1.1/OpenScreenSharing.ipa",
+              "size": 12191235,
+              "minOSVersion": "15.0",
+              "releaseTag": "v1.1.1",
+              "source": "https://github.com/nekohasekai/open-screen-sharing/releases/tag/v1.1.1",
+              "assetUploadedAt": "2026-12-26T03:45:17Z",
+              "assetID": "944280665",
+              "assetDigest": "sha256:82bf7337a15848d3def309439c9818f0b84f67bea45f56fefa18155dc6fc4a10"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.1.1",
+          "date": "2026-12-26",
+          "publishedAt": "2026-12-26T03:46:00Z",
+          "releasePublishedAt": "2026-12-26T03:46:00Z",
+          "prerelease": false,
+          "buildVersion": "109",
+          "buildNumber": "109",
+          "localizedDescription": "* Make laptop mode optional\n* Fixes and improvements",
+          "downloadURL": "https://github.com/nekohasekai/open-screen-sharing/releases/download/v1.1.1/OpenScreenSharing.ipa",
+          "size": 12191235,
+          "minOSVersion": "15.0",
+          "releaseTag": "v1.1.1",
+          "source": "https://github.com/nekohasekai/open-screen-sharing/releases/tag/v1.1.1",
+          "assetUploadedAt": "2026-12-26T03:45:17Z",
+          "assetID": "944280665",
+          "assetDigest": "sha256:82bf7337a15848d3def309439c9818f0b84f67bea45f56fefa18155dc6fc4a10"
+        }
+      ],
+      "version": "1.1.1",
+      "versionDate": "2026-12-26",
+      "versionDescription": "* Make laptop mode optional\n* Fixes and improvements",
+      "downloadURL": "https://github.com/nekohasekai/open-screen-sharing/releases/download/v1.1.1/OpenScreenSharing.ipa",
+      "size": 12191235,
+      "minOSVersion": "15.0",
+      "sourceGroup": "tools",
+      "installNotes": "仅编号发行版，不混用独立 nightly 轨道；连接自己有权访问的设备。",
+      "installNotesSource": "https://github.com/nekohasekai/open-screen-sharing/releases/tag/v1.1.1"
+    },
+    {
+      "name": "ServerBox",
+      "bundleIdentifier": "com.lollipopkit.toolbox",
+      "developerName": "lollipopkit",
+      "subtitle": "服务器运维工具",
+      "localizedDescription": "跨平台服务器监控、SSH/Mosh、SFTP、容器管理客户端。\n\n上游项目：https://github.com/lollipopkit/ServerBox\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/lollipopkit.png?size=460",
+      "tintColor": "#F26D9C",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.0.2304",
+              "date": "2026-12-28",
+              "publishedAt": "2026-12-28T16:38:43Z",
+              "releasePublishedAt": "2026-12-28T16:38:43Z",
+              "prerelease": false,
+              "buildVersion": "2304",
+              "buildNumber": "2304",
+              "localizedDescription": "Added\n\n- Paste clipboard images into remote terminals: pasting an image from the clipboard uploads it to the remote server and inserts its path into the terminal, with upload progress feedback when the connection is slow.\n- Route setup guidance: the server editor now includes guided flows for setting up HTTP/SOCKS proxies, SSH jump hosts, Tailscale, and multi-route connections.\n- Add this iOS device as a Monitor push channel: add the current iOS device directly as an APNs push target in Monitor alert settings.\n- Double-tap modifier lock and scrollback setting: double-tap Ctrl, Alt, or Shift on the terminal key bar to lock them; configure terminal scrollback length in settings.\n- Custom heade…",
+              "downloadURL": "https://github.com/lollipopkit/ServerBox/releases/download/v1.0.2304/ServerBox_v1.0.2304_NoSign.ipa",
+              "size": 76177467,
+              "minOSVersion": "15.0",
+              "releaseTag": "v1.0.2304",
+              "source": "https://github.com/lollipopkit/ServerBox/releases/tag/v1.0.2304",
+              "assetUploadedAt": "2026-12-28T16:38:23Z",
+              "assetID": "959621785",
+              "assetDigest": "sha256:1dc4493a7b2d939e9dc2c4cf98a3c643bc9cb5d211635be6c8dac25b607f31b2"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0.2304",
+          "date": "2026-12-28",
+          "publishedAt": "2026-12-28T16:38:43Z",
+          "releasePublishedAt": "2026-12-28T16:38:43Z",
+          "prerelease": false,
+          "buildVersion": "2304",
+          "buildNumber": "2304",
+          "localizedDescription": "Added\n\n- Paste clipboard images into remote terminals: pasting an image from the clipboard uploads it to the remote server and inserts its path into the terminal, with upload progress feedback when the connection is slow.\n- Route setup guidance: the server editor now includes guided flows for setting up HTTP/SOCKS proxies, SSH jump hosts, Tailscale, and multi-route connections.\n- Add this iOS device as a Monitor push channel: add the current iOS device directly as an APNs push target in Monitor alert settings.\n- Double-tap modifier lock and scrollback setting: double-tap Ctrl, Alt, or Shift on the terminal key bar to lock them; configure terminal scrollback length in settings.\n- Custom heade…",
+          "downloadURL": "https://github.com/lollipopkit/ServerBox/releases/download/v1.0.2304/ServerBox_v1.0.2304_NoSign.ipa",
+          "size": 76177467,
+          "minOSVersion": "15.0",
+          "releaseTag": "v1.0.2304",
+          "source": "https://github.com/lollipopkit/ServerBox/releases/tag/v1.0.2304",
+          "assetUploadedAt": "2026-12-28T16:38:23Z",
+          "assetID": "959621785",
+          "assetDigest": "sha256:1dc4493a7b2d939e9dc2c4cf98a3c643bc9cb5d211635be6c8dac25b607f31b2"
+        }
+      ],
+      "version": "1.0.2304",
+      "versionDate": "2026-12-28",
+      "versionDescription": "Added\n\n- Paste clipboard images into remote terminals: pasting an image from the clipboard uploads it to the remote server and inserts its path into the terminal, with upload progress feedback when the connection is slow.\n- Route setup guidance: the server editor now includes guided flows for setting up HTTP/SOCKS proxies, SSH jump hosts, Tailscale, and multi-route connections.\n- Add this iOS device as a Monitor push channel: add the current iOS device directly as an APNs push target in Monitor alert settings.\n- Double-tap modifier lock and scrollback setting: double-tap Ctrl, Alt, or Shift on the terminal key bar to lock them; configure terminal scrollback length in settings.\n- Custom heade…",
+      "downloadURL": "https://github.com/lollipopkit/ServerBox/releases/download/v1.0.2304/ServerBox_v1.0.2304_NoSign.ipa",
+      "size": 76177467,
+      "minOSVersion": "15.0",
+      "sourceGroup": "tools",
+      "installNotes": "仅官方 NoSign 包；远程操作须有授权，保护 SSH 密钥及服务器凭据。",
+      "installNotesSource": "https://github.com/lollipopkit/ServerBox/releases/tag/v1.0.2304"
+    },
+    {
+      "name": "Stats",
+      "bundleIdentifier": "com.ishtiaqsyed.StatsForIOS",
+      "developerName": "ishtiaq156",
+      "subtitle": "Mac 系统监控",
+      "localizedDescription": "通过本地配对查看 Mac CPU、内存与活动。\n\n上游项目：https://github.com/ishtiaq156/stats\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/ishtiaq156.png?size=460",
+      "tintColor": "#36D9AD",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.3.18",
+              "date": "2026-11-18",
+              "publishedAt": "2026-11-18T02:58:26Z",
+              "releasePublishedAt": "2026-11-18T02:58:26Z",
+              "prerelease": false,
+              "buildVersion": "21",
+              "buildNumber": "21",
+              "localizedDescription": "Stats for iPhone 0.3.18 adds interactive one-minute CPU and memory charts to the dashboard.\nWhat's changed\n\n- Drag across either mini chart to see the sample's time and percentage. Light haptics follow the in-app setting.\n- The CPU chart adjusts its percentage scale to make small changes easier to see. The memory chart shows usage, with memory pressure shown separately.\n- The Mac card keeps the last update time and opens About This Mac when tapped. The dashboard refreshes automatically.\nDownload\n\nStats for iPhone 0.3.18 (build 21) requires iOS 17 or later. The arm64 IPA is unsigned for AltStore, SideStore, and LiveContainer.\n\nSHA-256 6d9931bd5cb7240a4d2a4ff995909e8e6f950fa38e3c3ceae45b483c3e…",
+              "downloadURL": "https://github.com/ishtiaq156/stats/releases/download/v0.3.27/Stats-v0.3.18-iOS.ipa",
+              "size": 2881745,
+              "minOSVersion": "17.0",
+              "releaseTag": "v0.3.27",
+              "source": "https://github.com/ishtiaq156/stats/releases/tag/v0.3.27",
+              "assetUploadedAt": "2026-11-18T02:58:09Z",
+              "assetID": "761631589",
+              "assetDigest": "sha256:6d9931bd5cb7240a4d2a4ff995909e8e6f950fa38e3c3ceae45b483c3eff0b96"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.3.18",
+          "date": "2026-11-18",
+          "publishedAt": "2026-11-18T02:58:26Z",
+          "releasePublishedAt": "2026-11-18T02:58:26Z",
+          "prerelease": false,
+          "buildVersion": "21",
+          "buildNumber": "21",
+          "localizedDescription": "Stats for iPhone 0.3.18 adds interactive one-minute CPU and memory charts to the dashboard.\nWhat's changed\n\n- Drag across either mini chart to see the sample's time and percentage. Light haptics follow the in-app setting.\n- The CPU chart adjusts its percentage scale to make small changes easier to see. The memory chart shows usage, with memory pressure shown separately.\n- The Mac card keeps the last update time and opens About This Mac when tapped. The dashboard refreshes automatically.\nDownload\n\nStats for iPhone 0.3.18 (build 21) requires iOS 17 or later. The arm64 IPA is unsigned for AltStore, SideStore, and LiveContainer.\n\nSHA-256 6d9931bd5cb7240a4d2a4ff995909e8e6f950fa38e3c3ceae45b483c3e…",
+          "downloadURL": "https://github.com/ishtiaq156/stats/releases/download/v0.3.27/Stats-v0.3.18-iOS.ipa",
+          "size": 2881745,
+          "minOSVersion": "17.0",
+          "releaseTag": "v0.3.27",
+          "source": "https://github.com/ishtiaq156/stats/releases/tag/v0.3.27",
+          "assetUploadedAt": "2026-11-18T02:58:09Z",
+          "assetID": "761631589",
+          "assetDigest": "sha256:6d9931bd5cb7240a4d2a4ff995909e8e6f950fa38e3c3ceae45b483c3eff0b96"
+        }
+      ],
+      "version": "0.3.18",
+      "versionDate": "2026-11-18",
+      "versionDescription": "Stats for iPhone 0.3.18 adds interactive one-minute CPU and memory charts to the dashboard.\nWhat's changed\n\n- Drag across either mini chart to see the sample's time and percentage. Light haptics follow the in-app setting.\n- The CPU chart adjusts its percentage scale to make small changes easier to see. The memory chart shows usage, with memory pressure shown separately.\n- The Mac card keeps the last update time and opens About This Mac when tapped. The dashboard refreshes automatically.\nDownload\n\nStats for iPhone 0.3.18 (build 21) requires iOS 17 or later. The arm64 IPA is unsigned for AltStore, SideStore, and LiveContainer.\n\nSHA-256 6d9931bd5cb7240a4d2a4ff995909e8e6f950fa38e3c3ceae45b483c3e…",
+      "downloadURL": "https://github.com/ishtiaq156/stats/releases/download/v0.3.27/Stats-v0.3.18-iOS.ipa",
+      "size": 2881745,
+      "minOSVersion": "17.0",
+      "sourceGroup": "tools",
+      "installNotes": "需安装配套 Mac 客户端；上游称 iPhone 预览版，iPad 原生支持未完成，配对协议未独立安全审计。仓库发行标签与移动端实际版本独立。",
+      "installNotesSource": "https://github.com/ishtiaq156/stats/releases/tag/v0.3.27"
+    },
+    {
+      "name": "知新 ZFeed",
+      "bundleIdentifier": "com.mcxen.ZFeed",
+      "developerName": "mcxen",
+      "subtitle": "RSS 阅读器",
+      "localizedDescription": "支持本地 RSS、Atom、JSON Feed、Feedly 及 Inoreader 的阅读器。\n\n上游项目：https://github.com/mcxen/ZFeed\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/mcxen.png?size=460",
+      "tintColor": "#42D142",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.0.5",
+              "date": "2026-12-16",
+              "publishedAt": "2026-12-16T04:31:00Z",
+              "releasePublishedAt": "2026-12-16T04:31:00Z",
+              "prerelease": false,
+              "buildVersion": "1",
+              "buildNumber": "1",
+              "localizedDescription": "知新 (ZFeed) · Android：大多数设备请下载 arm64-v8a 主包；其余 compat APK 仅供对应架构。iOS 为未签名 IPA，SideStore / AltStore 订阅源：https://github.com/mcxen/ZFeed/releases/latest/download/altstore-source.json 。校验见 SHA256SUMS.txt。\r\n\r\n\r\n\r\n\r\n\r\nFull Changelog: https://github.com/mcxen/ZFeed/compare/v0.0.4...v0.0.5",
+              "downloadURL": "https://github.com/mcxen/ZFeed/releases/download/v0.0.5/zfeed-v0.0.5-unsigned.ipa",
+              "size": 16383437,
+              "minOSVersion": "16.4",
+              "releaseTag": "v0.0.5",
+              "source": "https://github.com/mcxen/ZFeed/releases/tag/v0.0.5",
+              "assetUploadedAt": "2026-12-16T04:23:08Z",
+              "assetID": "888626871",
+              "assetDigest": "sha256:0d87db503f9a18fafe231c27bcbf2cd7a1f132796a3d9f803165ed32fa235743"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.0.5",
+          "date": "2026-12-16",
+          "publishedAt": "2026-12-16T04:31:00Z",
+          "releasePublishedAt": "2026-12-16T04:31:00Z",
+          "prerelease": false,
+          "buildVersion": "1",
+          "buildNumber": "1",
+          "localizedDescription": "知新 (ZFeed) · Android：大多数设备请下载 arm64-v8a 主包；其余 compat APK 仅供对应架构。iOS 为未签名 IPA，SideStore / AltStore 订阅源：https://github.com/mcxen/ZFeed/releases/latest/download/altstore-source.json 。校验见 SHA256SUMS.txt。\r\n\r\n\r\n\r\n\r\n\r\nFull Changelog: https://github.com/mcxen/ZFeed/compare/v0.0.4...v0.0.5",
+          "downloadURL": "https://github.com/mcxen/ZFeed/releases/download/v0.0.5/zfeed-v0.0.5-unsigned.ipa",
+          "size": 16383437,
+          "minOSVersion": "16.4",
+          "releaseTag": "v0.0.5",
+          "source": "https://github.com/mcxen/ZFeed/releases/tag/v0.0.5",
+          "assetUploadedAt": "2026-12-16T04:23:08Z",
+          "assetID": "888626871",
+          "assetDigest": "sha256:0d87db503f9a18fafe231c27bcbf2cd7a1f132796a3d9f803165ed32fa235743"
+        }
+      ],
+      "version": "0.0.5",
+      "versionDate": "2026-12-16",
+      "versionDescription": "知新 (ZFeed) · Android：大多数设备请下载 arm64-v8a 主包；其余 compat APK 仅供对应架构。iOS 为未签名 IPA，SideStore / AltStore 订阅源：https://github.com/mcxen/ZFeed/releases/latest/download/altstore-source.json 。校验见 SHA256SUMS.txt。\r\n\r\n\r\n\r\n\r\n\r\nFull Changelog: https://github.com/mcxen/ZFeed/compare/v0.0.4...v0.0.5",
+      "downloadURL": "https://github.com/mcxen/ZFeed/releases/download/v0.0.5/zfeed-v0.0.5-unsigned.ipa",
+      "size": 16383437,
+      "minOSVersion": "16.4",
+      "sourceGroup": "tools",
+      "installNotes": "支持本地无需登录；如使用第三方同步服务，应妥善保护账户凭据。",
+      "installNotesSource": "https://github.com/mcxen/ZFeed/releases/tag/v0.0.5"
+    }
+  ],
+  "featuredApps": [],
+  "news": [
+    {
+      "title": "源已建立",
+      "identifier": "source-created-tools",
+      "caption": "工具与其他 · 扩展源收录 6 款 iOS 应用。",
+      "date": "2027-01-02",
+      "tintColor": "#7C5CFF",
+      "notify": false
+    }
+  ]
+}

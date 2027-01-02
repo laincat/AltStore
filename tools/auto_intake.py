@@ -42,7 +42,7 @@ from pathlib import Path
 
 from build_source import repo_of
 from render_docs import history_stamp
-from split_sources import GROUPS, SOURCE_FILES, source_group
+from split_sources import BROWSE_LIMIT, GROUPS, SOURCE_FILES, source_group
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -409,6 +409,15 @@ def published_app(root: Path, repo: str, bundle: str, *aliases: str):
             if legacy_match[0] is None:
                 legacy_match = (app, filename)
     return legacy_match
+
+
+def route_new_tool(req: Request, root: Path = ROOT) -> None:
+    # Preserve the configured source of all existing apps. Only new other
+    # requests spill to the additive tools feed when the original is full.
+    if req.source_group == "other":
+        count = sum(source_group(app) == "other" for app in read_apps(root / "apps.json"))
+        if count >= BROWSE_LIMIT:
+            req.source_group = "tools"
 
 
 def requested_source(req: Request) -> str:
@@ -1007,6 +1016,7 @@ def run(issue_number, body, *, root=ROOT, dry_run=False, do_push=False, api=None
             return 0
 
     if dry_run:
+        route_new_tool(req, root)
         block = render_entry(req, issue=issue_number, root=root)
         print("\n--- 生成的条目（tools/apps_upstream.py）---")
         print(FENCE + "python")
@@ -1042,6 +1052,7 @@ def run(issue_number, body, *, root=ROOT, dry_run=False, do_push=False, api=None
         if conflicts:
             fail("产物路径有现有改动，已保留", conflicts)
             return None
+        route_new_tool(req, root)
         _, changes = plan_and_apply(req, root, issue_number, dry_run=False)
         print("已写入：%s" % "、".join(changes or ["（无文件变化，可能条目已存在）"]))
         doc_outputs = []

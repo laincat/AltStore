@@ -43,6 +43,19 @@ def quiet(func, *args, **kwargs):
 
 
 class ParseTests(unittest.TestCase):
+    def test_new_tool_spills_without_moving_old_apps(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for count, group in [(49, "other"), (50, "tools")]:
+                apps = [{"name": f"Existing {i}", "bundleIdentifier": f"com.example.old{i}",
+                         "category": "utilities", "sourceGroup": "other"} for i in range(count)]
+                (root / "apps.json").write_text(json.dumps({"apps": apps}))
+                request = intake.build_request(intake.parse_fields(MINIMAL), MINIMAL)
+                intake.route_new_tool(request, root)
+                self.assertEqual(request.source_group, group)
+                self.assertEqual(intake.requested_source(request), f"apps-{group}.json")
+                self.assertEqual(intake.read_apps(root / "apps.json"), apps)
+
     def test_issue7_fields(self):
         fields = intake.parse_fields(ISSUE7)
         self.assertEqual(fields["name"], "PixAP")

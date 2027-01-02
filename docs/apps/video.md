@@ -2,11 +2,11 @@
 
 [应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
 
-电影、剧集、短视频与视频播放器，共 28 项。
+电影、剧集、短视频与视频播放器，共 31 项。
 
 ## 应用
 
-[AerioTV](#app-app.molinete.aerio) · [AvPlay](#app-com.javdb.avplay2) · [Awe](#app-com.huami.awe) · [BiliFast](#app-com.kaichuan.bilifast) · [cilicili](#app-com.rayc.cilicili) · [CupO-X](#app-com.cupo.x) · [Fladder](#app-nl.jknaapen.fladder) · [HGhubX](#app-com.hghubx.app) · [INSAV](#app-com.ios151.insav) · [i短剧](#app-com.local.stv) · [MarcoMovie](#app-com.pilipala.marcomovie) · [Mirarr](#app-com.example.mirarr) · [MoviePilot](#app-com.moviepilot.app) · [MoviePilotLite](#app-com.altman.moviepilot) · [MyDouyin](#app-dev.margbug.mydouyin.ios) · [Nuvio](#app-com.nuvio.media) · [Opaline](#app-com.verback.ytlite) · [PiliPlus](#app-com.example.piliplus) · [ReelFlow](#app-com.reelflow.app) · [SceneBox](#app-app.scenebox.scenebox) · [TwitchAdBlock](#app-tv.twitch) · [Vesper](#app-app.vesper) · [Yattee](#app-stream.yattee.app) · [YouProEXTRA](#app-com.google.ios.youtube) · [哔帆 BiliSail](#app-dev.bilisail.bilisail) · [小果影视](#app-com.yingshib.xg) · [抖多](#app-me.rrmm.douduo) · [果多](#app-me.rrmm.hongguo)
+[AerioTV](#app-app.molinete.aerio) · [AvPlay](#app-com.javdb.avplay2) · [Awe](#app-com.huami.awe) · [BiliFast](#app-com.kaichuan.bilifast) · [cilicili](#app-com.rayc.cilicili) · [CupO-X](#app-com.cupo.x) · [Fladder](#app-nl.jknaapen.fladder) · [HGhubX](#app-com.hghubx.app) · [INSAV](#app-com.ios151.insav) · [i短剧](#app-com.local.stv) · [Jellume](#app-app.altriayu.jellume) · [MarcoMovie](#app-com.pilipala.marcomovie) · [Mirarr](#app-com.example.mirarr) · [MoviePilot](#app-com.moviepilot.app) · [MoviePilotLite](#app-com.altman.moviepilot) · [MyDouyin](#app-dev.margbug.mydouyin.ios) · [Nuvio](#app-com.nuvio.media) · [Opaline](#app-com.verback.ytlite) · [PiliPlus](#app-com.example.piliplus) · [ReelFlow](#app-com.reelflow.app) · [SceneBox](#app-app.scenebox.scenebox) · [Swiftlili](#app-life.vae.swiftlili) · [TwitchAdBlock](#app-tv.twitch) · [Vesper](#app-app.vesper) · [Yattee](#app-stream.yattee.app) · [YouProEXTRA](#app-com.google.ios.youtube) · [哔帆 BiliSail](#app-dev.bilisail.bilisail) · [小果影视](#app-com.yingshib.xg) · [抖多](#app-me.rrmm.douduo) · [果多](#app-me.rrmm.hongguo) · [轻哩 LiLite](#app-com.liuliuya.pilinative)
 
 <a name="app-app.molinete.aerio"></a>
 ### AerioTV
@@ -99,6 +99,15 @@
 `com.local.STV` · [my-name-is-alan/iDuanJu](https://github.com/my-name-is-alan/iDuanJu)
 
 - 默认 `1.0.39`（构建 `40`） · iOS 16.0+ · [发行记录](https://github.com/my-name-is-alan/iDuanJu/releases/tag/v1.0.39-release)
+
+[回到本分类](#应用)
+
+<a name="app-app.altriayu.jellume"></a>
+### Jellume
+
+`app.altriayu.jellume` · [eater-altria/Jellume](https://github.com/eater-altria/Jellume)
+
+- 默认 `1.38.0`（构建 `179`） · iOS 15.0+ · [发行记录](https://github.com/eater-altria/Jellume/releases/tag/direct-v1.38.0+179-g1f70840be093)
 
 [回到本分类](#应用)
 
@@ -196,6 +205,15 @@
 
 [回到本分类](#应用)
 
+<a name="app-life.vae.swiftlili"></a>
+### Swiftlili
+
+`life.vae.Swiftlili` · [un1dea/Swiftlili](https://github.com/un1dea/Swiftlili)
+
+- 默认 `2.3.0`（构建 `230`） · iOS 16.0+ · [发行记录](https://github.com/un1dea/Swiftlili/releases/tag/v2.3.0)
+
+[回到本分类](#应用)
+
 <a name="app-tv.twitch"></a>
 ### TwitchAdBlock
 
@@ -271,5 +289,14 @@
 `me.rrmm.hongguo` · [81199000/GuoDuo](https://github.com/81199000/GuoDuo)
 
 - 默认 `2.4`（构建 `62`） · iOS 18.4+ · [发行记录](https://github.com/81199000/GuoDuo/releases/tag/v2.4)
+
+[回到本分类](#应用)
+
+<a name="app-com.liuliuya.pilinative"></a>
+### 轻哩 LiLite
+
+`com.liuliuya.PiliNative` · [liuliuya2333/LiLite](https://github.com/liuliuya2333/LiLite)
+
+- 默认 `1.0.80`（构建 `105`） · iOS 17.0+ · [发行记录](https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.80)
 
 [回到本分类](#应用)

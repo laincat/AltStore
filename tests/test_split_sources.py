@@ -52,6 +52,19 @@ class SplitSourcesTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "51.*50"):
                     split_sources(dict(source, apps=apps))
 
+    def test_tool_extension_keeps_legacy_source_and_all_memberships(self):
+        legacy = [{"name": f"Old {i}", "category": "utilities",
+                   "bundleIdentifier": f"com.example.old{i}"} for i in range(50)]
+        extra = [{"name": "New", "category": "utilities", "sourceGroup": "tools",
+                  "bundleIdentifier": "com.example.new"}]
+        source = {"name": "Test", "identifier": "com.example.source", "apps": legacy + extra}
+        parts = split_sources(source)
+        self.assertEqual(parts["apps-other.json"]["identifier"], "com.example.source.other")
+        self.assertEqual(parts["apps-other.json"]["apps"], legacy)
+        self.assertEqual(parts["apps-tools.json"]["identifier"], "com.example.source.tools")
+        self.assertEqual(parts["apps-tools.json"]["apps"], extra)
+        self.assertCountEqual([app for part in parts.values() for app in part["apps"]], source["apps"])
+
     def test_total_larger_than_a_browse_source_is_kept_exactly(self):
         app_list = [{"name": f"{group} {i}", "sourceGroup": group, "category": "utilities",
                      "bundleIdentifier": f"com.example.{group}{i}"}

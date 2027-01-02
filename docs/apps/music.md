@@ -2,11 +2,20 @@
 
 [应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
 
-音乐播放器、客户端与曲库工具，共 12 项。
+音乐播放器、客户端与曲库工具，共 13 项。
 
 ## 应用
 
-[Beans Music](#app-com.beans.app) · [BitChord](#app-com.music.bitchord) · [KMusic](#app-com.macxk.kmusic) · [Kumone](#app-sb.moe.kumone-ios) · [Luma Music](#app-com.kyumin.music.luma) · [MD3Music](#app-com.md3music.md3music) · [MeloX](#app-moye.melox) · [Mornye](#app-com.zarz.mornye) · [MusicDL](#app-com.guohuiyuan.musicdl) · [Musly](#app-com.dddevid.musly) · [Spotube 5 (Legacy)](#app-oss.krtirtho.spotube.stable) · [Spotube 6](#app-org.spotube.spotube.spotube)
+[Antunes](#app-com.antunes.app) · [Beans Music](#app-com.beans.app) · [BitChord](#app-com.music.bitchord) · [KMusic](#app-com.macxk.kmusic) · [Kumone](#app-sb.moe.kumone-ios) · [Luma Music](#app-com.kyumin.music.luma) · [MD3Music](#app-com.md3music.md3music) · [MeloX](#app-moye.melox) · [Mornye](#app-com.zarz.mornye) · [MusicDL](#app-com.guohuiyuan.musicdl) · [Musly](#app-com.dddevid.musly) · [Spotube 5 (Legacy)](#app-oss.krtirtho.spotube.stable) · [Spotube 6](#app-org.spotube.spotube.spotube)
+
+<a name="app-com.antunes.app"></a>
+### Antunes
+
+`com.antunes.app` · [Anyu1014/Antunes](https://github.com/Anyu1014/Antunes)
+
+- 默认 `5.9`（构建 `76`） · iOS 16.0+ · [发行记录](https://github.com/Anyu1014/Antunes/releases/tag/5.9)
+
+[回到本分类](#应用)
 
 <a name="app-com.beans.app"></a>
 ### Beans Music

@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source.social",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "社交与通讯",
-  "description": "收录 12 款 iOS 应用，涵盖社交平台、论坛与即时通讯客户端。",
+  "description": "收录 13 款 iOS 应用，涵盖社交平台、论坛与即时通讯客户端。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -379,6 +379,74 @@
       "sourceGroup": "social",
       "installNotes": "上游 IPA 需自行签名；登录及小组件功能未做真机验证。",
       "installNotesSource": "https://github.com/weiran/Hackers/releases/tag/v5.7.0%2B183"
+    },
+    {
+      "name": "Jerkgram",
+      "bundleIdentifier": "com.jerkgram.ios",
+      "developerName": "jerkgram",
+      "subtitle": "独立 Telegram 客户端",
+      "localizedDescription": "独立 iOS Telegram 客户端，支持消息浏览和界面自定义。\n\n上游项目：https://github.com/jerkgram/Jerkgram-iOS\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/jerkgram.png?size=460",
+      "tintColor": "#36D9AD",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "13.5",
+              "date": "2026-12-31",
+              "publishedAt": "2026-12-31T13:24:27Z",
+              "releasePublishedAt": "2026-12-31T13:24:27Z",
+              "prerelease": false,
+              "buildVersion": "248",
+              "buildNumber": "248",
+              "localizedDescription": "Stable · Build 248 · Telegram 13.5 · iOS 15+\n\nDownload IPA · Скачать IPA · Install · Установка\nWhat’s new since 2.0.0\n\n- Startup after updating · Fixed a launch issue when installing over Build 243. Jerkgram checks the existing account storage before opening it and keeps the app passcode check in place.\n- Settings backgrounds · Video avatars can keep playing behind nested settings pages. Returning to the main page reuses the same player when available. Leaving settings releases it. Low Power Mode and Reduce Motion still use a still image.\n- Shared settings · Turn on “Shared settings for all accounts” at the bottom of Jerkgram settings to share supported preferences, including tabs, appearanc…",
+              "downloadURL": "https://github.com/jerkgram/Jerkgram-iOS/releases/download/v2.0.1/Jerkgram-2.0.1.ipa",
+              "size": 104804278,
+              "minOSVersion": "15.0",
+              "releaseTag": "v2.0.1",
+              "source": "https://github.com/jerkgram/Jerkgram-iOS/releases/tag/v2.0.1",
+              "assetUploadedAt": "2026-12-31T13:23:33Z",
+              "assetID": "978192637",
+              "assetDigest": "sha256:96a42d30b67e6b84cb4786277571f964d4336f56d41a5b74286350a761986757"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "13.5",
+          "date": "2026-12-31",
+          "publishedAt": "2026-12-31T13:24:27Z",
+          "releasePublishedAt": "2026-12-31T13:24:27Z",
+          "prerelease": false,
+          "buildVersion": "248",
+          "buildNumber": "248",
+          "localizedDescription": "Stable · Build 248 · Telegram 13.5 · iOS 15+\n\nDownload IPA · Скачать IPA · Install · Установка\nWhat’s new since 2.0.0\n\n- Startup after updating · Fixed a launch issue when installing over Build 243. Jerkgram checks the existing account storage before opening it and keeps the app passcode check in place.\n- Settings backgrounds · Video avatars can keep playing behind nested settings pages. Returning to the main page reuses the same player when available. Leaving settings releases it. Low Power Mode and Reduce Motion still use a still image.\n- Shared settings · Turn on “Shared settings for all accounts” at the bottom of Jerkgram settings to share supported preferences, including tabs, appearanc…",
+          "downloadURL": "https://github.com/jerkgram/Jerkgram-iOS/releases/download/v2.0.1/Jerkgram-2.0.1.ipa",
+          "size": 104804278,
+          "minOSVersion": "15.0",
+          "releaseTag": "v2.0.1",
+          "source": "https://github.com/jerkgram/Jerkgram-iOS/releases/tag/v2.0.1",
+          "assetUploadedAt": "2026-12-31T13:23:33Z",
+          "assetID": "978192637",
+          "assetDigest": "sha256:96a42d30b67e6b84cb4786277571f964d4336f56d41a5b74286350a761986757"
+        }
+      ],
+      "version": "13.5",
+      "versionDate": "2026-12-31",
+      "versionDescription": "Stable · Build 248 · Telegram 13.5 · iOS 15+\n\nDownload IPA · Скачать IPA · Install · Установка\nWhat’s new since 2.0.0\n\n- Startup after updating · Fixed a launch issue when installing over Build 243. Jerkgram checks the existing account storage before opening it and keeps the app passcode check in place.\n- Settings backgrounds · Video avatars can keep playing behind nested settings pages. Returning to the main page reuses the same player when available. Leaving settings releases it. Low Power Mode and Reduce Motion still use a still image.\n- Shared settings · Turn on “Shared settings for all accounts” at the bottom of Jerkgram settings to share supported preferences, including tabs, appearanc…",
+      "downloadURL": "https://github.com/jerkgram/Jerkgram-iOS/releases/download/v2.0.1/Jerkgram-2.0.1.ipa",
+      "size": 104804278,
+      "minOSVersion": "15.0",
+      "sourceGroup": "social",
+      "installNotes": "当前发布 2.0.1 实际包内 Telegram 版本 13.5/build 248；上游明确不含推送通知，需自行签名，注意第三方账号及隐私。",
+      "installNotesSource": "https://github.com/jerkgram/Jerkgram-iOS/releases/tag/v2.0.1"
     },
     {
       "name": "NeoFreeBird",
@@ -1005,7 +1073,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-social",
-      "caption": "社交与通讯源收录 12 款 iOS 应用。",
+      "caption": "社交与通讯源收录 13 款 iOS 应用。",
       "date": "2027-01-02",
       "tintColor": "#7C5CFF",
       "notify": false

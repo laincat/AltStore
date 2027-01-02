@@ -3,9 +3,77 @@
   "identifier": "com.acgtoolbox.source.music",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "音乐",
-  "description": "收录 12 款 iOS 应用，涵盖音乐播放器、客户端与曲库工具。",
+  "description": "收录 13 款 iOS 应用，涵盖音乐播放器、客户端与曲库工具。",
   "tintColor": "#7C5CFF",
   "apps": [
+    {
+      "name": "Antunes",
+      "bundleIdentifier": "com.antunes.app",
+      "developerName": "Anyu1014",
+      "subtitle": "聚合音乐客户端",
+      "localizedDescription": "支持多个音乐服务、自有曲库、歌单与播放管理。\n\n上游项目：https://github.com/Anyu1014/Antunes\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/Anyu1014.png?size=460",
+      "tintColor": "#F26D9C",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "5.9",
+              "date": "2027-01-02",
+              "publishedAt": "2027-01-02T09:29:02Z",
+              "releasePublishedAt": "2027-01-02T08:59:40Z",
+              "prerelease": false,
+              "buildVersion": "76",
+              "buildNumber": "76",
+              "localizedDescription": "Antunes 5.9 原生接入 Spotify 与 Apple Music，双端新增内置网页登录、音乐库、喜欢、搜索、推荐与探索、每日推荐、私人漫游和歌词，并带来多语言切换、配置导入导出与 Android Auto 车机增强；同时升级跨平台借源和漫游推荐，修复播放、探索页与界面交互问题。\n新增\n\n1. 原生接入 Spotify 与 Apple Music（双端）：支持内置网页登录，接入音乐库、「我喜欢的音乐」、歌单、专辑、歌手、搜索、推荐与探索、每日推荐、私人漫游、歌词。\n2. 歌词来源新增 Spotify 与 Apple Music（双端）。\n3. 全面多语言与通用语言切换（双端）：「设置 → 通用」新增「语言」（跟随系统 / 简体中文 / English）。\n4. 配置导入与导出（双端）：账号管理新增「配置」，支持导出当前账号原生设置为 JSON，导入后作为所有账号默认配置。\n5. Android Auto 车机增强与「车机设置」（Android）：车机端新增 7 平台快捷切换与在线 / 收藏 / 全平台搜索；设置新增「车机设置」，支持三种 AA 歌词布局、延迟微调、长间奏回切歌名与断网自动重连播放。\n优化\n\n1. 跨平台借源两轮匹配升级（双端）：引入繁简转换、歌手别名表与两轮匹配；首轮全平台严格匹配原唱，避免翻唱截胡；次轮针对 Spotify / Apple Music 启用跨语种歌手兜底，提升外区与英文艺人名歌曲的借源成功率。\n2. 私人漫游推荐准确度提升（双端）：QQ 音乐双端升级为官方个性化雷达漫游与猜你喜欢电台；酷狗 Android 补齐官方私人漫游接口；App…",
+              "downloadURL": "https://github.com/Anyu1014/Antunes/releases/download/5.9/Antunes-5.9.ipa",
+              "size": 15339526,
+              "minOSVersion": "16.0",
+              "releaseTag": "5.9",
+              "source": "https://github.com/Anyu1014/Antunes/releases/tag/5.9",
+              "assetUploadedAt": "2027-01-02T09:29:02Z",
+              "assetID": "988775229",
+              "assetDigest": "sha256:25b54c61064bd86efa7477a63095fb97a5b53d8abc15ef86a8cedef6f008489d"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "5.9",
+          "date": "2027-01-02",
+          "publishedAt": "2027-01-02T09:29:02Z",
+          "releasePublishedAt": "2027-01-02T08:59:40Z",
+          "prerelease": false,
+          "buildVersion": "76",
+          "buildNumber": "76",
+          "localizedDescription": "Antunes 5.9 原生接入 Spotify 与 Apple Music，双端新增内置网页登录、音乐库、喜欢、搜索、推荐与探索、每日推荐、私人漫游和歌词，并带来多语言切换、配置导入导出与 Android Auto 车机增强；同时升级跨平台借源和漫游推荐，修复播放、探索页与界面交互问题。\n新增\n\n1. 原生接入 Spotify 与 Apple Music（双端）：支持内置网页登录，接入音乐库、「我喜欢的音乐」、歌单、专辑、歌手、搜索、推荐与探索、每日推荐、私人漫游、歌词。\n2. 歌词来源新增 Spotify 与 Apple Music（双端）。\n3. 全面多语言与通用语言切换（双端）：「设置 → 通用」新增「语言」（跟随系统 / 简体中文 / English）。\n4. 配置导入与导出（双端）：账号管理新增「配置」，支持导出当前账号原生设置为 JSON，导入后作为所有账号默认配置。\n5. Android Auto 车机增强与「车机设置」（Android）：车机端新增 7 平台快捷切换与在线 / 收藏 / 全平台搜索；设置新增「车机设置」，支持三种 AA 歌词布局、延迟微调、长间奏回切歌名与断网自动重连播放。\n优化\n\n1. 跨平台借源两轮匹配升级（双端）：引入繁简转换、歌手别名表与两轮匹配；首轮全平台严格匹配原唱，避免翻唱截胡；次轮针对 Spotify / Apple Music 启用跨语种歌手兜底，提升外区与英文艺人名歌曲的借源成功率。\n2. 私人漫游推荐准确度提升（双端）：QQ 音乐双端升级为官方个性化雷达漫游与猜你喜欢电台；酷狗 Android 补齐官方私人漫游接口；App…",
+          "downloadURL": "https://github.com/Anyu1014/Antunes/releases/download/5.9/Antunes-5.9.ipa",
+          "size": 15339526,
+          "minOSVersion": "16.0",
+          "releaseTag": "5.9",
+          "source": "https://github.com/Anyu1014/Antunes/releases/tag/5.9",
+          "assetUploadedAt": "2027-01-02T09:29:02Z",
+          "assetID": "988775229",
+          "assetDigest": "sha256:25b54c61064bd86efa7477a63095fb97a5b53d8abc15ef86a8cedef6f008489d"
+        }
+      ],
+      "version": "5.9",
+      "versionDate": "2027-01-02",
+      "versionDescription": "Antunes 5.9 原生接入 Spotify 与 Apple Music，双端新增内置网页登录、音乐库、喜欢、搜索、推荐与探索、每日推荐、私人漫游和歌词，并带来多语言切换、配置导入导出与 Android Auto 车机增强；同时升级跨平台借源和漫游推荐，修复播放、探索页与界面交互问题。\n新增\n\n1. 原生接入 Spotify 与 Apple Music（双端）：支持内置网页登录，接入音乐库、「我喜欢的音乐」、歌单、专辑、歌手、搜索、推荐与探索、每日推荐、私人漫游、歌词。\n2. 歌词来源新增 Spotify 与 Apple Music（双端）。\n3. 全面多语言与通用语言切换（双端）：「设置 → 通用」新增「语言」（跟随系统 / 简体中文 / English）。\n4. 配置导入与导出（双端）：账号管理新增「配置」，支持导出当前账号原生设置为 JSON，导入后作为所有账号默认配置。\n5. Android Auto 车机增强与「车机设置」（Android）：车机端新增 7 平台快捷切换与在线 / 收藏 / 全平台搜索；设置新增「车机设置」，支持三种 AA 歌词布局、延迟微调、长间奏回切歌名与断网自动重连播放。\n优化\n\n1. 跨平台借源两轮匹配升级（双端）：引入繁简转换、歌手别名表与两轮匹配；首轮全平台严格匹配原唱，避免翻唱截胡；次轮针对 Spotify / Apple Music 启用跨语种歌手兜底，提升外区与英文艺人名歌曲的借源成功率。\n2. 私人漫游推荐准确度提升（双端）：QQ 音乐双端升级为官方个性化雷达漫游与猜你喜欢电台；酷狗 Android 补齐官方私人漫游接口；App…",
+      "downloadURL": "https://github.com/Anyu1014/Antunes/releases/download/5.9/Antunes-5.9.ipa",
+      "size": 15339526,
+      "minOSVersion": "16.0",
+      "sourceGroup": "music",
+      "installNotes": "第三方客户端、自行签名；请使用有权访问的音乐和服务，妥善保护账号凭据。",
+      "installNotesSource": "https://github.com/Anyu1014/Antunes/releases/tag/5.9"
+    },
     {
       "name": "Beans Music",
       "bundleIdentifier": "com.beans.app",
@@ -825,7 +893,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-music",
-      "caption": "音乐源收录 12 款 iOS 应用。",
+      "caption": "音乐源收录 13 款 iOS 应用。",
       "date": "2027-01-02",
       "tintColor": "#7C5CFF",
       "notify": false

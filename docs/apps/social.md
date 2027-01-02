@@ -2,11 +2,11 @@
 
 [应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
 
-社交平台、论坛与即时通讯客户端，共 12 项。
+社交平台、论坛与即时通讯客户端，共 13 项。
 
 ## 应用
 
-[Apollo Reborn](#app-com.christianselig.apollo) · [BHInstagram](#app-com.burbn.instagram) · [Chance](#app-com.moffatman.chan) · [FullGram](#app-com.shermanko.fullgram) · [Hackers](#app-com.weiranzhang.hackers) · [NeoFreeBird](#app-com.atebits.tweetie2) · [Swift C001APK](#app-app.asxw.s001.ios) · [TiebaPure](#app-dev.infinityf4p.tiebapure) · [Unbound](#app-com.hammerandchisel.discord) · [VRCM](#app-io.github.vrcmteam.vrcm) · [ZhihuMinusMinus](#app-com.huamurui.zhihuminusminus) · [酷安跨平台版](#app-com.coolapk.desktop)
+[Apollo Reborn](#app-com.christianselig.apollo) · [BHInstagram](#app-com.burbn.instagram) · [Chance](#app-com.moffatman.chan) · [FullGram](#app-com.shermanko.fullgram) · [Hackers](#app-com.weiranzhang.hackers) · [Jerkgram](#app-com.jerkgram.ios) · [NeoFreeBird](#app-com.atebits.tweetie2) · [Swift C001APK](#app-app.asxw.s001.ios) · [TiebaPure](#app-dev.infinityf4p.tiebapure) · [Unbound](#app-com.hammerandchisel.discord) · [VRCM](#app-io.github.vrcmteam.vrcm) · [ZhihuMinusMinus](#app-com.huamurui.zhihuminusminus) · [酷安跨平台版](#app-com.coolapk.desktop)
 
 <a name="app-com.christianselig.apollo"></a>
 ### Apollo Reborn
@@ -52,6 +52,15 @@
 `com.weiranzhang.Hackers` · [weiran/Hackers](https://github.com/weiran/Hackers)
 
 - 默认 `5.7.0`（构建 `183`） · iOS 26.0+ · [发行记录](https://github.com/weiran/Hackers/releases/tag/v5.7.0+183)
+
+[回到本分类](#应用)
+
+<a name="app-com.jerkgram.ios"></a>
+### Jerkgram
+
+`com.jerkgram.ios` · [jerkgram/Jerkgram-iOS](https://github.com/jerkgram/Jerkgram-iOS)
+
+- 默认 `13.5`（构建 `248`） · iOS 15.0+ · [发行记录](https://github.com/jerkgram/Jerkgram-iOS/releases/tag/v2.0.1)
 
 [回到本分类](#应用)
 

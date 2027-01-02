@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source.video",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "影视与视频",
-  "description": "收录 28 款 iOS 应用，涵盖电影、剧集、短视频与视频播放器。",
+  "description": "收录 31 款 iOS 应用，涵盖电影、剧集、短视频与视频播放器。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -729,6 +729,74 @@
       "minOSVersion": "16.0",
       "installNotes": "由收录请求 #20 自动添加。Bundle ID com.local.STV 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS 16.0，源里的真实值以 IPA 内 Info.plist 为准。",
       "installNotesSource": "https://github.com/my-name-is-alan/iDuanJu"
+    },
+    {
+      "name": "Jellume",
+      "bundleIdentifier": "app.altriayu.jellume",
+      "developerName": "eater-altria",
+      "subtitle": "自托管媒体播放器",
+      "localizedDescription": "播放 Jellyfin、Emby、WebDAV 与 SMB 媒体库。\n\n上游项目：https://github.com/eater-altria/Jellume\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/eater-altria.png?size=460",
+      "tintColor": "#4E8DF5",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.38.0",
+              "date": "2027-01-02",
+              "publishedAt": "2027-01-02T04:43:31Z",
+              "releasePublishedAt": "2027-01-02T04:43:31Z",
+              "prerelease": false,
+              "buildVersion": "179",
+              "buildNumber": "179",
+              "localizedDescription": "What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n* 统一手机和电视播放器的选集体验，修复毛玻璃显示和遥控器焦点恢复问题 by @eater-altria in https://github.com/eater-altria/Jellume/pull/5\n* 默认关闭自定义弹幕 API 的 HTTP 弹窗提醒，新增编译开关 DANMAKU_HTTP_WARNING by @GQingL in https://github.com/eater-altria/Jellume/pull/6\n* 新增网络开关 by @GQingL in https://github.com/eater-altria/Jellume/pull/7\n* Android TV 使用 libdovi 在本地将杜比视界 Profile 7 转为 8.1 by @eater-altria in https://github.com/eater-altria/Jellume/pull/8\n* 统一各端网络设置入口，将 HTTP 连接提醒与电视代理放在同一页 by @eater-altria in https://github.com/eater-altria/Jellume/pull/9\n* 修复 Emby 远程 STRM 原画播放报错，支持按服务器选择播放方式 by @eater-altria in https://github.com/eater-al…",
+              "downloadURL": "https://github.com/eater-altria/Jellume/releases/download/direct-v1.38.0%2B179-g1f70840be093/Jellume-1.38.0-ios-unsigned.ipa",
+              "size": 30552907,
+              "minOSVersion": "15.0",
+              "releaseTag": "direct-v1.38.0+179-g1f70840be093",
+              "source": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.38.0+179-g1f70840be093",
+              "assetUploadedAt": "2027-01-02T04:43:13Z",
+              "assetID": "987673168",
+              "assetDigest": "sha256:fa3ccd293846f5cf80c733fce1d4707f83c0ca47fe2ebe38301d2ec46792ac39"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.38.0",
+          "date": "2027-01-02",
+          "publishedAt": "2027-01-02T04:43:31Z",
+          "releasePublishedAt": "2027-01-02T04:43:31Z",
+          "prerelease": false,
+          "buildVersion": "179",
+          "buildNumber": "179",
+          "localizedDescription": "What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n* 统一手机和电视播放器的选集体验，修复毛玻璃显示和遥控器焦点恢复问题 by @eater-altria in https://github.com/eater-altria/Jellume/pull/5\n* 默认关闭自定义弹幕 API 的 HTTP 弹窗提醒，新增编译开关 DANMAKU_HTTP_WARNING by @GQingL in https://github.com/eater-altria/Jellume/pull/6\n* 新增网络开关 by @GQingL in https://github.com/eater-altria/Jellume/pull/7\n* Android TV 使用 libdovi 在本地将杜比视界 Profile 7 转为 8.1 by @eater-altria in https://github.com/eater-altria/Jellume/pull/8\n* 统一各端网络设置入口，将 HTTP 连接提醒与电视代理放在同一页 by @eater-altria in https://github.com/eater-altria/Jellume/pull/9\n* 修复 Emby 远程 STRM 原画播放报错，支持按服务器选择播放方式 by @eater-altria in https://github.com/eater-al…",
+          "downloadURL": "https://github.com/eater-altria/Jellume/releases/download/direct-v1.38.0%2B179-g1f70840be093/Jellume-1.38.0-ios-unsigned.ipa",
+          "size": 30552907,
+          "minOSVersion": "15.0",
+          "releaseTag": "direct-v1.38.0+179-g1f70840be093",
+          "source": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.38.0+179-g1f70840be093",
+          "assetUploadedAt": "2027-01-02T04:43:13Z",
+          "assetID": "987673168",
+          "assetDigest": "sha256:fa3ccd293846f5cf80c733fce1d4707f83c0ca47fe2ebe38301d2ec46792ac39"
+        }
+      ],
+      "version": "1.38.0",
+      "versionDate": "2027-01-02",
+      "versionDescription": "What's Changed\n* 修复本地播放中转不跟随 302 重定向导致无法播放的问题 by @EkkoG in https://github.com/eater-altria/Jellume/pull/4\n* 统一手机和电视播放器的选集体验，修复毛玻璃显示和遥控器焦点恢复问题 by @eater-altria in https://github.com/eater-altria/Jellume/pull/5\n* 默认关闭自定义弹幕 API 的 HTTP 弹窗提醒，新增编译开关 DANMAKU_HTTP_WARNING by @GQingL in https://github.com/eater-altria/Jellume/pull/6\n* 新增网络开关 by @GQingL in https://github.com/eater-altria/Jellume/pull/7\n* Android TV 使用 libdovi 在本地将杜比视界 Profile 7 转为 8.1 by @eater-altria in https://github.com/eater-altria/Jellume/pull/8\n* 统一各端网络设置入口，将 HTTP 连接提醒与电视代理放在同一页 by @eater-altria in https://github.com/eater-altria/Jellume/pull/9\n* 修复 Emby 远程 STRM 原画播放报错，支持按服务器选择播放方式 by @eater-altria in https://github.com/eater-al…",
+      "downloadURL": "https://github.com/eater-altria/Jellume/releases/download/direct-v1.38.0%2B179-g1f70840be093/Jellume-1.38.0-ios-unsigned.ipa",
+      "size": 30552907,
+      "minOSVersion": "15.0",
+      "sourceGroup": "video",
+      "installNotes": "需自行配置有权访问的服务器；仅 direct 发行轨道的 iOS 未签名包。",
+      "installNotesSource": "https://github.com/eater-altria/Jellume/releases/tag/direct-v1.38.0%2B179-g1f70840be093"
     },
     {
       "name": "MarcoMovie",
@@ -1510,6 +1578,74 @@
       "minOSVersion": "18.0"
     },
     {
+      "name": "Swiftlili",
+      "bundleIdentifier": "life.vae.Swiftlili",
+      "developerName": "un1dea",
+      "subtitle": "非官方 B 站客户端",
+      "localizedDescription": "原生 SwiftUI/UIKit 视频及弹幕客户端，支持 iPhone 和 iPad。\n\n上游项目：https://github.com/un1dea/Swiftlili\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/un1dea.png?size=460",
+      "tintColor": "#D043B2",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2.3.0",
+              "date": "2027-01-02",
+              "publishedAt": "2027-01-02T09:30:39Z",
+              "releasePublishedAt": "2027-01-02T09:30:39Z",
+              "prerelease": false,
+              "buildVersion": "230",
+              "buildNumber": "230",
+              "localizedDescription": "非官方第三方哔哩哔哩原生客户端，支持 macOS、iPhone、iPad、Apple TV。\r\n新功能\r\n\r\nmacOS\r\n\r\n- 进出全屏时，弹幕跟着画面一起放大、缩回，不再中断重排\r\n- 在画面上用触控板双指张开进入全屏，捏合退出，带触感反馈\r\n- 右键菜单加上图标\r\n\r\niOS、tvOS\r\n\r\n- 有新版本时在首页提醒，点开可以看更新内容，只提醒和本平台有关的更新\r\n\r\nmacOS、iOS\r\n\r\n- 播放时开关弹幕、更换清晰度，会自动记为默认设置；选 HDR 或杜比视界时记为“最佳画质”\r\n- 标签切换器拖动时有了惯性和液态效果，更跟手\r\n\r\nmacOS、iOS、tvOS\r\n\r\n- 新增开关，可以关闭视频快结束时的“接下来播放”提示，默认开启\r\n优化\r\n\r\n- 弹幕很多的视频播放更流畅（macOS、iOS、tvOS）\r\n- 窗口播放、弹幕很多时，显卡占用明显降低（macOS）\r\nBUG 修复\r\n\r\n- 切换分 P 或分集时，旧视频会继续播放一会儿才切换（macOS、iOS）\r\n- 简洁弹幕模式下，弹幕很多时会落后于画面（macOS）\r\n- 从小窗回到直播间时会重新加载（macOS）\r\n- 进出调度中心时，侧栏图标会闪烁（macOS）\r\n- 倍速播放时，弹幕会反复重排（tvOS）\r\n下载\r\n\r\n| 文件 | 平台 | 说明 |\r\n| --- | --- | --- |\r\n| Swiftlili-2.3.0-macOS.dmg | macOS 12+（Apple Silicon / Intel） | ad-hoc 签名，未经公证，首次启动见下方提示 |\r\n| Swiftlil…",
+              "downloadURL": "https://github.com/un1dea/Swiftlili/releases/download/v2.3.0/Swiftlili-2.3.0-iOS.ipa",
+              "size": 11080844,
+              "minOSVersion": "16.0",
+              "releaseTag": "v2.3.0",
+              "source": "https://github.com/un1dea/Swiftlili/releases/tag/v2.3.0",
+              "assetUploadedAt": "2027-01-02T09:28:39Z",
+              "assetID": "988773748",
+              "assetDigest": "sha256:d66e6527444858974efbb49e78ab8a356eb44032dbfb3a6c8c672165722e73b6"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "2.3.0",
+          "date": "2027-01-02",
+          "publishedAt": "2027-01-02T09:30:39Z",
+          "releasePublishedAt": "2027-01-02T09:30:39Z",
+          "prerelease": false,
+          "buildVersion": "230",
+          "buildNumber": "230",
+          "localizedDescription": "非官方第三方哔哩哔哩原生客户端，支持 macOS、iPhone、iPad、Apple TV。\r\n新功能\r\n\r\nmacOS\r\n\r\n- 进出全屏时，弹幕跟着画面一起放大、缩回，不再中断重排\r\n- 在画面上用触控板双指张开进入全屏，捏合退出，带触感反馈\r\n- 右键菜单加上图标\r\n\r\niOS、tvOS\r\n\r\n- 有新版本时在首页提醒，点开可以看更新内容，只提醒和本平台有关的更新\r\n\r\nmacOS、iOS\r\n\r\n- 播放时开关弹幕、更换清晰度，会自动记为默认设置；选 HDR 或杜比视界时记为“最佳画质”\r\n- 标签切换器拖动时有了惯性和液态效果，更跟手\r\n\r\nmacOS、iOS、tvOS\r\n\r\n- 新增开关，可以关闭视频快结束时的“接下来播放”提示，默认开启\r\n优化\r\n\r\n- 弹幕很多的视频播放更流畅（macOS、iOS、tvOS）\r\n- 窗口播放、弹幕很多时，显卡占用明显降低（macOS）\r\nBUG 修复\r\n\r\n- 切换分 P 或分集时，旧视频会继续播放一会儿才切换（macOS、iOS）\r\n- 简洁弹幕模式下，弹幕很多时会落后于画面（macOS）\r\n- 从小窗回到直播间时会重新加载（macOS）\r\n- 进出调度中心时，侧栏图标会闪烁（macOS）\r\n- 倍速播放时，弹幕会反复重排（tvOS）\r\n下载\r\n\r\n| 文件 | 平台 | 说明 |\r\n| --- | --- | --- |\r\n| Swiftlili-2.3.0-macOS.dmg | macOS 12+（Apple Silicon / Intel） | ad-hoc 签名，未经公证，首次启动见下方提示 |\r\n| Swiftlil…",
+          "downloadURL": "https://github.com/un1dea/Swiftlili/releases/download/v2.3.0/Swiftlili-2.3.0-iOS.ipa",
+          "size": 11080844,
+          "minOSVersion": "16.0",
+          "releaseTag": "v2.3.0",
+          "source": "https://github.com/un1dea/Swiftlili/releases/tag/v2.3.0",
+          "assetUploadedAt": "2027-01-02T09:28:39Z",
+          "assetID": "988773748",
+          "assetDigest": "sha256:d66e6527444858974efbb49e78ab8a356eb44032dbfb3a6c8c672165722e73b6"
+        }
+      ],
+      "version": "2.3.0",
+      "versionDate": "2027-01-02",
+      "versionDescription": "非官方第三方哔哩哔哩原生客户端，支持 macOS、iPhone、iPad、Apple TV。\r\n新功能\r\n\r\nmacOS\r\n\r\n- 进出全屏时，弹幕跟着画面一起放大、缩回，不再中断重排\r\n- 在画面上用触控板双指张开进入全屏，捏合退出，带触感反馈\r\n- 右键菜单加上图标\r\n\r\niOS、tvOS\r\n\r\n- 有新版本时在首页提醒，点开可以看更新内容，只提醒和本平台有关的更新\r\n\r\nmacOS、iOS\r\n\r\n- 播放时开关弹幕、更换清晰度，会自动记为默认设置；选 HDR 或杜比视界时记为“最佳画质”\r\n- 标签切换器拖动时有了惯性和液态效果，更跟手\r\n\r\nmacOS、iOS、tvOS\r\n\r\n- 新增开关，可以关闭视频快结束时的“接下来播放”提示，默认开启\r\n优化\r\n\r\n- 弹幕很多的视频播放更流畅（macOS、iOS、tvOS）\r\n- 窗口播放、弹幕很多时，显卡占用明显降低（macOS）\r\nBUG 修复\r\n\r\n- 切换分 P 或分集时，旧视频会继续播放一会儿才切换（macOS、iOS）\r\n- 简洁弹幕模式下，弹幕很多时会落后于画面（macOS）\r\n- 从小窗回到直播间时会重新加载（macOS）\r\n- 进出调度中心时，侧栏图标会闪烁（macOS）\r\n- 倍速播放时，弹幕会反复重排（tvOS）\r\n下载\r\n\r\n| 文件 | 平台 | 说明 |\r\n| --- | --- | --- |\r\n| Swiftlili-2.3.0-macOS.dmg | macOS 12+（Apple Silicon / Intel） | ad-hoc 签名，未经公证，首次启动见下方提示 |\r\n| Swiftlil…",
+      "downloadURL": "https://github.com/un1dea/Swiftlili/releases/download/v2.3.0/Swiftlili-2.3.0-iOS.ipa",
+      "size": 11080844,
+      "minOSVersion": "16.0",
+      "sourceGroup": "video",
+      "installNotes": "仅 iPhoneOS 版；不混入同发行的 tvOS/macOS 资产。请遵守平台服务条款。",
+      "installNotesSource": "https://github.com/un1dea/Swiftlili/releases/tag/v2.3.0"
+    },
+    {
       "name": "TwitchAdBlock",
       "bundleIdentifier": "tv.twitch",
       "developerName": "gunnerkidBT / TwitchAdBlock contributors",
@@ -2195,6 +2331,74 @@
       "size": 17924762,
       "minOSVersion": "18.4",
       "sourceGroup": "video"
+    },
+    {
+      "name": "轻哩 LiLite",
+      "bundleIdentifier": "com.liuliuya.PiliNative",
+      "developerName": "liuliuya2333",
+      "subtitle": "原生 B 站播放器",
+      "localizedDescription": "支持 mpv/AVPlayer、弹幕及原生 iOS/iPadOS 界面的非官方 B 站客户端。\n\n上游项目：https://github.com/liuliuya2333/LiLite\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/liuliuya2333.png?size=460",
+      "tintColor": "#32D2CD",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.0.80",
+              "date": "2026-12-16",
+              "publishedAt": "2026-12-16T09:35:29Z",
+              "releasePublishedAt": "2026-12-16T09:35:29Z",
+              "prerelease": false,
+              "buildVersion": "105",
+              "buildNumber": "105",
+              "localizedDescription": "新功能\n\n- 首页 ASMR 频道（默认不显示，在 设置 › 外观与布局 › 导航布局 › 首页频道 里添加）：\n  - 顶上是「全部收听」「随机」「定时关闭」和频道内搜索（搜 UP 主、触发音）；定时关闭开着时按钮上显示剩余时间。\n  - 按触发音分类：推荐、助眠、耳语、敲击、口腔音、采耳、按摩、翻书、心跳、情景、白噪音；可按综合、最多播放、最新发布、最多收藏排序，按时长筛选。\n  - 自动去掉和 ASMR 无关的视频（游戏实况、翻唱、测评之类），充电专属（只能试听）的不显示。\n  - 点一下视频，就以听视频的方式从这一条开始连着听当前列表，锁屏也不停；正在听的那条封面角上显示「收听中」。长按或 ⋮ 菜单里可以「看视频」「加入待播」。\n  - iPad 和 iPhone Duo 展开时按首页推荐那样的卡片排列。\n改进\n\n- 听视频起播更快：从头播时音频的索引和开头一次取回；在 Wi-Fi 下会预先取好前后各一个，切过去基本不用等（走流量、低数据模式不预取）。手机 Wi-Fi 实测点下到出声：视频页切听视频约 0.6–0.9 秒，自动连播到下一 P 约 0.5 秒。\n- 视频页播放器下面那排按钮换成官方的图标：字幕是「CC」框（开着字幕时是实心的），全屏是四角框，播放/暂停也换成官方那套。\n- iPhone Duo 展开竖着拿时，视频页（含番剧）收起状态栏，画面和弹幕顶到屏幕最上面，不再空着一条黑带。\n修复\n\n- 下拉刷新拉得远一点时，列表会上下抽一下（各个列表页都有）；刷新很快就回来时，收回刷新图标那一下也会跳。\n- 1.0.79 起在 App 里看视频时灵动岛一直显示正在播…",
+              "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.80/LiLite-1.0.80-unsigned.ipa",
+              "size": 40195621,
+              "minOSVersion": "17.0",
+              "releaseTag": "v1.0.80",
+              "source": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.80",
+              "assetUploadedAt": "2026-12-16T09:33:02Z",
+              "assetID": "889698696",
+              "assetDigest": "sha256:0ae28fb5d6458609dd706dce1f5f94cb17aa45be7c43dd407ad3ff0ff92296af"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0.80",
+          "date": "2026-12-16",
+          "publishedAt": "2026-12-16T09:35:29Z",
+          "releasePublishedAt": "2026-12-16T09:35:29Z",
+          "prerelease": false,
+          "buildVersion": "105",
+          "buildNumber": "105",
+          "localizedDescription": "新功能\n\n- 首页 ASMR 频道（默认不显示，在 设置 › 外观与布局 › 导航布局 › 首页频道 里添加）：\n  - 顶上是「全部收听」「随机」「定时关闭」和频道内搜索（搜 UP 主、触发音）；定时关闭开着时按钮上显示剩余时间。\n  - 按触发音分类：推荐、助眠、耳语、敲击、口腔音、采耳、按摩、翻书、心跳、情景、白噪音；可按综合、最多播放、最新发布、最多收藏排序，按时长筛选。\n  - 自动去掉和 ASMR 无关的视频（游戏实况、翻唱、测评之类），充电专属（只能试听）的不显示。\n  - 点一下视频，就以听视频的方式从这一条开始连着听当前列表，锁屏也不停；正在听的那条封面角上显示「收听中」。长按或 ⋮ 菜单里可以「看视频」「加入待播」。\n  - iPad 和 iPhone Duo 展开时按首页推荐那样的卡片排列。\n改进\n\n- 听视频起播更快：从头播时音频的索引和开头一次取回；在 Wi-Fi 下会预先取好前后各一个，切过去基本不用等（走流量、低数据模式不预取）。手机 Wi-Fi 实测点下到出声：视频页切听视频约 0.6–0.9 秒，自动连播到下一 P 约 0.5 秒。\n- 视频页播放器下面那排按钮换成官方的图标：字幕是「CC」框（开着字幕时是实心的），全屏是四角框，播放/暂停也换成官方那套。\n- iPhone Duo 展开竖着拿时，视频页（含番剧）收起状态栏，画面和弹幕顶到屏幕最上面，不再空着一条黑带。\n修复\n\n- 下拉刷新拉得远一点时，列表会上下抽一下（各个列表页都有）；刷新很快就回来时，收回刷新图标那一下也会跳。\n- 1.0.79 起在 App 里看视频时灵动岛一直显示正在播…",
+          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.80/LiLite-1.0.80-unsigned.ipa",
+          "size": 40195621,
+          "minOSVersion": "17.0",
+          "releaseTag": "v1.0.80",
+          "source": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.80",
+          "assetUploadedAt": "2026-12-16T09:33:02Z",
+          "assetID": "889698696",
+          "assetDigest": "sha256:0ae28fb5d6458609dd706dce1f5f94cb17aa45be7c43dd407ad3ff0ff92296af"
+        }
+      ],
+      "version": "1.0.80",
+      "versionDate": "2026-12-16",
+      "versionDescription": "新功能\n\n- 首页 ASMR 频道（默认不显示，在 设置 › 外观与布局 › 导航布局 › 首页频道 里添加）：\n  - 顶上是「全部收听」「随机」「定时关闭」和频道内搜索（搜 UP 主、触发音）；定时关闭开着时按钮上显示剩余时间。\n  - 按触发音分类：推荐、助眠、耳语、敲击、口腔音、采耳、按摩、翻书、心跳、情景、白噪音；可按综合、最多播放、最新发布、最多收藏排序，按时长筛选。\n  - 自动去掉和 ASMR 无关的视频（游戏实况、翻唱、测评之类），充电专属（只能试听）的不显示。\n  - 点一下视频，就以听视频的方式从这一条开始连着听当前列表，锁屏也不停；正在听的那条封面角上显示「收听中」。长按或 ⋮ 菜单里可以「看视频」「加入待播」。\n  - iPad 和 iPhone Duo 展开时按首页推荐那样的卡片排列。\n改进\n\n- 听视频起播更快：从头播时音频的索引和开头一次取回；在 Wi-Fi 下会预先取好前后各一个，切过去基本不用等（走流量、低数据模式不预取）。手机 Wi-Fi 实测点下到出声：视频页切听视频约 0.6–0.9 秒，自动连播到下一 P 约 0.5 秒。\n- 视频页播放器下面那排按钮换成官方的图标：字幕是「CC」框（开着字幕时是实心的），全屏是四角框，播放/暂停也换成官方那套。\n- iPhone Duo 展开竖着拿时，视频页（含番剧）收起状态栏，画面和弹幕顶到屏幕最上面，不再空着一条黑带。\n修复\n\n- 下拉刷新拉得远一点时，列表会上下抽一下（各个列表页都有）；刷新很快就回来时，收回刷新图标那一下也会跳。\n- 1.0.79 起在 App 里看视频时灵动岛一直显示正在播…",
+      "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.80/LiLite-1.0.80-unsigned.ipa",
+      "size": 40195621,
+      "minOSVersion": "17.0",
+      "sourceGroup": "video",
+      "installNotes": "PolyForm Noncommercial 1.0.0；此处仅直连上游公开未签名资产，不重打包。第三方账号登录需谨慎。",
+      "installNotesSource": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.80"
     }
   ],
   "featuredApps": [],
@@ -2202,7 +2406,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-video",
-      "caption": "影视与视频源收录 28 款 iOS 应用。",
+      "caption": "影视与视频源收录 31 款 iOS 应用。",
       "date": "2027-01-02",
       "tintColor": "#7C5CFF",
       "notify": false

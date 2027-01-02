@@ -4,11 +4,12 @@ SideStore、AltStore Classic 和 LiveContainer 共用的 iOS 侧载源，由 [@l
 
 ## 添加订阅
 
-在客户端的「源」页面点 `+`，粘贴下方任一镜像地址。每个分类最多 50 项，LiveContainer 可按分类浏览完整目录。
+在客户端的「源」页面点 `+`，粘贴下方任一镜像地址。每个分类最多 50 项，LiveContainer 可按分类浏览完整目录。工具源达到上限后新增独立扩展源；原工具源的地址、标识和应用保持不变。
 
 - [ACG 与阅读](docs/apps/acg.md) · [CNB](https://cnb.cool/laincat/AltStore/-/git/raw/main/apps-acg.json) · [GitHub](https://github.com/laincat/AltStore/releases/download/latest/apps-acg.json)
 - [游戏与模拟器](docs/apps/games.md) · [CNB](https://cnb.cool/laincat/AltStore/-/git/raw/main/apps-games.json) · [GitHub](https://github.com/laincat/AltStore/releases/download/latest/apps-games.json)
 - [工具与其他](docs/apps/other.md) · [CNB](https://cnb.cool/laincat/AltStore/-/git/raw/main/apps-other.json) · [GitHub](https://github.com/laincat/AltStore/releases/download/latest/apps-other.json)
+- [工具与其他 · 扩展](docs/apps/tools.md) · [CNB](https://cnb.cool/laincat/AltStore/-/git/raw/main/apps-tools.json) · [GitHub](https://github.com/laincat/AltStore/releases/download/latest/apps-tools.json)
 - [影视与视频](docs/apps/video.md) · [CNB](https://cnb.cool/laincat/AltStore/-/git/raw/main/apps-video.json) · [GitHub](https://github.com/laincat/AltStore/releases/download/latest/apps-video.json)
 - [音乐](docs/apps/music.md) · [CNB](https://cnb.cool/laincat/AltStore/-/git/raw/main/apps-music.json) · [GitHub](https://github.com/laincat/AltStore/releases/download/latest/apps-music.json)
 - [社交与通讯](docs/apps/social.md) · [CNB](https://cnb.cool/laincat/AltStore/-/git/raw/main/apps-social.json) · [GitHub](https://github.com/laincat/AltStore/releases/download/latest/apps-social.json)
@@ -18,7 +19,7 @@ SideStore、AltStore Classic 和 LiveContainer 共用的 iOS 侧载源，由 [@l
 ## 应用清单
 
 <!-- apps:begin -->
-[按名称查找全部 155 个应用](docs/apps/README.md)
+[按名称查找全部 166 个应用](docs/apps/README.md)
 <!-- apps:end -->
 
 ## 文档
