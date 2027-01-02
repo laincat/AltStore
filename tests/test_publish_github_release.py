@@ -42,6 +42,8 @@ class GitHubReleaseTests(unittest.TestCase):
         self.metadata_status = 0
         self.metadata_queries = 0
         self.writes = []
+        self.upload_failures = []
+        self.upload_hook = None
         self.real_run = subprocess.run
         commands = patch.object(publisher.subprocess, "run", side_effect=self.mock_command)
         commands.start()
@@ -78,7 +80,19 @@ class GitHubReleaseTests(unittest.TestCase):
             return subprocess.CompletedProcess(argv, self.metadata_status, json.dumps(self.release), "")
         self.assertEqual(self.remote_sha(), self.head)
         self.writes.append(argv[1:])
-        return subprocess.CompletedProcess(argv, 0)
+        if argv[1:3] == ["release", "upload"]:
+            names = argv[4:-1]
+            failure = self.upload_failures.pop(0) if self.upload_failures else None
+            completed = names[:failure[0]] if failure else names
+            # Simulate deletion before replacement, including partial success.
+            self.release["assets"] = [
+                asset for asset in self.release["assets"] if asset["name"] not in names
+            ] + [asset for asset in self.assets() if asset["name"] in completed]
+            if self.upload_hook:
+                self.upload_hook()
+            if failure:
+                return subprocess.CompletedProcess(argv, 1, "", f"HTTP {failure[1]} (fixture)")
+        return subprocess.CompletedProcess(argv, 0, "", "")
 
     def test_changes_upload_only_changed_subscriptions_and_move_lightweight_tag(self):
         self.advance_main()
@@ -88,7 +102,41 @@ class GitHubReleaseTests(unittest.TestCase):
         self.assertEqual(self.git("--git-dir", str(self.remote), "show", "latest:apps.json"),
                          Path("apps.json").read_text(encoding="utf-8").strip())
         self.assertEqual(self.writes, [["release", "upload", "latest", "apps.json", "--clobber"]])
-        self.assertEqual(self.metadata_queries, 1)
+        self.assertEqual(self.metadata_queries, 2)
+
+    def test_partial_transient_upload_retries_only_missing_asset(self):
+        Path("apps-games.json").write_bytes(b'{"subtitle":"fixture","count":2}\n')
+        self.advance_main()
+        self.upload_failures = [(1, 500)]
+        with patch.object(publisher.time, "sleep"):
+            publisher.publish(self.repo, self.notes)
+        self.assertEqual(self.writes, [
+            ["release", "upload", "latest", "apps.json", "apps-games.json", "--clobber"],
+            ["release", "upload", "latest", "apps-games.json", "--clobber"],
+        ])
+        self.assertEqual(publisher.pending_assets(self.release, {
+            x["name"]: x["digest"] for x in self.assets()
+        }), [])
+        self.assertEqual(self.metadata_queries, 3)
+
+    def test_transient_failure_does_not_retry_obsolete_ref(self):
+        self.advance_main()
+        self.upload_failures = [(0, 500)]
+        self.upload_hook = lambda: self.git("--git-dir", str(self.remote), "update-ref",
+                                            publisher.TAG_REF, self.old)
+        with patch.object(publisher.time, "sleep"):
+            with self.assertRaisesRegex(RuntimeError, "标签已变化"):
+                publisher.publish(self.repo, self.notes)
+        self.assertEqual(len(self.writes), 1)
+
+    def test_nontransient_failure_is_not_retried(self):
+        self.advance_main()
+        self.upload_failures = [(0, 403)]
+        with patch.object(publisher.time, "sleep") as sleep:
+            with self.assertRaises(subprocess.CalledProcessError):
+                publisher.publish(self.repo, self.notes)
+        sleep.assert_not_called()
+        self.assertEqual(len(self.writes), 1)
 
     def test_same_attachments_repair_stale_tag_without_upload(self):
         self.advance_main()

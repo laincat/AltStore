@@ -4,8 +4,10 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
+import time
 
 from split_sources import SOURCE_FILES
 
@@ -55,6 +57,45 @@ def release_metadata(repo):
     return data
 
 
+def pending_assets(release, desired):
+    assets = {asset.get("name"): asset.get("digest") for asset in release["assets"]} if release else {}
+    return [name for name, digest in desired.items() if assets.get(name) != digest]
+
+
+def upload_changed_assets(repo, head, expected, desired, changed):
+    # --clobber can delete an old asset before a transient API error interrupts
+    # its replacement. Refresh metadata before retrying, never re-upload an
+    # already matching asset, and reject an obsolete publishing commit.
+    for attempt in range(3):
+        check_refs(head, expected)
+        command = ["gh", "release", "upload", TAG, *changed, "--clobber"]
+        result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8")
+        if result.returncode:
+            if not re.search(r"\bHTTP (408|429|500|502|503|504)\b", result.stderr or ""):
+                raise subprocess.CalledProcessError(result.returncode, command,
+                                                    output=result.stdout, stderr=result.stderr)
+            print(f"GitHub Release 附件上传暂时失败：{result.stderr.strip()}", file=sys.stderr)
+        if result.returncode or attempt:
+            time.sleep(2 ** (attempt + 1))
+        check_refs(head, expected)
+        release = release_metadata(repo)
+        if release is None:
+            raise RuntimeError("上传后 GitHub Release 不存在，停止发布")
+        changed = pending_assets(release, desired)
+        if not changed:
+            return
+        if not result.returncode:
+            # A successful CLI response is not proof: allow metadata to settle
+            # once, then stop rather than clobbering freshly uploaded files.
+            time.sleep(2)
+            check_refs(head, expected)
+            release = release_metadata(repo)
+            if release is not None and not pending_assets(release, desired):
+                return
+            raise RuntimeError("上传成功但 GitHub Release 附件摘要未匹配")
+    raise RuntimeError("GitHub Release 附件重试后仍缺失或摘要不匹配：" + ", ".join(changed))
+
+
 def release_notes(repo):
     links = []
     for filename in SOURCE_FILES:
@@ -82,9 +123,9 @@ def publish(repo, notes_file):
             raise RuntimeError(f"待发布文件与提交不一致：{filename}")
 
     release = release_metadata(repo)
-    assets = {asset.get("name"): asset.get("digest") for asset in release["assets"]} if release else {}
-    changed = [name for name in SOURCE_FILES
-               if assets.get(name) != "sha256:" + hashlib.sha256(Path(name).read_bytes()).hexdigest()]
+    desired = {name: "sha256:" + hashlib.sha256(Path(name).read_bytes()).hexdigest()
+               for name in SOURCE_FILES}
+    changed = pending_assets(release, desired)
     notes = release_notes(repo)
     notes_changed = release is None or (release.get("body") or "").replace("\r\n", "\n").rstrip("\n") != notes.rstrip("\n")
     # If a partial publish uploaded matching bytes, the tag may still expose old blobs.
@@ -110,7 +151,7 @@ def publish(repo, notes_file):
                         "--title", "最新源文件（滚动更新）", "--notes-file", str(notes_file), "--latest"], check=True)
     else:
         if changed:
-            subprocess.run(["gh", "release", "upload", TAG, *changed, "--clobber"], check=True)
+            upload_changed_assets(repo, head, expected, desired, changed)
         if notes_changed:
             if changed:
                 check_refs(head, expected)
