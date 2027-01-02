@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "多类 iOS 自签应用源",
-  "description": "收录 168 款 iOS 应用。IPA 来自各项目发布地址，按条目标明版本与最低系统。",
+  "description": "收录 185 款 iOS 应用。IPA 来自各项目发布地址，按条目标明版本与最低系统。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -768,6 +768,74 @@
       "size": 50146247,
       "minOSVersion": "15.1",
       "beta": true
+    },
+    {
+      "name": "AniNext",
+      "bundleIdentifier": "com.animecompanion.ios",
+      "developerName": "goon-123",
+      "subtitle": "动漫漫画与小说追踪",
+      "localizedDescription": "原生 SwiftUI 媒体发现、追踪、阅读与自有来源管理工具。\n\n上游项目：https://github.com/goon-123/AniNext\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/goon-123.png?size=460",
+      "tintColor": "#36D9AD",
+      "category": "books",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.62.151",
+              "date": "2027-01-02",
+              "publishedAt": "2027-01-02T00:21:53Z",
+              "releasePublishedAt": "2027-01-02T00:21:53Z",
+              "prerelease": false,
+              "buildVersion": "306",
+              "buildNumber": "306",
+              "localizedDescription": "AniNext 0.62.151: read the news in the app\n\nAniNext is an app for anime, manga and novels on iPhone and iPad, built with AI assistance.\n\nEn español: las noticias de Crunchyroll y Anime Corner se leen dentro de la app, con tamaño de letra, página sepia u oscura y videos.\nDownload and install\n\nDownload AniNext-0.62.151-build306-unsigned.ipa from Assets below. It is unsigned: sign and sideload it the way you prefer. It needs iOS or iPadOS 17 or later; the optional Safari extension needs 18 or later. This is an early community release, not an App Store or TestFlight build.\n\nUpdating? Install it over the old app, signed the same way, to keep your library.\n\nScreenshots · Setup · Discord · Report a…",
+              "downloadURL": "https://github.com/goon-123/AniNext/releases/download/v0.62.151/AniNext-0.62.151-build306-unsigned.ipa",
+              "size": 38539881,
+              "minOSVersion": "17.0",
+              "releaseTag": "v0.62.151",
+              "source": "https://github.com/goon-123/AniNext/releases/tag/v0.62.151",
+              "assetUploadedAt": "2027-01-02T00:21:49Z",
+              "assetID": "986678680",
+              "assetDigest": "sha256:3452a2dd1bf8d635a357728c73ab16bad6b05e17104227781edb26d0605df417"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.62.151",
+          "date": "2027-01-02",
+          "publishedAt": "2027-01-02T00:21:53Z",
+          "releasePublishedAt": "2027-01-02T00:21:53Z",
+          "prerelease": false,
+          "buildVersion": "306",
+          "buildNumber": "306",
+          "localizedDescription": "AniNext 0.62.151: read the news in the app\n\nAniNext is an app for anime, manga and novels on iPhone and iPad, built with AI assistance.\n\nEn español: las noticias de Crunchyroll y Anime Corner se leen dentro de la app, con tamaño de letra, página sepia u oscura y videos.\nDownload and install\n\nDownload AniNext-0.62.151-build306-unsigned.ipa from Assets below. It is unsigned: sign and sideload it the way you prefer. It needs iOS or iPadOS 17 or later; the optional Safari extension needs 18 or later. This is an early community release, not an App Store or TestFlight build.\n\nUpdating? Install it over the old app, signed the same way, to keep your library.\n\nScreenshots · Setup · Discord · Report a…",
+          "downloadURL": "https://github.com/goon-123/AniNext/releases/download/v0.62.151/AniNext-0.62.151-build306-unsigned.ipa",
+          "size": 38539881,
+          "minOSVersion": "17.0",
+          "releaseTag": "v0.62.151",
+          "source": "https://github.com/goon-123/AniNext/releases/tag/v0.62.151",
+          "assetUploadedAt": "2027-01-02T00:21:49Z",
+          "assetID": "986678680",
+          "assetDigest": "sha256:3452a2dd1bf8d635a357728c73ab16bad6b05e17104227781edb26d0605df417"
+        }
+      ],
+      "version": "0.62.151",
+      "versionDate": "2027-01-02",
+      "versionDescription": "AniNext 0.62.151: read the news in the app\n\nAniNext is an app for anime, manga and novels on iPhone and iPad, built with AI assistance.\n\nEn español: las noticias de Crunchyroll y Anime Corner se leen dentro de la app, con tamaño de letra, página sepia u oscura y videos.\nDownload and install\n\nDownload AniNext-0.62.151-build306-unsigned.ipa from Assets below. It is unsigned: sign and sideload it the way you prefer. It needs iOS or iPadOS 17 or later; the optional Safari extension needs 18 or later. This is an early community release, not an App Store or TestFlight build.\n\nUpdating? Install it over the old app, signed the same way, to keep your library.\n\nScreenshots · Setup · Discord · Report a…",
+      "downloadURL": "https://github.com/goon-123/AniNext/releases/download/v0.62.151/AniNext-0.62.151-build306-unsigned.ipa",
+      "size": 38539881,
+      "minOSVersion": "17.0",
+      "sourceGroup": "acg",
+      "installNotes": "早期社区发行；自备有权访问的来源。支持的扩展和播放兼容性因来源而异。",
+      "installNotesSource": "https://github.com/goon-123/AniNext/releases/tag/v0.62.151"
     },
     {
       "name": "Antunes",
@@ -1541,6 +1609,74 @@
       "sourceGroup": "other"
     },
     {
+      "name": "BBPlayer",
+      "bundleIdentifier": "com.roitium.bbplayer",
+      "developerName": "dusttrustrs",
+      "subtitle": "B 站音乐播放器",
+      "localizedDescription": "BBPlayer 的原生 iOS 音乐播放客户端。\n\n上游项目：https://github.com/dusttrustrs/BBPlayer-iOS\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/dusttrustrs.png?size=460",
+      "tintColor": "#D043B2",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.4.0",
+              "date": "2027-01-02",
+              "publishedAt": "2027-01-02T06:02:27Z",
+              "releasePublishedAt": "2027-01-02T06:02:27Z",
+              "prerelease": false,
+              "buildVersion": "1",
+              "buildNumber": "1",
+              "localizedDescription": "> 🏮 新年快乐，岁启新章！愿大家新的一年顺遂常伴。  \r\n> 本次 v1.4.0 带来多项重磅新特性：新增 MV 模式（双击封面同步播放 B 站视频与弹幕）、上线全新 「元旦」水墨国风主题、重构 手势多选与可自定义多选工具栏、打磨 上滑展开/下滑收起播放器动画、新增 定时关闭「播完当前曲目后停止」 与 歌单屏蔽/组内随机，并同步上游 v2.10.2 核心优化。\r\n\r\n---\r\n✨ 重点更新内容\r\n🎬 全新 MV 模式：同步视频与弹幕播放\r\n- 一键开启同步视频：在「设置 → 播放设置 → 播放器」新增 MV 模式 开关（默认关闭，可按需开启）。开启后，在音乐或播客播放页双击歌曲封面即可切换至与当前音频进度实时同步的 B 站视频画面，并支持原生弹幕显示与清晰度切换。\r\n- 高效缓冲与流畅操控：\r\n  - 移植本地 HLS 代理与缓冲优化逻辑，大幅缩短切换视频及倍速播放时的加载等待时间。\r\n  - 全屏/播放页支持：点击画面左/右侧快退或快进 15 秒、双指捏合缩放与拖拽画面、旋转锁定按钮、长按「下一首」2x 倍速播放、长按视频画面切换原生/分栏布局，以及临时关闭歌词预览卡片。\r\n  - 沉浸模式下自动隐藏冗余封面与标题，保留干净的视频与歌词阅读区域（支持双击视频或点击右上角关闭返回）。\r\n🏮 全新「元旦」水墨国风主题\r\n- 可扩展节日主题：在外观设置中支持自由切换「关闭 / 圣诞节 / 元旦」主题。\r\n- 水墨意境与国风装饰：\r\n  - 播放器水墨画境：在动态取色背景上融入克制的三叠水墨远山、墨梅斜枝、水墨祥云与朱砂方印；圆形封面、评论区与歌词页同步点缀红梅、六角红金宫灯与盘长…",
+              "downloadURL": "https://github.com/dusttrustrs/BBPlayer-iOS/releases/download/v1.4.0-iOS/BBPlayer_v1.4.0_iOS15_unsigned.ipa",
+              "size": 29731660,
+              "minOSVersion": "15.0",
+              "releaseTag": "v1.4.0-iOS",
+              "source": "https://github.com/dusttrustrs/BBPlayer-iOS/releases/tag/v1.4.0-iOS",
+              "assetUploadedAt": "2027-01-02T05:56:57Z",
+              "assetID": "987941667",
+              "assetDigest": "sha256:0162bcf330f8b71978915cf3ad160bc47f16948ab473af628bb607855164f093"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.4.0",
+          "date": "2027-01-02",
+          "publishedAt": "2027-01-02T06:02:27Z",
+          "releasePublishedAt": "2027-01-02T06:02:27Z",
+          "prerelease": false,
+          "buildVersion": "1",
+          "buildNumber": "1",
+          "localizedDescription": "> 🏮 新年快乐，岁启新章！愿大家新的一年顺遂常伴。  \r\n> 本次 v1.4.0 带来多项重磅新特性：新增 MV 模式（双击封面同步播放 B 站视频与弹幕）、上线全新 「元旦」水墨国风主题、重构 手势多选与可自定义多选工具栏、打磨 上滑展开/下滑收起播放器动画、新增 定时关闭「播完当前曲目后停止」 与 歌单屏蔽/组内随机，并同步上游 v2.10.2 核心优化。\r\n\r\n---\r\n✨ 重点更新内容\r\n🎬 全新 MV 模式：同步视频与弹幕播放\r\n- 一键开启同步视频：在「设置 → 播放设置 → 播放器」新增 MV 模式 开关（默认关闭，可按需开启）。开启后，在音乐或播客播放页双击歌曲封面即可切换至与当前音频进度实时同步的 B 站视频画面，并支持原生弹幕显示与清晰度切换。\r\n- 高效缓冲与流畅操控：\r\n  - 移植本地 HLS 代理与缓冲优化逻辑，大幅缩短切换视频及倍速播放时的加载等待时间。\r\n  - 全屏/播放页支持：点击画面左/右侧快退或快进 15 秒、双指捏合缩放与拖拽画面、旋转锁定按钮、长按「下一首」2x 倍速播放、长按视频画面切换原生/分栏布局，以及临时关闭歌词预览卡片。\r\n  - 沉浸模式下自动隐藏冗余封面与标题，保留干净的视频与歌词阅读区域（支持双击视频或点击右上角关闭返回）。\r\n🏮 全新「元旦」水墨国风主题\r\n- 可扩展节日主题：在外观设置中支持自由切换「关闭 / 圣诞节 / 元旦」主题。\r\n- 水墨意境与国风装饰：\r\n  - 播放器水墨画境：在动态取色背景上融入克制的三叠水墨远山、墨梅斜枝、水墨祥云与朱砂方印；圆形封面、评论区与歌词页同步点缀红梅、六角红金宫灯与盘长…",
+          "downloadURL": "https://github.com/dusttrustrs/BBPlayer-iOS/releases/download/v1.4.0-iOS/BBPlayer_v1.4.0_iOS15_unsigned.ipa",
+          "size": 29731660,
+          "minOSVersion": "15.0",
+          "releaseTag": "v1.4.0-iOS",
+          "source": "https://github.com/dusttrustrs/BBPlayer-iOS/releases/tag/v1.4.0-iOS",
+          "assetUploadedAt": "2027-01-02T05:56:57Z",
+          "assetID": "987941667",
+          "assetDigest": "sha256:0162bcf330f8b71978915cf3ad160bc47f16948ab473af628bb607855164f093"
+        }
+      ],
+      "version": "1.4.0",
+      "versionDate": "2027-01-02",
+      "versionDescription": "> 🏮 新年快乐，岁启新章！愿大家新的一年顺遂常伴。  \r\n> 本次 v1.4.0 带来多项重磅新特性：新增 MV 模式（双击封面同步播放 B 站视频与弹幕）、上线全新 「元旦」水墨国风主题、重构 手势多选与可自定义多选工具栏、打磨 上滑展开/下滑收起播放器动画、新增 定时关闭「播完当前曲目后停止」 与 歌单屏蔽/组内随机，并同步上游 v2.10.2 核心优化。\r\n\r\n---\r\n✨ 重点更新内容\r\n🎬 全新 MV 模式：同步视频与弹幕播放\r\n- 一键开启同步视频：在「设置 → 播放设置 → 播放器」新增 MV 模式 开关（默认关闭，可按需开启）。开启后，在音乐或播客播放页双击歌曲封面即可切换至与当前音频进度实时同步的 B 站视频画面，并支持原生弹幕显示与清晰度切换。\r\n- 高效缓冲与流畅操控：\r\n  - 移植本地 HLS 代理与缓冲优化逻辑，大幅缩短切换视频及倍速播放时的加载等待时间。\r\n  - 全屏/播放页支持：点击画面左/右侧快退或快进 15 秒、双指捏合缩放与拖拽画面、旋转锁定按钮、长按「下一首」2x 倍速播放、长按视频画面切换原生/分栏布局，以及临时关闭歌词预览卡片。\r\n  - 沉浸模式下自动隐藏冗余封面与标题，保留干净的视频与歌词阅读区域（支持双击视频或点击右上角关闭返回）。\r\n🏮 全新「元旦」水墨国风主题\r\n- 可扩展节日主题：在外观设置中支持自由切换「关闭 / 圣诞节 / 元旦」主题。\r\n- 水墨意境与国风装饰：\r\n  - 播放器水墨画境：在动态取色背景上融入克制的三叠水墨远山、墨梅斜枝、水墨祥云与朱砂方印；圆形封面、评论区与歌词页同步点缀红梅、六角红金宫灯与盘长…",
+      "downloadURL": "https://github.com/dusttrustrs/BBPlayer-iOS/releases/download/v1.4.0-iOS/BBPlayer_v1.4.0_iOS15_unsigned.ipa",
+      "size": 29731660,
+      "minOSVersion": "15.0",
+      "sourceGroup": "music",
+      "installNotes": "同一版本两个包共享 Bundle ID/版本/构建，只提供兼容 iOS15 的 old-dev 版。若需现代分支及 Live Activity，请在上游发行页另选 iOS26 文件；实测该包最低 iOS16.4。",
+      "installNotesSource": "https://github.com/dusttrustrs/BBPlayer-iOS/releases/tag/v1.4.0-iOS"
+    },
+    {
       "name": "BCD",
       "bundleIdentifier": "com.thebcd69.bcd",
       "developerName": "thebcd69",
@@ -2111,6 +2247,143 @@
       "minOSVersion": "26.0"
     },
     {
+      "name": "Cartouche",
+      "bundleIdentifier": "io.github.clabeuhtegrite.cartouche",
+      "developerName": "cartouche-app",
+      "subtitle": "自有 Switch 游戏启动器",
+      "localizedDescription": "基于 LiveContainer/SideStore 的自有游戏启动、签名及同步工具，不包含游戏数据。\n\n上游项目：https://github.com/cartouche-app/Cartouche\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/cartouche-app.png?size=460",
+      "tintColor": "#4E8DF5",
+      "category": "games",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.26.0",
+              "date": "2026-12-30",
+              "publishedAt": "2026-12-30T12:27:16Z",
+              "releasePublishedAt": "2026-12-30T12:27:16Z",
+              "prerelease": true,
+              "buildVersion": "0.26.0",
+              "buildNumber": "0.26.0",
+              "localizedDescription": "🧪 预发布 0.26.0（2026-12-30）\n\nCartouche 0.26.0 gives the games that start in its place a Home button, keeps a sign-in going when Apple's server cannot answer for a moment, and no longer keeps a game waiting for a NAS or a Mac that stopped answering.\n\n- Home button: the games that start in Cartouche's place, such as Mario Kart World, have one too: it pauses the game, and takes you back to Cartouche without closing the app yourself. Going back closes the game, so save first. A controller's Home button, or both its sticks held in for a second, do the same. Not tried on a real iPhone yet.\n- Signing in to Apple: when Apple's server cannot answer for a moment (error 503), Cartouche now asks it again by itself. Until now the si…",
+              "downloadURL": "https://github.com/cartouche-app/Cartouche/releases/download/v0.26.0/Cartouche-0.26.0-SideStore.ipa",
+              "size": 32630328,
+              "minOSVersion": "15.0",
+              "releaseTag": "v0.26.0",
+              "source": "https://github.com/cartouche-app/Cartouche/releases/tag/v0.26.0",
+              "assetUploadedAt": "2026-12-30T12:27:12Z",
+              "assetID": "971556091",
+              "assetDigest": "sha256:e9e1da74a0a6fc1b226de862b04585a75328c43bc7fff315e4999d82637bbe9a"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.26.0",
+          "date": "2026-12-30",
+          "publishedAt": "2026-12-30T12:27:16Z",
+          "releasePublishedAt": "2026-12-30T12:27:16Z",
+          "prerelease": true,
+          "buildVersion": "0.26.0",
+          "buildNumber": "0.26.0",
+          "localizedDescription": "🧪 预发布 0.26.0（2026-12-30）\n\nCartouche 0.26.0 gives the games that start in its place a Home button, keeps a sign-in going when Apple's server cannot answer for a moment, and no longer keeps a game waiting for a NAS or a Mac that stopped answering.\n\n- Home button: the games that start in Cartouche's place, such as Mario Kart World, have one too: it pauses the game, and takes you back to Cartouche without closing the app yourself. Going back closes the game, so save first. A controller's Home button, or both its sticks held in for a second, do the same. Not tried on a real iPhone yet.\n- Signing in to Apple: when Apple's server cannot answer for a moment (error 503), Cartouche now asks it again by itself. Until now the si…",
+          "downloadURL": "https://github.com/cartouche-app/Cartouche/releases/download/v0.26.0/Cartouche-0.26.0-SideStore.ipa",
+          "size": 32630328,
+          "minOSVersion": "15.0",
+          "releaseTag": "v0.26.0",
+          "source": "https://github.com/cartouche-app/Cartouche/releases/tag/v0.26.0",
+          "assetUploadedAt": "2026-12-30T12:27:12Z",
+          "assetID": "971556091",
+          "assetDigest": "sha256:e9e1da74a0a6fc1b226de862b04585a75328c43bc7fff315e4999d82637bbe9a"
+        }
+      ],
+      "version": "0.26.0",
+      "versionDate": "2026-12-30",
+      "versionDescription": "🧪 预发布 0.26.0（2026-12-30）\n\nCartouche 0.26.0 gives the games that start in its place a Home button, keeps a sign-in going when Apple's server cannot answer for a moment, and no longer keeps a game waiting for a NAS or a Mac that stopped answering.\n\n- Home button: the games that start in Cartouche's place, such as Mario Kart World, have one too: it pauses the game, and takes you back to Cartouche without closing the app yourself. Going back closes the game, so save first. A controller's Home button, or both its sticks held in for a second, do the same. Not tried on a real iPhone yet.\n- Signing in to Apple: when Apple's server cannot answer for a moment (error 503), Cartouche now asks it again by itself. Until now the si…",
+      "downloadURL": "https://github.com/cartouche-app/Cartouche/releases/download/v0.26.0/Cartouche-0.26.0-SideStore.ipa",
+      "size": 32630328,
+      "minOSVersion": "15.0",
+      "sourceGroup": "games",
+      "beta": true,
+      "installNotes": "按上游 SideStore 玩家源选 SideStore 版；其余两个同ID版本须按官方安装方式另选。包内最低 iOS15 不等于游戏运行要求，部分游戏要求 iOS26/设备条件。需自备合法游戏，谨慎使用签名和配对数据。",
+      "installNotesSource": "https://github.com/cartouche-app/Cartouche/releases/tag/v0.26.0"
+    },
+    {
+      "name": "CarWithin",
+      "bundleIdentifier": "com.hanlinzhou.SameDeviceCarPlayPoC",
+      "developerName": "xmz28",
+      "subtitle": "车载投屏与 CarPlay",
+      "localizedDescription": "支持本机 CarPlay、浏览器投屏、无线 CarLife 与兼容仪表。\n\n上游项目：https://github.com/xmz28/CarWithin\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/xmz28.png?size=460",
+      "tintColor": "#4E8DF5",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.5.0",
+              "date": "2026-12-31",
+              "publishedAt": "2026-12-31T07:39:21Z",
+              "releasePublishedAt": "2026-12-31T07:39:21Z",
+              "prerelease": false,
+              "buildVersion": "34",
+              "buildNumber": "34",
+              "localizedDescription": "CarWithin iOS 1.5.0（34）\n\niOS 27.4 暂不支持本机 CarPlay。 已升级的用户可先使用兼容模式显示 GPS 仪表。\n\n- 在「设置 → 投屏与显示」开启「启动后自动全屏」，iPhone 收到首帧后自动进入全屏。默认关闭，退出后本次投屏重连不会再次自动全屏。\n- CarPlay 图标新增「超大（实验）」档位。实际大小与菜单位置由系统和画布比例决定。\n- 改善音频中断结束后的后台投屏恢复，减少切换蓝牙设备时不必要的扬声器切换。诊断日志增加音频路由和恢复记录。\n安装与验证\n\n下载 CarWithin-1.5.0-unsigned.ipa 后自行签名。覆盖安装请沿用原有 Bundle ID 和兼容的签名方式。IPA 包含 MFi 测试身份，源码包不含该身份。\n\n开发版使用 iPhone 和 Mac 模拟春风 6.2 寸仪表，在模拟音频中断并使监听器失效后，两次均恢复后台画面。真实长通话和不同蓝牙耳机仍需实车验证。",
+              "downloadURL": "https://github.com/xmz28/CarWithin/releases/download/v1.5.0/CarWithin-1.5.0-unsigned.ipa",
+              "size": 7571396,
+              "minOSVersion": "16.0",
+              "releaseTag": "v1.5.0",
+              "source": "https://github.com/xmz28/CarWithin/releases/tag/v1.5.0",
+              "assetUploadedAt": "2026-12-31T07:38:32Z",
+              "assetID": "976674460",
+              "assetDigest": "sha256:a4f84393cfd2c25a88dd8782525cbd1014d543fcf9ffc1fcd5e834ac0afb7a39"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.5.0",
+          "date": "2026-12-31",
+          "publishedAt": "2026-12-31T07:39:21Z",
+          "releasePublishedAt": "2026-12-31T07:39:21Z",
+          "prerelease": false,
+          "buildVersion": "34",
+          "buildNumber": "34",
+          "localizedDescription": "CarWithin iOS 1.5.0（34）\n\niOS 27.4 暂不支持本机 CarPlay。 已升级的用户可先使用兼容模式显示 GPS 仪表。\n\n- 在「设置 → 投屏与显示」开启「启动后自动全屏」，iPhone 收到首帧后自动进入全屏。默认关闭，退出后本次投屏重连不会再次自动全屏。\n- CarPlay 图标新增「超大（实验）」档位。实际大小与菜单位置由系统和画布比例决定。\n- 改善音频中断结束后的后台投屏恢复，减少切换蓝牙设备时不必要的扬声器切换。诊断日志增加音频路由和恢复记录。\n安装与验证\n\n下载 CarWithin-1.5.0-unsigned.ipa 后自行签名。覆盖安装请沿用原有 Bundle ID 和兼容的签名方式。IPA 包含 MFi 测试身份，源码包不含该身份。\n\n开发版使用 iPhone 和 Mac 模拟春风 6.2 寸仪表，在模拟音频中断并使监听器失效后，两次均恢复后台画面。真实长通话和不同蓝牙耳机仍需实车验证。",
+          "downloadURL": "https://github.com/xmz28/CarWithin/releases/download/v1.5.0/CarWithin-1.5.0-unsigned.ipa",
+          "size": 7571396,
+          "minOSVersion": "16.0",
+          "releaseTag": "v1.5.0",
+          "source": "https://github.com/xmz28/CarWithin/releases/tag/v1.5.0",
+          "assetUploadedAt": "2026-12-31T07:38:32Z",
+          "assetID": "976674460",
+          "assetDigest": "sha256:a4f84393cfd2c25a88dd8782525cbd1014d543fcf9ffc1fcd5e834ac0afb7a39"
+        }
+      ],
+      "version": "1.5.0",
+      "versionDate": "2026-12-31",
+      "versionDescription": "CarWithin iOS 1.5.0（34）\n\niOS 27.4 暂不支持本机 CarPlay。 已升级的用户可先使用兼容模式显示 GPS 仪表。\n\n- 在「设置 → 投屏与显示」开启「启动后自动全屏」，iPhone 收到首帧后自动进入全屏。默认关闭，退出后本次投屏重连不会再次自动全屏。\n- CarPlay 图标新增「超大（实验）」档位。实际大小与菜单位置由系统和画布比例决定。\n- 改善音频中断结束后的后台投屏恢复，减少切换蓝牙设备时不必要的扬声器切换。诊断日志增加音频路由和恢复记录。\n安装与验证\n\n下载 CarWithin-1.5.0-unsigned.ipa 后自行签名。覆盖安装请沿用原有 Bundle ID 和兼容的签名方式。IPA 包含 MFi 测试身份，源码包不含该身份。\n\n开发版使用 iPhone 和 Mac 模拟春风 6.2 寸仪表，在模拟音频中断并使监听器失效后，两次均恢复后台画面。真实长通话和不同蓝牙耳机仍需实车验证。",
+      "downloadURL": "https://github.com/xmz28/CarWithin/releases/download/v1.5.0/CarWithin-1.5.0-unsigned.ipa",
+      "size": 7571396,
+      "minOSVersion": "16.0",
+      "sourceGroup": "tools",
+      "installNotes": "仅 iOS 未签名 IPA。上游提醒本机 CarPlay 用户暂缓升 iOS 27.4，部分车型属实验；请遵守交通安全，行车时勿操作。",
+      "installNotesSource": "https://github.com/xmz28/CarWithin/releases/tag/v1.5.0"
+    },
+    {
       "name": "Chance",
       "bundleIdentifier": "com.moffatman.chan",
       "developerName": "moffatman",
@@ -2281,6 +2554,74 @@
       "sourceGroup": "video",
       "installNotes": "需自行签名；遵守平台服务条款，登录未做真机验证。",
       "installNotesSource": "https://github.com/Rone89/cilicili/releases/tag/v2.3.2"
+    },
+    {
+      "name": "Cloudn",
+      "bundleIdentifier": "com.mengangs.Cloudn",
+      "developerName": "mengangs",
+      "subtitle": "网盘客户端",
+      "localizedDescription": "本地解析与管理多种网盘的分享和自有文件。\n\n上游项目：https://github.com/mengangs/Cloudn\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/mengangs.png?size=460",
+      "tintColor": "#F26D9C",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.4.2",
+              "date": "2026-11-14",
+              "publishedAt": "2026-11-14T07:41:19Z",
+              "releasePublishedAt": "2026-11-14T07:41:19Z",
+              "prerelease": false,
+              "buildVersion": "15",
+              "buildNumber": "15",
+              "localizedDescription": "Cloudn 1.4.2\n\n这一版新增 SideStore / AltStore 侧载软件源支持，修复 Instagram 网页登录点「完成」卡住的问题，并带来多项稳定性、解析与性能优化。\n新增与改进\n\n- SideStore / AltStore 软件源：新增 altstore.json 订阅源并在发版时自动更新；在「设置 › 更新 › 添加侧载软件源」中可一键添加到 SideStore / AltStore 或复制源地址。\n- Instagram 网页登录修复：支持从 sessionid 提取用户 ID 并补全 ds_user_id，实时合并页面 document.cookie，放宽非登录页重定向时的校验误判，并在未检测到登录态或校验失败时弹出明确提示。\n- 并发与稳定性优化：加强下载与解析任务防重入保护、完善各网盘/视频解析器与分享扩展边界处理，提升列表滚动、实时活动与无障碍体验。\n安装\n\n推荐通过 SideStore / AltStore 订阅本仓库软件源直接接收更新；也可下载下方附件里的 Cloudn-v1.4.2.ipa 自行签名后安装（需要 iOS 17 及以上）。",
+              "downloadURL": "https://github.com/mengangs/Cloudn/releases/download/v1.4.2/Cloudn-v1.4.2.ipa",
+              "size": 9034290,
+              "minOSVersion": "17.0",
+              "releaseTag": "v1.4.2",
+              "source": "https://github.com/mengangs/Cloudn/releases/tag/v1.4.2",
+              "assetUploadedAt": "2026-11-14T07:41:18Z",
+              "assetID": "746722699",
+              "assetDigest": "sha256:469881a2ebc827a2eaead2bdde9adaee469d4c34aec6e7b0028ca0925c008885"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.4.2",
+          "date": "2026-11-14",
+          "publishedAt": "2026-11-14T07:41:19Z",
+          "releasePublishedAt": "2026-11-14T07:41:19Z",
+          "prerelease": false,
+          "buildVersion": "15",
+          "buildNumber": "15",
+          "localizedDescription": "Cloudn 1.4.2\n\n这一版新增 SideStore / AltStore 侧载软件源支持，修复 Instagram 网页登录点「完成」卡住的问题，并带来多项稳定性、解析与性能优化。\n新增与改进\n\n- SideStore / AltStore 软件源：新增 altstore.json 订阅源并在发版时自动更新；在「设置 › 更新 › 添加侧载软件源」中可一键添加到 SideStore / AltStore 或复制源地址。\n- Instagram 网页登录修复：支持从 sessionid 提取用户 ID 并补全 ds_user_id，实时合并页面 document.cookie，放宽非登录页重定向时的校验误判，并在未检测到登录态或校验失败时弹出明确提示。\n- 并发与稳定性优化：加强下载与解析任务防重入保护、完善各网盘/视频解析器与分享扩展边界处理，提升列表滚动、实时活动与无障碍体验。\n安装\n\n推荐通过 SideStore / AltStore 订阅本仓库软件源直接接收更新；也可下载下方附件里的 Cloudn-v1.4.2.ipa 自行签名后安装（需要 iOS 17 及以上）。",
+          "downloadURL": "https://github.com/mengangs/Cloudn/releases/download/v1.4.2/Cloudn-v1.4.2.ipa",
+          "size": 9034290,
+          "minOSVersion": "17.0",
+          "releaseTag": "v1.4.2",
+          "source": "https://github.com/mengangs/Cloudn/releases/tag/v1.4.2",
+          "assetUploadedAt": "2026-11-14T07:41:18Z",
+          "assetID": "746722699",
+          "assetDigest": "sha256:469881a2ebc827a2eaead2bdde9adaee469d4c34aec6e7b0028ca0925c008885"
+        }
+      ],
+      "version": "1.4.2",
+      "versionDate": "2026-11-14",
+      "versionDescription": "Cloudn 1.4.2\n\n这一版新增 SideStore / AltStore 侧载软件源支持，修复 Instagram 网页登录点「完成」卡住的问题，并带来多项稳定性、解析与性能优化。\n新增与改进\n\n- SideStore / AltStore 软件源：新增 altstore.json 订阅源并在发版时自动更新；在「设置 › 更新 › 添加侧载软件源」中可一键添加到 SideStore / AltStore 或复制源地址。\n- Instagram 网页登录修复：支持从 sessionid 提取用户 ID 并补全 ds_user_id，实时合并页面 document.cookie，放宽非登录页重定向时的校验误判，并在未检测到登录态或校验失败时弹出明确提示。\n- 并发与稳定性优化：加强下载与解析任务防重入保护、完善各网盘/视频解析器与分享扩展边界处理，提升列表滚动、实时活动与无障碍体验。\n安装\n\n推荐通过 SideStore / AltStore 订阅本仓库软件源直接接收更新；也可下载下方附件里的 Cloudn-v1.4.2.ipa 自行签名后安装（需要 iOS 17 及以上）。",
+      "downloadURL": "https://github.com/mengangs/Cloudn/releases/download/v1.4.2/Cloudn-v1.4.2.ipa",
+      "size": 9034290,
+      "minOSVersion": "17.0",
+      "sourceGroup": "tools",
+      "installNotes": "涉及网盘账号和文件权限；上游声明夸克/UC 中文口令可经用户同意发送至第三方解析服务，可关闭。仅访问获授权文件。",
+      "installNotesSource": "https://github.com/mengangs/Cloudn/releases/tag/v1.4.2"
     },
     {
       "name": "Code App",
@@ -4165,6 +4506,74 @@
       "installNotesSource": "https://github.com/sngxpro3/Getipa/releases/tag/v1.5.9"
     },
     {
+      "name": "Ghost Remote",
+      "bundleIdentifier": "wiki.qaq.GhostRemote",
+      "developerName": "owngoal-dev",
+      "subtitle": "Ghostty 远程终端",
+      "localizedDescription": "供普通 iPhone/iPad 连接安装 GhostVT 的远程主机的客户端。\n\n上游项目：https://github.com/owngoal-dev/iGhostVT\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/owngoal-dev.png?size=460",
+      "tintColor": "#42D142",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.7.8",
+              "date": "2026-12-30",
+              "publishedAt": "2026-12-30T10:52:37Z",
+              "releasePublishedAt": "2026-12-30T10:52:37Z",
+              "prerelease": false,
+              "buildVersion": "483",
+              "buildNumber": "483",
+              "localizedDescription": "iGhostVT 1.7.8-483 fixes rootless command execution and user lookup in ighostvtd-io; it connects to devices on any 1.7 release.\n\n- Running a command with an unprefixed executable path such as /bin/sh — including MCP shell_exec with its default shell and ighostvt-cli new -- /bin/sh ... — failed with .invalidRequest on rootless (/var/jb) devices because ShellLaunch.validate checked only the literal path. Command validation and login-shell lookup now resolve unprefixed paths under the active bootstrap prefix without double-prefixing paths already under /var/jb.\n- On rootless devices without /var/jb/etc/passwd (or without a mobile entry in the bootstrap passwd file), ighostvtd-io could fail to r…",
+              "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.8-483/GhostRemote-1.7.8-483.ipa",
+              "size": 7207021,
+              "minOSVersion": "15.0",
+              "releaseTag": "v1.7.8-483",
+              "source": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.8-483",
+              "assetUploadedAt": "2026-12-30T10:52:26Z",
+              "assetID": "971108387",
+              "assetDigest": "sha256:f43c124021b72e3b2d31a7df3a005c9d444ddacc77efc2c2a8a3a41601f4880d"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.7.8",
+          "date": "2026-12-30",
+          "publishedAt": "2026-12-30T10:52:37Z",
+          "releasePublishedAt": "2026-12-30T10:52:37Z",
+          "prerelease": false,
+          "buildVersion": "483",
+          "buildNumber": "483",
+          "localizedDescription": "iGhostVT 1.7.8-483 fixes rootless command execution and user lookup in ighostvtd-io; it connects to devices on any 1.7 release.\n\n- Running a command with an unprefixed executable path such as /bin/sh — including MCP shell_exec with its default shell and ighostvt-cli new -- /bin/sh ... — failed with .invalidRequest on rootless (/var/jb) devices because ShellLaunch.validate checked only the literal path. Command validation and login-shell lookup now resolve unprefixed paths under the active bootstrap prefix without double-prefixing paths already under /var/jb.\n- On rootless devices without /var/jb/etc/passwd (or without a mobile entry in the bootstrap passwd file), ighostvtd-io could fail to r…",
+          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.8-483/GhostRemote-1.7.8-483.ipa",
+          "size": 7207021,
+          "minOSVersion": "15.0",
+          "releaseTag": "v1.7.8-483",
+          "source": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.8-483",
+          "assetUploadedAt": "2026-12-30T10:52:26Z",
+          "assetID": "971108387",
+          "assetDigest": "sha256:f43c124021b72e3b2d31a7df3a005c9d444ddacc77efc2c2a8a3a41601f4880d"
+        }
+      ],
+      "version": "1.7.8",
+      "versionDate": "2026-12-30",
+      "versionDescription": "iGhostVT 1.7.8-483 fixes rootless command execution and user lookup in ighostvtd-io; it connects to devices on any 1.7 release.\n\n- Running a command with an unprefixed executable path such as /bin/sh — including MCP shell_exec with its default shell and ighostvt-cli new -- /bin/sh ... — failed with .invalidRequest on rootless (/var/jb) devices because ShellLaunch.validate checked only the literal path. Command validation and login-shell lookup now resolve unprefixed paths under the active bootstrap prefix without double-prefixing paths already under /var/jb.\n- On rootless devices without /var/jb/etc/passwd (or without a mobile entry in the bootstrap passwd file), ighostvtd-io could fail to r…",
+      "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.8-483/GhostRemote-1.7.8-483.ipa",
+      "size": 7207021,
+      "minOSVersion": "15.0",
+      "sourceGroup": "tools",
+      "installNotes": "仅 GhostRemote 普通侧载包；远程主机需要相应环境，连接和控制仅限有权访问的主机。",
+      "installNotesSource": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.8-483"
+    },
+    {
       "name": "Hackers",
       "bundleIdentifier": "com.weiranzhang.Hackers",
       "developerName": "weiran",
@@ -4231,6 +4640,74 @@
       "sourceGroup": "social",
       "installNotes": "上游 IPA 需自行签名；登录及小组件功能未做真机验证。",
       "installNotesSource": "https://github.com/weiran/Hackers/releases/tag/v5.7.0%2B183"
+    },
+    {
+      "name": "Halopane",
+      "bundleIdentifier": "io.github.koksalberkay.halopane",
+      "developerName": "KoksalBerkay",
+      "subtitle": "VITURE XR 多屏浏览",
+      "localizedDescription": "用于 VITURE XR 眼镜的多屏浏览与空间媒体工具。\n\n上游项目：https://github.com/KoksalBerkay/Halopane\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/KoksalBerkay.png?size=460",
+      "tintColor": "#CFA94A",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.2.2",
+              "date": "2026-11-30",
+              "publishedAt": "2026-11-30T16:55:33Z",
+              "releasePublishedAt": "2026-11-30T16:55:33Z",
+              "prerelease": false,
+              "buildVersion": "5",
+              "buildNumber": "5",
+              "localizedDescription": "- Fixed Halopane getting stuck on Waiting for head tracking when external display updates stall. Verified on iPhone 17.\n- Instagram now opens as the desktop site by default so videos open at the correct width. Saved site preferences still apply.",
+              "downloadURL": "https://github.com/KoksalBerkay/Halopane/releases/download/v0.2.2/Halopane.ipa",
+              "size": 21796044,
+              "minOSVersion": "16.0",
+              "releaseTag": "v0.2.2",
+              "source": "https://github.com/KoksalBerkay/Halopane/releases/tag/v0.2.2",
+              "assetUploadedAt": "2026-11-30T16:55:19Z",
+              "assetID": "813584212",
+              "assetDigest": "sha256:71bbd1953cca3968c5bdb12a114f1be85291909d95b86b6c32ee6dba5fd0adca"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.2.2",
+          "date": "2026-11-30",
+          "publishedAt": "2026-11-30T16:55:33Z",
+          "releasePublishedAt": "2026-11-30T16:55:33Z",
+          "prerelease": false,
+          "buildVersion": "5",
+          "buildNumber": "5",
+          "localizedDescription": "- Fixed Halopane getting stuck on Waiting for head tracking when external display updates stall. Verified on iPhone 17.\n- Instagram now opens as the desktop site by default so videos open at the correct width. Saved site preferences still apply.",
+          "downloadURL": "https://github.com/KoksalBerkay/Halopane/releases/download/v0.2.2/Halopane.ipa",
+          "size": 21796044,
+          "minOSVersion": "16.0",
+          "releaseTag": "v0.2.2",
+          "source": "https://github.com/KoksalBerkay/Halopane/releases/tag/v0.2.2",
+          "assetUploadedAt": "2026-11-30T16:55:19Z",
+          "assetID": "813584212",
+          "assetDigest": "sha256:71bbd1953cca3968c5bdb12a114f1be85291909d95b86b6c32ee6dba5fd0adca"
+        }
+      ],
+      "version": "0.2.2",
+      "versionDate": "2026-11-30",
+      "versionDescription": "- Fixed Halopane getting stuck on Waiting for head tracking when external display updates stall. Verified on iPhone 17.\n- Instagram now opens as the desktop site by default so videos open at the correct width. Saved site preferences still apply.",
+      "downloadURL": "https://github.com/KoksalBerkay/Halopane/releases/download/v0.2.2/Halopane.ipa",
+      "size": 21796044,
+      "minOSVersion": "16.0",
+      "sourceGroup": "tools",
+      "installNotes": "上游仅实测 VITURE Luma Ultra + USB-C XR Charging Adapter Ultra + iPhone16 Pro Max + LiveContainer；其他设备兼容性未确认。",
+      "installNotesSource": "https://github.com/KoksalBerkay/Halopane/releases/tag/v0.2.2"
     },
     {
       "name": "Helix",
@@ -7989,6 +8466,74 @@
       "beta": true
     },
     {
+      "name": "Orca iOS",
+      "bundleIdentifier": "com.thm.orcaios",
+      "developerName": "huami1314",
+      "subtitle": "远程开发代理客户端",
+      "localizedDescription": "Orca 社区维护的 iPhone 客户端，支持聊天、终端及工作区。\n\n上游项目：https://github.com/huami1314/orca-ios\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/huami1314.png?size=460",
+      "tintColor": "#36D9AD",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.2.1",
+              "date": "2026-12-26",
+              "publishedAt": "2026-12-26T16:23:01Z",
+              "releasePublishedAt": "2026-12-26T16:23:01Z",
+              "prerelease": false,
+              "buildVersion": "13",
+              "buildNumber": "13",
+              "localizedDescription": "Added\n\n- A Usage widget for the Home Screen, small and medium: an agent's limits, how full they are and when they reset, with a button that has the computer read them again. It needs an app group from whoever signs the app.\n- A space in the empty field takes the suggested prompt, as a swipe does, and the suggestion says so.\nChanged\n\n- Writing is always in the card, with the model beside the +. The one-line form used while the phone stood half open is gone.\n- Beside a list on an unfolded iPhone Duo, the composer rests level with the list's bar.\nFixed\n\n- The relay session was let go about half a minute after leaving the app, so coming back meant connecting again. It is kept, as before 0.2.0.\n-…",
+              "downloadURL": "https://github.com/huami1314/orca-ios/releases/download/v0.2.1/Orca-iOS-v0.2.1-unsigned.ipa",
+              "size": 20966216,
+              "minOSVersion": "26.0",
+              "releaseTag": "v0.2.1",
+              "source": "https://github.com/huami1314/orca-ios/releases/tag/v0.2.1",
+              "assetUploadedAt": "2026-12-26T16:22:58Z",
+              "assetID": "947404029",
+              "assetDigest": "sha256:28d6c14b1b4ad4575e42bf7e7920d313561b08a51f7a16478dbf58d31486979d"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.2.1",
+          "date": "2026-12-26",
+          "publishedAt": "2026-12-26T16:23:01Z",
+          "releasePublishedAt": "2026-12-26T16:23:01Z",
+          "prerelease": false,
+          "buildVersion": "13",
+          "buildNumber": "13",
+          "localizedDescription": "Added\n\n- A Usage widget for the Home Screen, small and medium: an agent's limits, how full they are and when they reset, with a button that has the computer read them again. It needs an app group from whoever signs the app.\n- A space in the empty field takes the suggested prompt, as a swipe does, and the suggestion says so.\nChanged\n\n- Writing is always in the card, with the model beside the +. The one-line form used while the phone stood half open is gone.\n- Beside a list on an unfolded iPhone Duo, the composer rests level with the list's bar.\nFixed\n\n- The relay session was let go about half a minute after leaving the app, so coming back meant connecting again. It is kept, as before 0.2.0.\n-…",
+          "downloadURL": "https://github.com/huami1314/orca-ios/releases/download/v0.2.1/Orca-iOS-v0.2.1-unsigned.ipa",
+          "size": 20966216,
+          "minOSVersion": "26.0",
+          "releaseTag": "v0.2.1",
+          "source": "https://github.com/huami1314/orca-ios/releases/tag/v0.2.1",
+          "assetUploadedAt": "2026-12-26T16:22:58Z",
+          "assetID": "947404029",
+          "assetDigest": "sha256:28d6c14b1b4ad4575e42bf7e7920d313561b08a51f7a16478dbf58d31486979d"
+        }
+      ],
+      "version": "0.2.1",
+      "versionDate": "2026-12-26",
+      "versionDescription": "Added\n\n- A Usage widget for the Home Screen, small and medium: an agent's limits, how full they are and when they reset, with a button that has the computer read them again. It needs an app group from whoever signs the app.\n- A space in the empty field takes the suggested prompt, as a swipe does, and the suggestion says so.\nChanged\n\n- Writing is always in the card, with the model beside the +. The one-line form used while the phone stood half open is gone.\n- Beside a list on an unfolded iPhone Duo, the composer rests level with the list's bar.\nFixed\n\n- The relay session was let go about half a minute after leaving the app, so coming back meant connecting again. It is kept, as before 0.2.0.\n-…",
+      "downloadURL": "https://github.com/huami1314/orca-ios/releases/download/v0.2.1/Orca-iOS-v0.2.1-unsigned.ipa",
+      "size": 20966216,
+      "minOSVersion": "26.0",
+      "sourceGroup": "tools",
+      "installNotes": "需配套 Orca 主机；社区推送网关是第三方选项，亦可自建；切换网关会影响官方客户端通知。保护工作区与配对凭据。",
+      "installNotesSource": "https://github.com/huami1314/orca-ios/releases/tag/v0.2.1"
+    },
+    {
       "name": "Orchard",
       "bundleIdentifier": "com.makr.orchard",
       "developerName": "MakrSas",
@@ -8392,6 +8937,74 @@
       "downloadURL": "https://github.com/youshen2/PicaX/releases/download/v1.4.3/PicaX-unsigned.ipa",
       "size": 27536733,
       "minOSVersion": "15.2"
+    },
+    {
+      "name": "PiliNara",
+      "bundleIdentifier": "com.example.pilinara",
+      "developerName": "Starfallan",
+      "subtitle": "第三方 B 站客户端",
+      "localizedDescription": "PiliPlus 的独立 GPL-3.0 衍生客户端。\n\n上游项目：https://github.com/Starfallan/PiliNara\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/Starfallan.png?size=460",
+      "tintColor": "#32D2CD",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2.2.2",
+              "date": "2026-12-24",
+              "publishedAt": "2026-12-24T05:18:19Z",
+              "releasePublishedAt": "2026-12-24T05:15:03Z",
+              "prerelease": false,
+              "buildVersion": "6344",
+              "buildNumber": "6344",
+              "localizedDescription": "2.2.2 -[Anastasya] - 2026-12-24\n\n说明：本版本合并了上游修改与部分近期修复，暂未合并 Refa UI 相关大改动，等待后续版本再看。替换了失效的空降助手地址，并且修复了第三方 CDN 无法打开部分视频的问题，旧版本的推荐尽快更新\n\n本版重点：新增双指双击开关弹幕、过滤列表筛选、AI 多P上下文与跨P跳转、可搜索虚拟化选择器、修复了第三方 CDN 无法加载部分视频的问题，SponsorBlock 切换 ReBSB 节点与 AIGC 标签支持、合集多P一键缓存及 Windows SMTC 时间轴控制；重写弹幕合并大幅提速；上游带来 Flutter 3.50.2、通知栏切集、听视频连播与直播弹幕/SC 纯文本复制；重点修复小窗缩放/生命周期、CDN 换源、直播间菜单崩溃、音量增强与 Linux 打包问题。\nAdded\n- 双指双击快捷开关弹幕：移动端双指双击开关弹幕，可在弹幕设置中开关（默认开启）。（#534）\n- 过滤列表支持筛选：关键词过滤与屏蔽用户弹窗新增「筛选」栏，校验失败自动退出筛选态定位报错。（#540）\n- SponsorBlock 节点与 AIGC 标签：默认切换至 ReBSB 并新增节点选择器，适配 AIGC 整片标签与子项提交。\n- AI 对话多P与交互升级：支持追加多P分P上下文及跨P时间戳跳转；长文本提示自动收起，模板下拉换为 MD3E 菜单。\n- 可搜索虚拟化选择器：AI 模型与字体设置改用可搜索虚拟化弹窗/抽屉，消除长列表卡顿并保留字体预览。\n- 合集下载多P一键缓存：合集下载面板点击多P视频卡片可确认缓存全部有效分P。\n-…",
+              "downloadURL": "https://github.com/Starfallan/PiliNara/releases/download/2.2.2/PiliNara_ios_2.2.2%2B6344.ipa",
+              "size": 26864765,
+              "minOSVersion": "15.0",
+              "releaseTag": "2.2.2",
+              "source": "https://github.com/Starfallan/PiliNara/releases/tag/2.2.2",
+              "assetUploadedAt": "2026-12-24T05:18:19Z",
+              "assetID": "932512526",
+              "assetDigest": "sha256:c223738f1a852d75288bf8428e071b2d079d94ff66d76dd3208b8ed43ee26c13"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "2.2.2",
+          "date": "2026-12-24",
+          "publishedAt": "2026-12-24T05:18:19Z",
+          "releasePublishedAt": "2026-12-24T05:15:03Z",
+          "prerelease": false,
+          "buildVersion": "6344",
+          "buildNumber": "6344",
+          "localizedDescription": "2.2.2 -[Anastasya] - 2026-12-24\n\n说明：本版本合并了上游修改与部分近期修复，暂未合并 Refa UI 相关大改动，等待后续版本再看。替换了失效的空降助手地址，并且修复了第三方 CDN 无法打开部分视频的问题，旧版本的推荐尽快更新\n\n本版重点：新增双指双击开关弹幕、过滤列表筛选、AI 多P上下文与跨P跳转、可搜索虚拟化选择器、修复了第三方 CDN 无法加载部分视频的问题，SponsorBlock 切换 ReBSB 节点与 AIGC 标签支持、合集多P一键缓存及 Windows SMTC 时间轴控制；重写弹幕合并大幅提速；上游带来 Flutter 3.50.2、通知栏切集、听视频连播与直播弹幕/SC 纯文本复制；重点修复小窗缩放/生命周期、CDN 换源、直播间菜单崩溃、音量增强与 Linux 打包问题。\nAdded\n- 双指双击快捷开关弹幕：移动端双指双击开关弹幕，可在弹幕设置中开关（默认开启）。（#534）\n- 过滤列表支持筛选：关键词过滤与屏蔽用户弹窗新增「筛选」栏，校验失败自动退出筛选态定位报错。（#540）\n- SponsorBlock 节点与 AIGC 标签：默认切换至 ReBSB 并新增节点选择器，适配 AIGC 整片标签与子项提交。\n- AI 对话多P与交互升级：支持追加多P分P上下文及跨P时间戳跳转；长文本提示自动收起，模板下拉换为 MD3E 菜单。\n- 可搜索虚拟化选择器：AI 模型与字体设置改用可搜索虚拟化弹窗/抽屉，消除长列表卡顿并保留字体预览。\n- 合集下载多P一键缓存：合集下载面板点击多P视频卡片可确认缓存全部有效分P。\n-…",
+          "downloadURL": "https://github.com/Starfallan/PiliNara/releases/download/2.2.2/PiliNara_ios_2.2.2%2B6344.ipa",
+          "size": 26864765,
+          "minOSVersion": "15.0",
+          "releaseTag": "2.2.2",
+          "source": "https://github.com/Starfallan/PiliNara/releases/tag/2.2.2",
+          "assetUploadedAt": "2026-12-24T05:18:19Z",
+          "assetID": "932512526",
+          "assetDigest": "sha256:c223738f1a852d75288bf8428e071b2d079d94ff66d76dd3208b8ed43ee26c13"
+        }
+      ],
+      "version": "2.2.2",
+      "versionDate": "2026-12-24",
+      "versionDescription": "2.2.2 -[Anastasya] - 2026-12-24\n\n说明：本版本合并了上游修改与部分近期修复，暂未合并 Refa UI 相关大改动，等待后续版本再看。替换了失效的空降助手地址，并且修复了第三方 CDN 无法打开部分视频的问题，旧版本的推荐尽快更新\n\n本版重点：新增双指双击开关弹幕、过滤列表筛选、AI 多P上下文与跨P跳转、可搜索虚拟化选择器、修复了第三方 CDN 无法加载部分视频的问题，SponsorBlock 切换 ReBSB 节点与 AIGC 标签支持、合集多P一键缓存及 Windows SMTC 时间轴控制；重写弹幕合并大幅提速；上游带来 Flutter 3.50.2、通知栏切集、听视频连播与直播弹幕/SC 纯文本复制；重点修复小窗缩放/生命周期、CDN 换源、直播间菜单崩溃、音量增强与 Linux 打包问题。\nAdded\n- 双指双击快捷开关弹幕：移动端双指双击开关弹幕，可在弹幕设置中开关（默认开启）。（#534）\n- 过滤列表支持筛选：关键词过滤与屏蔽用户弹窗新增「筛选」栏，校验失败自动退出筛选态定位报错。（#540）\n- SponsorBlock 节点与 AIGC 标签：默认切换至 ReBSB 并新增节点选择器，适配 AIGC 整片标签与子项提交。\n- AI 对话多P与交互升级：支持追加多P分P上下文及跨P时间戳跳转；长文本提示自动收起，模板下拉换为 MD3E 菜单。\n- 可搜索虚拟化选择器：AI 模型与字体设置改用可搜索虚拟化弹窗/抽屉，消除长列表卡顿并保留字体预览。\n- 合集下载多P一键缓存：合集下载面板点击多P视频卡片可确认缓存全部有效分P。\n-…",
+      "downloadURL": "https://github.com/Starfallan/PiliNara/releases/download/2.2.2/PiliNara_ios_2.2.2%2B6344.ipa",
+      "size": 26864765,
+      "minOSVersion": "15.0",
+      "sourceGroup": "video",
+      "installNotes": "与 PiliPlus 是独立包名；第三方服务登录和播放请遵守平台条款。",
+      "installNotesSource": "https://github.com/Starfallan/PiliNara/releases/tag/2.2.2"
     },
     {
       "name": "PiliPlus",
@@ -9615,6 +10228,74 @@
       "installNotesSource": "https://github.com/Darklessing/ReelFlow"
     },
     {
+      "name": "RepoPocket",
+      "bundleIdentifier": "com.wm0104.RepoPocket",
+      "developerName": "wm0104",
+      "subtitle": "GitHub 移动客户端",
+      "localizedDescription": "浏览仓库、编辑文本、提交文件及管理发行和 Actions。\n\n上游项目：https://github.com/wm0104/RepoPocket\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/wm0104.png?size=460",
+      "tintColor": "#B655CE",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.2.9",
+              "date": "2026-12-01",
+              "publishedAt": "2026-12-01T22:00:32Z",
+              "releasePublishedAt": "2026-12-01T22:00:32Z",
+              "prerelease": false,
+              "buildVersion": "1.2.9",
+              "buildNumber": "1.2.9",
+              "localizedDescription": "新增相册照片上传\n\n支持仓库上传、本地项目导入和 Issue／PR 评论插图。",
+              "downloadURL": "https://github.com/wm0104/RepoPocket/releases/download/v1.2.9/RepoPocket.ipa",
+              "size": 13588573,
+              "minOSVersion": "15.0",
+              "releaseTag": "v1.2.9",
+              "source": "https://github.com/wm0104/RepoPocket/releases/tag/v1.2.9",
+              "assetUploadedAt": "2026-12-01T22:00:28Z",
+              "assetID": "819418226",
+              "assetDigest": "sha256:8255d763f4dee868c56631732f98c42a9f37a03991b19cb6acd72a1f21d765ce"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.2.9",
+          "date": "2026-12-01",
+          "publishedAt": "2026-12-01T22:00:32Z",
+          "releasePublishedAt": "2026-12-01T22:00:32Z",
+          "prerelease": false,
+          "buildVersion": "1.2.9",
+          "buildNumber": "1.2.9",
+          "localizedDescription": "新增相册照片上传\n\n支持仓库上传、本地项目导入和 Issue／PR 评论插图。",
+          "downloadURL": "https://github.com/wm0104/RepoPocket/releases/download/v1.2.9/RepoPocket.ipa",
+          "size": 13588573,
+          "minOSVersion": "15.0",
+          "releaseTag": "v1.2.9",
+          "source": "https://github.com/wm0104/RepoPocket/releases/tag/v1.2.9",
+          "assetUploadedAt": "2026-12-01T22:00:28Z",
+          "assetID": "819418226",
+          "assetDigest": "sha256:8255d763f4dee868c56631732f98c42a9f37a03991b19cb6acd72a1f21d765ce"
+        }
+      ],
+      "version": "1.2.9",
+      "versionDate": "2026-12-01",
+      "versionDescription": "新增相册照片上传\n\n支持仓库上传、本地项目导入和 Issue／PR 评论插图。",
+      "downloadURL": "https://github.com/wm0104/RepoPocket/releases/download/v1.2.9/RepoPocket.ipa",
+      "size": 13588573,
+      "minOSVersion": "15.0",
+      "sourceGroup": "tools",
+      "installNotes": "包内最低 iOS 15；上游兼容目标 iOS 15–17，主要测试16.3，并提示 iOS18不支持。只使用有授权的 GitHub 账号与仓库，注意令牌权限。",
+      "installNotesSource": "https://github.com/wm0104/RepoPocket/releases/tag/v1.2.9"
+    },
+    {
       "name": "RewindBox",
       "bundleIdentifier": "com.neogamelab.neostation",
       "developerName": "TarbleFR",
@@ -10092,6 +10773,142 @@
       "installNotesSource": "https://github.com/lollipopkit/ServerBox/releases/tag/v1.0.2304"
     },
     {
+      "name": "Shazarr",
+      "bundleIdentifier": "com.shazarr.app",
+      "developerName": "cstaelen",
+      "subtitle": "歌曲识别与媒体库工具",
+      "localizedDescription": "非官方歌曲识别客户端，可连接自有媒体库和音乐管理服务。\n\n上游项目：https://github.com/cstaelen/shazarr\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/cstaelen.png?size=460",
+      "tintColor": "#32D2CD",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.3.10",
+              "date": "2026-12-06",
+              "publishedAt": "2026-12-06T14:30:25Z",
+              "releasePublishedAt": "2026-12-01T22:46:08Z",
+              "prerelease": false,
+              "buildVersion": "310",
+              "buildNumber": "310",
+              "localizedDescription": "📦 0.3.10\r\n🚀 Fixed\r\n\r\n- Fix second recording failure #403\r\n\r\n\r\nFull Changelog: https://github.com/cstaelen/shazarr/compare/v0.3.9...v0.3.10",
+              "downloadURL": "https://github.com/cstaelen/shazarr/releases/download/v0.3.10/shazarr-unsigned.ipa",
+              "size": 1529091,
+              "minOSVersion": "16.0",
+              "releaseTag": "v0.3.10",
+              "source": "https://github.com/cstaelen/shazarr/releases/tag/v0.3.10",
+              "assetUploadedAt": "2026-12-06T14:30:25Z",
+              "assetID": "841253869",
+              "assetDigest": "sha256:3de29e26e76c5d1d36c5dd3caec90ac37964104bdd3acb89e1f8a4045575528c"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.3.10",
+          "date": "2026-12-06",
+          "publishedAt": "2026-12-06T14:30:25Z",
+          "releasePublishedAt": "2026-12-01T22:46:08Z",
+          "prerelease": false,
+          "buildVersion": "310",
+          "buildNumber": "310",
+          "localizedDescription": "📦 0.3.10\r\n🚀 Fixed\r\n\r\n- Fix second recording failure #403\r\n\r\n\r\nFull Changelog: https://github.com/cstaelen/shazarr/compare/v0.3.9...v0.3.10",
+          "downloadURL": "https://github.com/cstaelen/shazarr/releases/download/v0.3.10/shazarr-unsigned.ipa",
+          "size": 1529091,
+          "minOSVersion": "16.0",
+          "releaseTag": "v0.3.10",
+          "source": "https://github.com/cstaelen/shazarr/releases/tag/v0.3.10",
+          "assetUploadedAt": "2026-12-06T14:30:25Z",
+          "assetID": "841253869",
+          "assetDigest": "sha256:3de29e26e76c5d1d36c5dd3caec90ac37964104bdd3acb89e1f8a4045575528c"
+        }
+      ],
+      "version": "0.3.10",
+      "versionDate": "2026-12-06",
+      "versionDescription": "📦 0.3.10\r\n🚀 Fixed\r\n\r\n- Fix second recording failure #403\r\n\r\n\r\nFull Changelog: https://github.com/cstaelen/shazarr/compare/v0.3.9...v0.3.10",
+      "downloadURL": "https://github.com/cstaelen/shazarr/releases/download/v0.3.10/shazarr-unsigned.ipa",
+      "size": 1529091,
+      "minOSVersion": "16.0",
+      "sourceGroup": "music",
+      "installNotes": "需自行签名；涉及麦克风和第三方识别接口，下载及自动化功能只用于有权访问的音乐。真实最低 iOS 16.0。",
+      "installNotesSource": "https://github.com/cstaelen/shazarr/releases/tag/v0.3.10"
+    },
+    {
+      "name": "Shirox",
+      "bundleIdentifier": "com.shirox.app",
+      "developerName": "xibrox",
+      "subtitle": "动漫与阅读追踪",
+      "localizedDescription": "以用户自有来源为基础的动漫和漫画库、追踪与播放。\n\n上游项目：https://github.com/xibrox/Shirox\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/xibrox.png?size=460",
+      "tintColor": "#4E8DF5",
+      "category": "books",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.0.6",
+              "date": "2027-01-02",
+              "publishedAt": "2027-01-02T01:06:30Z",
+              "releasePublishedAt": "2026-10-08T13:11:34Z",
+              "prerelease": false,
+              "buildVersion": "134",
+              "buildNumber": "134",
+              "localizedDescription": "Novels: the reader shows the pictures in a chapter, in their place in the text, while scrolling and while turning pages. Some modules leave pictures out, and their chapters still have none.\n\nPlayer: in the new player, pressing the middle of the picture pauses and plays, even with the controls hidden. If you prefer the buttons there as in the old player, turn on Play Buttons in the Middle in Settings > Player.\n\nDownloads: Shirox.ipa (iPhone, iPad), Shirox-macOS.dmg (Mac), Shirox-Catalyst.dmg (Mac, Catalyst build).",
+              "downloadURL": "https://github.com/xibrox/Shirox/releases/download/latest/Shirox.ipa",
+              "size": 28838458,
+              "minOSVersion": "15.0",
+              "releaseTag": "latest",
+              "source": "https://github.com/xibrox/Shirox/releases/tag/latest",
+              "assetUploadedAt": "2027-01-02T01:06:30Z",
+              "assetID": "986856364",
+              "assetDigest": "sha256:360ee564fb7433801c363c1faaec422f9d2d9a6aa0eddde872e82922ca55180c"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0.6",
+          "date": "2027-01-02",
+          "publishedAt": "2027-01-02T01:06:30Z",
+          "releasePublishedAt": "2026-10-08T13:11:34Z",
+          "prerelease": false,
+          "buildVersion": "134",
+          "buildNumber": "134",
+          "localizedDescription": "Novels: the reader shows the pictures in a chapter, in their place in the text, while scrolling and while turning pages. Some modules leave pictures out, and their chapters still have none.\n\nPlayer: in the new player, pressing the middle of the picture pauses and plays, even with the controls hidden. If you prefer the buttons there as in the old player, turn on Play Buttons in the Middle in Settings > Player.\n\nDownloads: Shirox.ipa (iPhone, iPad), Shirox-macOS.dmg (Mac), Shirox-Catalyst.dmg (Mac, Catalyst build).",
+          "downloadURL": "https://github.com/xibrox/Shirox/releases/download/latest/Shirox.ipa",
+          "size": 28838458,
+          "minOSVersion": "15.0",
+          "releaseTag": "latest",
+          "source": "https://github.com/xibrox/Shirox/releases/tag/latest",
+          "assetUploadedAt": "2027-01-02T01:06:30Z",
+          "assetID": "986856364",
+          "assetDigest": "sha256:360ee564fb7433801c363c1faaec422f9d2d9a6aa0eddde872e82922ca55180c"
+        }
+      ],
+      "version": "1.0.6",
+      "versionDate": "2027-01-02",
+      "versionDescription": "Novels: the reader shows the pictures in a chapter, in their place in the text, while scrolling and while turning pages. Some modules leave pictures out, and their chapters still have none.\n\nPlayer: in the new player, pressing the middle of the picture pauses and plays, even with the controls hidden. If you prefer the buttons there as in the old player, turn on Play Buttons in the Middle in Settings > Player.\n\nDownloads: Shirox.ipa (iPhone, iPad), Shirox-macOS.dmg (Mac), Shirox-Catalyst.dmg (Mac, Catalyst build).",
+      "downloadURL": "https://github.com/xibrox/Shirox/releases/download/latest/Shirox.ipa",
+      "size": 28838458,
+      "minOSVersion": "15.0",
+      "sourceGroup": "acg",
+      "installNotes": "PolyForm Noncommercial 1.0.0；仅直连作者公开包，服务与模块须自行合法配置。滚动 latest 发行。",
+      "installNotesSource": "https://github.com/xibrox/Shirox/releases/tag/latest"
+    },
+    {
       "name": "SideStore",
       "bundleIdentifier": "com.SideStore.SideStore",
       "developerName": "SideStore",
@@ -10261,6 +11078,74 @@
       "minOSVersion": "18.0",
       "installNotes": "真机描述文件需包含项目请求的 Increased Memory Limit 能力；模拟器构建不需开发者签名。",
       "installNotesSource": "https://github.com/akinal5765-byte/Silverphase"
+    },
+    {
+      "name": "Solen",
+      "bundleIdentifier": "com.solen.browser",
+      "developerName": "barismd",
+      "subtitle": "Chromium 浏览器",
+      "localizedDescription": "面向 iPhone/iPad 的 Chromium 浏览器，含 Blink/V8 和扩展界面。\n\n上游项目：https://github.com/barismd/solen\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/barismd.png?size=460",
+      "tintColor": "#B655CE",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.6.1",
+              "date": "2027-01-01",
+              "publishedAt": "2027-01-01T15:48:51Z",
+              "releasePublishedAt": "2027-01-01T14:20:39Z",
+              "prerelease": false,
+              "buildVersion": "8195.43",
+              "buildNumber": "8195.43",
+              "localizedDescription": "Fixes the crash at the start of 0.6.\n\n- Solen opens again on phones in English and in every other language it has no texts for. 0.6 closed at once on all of them.\n- Add to Home Screen: icons made by Solen as an app of its own opened LiveContainer, which said that the app was not found. Remove such an icon (Settings > General > VPN & Device Management) and add it again.\n- Fast Mode: Solen as an app of its own asked SideStore and BariStore to send the certificate to LiveContainer instead of to Solen.\n\nInstall it over 0.6, your tabs and settings stay.\n\nNeeds iOS or iPadOS 27.",
+              "downloadURL": "https://github.com/barismd/solen/releases/download/v0.6.1/Solen.ipa",
+              "size": 81692332,
+              "minOSVersion": "27.0",
+              "releaseTag": "v0.6.1",
+              "source": "https://github.com/barismd/solen/releases/tag/v0.6.1",
+              "assetUploadedAt": "2027-01-01T15:48:51Z",
+              "assetID": "984521417",
+              "assetDigest": "sha256:f6b0ee689e615f57502445572f902f5957f0e2933dfca2d8166ead998d7617ef"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.6.1",
+          "date": "2027-01-01",
+          "publishedAt": "2027-01-01T15:48:51Z",
+          "releasePublishedAt": "2027-01-01T14:20:39Z",
+          "prerelease": false,
+          "buildVersion": "8195.43",
+          "buildNumber": "8195.43",
+          "localizedDescription": "Fixes the crash at the start of 0.6.\n\n- Solen opens again on phones in English and in every other language it has no texts for. 0.6 closed at once on all of them.\n- Add to Home Screen: icons made by Solen as an app of its own opened LiveContainer, which said that the app was not found. Remove such an icon (Settings > General > VPN & Device Management) and add it again.\n- Fast Mode: Solen as an app of its own asked SideStore and BariStore to send the certificate to LiveContainer instead of to Solen.\n\nInstall it over 0.6, your tabs and settings stay.\n\nNeeds iOS or iPadOS 27.",
+          "downloadURL": "https://github.com/barismd/solen/releases/download/v0.6.1/Solen.ipa",
+          "size": 81692332,
+          "minOSVersion": "27.0",
+          "releaseTag": "v0.6.1",
+          "source": "https://github.com/barismd/solen/releases/tag/v0.6.1",
+          "assetUploadedAt": "2027-01-01T15:48:51Z",
+          "assetID": "984521417",
+          "assetDigest": "sha256:f6b0ee689e615f57502445572f902f5957f0e2933dfca2d8166ead998d7617ef"
+        }
+      ],
+      "version": "0.6.1",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Fixes the crash at the start of 0.6.\n\n- Solen opens again on phones in English and in every other language it has no texts for. 0.6 closed at once on all of them.\n- Add to Home Screen: icons made by Solen as an app of its own opened LiveContainer, which said that the app was not found. Remove such an icon (Settings > General > VPN & Device Management) and add it again.\n- Fast Mode: Solen as an app of its own asked SideStore and BariStore to send the certificate to LiveContainer instead of to Solen.\n\nInstall it over 0.6, your tabs and settings stay.\n\nNeeds iOS or iPadOS 27.",
+      "downloadURL": "https://github.com/barismd/solen/releases/download/v0.6.1/Solen.ipa",
+      "size": 81692332,
+      "minOSVersion": "27.0",
+      "sourceGroup": "tools",
+      "installNotes": "iOS/iPadOS 27+；上游称 Fast Mode 依赖相应签名证书，LiveContainer 内通知需相应选项，不保证扩展及 JIT 功能可用。",
+      "installNotesSource": "https://github.com/barismd/solen/releases/tag/v0.6.1"
     },
     {
       "name": "Spotube 5 (Legacy)",
@@ -12204,6 +13089,74 @@
       "installNotesSource": "https://github.com/vrcm-team/VRCM/releases/tag/1.1.7"
     },
     {
+      "name": "WQGuard",
+      "bundleIdentifier": "com.wqguard.app",
+      "developerName": "Kianuni",
+      "subtitle": "静态 IPA 审计",
+      "localizedDescription": "上游描述的只读沙盒检查、Mach-O 静态安全审计与固件风险评估工具。\n\n上游项目：https://github.com/Kianuni/WQGuard\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/Kianuni.png?size=460",
+      "tintColor": "#F26D9C",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.4.2",
+              "date": "2026-12-23",
+              "publishedAt": "2026-12-23T14:39:25Z",
+              "releasePublishedAt": "2026-12-23T14:39:25Z",
+              "prerelease": false,
+              "buildVersion": "31",
+              "buildNumber": "31",
+              "localizedDescription": "更新内容\n\n- 新增 CVE-2026-114015 本机隧道 TLS 劫持高危检测，覆盖畸形叶子证书剥离特征、wloc-mitm 与 boringfail 载荷、com.apple.private.necp* / neagent* 私有网络拦截权限，以及侧载 NetworkExtension 隧道配合 /clls/wloc 的本机回环劫持元组（支持 Go rodata、Rust const 非 NUL 字符串表及跨组件拆分包）。\n- 新增侧载全机流量隧道前置提醒（NetworkExtension:SideloadedTunnel，留意级），无需声明 App Groups 即可识别含 packet-tunnel-provider、allow-vpn、com.apple.networkextension.* 或 NEPacketTunnelProvider 的非商店侧载包与未签名扩展；正版 App Store 与 TestFlight 代理客户端、自编译常规 VPN（仅报留意、不误报高危）及 IoT NEHotspot* 配网应用均保持零误报。\n- 新增 installation_proxy（PluginKitPlugins）与 xcrun devicectl（appExtensions / ExtensionKit）已安装隧道扩展权限盘点，同时补齐 Apple 原生网络与共享系统服务、自封签 .systemextension 嵌套包兼容。\n- 调整多端防 Brotli 溢出护盾规则与测试套件版本至 v1.4.2（Build 31，53 个 XCTest 套件共 1,040 项自…",
+              "downloadURL": "https://github.com/Kianuni/WQGuard/releases/download/v1.4.2/WQGuard_v1.4.2.ipa",
+              "size": 3027285,
+              "minOSVersion": "16.0",
+              "releaseTag": "v1.4.2",
+              "source": "https://github.com/Kianuni/WQGuard/releases/tag/v1.4.2",
+              "assetUploadedAt": "2026-12-23T14:39:06Z",
+              "assetID": "928556449",
+              "assetDigest": "sha256:7e1e7f160a45b4e9a5153053ff30a229f1d77ab043c102165b7e98c9dc356ba3"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.4.2",
+          "date": "2026-12-23",
+          "publishedAt": "2026-12-23T14:39:25Z",
+          "releasePublishedAt": "2026-12-23T14:39:25Z",
+          "prerelease": false,
+          "buildVersion": "31",
+          "buildNumber": "31",
+          "localizedDescription": "更新内容\n\n- 新增 CVE-2026-114015 本机隧道 TLS 劫持高危检测，覆盖畸形叶子证书剥离特征、wloc-mitm 与 boringfail 载荷、com.apple.private.necp* / neagent* 私有网络拦截权限，以及侧载 NetworkExtension 隧道配合 /clls/wloc 的本机回环劫持元组（支持 Go rodata、Rust const 非 NUL 字符串表及跨组件拆分包）。\n- 新增侧载全机流量隧道前置提醒（NetworkExtension:SideloadedTunnel，留意级），无需声明 App Groups 即可识别含 packet-tunnel-provider、allow-vpn、com.apple.networkextension.* 或 NEPacketTunnelProvider 的非商店侧载包与未签名扩展；正版 App Store 与 TestFlight 代理客户端、自编译常规 VPN（仅报留意、不误报高危）及 IoT NEHotspot* 配网应用均保持零误报。\n- 新增 installation_proxy（PluginKitPlugins）与 xcrun devicectl（appExtensions / ExtensionKit）已安装隧道扩展权限盘点，同时补齐 Apple 原生网络与共享系统服务、自封签 .systemextension 嵌套包兼容。\n- 调整多端防 Brotli 溢出护盾规则与测试套件版本至 v1.4.2（Build 31，53 个 XCTest 套件共 1,040 项自…",
+          "downloadURL": "https://github.com/Kianuni/WQGuard/releases/download/v1.4.2/WQGuard_v1.4.2.ipa",
+          "size": 3027285,
+          "minOSVersion": "16.0",
+          "releaseTag": "v1.4.2",
+          "source": "https://github.com/Kianuni/WQGuard/releases/tag/v1.4.2",
+          "assetUploadedAt": "2026-12-23T14:39:06Z",
+          "assetID": "928556449",
+          "assetDigest": "sha256:7e1e7f160a45b4e9a5153053ff30a229f1d77ab043c102165b7e98c9dc356ba3"
+        }
+      ],
+      "version": "1.4.2",
+      "versionDate": "2026-12-23",
+      "versionDescription": "更新内容\n\n- 新增 CVE-2026-114015 本机隧道 TLS 劫持高危检测，覆盖畸形叶子证书剥离特征、wloc-mitm 与 boringfail 载荷、com.apple.private.necp* / neagent* 私有网络拦截权限，以及侧载 NetworkExtension 隧道配合 /clls/wloc 的本机回环劫持元组（支持 Go rodata、Rust const 非 NUL 字符串表及跨组件拆分包）。\n- 新增侧载全机流量隧道前置提醒（NetworkExtension:SideloadedTunnel，留意级），无需声明 App Groups 即可识别含 packet-tunnel-provider、allow-vpn、com.apple.networkextension.* 或 NEPacketTunnelProvider 的非商店侧载包与未签名扩展；正版 App Store 与 TestFlight 代理客户端、自编译常规 VPN（仅报留意、不误报高危）及 IoT NEHotspot* 配网应用均保持零误报。\n- 新增 installation_proxy（PluginKitPlugins）与 xcrun devicectl（appExtensions / ExtensionKit）已安装隧道扩展权限盘点，同时补齐 Apple 原生网络与共享系统服务、自封签 .systemextension 嵌套包兼容。\n- 调整多端防 Brotli 溢出护盾规则与测试套件版本至 v1.4.2（Build 31，53 个 XCTest 套件共 1,040 项自…",
+      "downloadURL": "https://github.com/Kianuni/WQGuard/releases/download/v1.4.2/WQGuard_v1.4.2.ipa",
+      "size": 3027285,
+      "minOSVersion": "16.0",
+      "sourceGroup": "tools",
+      "installNotes": "仅核实上游 IPA 真实性；上游主要定位 iOS 26.2+/27.x，包内最低16.0不代表全功能支持，扫描结果不是独立安全保证。",
+      "installNotesSource": "https://github.com/Kianuni/WQGuard/releases/tag/v1.4.2"
+    },
+    {
       "name": "Yattee",
       "bundleIdentifier": "stream.yattee.app",
       "developerName": "Yattee contributors",
@@ -12305,6 +13258,74 @@
       "minOSVersion": "18.0",
       "sourceGroup": "video",
       "beta": true
+    },
+    {
+      "name": "Yorin",
+      "bundleIdentifier": "app.yorin.ios",
+      "developerName": "yorinapp",
+      "subtitle": "漫画与影音阅读管理",
+      "localizedDescription": "跨平台漫画/影音阅读、追踪与播放，使用用户自己添加的来源。\n\n上游项目：https://github.com/yorinapp/yorin-ios\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/yorinapp.png?size=460",
+      "tintColor": "#D043B2",
+      "category": "books",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.23.7",
+              "date": "2027-01-01",
+              "publishedAt": "2027-01-01T20:00:35Z",
+              "releasePublishedAt": "2027-01-01T20:00:35Z",
+              "prerelease": false,
+              "buildVersion": "100",
+              "buildNumber": "100",
+              "localizedDescription": "Yorin 0.23.7 (100)\n\nEvery Discover row now has See all, with filters, and Suggestions and Recommendations get their own pages.\nNew\n\n- See all: every Discover row now opens its full list as a poster grid that keeps loading as you scroll.\n- Filters: sort, movies or shows, year or decade, and genre, depending on what the row's list supports. Anime grids also keep Season and Format.\n- Suggestions and Recommendations: each now has its own page, opened from its row's See all or from the title's ⋮ menu. From a source now lists up to 300 titles, loading more as you scroll. Turn either row off in Settings › Library › Suggestions.\nFixed\n\n- Seanime streaming extensions: they now get the anime you're lo…",
+              "downloadURL": "https://github.com/yorinapp/yorin-ios/releases/download/v0.23.7-100/Yorin.ipa",
+              "size": 64293759,
+              "minOSVersion": "17.0",
+              "releaseTag": "v0.23.7-100",
+              "source": "https://github.com/yorinapp/yorin-ios/releases/tag/v0.23.7-100",
+              "assetUploadedAt": "2027-01-01T20:00:11Z",
+              "assetID": "985612982",
+              "assetDigest": "sha256:173d55ec75142761914657466fcdcfa74ddfab62b6738b5482c946fdd8b0d86e"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.23.7",
+          "date": "2027-01-01",
+          "publishedAt": "2027-01-01T20:00:35Z",
+          "releasePublishedAt": "2027-01-01T20:00:35Z",
+          "prerelease": false,
+          "buildVersion": "100",
+          "buildNumber": "100",
+          "localizedDescription": "Yorin 0.23.7 (100)\n\nEvery Discover row now has See all, with filters, and Suggestions and Recommendations get their own pages.\nNew\n\n- See all: every Discover row now opens its full list as a poster grid that keeps loading as you scroll.\n- Filters: sort, movies or shows, year or decade, and genre, depending on what the row's list supports. Anime grids also keep Season and Format.\n- Suggestions and Recommendations: each now has its own page, opened from its row's See all or from the title's ⋮ menu. From a source now lists up to 300 titles, loading more as you scroll. Turn either row off in Settings › Library › Suggestions.\nFixed\n\n- Seanime streaming extensions: they now get the anime you're lo…",
+          "downloadURL": "https://github.com/yorinapp/yorin-ios/releases/download/v0.23.7-100/Yorin.ipa",
+          "size": 64293759,
+          "minOSVersion": "17.0",
+          "releaseTag": "v0.23.7-100",
+          "source": "https://github.com/yorinapp/yorin-ios/releases/tag/v0.23.7-100",
+          "assetUploadedAt": "2027-01-01T20:00:11Z",
+          "assetID": "985612982",
+          "assetDigest": "sha256:173d55ec75142761914657466fcdcfa74ddfab62b6738b5482c946fdd8b0d86e"
+        }
+      ],
+      "version": "0.23.7",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Yorin 0.23.7 (100)\n\nEvery Discover row now has See all, with filters, and Suggestions and Recommendations get their own pages.\nNew\n\n- See all: every Discover row now opens its full list as a poster grid that keeps loading as you scroll.\n- Filters: sort, movies or shows, year or decade, and genre, depending on what the row's list supports. Anime grids also keep Season and Format.\n- Suggestions and Recommendations: each now has its own page, opened from its row's See all or from the title's ⋮ menu. From a source now lists up to 300 titles, loading more as you scroll. Turn either row off in Settings › Library › Suggestions.\nFixed\n\n- Seanime streaming extensions: they now get the anime you're lo…",
+      "downloadURL": "https://github.com/yorinapp/yorin-ios/releases/download/v0.23.7-100/Yorin.ipa",
+      "size": 64293759,
+      "minOSVersion": "17.0",
+      "sourceGroup": "acg",
+      "installNotes": "仅上游公开给普通用户的 Yorin.ipa，不混入 Friends 或同 SHA 别名；不自带内容，请只添加有权使用的来源。",
+      "installNotesSource": "https://github.com/yorinapp/yorin-ios/releases/tag/v0.23.7-100"
     },
     {
       "name": "YouProEXTRA",
@@ -12478,6 +13499,74 @@
         "https://raw.githubusercontent.com/huamurui/zhihu-minus-minus/main/docs/screenshot/v0.0.2/photo_11_2026-03-09_01-45-47.jpg",
         "https://raw.githubusercontent.com/huamurui/zhihu-minus-minus/main/docs/screenshot/v0.0.2/photo_12_2026-03-09_01-45-47.jpg"
       ]
+    },
+    {
+      "name": "全局高刷",
+      "bundleIdentifier": "com.yoroin.globalrefresh",
+      "developerName": "Yoroin",
+      "subtitle": "画中画刷新率工具",
+      "localizedDescription": "利用画中画悬浮窗帮助部分设备保持高刷新率表现。\n\n上游项目：https://github.com/Yoroin/GlobalRefresh-PiP\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/Yoroin.png?size=460",
+      "tintColor": "#CFA94A",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.1.3",
+              "date": "2026-12-30",
+              "publishedAt": "2026-12-30T18:14:01Z",
+              "releasePublishedAt": "2026-12-30T18:14:01Z",
+              "prerelease": false,
+              "buildVersion": "2026123106",
+              "buildNumber": "2026123106",
+              "localizedDescription": "全局高刷 1.1.3（26.12.31）\n\n日常使用推荐普通版，按需选择一个安装包即可。\n\n- 普通版（下载后缀 _standard.ipa）：无需签署小组件扩展，适合日常使用。\n- 组件版（下载后缀 _widgets.ipa）：来自独立测试分支，增加小组件、灵动岛和锁屏实时活动。自签要求较高，请先查看下方注意事项。遇到灵动岛问题可选 1.1.3fix 组件版。\n\n原版 1.1.3 构建号：2026123106（普通版和组件版共用）。\n更新内容\n\n- 首页新增「刷新策略」，支持在 1.1.0fix 和 1.1.2 两套预设之间切换。两套预设均支持悬浮窗共存，并保留了对无法熄屏问题的修复。\n- 重构首页修改悬浮窗样式，可自定义时间、秒数、毫秒及上下行网速的显示。\n- 新增「历史运行记录」，支持查看最近 100 次悬浮窗运行记录及手动清空。\n- 检测到更新时，下载入口由 123 云盘更换为夸克网盘。\n- 优化启动逻辑，支持记忆 0.1 pt 高度并直接启动。\n\n需要安装组件版（较为繁琐）\n\n- 新增桌面、锁屏及控制中心小组件，支持查看悬浮窗运行状态和运行时长（自签时需保留插件 App 和跳转选项）。\n- 新增灵动岛及锁屏实时活动，支持独立于悬浮窗开启和关闭。\n1.1.3fix 组件版（按需下载）\n\n仅供遇到灵动岛显示或刷新率采样问题的组件版用户手动下载。普通版用户无需更新。\n\n- 修复部分场景下开启悬浮窗后，灵动岛无法正常显示的问题。\n- 修复悬浮窗收至屏幕侧边或调整至 0.1 pt 后，灵动岛可能无法获取刷新率的问题。\n- 安装后仅接收组件版的更新提醒，单独记录已跳过的更新。…",
+              "downloadURL": "https://github.com/Yoroin/GlobalRefresh-PiP/releases/download/v1.1.3/GlobalRefresh_1.1.3_2026123106_standard.ipa",
+              "size": 8216036,
+              "minOSVersion": "15.0",
+              "releaseTag": "v1.1.3",
+              "source": "https://github.com/Yoroin/GlobalRefresh-PiP/releases/tag/v1.1.3",
+              "assetUploadedAt": "2026-12-30T18:09:21Z",
+              "assetID": "973265219",
+              "assetDigest": "sha256:e966c7e6ff3c9fa226816d9e36d46ae350cfcb649d10e2831ee08b6fe3bddf66"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.1.3",
+          "date": "2026-12-30",
+          "publishedAt": "2026-12-30T18:14:01Z",
+          "releasePublishedAt": "2026-12-30T18:14:01Z",
+          "prerelease": false,
+          "buildVersion": "2026123106",
+          "buildNumber": "2026123106",
+          "localizedDescription": "全局高刷 1.1.3（26.12.31）\n\n日常使用推荐普通版，按需选择一个安装包即可。\n\n- 普通版（下载后缀 _standard.ipa）：无需签署小组件扩展，适合日常使用。\n- 组件版（下载后缀 _widgets.ipa）：来自独立测试分支，增加小组件、灵动岛和锁屏实时活动。自签要求较高，请先查看下方注意事项。遇到灵动岛问题可选 1.1.3fix 组件版。\n\n原版 1.1.3 构建号：2026123106（普通版和组件版共用）。\n更新内容\n\n- 首页新增「刷新策略」，支持在 1.1.0fix 和 1.1.2 两套预设之间切换。两套预设均支持悬浮窗共存，并保留了对无法熄屏问题的修复。\n- 重构首页修改悬浮窗样式，可自定义时间、秒数、毫秒及上下行网速的显示。\n- 新增「历史运行记录」，支持查看最近 100 次悬浮窗运行记录及手动清空。\n- 检测到更新时，下载入口由 123 云盘更换为夸克网盘。\n- 优化启动逻辑，支持记忆 0.1 pt 高度并直接启动。\n\n需要安装组件版（较为繁琐）\n\n- 新增桌面、锁屏及控制中心小组件，支持查看悬浮窗运行状态和运行时长（自签时需保留插件 App 和跳转选项）。\n- 新增灵动岛及锁屏实时活动，支持独立于悬浮窗开启和关闭。\n1.1.3fix 组件版（按需下载）\n\n仅供遇到灵动岛显示或刷新率采样问题的组件版用户手动下载。普通版用户无需更新。\n\n- 修复部分场景下开启悬浮窗后，灵动岛无法正常显示的问题。\n- 修复悬浮窗收至屏幕侧边或调整至 0.1 pt 后，灵动岛可能无法获取刷新率的问题。\n- 安装后仅接收组件版的更新提醒，单独记录已跳过的更新。…",
+          "downloadURL": "https://github.com/Yoroin/GlobalRefresh-PiP/releases/download/v1.1.3/GlobalRefresh_1.1.3_2026123106_standard.ipa",
+          "size": 8216036,
+          "minOSVersion": "15.0",
+          "releaseTag": "v1.1.3",
+          "source": "https://github.com/Yoroin/GlobalRefresh-PiP/releases/tag/v1.1.3",
+          "assetUploadedAt": "2026-12-30T18:09:21Z",
+          "assetID": "973265219",
+          "assetDigest": "sha256:e966c7e6ff3c9fa226816d9e36d46ae350cfcb649d10e2831ee08b6fe3bddf66"
+        }
+      ],
+      "version": "1.1.3",
+      "versionDate": "2026-12-30",
+      "versionDescription": "全局高刷 1.1.3（26.12.31）\n\n日常使用推荐普通版，按需选择一个安装包即可。\n\n- 普通版（下载后缀 _standard.ipa）：无需签署小组件扩展，适合日常使用。\n- 组件版（下载后缀 _widgets.ipa）：来自独立测试分支，增加小组件、灵动岛和锁屏实时活动。自签要求较高，请先查看下方注意事项。遇到灵动岛问题可选 1.1.3fix 组件版。\n\n原版 1.1.3 构建号：2026123106（普通版和组件版共用）。\n更新内容\n\n- 首页新增「刷新策略」，支持在 1.1.0fix 和 1.1.2 两套预设之间切换。两套预设均支持悬浮窗共存，并保留了对无法熄屏问题的修复。\n- 重构首页修改悬浮窗样式，可自定义时间、秒数、毫秒及上下行网速的显示。\n- 新增「历史运行记录」，支持查看最近 100 次悬浮窗运行记录及手动清空。\n- 检测到更新时，下载入口由 123 云盘更换为夸克网盘。\n- 优化启动逻辑，支持记忆 0.1 pt 高度并直接启动。\n\n需要安装组件版（较为繁琐）\n\n- 新增桌面、锁屏及控制中心小组件，支持查看悬浮窗运行状态和运行时长（自签时需保留插件 App 和跳转选项）。\n- 新增灵动岛及锁屏实时活动，支持独立于悬浮窗开启和关闭。\n1.1.3fix 组件版（按需下载）\n\n仅供遇到灵动岛显示或刷新率采样问题的组件版用户手动下载。普通版用户无需更新。\n\n- 修复部分场景下开启悬浮窗后，灵动岛无法正常显示的问题。\n- 修复悬浮窗收至屏幕侧边或调整至 0.1 pt 后，灵动岛可能无法获取刷新率的问题。\n- 安装后仅接收组件版的更新提醒，单独记录已跳过的更新。…",
+      "downloadURL": "https://github.com/Yoroin/GlobalRefresh-PiP/releases/download/v1.1.3/GlobalRefresh_1.1.3_2026123106_standard.ipa",
+      "size": 8216036,
+      "minOSVersion": "15.0",
+      "sourceGroup": "tools",
+      "installNotes": "上游明确日常使用推荐普通版，默认只收普通版。组件版/1.1.3fix 仅有特定需求时在上游另选，需额外签名扩展。效果因系统、设备、前台 App 而异。",
+      "installNotesSource": "https://github.com/Yoroin/GlobalRefresh-PiP/releases/tag/v1.1.3"
     },
     {
       "name": "哔帆 BiliSail",
@@ -13228,6 +14317,74 @@
       "beta": true,
       "installNotes": "本源仅 iPhone/iPad ARM64 未签名 IPA；当前为预发布，账号凭据由用户自行管理。",
       "installNotesSource": "https://github.com/coolapk-desktop/coolapk-desktop/releases/tag/v1.53.0-beta.3"
+    },
+    {
+      "name": "铲研所",
+      "bundleIdentifier": "com.jcclab.app",
+      "developerName": "sereinibex",
+      "subtitle": "金铲铲阵容资料工具",
+      "localizedDescription": "玩家非官方阵容、装备、资料与概率计算辅助工具。\n\n上游项目：https://github.com/sereinibex/jcc-lab\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/sereinibex.png?size=460",
+      "tintColor": "#42D142",
+      "category": "games",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.7.2",
+              "date": "2026-12-22",
+              "publishedAt": "2026-12-22T05:57:13Z",
+              "releasePublishedAt": "2026-12-22T05:57:13Z",
+              "prerelease": false,
+              "buildVersion": "24",
+              "buildNumber": "24",
+              "localizedDescription": "本次更新（v1.7.2）\n\n- 「上分阵容」严选改版：全站仅保留 S+ / S / A 强势梯队，精简筛选栏并优化详情顺序（成型阵容 → 推荐站位 → 攻略说明）；高亮「复制阵容码」主操作，并自动内嵌本阵关联的 层数奖励表（探戈、独立音乐人、8 比特音乐等），无需切页即可原地查收菜奖励。\n- 「阵容工坊」全面升级：支持 4×7 六边形棋盘摆站位（电脑端支持鼠标拖拽互换）、大数据推荐出装一键配装、22 种转职纹章实时计入羁绊（含 K/DA 星级）、本地保存「我的阵容」（联动 Windows 悬浮窗）、【铲研所】口令好友无损互导与「投稿推荐」功能。\n- 「智能对局助手」一键实战闭环：推荐卡片新增 一键复制阵容码、原地展开 4×7 推荐站位 与 直达完整攻略详情，同时优化手机端排版防止文字挤压。\n- S19 19.2 赛季数据全面同步：更新 19.2 全量英雄/羁绊/装备数值、最新探戈奖励表与官网更新公告，确认金铲铲 R&B 计入史密奇 9 羁绊。\n- 意见反馈 & 全端性能升级：反馈支持一次上传最多 3 张高清截图并查看历史进度；大幅瘦身网页/PWA 缓存，安装即享最新版无需再点热更新。\n下载说明\n- Windows 安装版：JccLab-Setup-1.7.2.exe（内置半透明游戏悬浮置顶窗，Alt + Q 一键显隐）\n- Windows 便携解压版：JccLab-Win64.zip\n- Android / 鸿蒙 4.x：JccLab-Android.apk（签名版，可直接覆盖安装）\n- iOS 无签版：JccLab-unsigned.ipa（需巨魔商店、SideStore /…",
+              "downloadURL": "https://github.com/sereinibex/jcc-lab/releases/download/v1.7.2/JccLab-unsigned.ipa",
+              "size": 13483671,
+              "minOSVersion": "14.0",
+              "releaseTag": "v1.7.2",
+              "source": "https://github.com/sereinibex/jcc-lab/releases/tag/v1.7.2",
+              "assetUploadedAt": "2026-12-22T05:57:06Z",
+              "assetID": "919859374",
+              "assetDigest": "sha256:492e1186d3da0b53f87207853afb9c634af1550bc1219ff9109c23fdabcbd1a5"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.7.2",
+          "date": "2026-12-22",
+          "publishedAt": "2026-12-22T05:57:13Z",
+          "releasePublishedAt": "2026-12-22T05:57:13Z",
+          "prerelease": false,
+          "buildVersion": "24",
+          "buildNumber": "24",
+          "localizedDescription": "本次更新（v1.7.2）\n\n- 「上分阵容」严选改版：全站仅保留 S+ / S / A 强势梯队，精简筛选栏并优化详情顺序（成型阵容 → 推荐站位 → 攻略说明）；高亮「复制阵容码」主操作，并自动内嵌本阵关联的 层数奖励表（探戈、独立音乐人、8 比特音乐等），无需切页即可原地查收菜奖励。\n- 「阵容工坊」全面升级：支持 4×7 六边形棋盘摆站位（电脑端支持鼠标拖拽互换）、大数据推荐出装一键配装、22 种转职纹章实时计入羁绊（含 K/DA 星级）、本地保存「我的阵容」（联动 Windows 悬浮窗）、【铲研所】口令好友无损互导与「投稿推荐」功能。\n- 「智能对局助手」一键实战闭环：推荐卡片新增 一键复制阵容码、原地展开 4×7 推荐站位 与 直达完整攻略详情，同时优化手机端排版防止文字挤压。\n- S19 19.2 赛季数据全面同步：更新 19.2 全量英雄/羁绊/装备数值、最新探戈奖励表与官网更新公告，确认金铲铲 R&B 计入史密奇 9 羁绊。\n- 意见反馈 & 全端性能升级：反馈支持一次上传最多 3 张高清截图并查看历史进度；大幅瘦身网页/PWA 缓存，安装即享最新版无需再点热更新。\n下载说明\n- Windows 安装版：JccLab-Setup-1.7.2.exe（内置半透明游戏悬浮置顶窗，Alt + Q 一键显隐）\n- Windows 便携解压版：JccLab-Win64.zip\n- Android / 鸿蒙 4.x：JccLab-Android.apk（签名版，可直接覆盖安装）\n- iOS 无签版：JccLab-unsigned.ipa（需巨魔商店、SideStore /…",
+          "downloadURL": "https://github.com/sereinibex/jcc-lab/releases/download/v1.7.2/JccLab-unsigned.ipa",
+          "size": 13483671,
+          "minOSVersion": "14.0",
+          "releaseTag": "v1.7.2",
+          "source": "https://github.com/sereinibex/jcc-lab/releases/tag/v1.7.2",
+          "assetUploadedAt": "2026-12-22T05:57:06Z",
+          "assetID": "919859374",
+          "assetDigest": "sha256:492e1186d3da0b53f87207853afb9c634af1550bc1219ff9109c23fdabcbd1a5"
+        }
+      ],
+      "version": "1.7.2",
+      "versionDate": "2026-12-22",
+      "versionDescription": "本次更新（v1.7.2）\n\n- 「上分阵容」严选改版：全站仅保留 S+ / S / A 强势梯队，精简筛选栏并优化详情顺序（成型阵容 → 推荐站位 → 攻略说明）；高亮「复制阵容码」主操作，并自动内嵌本阵关联的 层数奖励表（探戈、独立音乐人、8 比特音乐等），无需切页即可原地查收菜奖励。\n- 「阵容工坊」全面升级：支持 4×7 六边形棋盘摆站位（电脑端支持鼠标拖拽互换）、大数据推荐出装一键配装、22 种转职纹章实时计入羁绊（含 K/DA 星级）、本地保存「我的阵容」（联动 Windows 悬浮窗）、【铲研所】口令好友无损互导与「投稿推荐」功能。\n- 「智能对局助手」一键实战闭环：推荐卡片新增 一键复制阵容码、原地展开 4×7 推荐站位 与 直达完整攻略详情，同时优化手机端排版防止文字挤压。\n- S19 19.2 赛季数据全面同步：更新 19.2 全量英雄/羁绊/装备数值、最新探戈奖励表与官网更新公告，确认金铲铲 R&B 计入史密奇 9 羁绊。\n- 意见反馈 & 全端性能升级：反馈支持一次上传最多 3 张高清截图并查看历史进度；大幅瘦身网页/PWA 缓存，安装即享最新版无需再点热更新。\n下载说明\n- Windows 安装版：JccLab-Setup-1.7.2.exe（内置半透明游戏悬浮置顶窗，Alt + Q 一键显隐）\n- Windows 便携解压版：JccLab-Win64.zip\n- Android / 鸿蒙 4.x：JccLab-Android.apk（签名版，可直接覆盖安装）\n- iOS 无签版：JccLab-unsigned.ipa（需巨魔商店、SideStore /…",
+      "downloadURL": "https://github.com/sereinibex/jcc-lab/releases/download/v1.7.2/JccLab-unsigned.ipa",
+      "size": 13483671,
+      "minOSVersion": "14.0",
+      "sourceGroup": "games",
+      "installNotes": "非 Riot Games 或腾讯官方产品；应用包含作者资料热更新，遵守游戏服务条款。",
+      "installNotesSource": "https://github.com/sereinibex/jcc-lab/releases/tag/v1.7.2"
     }
   ],
   "featuredApps": [
@@ -13238,7 +14395,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created",
-      "caption": "收录 168 款应用，IPA 直连各项目发布地址。",
+      "caption": "收录 185 款应用，IPA 直连各项目发布地址。",
       "date": "2027-01-02",
       "tintColor": "#7C5CFF",
       "notify": false

@@ -34,6 +34,23 @@ class UpstreamAppsTests(unittest.TestCase):
                                     for v in app["versions"]))
                 self.assertEqual(app.get("installNotes"), cfg.get("installNotes"))
 
+    def test_radar_multivariants_select_only_one_install_package(self):
+        cases = [
+            ("全局高刷", "GlobalRefresh_1.1.3_2026123106_standard.ipa",
+             ["GlobalRefresh_1.1.3_2026123106_widgets.ipa", "GlobalRefresh_1.1.3fix_2027010109_widgets.ipa"]),
+            ("BBPlayer", "BBPlayer_v1.4.0_iOS15_unsigned.ipa",
+             ["BBPlayer_v1.4.0_iOS26_unsigned.ipa"]),
+            ("Yorin", "Yorin.ipa", ["Yorin-Friends.ipa", "app.yorin.ios.ipa", "app.yorin.ios.friends.ipa"]),
+            ("Cartouche", "Cartouche-0.26.0-SideStore.ipa",
+             ["Cartouche-0.26.0.ipa", "Cartouche-0.26.0-Own-Certificate.ipa"]),
+        ]
+        for name, valid, invalid in cases:
+            with self.subTest(name=name):
+                app = next(c for c in builder.APPS if c["name"] == name)
+                self.assertTrue(app["strictAssetSelection"])
+                self.assertTrue(app["asset"](valid))
+                self.assertTrue(all(not app["asset"](asset) for asset in invalid))
+
     def test_apollo_follows_glass_rename_without_switching_variants(self):
         cfg = next(c for c in builder.APPS if c.get("bundleIdentifier") == "com.christianselig.Apollo")
         for version, expected in (("4.2.0", "-GLASS"), ("4.2.1", ""), ("4.10.0", "")):

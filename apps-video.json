@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source.video",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "影视与视频",
-  "description": "收录 31 款 iOS 应用，涵盖电影、剧集、短视频与视频播放器。",
+  "description": "收录 32 款 iOS 应用，涵盖电影、剧集、短视频与视频播放器。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -1304,6 +1304,74 @@
       ]
     },
     {
+      "name": "PiliNara",
+      "bundleIdentifier": "com.example.pilinara",
+      "developerName": "Starfallan",
+      "subtitle": "第三方 B 站客户端",
+      "localizedDescription": "PiliPlus 的独立 GPL-3.0 衍生客户端。\n\n上游项目：https://github.com/Starfallan/PiliNara\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/Starfallan.png?size=460",
+      "tintColor": "#32D2CD",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2.2.2",
+              "date": "2026-12-24",
+              "publishedAt": "2026-12-24T05:18:19Z",
+              "releasePublishedAt": "2026-12-24T05:15:03Z",
+              "prerelease": false,
+              "buildVersion": "6344",
+              "buildNumber": "6344",
+              "localizedDescription": "2.2.2 -[Anastasya] - 2026-12-24\n\n说明：本版本合并了上游修改与部分近期修复，暂未合并 Refa UI 相关大改动，等待后续版本再看。替换了失效的空降助手地址，并且修复了第三方 CDN 无法打开部分视频的问题，旧版本的推荐尽快更新\n\n本版重点：新增双指双击开关弹幕、过滤列表筛选、AI 多P上下文与跨P跳转、可搜索虚拟化选择器、修复了第三方 CDN 无法加载部分视频的问题，SponsorBlock 切换 ReBSB 节点与 AIGC 标签支持、合集多P一键缓存及 Windows SMTC 时间轴控制；重写弹幕合并大幅提速；上游带来 Flutter 3.50.2、通知栏切集、听视频连播与直播弹幕/SC 纯文本复制；重点修复小窗缩放/生命周期、CDN 换源、直播间菜单崩溃、音量增强与 Linux 打包问题。\nAdded\n- 双指双击快捷开关弹幕：移动端双指双击开关弹幕，可在弹幕设置中开关（默认开启）。（#534）\n- 过滤列表支持筛选：关键词过滤与屏蔽用户弹窗新增「筛选」栏，校验失败自动退出筛选态定位报错。（#540）\n- SponsorBlock 节点与 AIGC 标签：默认切换至 ReBSB 并新增节点选择器，适配 AIGC 整片标签与子项提交。\n- AI 对话多P与交互升级：支持追加多P分P上下文及跨P时间戳跳转；长文本提示自动收起，模板下拉换为 MD3E 菜单。\n- 可搜索虚拟化选择器：AI 模型与字体设置改用可搜索虚拟化弹窗/抽屉，消除长列表卡顿并保留字体预览。\n- 合集下载多P一键缓存：合集下载面板点击多P视频卡片可确认缓存全部有效分P。\n-…",
+              "downloadURL": "https://github.com/Starfallan/PiliNara/releases/download/2.2.2/PiliNara_ios_2.2.2%2B6344.ipa",
+              "size": 26864765,
+              "minOSVersion": "15.0",
+              "releaseTag": "2.2.2",
+              "source": "https://github.com/Starfallan/PiliNara/releases/tag/2.2.2",
+              "assetUploadedAt": "2026-12-24T05:18:19Z",
+              "assetID": "932512526",
+              "assetDigest": "sha256:c223738f1a852d75288bf8428e071b2d079d94ff66d76dd3208b8ed43ee26c13"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "2.2.2",
+          "date": "2026-12-24",
+          "publishedAt": "2026-12-24T05:18:19Z",
+          "releasePublishedAt": "2026-12-24T05:15:03Z",
+          "prerelease": false,
+          "buildVersion": "6344",
+          "buildNumber": "6344",
+          "localizedDescription": "2.2.2 -[Anastasya] - 2026-12-24\n\n说明：本版本合并了上游修改与部分近期修复，暂未合并 Refa UI 相关大改动，等待后续版本再看。替换了失效的空降助手地址，并且修复了第三方 CDN 无法打开部分视频的问题，旧版本的推荐尽快更新\n\n本版重点：新增双指双击开关弹幕、过滤列表筛选、AI 多P上下文与跨P跳转、可搜索虚拟化选择器、修复了第三方 CDN 无法加载部分视频的问题，SponsorBlock 切换 ReBSB 节点与 AIGC 标签支持、合集多P一键缓存及 Windows SMTC 时间轴控制；重写弹幕合并大幅提速；上游带来 Flutter 3.50.2、通知栏切集、听视频连播与直播弹幕/SC 纯文本复制；重点修复小窗缩放/生命周期、CDN 换源、直播间菜单崩溃、音量增强与 Linux 打包问题。\nAdded\n- 双指双击快捷开关弹幕：移动端双指双击开关弹幕，可在弹幕设置中开关（默认开启）。（#534）\n- 过滤列表支持筛选：关键词过滤与屏蔽用户弹窗新增「筛选」栏，校验失败自动退出筛选态定位报错。（#540）\n- SponsorBlock 节点与 AIGC 标签：默认切换至 ReBSB 并新增节点选择器，适配 AIGC 整片标签与子项提交。\n- AI 对话多P与交互升级：支持追加多P分P上下文及跨P时间戳跳转；长文本提示自动收起，模板下拉换为 MD3E 菜单。\n- 可搜索虚拟化选择器：AI 模型与字体设置改用可搜索虚拟化弹窗/抽屉，消除长列表卡顿并保留字体预览。\n- 合集下载多P一键缓存：合集下载面板点击多P视频卡片可确认缓存全部有效分P。\n-…",
+          "downloadURL": "https://github.com/Starfallan/PiliNara/releases/download/2.2.2/PiliNara_ios_2.2.2%2B6344.ipa",
+          "size": 26864765,
+          "minOSVersion": "15.0",
+          "releaseTag": "2.2.2",
+          "source": "https://github.com/Starfallan/PiliNara/releases/tag/2.2.2",
+          "assetUploadedAt": "2026-12-24T05:18:19Z",
+          "assetID": "932512526",
+          "assetDigest": "sha256:c223738f1a852d75288bf8428e071b2d079d94ff66d76dd3208b8ed43ee26c13"
+        }
+      ],
+      "version": "2.2.2",
+      "versionDate": "2026-12-24",
+      "versionDescription": "2.2.2 -[Anastasya] - 2026-12-24\n\n说明：本版本合并了上游修改与部分近期修复，暂未合并 Refa UI 相关大改动，等待后续版本再看。替换了失效的空降助手地址，并且修复了第三方 CDN 无法打开部分视频的问题，旧版本的推荐尽快更新\n\n本版重点：新增双指双击开关弹幕、过滤列表筛选、AI 多P上下文与跨P跳转、可搜索虚拟化选择器、修复了第三方 CDN 无法加载部分视频的问题，SponsorBlock 切换 ReBSB 节点与 AIGC 标签支持、合集多P一键缓存及 Windows SMTC 时间轴控制；重写弹幕合并大幅提速；上游带来 Flutter 3.50.2、通知栏切集、听视频连播与直播弹幕/SC 纯文本复制；重点修复小窗缩放/生命周期、CDN 换源、直播间菜单崩溃、音量增强与 Linux 打包问题。\nAdded\n- 双指双击快捷开关弹幕：移动端双指双击开关弹幕，可在弹幕设置中开关（默认开启）。（#534）\n- 过滤列表支持筛选：关键词过滤与屏蔽用户弹窗新增「筛选」栏，校验失败自动退出筛选态定位报错。（#540）\n- SponsorBlock 节点与 AIGC 标签：默认切换至 ReBSB 并新增节点选择器，适配 AIGC 整片标签与子项提交。\n- AI 对话多P与交互升级：支持追加多P分P上下文及跨P时间戳跳转；长文本提示自动收起，模板下拉换为 MD3E 菜单。\n- 可搜索虚拟化选择器：AI 模型与字体设置改用可搜索虚拟化弹窗/抽屉，消除长列表卡顿并保留字体预览。\n- 合集下载多P一键缓存：合集下载面板点击多P视频卡片可确认缓存全部有效分P。\n-…",
+      "downloadURL": "https://github.com/Starfallan/PiliNara/releases/download/2.2.2/PiliNara_ios_2.2.2%2B6344.ipa",
+      "size": 26864765,
+      "minOSVersion": "15.0",
+      "sourceGroup": "video",
+      "installNotes": "与 PiliPlus 是独立包名；第三方服务登录和播放请遵守平台条款。",
+      "installNotesSource": "https://github.com/Starfallan/PiliNara/releases/tag/2.2.2"
+    },
+    {
       "name": "PiliPlus",
       "bundleIdentifier": "com.example.piliplus",
       "developerName": "bggRGjQaUbCoE",
@@ -2406,7 +2474,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-video",
-      "caption": "影视与视频源收录 31 款 iOS 应用。",
+      "caption": "影视与视频源收录 32 款 iOS 应用。",
       "date": "2027-01-02",
       "tintColor": "#7C5CFF",
       "notify": false

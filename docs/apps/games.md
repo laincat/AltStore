@@ -2,11 +2,11 @@
 
 [应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
 
-游戏、游戏机模拟器与游戏启动器，共 27 项。
+游戏、游戏机模拟器与游戏启动器，共 29 项。
 
 ## 应用
 
-[Applesauce](#app-io.github.johnny901901901.applesauce) · [ARMSX1](#app-com.armsx.armsx1) · [ARMSX2 Nightly](#app-com.armsx2.ios.nightly) · [ARMSX3](#app-com.armsx3.armsx3) · [BCD](#app-com.thebcd69.bcd) · [Delta](#app-com.rileytestut.delta) · [DolphiniOS](#app-me.oatmealdome.dolphinios-njb-patreon-beta) · [DukeX](#app-com.mafty.dukex) · [Dusklight](#app-dev.twilitrealm.dusk) · [Fathom](#app-app.fathom.emulator) · [Helix](#app-com.e5n97.helix) · [iDeck](#app-com.kuschqin.madeira.steamui) · [Iridium](#app-software.iridium) · [LemoNX](#app-com.ltchipotle.lemonx) · [Madeira](#app-com.willfaust.madeora) · [ManicEMU](#app-com.aoshuang.manicemu) · [Playport](#app-dev.playport.app) · [Pocket8](#app-com.jevon.pocket8) · [PojavLauncher](#app-net.kdt.pojavlauncher) · [PPSSPP](#app-org.ppsspp.ppsspp) · [Provenance](#app-org.provenance-emu.provenance) · [Provenance Alpha](#app-org.provenance-emu.provenance.alpha) · [PSX3IOS](#app-com.miguel.psx3ios) · [RewindBox](#app-com.neogamelab.neostation) · [Rush Hours](#app-com.rushhours.app) · [S2Arm](#app-io.s2arm.games) · [大富翁4重制版](#app-pro.areu.rich4)
+[Applesauce](#app-io.github.johnny901901901.applesauce) · [ARMSX1](#app-com.armsx.armsx1) · [ARMSX2 Nightly](#app-com.armsx2.ios.nightly) · [ARMSX3](#app-com.armsx3.armsx3) · [BCD](#app-com.thebcd69.bcd) · [Cartouche](#app-io.github.clabeuhtegrite.cartouche) · [Delta](#app-com.rileytestut.delta) · [DolphiniOS](#app-me.oatmealdome.dolphinios-njb-patreon-beta) · [DukeX](#app-com.mafty.dukex) · [Dusklight](#app-dev.twilitrealm.dusk) · [Fathom](#app-app.fathom.emulator) · [Helix](#app-com.e5n97.helix) · [iDeck](#app-com.kuschqin.madeira.steamui) · [Iridium](#app-software.iridium) · [LemoNX](#app-com.ltchipotle.lemonx) · [Madeira](#app-com.willfaust.madeora) · [ManicEMU](#app-com.aoshuang.manicemu) · [Playport](#app-dev.playport.app) · [Pocket8](#app-com.jevon.pocket8) · [PojavLauncher](#app-net.kdt.pojavlauncher) · [PPSSPP](#app-org.ppsspp.ppsspp) · [Provenance](#app-org.provenance-emu.provenance) · [Provenance Alpha](#app-org.provenance-emu.provenance.alpha) · [PSX3IOS](#app-com.miguel.psx3ios) · [RewindBox](#app-com.neogamelab.neostation) · [Rush Hours](#app-com.rushhours.app) · [S2Arm](#app-io.s2arm.games) · [大富翁4重制版](#app-pro.areu.rich4) · [铲研所](#app-com.jcclab.app)
 
 <a name="app-io.github.johnny901901901.applesauce"></a>
 ### Applesauce
@@ -55,6 +55,16 @@
 
 - 默认 `0.1.1023`（构建 `1023`） · iOS 18.0+ · [发行记录](https://github.com/thebcd69/bcd-games/releases/tag/v0.1.1023)
 - 最近匹配的预发布资产标签 `v0.1.1014`
+
+[回到本分类](#应用)
+
+<a name="app-io.github.clabeuhtegrite.cartouche"></a>
+### Cartouche
+
+`io.github.clabeuhtegrite.cartouche` · [cartouche-app/Cartouche](https://github.com/cartouche-app/Cartouche)
+
+- 默认 `0.26.0`（构建 `0.26.0`） · iOS 15.0+ · 预发布 · [发行记录](https://github.com/cartouche-app/Cartouche/releases/tag/v0.26.0)
+- 最近匹配的预发布资产标签 `v0.26.0`
 
 [回到本分类](#应用)
 
@@ -268,5 +278,14 @@
 `pro.areu.rich4` · [iam567/rich4-renew-app](https://github.com/iam567/rich4-renew-app)
 
 - 默认 `1.4.2`（构建 `66`） · iOS 15.0+ · [发行记录](https://github.com/iam567/rich4-renew-app/releases/tag/v1.4.2)
+
+[回到本分类](#应用)
+
+<a name="app-com.jcclab.app"></a>
+### 铲研所
+
+`com.jcclab.app` · [sereinibex/jcc-lab](https://github.com/sereinibex/jcc-lab)
+
+- 默认 `1.7.2`（构建 `24`） · iOS 14.0+ · [发行记录](https://github.com/sereinibex/jcc-lab/releases/tag/v1.7.2)
 
 [回到本分类](#应用)

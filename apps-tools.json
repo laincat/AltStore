@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source.tools",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "工具与其他 · 扩展",
-  "description": "收录 7 款 iOS 应用，涵盖新增实用工具、服务器管理、远程访问及其他工具；原工具源保持原条目。",
+  "description": "收录 16 款 iOS 应用，涵盖新增实用工具、服务器管理、远程访问及其他工具；原工具源保持原条目。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -69,6 +69,142 @@
       "sourceGroup": "tools",
       "installNotes": "签名工具涉及开发者证书、描述文件、Apple ID 和配对数据；仅使用自己有权管理的账号及文件，不向不可信服务交付凭据。本源未验证实际登录、签名或安装功能。",
       "installNotesSource": "https://mikevillarroel.github.io/mikebuilds-source/source.json"
+    },
+    {
+      "name": "CarWithin",
+      "bundleIdentifier": "com.hanlinzhou.SameDeviceCarPlayPoC",
+      "developerName": "xmz28",
+      "subtitle": "车载投屏与 CarPlay",
+      "localizedDescription": "支持本机 CarPlay、浏览器投屏、无线 CarLife 与兼容仪表。\n\n上游项目：https://github.com/xmz28/CarWithin\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/xmz28.png?size=460",
+      "tintColor": "#4E8DF5",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.5.0",
+              "date": "2026-12-31",
+              "publishedAt": "2026-12-31T07:39:21Z",
+              "releasePublishedAt": "2026-12-31T07:39:21Z",
+              "prerelease": false,
+              "buildVersion": "34",
+              "buildNumber": "34",
+              "localizedDescription": "CarWithin iOS 1.5.0（34）\n\niOS 27.4 暂不支持本机 CarPlay。 已升级的用户可先使用兼容模式显示 GPS 仪表。\n\n- 在「设置 → 投屏与显示」开启「启动后自动全屏」，iPhone 收到首帧后自动进入全屏。默认关闭，退出后本次投屏重连不会再次自动全屏。\n- CarPlay 图标新增「超大（实验）」档位。实际大小与菜单位置由系统和画布比例决定。\n- 改善音频中断结束后的后台投屏恢复，减少切换蓝牙设备时不必要的扬声器切换。诊断日志增加音频路由和恢复记录。\n安装与验证\n\n下载 CarWithin-1.5.0-unsigned.ipa 后自行签名。覆盖安装请沿用原有 Bundle ID 和兼容的签名方式。IPA 包含 MFi 测试身份，源码包不含该身份。\n\n开发版使用 iPhone 和 Mac 模拟春风 6.2 寸仪表，在模拟音频中断并使监听器失效后，两次均恢复后台画面。真实长通话和不同蓝牙耳机仍需实车验证。",
+              "downloadURL": "https://github.com/xmz28/CarWithin/releases/download/v1.5.0/CarWithin-1.5.0-unsigned.ipa",
+              "size": 7571396,
+              "minOSVersion": "16.0",
+              "releaseTag": "v1.5.0",
+              "source": "https://github.com/xmz28/CarWithin/releases/tag/v1.5.0",
+              "assetUploadedAt": "2026-12-31T07:38:32Z",
+              "assetID": "976674460",
+              "assetDigest": "sha256:a4f84393cfd2c25a88dd8782525cbd1014d543fcf9ffc1fcd5e834ac0afb7a39"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.5.0",
+          "date": "2026-12-31",
+          "publishedAt": "2026-12-31T07:39:21Z",
+          "releasePublishedAt": "2026-12-31T07:39:21Z",
+          "prerelease": false,
+          "buildVersion": "34",
+          "buildNumber": "34",
+          "localizedDescription": "CarWithin iOS 1.5.0（34）\n\niOS 27.4 暂不支持本机 CarPlay。 已升级的用户可先使用兼容模式显示 GPS 仪表。\n\n- 在「设置 → 投屏与显示」开启「启动后自动全屏」，iPhone 收到首帧后自动进入全屏。默认关闭，退出后本次投屏重连不会再次自动全屏。\n- CarPlay 图标新增「超大（实验）」档位。实际大小与菜单位置由系统和画布比例决定。\n- 改善音频中断结束后的后台投屏恢复，减少切换蓝牙设备时不必要的扬声器切换。诊断日志增加音频路由和恢复记录。\n安装与验证\n\n下载 CarWithin-1.5.0-unsigned.ipa 后自行签名。覆盖安装请沿用原有 Bundle ID 和兼容的签名方式。IPA 包含 MFi 测试身份，源码包不含该身份。\n\n开发版使用 iPhone 和 Mac 模拟春风 6.2 寸仪表，在模拟音频中断并使监听器失效后，两次均恢复后台画面。真实长通话和不同蓝牙耳机仍需实车验证。",
+          "downloadURL": "https://github.com/xmz28/CarWithin/releases/download/v1.5.0/CarWithin-1.5.0-unsigned.ipa",
+          "size": 7571396,
+          "minOSVersion": "16.0",
+          "releaseTag": "v1.5.0",
+          "source": "https://github.com/xmz28/CarWithin/releases/tag/v1.5.0",
+          "assetUploadedAt": "2026-12-31T07:38:32Z",
+          "assetID": "976674460",
+          "assetDigest": "sha256:a4f84393cfd2c25a88dd8782525cbd1014d543fcf9ffc1fcd5e834ac0afb7a39"
+        }
+      ],
+      "version": "1.5.0",
+      "versionDate": "2026-12-31",
+      "versionDescription": "CarWithin iOS 1.5.0（34）\n\niOS 27.4 暂不支持本机 CarPlay。 已升级的用户可先使用兼容模式显示 GPS 仪表。\n\n- 在「设置 → 投屏与显示」开启「启动后自动全屏」，iPhone 收到首帧后自动进入全屏。默认关闭，退出后本次投屏重连不会再次自动全屏。\n- CarPlay 图标新增「超大（实验）」档位。实际大小与菜单位置由系统和画布比例决定。\n- 改善音频中断结束后的后台投屏恢复，减少切换蓝牙设备时不必要的扬声器切换。诊断日志增加音频路由和恢复记录。\n安装与验证\n\n下载 CarWithin-1.5.0-unsigned.ipa 后自行签名。覆盖安装请沿用原有 Bundle ID 和兼容的签名方式。IPA 包含 MFi 测试身份，源码包不含该身份。\n\n开发版使用 iPhone 和 Mac 模拟春风 6.2 寸仪表，在模拟音频中断并使监听器失效后，两次均恢复后台画面。真实长通话和不同蓝牙耳机仍需实车验证。",
+      "downloadURL": "https://github.com/xmz28/CarWithin/releases/download/v1.5.0/CarWithin-1.5.0-unsigned.ipa",
+      "size": 7571396,
+      "minOSVersion": "16.0",
+      "sourceGroup": "tools",
+      "installNotes": "仅 iOS 未签名 IPA。上游提醒本机 CarPlay 用户暂缓升 iOS 27.4，部分车型属实验；请遵守交通安全，行车时勿操作。",
+      "installNotesSource": "https://github.com/xmz28/CarWithin/releases/tag/v1.5.0"
+    },
+    {
+      "name": "Cloudn",
+      "bundleIdentifier": "com.mengangs.Cloudn",
+      "developerName": "mengangs",
+      "subtitle": "网盘客户端",
+      "localizedDescription": "本地解析与管理多种网盘的分享和自有文件。\n\n上游项目：https://github.com/mengangs/Cloudn\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/mengangs.png?size=460",
+      "tintColor": "#F26D9C",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.4.2",
+              "date": "2026-11-14",
+              "publishedAt": "2026-11-14T07:41:19Z",
+              "releasePublishedAt": "2026-11-14T07:41:19Z",
+              "prerelease": false,
+              "buildVersion": "15",
+              "buildNumber": "15",
+              "localizedDescription": "Cloudn 1.4.2\n\n这一版新增 SideStore / AltStore 侧载软件源支持，修复 Instagram 网页登录点「完成」卡住的问题，并带来多项稳定性、解析与性能优化。\n新增与改进\n\n- SideStore / AltStore 软件源：新增 altstore.json 订阅源并在发版时自动更新；在「设置 › 更新 › 添加侧载软件源」中可一键添加到 SideStore / AltStore 或复制源地址。\n- Instagram 网页登录修复：支持从 sessionid 提取用户 ID 并补全 ds_user_id，实时合并页面 document.cookie，放宽非登录页重定向时的校验误判，并在未检测到登录态或校验失败时弹出明确提示。\n- 并发与稳定性优化：加强下载与解析任务防重入保护、完善各网盘/视频解析器与分享扩展边界处理，提升列表滚动、实时活动与无障碍体验。\n安装\n\n推荐通过 SideStore / AltStore 订阅本仓库软件源直接接收更新；也可下载下方附件里的 Cloudn-v1.4.2.ipa 自行签名后安装（需要 iOS 17 及以上）。",
+              "downloadURL": "https://github.com/mengangs/Cloudn/releases/download/v1.4.2/Cloudn-v1.4.2.ipa",
+              "size": 9034290,
+              "minOSVersion": "17.0",
+              "releaseTag": "v1.4.2",
+              "source": "https://github.com/mengangs/Cloudn/releases/tag/v1.4.2",
+              "assetUploadedAt": "2026-11-14T07:41:18Z",
+              "assetID": "746722699",
+              "assetDigest": "sha256:469881a2ebc827a2eaead2bdde9adaee469d4c34aec6e7b0028ca0925c008885"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.4.2",
+          "date": "2026-11-14",
+          "publishedAt": "2026-11-14T07:41:19Z",
+          "releasePublishedAt": "2026-11-14T07:41:19Z",
+          "prerelease": false,
+          "buildVersion": "15",
+          "buildNumber": "15",
+          "localizedDescription": "Cloudn 1.4.2\n\n这一版新增 SideStore / AltStore 侧载软件源支持，修复 Instagram 网页登录点「完成」卡住的问题，并带来多项稳定性、解析与性能优化。\n新增与改进\n\n- SideStore / AltStore 软件源：新增 altstore.json 订阅源并在发版时自动更新；在「设置 › 更新 › 添加侧载软件源」中可一键添加到 SideStore / AltStore 或复制源地址。\n- Instagram 网页登录修复：支持从 sessionid 提取用户 ID 并补全 ds_user_id，实时合并页面 document.cookie，放宽非登录页重定向时的校验误判，并在未检测到登录态或校验失败时弹出明确提示。\n- 并发与稳定性优化：加强下载与解析任务防重入保护、完善各网盘/视频解析器与分享扩展边界处理，提升列表滚动、实时活动与无障碍体验。\n安装\n\n推荐通过 SideStore / AltStore 订阅本仓库软件源直接接收更新；也可下载下方附件里的 Cloudn-v1.4.2.ipa 自行签名后安装（需要 iOS 17 及以上）。",
+          "downloadURL": "https://github.com/mengangs/Cloudn/releases/download/v1.4.2/Cloudn-v1.4.2.ipa",
+          "size": 9034290,
+          "minOSVersion": "17.0",
+          "releaseTag": "v1.4.2",
+          "source": "https://github.com/mengangs/Cloudn/releases/tag/v1.4.2",
+          "assetUploadedAt": "2026-11-14T07:41:18Z",
+          "assetID": "746722699",
+          "assetDigest": "sha256:469881a2ebc827a2eaead2bdde9adaee469d4c34aec6e7b0028ca0925c008885"
+        }
+      ],
+      "version": "1.4.2",
+      "versionDate": "2026-11-14",
+      "versionDescription": "Cloudn 1.4.2\n\n这一版新增 SideStore / AltStore 侧载软件源支持，修复 Instagram 网页登录点「完成」卡住的问题，并带来多项稳定性、解析与性能优化。\n新增与改进\n\n- SideStore / AltStore 软件源：新增 altstore.json 订阅源并在发版时自动更新；在「设置 › 更新 › 添加侧载软件源」中可一键添加到 SideStore / AltStore 或复制源地址。\n- Instagram 网页登录修复：支持从 sessionid 提取用户 ID 并补全 ds_user_id，实时合并页面 document.cookie，放宽非登录页重定向时的校验误判，并在未检测到登录态或校验失败时弹出明确提示。\n- 并发与稳定性优化：加强下载与解析任务防重入保护、完善各网盘/视频解析器与分享扩展边界处理，提升列表滚动、实时活动与无障碍体验。\n安装\n\n推荐通过 SideStore / AltStore 订阅本仓库软件源直接接收更新；也可下载下方附件里的 Cloudn-v1.4.2.ipa 自行签名后安装（需要 iOS 17 及以上）。",
+      "downloadURL": "https://github.com/mengangs/Cloudn/releases/download/v1.4.2/Cloudn-v1.4.2.ipa",
+      "size": 9034290,
+      "minOSVersion": "17.0",
+      "sourceGroup": "tools",
+      "installNotes": "涉及网盘账号和文件权限；上游声明夸克/UC 中文口令可经用户同意发送至第三方解析服务，可关闭。仅访问获授权文件。",
+      "installNotesSource": "https://github.com/mengangs/Cloudn/releases/tag/v1.4.2"
     },
     {
       "name": "DSMgr",
@@ -207,6 +343,142 @@
       "installNotesSource": "https://github.com/sngxpro3/Getipa/releases/tag/v1.5.9"
     },
     {
+      "name": "Ghost Remote",
+      "bundleIdentifier": "wiki.qaq.GhostRemote",
+      "developerName": "owngoal-dev",
+      "subtitle": "Ghostty 远程终端",
+      "localizedDescription": "供普通 iPhone/iPad 连接安装 GhostVT 的远程主机的客户端。\n\n上游项目：https://github.com/owngoal-dev/iGhostVT\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/owngoal-dev.png?size=460",
+      "tintColor": "#42D142",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.7.8",
+              "date": "2026-12-30",
+              "publishedAt": "2026-12-30T10:52:37Z",
+              "releasePublishedAt": "2026-12-30T10:52:37Z",
+              "prerelease": false,
+              "buildVersion": "483",
+              "buildNumber": "483",
+              "localizedDescription": "iGhostVT 1.7.8-483 fixes rootless command execution and user lookup in ighostvtd-io; it connects to devices on any 1.7 release.\n\n- Running a command with an unprefixed executable path such as /bin/sh — including MCP shell_exec with its default shell and ighostvt-cli new -- /bin/sh ... — failed with .invalidRequest on rootless (/var/jb) devices because ShellLaunch.validate checked only the literal path. Command validation and login-shell lookup now resolve unprefixed paths under the active bootstrap prefix without double-prefixing paths already under /var/jb.\n- On rootless devices without /var/jb/etc/passwd (or without a mobile entry in the bootstrap passwd file), ighostvtd-io could fail to r…",
+              "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.8-483/GhostRemote-1.7.8-483.ipa",
+              "size": 7207021,
+              "minOSVersion": "15.0",
+              "releaseTag": "v1.7.8-483",
+              "source": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.8-483",
+              "assetUploadedAt": "2026-12-30T10:52:26Z",
+              "assetID": "971108387",
+              "assetDigest": "sha256:f43c124021b72e3b2d31a7df3a005c9d444ddacc77efc2c2a8a3a41601f4880d"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.7.8",
+          "date": "2026-12-30",
+          "publishedAt": "2026-12-30T10:52:37Z",
+          "releasePublishedAt": "2026-12-30T10:52:37Z",
+          "prerelease": false,
+          "buildVersion": "483",
+          "buildNumber": "483",
+          "localizedDescription": "iGhostVT 1.7.8-483 fixes rootless command execution and user lookup in ighostvtd-io; it connects to devices on any 1.7 release.\n\n- Running a command with an unprefixed executable path such as /bin/sh — including MCP shell_exec with its default shell and ighostvt-cli new -- /bin/sh ... — failed with .invalidRequest on rootless (/var/jb) devices because ShellLaunch.validate checked only the literal path. Command validation and login-shell lookup now resolve unprefixed paths under the active bootstrap prefix without double-prefixing paths already under /var/jb.\n- On rootless devices without /var/jb/etc/passwd (or without a mobile entry in the bootstrap passwd file), ighostvtd-io could fail to r…",
+          "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.8-483/GhostRemote-1.7.8-483.ipa",
+          "size": 7207021,
+          "minOSVersion": "15.0",
+          "releaseTag": "v1.7.8-483",
+          "source": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.8-483",
+          "assetUploadedAt": "2026-12-30T10:52:26Z",
+          "assetID": "971108387",
+          "assetDigest": "sha256:f43c124021b72e3b2d31a7df3a005c9d444ddacc77efc2c2a8a3a41601f4880d"
+        }
+      ],
+      "version": "1.7.8",
+      "versionDate": "2026-12-30",
+      "versionDescription": "iGhostVT 1.7.8-483 fixes rootless command execution and user lookup in ighostvtd-io; it connects to devices on any 1.7 release.\n\n- Running a command with an unprefixed executable path such as /bin/sh — including MCP shell_exec with its default shell and ighostvt-cli new -- /bin/sh ... — failed with .invalidRequest on rootless (/var/jb) devices because ShellLaunch.validate checked only the literal path. Command validation and login-shell lookup now resolve unprefixed paths under the active bootstrap prefix without double-prefixing paths already under /var/jb.\n- On rootless devices without /var/jb/etc/passwd (or without a mobile entry in the bootstrap passwd file), ighostvtd-io could fail to r…",
+      "downloadURL": "https://github.com/owngoal-dev/iGhostVT/releases/download/v1.7.8-483/GhostRemote-1.7.8-483.ipa",
+      "size": 7207021,
+      "minOSVersion": "15.0",
+      "sourceGroup": "tools",
+      "installNotes": "仅 GhostRemote 普通侧载包；远程主机需要相应环境，连接和控制仅限有权访问的主机。",
+      "installNotesSource": "https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.8-483"
+    },
+    {
+      "name": "Halopane",
+      "bundleIdentifier": "io.github.koksalberkay.halopane",
+      "developerName": "KoksalBerkay",
+      "subtitle": "VITURE XR 多屏浏览",
+      "localizedDescription": "用于 VITURE XR 眼镜的多屏浏览与空间媒体工具。\n\n上游项目：https://github.com/KoksalBerkay/Halopane\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/KoksalBerkay.png?size=460",
+      "tintColor": "#CFA94A",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.2.2",
+              "date": "2026-11-30",
+              "publishedAt": "2026-11-30T16:55:33Z",
+              "releasePublishedAt": "2026-11-30T16:55:33Z",
+              "prerelease": false,
+              "buildVersion": "5",
+              "buildNumber": "5",
+              "localizedDescription": "- Fixed Halopane getting stuck on Waiting for head tracking when external display updates stall. Verified on iPhone 17.\n- Instagram now opens as the desktop site by default so videos open at the correct width. Saved site preferences still apply.",
+              "downloadURL": "https://github.com/KoksalBerkay/Halopane/releases/download/v0.2.2/Halopane.ipa",
+              "size": 21796044,
+              "minOSVersion": "16.0",
+              "releaseTag": "v0.2.2",
+              "source": "https://github.com/KoksalBerkay/Halopane/releases/tag/v0.2.2",
+              "assetUploadedAt": "2026-11-30T16:55:19Z",
+              "assetID": "813584212",
+              "assetDigest": "sha256:71bbd1953cca3968c5bdb12a114f1be85291909d95b86b6c32ee6dba5fd0adca"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.2.2",
+          "date": "2026-11-30",
+          "publishedAt": "2026-11-30T16:55:33Z",
+          "releasePublishedAt": "2026-11-30T16:55:33Z",
+          "prerelease": false,
+          "buildVersion": "5",
+          "buildNumber": "5",
+          "localizedDescription": "- Fixed Halopane getting stuck on Waiting for head tracking when external display updates stall. Verified on iPhone 17.\n- Instagram now opens as the desktop site by default so videos open at the correct width. Saved site preferences still apply.",
+          "downloadURL": "https://github.com/KoksalBerkay/Halopane/releases/download/v0.2.2/Halopane.ipa",
+          "size": 21796044,
+          "minOSVersion": "16.0",
+          "releaseTag": "v0.2.2",
+          "source": "https://github.com/KoksalBerkay/Halopane/releases/tag/v0.2.2",
+          "assetUploadedAt": "2026-11-30T16:55:19Z",
+          "assetID": "813584212",
+          "assetDigest": "sha256:71bbd1953cca3968c5bdb12a114f1be85291909d95b86b6c32ee6dba5fd0adca"
+        }
+      ],
+      "version": "0.2.2",
+      "versionDate": "2026-11-30",
+      "versionDescription": "- Fixed Halopane getting stuck on Waiting for head tracking when external display updates stall. Verified on iPhone 17.\n- Instagram now opens as the desktop site by default so videos open at the correct width. Saved site preferences still apply.",
+      "downloadURL": "https://github.com/KoksalBerkay/Halopane/releases/download/v0.2.2/Halopane.ipa",
+      "size": 21796044,
+      "minOSVersion": "16.0",
+      "sourceGroup": "tools",
+      "installNotes": "上游仅实测 VITURE Luma Ultra + USB-C XR Charging Adapter Ultra + iPhone16 Pro Max + LiveContainer；其他设备兼容性未确认。",
+      "installNotesSource": "https://github.com/KoksalBerkay/Halopane/releases/tag/v0.2.2"
+    },
+    {
       "name": "Open Screen Sharing",
       "bundleIdentifier": "io.nekohasekai.screensharing",
       "developerName": "nekohasekai",
@@ -273,6 +545,142 @@
       "sourceGroup": "tools",
       "installNotes": "仅编号发行版，不混用独立 nightly 轨道；连接自己有权访问的设备。",
       "installNotesSource": "https://github.com/nekohasekai/open-screen-sharing/releases/tag/v1.1.1"
+    },
+    {
+      "name": "Orca iOS",
+      "bundleIdentifier": "com.thm.orcaios",
+      "developerName": "huami1314",
+      "subtitle": "远程开发代理客户端",
+      "localizedDescription": "Orca 社区维护的 iPhone 客户端，支持聊天、终端及工作区。\n\n上游项目：https://github.com/huami1314/orca-ios\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/huami1314.png?size=460",
+      "tintColor": "#36D9AD",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.2.1",
+              "date": "2026-12-26",
+              "publishedAt": "2026-12-26T16:23:01Z",
+              "releasePublishedAt": "2026-12-26T16:23:01Z",
+              "prerelease": false,
+              "buildVersion": "13",
+              "buildNumber": "13",
+              "localizedDescription": "Added\n\n- A Usage widget for the Home Screen, small and medium: an agent's limits, how full they are and when they reset, with a button that has the computer read them again. It needs an app group from whoever signs the app.\n- A space in the empty field takes the suggested prompt, as a swipe does, and the suggestion says so.\nChanged\n\n- Writing is always in the card, with the model beside the +. The one-line form used while the phone stood half open is gone.\n- Beside a list on an unfolded iPhone Duo, the composer rests level with the list's bar.\nFixed\n\n- The relay session was let go about half a minute after leaving the app, so coming back meant connecting again. It is kept, as before 0.2.0.\n-…",
+              "downloadURL": "https://github.com/huami1314/orca-ios/releases/download/v0.2.1/Orca-iOS-v0.2.1-unsigned.ipa",
+              "size": 20966216,
+              "minOSVersion": "26.0",
+              "releaseTag": "v0.2.1",
+              "source": "https://github.com/huami1314/orca-ios/releases/tag/v0.2.1",
+              "assetUploadedAt": "2026-12-26T16:22:58Z",
+              "assetID": "947404029",
+              "assetDigest": "sha256:28d6c14b1b4ad4575e42bf7e7920d313561b08a51f7a16478dbf58d31486979d"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.2.1",
+          "date": "2026-12-26",
+          "publishedAt": "2026-12-26T16:23:01Z",
+          "releasePublishedAt": "2026-12-26T16:23:01Z",
+          "prerelease": false,
+          "buildVersion": "13",
+          "buildNumber": "13",
+          "localizedDescription": "Added\n\n- A Usage widget for the Home Screen, small and medium: an agent's limits, how full they are and when they reset, with a button that has the computer read them again. It needs an app group from whoever signs the app.\n- A space in the empty field takes the suggested prompt, as a swipe does, and the suggestion says so.\nChanged\n\n- Writing is always in the card, with the model beside the +. The one-line form used while the phone stood half open is gone.\n- Beside a list on an unfolded iPhone Duo, the composer rests level with the list's bar.\nFixed\n\n- The relay session was let go about half a minute after leaving the app, so coming back meant connecting again. It is kept, as before 0.2.0.\n-…",
+          "downloadURL": "https://github.com/huami1314/orca-ios/releases/download/v0.2.1/Orca-iOS-v0.2.1-unsigned.ipa",
+          "size": 20966216,
+          "minOSVersion": "26.0",
+          "releaseTag": "v0.2.1",
+          "source": "https://github.com/huami1314/orca-ios/releases/tag/v0.2.1",
+          "assetUploadedAt": "2026-12-26T16:22:58Z",
+          "assetID": "947404029",
+          "assetDigest": "sha256:28d6c14b1b4ad4575e42bf7e7920d313561b08a51f7a16478dbf58d31486979d"
+        }
+      ],
+      "version": "0.2.1",
+      "versionDate": "2026-12-26",
+      "versionDescription": "Added\n\n- A Usage widget for the Home Screen, small and medium: an agent's limits, how full they are and when they reset, with a button that has the computer read them again. It needs an app group from whoever signs the app.\n- A space in the empty field takes the suggested prompt, as a swipe does, and the suggestion says so.\nChanged\n\n- Writing is always in the card, with the model beside the +. The one-line form used while the phone stood half open is gone.\n- Beside a list on an unfolded iPhone Duo, the composer rests level with the list's bar.\nFixed\n\n- The relay session was let go about half a minute after leaving the app, so coming back meant connecting again. It is kept, as before 0.2.0.\n-…",
+      "downloadURL": "https://github.com/huami1314/orca-ios/releases/download/v0.2.1/Orca-iOS-v0.2.1-unsigned.ipa",
+      "size": 20966216,
+      "minOSVersion": "26.0",
+      "sourceGroup": "tools",
+      "installNotes": "需配套 Orca 主机；社区推送网关是第三方选项，亦可自建；切换网关会影响官方客户端通知。保护工作区与配对凭据。",
+      "installNotesSource": "https://github.com/huami1314/orca-ios/releases/tag/v0.2.1"
+    },
+    {
+      "name": "RepoPocket",
+      "bundleIdentifier": "com.wm0104.RepoPocket",
+      "developerName": "wm0104",
+      "subtitle": "GitHub 移动客户端",
+      "localizedDescription": "浏览仓库、编辑文本、提交文件及管理发行和 Actions。\n\n上游项目：https://github.com/wm0104/RepoPocket\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/wm0104.png?size=460",
+      "tintColor": "#B655CE",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.2.9",
+              "date": "2026-12-01",
+              "publishedAt": "2026-12-01T22:00:32Z",
+              "releasePublishedAt": "2026-12-01T22:00:32Z",
+              "prerelease": false,
+              "buildVersion": "1.2.9",
+              "buildNumber": "1.2.9",
+              "localizedDescription": "新增相册照片上传\n\n支持仓库上传、本地项目导入和 Issue／PR 评论插图。",
+              "downloadURL": "https://github.com/wm0104/RepoPocket/releases/download/v1.2.9/RepoPocket.ipa",
+              "size": 13588573,
+              "minOSVersion": "15.0",
+              "releaseTag": "v1.2.9",
+              "source": "https://github.com/wm0104/RepoPocket/releases/tag/v1.2.9",
+              "assetUploadedAt": "2026-12-01T22:00:28Z",
+              "assetID": "819418226",
+              "assetDigest": "sha256:8255d763f4dee868c56631732f98c42a9f37a03991b19cb6acd72a1f21d765ce"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.2.9",
+          "date": "2026-12-01",
+          "publishedAt": "2026-12-01T22:00:32Z",
+          "releasePublishedAt": "2026-12-01T22:00:32Z",
+          "prerelease": false,
+          "buildVersion": "1.2.9",
+          "buildNumber": "1.2.9",
+          "localizedDescription": "新增相册照片上传\n\n支持仓库上传、本地项目导入和 Issue／PR 评论插图。",
+          "downloadURL": "https://github.com/wm0104/RepoPocket/releases/download/v1.2.9/RepoPocket.ipa",
+          "size": 13588573,
+          "minOSVersion": "15.0",
+          "releaseTag": "v1.2.9",
+          "source": "https://github.com/wm0104/RepoPocket/releases/tag/v1.2.9",
+          "assetUploadedAt": "2026-12-01T22:00:28Z",
+          "assetID": "819418226",
+          "assetDigest": "sha256:8255d763f4dee868c56631732f98c42a9f37a03991b19cb6acd72a1f21d765ce"
+        }
+      ],
+      "version": "1.2.9",
+      "versionDate": "2026-12-01",
+      "versionDescription": "新增相册照片上传\n\n支持仓库上传、本地项目导入和 Issue／PR 评论插图。",
+      "downloadURL": "https://github.com/wm0104/RepoPocket/releases/download/v1.2.9/RepoPocket.ipa",
+      "size": 13588573,
+      "minOSVersion": "15.0",
+      "sourceGroup": "tools",
+      "installNotes": "包内最低 iOS 15；上游兼容目标 iOS 15–17，主要测试16.3，并提示 iOS18不支持。只使用有授权的 GitHub 账号与仓库，注意令牌权限。",
+      "installNotesSource": "https://github.com/wm0104/RepoPocket/releases/tag/v1.2.9"
     },
     {
       "name": "ServerBox",
@@ -343,6 +751,74 @@
       "installNotesSource": "https://github.com/lollipopkit/ServerBox/releases/tag/v1.0.2304"
     },
     {
+      "name": "Solen",
+      "bundleIdentifier": "com.solen.browser",
+      "developerName": "barismd",
+      "subtitle": "Chromium 浏览器",
+      "localizedDescription": "面向 iPhone/iPad 的 Chromium 浏览器，含 Blink/V8 和扩展界面。\n\n上游项目：https://github.com/barismd/solen\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/barismd.png?size=460",
+      "tintColor": "#B655CE",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.6.1",
+              "date": "2027-01-01",
+              "publishedAt": "2027-01-01T15:48:51Z",
+              "releasePublishedAt": "2027-01-01T14:20:39Z",
+              "prerelease": false,
+              "buildVersion": "8195.43",
+              "buildNumber": "8195.43",
+              "localizedDescription": "Fixes the crash at the start of 0.6.\n\n- Solen opens again on phones in English and in every other language it has no texts for. 0.6 closed at once on all of them.\n- Add to Home Screen: icons made by Solen as an app of its own opened LiveContainer, which said that the app was not found. Remove such an icon (Settings > General > VPN & Device Management) and add it again.\n- Fast Mode: Solen as an app of its own asked SideStore and BariStore to send the certificate to LiveContainer instead of to Solen.\n\nInstall it over 0.6, your tabs and settings stay.\n\nNeeds iOS or iPadOS 27.",
+              "downloadURL": "https://github.com/barismd/solen/releases/download/v0.6.1/Solen.ipa",
+              "size": 81692332,
+              "minOSVersion": "27.0",
+              "releaseTag": "v0.6.1",
+              "source": "https://github.com/barismd/solen/releases/tag/v0.6.1",
+              "assetUploadedAt": "2027-01-01T15:48:51Z",
+              "assetID": "984521417",
+              "assetDigest": "sha256:f6b0ee689e615f57502445572f902f5957f0e2933dfca2d8166ead998d7617ef"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.6.1",
+          "date": "2027-01-01",
+          "publishedAt": "2027-01-01T15:48:51Z",
+          "releasePublishedAt": "2027-01-01T14:20:39Z",
+          "prerelease": false,
+          "buildVersion": "8195.43",
+          "buildNumber": "8195.43",
+          "localizedDescription": "Fixes the crash at the start of 0.6.\n\n- Solen opens again on phones in English and in every other language it has no texts for. 0.6 closed at once on all of them.\n- Add to Home Screen: icons made by Solen as an app of its own opened LiveContainer, which said that the app was not found. Remove such an icon (Settings > General > VPN & Device Management) and add it again.\n- Fast Mode: Solen as an app of its own asked SideStore and BariStore to send the certificate to LiveContainer instead of to Solen.\n\nInstall it over 0.6, your tabs and settings stay.\n\nNeeds iOS or iPadOS 27.",
+          "downloadURL": "https://github.com/barismd/solen/releases/download/v0.6.1/Solen.ipa",
+          "size": 81692332,
+          "minOSVersion": "27.0",
+          "releaseTag": "v0.6.1",
+          "source": "https://github.com/barismd/solen/releases/tag/v0.6.1",
+          "assetUploadedAt": "2027-01-01T15:48:51Z",
+          "assetID": "984521417",
+          "assetDigest": "sha256:f6b0ee689e615f57502445572f902f5957f0e2933dfca2d8166ead998d7617ef"
+        }
+      ],
+      "version": "0.6.1",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Fixes the crash at the start of 0.6.\n\n- Solen opens again on phones in English and in every other language it has no texts for. 0.6 closed at once on all of them.\n- Add to Home Screen: icons made by Solen as an app of its own opened LiveContainer, which said that the app was not found. Remove such an icon (Settings > General > VPN & Device Management) and add it again.\n- Fast Mode: Solen as an app of its own asked SideStore and BariStore to send the certificate to LiveContainer instead of to Solen.\n\nInstall it over 0.6, your tabs and settings stay.\n\nNeeds iOS or iPadOS 27.",
+      "downloadURL": "https://github.com/barismd/solen/releases/download/v0.6.1/Solen.ipa",
+      "size": 81692332,
+      "minOSVersion": "27.0",
+      "sourceGroup": "tools",
+      "installNotes": "iOS/iPadOS 27+；上游称 Fast Mode 依赖相应签名证书，LiveContainer 内通知需相应选项，不保证扩展及 JIT 功能可用。",
+      "installNotesSource": "https://github.com/barismd/solen/releases/tag/v0.6.1"
+    },
+    {
       "name": "Stats",
       "bundleIdentifier": "com.ishtiaqsyed.StatsForIOS",
       "developerName": "ishtiaq156",
@@ -409,6 +885,142 @@
       "sourceGroup": "tools",
       "installNotes": "需安装配套 Mac 客户端；上游称 iPhone 预览版，iPad 原生支持未完成，配对协议未独立安全审计。仓库发行标签与移动端实际版本独立。",
       "installNotesSource": "https://github.com/ishtiaq156/stats/releases/tag/v0.3.27"
+    },
+    {
+      "name": "WQGuard",
+      "bundleIdentifier": "com.wqguard.app",
+      "developerName": "Kianuni",
+      "subtitle": "静态 IPA 审计",
+      "localizedDescription": "上游描述的只读沙盒检查、Mach-O 静态安全审计与固件风险评估工具。\n\n上游项目：https://github.com/Kianuni/WQGuard\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/Kianuni.png?size=460",
+      "tintColor": "#F26D9C",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.4.2",
+              "date": "2026-12-23",
+              "publishedAt": "2026-12-23T14:39:25Z",
+              "releasePublishedAt": "2026-12-23T14:39:25Z",
+              "prerelease": false,
+              "buildVersion": "31",
+              "buildNumber": "31",
+              "localizedDescription": "更新内容\n\n- 新增 CVE-2026-114015 本机隧道 TLS 劫持高危检测，覆盖畸形叶子证书剥离特征、wloc-mitm 与 boringfail 载荷、com.apple.private.necp* / neagent* 私有网络拦截权限，以及侧载 NetworkExtension 隧道配合 /clls/wloc 的本机回环劫持元组（支持 Go rodata、Rust const 非 NUL 字符串表及跨组件拆分包）。\n- 新增侧载全机流量隧道前置提醒（NetworkExtension:SideloadedTunnel，留意级），无需声明 App Groups 即可识别含 packet-tunnel-provider、allow-vpn、com.apple.networkextension.* 或 NEPacketTunnelProvider 的非商店侧载包与未签名扩展；正版 App Store 与 TestFlight 代理客户端、自编译常规 VPN（仅报留意、不误报高危）及 IoT NEHotspot* 配网应用均保持零误报。\n- 新增 installation_proxy（PluginKitPlugins）与 xcrun devicectl（appExtensions / ExtensionKit）已安装隧道扩展权限盘点，同时补齐 Apple 原生网络与共享系统服务、自封签 .systemextension 嵌套包兼容。\n- 调整多端防 Brotli 溢出护盾规则与测试套件版本至 v1.4.2（Build 31，53 个 XCTest 套件共 1,040 项自…",
+              "downloadURL": "https://github.com/Kianuni/WQGuard/releases/download/v1.4.2/WQGuard_v1.4.2.ipa",
+              "size": 3027285,
+              "minOSVersion": "16.0",
+              "releaseTag": "v1.4.2",
+              "source": "https://github.com/Kianuni/WQGuard/releases/tag/v1.4.2",
+              "assetUploadedAt": "2026-12-23T14:39:06Z",
+              "assetID": "928556449",
+              "assetDigest": "sha256:7e1e7f160a45b4e9a5153053ff30a229f1d77ab043c102165b7e98c9dc356ba3"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.4.2",
+          "date": "2026-12-23",
+          "publishedAt": "2026-12-23T14:39:25Z",
+          "releasePublishedAt": "2026-12-23T14:39:25Z",
+          "prerelease": false,
+          "buildVersion": "31",
+          "buildNumber": "31",
+          "localizedDescription": "更新内容\n\n- 新增 CVE-2026-114015 本机隧道 TLS 劫持高危检测，覆盖畸形叶子证书剥离特征、wloc-mitm 与 boringfail 载荷、com.apple.private.necp* / neagent* 私有网络拦截权限，以及侧载 NetworkExtension 隧道配合 /clls/wloc 的本机回环劫持元组（支持 Go rodata、Rust const 非 NUL 字符串表及跨组件拆分包）。\n- 新增侧载全机流量隧道前置提醒（NetworkExtension:SideloadedTunnel，留意级），无需声明 App Groups 即可识别含 packet-tunnel-provider、allow-vpn、com.apple.networkextension.* 或 NEPacketTunnelProvider 的非商店侧载包与未签名扩展；正版 App Store 与 TestFlight 代理客户端、自编译常规 VPN（仅报留意、不误报高危）及 IoT NEHotspot* 配网应用均保持零误报。\n- 新增 installation_proxy（PluginKitPlugins）与 xcrun devicectl（appExtensions / ExtensionKit）已安装隧道扩展权限盘点，同时补齐 Apple 原生网络与共享系统服务、自封签 .systemextension 嵌套包兼容。\n- 调整多端防 Brotli 溢出护盾规则与测试套件版本至 v1.4.2（Build 31，53 个 XCTest 套件共 1,040 项自…",
+          "downloadURL": "https://github.com/Kianuni/WQGuard/releases/download/v1.4.2/WQGuard_v1.4.2.ipa",
+          "size": 3027285,
+          "minOSVersion": "16.0",
+          "releaseTag": "v1.4.2",
+          "source": "https://github.com/Kianuni/WQGuard/releases/tag/v1.4.2",
+          "assetUploadedAt": "2026-12-23T14:39:06Z",
+          "assetID": "928556449",
+          "assetDigest": "sha256:7e1e7f160a45b4e9a5153053ff30a229f1d77ab043c102165b7e98c9dc356ba3"
+        }
+      ],
+      "version": "1.4.2",
+      "versionDate": "2026-12-23",
+      "versionDescription": "更新内容\n\n- 新增 CVE-2026-114015 本机隧道 TLS 劫持高危检测，覆盖畸形叶子证书剥离特征、wloc-mitm 与 boringfail 载荷、com.apple.private.necp* / neagent* 私有网络拦截权限，以及侧载 NetworkExtension 隧道配合 /clls/wloc 的本机回环劫持元组（支持 Go rodata、Rust const 非 NUL 字符串表及跨组件拆分包）。\n- 新增侧载全机流量隧道前置提醒（NetworkExtension:SideloadedTunnel，留意级），无需声明 App Groups 即可识别含 packet-tunnel-provider、allow-vpn、com.apple.networkextension.* 或 NEPacketTunnelProvider 的非商店侧载包与未签名扩展；正版 App Store 与 TestFlight 代理客户端、自编译常规 VPN（仅报留意、不误报高危）及 IoT NEHotspot* 配网应用均保持零误报。\n- 新增 installation_proxy（PluginKitPlugins）与 xcrun devicectl（appExtensions / ExtensionKit）已安装隧道扩展权限盘点，同时补齐 Apple 原生网络与共享系统服务、自封签 .systemextension 嵌套包兼容。\n- 调整多端防 Brotli 溢出护盾规则与测试套件版本至 v1.4.2（Build 31，53 个 XCTest 套件共 1,040 项自…",
+      "downloadURL": "https://github.com/Kianuni/WQGuard/releases/download/v1.4.2/WQGuard_v1.4.2.ipa",
+      "size": 3027285,
+      "minOSVersion": "16.0",
+      "sourceGroup": "tools",
+      "installNotes": "仅核实上游 IPA 真实性；上游主要定位 iOS 26.2+/27.x，包内最低16.0不代表全功能支持，扫描结果不是独立安全保证。",
+      "installNotesSource": "https://github.com/Kianuni/WQGuard/releases/tag/v1.4.2"
+    },
+    {
+      "name": "全局高刷",
+      "bundleIdentifier": "com.yoroin.globalrefresh",
+      "developerName": "Yoroin",
+      "subtitle": "画中画刷新率工具",
+      "localizedDescription": "利用画中画悬浮窗帮助部分设备保持高刷新率表现。\n\n上游项目：https://github.com/Yoroin/GlobalRefresh-PiP\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/Yoroin.png?size=460",
+      "tintColor": "#CFA94A",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.1.3",
+              "date": "2026-12-30",
+              "publishedAt": "2026-12-30T18:14:01Z",
+              "releasePublishedAt": "2026-12-30T18:14:01Z",
+              "prerelease": false,
+              "buildVersion": "2026123106",
+              "buildNumber": "2026123106",
+              "localizedDescription": "全局高刷 1.1.3（26.12.31）\n\n日常使用推荐普通版，按需选择一个安装包即可。\n\n- 普通版（下载后缀 _standard.ipa）：无需签署小组件扩展，适合日常使用。\n- 组件版（下载后缀 _widgets.ipa）：来自独立测试分支，增加小组件、灵动岛和锁屏实时活动。自签要求较高，请先查看下方注意事项。遇到灵动岛问题可选 1.1.3fix 组件版。\n\n原版 1.1.3 构建号：2026123106（普通版和组件版共用）。\n更新内容\n\n- 首页新增「刷新策略」，支持在 1.1.0fix 和 1.1.2 两套预设之间切换。两套预设均支持悬浮窗共存，并保留了对无法熄屏问题的修复。\n- 重构首页修改悬浮窗样式，可自定义时间、秒数、毫秒及上下行网速的显示。\n- 新增「历史运行记录」，支持查看最近 100 次悬浮窗运行记录及手动清空。\n- 检测到更新时，下载入口由 123 云盘更换为夸克网盘。\n- 优化启动逻辑，支持记忆 0.1 pt 高度并直接启动。\n\n需要安装组件版（较为繁琐）\n\n- 新增桌面、锁屏及控制中心小组件，支持查看悬浮窗运行状态和运行时长（自签时需保留插件 App 和跳转选项）。\n- 新增灵动岛及锁屏实时活动，支持独立于悬浮窗开启和关闭。\n1.1.3fix 组件版（按需下载）\n\n仅供遇到灵动岛显示或刷新率采样问题的组件版用户手动下载。普通版用户无需更新。\n\n- 修复部分场景下开启悬浮窗后，灵动岛无法正常显示的问题。\n- 修复悬浮窗收至屏幕侧边或调整至 0.1 pt 后，灵动岛可能无法获取刷新率的问题。\n- 安装后仅接收组件版的更新提醒，单独记录已跳过的更新。…",
+              "downloadURL": "https://github.com/Yoroin/GlobalRefresh-PiP/releases/download/v1.1.3/GlobalRefresh_1.1.3_2026123106_standard.ipa",
+              "size": 8216036,
+              "minOSVersion": "15.0",
+              "releaseTag": "v1.1.3",
+              "source": "https://github.com/Yoroin/GlobalRefresh-PiP/releases/tag/v1.1.3",
+              "assetUploadedAt": "2026-12-30T18:09:21Z",
+              "assetID": "973265219",
+              "assetDigest": "sha256:e966c7e6ff3c9fa226816d9e36d46ae350cfcb649d10e2831ee08b6fe3bddf66"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.1.3",
+          "date": "2026-12-30",
+          "publishedAt": "2026-12-30T18:14:01Z",
+          "releasePublishedAt": "2026-12-30T18:14:01Z",
+          "prerelease": false,
+          "buildVersion": "2026123106",
+          "buildNumber": "2026123106",
+          "localizedDescription": "全局高刷 1.1.3（26.12.31）\n\n日常使用推荐普通版，按需选择一个安装包即可。\n\n- 普通版（下载后缀 _standard.ipa）：无需签署小组件扩展，适合日常使用。\n- 组件版（下载后缀 _widgets.ipa）：来自独立测试分支，增加小组件、灵动岛和锁屏实时活动。自签要求较高，请先查看下方注意事项。遇到灵动岛问题可选 1.1.3fix 组件版。\n\n原版 1.1.3 构建号：2026123106（普通版和组件版共用）。\n更新内容\n\n- 首页新增「刷新策略」，支持在 1.1.0fix 和 1.1.2 两套预设之间切换。两套预设均支持悬浮窗共存，并保留了对无法熄屏问题的修复。\n- 重构首页修改悬浮窗样式，可自定义时间、秒数、毫秒及上下行网速的显示。\n- 新增「历史运行记录」，支持查看最近 100 次悬浮窗运行记录及手动清空。\n- 检测到更新时，下载入口由 123 云盘更换为夸克网盘。\n- 优化启动逻辑，支持记忆 0.1 pt 高度并直接启动。\n\n需要安装组件版（较为繁琐）\n\n- 新增桌面、锁屏及控制中心小组件，支持查看悬浮窗运行状态和运行时长（自签时需保留插件 App 和跳转选项）。\n- 新增灵动岛及锁屏实时活动，支持独立于悬浮窗开启和关闭。\n1.1.3fix 组件版（按需下载）\n\n仅供遇到灵动岛显示或刷新率采样问题的组件版用户手动下载。普通版用户无需更新。\n\n- 修复部分场景下开启悬浮窗后，灵动岛无法正常显示的问题。\n- 修复悬浮窗收至屏幕侧边或调整至 0.1 pt 后，灵动岛可能无法获取刷新率的问题。\n- 安装后仅接收组件版的更新提醒，单独记录已跳过的更新。…",
+          "downloadURL": "https://github.com/Yoroin/GlobalRefresh-PiP/releases/download/v1.1.3/GlobalRefresh_1.1.3_2026123106_standard.ipa",
+          "size": 8216036,
+          "minOSVersion": "15.0",
+          "releaseTag": "v1.1.3",
+          "source": "https://github.com/Yoroin/GlobalRefresh-PiP/releases/tag/v1.1.3",
+          "assetUploadedAt": "2026-12-30T18:09:21Z",
+          "assetID": "973265219",
+          "assetDigest": "sha256:e966c7e6ff3c9fa226816d9e36d46ae350cfcb649d10e2831ee08b6fe3bddf66"
+        }
+      ],
+      "version": "1.1.3",
+      "versionDate": "2026-12-30",
+      "versionDescription": "全局高刷 1.1.3（26.12.31）\n\n日常使用推荐普通版，按需选择一个安装包即可。\n\n- 普通版（下载后缀 _standard.ipa）：无需签署小组件扩展，适合日常使用。\n- 组件版（下载后缀 _widgets.ipa）：来自独立测试分支，增加小组件、灵动岛和锁屏实时活动。自签要求较高，请先查看下方注意事项。遇到灵动岛问题可选 1.1.3fix 组件版。\n\n原版 1.1.3 构建号：2026123106（普通版和组件版共用）。\n更新内容\n\n- 首页新增「刷新策略」，支持在 1.1.0fix 和 1.1.2 两套预设之间切换。两套预设均支持悬浮窗共存，并保留了对无法熄屏问题的修复。\n- 重构首页修改悬浮窗样式，可自定义时间、秒数、毫秒及上下行网速的显示。\n- 新增「历史运行记录」，支持查看最近 100 次悬浮窗运行记录及手动清空。\n- 检测到更新时，下载入口由 123 云盘更换为夸克网盘。\n- 优化启动逻辑，支持记忆 0.1 pt 高度并直接启动。\n\n需要安装组件版（较为繁琐）\n\n- 新增桌面、锁屏及控制中心小组件，支持查看悬浮窗运行状态和运行时长（自签时需保留插件 App 和跳转选项）。\n- 新增灵动岛及锁屏实时活动，支持独立于悬浮窗开启和关闭。\n1.1.3fix 组件版（按需下载）\n\n仅供遇到灵动岛显示或刷新率采样问题的组件版用户手动下载。普通版用户无需更新。\n\n- 修复部分场景下开启悬浮窗后，灵动岛无法正常显示的问题。\n- 修复悬浮窗收至屏幕侧边或调整至 0.1 pt 后，灵动岛可能无法获取刷新率的问题。\n- 安装后仅接收组件版的更新提醒，单独记录已跳过的更新。…",
+      "downloadURL": "https://github.com/Yoroin/GlobalRefresh-PiP/releases/download/v1.1.3/GlobalRefresh_1.1.3_2026123106_standard.ipa",
+      "size": 8216036,
+      "minOSVersion": "15.0",
+      "sourceGroup": "tools",
+      "installNotes": "上游明确日常使用推荐普通版，默认只收普通版。组件版/1.1.3fix 仅有特定需求时在上游另选，需额外签名扩展。效果因系统、设备、前台 App 而异。",
+      "installNotesSource": "https://github.com/Yoroin/GlobalRefresh-PiP/releases/tag/v1.1.3"
     },
     {
       "name": "知新 ZFeed",
@@ -484,7 +1096,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-tools",
-      "caption": "工具与其他 · 扩展源收录 7 款 iOS 应用。",
+      "caption": "工具与其他 · 扩展源收录 16 款 iOS 应用。",
       "date": "2027-01-02",
       "tintColor": "#7C5CFF",
       "notify": false

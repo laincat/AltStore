@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source.music",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "音乐",
-  "description": "收录 13 款 iOS 应用，涵盖音乐播放器、客户端与曲库工具。",
+  "description": "收录 15 款 iOS 应用，涵盖音乐播放器、客户端与曲库工具。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -73,6 +73,74 @@
       "sourceGroup": "music",
       "installNotes": "第三方客户端、自行签名；请使用有权访问的音乐和服务，妥善保护账号凭据。",
       "installNotesSource": "https://github.com/Anyu1014/Antunes/releases/tag/5.9"
+    },
+    {
+      "name": "BBPlayer",
+      "bundleIdentifier": "com.roitium.bbplayer",
+      "developerName": "dusttrustrs",
+      "subtitle": "B 站音乐播放器",
+      "localizedDescription": "BBPlayer 的原生 iOS 音乐播放客户端。\n\n上游项目：https://github.com/dusttrustrs/BBPlayer-iOS\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/dusttrustrs.png?size=460",
+      "tintColor": "#D043B2",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.4.0",
+              "date": "2027-01-02",
+              "publishedAt": "2027-01-02T06:02:27Z",
+              "releasePublishedAt": "2027-01-02T06:02:27Z",
+              "prerelease": false,
+              "buildVersion": "1",
+              "buildNumber": "1",
+              "localizedDescription": "> 🏮 新年快乐，岁启新章！愿大家新的一年顺遂常伴。  \r\n> 本次 v1.4.0 带来多项重磅新特性：新增 MV 模式（双击封面同步播放 B 站视频与弹幕）、上线全新 「元旦」水墨国风主题、重构 手势多选与可自定义多选工具栏、打磨 上滑展开/下滑收起播放器动画、新增 定时关闭「播完当前曲目后停止」 与 歌单屏蔽/组内随机，并同步上游 v2.10.2 核心优化。\r\n\r\n---\r\n✨ 重点更新内容\r\n🎬 全新 MV 模式：同步视频与弹幕播放\r\n- 一键开启同步视频：在「设置 → 播放设置 → 播放器」新增 MV 模式 开关（默认关闭，可按需开启）。开启后，在音乐或播客播放页双击歌曲封面即可切换至与当前音频进度实时同步的 B 站视频画面，并支持原生弹幕显示与清晰度切换。\r\n- 高效缓冲与流畅操控：\r\n  - 移植本地 HLS 代理与缓冲优化逻辑，大幅缩短切换视频及倍速播放时的加载等待时间。\r\n  - 全屏/播放页支持：点击画面左/右侧快退或快进 15 秒、双指捏合缩放与拖拽画面、旋转锁定按钮、长按「下一首」2x 倍速播放、长按视频画面切换原生/分栏布局，以及临时关闭歌词预览卡片。\r\n  - 沉浸模式下自动隐藏冗余封面与标题，保留干净的视频与歌词阅读区域（支持双击视频或点击右上角关闭返回）。\r\n🏮 全新「元旦」水墨国风主题\r\n- 可扩展节日主题：在外观设置中支持自由切换「关闭 / 圣诞节 / 元旦」主题。\r\n- 水墨意境与国风装饰：\r\n  - 播放器水墨画境：在动态取色背景上融入克制的三叠水墨远山、墨梅斜枝、水墨祥云与朱砂方印；圆形封面、评论区与歌词页同步点缀红梅、六角红金宫灯与盘长…",
+              "downloadURL": "https://github.com/dusttrustrs/BBPlayer-iOS/releases/download/v1.4.0-iOS/BBPlayer_v1.4.0_iOS15_unsigned.ipa",
+              "size": 29731660,
+              "minOSVersion": "15.0",
+              "releaseTag": "v1.4.0-iOS",
+              "source": "https://github.com/dusttrustrs/BBPlayer-iOS/releases/tag/v1.4.0-iOS",
+              "assetUploadedAt": "2027-01-02T05:56:57Z",
+              "assetID": "987941667",
+              "assetDigest": "sha256:0162bcf330f8b71978915cf3ad160bc47f16948ab473af628bb607855164f093"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.4.0",
+          "date": "2027-01-02",
+          "publishedAt": "2027-01-02T06:02:27Z",
+          "releasePublishedAt": "2027-01-02T06:02:27Z",
+          "prerelease": false,
+          "buildVersion": "1",
+          "buildNumber": "1",
+          "localizedDescription": "> 🏮 新年快乐，岁启新章！愿大家新的一年顺遂常伴。  \r\n> 本次 v1.4.0 带来多项重磅新特性：新增 MV 模式（双击封面同步播放 B 站视频与弹幕）、上线全新 「元旦」水墨国风主题、重构 手势多选与可自定义多选工具栏、打磨 上滑展开/下滑收起播放器动画、新增 定时关闭「播完当前曲目后停止」 与 歌单屏蔽/组内随机，并同步上游 v2.10.2 核心优化。\r\n\r\n---\r\n✨ 重点更新内容\r\n🎬 全新 MV 模式：同步视频与弹幕播放\r\n- 一键开启同步视频：在「设置 → 播放设置 → 播放器」新增 MV 模式 开关（默认关闭，可按需开启）。开启后，在音乐或播客播放页双击歌曲封面即可切换至与当前音频进度实时同步的 B 站视频画面，并支持原生弹幕显示与清晰度切换。\r\n- 高效缓冲与流畅操控：\r\n  - 移植本地 HLS 代理与缓冲优化逻辑，大幅缩短切换视频及倍速播放时的加载等待时间。\r\n  - 全屏/播放页支持：点击画面左/右侧快退或快进 15 秒、双指捏合缩放与拖拽画面、旋转锁定按钮、长按「下一首」2x 倍速播放、长按视频画面切换原生/分栏布局，以及临时关闭歌词预览卡片。\r\n  - 沉浸模式下自动隐藏冗余封面与标题，保留干净的视频与歌词阅读区域（支持双击视频或点击右上角关闭返回）。\r\n🏮 全新「元旦」水墨国风主题\r\n- 可扩展节日主题：在外观设置中支持自由切换「关闭 / 圣诞节 / 元旦」主题。\r\n- 水墨意境与国风装饰：\r\n  - 播放器水墨画境：在动态取色背景上融入克制的三叠水墨远山、墨梅斜枝、水墨祥云与朱砂方印；圆形封面、评论区与歌词页同步点缀红梅、六角红金宫灯与盘长…",
+          "downloadURL": "https://github.com/dusttrustrs/BBPlayer-iOS/releases/download/v1.4.0-iOS/BBPlayer_v1.4.0_iOS15_unsigned.ipa",
+          "size": 29731660,
+          "minOSVersion": "15.0",
+          "releaseTag": "v1.4.0-iOS",
+          "source": "https://github.com/dusttrustrs/BBPlayer-iOS/releases/tag/v1.4.0-iOS",
+          "assetUploadedAt": "2027-01-02T05:56:57Z",
+          "assetID": "987941667",
+          "assetDigest": "sha256:0162bcf330f8b71978915cf3ad160bc47f16948ab473af628bb607855164f093"
+        }
+      ],
+      "version": "1.4.0",
+      "versionDate": "2027-01-02",
+      "versionDescription": "> 🏮 新年快乐，岁启新章！愿大家新的一年顺遂常伴。  \r\n> 本次 v1.4.0 带来多项重磅新特性：新增 MV 模式（双击封面同步播放 B 站视频与弹幕）、上线全新 「元旦」水墨国风主题、重构 手势多选与可自定义多选工具栏、打磨 上滑展开/下滑收起播放器动画、新增 定时关闭「播完当前曲目后停止」 与 歌单屏蔽/组内随机，并同步上游 v2.10.2 核心优化。\r\n\r\n---\r\n✨ 重点更新内容\r\n🎬 全新 MV 模式：同步视频与弹幕播放\r\n- 一键开启同步视频：在「设置 → 播放设置 → 播放器」新增 MV 模式 开关（默认关闭，可按需开启）。开启后，在音乐或播客播放页双击歌曲封面即可切换至与当前音频进度实时同步的 B 站视频画面，并支持原生弹幕显示与清晰度切换。\r\n- 高效缓冲与流畅操控：\r\n  - 移植本地 HLS 代理与缓冲优化逻辑，大幅缩短切换视频及倍速播放时的加载等待时间。\r\n  - 全屏/播放页支持：点击画面左/右侧快退或快进 15 秒、双指捏合缩放与拖拽画面、旋转锁定按钮、长按「下一首」2x 倍速播放、长按视频画面切换原生/分栏布局，以及临时关闭歌词预览卡片。\r\n  - 沉浸模式下自动隐藏冗余封面与标题，保留干净的视频与歌词阅读区域（支持双击视频或点击右上角关闭返回）。\r\n🏮 全新「元旦」水墨国风主题\r\n- 可扩展节日主题：在外观设置中支持自由切换「关闭 / 圣诞节 / 元旦」主题。\r\n- 水墨意境与国风装饰：\r\n  - 播放器水墨画境：在动态取色背景上融入克制的三叠水墨远山、墨梅斜枝、水墨祥云与朱砂方印；圆形封面、评论区与歌词页同步点缀红梅、六角红金宫灯与盘长…",
+      "downloadURL": "https://github.com/dusttrustrs/BBPlayer-iOS/releases/download/v1.4.0-iOS/BBPlayer_v1.4.0_iOS15_unsigned.ipa",
+      "size": 29731660,
+      "minOSVersion": "15.0",
+      "sourceGroup": "music",
+      "installNotes": "同一版本两个包共享 Bundle ID/版本/构建，只提供兼容 iOS15 的 old-dev 版。若需现代分支及 Live Activity，请在上游发行页另选 iOS26 文件；实测该包最低 iOS16.4。",
+      "installNotesSource": "https://github.com/dusttrustrs/BBPlayer-iOS/releases/tag/v1.4.0-iOS"
     },
     {
       "name": "Beans Music",
@@ -755,6 +823,74 @@
       "minOSVersion": "15.0"
     },
     {
+      "name": "Shazarr",
+      "bundleIdentifier": "com.shazarr.app",
+      "developerName": "cstaelen",
+      "subtitle": "歌曲识别与媒体库工具",
+      "localizedDescription": "非官方歌曲识别客户端，可连接自有媒体库和音乐管理服务。\n\n上游项目：https://github.com/cstaelen/shazarr\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/cstaelen.png?size=460",
+      "tintColor": "#32D2CD",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.3.10",
+              "date": "2026-12-06",
+              "publishedAt": "2026-12-06T14:30:25Z",
+              "releasePublishedAt": "2026-12-01T22:46:08Z",
+              "prerelease": false,
+              "buildVersion": "310",
+              "buildNumber": "310",
+              "localizedDescription": "📦 0.3.10\r\n🚀 Fixed\r\n\r\n- Fix second recording failure #403\r\n\r\n\r\nFull Changelog: https://github.com/cstaelen/shazarr/compare/v0.3.9...v0.3.10",
+              "downloadURL": "https://github.com/cstaelen/shazarr/releases/download/v0.3.10/shazarr-unsigned.ipa",
+              "size": 1529091,
+              "minOSVersion": "16.0",
+              "releaseTag": "v0.3.10",
+              "source": "https://github.com/cstaelen/shazarr/releases/tag/v0.3.10",
+              "assetUploadedAt": "2026-12-06T14:30:25Z",
+              "assetID": "841253869",
+              "assetDigest": "sha256:3de29e26e76c5d1d36c5dd3caec90ac37964104bdd3acb89e1f8a4045575528c"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.3.10",
+          "date": "2026-12-06",
+          "publishedAt": "2026-12-06T14:30:25Z",
+          "releasePublishedAt": "2026-12-01T22:46:08Z",
+          "prerelease": false,
+          "buildVersion": "310",
+          "buildNumber": "310",
+          "localizedDescription": "📦 0.3.10\r\n🚀 Fixed\r\n\r\n- Fix second recording failure #403\r\n\r\n\r\nFull Changelog: https://github.com/cstaelen/shazarr/compare/v0.3.9...v0.3.10",
+          "downloadURL": "https://github.com/cstaelen/shazarr/releases/download/v0.3.10/shazarr-unsigned.ipa",
+          "size": 1529091,
+          "minOSVersion": "16.0",
+          "releaseTag": "v0.3.10",
+          "source": "https://github.com/cstaelen/shazarr/releases/tag/v0.3.10",
+          "assetUploadedAt": "2026-12-06T14:30:25Z",
+          "assetID": "841253869",
+          "assetDigest": "sha256:3de29e26e76c5d1d36c5dd3caec90ac37964104bdd3acb89e1f8a4045575528c"
+        }
+      ],
+      "version": "0.3.10",
+      "versionDate": "2026-12-06",
+      "versionDescription": "📦 0.3.10\r\n🚀 Fixed\r\n\r\n- Fix second recording failure #403\r\n\r\n\r\nFull Changelog: https://github.com/cstaelen/shazarr/compare/v0.3.9...v0.3.10",
+      "downloadURL": "https://github.com/cstaelen/shazarr/releases/download/v0.3.10/shazarr-unsigned.ipa",
+      "size": 1529091,
+      "minOSVersion": "16.0",
+      "sourceGroup": "music",
+      "installNotes": "需自行签名；涉及麦克风和第三方识别接口，下载及自动化功能只用于有权访问的音乐。真实最低 iOS 16.0。",
+      "installNotesSource": "https://github.com/cstaelen/shazarr/releases/tag/v0.3.10"
+    },
+    {
       "name": "Spotube 5 (Legacy)",
       "bundleIdentifier": "oss.krtirtho.spotube.stable",
       "developerName": "KRTirtho / Spotube Team",
@@ -893,7 +1029,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-music",
-      "caption": "音乐源收录 13 款 iOS 应用。",
+      "caption": "音乐源收录 15 款 iOS 应用。",
       "date": "2027-01-02",
       "tintColor": "#7C5CFF",
       "notify": false

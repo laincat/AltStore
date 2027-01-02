@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source.games",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "游戏与模拟器",
-  "description": "收录 27 款 iOS 应用，涵盖游戏、游戏机模拟器与游戏启动器。",
+  "description": "收录 29 款 iOS 应用，涵盖游戏、游戏机模拟器与游戏启动器。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -349,6 +349,75 @@
       ],
       "installNotes": "需 JIT。免费 Apple ID 同时只能保持 3 个侧载 App；上游给出的组合是 LiveContainer + StikDebug 提供 JIT + GetMoreRam 提供 Increased Memory Limit entitlement，再把 BCD 放进 LiveContainer 运行。",
       "installNotesSource": "https://github.com/thebcd69/bcd-games"
+    },
+    {
+      "name": "Cartouche",
+      "bundleIdentifier": "io.github.clabeuhtegrite.cartouche",
+      "developerName": "cartouche-app",
+      "subtitle": "自有 Switch 游戏启动器",
+      "localizedDescription": "基于 LiveContainer/SideStore 的自有游戏启动、签名及同步工具，不包含游戏数据。\n\n上游项目：https://github.com/cartouche-app/Cartouche\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/cartouche-app.png?size=460",
+      "tintColor": "#4E8DF5",
+      "category": "games",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.26.0",
+              "date": "2026-12-30",
+              "publishedAt": "2026-12-30T12:27:16Z",
+              "releasePublishedAt": "2026-12-30T12:27:16Z",
+              "prerelease": true,
+              "buildVersion": "0.26.0",
+              "buildNumber": "0.26.0",
+              "localizedDescription": "🧪 预发布 0.26.0（2026-12-30）\n\nCartouche 0.26.0 gives the games that start in its place a Home button, keeps a sign-in going when Apple's server cannot answer for a moment, and no longer keeps a game waiting for a NAS or a Mac that stopped answering.\n\n- Home button: the games that start in Cartouche's place, such as Mario Kart World, have one too: it pauses the game, and takes you back to Cartouche without closing the app yourself. Going back closes the game, so save first. A controller's Home button, or both its sticks held in for a second, do the same. Not tried on a real iPhone yet.\n- Signing in to Apple: when Apple's server cannot answer for a moment (error 503), Cartouche now asks it again by itself. Until now the si…",
+              "downloadURL": "https://github.com/cartouche-app/Cartouche/releases/download/v0.26.0/Cartouche-0.26.0-SideStore.ipa",
+              "size": 32630328,
+              "minOSVersion": "15.0",
+              "releaseTag": "v0.26.0",
+              "source": "https://github.com/cartouche-app/Cartouche/releases/tag/v0.26.0",
+              "assetUploadedAt": "2026-12-30T12:27:12Z",
+              "assetID": "971556091",
+              "assetDigest": "sha256:e9e1da74a0a6fc1b226de862b04585a75328c43bc7fff315e4999d82637bbe9a"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.26.0",
+          "date": "2026-12-30",
+          "publishedAt": "2026-12-30T12:27:16Z",
+          "releasePublishedAt": "2026-12-30T12:27:16Z",
+          "prerelease": true,
+          "buildVersion": "0.26.0",
+          "buildNumber": "0.26.0",
+          "localizedDescription": "🧪 预发布 0.26.0（2026-12-30）\n\nCartouche 0.26.0 gives the games that start in its place a Home button, keeps a sign-in going when Apple's server cannot answer for a moment, and no longer keeps a game waiting for a NAS or a Mac that stopped answering.\n\n- Home button: the games that start in Cartouche's place, such as Mario Kart World, have one too: it pauses the game, and takes you back to Cartouche without closing the app yourself. Going back closes the game, so save first. A controller's Home button, or both its sticks held in for a second, do the same. Not tried on a real iPhone yet.\n- Signing in to Apple: when Apple's server cannot answer for a moment (error 503), Cartouche now asks it again by itself. Until now the si…",
+          "downloadURL": "https://github.com/cartouche-app/Cartouche/releases/download/v0.26.0/Cartouche-0.26.0-SideStore.ipa",
+          "size": 32630328,
+          "minOSVersion": "15.0",
+          "releaseTag": "v0.26.0",
+          "source": "https://github.com/cartouche-app/Cartouche/releases/tag/v0.26.0",
+          "assetUploadedAt": "2026-12-30T12:27:12Z",
+          "assetID": "971556091",
+          "assetDigest": "sha256:e9e1da74a0a6fc1b226de862b04585a75328c43bc7fff315e4999d82637bbe9a"
+        }
+      ],
+      "version": "0.26.0",
+      "versionDate": "2026-12-30",
+      "versionDescription": "🧪 预发布 0.26.0（2026-12-30）\n\nCartouche 0.26.0 gives the games that start in its place a Home button, keeps a sign-in going when Apple's server cannot answer for a moment, and no longer keeps a game waiting for a NAS or a Mac that stopped answering.\n\n- Home button: the games that start in Cartouche's place, such as Mario Kart World, have one too: it pauses the game, and takes you back to Cartouche without closing the app yourself. Going back closes the game, so save first. A controller's Home button, or both its sticks held in for a second, do the same. Not tried on a real iPhone yet.\n- Signing in to Apple: when Apple's server cannot answer for a moment (error 503), Cartouche now asks it again by itself. Until now the si…",
+      "downloadURL": "https://github.com/cartouche-app/Cartouche/releases/download/v0.26.0/Cartouche-0.26.0-SideStore.ipa",
+      "size": 32630328,
+      "minOSVersion": "15.0",
+      "sourceGroup": "games",
+      "beta": true,
+      "installNotes": "按上游 SideStore 玩家源选 SideStore 版；其余两个同ID版本须按官方安装方式另选。包内最低 iOS15 不等于游戏运行要求，部分游戏要求 iOS26/设备条件。需自备合法游戏，谨慎使用签名和配对数据。",
+      "installNotesSource": "https://github.com/cartouche-app/Cartouche/releases/tag/v0.26.0"
     },
     {
       "name": "Delta",
@@ -2080,6 +2149,74 @@
       "downloadURL": "https://github.com/iam567/rich4-renew-app/releases/download/v1.4.2/rich4-1.4.2-unsigned.ipa",
       "size": 1544522042,
       "minOSVersion": "15.0"
+    },
+    {
+      "name": "铲研所",
+      "bundleIdentifier": "com.jcclab.app",
+      "developerName": "sereinibex",
+      "subtitle": "金铲铲阵容资料工具",
+      "localizedDescription": "玩家非官方阵容、装备、资料与概率计算辅助工具。\n\n上游项目：https://github.com/sereinibex/jcc-lab\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/sereinibex.png?size=460",
+      "tintColor": "#42D142",
+      "category": "games",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.7.2",
+              "date": "2026-12-22",
+              "publishedAt": "2026-12-22T05:57:13Z",
+              "releasePublishedAt": "2026-12-22T05:57:13Z",
+              "prerelease": false,
+              "buildVersion": "24",
+              "buildNumber": "24",
+              "localizedDescription": "本次更新（v1.7.2）\n\n- 「上分阵容」严选改版：全站仅保留 S+ / S / A 强势梯队，精简筛选栏并优化详情顺序（成型阵容 → 推荐站位 → 攻略说明）；高亮「复制阵容码」主操作，并自动内嵌本阵关联的 层数奖励表（探戈、独立音乐人、8 比特音乐等），无需切页即可原地查收菜奖励。\n- 「阵容工坊」全面升级：支持 4×7 六边形棋盘摆站位（电脑端支持鼠标拖拽互换）、大数据推荐出装一键配装、22 种转职纹章实时计入羁绊（含 K/DA 星级）、本地保存「我的阵容」（联动 Windows 悬浮窗）、【铲研所】口令好友无损互导与「投稿推荐」功能。\n- 「智能对局助手」一键实战闭环：推荐卡片新增 一键复制阵容码、原地展开 4×7 推荐站位 与 直达完整攻略详情，同时优化手机端排版防止文字挤压。\n- S19 19.2 赛季数据全面同步：更新 19.2 全量英雄/羁绊/装备数值、最新探戈奖励表与官网更新公告，确认金铲铲 R&B 计入史密奇 9 羁绊。\n- 意见反馈 & 全端性能升级：反馈支持一次上传最多 3 张高清截图并查看历史进度；大幅瘦身网页/PWA 缓存，安装即享最新版无需再点热更新。\n下载说明\n- Windows 安装版：JccLab-Setup-1.7.2.exe（内置半透明游戏悬浮置顶窗，Alt + Q 一键显隐）\n- Windows 便携解压版：JccLab-Win64.zip\n- Android / 鸿蒙 4.x：JccLab-Android.apk（签名版，可直接覆盖安装）\n- iOS 无签版：JccLab-unsigned.ipa（需巨魔商店、SideStore /…",
+              "downloadURL": "https://github.com/sereinibex/jcc-lab/releases/download/v1.7.2/JccLab-unsigned.ipa",
+              "size": 13483671,
+              "minOSVersion": "14.0",
+              "releaseTag": "v1.7.2",
+              "source": "https://github.com/sereinibex/jcc-lab/releases/tag/v1.7.2",
+              "assetUploadedAt": "2026-12-22T05:57:06Z",
+              "assetID": "919859374",
+              "assetDigest": "sha256:492e1186d3da0b53f87207853afb9c634af1550bc1219ff9109c23fdabcbd1a5"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.7.2",
+          "date": "2026-12-22",
+          "publishedAt": "2026-12-22T05:57:13Z",
+          "releasePublishedAt": "2026-12-22T05:57:13Z",
+          "prerelease": false,
+          "buildVersion": "24",
+          "buildNumber": "24",
+          "localizedDescription": "本次更新（v1.7.2）\n\n- 「上分阵容」严选改版：全站仅保留 S+ / S / A 强势梯队，精简筛选栏并优化详情顺序（成型阵容 → 推荐站位 → 攻略说明）；高亮「复制阵容码」主操作，并自动内嵌本阵关联的 层数奖励表（探戈、独立音乐人、8 比特音乐等），无需切页即可原地查收菜奖励。\n- 「阵容工坊」全面升级：支持 4×7 六边形棋盘摆站位（电脑端支持鼠标拖拽互换）、大数据推荐出装一键配装、22 种转职纹章实时计入羁绊（含 K/DA 星级）、本地保存「我的阵容」（联动 Windows 悬浮窗）、【铲研所】口令好友无损互导与「投稿推荐」功能。\n- 「智能对局助手」一键实战闭环：推荐卡片新增 一键复制阵容码、原地展开 4×7 推荐站位 与 直达完整攻略详情，同时优化手机端排版防止文字挤压。\n- S19 19.2 赛季数据全面同步：更新 19.2 全量英雄/羁绊/装备数值、最新探戈奖励表与官网更新公告，确认金铲铲 R&B 计入史密奇 9 羁绊。\n- 意见反馈 & 全端性能升级：反馈支持一次上传最多 3 张高清截图并查看历史进度；大幅瘦身网页/PWA 缓存，安装即享最新版无需再点热更新。\n下载说明\n- Windows 安装版：JccLab-Setup-1.7.2.exe（内置半透明游戏悬浮置顶窗，Alt + Q 一键显隐）\n- Windows 便携解压版：JccLab-Win64.zip\n- Android / 鸿蒙 4.x：JccLab-Android.apk（签名版，可直接覆盖安装）\n- iOS 无签版：JccLab-unsigned.ipa（需巨魔商店、SideStore /…",
+          "downloadURL": "https://github.com/sereinibex/jcc-lab/releases/download/v1.7.2/JccLab-unsigned.ipa",
+          "size": 13483671,
+          "minOSVersion": "14.0",
+          "releaseTag": "v1.7.2",
+          "source": "https://github.com/sereinibex/jcc-lab/releases/tag/v1.7.2",
+          "assetUploadedAt": "2026-12-22T05:57:06Z",
+          "assetID": "919859374",
+          "assetDigest": "sha256:492e1186d3da0b53f87207853afb9c634af1550bc1219ff9109c23fdabcbd1a5"
+        }
+      ],
+      "version": "1.7.2",
+      "versionDate": "2026-12-22",
+      "versionDescription": "本次更新（v1.7.2）\n\n- 「上分阵容」严选改版：全站仅保留 S+ / S / A 强势梯队，精简筛选栏并优化详情顺序（成型阵容 → 推荐站位 → 攻略说明）；高亮「复制阵容码」主操作，并自动内嵌本阵关联的 层数奖励表（探戈、独立音乐人、8 比特音乐等），无需切页即可原地查收菜奖励。\n- 「阵容工坊」全面升级：支持 4×7 六边形棋盘摆站位（电脑端支持鼠标拖拽互换）、大数据推荐出装一键配装、22 种转职纹章实时计入羁绊（含 K/DA 星级）、本地保存「我的阵容」（联动 Windows 悬浮窗）、【铲研所】口令好友无损互导与「投稿推荐」功能。\n- 「智能对局助手」一键实战闭环：推荐卡片新增 一键复制阵容码、原地展开 4×7 推荐站位 与 直达完整攻略详情，同时优化手机端排版防止文字挤压。\n- S19 19.2 赛季数据全面同步：更新 19.2 全量英雄/羁绊/装备数值、最新探戈奖励表与官网更新公告，确认金铲铲 R&B 计入史密奇 9 羁绊。\n- 意见反馈 & 全端性能升级：反馈支持一次上传最多 3 张高清截图并查看历史进度；大幅瘦身网页/PWA 缓存，安装即享最新版无需再点热更新。\n下载说明\n- Windows 安装版：JccLab-Setup-1.7.2.exe（内置半透明游戏悬浮置顶窗，Alt + Q 一键显隐）\n- Windows 便携解压版：JccLab-Win64.zip\n- Android / 鸿蒙 4.x：JccLab-Android.apk（签名版，可直接覆盖安装）\n- iOS 无签版：JccLab-unsigned.ipa（需巨魔商店、SideStore /…",
+      "downloadURL": "https://github.com/sereinibex/jcc-lab/releases/download/v1.7.2/JccLab-unsigned.ipa",
+      "size": 13483671,
+      "minOSVersion": "14.0",
+      "sourceGroup": "games",
+      "installNotes": "非 Riot Games 或腾讯官方产品；应用包含作者资料热更新，遵守游戏服务条款。",
+      "installNotesSource": "https://github.com/sereinibex/jcc-lab/releases/tag/v1.7.2"
     }
   ],
   "featuredApps": [],
@@ -2087,7 +2224,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-games",
-      "caption": "游戏与模拟器源收录 27 款 iOS 应用。",
+      "caption": "游戏与模拟器源收录 29 款 iOS 应用。",
       "date": "2027-01-02",
       "tintColor": "#7C5CFF",
       "notify": false

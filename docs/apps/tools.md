@@ -2,11 +2,11 @@
 
 [应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
 
-新增实用工具、服务器管理、远程访问及其他工具；原工具源保持原条目，共 7 项。
+新增实用工具、服务器管理、远程访问及其他工具；原工具源保持原条目，共 16 项。
 
 ## 应用
 
-[BuildBox](#app-com.mikevillarroel.buildbox) · [DSMgr](#app-com.iky.dsmgr) · [Getipa](#app-com.sngx.getipa) · [Open Screen Sharing](#app-io.nekohasekai.screensharing) · [ServerBox](#app-com.lollipopkit.toolbox) · [Stats](#app-com.ishtiaqsyed.statsforios) · [知新 ZFeed](#app-com.mcxen.zfeed)
+[BuildBox](#app-com.mikevillarroel.buildbox) · [CarWithin](#app-com.hanlinzhou.samedevicecarplaypoc) · [Cloudn](#app-com.mengangs.cloudn) · [DSMgr](#app-com.iky.dsmgr) · [Getipa](#app-com.sngx.getipa) · [Ghost Remote](#app-wiki.qaq.ghostremote) · [Halopane](#app-io.github.koksalberkay.halopane) · [Open Screen Sharing](#app-io.nekohasekai.screensharing) · [Orca iOS](#app-com.thm.orcaios) · [RepoPocket](#app-com.wm0104.repopocket) · [ServerBox](#app-com.lollipopkit.toolbox) · [Solen](#app-com.solen.browser) · [Stats](#app-com.ishtiaqsyed.statsforios) · [WQGuard](#app-com.wqguard.app) · [全局高刷](#app-com.yoroin.globalrefresh) · [知新 ZFeed](#app-com.mcxen.zfeed)
 
 <a name="app-com.mikevillarroel.buildbox"></a>
 ### BuildBox
@@ -14,6 +14,24 @@
 `com.mikevillarroel.buildbox` · [MikeBuilds 官方源](https://mikevillarroel.github.io/mikebuilds-source/source.json)
 
 - 默认 `2.3.0`（构建 `487`） · iOS 18.0+ · [发行记录](https://mikevillarroel.github.io/mikebuilds-source/source.json)
+
+[回到本分类](#应用)
+
+<a name="app-com.hanlinzhou.samedevicecarplaypoc"></a>
+### CarWithin
+
+`com.hanlinzhou.SameDeviceCarPlayPoC` · [xmz28/CarWithin](https://github.com/xmz28/CarWithin)
+
+- 默认 `1.5.0`（构建 `34`） · iOS 16.0+ · [发行记录](https://github.com/xmz28/CarWithin/releases/tag/v1.5.0)
+
+[回到本分类](#应用)
+
+<a name="app-com.mengangs.cloudn"></a>
+### Cloudn
+
+`com.mengangs.Cloudn` · [mengangs/Cloudn](https://github.com/mengangs/Cloudn)
+
+- 默认 `1.4.2`（构建 `15`） · iOS 17.0+ · [发行记录](https://github.com/mengangs/Cloudn/releases/tag/v1.4.2)
 
 [回到本分类](#应用)
 
@@ -35,12 +53,48 @@
 
 [回到本分类](#应用)
 
+<a name="app-wiki.qaq.ghostremote"></a>
+### Ghost Remote
+
+`wiki.qaq.GhostRemote` · [owngoal-dev/iGhostVT](https://github.com/owngoal-dev/iGhostVT)
+
+- 默认 `1.7.8`（构建 `483`） · iOS 15.0+ · [发行记录](https://github.com/owngoal-dev/iGhostVT/releases/tag/v1.7.8-483)
+
+[回到本分类](#应用)
+
+<a name="app-io.github.koksalberkay.halopane"></a>
+### Halopane
+
+`io.github.koksalberkay.halopane` · [KoksalBerkay/Halopane](https://github.com/KoksalBerkay/Halopane)
+
+- 默认 `0.2.2`（构建 `5`） · iOS 16.0+ · [发行记录](https://github.com/KoksalBerkay/Halopane/releases/tag/v0.2.2)
+
+[回到本分类](#应用)
+
 <a name="app-io.nekohasekai.screensharing"></a>
 ### Open Screen Sharing
 
 `io.nekohasekai.screensharing` · [nekohasekai/open-screen-sharing](https://github.com/nekohasekai/open-screen-sharing)
 
 - 默认 `1.1.1`（构建 `109`） · iOS 15.0+ · [发行记录](https://github.com/nekohasekai/open-screen-sharing/releases/tag/v1.1.1)
+
+[回到本分类](#应用)
+
+<a name="app-com.thm.orcaios"></a>
+### Orca iOS
+
+`com.thm.orcaios` · [huami1314/orca-ios](https://github.com/huami1314/orca-ios)
+
+- 默认 `0.2.1`（构建 `13`） · iOS 26.0+ · [发行记录](https://github.com/huami1314/orca-ios/releases/tag/v0.2.1)
+
+[回到本分类](#应用)
+
+<a name="app-com.wm0104.repopocket"></a>
+### RepoPocket
+
+`com.wm0104.RepoPocket` · [wm0104/RepoPocket](https://github.com/wm0104/RepoPocket)
+
+- 默认 `1.2.9`（构建 `1.2.9`） · iOS 15.0+ · [发行记录](https://github.com/wm0104/RepoPocket/releases/tag/v1.2.9)
 
 [回到本分类](#应用)
 
@@ -54,6 +108,15 @@
 
 [回到本分类](#应用)
 
+<a name="app-com.solen.browser"></a>
+### Solen
+
+`com.solen.browser` · [barismd/solen](https://github.com/barismd/solen)
+
+- 默认 `0.6.1`（构建 `8195.43`） · iOS 27.0+ · [发行记录](https://github.com/barismd/solen/releases/tag/v0.6.1)
+
+[回到本分类](#应用)
+
 <a name="app-com.ishtiaqsyed.statsforios"></a>
 ### Stats
 
@@ -61,6 +124,24 @@
 
 - 默认 `0.3.18`（构建 `21`） · iOS 17.0+ · [发行记录](https://github.com/ishtiaq156/stats/releases/tag/v0.3.27)
 - 最近匹配的预发布资产标签 `v0.3.18`
+
+[回到本分类](#应用)
+
+<a name="app-com.wqguard.app"></a>
+### WQGuard
+
+`com.wqguard.app` · [Kianuni/WQGuard](https://github.com/Kianuni/WQGuard)
+
+- 默认 `1.4.2`（构建 `31`） · iOS 16.0+ · [发行记录](https://github.com/Kianuni/WQGuard/releases/tag/v1.4.2)
+
+[回到本分类](#应用)
+
+<a name="app-com.yoroin.globalrefresh"></a>
+### 全局高刷
+
+`com.yoroin.globalrefresh` · [Yoroin/GlobalRefresh-PiP](https://github.com/Yoroin/GlobalRefresh-PiP)
+
+- 默认 `1.1.3`（构建 `2026123106`） · iOS 15.0+ · [发行记录](https://github.com/Yoroin/GlobalRefresh-PiP/releases/tag/v1.1.3)
 
 [回到本分类](#应用)
 

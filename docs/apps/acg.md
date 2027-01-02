@@ -2,11 +2,11 @@
 
 [应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
 
-动画、漫画、轻小说、插画与电子阅读应用，共 27 项。
+动画、漫画、轻小说、插画与电子阅读应用，共 30 项。
 
 ## 应用
 
-[Aidoku](#app-app.aidoku.aidoku) · [AniBaka](#app-ani.baka) · [AniBee](#app-com.toji.anibee) · [AniCh](#app-app.anich) · [AnimeFlow](#app-com.ligg.animeflow) · [Animeko](#app-org.animeko.animeko) · [Breeze](#app-com.zephyr.breeze) · [Dartotsu](#app-ani.aayush262.dartotsu) · [EhPanda](#app-app.ehpanda) · [HentaiPark](#app-com.hentaipark.hentaipark) · [JHenTai](#app-top.jtmonster.jhentai) · [Kazumi](#app-com.example.kazumi) · [Kazumi-Swift](#app-com.linkpass.kazumi) · [LightNovelShelf](#app-app.lightnovel.shelf) · [Nekularity](#app-com.laincat.nekularity) · [One](#app-com.ios151.one) · [Paperback](#app-dev.faizandurrani.moe.paperback.app) · [PicaComic](#app-com.github.pacalini.picacomic) · [PicaX](#app-moye.picax) · [PixAP](#app-com.duke486.pixez.ipad) · [Pixiv-SwiftUI](#app-org.eu.eslzzyl.pixiv-swiftui) · [Tsumiru](#app-com.suwayomi.tachidesksorayomi) · [Venera Prime](#app-com.github.wgh136.venera.prime) · [Venera-SSR](#app-com.github.kiastr.venera-ssr) · [VeneraNext](#app-com.github.cyrilpeng.veneranext) · [VeneraX](#app-io.github.kyosee.venera) · [小浣熊阅读](#app-com.epiboly.legado)
+[Aidoku](#app-app.aidoku.aidoku) · [AniBaka](#app-ani.baka) · [AniBee](#app-com.toji.anibee) · [AniCh](#app-app.anich) · [AnimeFlow](#app-com.ligg.animeflow) · [Animeko](#app-org.animeko.animeko) · [AniNext](#app-com.animecompanion.ios) · [Breeze](#app-com.zephyr.breeze) · [Dartotsu](#app-ani.aayush262.dartotsu) · [EhPanda](#app-app.ehpanda) · [HentaiPark](#app-com.hentaipark.hentaipark) · [JHenTai](#app-top.jtmonster.jhentai) · [Kazumi](#app-com.example.kazumi) · [Kazumi-Swift](#app-com.linkpass.kazumi) · [LightNovelShelf](#app-app.lightnovel.shelf) · [Nekularity](#app-com.laincat.nekularity) · [One](#app-com.ios151.one) · [Paperback](#app-dev.faizandurrani.moe.paperback.app) · [PicaComic](#app-com.github.pacalini.picacomic) · [PicaX](#app-moye.picax) · [PixAP](#app-com.duke486.pixez.ipad) · [Pixiv-SwiftUI](#app-org.eu.eslzzyl.pixiv-swiftui) · [Shirox](#app-com.shirox.app) · [Tsumiru](#app-com.suwayomi.tachidesksorayomi) · [Venera Prime](#app-com.github.wgh136.venera.prime) · [Venera-SSR](#app-com.github.kiastr.venera-ssr) · [VeneraNext](#app-com.github.cyrilpeng.veneranext) · [VeneraX](#app-io.github.kyosee.venera) · [Yorin](#app-app.yorin.ios) · [小浣熊阅读](#app-com.epiboly.legado)
 
 <a name="app-app.aidoku.aidoku"></a>
 ### Aidoku
@@ -62,6 +62,15 @@
 - 默认 `6.6.0`（构建 `6.6.31`） · iOS 15.1+ · 预发布 · [发行记录](https://github.com/open-ani/animeko/releases/tag/v6.6.0-beta01)
 - 兼容 `6.3.0`（构建 `6.3.99`） · iOS 14.0+ · [发行记录](https://github.com/open-ani/animeko/releases/tag/v6.3.0)
 - 最近匹配的预发布资产标签 `v6.6.0-beta01`
+
+[回到本分类](#应用)
+
+<a name="app-com.animecompanion.ios"></a>
+### AniNext
+
+`com.animecompanion.ios` · [goon-123/AniNext](https://github.com/goon-123/AniNext)
+
+- 默认 `0.62.151`（构建 `306`） · iOS 17.0+ · [发行记录](https://github.com/goon-123/AniNext/releases/tag/v0.62.151)
 
 [回到本分类](#应用)
 
@@ -223,6 +232,15 @@
 
 [回到本分类](#应用)
 
+<a name="app-com.shirox.app"></a>
+### Shirox
+
+`com.shirox.app` · [xibrox/Shirox](https://github.com/xibrox/Shirox)
+
+- 默认 `1.0.6`（构建 `134`） · iOS 15.0+ · [发行记录](https://github.com/xibrox/Shirox/releases/tag/latest)
+
+[回到本分类](#应用)
+
 <a name="app-com.suwayomi.tachidesksorayomi"></a>
 ### Tsumiru
 
@@ -272,6 +290,15 @@
 - 默认 `3.0.8`（构建 `275`） · iOS 15.1+ · [发行记录](https://github.com/Kyosee/VeneraX/releases/tag/v3.0.8)
 - 兼容 `2.1.11`（构建 `227`） · iOS 14.0+ · [发行记录](https://github.com/Kyosee/VeneraX/releases/tag/v2.1.11)
 - 最近匹配的预发布资产标签 `v3.0.8-beta.1`
+
+[回到本分类](#应用)
+
+<a name="app-app.yorin.ios"></a>
+### Yorin
+
+`app.yorin.ios` · [yorinapp/yorin-ios](https://github.com/yorinapp/yorin-ios)
+
+- 默认 `0.23.7`（构建 `100`） · iOS 17.0+ · [发行记录](https://github.com/yorinapp/yorin-ios/releases/tag/v0.23.7-100)
 
 [回到本分类](#应用)
 

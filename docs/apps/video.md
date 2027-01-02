@@ -2,11 +2,11 @@
 
 [应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
 
-电影、剧集、短视频与视频播放器，共 31 项。
+电影、剧集、短视频与视频播放器，共 32 项。
 
 ## 应用
 
-[AerioTV](#app-app.molinete.aerio) · [AvPlay](#app-com.javdb.avplay2) · [Awe](#app-com.huami.awe) · [BiliFast](#app-com.kaichuan.bilifast) · [cilicili](#app-com.rayc.cilicili) · [CupO-X](#app-com.cupo.x) · [Fladder](#app-nl.jknaapen.fladder) · [HGhubX](#app-com.hghubx.app) · [INSAV](#app-com.ios151.insav) · [i短剧](#app-com.local.stv) · [Jellume](#app-app.altriayu.jellume) · [MarcoMovie](#app-com.pilipala.marcomovie) · [Mirarr](#app-com.example.mirarr) · [MoviePilot](#app-com.moviepilot.app) · [MoviePilotLite](#app-com.altman.moviepilot) · [MyDouyin](#app-dev.margbug.mydouyin.ios) · [Nuvio](#app-com.nuvio.media) · [Opaline](#app-com.verback.ytlite) · [PiliPlus](#app-com.example.piliplus) · [ReelFlow](#app-com.reelflow.app) · [SceneBox](#app-app.scenebox.scenebox) · [Swiftlili](#app-life.vae.swiftlili) · [TwitchAdBlock](#app-tv.twitch) · [Vesper](#app-app.vesper) · [Yattee](#app-stream.yattee.app) · [YouProEXTRA](#app-com.google.ios.youtube) · [哔帆 BiliSail](#app-dev.bilisail.bilisail) · [小果影视](#app-com.yingshib.xg) · [抖多](#app-me.rrmm.douduo) · [果多](#app-me.rrmm.hongguo) · [轻哩 LiLite](#app-com.liuliuya.pilinative)
+[AerioTV](#app-app.molinete.aerio) · [AvPlay](#app-com.javdb.avplay2) · [Awe](#app-com.huami.awe) · [BiliFast](#app-com.kaichuan.bilifast) · [cilicili](#app-com.rayc.cilicili) · [CupO-X](#app-com.cupo.x) · [Fladder](#app-nl.jknaapen.fladder) · [HGhubX](#app-com.hghubx.app) · [INSAV](#app-com.ios151.insav) · [i短剧](#app-com.local.stv) · [Jellume](#app-app.altriayu.jellume) · [MarcoMovie](#app-com.pilipala.marcomovie) · [Mirarr](#app-com.example.mirarr) · [MoviePilot](#app-com.moviepilot.app) · [MoviePilotLite](#app-com.altman.moviepilot) · [MyDouyin](#app-dev.margbug.mydouyin.ios) · [Nuvio](#app-com.nuvio.media) · [Opaline](#app-com.verback.ytlite) · [PiliNara](#app-com.example.pilinara) · [PiliPlus](#app-com.example.piliplus) · [ReelFlow](#app-com.reelflow.app) · [SceneBox](#app-app.scenebox.scenebox) · [Swiftlili](#app-life.vae.swiftlili) · [TwitchAdBlock](#app-tv.twitch) · [Vesper](#app-app.vesper) · [Yattee](#app-stream.yattee.app) · [YouProEXTRA](#app-com.google.ios.youtube) · [哔帆 BiliSail](#app-dev.bilisail.bilisail) · [小果影视](#app-com.yingshib.xg) · [抖多](#app-me.rrmm.douduo) · [果多](#app-me.rrmm.hongguo) · [轻哩 LiLite](#app-com.liuliuya.pilinative)
 
 <a name="app-app.molinete.aerio"></a>
 ### AerioTV
@@ -173,6 +173,15 @@
 `com.verback.YTLite` · [verback2308/Opaline](https://github.com/verback2308/Opaline)
 
 - 默认 `1.13.0`（构建 `639`） · iOS 12.0+ · [发行记录](https://github.com/verback2308/Opaline/releases/tag/1.13.0)
+
+[回到本分类](#应用)
+
+<a name="app-com.example.pilinara"></a>
+### PiliNara
+
+`com.example.pilinara` · [Starfallan/PiliNara](https://github.com/Starfallan/PiliNara)
+
+- 默认 `2.2.2`（构建 `6344`） · iOS 15.0+ · [发行记录](https://github.com/Starfallan/PiliNara/releases/tag/2.2.2)
 
 [回到本分类](#应用)
 

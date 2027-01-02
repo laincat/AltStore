@@ -2,11 +2,11 @@
 
 [应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
 
-音乐播放器、客户端与曲库工具，共 13 项。
+音乐播放器、客户端与曲库工具，共 15 项。
 
 ## 应用
 
-[Antunes](#app-com.antunes.app) · [Beans Music](#app-com.beans.app) · [BitChord](#app-com.music.bitchord) · [KMusic](#app-com.macxk.kmusic) · [Kumone](#app-sb.moe.kumone-ios) · [Luma Music](#app-com.kyumin.music.luma) · [MD3Music](#app-com.md3music.md3music) · [MeloX](#app-moye.melox) · [Mornye](#app-com.zarz.mornye) · [MusicDL](#app-com.guohuiyuan.musicdl) · [Musly](#app-com.dddevid.musly) · [Spotube 5 (Legacy)](#app-oss.krtirtho.spotube.stable) · [Spotube 6](#app-org.spotube.spotube.spotube)
+[Antunes](#app-com.antunes.app) · [BBPlayer](#app-com.roitium.bbplayer) · [Beans Music](#app-com.beans.app) · [BitChord](#app-com.music.bitchord) · [KMusic](#app-com.macxk.kmusic) · [Kumone](#app-sb.moe.kumone-ios) · [Luma Music](#app-com.kyumin.music.luma) · [MD3Music](#app-com.md3music.md3music) · [MeloX](#app-moye.melox) · [Mornye](#app-com.zarz.mornye) · [MusicDL](#app-com.guohuiyuan.musicdl) · [Musly](#app-com.dddevid.musly) · [Shazarr](#app-com.shazarr.app) · [Spotube 5 (Legacy)](#app-oss.krtirtho.spotube.stable) · [Spotube 6](#app-org.spotube.spotube.spotube)
 
 <a name="app-com.antunes.app"></a>
 ### Antunes
@@ -14,6 +14,15 @@
 `com.antunes.app` · [Anyu1014/Antunes](https://github.com/Anyu1014/Antunes)
 
 - 默认 `5.9`（构建 `76`） · iOS 16.0+ · [发行记录](https://github.com/Anyu1014/Antunes/releases/tag/5.9)
+
+[回到本分类](#应用)
+
+<a name="app-com.roitium.bbplayer"></a>
+### BBPlayer
+
+`com.roitium.bbplayer` · [dusttrustrs/BBPlayer-iOS](https://github.com/dusttrustrs/BBPlayer-iOS)
+
+- 默认 `1.4.0`（构建 `1`） · iOS 15.0+ · [发行记录](https://github.com/dusttrustrs/BBPlayer-iOS/releases/tag/v1.4.0-iOS)
 
 [回到本分类](#应用)
 
@@ -106,6 +115,15 @@
 `com.dddevid.musly` · [dddevid/Musly](https://github.com/dddevid/Musly)
 
 - 默认 `2.1.0`（构建 `9`） · iOS 15.0+ · [发行记录](https://github.com/dddevid/Musly/releases/tag/v2.1.0)
+
+[回到本分类](#应用)
+
+<a name="app-com.shazarr.app"></a>
+### Shazarr
+
+`com.shazarr.app` · [cstaelen/shazarr](https://github.com/cstaelen/shazarr)
+
+- 默认 `0.3.10`（构建 `310`） · iOS 16.0+ · [发行记录](https://github.com/cstaelen/shazarr/releases/tag/v0.3.10)
 
 [回到本分类](#应用)
 
