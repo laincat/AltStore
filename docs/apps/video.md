@@ -41,6 +41,8 @@
 `nl.jknaapen.fladder` · [DonutWare/Fladder](https://github.com/DonutWare/Fladder)
 
 - 默认 `0.12.1`（构建 `884`） · iOS 15.0+ · [发行记录](https://github.com/DonutWare/Fladder/releases/tag/v0.12.1)
+- 兼容 `0.11.1`（构建 `815`） · iOS 14.0+ · [发行记录](https://github.com/DonutWare/Fladder/releases/tag/v0.11.1)
+- 兼容 `0.7.5`（构建 `257`） · iOS 13.0+ · [发行记录](https://github.com/DonutWare/Fladder/releases/tag/v0.7.5)
 
 [回到本分类](#应用)
 
@@ -125,6 +127,7 @@
 `com.nuvio.media` · [NuvioMedia/NuvioMobile](https://github.com/NuvioMedia/NuvioMobile)
 
 - 默认 `1.1.0`（构建 `172`） · iOS 16.1+ · [发行记录](https://github.com/NuvioMedia/NuvioMobile/releases/tag/1.1.0)
+- 最近匹配的预发布资产标签 `1.1.0-beta.13`
 
 [回到本分类](#应用)
 

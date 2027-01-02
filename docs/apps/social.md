@@ -32,6 +32,7 @@
 `com.moffatman.chan` · [moffatman/chan](https://github.com/moffatman/chan)
 
 - 默认 `1.2.9`（构建 `126`） · iOS 15.0+ · [发行记录](https://github.com/moffatman/chan/releases/tag/v1.2.9+126-forked-engine)
+- 兼容 `1.2.9`（构建 `124`） · iOS 13.0+ · [发行记录](https://github.com/moffatman/chan/releases/tag/v1.2.9+124-forked-engine)
 
 [回到本分类](#应用)
 

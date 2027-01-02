@@ -418,6 +418,7 @@
 `com.vsvirskyi.phoneshare` · [viktor-svirsky/tether](https://github.com/viktor-svirsky/tether)
 
 - 默认 `1.19.0`（构建 `878`） · iOS 26.0+ · [发行记录](https://github.com/viktor-svirsky/tether/releases/tag/v1.19.0)
+- 兼容 `1.13.0`（构建 `602`） · iOS 17.0+ · [发行记录](https://github.com/viktor-svirsky/tether/releases/tag/v1.13.0)
 
 [回到本分类](#应用)
 

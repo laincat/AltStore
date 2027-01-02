@@ -42,6 +42,7 @@
 `com.md3music.md3music` · [EPXiaohua/MD3Music-iOS](https://github.com/EPXiaohua/MD3Music-iOS)
 
 - 默认 `6.4.1`（构建 `56`） · iOS 15.0+ · [发行记录](https://github.com/EPXiaohua/MD3Music-iOS/releases/tag/v6.4.1+56)
+- 最近匹配的预发布资产标签 `5.6.5`
 
 [回到本分类](#应用)
 
