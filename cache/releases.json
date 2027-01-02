@@ -24765,6 +24765,27 @@
       ]
     },
     {
+      "tag": "untagged-d8a3fc0a15cde397ac28",
+      "name": "Madeira 0.3.35",
+      "pre": false,
+      "draft": false,
+      "date": "2027-01-02",
+      "published_at": "2027-01-02T10:05:27Z",
+      "body": "<!-- news: Madeira 0.3.35 fixes Hi-Fi RUSH, Tomb Raider, Resident Evil movies and more, and can repair Steam games by itself. -->\n## Madeira 0.3.35\n\nEverything new since 0.3.31.\n\n**Games this should fix**\n- Hi-Fi RUSH (Xbox): closing by itself after a few seconds\n- Fallout 76 (Xbox): the store check when you press Play\n- Rise and Shadow of the Tomb Raider: closing because they found no screen\n- Resident Evil 2, 3, 4, 7 and Village, and the Monster Hunter Stories 3 trial: stopping at movies\n- Devil May Cry HD Collection: its WebM movies\n- Quake (2021): starts with Direct3D 11 when Vulkan is off\n- Call of Duty 4 multiplayer: the crash without a microphone\n- LEGO City Undercover: recommended settings\n- Yakuza 5 Remastered: controller input\n- Black Ops, Spec Ops: The Line and Deadpool on Steam: error code 55\n- Assetto Corsa: a stop while loading textures\n- Satisfactory on A16 and older chips: a graphics crash\n- REANIMAL: stopping after a few seconds\n- Stronghold Crusader and other old network games: the \"unable to map static data\" error\n- Star Trek: Bridge Commander: missing 16-bit and 8-bit screen modes\n- Minecraft Launcher (Xbox): new settings for its start crash\n- Overwatch: new settings from an outside contribution; it may take more than one try\n\n**More fixes**\n- Black or missing parts in some Direct3D 12 games, such as FINAL FANTASY VII REMAKE INTERGRADE, Ghost of Tsushima and Five Nights at Freddy's: Security Breach\n- More Unity games start on devices with less address space\n- AVI and WebM movies play in more games\n- Games that ask for vkd3d-proton without a driver it can use stay on Madeira's own Direct3D 12\n\n**New in the app**\n- If Steam says a game is missing files, Madeira can repair it by itself\n- EA games from Steam: Madeira installs the EA app, or tells you when it's missing\n- After iOS closes a game for memory, Madeira tries a memory fix on the next start\n- Adding an external drive works with more signing methods\n- You can slide between touch buttons, and ",
+      "ipas": [
+        {
+          "name": "Madeira-0.3.35.ipa",
+          "size": 438118744,
+          "url": "https://github.com/willfaust/Madeira/releases/download/untagged-d8a3fc0a15cde397ac28/Madeira-0.3.35.ipa",
+          "id": 988886983,
+          "created_at": "2027-01-02T09:56:14Z",
+          "updated_at": "2027-01-02T10:00:52Z",
+          "digest": "sha256:8a10333959cba5a9bc7c9cfa13e03206fefa7e45062964a0d5aca175378c6d92",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v0.3.30",
       "name": "Madeira 0.3.30",
       "pre": false,
@@ -68349,6 +68370,16 @@
   ],
   "margbug01/MyDouyin": [
     {
+      "tag": "v0.3.49",
+      "name": "MyDouyin v0.3.49",
+      "pre": false,
+      "draft": false,
+      "date": "2027-01-02",
+      "published_at": "2027-01-02T09:57:29Z",
+      "body": "> [!TIP]\n> **下载 Android（手机 / 平板 / TV `.apk`）或 iOS（侧载 `.ipa`）？**\n> 桌面端与移动端已拆分独立发版，本页仅包含桌面端（macOS / Windows / Linux）与 Linux 伴侣安装包。\n> **[点此直达移动端最新版（`mobile-latest`）下载 APK / IPA](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)** · [官网全平台加速下载](https://mydouyin.pages.dev/#install)\n>\n> **Looking for Android APKs or iOS IPA?** Mobile builds are published separately on **[`mobile-latest`](https://github.com/margbug01/MyDouyin/releases/tag/mobile-latest)**.\n\n- **全模式双字幕轨、原生越南语界面、固定侧边栏与全局交互升级** 字幕菜单全面支持同时启用「主字幕 + 副字幕」双轨显示（支持本地 `.srt`、TikTok、B 站、YouTube、插件与 MyTV，可互换上下位置并顺带修复 B 站离线第二条本地字幕加载，#2103）；桌面端「设置 → 外观与窗口 → 界面语言」新增离线 **Tiếng Việt（越南语）** 界面（7,827 条完整词表并适配数字缩写、日期与声调字体，#2041）；侧边栏新增「侧边栏自动收起」开关与手动展开/收起按钮，固定展开时右侧内容自动让位（#2087）。全平台评论区打开时支持 `PageUp` / `PageDown` 翻页滚动（#2095）；全局「沉浸播放」新增快捷键 `I`（单击切换、按住临时切换）与底栏按钮（#2093）；「本地收藏夹」与窄窗「···」收折扩展至 B 站、YouTube、红果（YouTube 同步补齐清屏，#2028）；历史更新日志全量补齐 187 个版本发布日期（#2067）。\n- **聚合直播 MyLive 全面增强：16 宫格、录制命名模板、大厅新标签、密码房与多路省显存** 聚合直播后台标签页保持继续播放不再被切走暂停（#2044）；YouTube 直播改走 SABR 链路并对齐网页登录会话（#2047）；多宫格扩展支持最多 **16 路** 及 `2+5`、`3x4`、`4x4` 等自定义组合（#2046），一行 ≥ 3 路时小画面默认自动降清至 720P 档（Windows 9 路实测显存 −46%、私有内存 −26%，可随时切回原画，#2020）；顶栏与紧凑右键菜单补齐「复制直播流」「浏览器打开直播间」（#2045）；订阅页 SOOP/PandaTV 展示可自选颜色的主播 ID 并支持复制名称+ID（#2039）；新增自定义录制文件命名模板与实时预览（#2049）、虎牙/斗鱼/SOOP/YouTube 新大厅标签（#2048）及 SOOP/PandaTV 密码房与粉丝房支持（#2052）。\n- **B 站、YouTube、红果、抖音、番茄与 AI 字幕多项关键修复** **AI 字幕**：本地译文改为逐句完成立即回填（感谢 @DiMui，PR #2040），直播字幕对齐播放时间轴并修复 YouTube 换轨/时间戳重置恢复（感谢 @DiMui，PR #2004）。**YouTube**：修复从视频页进频道/搜索再回退整窗黑屏（#1913），补齐网页字幕 PO token 重取让英文字幕正常显示并免费译中（#2007）。**B 站**：顶栏动态/收藏/历史页补齐返回首页箭头（#2054），沉浸模式标题取消 260px 限宽并优化字号（#2053），恢复 App 推荐流卡片发布日期（#2096）。**红果与番茄**：红果支持按 `U` 键开关小窗（#2036）、末集看完同步标红（#2057）、继续观看写明集数（#2066）、按账号缓存首屏加速启动（#2092）并修复网页登录弹窗与设置跨模式点登录（#2102）；修复番茄小说书架删除书籍必现闪退（#2100）。**抖音与跨平台稳定性**：按 `P` 推荐后作者名上方常驻「✓ 我推荐了」并优化原声位置（#2001）；点击「历史」不再于主线程同步初始化插件导致卡顿十几秒（#2092）；诊断收集移至后台并记录每次主线程卡顿位置（#2098）；TikTok 点赞被拦改后台静默重试不再频繁闪窗（#1963）；Windows 检测到 NVIDIA 叠加层自动切整帧重画防局部重绘花屏（#2013），X 登录恢复原生 WebView2 UA（#1842）；Li",
+      "ipas": []
+    },
+    {
       "tag": "v0.3.48",
       "name": "MyDouyin v0.3.48",
       "pre": false,
@@ -69915,16 +69946,6 @@
       "date": "2026-12-04",
       "published_at": "2026-12-04T06:05:58Z",
       "body": "- 安卓版新增平板触控与横竖屏适配（感谢 @dongboqing @qq1224568236-ai，#117 #8）：同一份 APK 自动识别平板与电视，修复平板上能滑动但无法点击的问题，支持横竖屏旋转、自适应网格列数与滚动触底加载下一页、安卓系统输入法搜索、长视频拖动进度条与选集画质抽屉、抖音和红果竖屏上下滑切条切集与长按 2 倍速，以及平板应用内网页直接登录抖音和 TikTok。\n- 安卓版最低系统要求降至 Android 6.0，并给内核内嵌最新 CA 根证书包，解决老电视系统证书过期导致 HTTPS 连不上的问题（感谢 @quzedada，#116）。\n- 桌面端内存与缓存优化（感谢 @Kian0-cell，#103 #104 #105）：YouTube 分片缓存增加 32 MiB 上限，高码率直播满窗口照常推进；切换模式与离开图文时释放非活跃图片缓存；长时间播放定期清理已飞出的弹幕记录，切模式、停播和红果刷剧换剧时释放弹幕画布，长视频播毕重播正常显示片头弹幕。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
-      "ipas": []
-    },
-    {
-      "tag": "v0.2.78",
-      "name": "MyDouyin v0.2.78",
-      "pre": false,
-      "draft": false,
-      "date": "2026-12-04",
-      "published_at": "2026-12-04T04:06:47Z",
-      "body": "- 不挂代理也能检查和下载更新了（感谢 @aovwor，#87）：部分网络连更新服务器会被断开，报「An existing connection was forcibly closed by the remote host」。现在连不上时自动改从 GitHub 下载同一个文件，签名照常校验。MyTV「更新引擎」也一样。\n- 安卓源引擎升级到 1.3.3（#87）：「🏵️天堂｜蓝光秒播」这类带 protobuf 的爬虫不再报「ClassFormatError … illegal modifiers: 0x1041」；「💯快映｜4K臻享」播放网盘线路时不再报 `ViewTreeObserver$OnDrawListener`，会弹出网盘扫码登录。已装过引擎的，在「设置 → MyTV」点一下「**更新引擎**」。\n\n---\nCloudflare R2 加速源：`https://dl.imclawd.tech/mydouyin/`\n",
       "ipas": []
     }
   ],
