@@ -71,6 +71,7 @@
 `com.animecompanion.ios` · [goon-123/AniNext](https://github.com/goon-123/AniNext)
 
 - 默认 `0.62.151`（构建 `306`） · iOS 17.0+ · [发行记录](https://github.com/goon-123/AniNext/releases/tag/v0.62.151)
+- 最近匹配的预发布资产标签 `v0.61.7`
 
 [回到本分类](#应用)
 
@@ -238,6 +239,7 @@
 `com.shirox.app` · [xibrox/Shirox](https://github.com/xibrox/Shirox)
 
 - 默认 `1.0.6`（构建 `134`） · iOS 15.0+ · [发行记录](https://github.com/xibrox/Shirox/releases/tag/latest)
+- 最近匹配的预发布资产标签 `beta`
 
 [回到本分类](#应用)
 

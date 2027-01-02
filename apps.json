@@ -8972,6 +8972,42 @@
               "assetUploadedAt": "2026-12-24T05:18:19Z",
               "assetID": "932512526",
               "assetDigest": "sha256:c223738f1a852d75288bf8428e071b2d079d94ff66d76dd3208b8ed43ee26c13"
+            },
+            {
+              "version": "2.1.0",
+              "date": "2026-08-06",
+              "publishedAt": "2026-08-06T05:30:03Z",
+              "releasePublishedAt": "2026-08-06T05:28:29Z",
+              "prerelease": true,
+              "buildVersion": "5624",
+              "buildNumber": "5624",
+              "localizedDescription": "🧪 预发布 2.1.0.2-beta4（2026-08-06）\n\n新的beta版本来了，随手拿AI写了个更新日志，凑合看吧 继续针对应用的小窗做更新，应该差不多要发正式版了\r\n\r\n本版本包含 个人新增功能、上游功能同步 与若干修复\r\n🆕 个人功能新增（fork）\r\n\r\n- 应用内小窗全面增强：\r\n    - 支持双指捏合缩放，桌面端支持鼠标滚轮连续缩放\r\n    - 桌面端 hover 显示小窗控制栏\r\n    - 小窗默认尺寸按设备分档，修复窗口尺寸变化后不归位的问题\r\n- 直播小窗新增底部控制栏（播放/暂停/刷新）\r\n- 全屏锁定按钮支持显示在右侧，方便单手操作\r\n- 桌面端视频/音频分享对话框也显示「分享视频」选项\r\n🔧 个人修复（Starfall）\r\n\r\n- 修复无痕模式下 CC 字幕消失\r\n- 优化小窗缩放上限，修复双击溢出与边缘捏合抽搐\r\n\r\n🔄 上游功能同步（同步自 PiliPlus 主仓库）\r\n\r\n- UI 整体优化（opt ui 系列）：动态页顶栏、弹窗屏蔽页 Tab 栏布局、稍后再看列表、分段信息面板、播放器顶部控制栏等结构调整\r\n- 文本省略号显示优化（超长文本换行省略 ellipsis 特性，含配套引擎 patch）\r\n- 动态文本、图片查看器、滚动手势、投票选项、文字选区等 UI 细节优化\r\n- 依赖升级（deps 升级、show ellipsis 特性）\r\n🐞 上游修复（dom）\r\n\r\n- 搜索菜单、跑马灯、状态栏亮度等修复",
+              "downloadURL": "https://github.com/Starfallan/PiliNara/releases/download/2.1.0.2-beta4/PiliNara_ios_2.1.0%2B5624.ipa",
+              "size": 25060613,
+              "minOSVersion": "14.0",
+              "releaseTag": "2.1.0.2-beta4",
+              "source": "https://github.com/Starfallan/PiliNara/releases/tag/2.1.0.2-beta4",
+              "assetUploadedAt": "2026-08-06T05:30:03Z",
+              "assetID": "503518640",
+              "assetDigest": "sha256:5d6c8a3fce1b46c5d388a4c91b8c6ebd82ebb80449ad298420bf1027d0947163"
+            },
+            {
+              "version": "2.0.7",
+              "date": "2026-05-14",
+              "publishedAt": "2026-05-14T13:16:54Z",
+              "releasePublishedAt": "2026-05-14T13:13:25Z",
+              "prerelease": true,
+              "buildVersion": "5203",
+              "buildNumber": "5203",
+              "localizedDescription": "🧪 预发布 2.0.7.2.1-Helektra（2026-05-14）\n\n抱歉，本次更新修复了旧视频的SponsorBlock数据污染新视频，导致错误触发跳过的问题\r\n对之前写的旧代码（屎山），做了一点重构，果然出问题了。。。。。。\r\n\r\n以下是版本更新日志：\r\n2.0.7.2 -[Helektra] - 2026-05-14\r\nAdded\r\n- 全新 AI 字幕分析功能：视频详情页可对当前视频字幕发起 AI 多轮对话分析，快速总结视频内容。支持自定义 OpenAI 兼容 API 地址和模型，含时间戳跳转、模板预设、对话持久化等。AI 设置页新增总开关，可控制视频详情页 AI 按钮是否显示，默认关。（#106）\r\n- 尝试支持了直播心跳功能，支持粉丝团亲密度积累，欢迎试用实测下能不能增长（#103）\r\n- 搜索结果新增客户端本地关键词过滤，支持对搜索结果按关键词包含和排除的选择（#112）\r\n- 搜索目前也支持应用推荐过滤器（只过滤标题和用户），彻底告别你屏蔽的内容。（#112）\r\n- 新增半屏默认画质设置，支持半屏和全屏各自独立选择画质。\r\n- 新增\"显示视频推荐理由\"设置项，默认开启，关闭后可以关闭首页视频卡片的“已关注”显示。（#104）\r\n- 新增投币页面显示当天已获取的经验数与上限。（#103）\r\nChanged\r\n- （上游改动）播放器手势处理优化：移除主页长按阈值限制（#2075），改进鼠标交互和手势识别逻辑，直播间的双击/缩放等手势行为调整。\r\n- （上游改动）桌面端 UI 缩放适配修正，视频/直播页窗口模式判断逻辑优化。（#2002）\r\n- （上游改动）直播房间进出时播放器状态刷新逻辑优化。\r\n- （上游改动）视频尺寸判断为竖屏时触…",
+              "downloadURL": "https://github.com/Starfallan/PiliNara/releases/download/2.0.7.2.1-Helektra/PiliNara_ios_2.0.7%2B5203.ipa",
+              "size": 25145955,
+              "minOSVersion": "13.0",
+              "releaseTag": "2.0.7.2.1-Helektra",
+              "source": "https://github.com/Starfallan/PiliNara/releases/tag/2.0.7.2.1-Helektra",
+              "assetUploadedAt": "2026-05-14T13:16:54Z",
+              "assetID": "420173504",
+              "assetDigest": "sha256:35dab2672f9bcd9233192ca72d05af0dfd66714c4195131e473c82365f14fdce"
             }
           ]
         }
@@ -8994,6 +9030,42 @@
           "assetUploadedAt": "2026-12-24T05:18:19Z",
           "assetID": "932512526",
           "assetDigest": "sha256:c223738f1a852d75288bf8428e071b2d079d94ff66d76dd3208b8ed43ee26c13"
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-08-06",
+          "publishedAt": "2026-08-06T05:30:03Z",
+          "releasePublishedAt": "2026-08-06T05:28:29Z",
+          "prerelease": true,
+          "buildVersion": "5624",
+          "buildNumber": "5624",
+          "localizedDescription": "🧪 预发布 2.1.0.2-beta4（2026-08-06）\n\n新的beta版本来了，随手拿AI写了个更新日志，凑合看吧 继续针对应用的小窗做更新，应该差不多要发正式版了\r\n\r\n本版本包含 个人新增功能、上游功能同步 与若干修复\r\n🆕 个人功能新增（fork）\r\n\r\n- 应用内小窗全面增强：\r\n    - 支持双指捏合缩放，桌面端支持鼠标滚轮连续缩放\r\n    - 桌面端 hover 显示小窗控制栏\r\n    - 小窗默认尺寸按设备分档，修复窗口尺寸变化后不归位的问题\r\n- 直播小窗新增底部控制栏（播放/暂停/刷新）\r\n- 全屏锁定按钮支持显示在右侧，方便单手操作\r\n- 桌面端视频/音频分享对话框也显示「分享视频」选项\r\n🔧 个人修复（Starfall）\r\n\r\n- 修复无痕模式下 CC 字幕消失\r\n- 优化小窗缩放上限，修复双击溢出与边缘捏合抽搐\r\n\r\n🔄 上游功能同步（同步自 PiliPlus 主仓库）\r\n\r\n- UI 整体优化（opt ui 系列）：动态页顶栏、弹窗屏蔽页 Tab 栏布局、稍后再看列表、分段信息面板、播放器顶部控制栏等结构调整\r\n- 文本省略号显示优化（超长文本换行省略 ellipsis 特性，含配套引擎 patch）\r\n- 动态文本、图片查看器、滚动手势、投票选项、文字选区等 UI 细节优化\r\n- 依赖升级（deps 升级、show ellipsis 特性）\r\n🐞 上游修复（dom）\r\n\r\n- 搜索菜单、跑马灯、状态栏亮度等修复",
+          "downloadURL": "https://github.com/Starfallan/PiliNara/releases/download/2.1.0.2-beta4/PiliNara_ios_2.1.0%2B5624.ipa",
+          "size": 25060613,
+          "minOSVersion": "14.0",
+          "releaseTag": "2.1.0.2-beta4",
+          "source": "https://github.com/Starfallan/PiliNara/releases/tag/2.1.0.2-beta4",
+          "assetUploadedAt": "2026-08-06T05:30:03Z",
+          "assetID": "503518640",
+          "assetDigest": "sha256:5d6c8a3fce1b46c5d388a4c91b8c6ebd82ebb80449ad298420bf1027d0947163"
+        },
+        {
+          "version": "2.0.7",
+          "date": "2026-05-14",
+          "publishedAt": "2026-05-14T13:16:54Z",
+          "releasePublishedAt": "2026-05-14T13:13:25Z",
+          "prerelease": true,
+          "buildVersion": "5203",
+          "buildNumber": "5203",
+          "localizedDescription": "🧪 预发布 2.0.7.2.1-Helektra（2026-05-14）\n\n抱歉，本次更新修复了旧视频的SponsorBlock数据污染新视频，导致错误触发跳过的问题\r\n对之前写的旧代码（屎山），做了一点重构，果然出问题了。。。。。。\r\n\r\n以下是版本更新日志：\r\n2.0.7.2 -[Helektra] - 2026-05-14\r\nAdded\r\n- 全新 AI 字幕分析功能：视频详情页可对当前视频字幕发起 AI 多轮对话分析，快速总结视频内容。支持自定义 OpenAI 兼容 API 地址和模型，含时间戳跳转、模板预设、对话持久化等。AI 设置页新增总开关，可控制视频详情页 AI 按钮是否显示，默认关。（#106）\r\n- 尝试支持了直播心跳功能，支持粉丝团亲密度积累，欢迎试用实测下能不能增长（#103）\r\n- 搜索结果新增客户端本地关键词过滤，支持对搜索结果按关键词包含和排除的选择（#112）\r\n- 搜索目前也支持应用推荐过滤器（只过滤标题和用户），彻底告别你屏蔽的内容。（#112）\r\n- 新增半屏默认画质设置，支持半屏和全屏各自独立选择画质。\r\n- 新增\"显示视频推荐理由\"设置项，默认开启，关闭后可以关闭首页视频卡片的“已关注”显示。（#104）\r\n- 新增投币页面显示当天已获取的经验数与上限。（#103）\r\nChanged\r\n- （上游改动）播放器手势处理优化：移除主页长按阈值限制（#2075），改进鼠标交互和手势识别逻辑，直播间的双击/缩放等手势行为调整。\r\n- （上游改动）桌面端 UI 缩放适配修正，视频/直播页窗口模式判断逻辑优化。（#2002）\r\n- （上游改动）直播房间进出时播放器状态刷新逻辑优化。\r\n- （上游改动）视频尺寸判断为竖屏时触…",
+          "downloadURL": "https://github.com/Starfallan/PiliNara/releases/download/2.0.7.2.1-Helektra/PiliNara_ios_2.0.7%2B5203.ipa",
+          "size": 25145955,
+          "minOSVersion": "13.0",
+          "releaseTag": "2.0.7.2.1-Helektra",
+          "source": "https://github.com/Starfallan/PiliNara/releases/tag/2.0.7.2.1-Helektra",
+          "assetUploadedAt": "2026-05-14T13:16:54Z",
+          "assetID": "420173504",
+          "assetDigest": "sha256:35dab2672f9bcd9233192ca72d05af0dfd66714c4195131e473c82365f14fdce"
         }
       ],
       "version": "2.2.2",
@@ -10806,6 +10878,24 @@
               "assetUploadedAt": "2026-12-06T14:30:25Z",
               "assetID": "841253869",
               "assetDigest": "sha256:3de29e26e76c5d1d36c5dd3caec90ac37964104bdd3acb89e1f8a4045575528c"
+            },
+            {
+              "version": "0.3.9",
+              "date": "2026-11-25",
+              "publishedAt": "2026-11-25T16:33:55Z",
+              "releasePublishedAt": "2026-11-25T15:30:46Z",
+              "prerelease": false,
+              "buildVersion": "309",
+              "buildNumber": "309",
+              "localizedDescription": "📦 0.3.9\r\n🚀 Added\r\n\r\n- Already requested tag on history items #394\r\n- Already requested filter on history panel #394\r\n- Parameter toggle to show/hide already requested item in history panel #394\r\n\r\n\r\nFull Changelog: https://github.com/cstaelen/shazarr/compare/v0.3.8...v0.3.9",
+              "downloadURL": "https://github.com/cstaelen/shazarr/releases/download/v0.3.9/shazarr-unsigned.ipa",
+              "size": 1571523,
+              "minOSVersion": "15.0",
+              "releaseTag": "v0.3.9",
+              "source": "https://github.com/cstaelen/shazarr/releases/tag/v0.3.9",
+              "assetUploadedAt": "2026-11-25T16:33:55Z",
+              "assetID": "792273493",
+              "assetDigest": "sha256:5daa62fa32f485f3df1115f5d28088aa45e454ba639a7abd602801fae119b3b1"
             }
           ]
         }
@@ -10828,6 +10918,24 @@
           "assetUploadedAt": "2026-12-06T14:30:25Z",
           "assetID": "841253869",
           "assetDigest": "sha256:3de29e26e76c5d1d36c5dd3caec90ac37964104bdd3acb89e1f8a4045575528c"
+        },
+        {
+          "version": "0.3.9",
+          "date": "2026-11-25",
+          "publishedAt": "2026-11-25T16:33:55Z",
+          "releasePublishedAt": "2026-11-25T15:30:46Z",
+          "prerelease": false,
+          "buildVersion": "309",
+          "buildNumber": "309",
+          "localizedDescription": "📦 0.3.9\r\n🚀 Added\r\n\r\n- Already requested tag on history items #394\r\n- Already requested filter on history panel #394\r\n- Parameter toggle to show/hide already requested item in history panel #394\r\n\r\n\r\nFull Changelog: https://github.com/cstaelen/shazarr/compare/v0.3.8...v0.3.9",
+          "downloadURL": "https://github.com/cstaelen/shazarr/releases/download/v0.3.9/shazarr-unsigned.ipa",
+          "size": 1571523,
+          "minOSVersion": "15.0",
+          "releaseTag": "v0.3.9",
+          "source": "https://github.com/cstaelen/shazarr/releases/tag/v0.3.9",
+          "assetUploadedAt": "2026-11-25T16:33:55Z",
+          "assetID": "792273493",
+          "assetDigest": "sha256:5daa62fa32f485f3df1115f5d28088aa45e454ba639a7abd602801fae119b3b1"
         }
       ],
       "version": "0.3.10",
@@ -11113,6 +11221,24 @@
               "assetUploadedAt": "2027-01-01T15:48:51Z",
               "assetID": "984521417",
               "assetDigest": "sha256:f6b0ee689e615f57502445572f902f5957f0e2933dfca2d8166ead998d7617ef"
+            },
+            {
+              "version": "0.6",
+              "date": "2027-01-01",
+              "publishedAt": "2027-01-01T11:49:55Z",
+              "releasePublishedAt": "2027-01-01T03:55:18Z",
+              "prerelease": false,
+              "buildVersion": "8195.43",
+              "buildNumber": "8195.43",
+              "localizedDescription": "The first public version of Solen: the real Chromium (Blink and V8) on iPhone and iPad.\n\n- Needs iOS or iPadOS 27.\n- Installs with BariStore, SideStore, AltStore and other tools that sign apps, or runs inside LiveContainer: Install\n- Turn on Fast Mode after the first start; without it websites with much JavaScript are slow.\n\nWhat it can do and what is missing is in the README.",
+              "downloadURL": "https://github.com/barismd/solen/releases/download/v0.6/Solen.ipa",
+              "size": 81687753,
+              "minOSVersion": "26.0",
+              "releaseTag": "v0.6",
+              "source": "https://github.com/barismd/solen/releases/tag/v0.6",
+              "assetUploadedAt": "2027-01-01T11:49:55Z",
+              "assetID": "983474303",
+              "assetDigest": "sha256:041e9985183a542da3053a0ed8064ab030ad129f4888efb0e7f5d98f4d8714d4"
             }
           ]
         }
@@ -11135,6 +11261,24 @@
           "assetUploadedAt": "2027-01-01T15:48:51Z",
           "assetID": "984521417",
           "assetDigest": "sha256:f6b0ee689e615f57502445572f902f5957f0e2933dfca2d8166ead998d7617ef"
+        },
+        {
+          "version": "0.6",
+          "date": "2027-01-01",
+          "publishedAt": "2027-01-01T11:49:55Z",
+          "releasePublishedAt": "2027-01-01T03:55:18Z",
+          "prerelease": false,
+          "buildVersion": "8195.43",
+          "buildNumber": "8195.43",
+          "localizedDescription": "The first public version of Solen: the real Chromium (Blink and V8) on iPhone and iPad.\n\n- Needs iOS or iPadOS 27.\n- Installs with BariStore, SideStore, AltStore and other tools that sign apps, or runs inside LiveContainer: Install\n- Turn on Fast Mode after the first start; without it websites with much JavaScript are slow.\n\nWhat it can do and what is missing is in the README.",
+          "downloadURL": "https://github.com/barismd/solen/releases/download/v0.6/Solen.ipa",
+          "size": 81687753,
+          "minOSVersion": "26.0",
+          "releaseTag": "v0.6",
+          "source": "https://github.com/barismd/solen/releases/tag/v0.6",
+          "assetUploadedAt": "2027-01-01T11:49:55Z",
+          "assetID": "983474303",
+          "assetDigest": "sha256:041e9985183a542da3053a0ed8064ab030ad129f4888efb0e7f5d98f4d8714d4"
         }
       ],
       "version": "0.6.1",

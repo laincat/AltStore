@@ -23,6 +23,7 @@
 `com.hanlinzhou.SameDeviceCarPlayPoC` · [xmz28/CarWithin](https://github.com/xmz28/CarWithin)
 
 - 默认 `1.5.0`（构建 `34`） · iOS 16.0+ · [发行记录](https://github.com/xmz28/CarWithin/releases/tag/v1.5.0)
+- 最近匹配的预发布资产标签 `v1.2.1`
 
 [回到本分类](#应用)
 
@@ -114,6 +115,7 @@
 `com.solen.browser` · [barismd/solen](https://github.com/barismd/solen)
 
 - 默认 `0.6.1`（构建 `8195.43`） · iOS 27.0+ · [发行记录](https://github.com/barismd/solen/releases/tag/v0.6.1)
+- 兼容 `0.6`（构建 `8195.43`） · iOS 26.0+ · [发行记录](https://github.com/barismd/solen/releases/tag/v0.6)
 
 [回到本分类](#应用)
 

@@ -182,6 +182,9 @@
 `com.example.pilinara` · [Starfallan/PiliNara](https://github.com/Starfallan/PiliNara)
 
 - 默认 `2.2.2`（构建 `6344`） · iOS 15.0+ · [发行记录](https://github.com/Starfallan/PiliNara/releases/tag/2.2.2)
+- 兼容 `2.1.0`（构建 `5624`） · iOS 14.0+ · 预发布 · [发行记录](https://github.com/Starfallan/PiliNara/releases/tag/2.1.0.2-beta4)
+- 兼容 `2.0.7`（构建 `5203`） · iOS 13.0+ · 预发布 · [发行记录](https://github.com/Starfallan/PiliNara/releases/tag/2.0.7.2.1-Helektra)
+- 最近匹配的预发布资产标签 `2.1.0.2-beta4`
 
 [回到本分类](#应用)
 

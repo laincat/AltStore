@@ -124,6 +124,7 @@
 `com.shazarr.app` · [cstaelen/shazarr](https://github.com/cstaelen/shazarr)
 
 - 默认 `0.3.10`（构建 `310`） · iOS 16.0+ · [发行记录](https://github.com/cstaelen/shazarr/releases/tag/v0.3.10)
+- 兼容 `0.3.9`（构建 `309`） · iOS 15.0+ · [发行记录](https://github.com/cstaelen/shazarr/releases/tag/v0.3.9)
 
 [回到本分类](#应用)
 
