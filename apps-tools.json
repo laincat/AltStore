@@ -3,9 +3,77 @@
   "identifier": "com.acgtoolbox.source.tools",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "工具与其他 · 扩展",
-  "description": "收录 16 款 iOS 应用，涵盖新增实用工具、服务器管理、远程访问及其他工具；原工具源保持原条目。",
+  "description": "收录 25 款 iOS 应用，涵盖新增实用工具、服务器管理、远程访问及其他工具；原工具源保持原条目。",
   "tintColor": "#7C5CFF",
   "apps": [
+    {
+      "name": "Andarium",
+      "bundleIdentifier": "com.imxieyi.andarium",
+      "developerName": "imxieyi",
+      "subtitle": "Android 虚拟运行环境",
+      "localizedDescription": "基于 Kernarium 的 Linux 内核与用户态模拟技术运行 Android。\n\n上游项目：https://github.com/imxieyi/Kernarium\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/imxieyi.png?size=460",
+      "tintColor": "#F26D9C",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.4",
+              "date": "2026-12-25",
+              "publishedAt": "2026-12-25T17:17:42Z",
+              "releasePublishedAt": "2026-12-25T17:17:42Z",
+              "prerelease": false,
+              "buildVersion": "27",
+              "buildNumber": "27",
+              "localizedDescription": "What's new\r\n- Face ID and Touch ID: unlock Android and sign in to apps. Turn it on under Security on Home. After the next start, set a PIN and add a fingerprint in Android's settings.\r\n- Clipboard: Android and this device can share copied text in both directions. Turn it on under Capabilities on Home, where you can also see how to allow pasting without iOS asking each time.\r\n- Device discovery: Android apps can find printers, speakers and other devices on your local network. Turn it on under Capabilities on Home.\r\n- Performance: apps open up to 5% faster than in 1.3. With JIT, they open up to 23% faster than in 1.3 with JIT.\r\n- Screen readers: with VoiceOver on, the side keys move to the bot…",
+              "downloadURL": "https://github.com/imxieyi/Kernarium/releases/download/andarium-1.4/Andarium-1.4-27.ipa",
+              "size": 1288224509,
+              "minOSVersion": "26.0",
+              "releaseTag": "andarium-1.4",
+              "source": "https://github.com/imxieyi/Kernarium/releases/tag/andarium-1.4",
+              "assetUploadedAt": "2026-12-25T17:05:19Z",
+              "assetID": "941740437",
+              "assetDigest": "sha256:ae05d8d8f17a6c5afa3148ec611a6e625a6dd6acea8bfbb55a814d9e16a8dbd5"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.4",
+          "date": "2026-12-25",
+          "publishedAt": "2026-12-25T17:17:42Z",
+          "releasePublishedAt": "2026-12-25T17:17:42Z",
+          "prerelease": false,
+          "buildVersion": "27",
+          "buildNumber": "27",
+          "localizedDescription": "What's new\r\n- Face ID and Touch ID: unlock Android and sign in to apps. Turn it on under Security on Home. After the next start, set a PIN and add a fingerprint in Android's settings.\r\n- Clipboard: Android and this device can share copied text in both directions. Turn it on under Capabilities on Home, where you can also see how to allow pasting without iOS asking each time.\r\n- Device discovery: Android apps can find printers, speakers and other devices on your local network. Turn it on under Capabilities on Home.\r\n- Performance: apps open up to 5% faster than in 1.3. With JIT, they open up to 23% faster than in 1.3 with JIT.\r\n- Screen readers: with VoiceOver on, the side keys move to the bot…",
+          "downloadURL": "https://github.com/imxieyi/Kernarium/releases/download/andarium-1.4/Andarium-1.4-27.ipa",
+          "size": 1288224509,
+          "minOSVersion": "26.0",
+          "releaseTag": "andarium-1.4",
+          "source": "https://github.com/imxieyi/Kernarium/releases/tag/andarium-1.4",
+          "assetUploadedAt": "2026-12-25T17:05:19Z",
+          "assetID": "941740437",
+          "assetDigest": "sha256:ae05d8d8f17a6c5afa3148ec611a6e625a6dd6acea8bfbb55a814d9e16a8dbd5"
+        }
+      ],
+      "version": "1.4",
+      "versionDate": "2026-12-25",
+      "versionDescription": "What's new\r\n- Face ID and Touch ID: unlock Android and sign in to apps. Turn it on under Security on Home. After the next start, set a PIN and add a fingerprint in Android's settings.\r\n- Clipboard: Android and this device can share copied text in both directions. Turn it on under Capabilities on Home, where you can also see how to allow pasting without iOS asking each time.\r\n- Device discovery: Android apps can find printers, speakers and other devices on your local network. Turn it on under Capabilities on Home.\r\n- Performance: apps open up to 5% faster than in 1.3. With JIT, they open up to 23% faster than in 1.3 with JIT.\r\n- Screen readers: with VoiceOver on, the side keys move to the bot…",
+      "downloadURL": "https://github.com/imxieyi/Kernarium/releases/download/andarium-1.4/Andarium-1.4-27.ipa",
+      "size": 1288224509,
+      "minOSVersion": "26.0",
+      "sourceGroup": "tools",
+      "installNotes": "iOS26+；当前 IPA 约1.29 GB，运行还需额外储存。上游已从 App Store 下架，改为官方侧载发行；JIT 可改善性能但实际兼容性因设备而异。",
+      "installNotesSource": "https://github.com/imxieyi/Kernarium/releases/tag/andarium-1.4"
+    },
     {
       "name": "BuildBox",
       "bundleIdentifier": "com.mikevillarroel.buildbox",
@@ -275,6 +343,74 @@
       "installNotesSource": "https://github.com/kuroyukihime0/DSMgr/releases/tag/v1.8.10"
     },
     {
+      "name": "Dylix",
+      "bundleIdentifier": "com.xuegao.theosmobilecompiler",
+      "developerName": "yangokok886",
+      "subtitle": "本机开发工作台",
+      "localizedDescription": "在 iPhone/iPad 管理源代码、Git、静态二进制分析和插件开发。\n\n上游项目：https://github.com/yangokok886/dylix\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/yangokok886.png?size=460",
+      "tintColor": "#B655CE",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.1.4",
+              "date": "2026-11-22",
+              "publishedAt": "2026-11-22T07:30:21Z",
+              "releasePublishedAt": "2026-11-22T07:30:21Z",
+              "prerelease": false,
+              "buildVersion": "284",
+              "buildNumber": "284",
+              "localizedDescription": "Dylix 1.1.4（284）\n\n1. 优化上下文与缓存：保留稳定请求前缀，完善缓存用量统计和长会话上下文处理，减少重复读取与循环执行。\n2. 完善会话交互：区分空消息续接与普通发送，支持任务执行中补充或修正消息，改进中断后的任务衔接。\n3. 修复项目关联：普通聊天、头文件导出和分享文件会话关联项目时继续使用原会话，保留聊天、附件与任务记录。\n4. 完善协议适配：调整 Anthropic 缓存标记及流式用量处理，保留原始会话证据，区分本地估算与服务商计费用量。\n5. 更新构建与启动配置：使用 Xcode 自带 iOS 27.2 SDK，修复新 SDK 下的场景启动配置，统一版本为 1.1.4（284）。\n\n配套 FLEX 插件版本保持 1.0.3。开源版不包含私有提示词上传服务、后端或个人凭据。\n\n验证范围与结果见 1.1.4 发布验证。IPA 为待证书重签名安装包。",
+              "downloadURL": "https://github.com/yangokok886/dylix/releases/download/v1.1.4/Dylix-1.1.4-build284-opensource-unsigned.ipa",
+              "size": 103764788,
+              "minOSVersion": "15.0",
+              "releaseTag": "v1.1.4",
+              "source": "https://github.com/yangokok886/dylix/releases/tag/v1.1.4",
+              "assetUploadedAt": "2026-11-22T07:28:57Z",
+              "assetID": "778263945",
+              "assetDigest": "sha256:c7e7bb2a1f1a2055ee305366307e5f8003e03451bd46c7dac23a72affd8f8e82"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.1.4",
+          "date": "2026-11-22",
+          "publishedAt": "2026-11-22T07:30:21Z",
+          "releasePublishedAt": "2026-11-22T07:30:21Z",
+          "prerelease": false,
+          "buildVersion": "284",
+          "buildNumber": "284",
+          "localizedDescription": "Dylix 1.1.4（284）\n\n1. 优化上下文与缓存：保留稳定请求前缀，完善缓存用量统计和长会话上下文处理，减少重复读取与循环执行。\n2. 完善会话交互：区分空消息续接与普通发送，支持任务执行中补充或修正消息，改进中断后的任务衔接。\n3. 修复项目关联：普通聊天、头文件导出和分享文件会话关联项目时继续使用原会话，保留聊天、附件与任务记录。\n4. 完善协议适配：调整 Anthropic 缓存标记及流式用量处理，保留原始会话证据，区分本地估算与服务商计费用量。\n5. 更新构建与启动配置：使用 Xcode 自带 iOS 27.2 SDK，修复新 SDK 下的场景启动配置，统一版本为 1.1.4（284）。\n\n配套 FLEX 插件版本保持 1.0.3。开源版不包含私有提示词上传服务、后端或个人凭据。\n\n验证范围与结果见 1.1.4 发布验证。IPA 为待证书重签名安装包。",
+          "downloadURL": "https://github.com/yangokok886/dylix/releases/download/v1.1.4/Dylix-1.1.4-build284-opensource-unsigned.ipa",
+          "size": 103764788,
+          "minOSVersion": "15.0",
+          "releaseTag": "v1.1.4",
+          "source": "https://github.com/yangokok886/dylix/releases/tag/v1.1.4",
+          "assetUploadedAt": "2026-11-22T07:28:57Z",
+          "assetID": "778263945",
+          "assetDigest": "sha256:c7e7bb2a1f1a2055ee305366307e5f8003e03451bd46c7dac23a72affd8f8e82"
+        }
+      ],
+      "version": "1.1.4",
+      "versionDate": "2026-11-22",
+      "versionDescription": "Dylix 1.1.4（284）\n\n1. 优化上下文与缓存：保留稳定请求前缀，完善缓存用量统计和长会话上下文处理，减少重复读取与循环执行。\n2. 完善会话交互：区分空消息续接与普通发送，支持任务执行中补充或修正消息，改进中断后的任务衔接。\n3. 修复项目关联：普通聊天、头文件导出和分享文件会话关联项目时继续使用原会话，保留聊天、附件与任务记录。\n4. 完善协议适配：调整 Anthropic 缓存标记及流式用量处理，保留原始会话证据，区分本地估算与服务商计费用量。\n5. 更新构建与启动配置：使用 Xcode 自带 iOS 27.2 SDK，修复新 SDK 下的场景启动配置，统一版本为 1.1.4（284）。\n\n配套 FLEX 插件版本保持 1.0.3。开源版不包含私有提示词上传服务、后端或个人凭据。\n\n验证范围与结果见 1.1.4 发布验证。IPA 为待证书重签名安装包。",
+      "downloadURL": "https://github.com/yangokok886/dylix/releases/download/v1.1.4/Dylix-1.1.4-build284-opensource-unsigned.ipa",
+      "size": 103764788,
+      "minOSVersion": "15.0",
+      "sourceGroup": "tools",
+      "installNotes": "仅开源未签名包；远程工作台默认关闭，启用后局域网 HTTP 为明文。保护代码、访问凭据和项目权限。",
+      "installNotesSource": "https://github.com/yangokok886/dylix/releases/tag/v1.1.4"
+    },
+    {
       "name": "Getipa",
       "bundleIdentifier": "com.sngx.getipa",
       "developerName": "sngxpro3",
@@ -479,6 +615,346 @@
       "installNotesSource": "https://github.com/KoksalBerkay/Halopane/releases/tag/v0.2.2"
     },
     {
+      "name": "IPAFetch",
+      "bundleIdentifier": "com.therenery.ipafetch",
+      "developerName": "therenery",
+      "subtitle": "IPA 发现和追踪",
+      "localizedDescription": "跨平台 IPA 发现、版本追踪与源聚合的轻量 iOS 原生壳。\n\n上游项目：https://github.com/therenery/IPAFetch\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/therenery.png?size=460",
+      "tintColor": "#D043B2",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.0",
+              "date": "2027-01-01",
+              "publishedAt": "2027-01-01T03:22:16Z",
+              "releasePublishedAt": "2027-01-01T03:22:16Z",
+              "prerelease": false,
+              "buildVersion": "1",
+              "buildNumber": "1",
+              "localizedDescription": "本版本更新内容（自 v0.6.5 以来）\n✨ 新特性\n- feat(ios,android): add iOS streaming IPA inspection, cache cleanup, and iDroid v0.15.1 handoff fixes (0d50060)\n🐛 问题修复\n- fix(android): use block body in readClipboardTextInternal for Kotlin compiler (5b48689)\n- fix(landing): load screenshot images eagerly so hidden lazy imgs are never stuck on placeholder (b4018db)\n🔧 工程与优化\n- chore(release): bump version to v0.6.6 (build 17) (3827308)\n- chore(ci): upgrade ci-verify actions to Node 24 compatible versions (bb53f68)\n- refactor(android): extract download, handoff, settings, and JS bridge collaborators from MainActivity (1ea8cf0)\n- refactor(web): split App.tsx into domain hooks and AppDetailSheet into detail subcomponen…",
+              "downloadURL": "https://github.com/Therenery/IPAFetch/releases/download/v0.6.6/IPAFetch-unsigned-v0.6.6.ipa",
+              "size": 219103,
+              "minOSVersion": "15.0",
+              "releaseTag": "v0.6.6",
+              "source": "https://github.com/therenery/IPAFetch/releases/tag/v0.6.6",
+              "assetUploadedAt": "2027-01-01T03:22:15Z",
+              "assetID": "981587919",
+              "assetDigest": "sha256:0e1ac21df6a1c508b4d9165bf1a452613d5c0c7f7f795eeb1351f222fa34e180"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0",
+          "date": "2027-01-01",
+          "publishedAt": "2027-01-01T03:22:16Z",
+          "releasePublishedAt": "2027-01-01T03:22:16Z",
+          "prerelease": false,
+          "buildVersion": "1",
+          "buildNumber": "1",
+          "localizedDescription": "本版本更新内容（自 v0.6.5 以来）\n✨ 新特性\n- feat(ios,android): add iOS streaming IPA inspection, cache cleanup, and iDroid v0.15.1 handoff fixes (0d50060)\n🐛 问题修复\n- fix(android): use block body in readClipboardTextInternal for Kotlin compiler (5b48689)\n- fix(landing): load screenshot images eagerly so hidden lazy imgs are never stuck on placeholder (b4018db)\n🔧 工程与优化\n- chore(release): bump version to v0.6.6 (build 17) (3827308)\n- chore(ci): upgrade ci-verify actions to Node 24 compatible versions (bb53f68)\n- refactor(android): extract download, handoff, settings, and JS bridge collaborators from MainActivity (1ea8cf0)\n- refactor(web): split App.tsx into domain hooks and AppDetailSheet into detail subcomponen…",
+          "downloadURL": "https://github.com/Therenery/IPAFetch/releases/download/v0.6.6/IPAFetch-unsigned-v0.6.6.ipa",
+          "size": 219103,
+          "minOSVersion": "15.0",
+          "releaseTag": "v0.6.6",
+          "source": "https://github.com/therenery/IPAFetch/releases/tag/v0.6.6",
+          "assetUploadedAt": "2027-01-01T03:22:15Z",
+          "assetID": "981587919",
+          "assetDigest": "sha256:0e1ac21df6a1c508b4d9165bf1a452613d5c0c7f7f795eeb1351f222fa34e180"
+        }
+      ],
+      "version": "1.0",
+      "versionDate": "2027-01-01",
+      "versionDescription": "本版本更新内容（自 v0.6.5 以来）\n✨ 新特性\n- feat(ios,android): add iOS streaming IPA inspection, cache cleanup, and iDroid v0.15.1 handoff fixes (0d50060)\n🐛 问题修复\n- fix(android): use block body in readClipboardTextInternal for Kotlin compiler (5b48689)\n- fix(landing): load screenshot images eagerly so hidden lazy imgs are never stuck on placeholder (b4018db)\n🔧 工程与优化\n- chore(release): bump version to v0.6.6 (build 17) (3827308)\n- chore(ci): upgrade ci-verify actions to Node 24 compatible versions (bb53f68)\n- refactor(android): extract download, handoff, settings, and JS bridge collaborators from MainActivity (1ea8cf0)\n- refactor(web): split App.tsx into domain hooks and AppDetailSheet into detail subcomponen…",
+      "downloadURL": "https://github.com/Therenery/IPAFetch/releases/download/v0.6.6/IPAFetch-unsigned-v0.6.6.ipa",
+      "size": 219103,
+      "minOSVersion": "15.0",
+      "sourceGroup": "tools",
+      "installNotes": "实际包内版本1.0/build1（官方 v0.6.4、0.6.5、0.6.6 均相同，后者内容更新）；客户端可能不会提示更新，必要时按上游发行手动覆盖。不虚构版本号。下载其他应用前核查其来源。",
+      "installNotesSource": "https://github.com/therenery/IPAFetch/releases/tag/v0.6.6"
+    },
+    {
+      "name": "iRAM+",
+      "bundleIdentifier": "novadev.iram-plus",
+      "developerName": "NexSideloading",
+      "subtitle": "侧载应用内存权限工具",
+      "localizedDescription": "为自有侧载应用管理 Increased Memory Limit 权限的 MIT 衍生项目。\n\n上游项目：https://github.com/NexSideloading/iRAM-Plus\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/NexSideloading.png?size=460",
+      "tintColor": "#CFA94A",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.0.0",
+              "date": "2027-01-01",
+              "publishedAt": "2027-01-01T01:02:58Z",
+              "releasePublishedAt": "2027-01-01T01:02:58Z",
+              "prerelease": false,
+              "buildVersion": "5",
+              "buildNumber": "5",
+              "localizedDescription": "Sorry everyone for the wait, but this build fixes multiple apple auth and anisette issues.",
+              "downloadURL": "https://github.com/NexSideloading/iRAM-Plus/releases/download/v1.3.3/iRAM-Plus.ipa",
+              "size": 9114737,
+              "minOSVersion": "16.0",
+              "releaseTag": "v1.3.3",
+              "source": "https://github.com/NexSideloading/iRAM-Plus/releases/tag/v1.3.3",
+              "assetUploadedAt": "2027-01-01T01:00:54Z",
+              "assetID": "981074416",
+              "assetDigest": "sha256:dfed2713e0a01c24bc9c54530f308fcd4feb5221a75974f0d0fb1b0721d7b61f"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2027-01-01",
+          "publishedAt": "2027-01-01T01:02:58Z",
+          "releasePublishedAt": "2027-01-01T01:02:58Z",
+          "prerelease": false,
+          "buildVersion": "5",
+          "buildNumber": "5",
+          "localizedDescription": "Sorry everyone for the wait, but this build fixes multiple apple auth and anisette issues.",
+          "downloadURL": "https://github.com/NexSideloading/iRAM-Plus/releases/download/v1.3.3/iRAM-Plus.ipa",
+          "size": 9114737,
+          "minOSVersion": "16.0",
+          "releaseTag": "v1.3.3",
+          "source": "https://github.com/NexSideloading/iRAM-Plus/releases/tag/v1.3.3",
+          "assetUploadedAt": "2027-01-01T01:00:54Z",
+          "assetID": "981074416",
+          "assetDigest": "sha256:dfed2713e0a01c24bc9c54530f308fcd4feb5221a75974f0d0fb1b0721d7b61f"
+        }
+      ],
+      "version": "1.0.0",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Sorry everyone for the wait, but this build fixes multiple apple auth and anisette issues.",
+      "downloadURL": "https://github.com/NexSideloading/iRAM-Plus/releases/download/v1.3.3/iRAM-Plus.ipa",
+      "size": 9114737,
+      "minOSVersion": "16.0",
+      "sourceGroup": "tools",
+      "installNotes": "原 NovaDev404 仓库已转至当前 NexSideloading，同 GitHub repo ID。仅适用个人 Apple 账号签名的应用（不适用企业证书安装的目标）。真实版本1.0.0/build5对应发行 v1.3.3；保护账号凭据。",
+      "installNotesSource": "https://github.com/NexSideloading/iRAM-Plus/releases/tag/v1.3.3"
+    },
+    {
+      "name": "iReloc",
+      "bundleIdentifier": "com.ireloc.ios",
+      "developerName": "copymuse",
+      "subtitle": "位置开发测试工具",
+      "localizedDescription": "本机虚拟外设位置模拟工具，用于开发调试与技术研究。\n\n上游项目：https://github.com/copymuse/iReloc\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/copymuse.png?size=460",
+      "tintColor": "#4E8DF5",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.1.0",
+              "date": "2026-12-10",
+              "publishedAt": "2026-12-10T12:30:18Z",
+              "releasePublishedAt": "2026-12-10T12:20:10Z",
+              "prerelease": false,
+              "buildVersion": "10",
+              "buildNumber": "10",
+              "localizedDescription": "- Anti-Reselling & Disclaimer: Added clear anti-reselling notices and legal disclaimers.\r\n- Fixed Plaintext MFi-v3 Credential Exposure in IPA: Removed plaintext MFi/ files from the .ipa bundle and switched to encrypted embedded credential protection.\r\n- Comprehensive AI-Assisted UI & UX Polish: Refined the UI and interaction experience across all screens with AI assistance for a cleaner interface and smoother, friendlier interactions.\r\n- Anti-Snapback & Background Keep-Alive Enhancements: Eliminated void-fix gaps during live updates and soft reconnects, added high-authority distant NMEA output, smooth micro-drift, CLBackgroundActivitySession authorization guards, and expanded gs-loc anti-sna…",
+              "downloadURL": "https://github.com/copymuse/iReloc/releases/download/1.1.0/iReloc-v1.1.0.ipa",
+              "size": 6845016,
+              "minOSVersion": "16.0",
+              "releaseTag": "1.1.0",
+              "source": "https://github.com/copymuse/iReloc/releases/tag/1.1.0",
+              "assetUploadedAt": "2026-12-10T12:30:18Z",
+              "assetID": "860295091",
+              "assetDigest": "sha256:4e2f6de6094b714fdfedfa8fe96e727113119e69827262a8657aa75ea6bff8b3"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-10",
+          "publishedAt": "2026-12-10T12:30:18Z",
+          "releasePublishedAt": "2026-12-10T12:20:10Z",
+          "prerelease": false,
+          "buildVersion": "10",
+          "buildNumber": "10",
+          "localizedDescription": "- Anti-Reselling & Disclaimer: Added clear anti-reselling notices and legal disclaimers.\r\n- Fixed Plaintext MFi-v3 Credential Exposure in IPA: Removed plaintext MFi/ files from the .ipa bundle and switched to encrypted embedded credential protection.\r\n- Comprehensive AI-Assisted UI & UX Polish: Refined the UI and interaction experience across all screens with AI assistance for a cleaner interface and smoother, friendlier interactions.\r\n- Anti-Snapback & Background Keep-Alive Enhancements: Eliminated void-fix gaps during live updates and soft reconnects, added high-authority distant NMEA output, smooth micro-drift, CLBackgroundActivitySession authorization guards, and expanded gs-loc anti-sna…",
+          "downloadURL": "https://github.com/copymuse/iReloc/releases/download/1.1.0/iReloc-v1.1.0.ipa",
+          "size": 6845016,
+          "minOSVersion": "16.0",
+          "releaseTag": "1.1.0",
+          "source": "https://github.com/copymuse/iReloc/releases/tag/1.1.0",
+          "assetUploadedAt": "2026-12-10T12:30:18Z",
+          "assetID": "860295091",
+          "assetDigest": "sha256:4e2f6de6094b714fdfedfa8fe96e727113119e69827262a8657aa75ea6bff8b3"
+        }
+      ],
+      "version": "1.1.0",
+      "versionDate": "2026-12-10",
+      "versionDescription": "- Anti-Reselling & Disclaimer: Added clear anti-reselling notices and legal disclaimers.\r\n- Fixed Plaintext MFi-v3 Credential Exposure in IPA: Removed plaintext MFi/ files from the .ipa bundle and switched to encrypted embedded credential protection.\r\n- Comprehensive AI-Assisted UI & UX Polish: Refined the UI and interaction experience across all screens with AI assistance for a cleaner interface and smoother, friendlier interactions.\r\n- Anti-Snapback & Background Keep-Alive Enhancements: Eliminated void-fix gaps during live updates and soft reconnects, added high-authority distant NMEA output, smooth micro-drift, CLBackgroundActivitySession authorization guards, and expanded gs-loc anti-sna…",
+      "downloadURL": "https://github.com/copymuse/iReloc/releases/download/1.1.0/iReloc-v1.1.0.ipa",
+      "size": 6845016,
+      "minOSVersion": "16.0",
+      "sourceGroup": "tools",
+      "installNotes": "仅用于自己有权测试的设备和合法开发场景；遵守服务条款，不用于欺诈或违法用途。",
+      "installNotesSource": "https://github.com/copymuse/iReloc/releases/tag/1.1.0"
+    },
+    {
+      "name": "Locus",
+      "bundleIdentifier": "com.chrismack.locus",
+      "developerName": "ChrisMack32",
+      "subtitle": "位置模拟测试",
+      "localizedDescription": "使用 Apple 开发调试机制的 iOS 位置模拟工具。\n\n上游项目：https://github.com/ChrisMack32/Locus\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/ChrisMack32.png?size=460",
+      "tintColor": "#F26D9C",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.0.3",
+              "date": "2026-11-22",
+              "publishedAt": "2026-11-22T04:17:20Z",
+              "releasePublishedAt": "2026-11-22T04:17:20Z",
+              "prerelease": false,
+              "buildVersion": "4",
+              "buildNumber": "4",
+              "localizedDescription": "Locus 1.0.3\niPhone Duo\nBuilt with the iOS 27.2 SDK, so the app fills the display instead of sitting in the compatibility window with a black bar beside the status area.\nFixes\n- LocalDevVPN status. The chip could stay on “Connect LocalDevVPN” after the tunnel was already up. Newer LocalDevVPN builds put 10.7.1.1 on the interface and only route 10.7.0.1, so the old check missed a working tunnel. Teleport was already fine. The status now follows that route.\nInstall\nSideload Locus-1.0.3.ipa with Feather, SideStore, AltStore, Sideloadly, or LiveContainer.\n\nBundle ID: com.chrismack.locus",
+              "downloadURL": "https://github.com/ChrisMack32/Locus/releases/download/v1.0.3/Locus-1.0.3.ipa",
+              "size": 7152965,
+              "minOSVersion": "18.0",
+              "releaseTag": "v1.0.3",
+              "source": "https://github.com/ChrisMack32/Locus/releases/tag/v1.0.3",
+              "assetUploadedAt": "2026-11-22T04:17:16Z",
+              "assetID": "777841152",
+              "assetDigest": "sha256:2af370f6222b00509a89cb8d6db409753b805644d0e5bede8cade9ef6e673b8c"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0.3",
+          "date": "2026-11-22",
+          "publishedAt": "2026-11-22T04:17:20Z",
+          "releasePublishedAt": "2026-11-22T04:17:20Z",
+          "prerelease": false,
+          "buildVersion": "4",
+          "buildNumber": "4",
+          "localizedDescription": "Locus 1.0.3\niPhone Duo\nBuilt with the iOS 27.2 SDK, so the app fills the display instead of sitting in the compatibility window with a black bar beside the status area.\nFixes\n- LocalDevVPN status. The chip could stay on “Connect LocalDevVPN” after the tunnel was already up. Newer LocalDevVPN builds put 10.7.1.1 on the interface and only route 10.7.0.1, so the old check missed a working tunnel. Teleport was already fine. The status now follows that route.\nInstall\nSideload Locus-1.0.3.ipa with Feather, SideStore, AltStore, Sideloadly, or LiveContainer.\n\nBundle ID: com.chrismack.locus",
+          "downloadURL": "https://github.com/ChrisMack32/Locus/releases/download/v1.0.3/Locus-1.0.3.ipa",
+          "size": 7152965,
+          "minOSVersion": "18.0",
+          "releaseTag": "v1.0.3",
+          "source": "https://github.com/ChrisMack32/Locus/releases/tag/v1.0.3",
+          "assetUploadedAt": "2026-11-22T04:17:16Z",
+          "assetID": "777841152",
+          "assetDigest": "sha256:2af370f6222b00509a89cb8d6db409753b805644d0e5bede8cade9ef6e673b8c"
+        }
+      ],
+      "version": "1.0.3",
+      "versionDate": "2026-11-22",
+      "versionDescription": "Locus 1.0.3\niPhone Duo\nBuilt with the iOS 27.2 SDK, so the app fills the display instead of sitting in the compatibility window with a black bar beside the status area.\nFixes\n- LocalDevVPN status. The chip could stay on “Connect LocalDevVPN” after the tunnel was already up. Newer LocalDevVPN builds put 10.7.1.1 on the interface and only route 10.7.0.1, so the old check missed a working tunnel. Teleport was already fine. The status now follows that route.\nInstall\nSideload Locus-1.0.3.ipa with Feather, SideStore, AltStore, Sideloadly, or LiveContainer.\n\nBundle ID: com.chrismack.locus",
+      "downloadURL": "https://github.com/ChrisMack32/Locus/releases/download/v1.0.3/Locus-1.0.3.ipa",
+      "size": 7152965,
+      "minOSVersion": "18.0",
+      "sourceGroup": "tools",
+      "installNotes": "需要相应开发者模式及本机配对数据；务必保护配对文件，仅用于合法授权开发测试。",
+      "installNotesSource": "https://github.com/ChrisMack32/Locus/releases/tag/v1.0.3"
+    },
+    {
+      "name": "MetricMeasurement",
+      "bundleIdentifier": "com.research.metricmeasurement-poc",
+      "developerName": "abooodix0",
+      "subtitle": "设备性能监视",
+      "localizedDescription": "CocoaTop 风格 CPU、RAM 和进程性能跟踪概念验证。\n\n上游项目：https://github.com/abooodix0/SysMetricMeasurement\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/abooodix0.png?size=460",
+      "tintColor": "#42D142",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.1.0",
+              "date": "2026-12-06",
+              "publishedAt": "2026-12-06T01:48:29Z",
+              "releasePublishedAt": "2026-12-06T01:48:29Z",
+              "prerelease": false,
+              "buildVersion": "1",
+              "buildNumber": "1",
+              "localizedDescription": "Changes\n\n- Show live device-wide used RAM and CPU usage in the process list.\n- Add an app icon and refine the process monitor interface.\n\nThe IPA targets iOS 26.0 or later and requires signing before installation.",
+              "downloadURL": "https://github.com/abooodix0/SysMetricMeasurement/releases/download/v0.1.0/MetricMeasurement-v0.1.0.ipa",
+              "size": 1333733,
+              "minOSVersion": "26.0",
+              "releaseTag": "v0.1.0",
+              "source": "https://github.com/abooodix0/SysMetricMeasurement/releases/tag/v0.1.0",
+              "assetUploadedAt": "2026-12-06T01:48:28Z",
+              "assetID": "839049085",
+              "assetDigest": "sha256:2545c5da7401dd94252eaee31361809215c7a356a98387efb275413c5e05dd11"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-06",
+          "publishedAt": "2026-12-06T01:48:29Z",
+          "releasePublishedAt": "2026-12-06T01:48:29Z",
+          "prerelease": false,
+          "buildVersion": "1",
+          "buildNumber": "1",
+          "localizedDescription": "Changes\n\n- Show live device-wide used RAM and CPU usage in the process list.\n- Add an app icon and refine the process monitor interface.\n\nThe IPA targets iOS 26.0 or later and requires signing before installation.",
+          "downloadURL": "https://github.com/abooodix0/SysMetricMeasurement/releases/download/v0.1.0/MetricMeasurement-v0.1.0.ipa",
+          "size": 1333733,
+          "minOSVersion": "26.0",
+          "releaseTag": "v0.1.0",
+          "source": "https://github.com/abooodix0/SysMetricMeasurement/releases/tag/v0.1.0",
+          "assetUploadedAt": "2026-12-06T01:48:28Z",
+          "assetID": "839049085",
+          "assetDigest": "sha256:2545c5da7401dd94252eaee31361809215c7a356a98387efb275413c5e05dd11"
+        }
+      ],
+      "version": "0.1.0",
+      "versionDate": "2026-12-06",
+      "versionDescription": "Changes\n\n- Show live device-wide used RAM and CPU usage in the process list.\n- Add an app icon and refine the process monitor interface.\n\nThe IPA targets iOS 26.0 or later and requires signing before installation.",
+      "downloadURL": "https://github.com/abooodix0/SysMetricMeasurement/releases/download/v0.1.0/MetricMeasurement-v0.1.0.ipa",
+      "size": 1333733,
+      "minOSVersion": "26.0",
+      "sourceGroup": "tools",
+      "installNotes": "上游明确设计适用 iOS26.0–27.2.1。性能跟踪可含设备进程信息，分享前先审查隐私。未验证实际系统监控能力。",
+      "installNotesSource": "https://github.com/abooodix0/SysMetricMeasurement/releases/tag/v0.1.0"
+    },
+    {
       "name": "Open Screen Sharing",
       "bundleIdentifier": "io.nekohasekai.screensharing",
       "developerName": "nekohasekai",
@@ -681,6 +1157,74 @@
       "sourceGroup": "tools",
       "installNotes": "包内最低 iOS 15；上游兼容目标 iOS 15–17，主要测试16.3，并提示 iOS18不支持。只使用有授权的 GitHub 账号与仓库，注意令牌权限。",
       "installNotesSource": "https://github.com/wm0104/RepoPocket/releases/tag/v1.2.9"
+    },
+    {
+      "name": "RyukSign",
+      "bundleIdentifier": "ryuk2.anoxclan.com",
+      "developerName": "faroukbmiled",
+      "subtitle": "本机自签管理工具",
+      "localizedDescription": "基于 Feather 的 GPL-3.0 签名、IPA 管理和安装工具。\n\n上游项目：https://github.com/faroukbmiled/RyukSign\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/faroukbmiled.png?size=460",
+      "tintColor": "#4E8DF5",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "4.8.0",
+              "date": "2026-12-24",
+              "publishedAt": "2026-12-24T22:45:37Z",
+              "releasePublishedAt": "2026-12-24T22:45:37Z",
+              "prerelease": false,
+              "buildVersion": "2dbf78cc8947292c963bcef71fbde7ffad2180b4",
+              "buildNumber": "2dbf78cc8947292c963bcef71fbde7ffad2180b4",
+              "localizedDescription": "What's new in 4.8.0\nNew\n\n- Added a Files tab to browse, edit, zip and extract, with a hex editor, based on work by @shajon-dev in #45 (enable in Settings › Tab Bar)\n- Added a Downloads tab with live progress, search and history (enable in Settings › Tab Bar)\n- Added a built-in VPN for IDevice installs, for certificates with VPN support\n- Added IDevice installs without a VPN over Wi-Fi or Personal Hotspot (iOS 17.4 and later)\n- Added Use Server on Mobile Data, so IDevice installs work away from Wi-Fi\n- Added widgets for your certificate, updates, downloads and VPN, plus Home Screen shortcuts and a Control Center switch (iOS 18 and later)\n- Added signing and installing progress to the Live Act…",
+              "downloadURL": "https://github.com/faroukbmiled/RyukSign/releases/download/v4.8.0/RyukSign.ipa",
+              "size": 55602180,
+              "minOSVersion": "16.0",
+              "releaseTag": "v4.8.0",
+              "source": "https://github.com/faroukbmiled/RyukSign/releases/tag/v4.8.0",
+              "assetUploadedAt": "2026-12-24T22:45:13Z",
+              "assetID": "937152292",
+              "assetDigest": "sha256:cdf0549c20e3b88e425a150da4ab6cde58d7bbd48a1d36f6d52c210b2c2efc43"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "4.8.0",
+          "date": "2026-12-24",
+          "publishedAt": "2026-12-24T22:45:37Z",
+          "releasePublishedAt": "2026-12-24T22:45:37Z",
+          "prerelease": false,
+          "buildVersion": "2dbf78cc8947292c963bcef71fbde7ffad2180b4",
+          "buildNumber": "2dbf78cc8947292c963bcef71fbde7ffad2180b4",
+          "localizedDescription": "What's new in 4.8.0\nNew\n\n- Added a Files tab to browse, edit, zip and extract, with a hex editor, based on work by @shajon-dev in #45 (enable in Settings › Tab Bar)\n- Added a Downloads tab with live progress, search and history (enable in Settings › Tab Bar)\n- Added a built-in VPN for IDevice installs, for certificates with VPN support\n- Added IDevice installs without a VPN over Wi-Fi or Personal Hotspot (iOS 17.4 and later)\n- Added Use Server on Mobile Data, so IDevice installs work away from Wi-Fi\n- Added widgets for your certificate, updates, downloads and VPN, plus Home Screen shortcuts and a Control Center switch (iOS 18 and later)\n- Added signing and installing progress to the Live Act…",
+          "downloadURL": "https://github.com/faroukbmiled/RyukSign/releases/download/v4.8.0/RyukSign.ipa",
+          "size": 55602180,
+          "minOSVersion": "16.0",
+          "releaseTag": "v4.8.0",
+          "source": "https://github.com/faroukbmiled/RyukSign/releases/tag/v4.8.0",
+          "assetUploadedAt": "2026-12-24T22:45:13Z",
+          "assetID": "937152292",
+          "assetDigest": "sha256:cdf0549c20e3b88e425a150da4ab6cde58d7bbd48a1d36f6d52c210b2c2efc43"
+        }
+      ],
+      "version": "4.8.0",
+      "versionDate": "2026-12-24",
+      "versionDescription": "What's new in 4.8.0\nNew\n\n- Added a Files tab to browse, edit, zip and extract, with a hex editor, based on work by @shajon-dev in #45 (enable in Settings › Tab Bar)\n- Added a Downloads tab with live progress, search and history (enable in Settings › Tab Bar)\n- Added a built-in VPN for IDevice installs, for certificates with VPN support\n- Added IDevice installs without a VPN over Wi-Fi or Personal Hotspot (iOS 17.4 and later)\n- Added Use Server on Mobile Data, so IDevice installs work away from Wi-Fi\n- Added widgets for your certificate, updates, downloads and VPN, plus Home Screen shortcuts and a Control Center switch (iOS 18 and later)\n- Added signing and installing progress to the Live Act…",
+      "downloadURL": "https://github.com/faroukbmiled/RyukSign/releases/download/v4.8.0/RyukSign.ipa",
+      "size": 55602180,
+      "minOSVersion": "16.0",
+      "sourceGroup": "tools",
+      "installNotes": "需自己有权使用的开发签名证书/描述文件；部分安装路线依赖配对文件或额外网络权限。谨慎保管证书、配对文件，本源未测试实际签名。",
+      "installNotesSource": "https://github.com/faroukbmiled/RyukSign/releases/tag/v4.8.0"
     },
     {
       "name": "ServerBox",
@@ -991,6 +1535,74 @@
       "installNotesSource": "https://github.com/Kianuni/WQGuard/releases/tag/v1.4.2"
     },
     {
+      "name": "WrapPin",
+      "bundleIdentifier": "com.suversal.wrappin",
+      "developerName": "suversal",
+      "subtitle": "位置开发测试工具",
+      "localizedDescription": "面向 iOS/iPadOS 的本机位置与路线模拟测试工具。\n\n上游项目：https://github.com/suversal/WrapPin\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/suversal.png?size=460",
+      "tintColor": "#32D2CD",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.0.30",
+              "date": "2026-12-28",
+              "publishedAt": "2026-12-28T03:48:04Z",
+              "releasePublishedAt": "2026-12-28T03:48:04Z",
+              "prerelease": false,
+              "buildVersion": "123",
+              "buildNumber": "123",
+              "localizedDescription": "WrapPin 1.0.30（Build 123）\n更新内容\n\n- 修复 #79 中配对握手提前断开时误报「iPhone 拒绝了已保存的配对会话」的问题。首次握手意外断开时，WrapPin 会新建连接重试一次。\n- 连接检测收到有效的配对握手响应后才显示可达。开始定位时，iPhone 仍会验证已保存的配对。\n- 选择 Shadowrocket 时，WrapPin 固定通过 10.7.0.1 连接本机，避免误连同网段的其他地址。\n\n如果仍遇到 UnexpectedEof，请保留配对文件，确认 Shadowrocket「设置 → 其它」中的「包含路由 10.7.0.1/32」已开启，在 Wi-Fi 下重连 VPN 后重试。也可以用同一份配对文件切换到 LocalDevVPN 对比。排查步骤\n\n两版均为 iOS/iPadOS 18.0+ 未签名 IPA。使用 SideStore 请选择 Standard。Tunnel 的主 App 和内置扩展都需要匹配的 Packet Tunnel 签名配置。覆盖升级时沿用原版本类型和签名身份。安装说明\nWhat's new\n\n- Fix a misleading pairing rejection message when the connection closes during the initial handshake (#79). WrapPin retries an early disconnect once on a new connection.\n- Connection checks now require a valid pairi…",
+              "downloadURL": "https://github.com/suversal/WrapPin/releases/download/v1.0.30/WrapPin-Standard-1.0.30-build123-unsigned.ipa",
+              "size": 7318542,
+              "minOSVersion": "18.0",
+              "releaseTag": "v1.0.30",
+              "source": "https://github.com/suversal/WrapPin/releases/tag/v1.0.30",
+              "assetUploadedAt": "2026-12-28T03:47:39Z",
+              "assetID": "956033294",
+              "assetDigest": "sha256:ea73936f6dda5d4afaffd85feef581cf06c13a21a293294938ca595deb42baf2"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0.30",
+          "date": "2026-12-28",
+          "publishedAt": "2026-12-28T03:48:04Z",
+          "releasePublishedAt": "2026-12-28T03:48:04Z",
+          "prerelease": false,
+          "buildVersion": "123",
+          "buildNumber": "123",
+          "localizedDescription": "WrapPin 1.0.30（Build 123）\n更新内容\n\n- 修复 #79 中配对握手提前断开时误报「iPhone 拒绝了已保存的配对会话」的问题。首次握手意外断开时，WrapPin 会新建连接重试一次。\n- 连接检测收到有效的配对握手响应后才显示可达。开始定位时，iPhone 仍会验证已保存的配对。\n- 选择 Shadowrocket 时，WrapPin 固定通过 10.7.0.1 连接本机，避免误连同网段的其他地址。\n\n如果仍遇到 UnexpectedEof，请保留配对文件，确认 Shadowrocket「设置 → 其它」中的「包含路由 10.7.0.1/32」已开启，在 Wi-Fi 下重连 VPN 后重试。也可以用同一份配对文件切换到 LocalDevVPN 对比。排查步骤\n\n两版均为 iOS/iPadOS 18.0+ 未签名 IPA。使用 SideStore 请选择 Standard。Tunnel 的主 App 和内置扩展都需要匹配的 Packet Tunnel 签名配置。覆盖升级时沿用原版本类型和签名身份。安装说明\nWhat's new\n\n- Fix a misleading pairing rejection message when the connection closes during the initial handshake (#79). WrapPin retries an early disconnect once on a new connection.\n- Connection checks now require a valid pairi…",
+          "downloadURL": "https://github.com/suversal/WrapPin/releases/download/v1.0.30/WrapPin-Standard-1.0.30-build123-unsigned.ipa",
+          "size": 7318542,
+          "minOSVersion": "18.0",
+          "releaseTag": "v1.0.30",
+          "source": "https://github.com/suversal/WrapPin/releases/tag/v1.0.30",
+          "assetUploadedAt": "2026-12-28T03:47:39Z",
+          "assetID": "956033294",
+          "assetDigest": "sha256:ea73936f6dda5d4afaffd85feef581cf06c13a21a293294938ca595deb42baf2"
+        }
+      ],
+      "version": "1.0.30",
+      "versionDate": "2026-12-28",
+      "versionDescription": "WrapPin 1.0.30（Build 123）\n更新内容\n\n- 修复 #79 中配对握手提前断开时误报「iPhone 拒绝了已保存的配对会话」的问题。首次握手意外断开时，WrapPin 会新建连接重试一次。\n- 连接检测收到有效的配对握手响应后才显示可达。开始定位时，iPhone 仍会验证已保存的配对。\n- 选择 Shadowrocket 时，WrapPin 固定通过 10.7.0.1 连接本机，避免误连同网段的其他地址。\n\n如果仍遇到 UnexpectedEof，请保留配对文件，确认 Shadowrocket「设置 → 其它」中的「包含路由 10.7.0.1/32」已开启，在 Wi-Fi 下重连 VPN 后重试。也可以用同一份配对文件切换到 LocalDevVPN 对比。排查步骤\n\n两版均为 iOS/iPadOS 18.0+ 未签名 IPA。使用 SideStore 请选择 Standard。Tunnel 的主 App 和内置扩展都需要匹配的 Packet Tunnel 签名配置。覆盖升级时沿用原版本类型和签名身份。安装说明\nWhat's new\n\n- Fix a misleading pairing rejection message when the connection closes during the initial handshake (#79). WrapPin retries an early disconnect once on a new connection.\n- Connection checks now require a valid pairi…",
+      "downloadURL": "https://github.com/suversal/WrapPin/releases/download/v1.0.30/WrapPin-Standard-1.0.30-build123-unsigned.ipa",
+      "size": 7318542,
+      "minOSVersion": "18.0",
+      "sourceGroup": "tools",
+      "installNotes": "按上游 SideStore 推荐 Standard；Tunnel 另有独立 Bundle ID 与 Packet Tunnel 签名要求，仅按需在上游另选。保护配对文件，仅用于授权开发测试。",
+      "installNotesSource": "https://github.com/suversal/WrapPin/releases/tag/v1.0.30"
+    },
+    {
       "name": "全局高刷",
       "bundleIdentifier": "com.yoroin.globalrefresh",
       "developerName": "Yoroin",
@@ -1132,7 +1744,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-tools",
-      "caption": "工具与其他 · 扩展源收录 16 款 iOS 应用。",
+      "caption": "工具与其他 · 扩展源收录 25 款 iOS 应用。",
       "date": "2027-01-02",
       "tintColor": "#7C5CFF",
       "notify": false

@@ -2,11 +2,11 @@
 
 [应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
 
-游戏、游戏机模拟器与游戏启动器，共 29 项。
+游戏、游戏机模拟器与游戏启动器，共 31 项。
 
 ## 应用
 
-[Applesauce](#app-io.github.johnny901901901.applesauce) · [ARMSX1](#app-com.armsx.armsx1) · [ARMSX2 Nightly](#app-com.armsx2.ios.nightly) · [ARMSX3](#app-com.armsx3.armsx3) · [BCD](#app-com.thebcd69.bcd) · [Cartouche](#app-io.github.clabeuhtegrite.cartouche) · [Delta](#app-com.rileytestut.delta) · [DolphiniOS](#app-me.oatmealdome.dolphinios-njb-patreon-beta) · [DukeX](#app-com.mafty.dukex) · [Dusklight](#app-dev.twilitrealm.dusk) · [Fathom](#app-app.fathom.emulator) · [Helix](#app-com.e5n97.helix) · [iDeck](#app-com.kuschqin.madeira.steamui) · [Iridium](#app-software.iridium) · [LemoNX](#app-com.ltchipotle.lemonx) · [Madeira](#app-com.willfaust.madeora) · [ManicEMU](#app-com.aoshuang.manicemu) · [Playport](#app-dev.playport.app) · [Pocket8](#app-com.jevon.pocket8) · [PojavLauncher](#app-net.kdt.pojavlauncher) · [PPSSPP](#app-org.ppsspp.ppsspp) · [Provenance](#app-org.provenance-emu.provenance) · [Provenance Alpha](#app-org.provenance-emu.provenance.alpha) · [PSX3IOS](#app-com.miguel.psx3ios) · [RewindBox](#app-com.neogamelab.neostation) · [Rush Hours](#app-com.rushhours.app) · [S2Arm](#app-io.s2arm.games) · [大富翁4重制版](#app-pro.areu.rich4) · [铲研所](#app-com.jcclab.app)
+[Applesauce](#app-io.github.johnny901901901.applesauce) · [ARMSX1](#app-com.armsx.armsx1) · [ARMSX2 Nightly](#app-com.armsx2.ios.nightly) · [ARMSX3](#app-com.armsx3.armsx3) · [BCD](#app-com.thebcd69.bcd) · [Cartouche](#app-io.github.clabeuhtegrite.cartouche) · [Delta](#app-com.rileytestut.delta) · [DolphiniOS](#app-me.oatmealdome.dolphinios-njb-patreon-beta) · [DukeX](#app-com.mafty.dukex) · [Dusklight](#app-dev.twilitrealm.dusk) · [EmuPC](#app-io.github.emupc.emupc) · [Fathom](#app-app.fathom.emulator) · [Helix](#app-com.e5n97.helix) · [iBuilderNX](#app-dev.ibuilder.app) · [iDeck](#app-com.kuschqin.madeira.steamui) · [Iridium](#app-software.iridium) · [LemoNX](#app-com.ltchipotle.lemonx) · [Madeira](#app-com.willfaust.madeora) · [ManicEMU](#app-com.aoshuang.manicemu) · [Playport](#app-dev.playport.app) · [Pocket8](#app-com.jevon.pocket8) · [PojavLauncher](#app-net.kdt.pojavlauncher) · [PPSSPP](#app-org.ppsspp.ppsspp) · [Provenance](#app-org.provenance-emu.provenance) · [Provenance Alpha](#app-org.provenance-emu.provenance.alpha) · [PSX3IOS](#app-com.miguel.psx3ios) · [RewindBox](#app-com.neogamelab.neostation) · [Rush Hours](#app-com.rushhours.app) · [S2Arm](#app-io.s2arm.games) · [大富翁4重制版](#app-pro.areu.rich4) · [铲研所](#app-com.jcclab.app)
 
 <a name="app-io.github.johnny901901901.applesauce"></a>
 ### Applesauce
@@ -107,6 +107,16 @@
 
 [回到本分类](#应用)
 
+<a name="app-io.github.emupc.emupc"></a>
+### EmuPC
+
+`io.github.emupc.EmuPC` · [yabdelsa2862-lab/EmuPC](https://github.com/yabdelsa2862-lab/EmuPC)
+
+- 默认 `2.1.5`（构建 `51`） · iOS 17.0+ · 预发布 · [发行记录](https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.1.5)
+- 最近匹配的预发布资产标签 `v2.1.5`
+
+[回到本分类](#应用)
+
 <a name="app-app.fathom.emulator"></a>
 ### Fathom
 
@@ -122,6 +132,15 @@
 `com.E5N97.helix` · [E5N97/helix](https://github.com/E5N97/helix)
 
 - 默认 `3.0.3`（构建 `1166`） · iOS 27.0+ · [发行记录](https://github.com/E5N97/helix/releases/tag/v3.0.3)
+
+[回到本分类](#应用)
+
+<a name="app-dev.ibuilder.app"></a>
+### iBuilderNX
+
+`dev.ibuilder.app` · [Absenti/iBuilder](https://github.com/Absenti/iBuilder)
+
+- 默认 `0.2.8`（构建 `202612301618`） · iOS 17.0+ · [发行记录](https://github.com/Absenti/iBuilder/releases/tag/v0.2.8)
 
 [回到本分类](#应用)
 

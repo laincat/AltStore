@@ -43,6 +43,10 @@ class UpstreamAppsTests(unittest.TestCase):
             ("Yorin", "Yorin.ipa", ["Yorin-Friends.ipa", "app.yorin.ios.ipa", "app.yorin.ios.friends.ipa"]),
             ("Cartouche", "Cartouche-0.26.0-SideStore.ipa",
              ["Cartouche-0.26.0.ipa", "Cartouche-0.26.0-Own-Certificate.ipa"]),
+            ("WrapPin", "WrapPin-Standard-1.0.30-build123-unsigned.ipa",
+             ["WrapPin-Tunnel-1.0.30-build123-unsigned.ipa"]),
+            ("Dylix", "Dylix-1.1.4-build284-opensource-unsigned.ipa",
+             ["Dylix-1.1.4-build284-unsigned.ipa"]),
         ]
         for name, valid, invalid in cases:
             with self.subTest(name=name):

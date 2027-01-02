@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source.games",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "游戏与模拟器",
-  "description": "收录 29 款 iOS 应用，涵盖游戏、游戏机模拟器与游戏启动器。",
+  "description": "收录 31 款 iOS 应用，涵盖游戏、游戏机模拟器与游戏启动器。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -715,6 +715,75 @@
       "installNotesSource": "https://github.com/TwilitRealm/dusklight/releases/tag/v2.0.4"
     },
     {
+      "name": "EmuPC",
+      "bundleIdentifier": "io.github.emupc.EmuPC",
+      "developerName": "yabdelsa2862-lab",
+      "subtitle": "PC 游戏模拟器",
+      "localizedDescription": "基于 Madeira 的独立 Windows 游戏模拟环境，仅用于自己有权使用的游戏。\n\n上游项目：https://github.com/yabdelsa2862-lab/EmuPC\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/yabdelsa2862-lab.png?size=460",
+      "tintColor": "#36D9AD",
+      "category": "games",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2.1.5",
+              "date": "2026-12-31",
+              "publishedAt": "2026-12-31T19:02:06Z",
+              "releasePublishedAt": "2026-12-31T19:02:06Z",
+              "prerelease": true,
+              "buildVersion": "51",
+              "buildNumber": "51",
+              "localizedDescription": "🧪 预发布 2.1.5（2026-12-31）\n\nEmuPC 2.1.5 beta\n\nFixes for games that crashed or drew only part of the picture. We haven't been able to try these fixes in the games themselves, so please tell us in each issue whether yours works now.\nFixes\n- Teardown: solid objects should appear; only the sky, water and cables did before. Controllers still don't work in it (#42).\n- Factorio: the ground shouldn't be black any more (#75).\n- Dying Light: fixes the crash after the logo. Turning on Newer OpenGL also gets it running, as one player found in 2.1.4 (#73).\n- Project Zomboid: fixes a cause of the crash after the terms of service window (#28).\n- Stardew Valley: loading a save should no longer hang (#25).\n- Persona 5 Royal: very large…",
+              "downloadURL": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.1.5/EmuPC-2.1.5.ipa",
+              "size": 189395620,
+              "minOSVersion": "17.0",
+              "releaseTag": "v2.1.5",
+              "source": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.1.5",
+              "assetUploadedAt": "2026-12-31T19:01:56Z",
+              "assetID": "979721893",
+              "assetDigest": "sha256:0921e562a37e4d452fcc464466815d7f80e4ae68bd5111452d0f670b67af5b49"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "2.1.5",
+          "date": "2026-12-31",
+          "publishedAt": "2026-12-31T19:02:06Z",
+          "releasePublishedAt": "2026-12-31T19:02:06Z",
+          "prerelease": true,
+          "buildVersion": "51",
+          "buildNumber": "51",
+          "localizedDescription": "🧪 预发布 2.1.5（2026-12-31）\n\nEmuPC 2.1.5 beta\n\nFixes for games that crashed or drew only part of the picture. We haven't been able to try these fixes in the games themselves, so please tell us in each issue whether yours works now.\nFixes\n- Teardown: solid objects should appear; only the sky, water and cables did before. Controllers still don't work in it (#42).\n- Factorio: the ground shouldn't be black any more (#75).\n- Dying Light: fixes the crash after the logo. Turning on Newer OpenGL also gets it running, as one player found in 2.1.4 (#73).\n- Project Zomboid: fixes a cause of the crash after the terms of service window (#28).\n- Stardew Valley: loading a save should no longer hang (#25).\n- Persona 5 Royal: very large…",
+          "downloadURL": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.1.5/EmuPC-2.1.5.ipa",
+          "size": 189395620,
+          "minOSVersion": "17.0",
+          "releaseTag": "v2.1.5",
+          "source": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.1.5",
+          "assetUploadedAt": "2026-12-31T19:01:56Z",
+          "assetID": "979721893",
+          "assetDigest": "sha256:0921e562a37e4d452fcc464466815d7f80e4ae68bd5111452d0f670b67af5b49"
+        }
+      ],
+      "version": "2.1.5",
+      "versionDate": "2026-12-31",
+      "versionDescription": "🧪 预发布 2.1.5（2026-12-31）\n\nEmuPC 2.1.5 beta\n\nFixes for games that crashed or drew only part of the picture. We haven't been able to try these fixes in the games themselves, so please tell us in each issue whether yours works now.\nFixes\n- Teardown: solid objects should appear; only the sky, water and cables did before. Controllers still don't work in it (#42).\n- Factorio: the ground shouldn't be black any more (#75).\n- Dying Light: fixes the crash after the logo. Turning on Newer OpenGL also gets it running, as one player found in 2.1.4 (#73).\n- Project Zomboid: fixes a cause of the crash after the terms of service window (#28).\n- Stardew Valley: loading a save should no longer hang (#25).\n- Persona 5 Royal: very large…",
+      "downloadURL": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.1.5/EmuPC-2.1.5.ipa",
+      "size": 189395620,
+      "minOSVersion": "17.0",
+      "sourceGroup": "games",
+      "beta": true,
+      "installNotes": "当前为上游 beta；包内最低 iOS17，游戏实测范围、JIT、内存与兼容设备见上游。不保证游戏运行；保护游戏服务账号，使用合法游戏。",
+      "installNotesSource": "https://github.com/yabdelsa2862-lab/EmuPC/releases/tag/v2.1.5"
+    },
+    {
       "name": "Fathom",
       "bundleIdentifier": "app.fathom.emulator",
       "developerName": "Leviidev",
@@ -891,6 +960,74 @@
       ],
       "installNotes": "正式包最低要求 iOS / iPadOS 27.0，需保留 App Extensions（Use Main Profile）才能使用完整功能。内置 JIT 需要开发者模式以及 WireGuard 或 LocalDevVPN；权限声明来自作者官方 SideStore 源。上游另有 ios26-experimental 测试包，虽包内最低系统为 26.0，但作者明确要求测试者手动安装且官方源不收录，本源遵循正式版优先规则排除该预发布包。",
       "installNotesSource": "https://raw.githubusercontent.com/E5N97/helix/main/source.json"
+    },
+    {
+      "name": "iBuilderNX",
+      "bundleIdentifier": "dev.ibuilder.app",
+      "developerName": "Absenti",
+      "subtitle": "自有 Switch 游戏构建器",
+      "localizedDescription": "在 iPhone/iPad 上将自己有权使用的游戏转为原生 ARM64/Metal 应用。\n\n上游项目：https://github.com/Absenti/iBuilder\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/Absenti.png?size=460",
+      "tintColor": "#36D9AD",
+      "category": "games",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.2.8",
+              "date": "2026-12-30",
+              "publishedAt": "2026-12-30T17:51:55Z",
+              "releasePublishedAt": "2026-12-30T17:51:55Z",
+              "prerelease": false,
+              "buildVersion": "202612301618",
+              "buildNumber": "202612301618",
+              "localizedDescription": "> [!WARNING]\n> No game, firmware or key is included or downloaded. Use iBuilder only with games you own and the prod.keys dumped from your own console. Not affiliated with Nintendo or Apple.\n\nRebuild every game once. The engine and its shaders changed. Your saves are kept. Install over the current app, without deleting it: deleting it would also erase your games and saves.\n\nNew\n- Far shorter freezes in play: heavy shaders are no longer compiled in the middle of a game. In Mario Kart World on an iPhone 15 Pro, the worst freeze went from 10.4 s to 1.8 s.\n- \"Pipeline preparation\" setting (Settings, Build): None, Base (default, quick start) or All (long the first time, smoother after). It can al…",
+              "downloadURL": "https://github.com/Absenti/iBuilder/releases/download/v0.2.8/iBuilder-0.2.8.ipa",
+              "size": 114520261,
+              "minOSVersion": "17.0",
+              "releaseTag": "v0.2.8",
+              "source": "https://github.com/Absenti/iBuilder/releases/tag/v0.2.8",
+              "assetUploadedAt": "2026-12-30T17:51:43Z",
+              "assetID": "973175520",
+              "assetDigest": "sha256:c37106164e9d9643f01c7f36778489ce313d232cd32fad5f23011da4cebb5f42"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.2.8",
+          "date": "2026-12-30",
+          "publishedAt": "2026-12-30T17:51:55Z",
+          "releasePublishedAt": "2026-12-30T17:51:55Z",
+          "prerelease": false,
+          "buildVersion": "202612301618",
+          "buildNumber": "202612301618",
+          "localizedDescription": "> [!WARNING]\n> No game, firmware or key is included or downloaded. Use iBuilder only with games you own and the prod.keys dumped from your own console. Not affiliated with Nintendo or Apple.\n\nRebuild every game once. The engine and its shaders changed. Your saves are kept. Install over the current app, without deleting it: deleting it would also erase your games and saves.\n\nNew\n- Far shorter freezes in play: heavy shaders are no longer compiled in the middle of a game. In Mario Kart World on an iPhone 15 Pro, the worst freeze went from 10.4 s to 1.8 s.\n- \"Pipeline preparation\" setting (Settings, Build): None, Base (default, quick start) or All (long the first time, smoother after). It can al…",
+          "downloadURL": "https://github.com/Absenti/iBuilder/releases/download/v0.2.8/iBuilder-0.2.8.ipa",
+          "size": 114520261,
+          "minOSVersion": "17.0",
+          "releaseTag": "v0.2.8",
+          "source": "https://github.com/Absenti/iBuilder/releases/tag/v0.2.8",
+          "assetUploadedAt": "2026-12-30T17:51:43Z",
+          "assetID": "973175520",
+          "assetDigest": "sha256:c37106164e9d9643f01c7f36778489ce313d232cd32fad5f23011da4cebb5f42"
+        }
+      ],
+      "version": "0.2.8",
+      "versionDate": "2026-12-30",
+      "versionDescription": "> [!WARNING]\n> No game, firmware or key is included or downloaded. Use iBuilder only with games you own and the prod.keys dumped from your own console. Not affiliated with Nintendo or Apple.\n\nRebuild every game once. The engine and its shaders changed. Your saves are kept. Install over the current app, without deleting it: deleting it would also erase your games and saves.\n\nNew\n- Far shorter freezes in play: heavy shaders are no longer compiled in the middle of a game. In Mario Kart World on an iPhone 15 Pro, the worst freeze went from 10.4 s to 1.8 s.\n- \"Pipeline preparation\" setting (Settings, Build): None, Base (default, quick start) or All (long the first time, smoother after). It can al…",
+      "downloadURL": "https://github.com/Absenti/iBuilder/releases/download/v0.2.8/iBuilder-0.2.8.ipa",
+      "size": 114520261,
+      "minOSVersion": "17.0",
+      "sourceGroup": "games",
+      "installNotes": "包内最低 iOS17，但上游实际游戏运行要求 iOS26+、A14 或更新及适配内存签名权限；不含游戏、固件或密钥。自行核对权利。",
+      "installNotesSource": "https://github.com/Absenti/iBuilder/releases/tag/v0.2.8"
     },
     {
       "name": "iDeck",
@@ -2224,7 +2361,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-games",
-      "caption": "游戏与模拟器源收录 29 款 iOS 应用。",
+      "caption": "游戏与模拟器源收录 31 款 iOS 应用。",
       "date": "2027-01-02",
       "tintColor": "#7C5CFF",
       "notify": false
