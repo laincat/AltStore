@@ -45353,6 +45353,16 @@
       ]
     },
     {
+      "tag": "android-mobile-v0.8.7",
+      "name": "Marco Movie Android 手机 / 平板 0.8.7",
+      "pre": false,
+      "draft": false,
+      "date": "2027-01-02",
+      "published_at": "2027-01-02T10:20:49Z",
+      "body": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2027-01-02T09:48:30Z -->\n\n# Marco Movie Android 手机 / 平板 0.8.7\n\n2026 年 12 月 30 日发布，版本代码 `150`。适用于 Android 6.0 及以上手机、折叠屏和平板，支持 `armeabi-v7a` 和 `arm64-v8a`。沿用正式签名，可直接覆盖安装，保留账号、配置、收藏和观看记录。\n\n## 继续观看海报错配修复、全屏弹幕搜索键盘适配与画中画稳定性修复\n\n- **修复删除最近播放记录后主页「继续观看」海报与剧名不匹配的问题**：在观看历史跨端合并、复用数字 `vod_id` 写入、跨源进度匹配及 WebDAV 云同步回填路径统一加入作品一致性校验（`areEntriesSameWork`，支持同一 `tmdbKey` / 剧名连载后缀变更且阻断跨作品串联），收紧豆瓣 / TMDB / Bangumi 缺省海报兜底匹配规则防止无关封面污染；同步修复删除最近播放后主页历史条与历史画廊视图重绘前的图片解绑（含清空 `tag`）、转场返回定位 Home 槽位原地刷新，以及灵动胶囊在清空历史或切换至空海报剧集时的旧封面残留。\n- **修复全屏横屏播放时手动匹配弹幕被软键盘挤占高度的问题**：优化 `MobileBottomSheet` 在全屏播放与软键盘弹出场景下的紧凑布局策略（收起冗余底部外边距、隐藏全屏状态栏同时保持 Android 6–10 的 `adjustResize` 兼容、紧凑视口下隐藏拖拽条并收紧头部间距、修正 `MaxHeightScrollView` 最小高度下限避免溢出裁切头部），并为手动弹幕匹配输入行补充横屏精简间距与键盘「搜索」键直达提交并自动收起软键盘。\n- **修复返回桌面未进入系统画中画及双击应用内悬浮小窗闪退的问题**：放宽 `onUserLeaveHint` 自动画中画兜底策略至 Android 12–17（API 31+）并校验/降级重试 `sourceRectHint`，解决部分机型与系统手势返回桌面未触发系统画中画的问题；同步修复双击应用内悬浮小窗在第二次按下触发 `onDoubleTap` 关闭销毁浮窗后继续调用 `cardView.animate().cancel()` 导致的空指针闪退，并补齐贴边/入场动画结束后的 `syncAutoPip` 状态同步。\n",
+      "ipas": []
+    },
+    {
       "tag": "android-mobile-v0.8.6",
       "name": "Marco Movie Android 手机 / 平板 0.8.6",
       "pre": false,
@@ -64493,12 +64503,12 @@
       "ipas": [
         {
           "name": "TwinDesk.ipa",
-          "size": 10342374,
+          "size": 10359761,
           "url": "https://github.com/InukaAsith/TwinDesk/releases/download/v4.0.0/TwinDesk.ipa",
-          "id": 987686648,
-          "created_at": "2027-01-02T04:47:06Z",
-          "updated_at": "2027-01-02T04:47:07Z",
-          "digest": "sha256:be7106e24d4519b719a72c6e9403b13a7060bf4b0e41b33daac75cc985473ddf",
+          "id": 989032905,
+          "created_at": "2027-01-02T10:30:24Z",
+          "updated_at": "2027-01-02T10:30:25Z",
+          "digest": "sha256:c43f994555ebcba67a0872159db42b5840eb3500bc456b3000a1635aa25dbe70",
           "state": "uploaded"
         }
       ]
