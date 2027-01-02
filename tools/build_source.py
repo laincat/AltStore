@@ -852,7 +852,7 @@ class InvalidIPA(ValueError):
     """A completed probe conclusively disproved the expected package."""
 
 
-def probe_ipa_metadata(total, ranged):
+def probe_ipa_metadata(total, ranged, *, require_ios_platform=False):
     tail_len = min(200000, total)
     tail = ranged(total - tail_len, total - 1)
     i = tail.rfind(b"PK\x05\x06")
@@ -906,6 +906,12 @@ def probe_ipa_metadata(total, ranged):
             platform = pl.get("DTPlatformName")
             if (platforms and "iPhoneOS" not in platforms) or (platform and platform != "iphoneos"):
                 raise InvalidIPA("IPA targets a platform other than iOS")
+            if require_ios_platform:
+                if not ((isinstance(platforms, list) and "iPhoneOS" in platforms) or platform == "iphoneos"):
+                    raise InvalidIPA("No affirmative iPhone/iPad platform in Info.plist")
+                family = pl.get("UIDeviceFamily")
+                if family is not None and (not isinstance(family, list) or not any(n in (1, 2) for n in family)):
+                    raise InvalidIPA("IPA does not declare iPhone/iPad device family")
             info = {
                 "bundleIdentifier": pl.get("CFBundleIdentifier"),
                 "version": pl.get("CFBundleShortVersionString"),

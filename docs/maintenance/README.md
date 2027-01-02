@@ -6,3 +6,4 @@
 - [应用收录与失败处理](intake.md)
 - [本地构建、验证和依赖](development.md)
 - [上游数据、IPA 校验和缓存](verification.md)
+- [IPA 候选发现雷达与审核报告](radar.md)

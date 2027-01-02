@@ -1,0 +1,58 @@
+name: IPA 候选发现雷达
+
+on:
+  schedule:
+    - cron: '37 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - tools/ipa_radar.py
+      - tests/test_ipa_radar.py
+      - .github/workflows/ipa-radar.yml
+
+# No write permission: discovery is deliberately separate from the install feeds and issue workflow.
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ipa-radar
+  cancel-in-progress: false
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # main
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d # main
+        with:
+          python-version: '3.15'
+      - name: 离线回归
+        run: python -m unittest discover -s tests -p 'test_ipa_radar.py' -v
+      - name: 读取上次雷达历史（仅 JSON，不执行）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/prior-radar"
+          key=$(gh run list --workflow ipa-radar.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty') || key=""
+          if [[ "$key" =~ ^[0-9]+$ ]]; then
+            gh run download "$key" --name ipa-radar --dir "$RUNNER_TEMP/prior-radar" || echo '上一轮报告不可用，本轮冷启动。'
+          fi
+      - name: 搜索并审核候选 IPA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rc=0
+          python tools/ipa_radar.py --previous "$RUNNER_TEMP/prior-radar/radar.json" --out "$RUNNER_TEMP/ipa-radar" || rc=$?
+          if test -f "$RUNNER_TEMP/ipa-radar/radar.md"; then cat "$RUNNER_TEMP/ipa-radar/radar.md" >> "$GITHUB_STEP_SUMMARY"; fi
+          exit "$rc"
+      - name: 保存独立候选报告
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # main
+        with:
+          name: ipa-radar
+          path: ${{ runner.temp }}/ipa-radar/
+          if-no-files-found: warn
+          retention-days: 30

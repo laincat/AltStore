@@ -28,6 +28,10 @@ SideStore、AltStore Classic 和 LiveContainer 共用的 iOS 侧载源，由 [@l
 - [更新记录](docs/history/README.md)
 - [自动更新与本地维护](docs/maintenance/README.md)
 
+## IPA 发现雷达
+
+[查看候选雷达与审核报告](https://github.com/laincat/AltStore/actions/workflows/ipa-radar.yml) · [发现与核验说明](docs/maintenance/radar.md)。候选独立于正式订阅，未经收录门禁不自动发布。
+
 ## 想收录应用？
 
 [提交收录请求](https://github.com/laincat/AltStore/issues/new?template=app-request.yml)，填写名称、上游仓库、Bundle ID、分类和简介。维护者加上 `收录请求` 标签后，流水线会核验 IPA 再收录。[收录流程](docs/maintenance/intake.md)
