@@ -5800,6 +5800,27 @@
   ],
   "open-ani/animeko": [
     {
+      "tag": "v6.5.2",
+      "name": "6.5.2",
+      "pre": false,
+      "draft": false,
+      "date": "2027-01-02",
+      "published_at": "2027-01-02T01:19:24Z",
+      "body": "- 修复宽屏下从搜索结果打开番剧时可能闪退的问题 (#3792 by @Claniel)\n- 修复播放时后台查询数据源失败可能导致闪退的问题，动漫花园搜索到末页后不再继续请求下一页 (#3827 by @Mystery406)\n- 修复 iOS 打开选择数据源、弹幕列表、投屏、弹幕设置和「查看全部」等弹窗时可能闪退的问题\n- 修复播放页在后台刷新条目信息后重新查询数据源并重新加载视频的问题，暂停中的视频不会再自行开始播放\n\n----\n\n**Full Changelog**: https://github.com/open-ani/animeko/compare/v6.5.1...v6.5.2\n\n[//]: # (ANI-SERVER-MAGIC-SEPARATOR)\n\n[//]: # (注意: api server 依赖这个特殊分隔符)\n\n[//]: # (对于所有可用的变量列表, 参考 CI release.yml 的 step release-notes)\n\n[github-win-x64]: https://github.com/open-ani/ani/releases/download/v6.5.2/ani-6.5.2-windows-x86_64.zip\n\n[github-win-aarch64]: https://github.com/open-ani/ani/releases/download/v6.5.2/ani-6.5.2-windows-aarch64.zip\n\n[github-mac-aarch64]: https://github.com/open-ani/ani/releases/download/v6.5.2/ani-6.5.2-macos-aarch64.dmg\n\n[github-android]: https://github.com/open-ani/ani/releases/download/v6.5.2/ani-6.5.2-universal.apk\n\n[github-android-arm64-v8a]: https://github.com/open-ani/ani/releases/download/v6.5.2/ani-6.5.2-arm64-v8a.apk\n\n[github-android-armeabi-v7a]: https://github.com/open-ani/ani/releases/download/v6.5.2/ani-6.5.2-armeabi-v7a.apk\n\n[github-android-x86_64]: https://github.com/open-ani/ani/releases/download/v6.5.2/ani-6.5.2-x86_64.apk\n\n[cf-win-x64]: https://d.myani.org/v6.5.2/ani-6.5.2-windows-x86_64.zip\n\n[cf-win-aarch64]: https://d.myani.org/v6.5.2/ani-6.5.2-windows-aarch64.zip\n\n[cf-linux-x64]: https://d.myani.org/v6.5.2/ani-6.5.2-linux-x86_64.appimage\n\n[cf-mac-aarch64]: https://d.myani.org/v6.5.2/ani-6.5.2-macos-aarch64.dmg\n\n[cf-ios]: https://d.myani.org/v6.5.2/ani-6.5.2.ipa\n\n[cf-android]: https://d.myani.org/v6.5.2/ani-6.5.2-universal.apk\n\n[cf-android-arm64-v8a]: https://d.myani.org/v6.5.2/ani-6.5.2-arm64-v8a.apk\n\n[cf-android-armeabi-v7a]: https://d.myani.org/v6.5.2/ani-6.5.2-armeabi-v7a.apk\n\n[cf-android-x86_64]: https://d.myani.org/v6.5.2/ani-6.5.2-x86_64.apk\n\n[ghproxy-win-x64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv6.5.2%2Fani-6.5.2-windows-x86_64.zip\n\n[ghproxy-win-aarch64]: h",
+      "ipas": [
+        {
+          "name": "ani-6.5.2.ipa",
+          "size": 49912613,
+          "url": "https://github.com/open-ani/animeko/releases/download/v6.5.2/ani-6.5.2.ipa",
+          "id": 985857297,
+          "created_at": "2027-01-01T20:57:05Z",
+          "updated_at": "2027-01-01T20:57:10Z",
+          "digest": "sha256:31a73204e3bacd0cda490cac9a7e14d8c8d0dcf9e1bddfa910fde1a940d3f6f3",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "v6.6.0-beta01",
       "name": "6.6.0-beta01",
       "pre": true,
@@ -6404,27 +6425,6 @@
           "created_at": "2026-05-28T19:00:44Z",
           "updated_at": "2026-05-28T19:00:48Z",
           "digest": "sha256:02de47403bcf80d168b91242a5f56b9a10b44264938a3ab132d9d7a14acd6b5f",
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "v5.5.2",
-      "name": "5.5.2",
-      "pre": false,
-      "draft": false,
-      "date": "2026-05-26",
-      "published_at": "2026-05-26T09:33:48Z",
-      "body": "- 修复桌面端 JCEF 进程占用资源过高问题\r\n- 支持 Desktop 刷新验证码页面\r\n\r\n---\r\n\r\n\r\n\r\n**Full Changelog**: https://github.com/open-ani/animeko/compare/v5.5.1...v5.5.2\r\n\r\n[//]: # (ANI-SERVER-MAGIC-SEPARATOR)\r\n\r\n[//]: # (注意: api server 依赖这个特殊分隔符)\r\n\r\n[//]: # (对于所有可用的变量列表, 参考 CI release.yml 的 step release-notes)\r\n\r\n[github-win-x64]: https://github.com/open-ani/ani/releases/download/v5.5.2/ani-5.5.2-windows-x86_64.zip\r\n\r\n[github-mac-x64]: https://github.com/open-ani/ani/releases/download/v5.5.2/ani-5.5.2-macos-x86_64.dmg\r\n\r\n[github-mac-aarch64]: https://github.com/open-ani/ani/releases/download/v5.5.2/ani-5.5.2-macos-aarch64.dmg\r\n\r\n[github-android]: https://github.com/open-ani/ani/releases/download/v5.5.2/ani-5.5.2-universal.apk\r\n\r\n[github-android-arm64-v8a]: https://github.com/open-ani/ani/releases/download/v5.5.2/ani-5.5.2-arm64-v8a.apk\r\n\r\n[github-android-armeabi-v7a]: https://github.com/open-ani/ani/releases/download/v5.5.2/ani-5.5.2-armeabi-v7a.apk\r\n\r\n[github-android-x86_64]: https://github.com/open-ani/ani/releases/download/v5.5.2/ani-5.5.2-x86_64.apk\r\n\r\n[cf-win-x64]: https://d.myani.org/v5.5.2/ani-5.5.2-windows-x86_64.zip\r\n\r\n[cf-linux-x64]: https://d.myani.org/v5.5.2/ani-5.5.2-linux-x86_64.appimage\r\n\r\n[cf-mac-x64]: https://d.myani.org/v5.5.2/ani-5.5.2-macos-x86_64.zip\r\n\r\n[cf-mac-aarch64]: https://d.myani.org/v5.5.2/ani-5.5.2-macos-aarch64.dmg\r\n\r\n[cf-ios]: https://d.myani.org/v5.5.2/ani-5.5.2.ipa\r\n\r\n[cf-android]: https://d.myani.org/v5.5.2/ani-5.5.2-universal.apk\r\n\r\n[cf-android-arm64-v8a]: https://d.myani.org/v5.5.2/ani-5.5.2-arm64-v8a.apk\r\n\r\n[cf-android-armeabi-v7a]: https://d.myani.org/v5.5.2/ani-5.5.2-armeabi-v7a.apk\r\n\r\n[cf-android-x86_64]: https://d.myani.org/v5.5.2/ani-5.5.2-x86_64.apk\r\n\r\n[ghproxy-win-x64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv5.5.2%2Fani-5.5.2-windows-x86_64.zip\r\n\r\n[ghproxy-mac-x64]: https://ghfast.top/?q=https%3A%2F%2Fgithub.com%2Fopen-ani%2Fani%2Freleases%2Fdownload%2Fv5.5.2%2Fani-5.5.2-macos-x86_64.zip\r\n\r\n[ghproxy-l",
-      "ipas": [
-        {
-          "name": "ani-5.5.2.ipa",
-          "size": 29924579,
-          "url": "https://github.com/open-ani/animeko/releases/download/v5.5.2/ani-5.5.2.ipa",
-          "id": 430041929,
-          "created_at": "2026-05-26T08:21:28Z",
-          "updated_at": "2026-05-26T08:21:31Z",
-          "digest": "sha256:c39ea796fa46e681972f6157ead1eb619fe2f1f3f0f4eecbce80d8ce9f31b87c",
           "state": "uploaded"
         }
       ]
