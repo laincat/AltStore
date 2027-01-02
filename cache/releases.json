@@ -30628,6 +30628,27 @@
   ],
   "bggRGjQaUbCoE/PiliPlus": [
     {
+      "tag": "2.2.2",
+      "name": "2.2.2",
+      "pre": false,
+      "draft": false,
+      "date": "2027-01-02",
+      "published_at": "2027-01-02T09:30:38Z",
+      "body": "支持离线听音频\r\n支持只缓存视频音频\r\n支持自动刷新账号 Token\r\n支持拖拽动态页面调整布局\r\n合集列表支持缓存所有分 P\r\n媒体通知添加切换上/下一个按钮\r\n缓存画质持久化 #3925 by @vvv667\r\n支持极验v4登录验证 #3766 by @a2722\r\n桌面端隐藏标题栏时支持拖拽窗口 #3367\r\n直播支持长按点赞点亮灯牌 #3776 co-by @Rim-World\r\n支持复制直播弹幕/SC 文本 #3729 by @SummerRay160\r\n增加 AppStream metainfo 文件 #3834 by @guoyunhe\r\n番剧复制链接时可选是否带播放进度 #3862 by @mmy-001\r\n支持仅分 P 自动连播 #3929 by @QuantumStudioOfficial\r\nLinux 迁移至 webkit_webview #3939 by @Tobiichi-Origuchi\r\n本地黑名单UID框支持换行符分隔导入多条UID #3839 by @AoiAihana\r\n搜索放开结束时间可选范围，自动重置未改动起始时间 #3860 by @Alann454\r\n其他\r\n\r\n修复 #3611 #3836 #3847\r\n修复视频 CDN 链接\r\n修复重载评论时回顶 #3867\r\n修复 bug #3879 by @qianyouwu\r\n修复`粗体`跟随自定义字体粗细 #3805\r\n修复 cdn 匹配 #3914 by @huocai250\r\n修复 HTTP/2 #3712 by @wulian-blink\r\n修复清除媒体通知 #3918 by @huocai250\r\n修复主页侧栏 #3608 by @milk2715093695\r\n修复 iOS 27 滑动卡顿 #3886 by @yddxyi\r\n修复 DLNA, test #3822 by @qwe795138426\r\n修复下载文件写入方式 #3827 by @huocai250\r\nLinux 去掉最小窗口限制 #3579 by @AoiAihana\r\n修复 iOS 登录验证码自动填充 #3865 by @a2722\r\n修复校验直播弹幕数据 #3773 by @xiaquwan1001\r\n修复 try-catch 请求 #3888 by @MiohalationM\r\n修复动态加载检查 offset #3828 by @huocai250\r\n修复 macOS 窗口问题 #3672 by @milk2715093695\r\n修复视频合集再次打开Up主侧边栏 其状态未更新 #3675\r\n修复收到的赞页面加载问题 #3924 by @xuqianhui1001\r\n修复登录输入时错误隐藏输入法 #3869 by @xiaquwan1001\r\n修复无法播放 Akamai 地址视频 #3733 by @xuqianhui1001\r\n修复图片大图链接，支持关闭查看大图时显示加载进度条 #3868\r\n修复 Linux 在 Flutter 3.50 播放闪退 #3801 by @prolet1966\r\n修复 WBI key #3826 by @huocai250 #3889 by @MiohalationM\r\n修复空检查 #3875 by @MiohalationM #3891 by @xiaquwan1001\r\n修复 macOS 桌面端鼠标左键双击全屏后误触发长按倍速且锁定 #3824\r\n修复异步删除返回后误删其他历史记录的问题 #3927 by @xiaquwan1001\r\n修复首页推荐首次加载失败后一直显示骨架屏的问题 #3923 by @xiaquwan1001\r\n修复返回上一个视频后，晚到的播放地址不再替换当前视频 #3830 by @ShionjiArt",
+      "ipas": [
+        {
+          "name": "PiliPlus_ios_2.2.2+5791.ipa",
+          "size": 25446239,
+          "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2/PiliPlus_ios_2.2.2%2B5791.ipa",
+          "id": 988785572,
+          "created_at": "2027-01-02T09:31:37Z",
+          "updated_at": "2027-01-02T09:31:51Z",
+          "digest": "sha256:8c91730518c668f684724ca6d250a97e2d14001d2eebf2b69e25be4e9d25d7a7",
+          "state": "uploaded"
+        }
+      ]
+    },
+    {
       "tag": "2.2.2-pre3",
       "name": "2.2.2-pre3",
       "pre": false,
@@ -32701,27 +32722,6 @@
           "id": 243724344,
           "created_at": "2025-04-05T04:08:55Z",
           "updated_at": "2025-04-05T04:09:17Z",
-          "digest": null,
-          "state": "uploaded"
-        }
-      ]
-    },
-    {
-      "tag": "1.1.3.28",
-      "name": "1.1.3.28",
-      "pre": false,
-      "draft": false,
-      "date": "2025-04-03",
-      "published_at": "2025-04-03T10:30:01Z",
-      "body": "修复查看评论\r\n\r\n## 1.1.3.27\r\n修复 #576\r\n优化记笔记\r\n优化图片预览/保存\r\n支持取消/置顶评论 #589\r\n支持手动检查动态可见状态\r\n优化 #591 by @My-Responsitories\r\n用户主页支持定位至上次观看视频 #453\r\n优化 #369 #563 #569 #571 #581 #584 #585 #586 #587\r\n增加静音自动开启字幕选项 #564 by @My-Responsitories\r\n其他",
-      "ipas": [
-        {
-          "name": "ios-release-no-sign.ipa",
-          "size": 22383293,
-          "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/1.1.3.28/ios-release-no-sign.ipa",
-          "id": 243174321,
-          "created_at": "2025-04-03T10:28:48Z",
-          "updated_at": "2025-04-03T10:28:55Z",
           "digest": null,
           "state": "uploaded"
         }
