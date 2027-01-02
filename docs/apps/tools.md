@@ -104,7 +104,7 @@
 
 `novadev.iram-plus` · [NexSideloading/iRAM-Plus](https://github.com/NexSideloading/iRAM-Plus)
 
-- 默认 `1.0.0`（构建 `5`） · iOS 16.0+ · [发行记录](https://github.com/NexSideloading/iRAM-Plus/releases/tag/v1.3.3)
+- 默认 `1.3.2`（构建 `8`） · iOS 16.0+ · [发行记录](https://github.com/NexSideloading/iRAM-Plus/releases/tag/v1.3.2)
 
 [回到本分类](#应用)
 
