@@ -3,9 +3,78 @@
   "identifier": "com.acgtoolbox.source.games",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "游戏与模拟器",
-  "description": "收录 24 款 iOS 应用，涵盖游戏、游戏机模拟器与游戏启动器。",
+  "description": "收录 26 款 iOS 应用，涵盖游戏、游戏机模拟器与游戏启动器。",
   "tintColor": "#7C5CFF",
   "apps": [
+    {
+      "name": "Applesauce",
+      "bundleIdentifier": "io.github.johnny901901901.applesauce",
+      "developerName": "0xjohnnydev",
+      "subtitle": "32 位 iPhone 游戏模拟器",
+      "localizedDescription": "touchHLE/HyperHLE 的独立 iOS 移植，运行支持的旧款 32 位 iPhone 游戏。\n\n上游项目：https://github.com/0xjohnnydev/Applesauce\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/0xjohnnydev.png?size=460",
+      "tintColor": "#B655CE",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.4.2",
+              "date": "2026-08-17",
+              "publishedAt": "2026-08-17T15:53:48Z",
+              "releasePublishedAt": "2026-08-17T15:53:48Z",
+              "prerelease": true,
+              "buildVersion": "1",
+              "buildNumber": "1",
+              "localizedDescription": "🧪 预发布 ios-v0.4.2-touch-fix（2026-08-17）\n\nFollow-up to the landscape-orientation fix (ios-v0.4.2-orientation-fix): that build fixed which direction a landscape-only game launches in, but touch could still land in the wrong place, since the host was still telling SDL/UIKit that either landscape direction was fine even for a game that only supports one. That leaves the OS free to auto-rotate the actual presented surface to whichever way the phone is physically held; the picture still looks right (touchHLE rotates the framebuffer itself), but the OS then delivers raw touch coordinates in that other orientation, so taps land in the wrong spot with nothing unusual in the log.\n\nThe host now locks the SDL orientation hint to the exact sing…",
+              "downloadURL": "https://github.com/0xjohnnydev/Applesauce/releases/download/ios-v0.4.2-touch-fix/Applesauce-iOS-0.4.2-touch-fix-unsigned.ipa",
+              "size": 41668603,
+              "minOSVersion": "15.0",
+              "releaseTag": "ios-v0.4.2-touch-fix",
+              "source": "https://github.com/0xjohnnydev/Applesauce/releases/tag/ios-v0.4.2-touch-fix",
+              "assetUploadedAt": "2026-08-17T15:53:46Z",
+              "assetID": "518232966",
+              "assetDigest": "sha256:ad7f7595b3e5e81ec5a28e4f977e6d535e6c9a0eb14f59b9449952625b275e22"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.4.2",
+          "date": "2026-08-17",
+          "publishedAt": "2026-08-17T15:53:48Z",
+          "releasePublishedAt": "2026-08-17T15:53:48Z",
+          "prerelease": true,
+          "buildVersion": "1",
+          "buildNumber": "1",
+          "localizedDescription": "🧪 预发布 ios-v0.4.2-touch-fix（2026-08-17）\n\nFollow-up to the landscape-orientation fix (ios-v0.4.2-orientation-fix): that build fixed which direction a landscape-only game launches in, but touch could still land in the wrong place, since the host was still telling SDL/UIKit that either landscape direction was fine even for a game that only supports one. That leaves the OS free to auto-rotate the actual presented surface to whichever way the phone is physically held; the picture still looks right (touchHLE rotates the framebuffer itself), but the OS then delivers raw touch coordinates in that other orientation, so taps land in the wrong spot with nothing unusual in the log.\n\nThe host now locks the SDL orientation hint to the exact sing…",
+          "downloadURL": "https://github.com/0xjohnnydev/Applesauce/releases/download/ios-v0.4.2-touch-fix/Applesauce-iOS-0.4.2-touch-fix-unsigned.ipa",
+          "size": 41668603,
+          "minOSVersion": "15.0",
+          "releaseTag": "ios-v0.4.2-touch-fix",
+          "source": "https://github.com/0xjohnnydev/Applesauce/releases/tag/ios-v0.4.2-touch-fix",
+          "assetUploadedAt": "2026-08-17T15:53:46Z",
+          "assetID": "518232966",
+          "assetDigest": "sha256:ad7f7595b3e5e81ec5a28e4f977e6d535e6c9a0eb14f59b9449952625b275e22"
+        }
+      ],
+      "version": "0.4.2",
+      "versionDate": "2026-08-17",
+      "versionDescription": "🧪 预发布 ios-v0.4.2-touch-fix（2026-08-17）\n\nFollow-up to the landscape-orientation fix (ios-v0.4.2-orientation-fix): that build fixed which direction a landscape-only game launches in, but touch could still land in the wrong place, since the host was still telling SDL/UIKit that either landscape direction was fine even for a game that only supports one. That leaves the OS free to auto-rotate the actual presented surface to whichever way the phone is physically held; the picture still looks right (touchHLE rotates the framebuffer itself), but the OS then delivers raw touch coordinates in that other orientation, so taps land in the wrong spot with nothing unusual in the log.\n\nThe host now locks the SDL orientation hint to the exact sing…",
+      "downloadURL": "https://github.com/0xjohnnydev/Applesauce/releases/download/ios-v0.4.2-touch-fix/Applesauce-iOS-0.4.2-touch-fix-unsigned.ipa",
+      "size": 41668603,
+      "minOSVersion": "15.0",
+      "sourceGroup": "games",
+      "beta": true,
+      "installNotes": "收录普通未签名版，不包含 TrollStore 或永久 JIT 版。包内最低 iOS 15，正常运行需 JIT，iOS 17.4+ 可用上游文档中的侧载路线；较老系统限制见上游。游戏需自备有权使用的副本。",
+      "installNotesSource": "https://github.com/0xjohnnydev/Applesauce/releases/tag/ios-v0.4.2-touch-fix"
+    },
     {
       "name": "ARMSX1",
       "bundleIdentifier": "com.armsx.armsx1",
@@ -507,6 +576,74 @@
       ],
       "installNotes": "xemu 前端，TCG 带 version-aware JIT；iOS 26+ 走 StikDebug 的 Universal.js JIT 交接。上游说明不含 Xbox 系统文件与游戏镜像，兼容性与性能依设备/iOS 版本而异。",
       "installNotesSource": "https://github.com/MaftyManicEMU/DukeX"
+    },
+    {
+      "name": "Dusklight",
+      "bundleIdentifier": "dev.twilitrealm.dusk",
+      "developerName": "TwilitRealm",
+      "subtitle": "经典冒险游戏移植",
+      "localizedDescription": "跨平台经典冒险游戏引擎移植。\n\n上游项目：https://github.com/TwilitRealm/dusklight\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/TwilitRealm.png?size=460",
+      "tintColor": "#CFA94A",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2.0.4",
+              "date": "2026-12-18",
+              "publishedAt": "2026-12-18T00:11:13Z",
+              "releasePublishedAt": "2026-12-18T00:11:13Z",
+              "prerelease": false,
+              "buildVersion": "2.0.4.0",
+              "buildNumber": "2.0.4.0",
+              "localizedDescription": "Player-facing:\r\n\r\n* Added: Infinite Epona stamina cheat. (PR)\r\n* Added: Setting to disable hit stun freeze frames (PR)\r\n* Added: Setting to disable culling objects by distance (Commit)\r\n* Fixed: Crash when entering Malo Mart after completing the side-quest (PR)\r\n* Fixed: Crash for people in certain time zones. (PR, Aurora PR)\r\n\r\nDevelopers/mod API:\r\n\r\n* Fixed: audio_res music sample wave replacements not working. (PR)\r\n* Changed: We now compile against C++23. (PR)\r\n* Fixed: Compile warning from lacking delete overload for placement new (PR)\r\n* Fixed: Random spelling fix (PR)\r\n* Fixed: Fix Apple builds due to SDK version issues (PR)\r\n* Fixed: Skip LOAD_COPYDATE as it produced a warning on som…",
+              "downloadURL": "https://github.com/TwilitRealm/dusklight/releases/download/v2.0.4/Dusklight-v2.0.4-ios-arm64.ipa",
+              "size": 37094188,
+              "minOSVersion": "14.0",
+              "releaseTag": "v2.0.4",
+              "source": "https://github.com/TwilitRealm/dusklight/releases/tag/v2.0.4",
+              "assetUploadedAt": "2026-12-18T00:08:13Z",
+              "assetID": "898494585",
+              "assetDigest": "sha256:35a44ef8011d514febb2ffac661971458e736c9dea70d6277c6378a999288cc9"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "2.0.4",
+          "date": "2026-12-18",
+          "publishedAt": "2026-12-18T00:11:13Z",
+          "releasePublishedAt": "2026-12-18T00:11:13Z",
+          "prerelease": false,
+          "buildVersion": "2.0.4.0",
+          "buildNumber": "2.0.4.0",
+          "localizedDescription": "Player-facing:\r\n\r\n* Added: Infinite Epona stamina cheat. (PR)\r\n* Added: Setting to disable hit stun freeze frames (PR)\r\n* Added: Setting to disable culling objects by distance (Commit)\r\n* Fixed: Crash when entering Malo Mart after completing the side-quest (PR)\r\n* Fixed: Crash for people in certain time zones. (PR, Aurora PR)\r\n\r\nDevelopers/mod API:\r\n\r\n* Fixed: audio_res music sample wave replacements not working. (PR)\r\n* Changed: We now compile against C++23. (PR)\r\n* Fixed: Compile warning from lacking delete overload for placement new (PR)\r\n* Fixed: Random spelling fix (PR)\r\n* Fixed: Fix Apple builds due to SDK version issues (PR)\r\n* Fixed: Skip LOAD_COPYDATE as it produced a warning on som…",
+          "downloadURL": "https://github.com/TwilitRealm/dusklight/releases/download/v2.0.4/Dusklight-v2.0.4-ios-arm64.ipa",
+          "size": 37094188,
+          "minOSVersion": "14.0",
+          "releaseTag": "v2.0.4",
+          "source": "https://github.com/TwilitRealm/dusklight/releases/tag/v2.0.4",
+          "assetUploadedAt": "2026-12-18T00:08:13Z",
+          "assetID": "898494585",
+          "assetDigest": "sha256:35a44ef8011d514febb2ffac661971458e736c9dea70d6277c6378a999288cc9"
+        }
+      ],
+      "version": "2.0.4",
+      "versionDate": "2026-12-18",
+      "versionDescription": "Player-facing:\r\n\r\n* Added: Infinite Epona stamina cheat. (PR)\r\n* Added: Setting to disable hit stun freeze frames (PR)\r\n* Added: Setting to disable culling objects by distance (Commit)\r\n* Fixed: Crash when entering Malo Mart after completing the side-quest (PR)\r\n* Fixed: Crash for people in certain time zones. (PR, Aurora PR)\r\n\r\nDevelopers/mod API:\r\n\r\n* Fixed: audio_res music sample wave replacements not working. (PR)\r\n* Changed: We now compile against C++23. (PR)\r\n* Fixed: Compile warning from lacking delete overload for placement new (PR)\r\n* Fixed: Random spelling fix (PR)\r\n* Fixed: Fix Apple builds due to SDK version issues (PR)\r\n* Fixed: Skip LOAD_COPYDATE as it produced a warning on som…",
+      "downloadURL": "https://github.com/TwilitRealm/dusklight/releases/download/v2.0.4/Dusklight-v2.0.4-ios-arm64.ipa",
+      "size": 37094188,
+      "minOSVersion": "14.0",
+      "sourceGroup": "games",
+      "installNotes": "仅收录官方 iOS ARM64 发行；游戏资源须自行准备有权使用的副本。",
+      "installNotesSource": "https://github.com/TwilitRealm/dusklight/releases/tag/v2.0.4"
     },
     {
       "name": "Fathom",
@@ -1886,7 +2023,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-games",
-      "caption": "游戏与模拟器源收录 24 款 iOS 应用。",
+      "caption": "游戏与模拟器源收录 26 款 iOS 应用。",
       "date": "2027-01-02",
       "tintColor": "#7C5CFF",
       "notify": false

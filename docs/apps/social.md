@@ -2,11 +2,11 @@
 
 [应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
 
-社交平台、论坛与即时通讯客户端，共 9 项。
+社交平台、论坛与即时通讯客户端，共 12 项。
 
 ## 应用
 
-[Apollo Reborn](#app-com.christianselig.apollo) · [BHInstagram](#app-com.burbn.instagram) · [Chance](#app-com.moffatman.chan) · [FullGram](#app-com.shermanko.fullgram) · [Hackers](#app-com.weiranzhang.hackers) · [NeoFreeBird](#app-com.atebits.tweetie2) · [TiebaPure](#app-dev.infinityf4p.tiebapure) · [Unbound](#app-com.hammerandchisel.discord) · [ZhihuMinusMinus](#app-com.huamurui.zhihuminusminus)
+[Apollo Reborn](#app-com.christianselig.apollo) · [BHInstagram](#app-com.burbn.instagram) · [Chance](#app-com.moffatman.chan) · [FullGram](#app-com.shermanko.fullgram) · [Hackers](#app-com.weiranzhang.hackers) · [NeoFreeBird](#app-com.atebits.tweetie2) · [Swift C001APK](#app-app.asxw.s001.ios) · [TiebaPure](#app-dev.infinityf4p.tiebapure) · [Unbound](#app-com.hammerandchisel.discord) · [VRCM](#app-io.github.vrcmteam.vrcm) · [ZhihuMinusMinus](#app-com.huamurui.zhihuminusminus) · [酷安跨平台版](#app-com.coolapk.desktop)
 
 <a name="app-com.christianselig.apollo"></a>
 ### Apollo Reborn
@@ -65,6 +65,15 @@
 
 [回到本分类](#应用)
 
+<a name="app-app.asxw.s001.ios"></a>
+### Swift C001APK
+
+`app.asxw.s001.ios` · [AsrielXuwu/swift-c001apk](https://github.com/AsrielXuwu/swift-c001apk)
+
+- 默认 `3.0.0`（构建 `1`） · iOS 26.1+ · [发行记录](https://github.com/AsrielXuwu/swift-c001apk/releases/tag/v3.0.0)
+
+[回到本分类](#应用)
+
 <a name="app-dev.infinityf4p.tiebapure"></a>
 ### TiebaPure
 
@@ -84,6 +93,15 @@
 
 [回到本分类](#应用)
 
+<a name="app-io.github.vrcmteam.vrcm"></a>
+### VRCM
+
+`io.github.vrcmteam.vrcm` · [vrcm-team/VRCM](https://github.com/vrcm-team/VRCM)
+
+- 默认 `1.1.7`（构建 `12`） · iOS 15.3+ · [发行记录](https://github.com/vrcm-team/VRCM/releases/tag/1.1.7)
+
+[回到本分类](#应用)
+
 <a name="app-com.huamurui.zhihuminusminus"></a>
 ### ZhihuMinusMinus
 
@@ -91,5 +109,15 @@
 
 - 默认 `0.10.3`（构建 `1`） · iOS 16.4+ · [发行记录](https://github.com/huamurui/zhihu-minus-minus/releases/tag/v0.10.3)
 - 最近匹配的预发布资产标签 `v0.9.6`
+
+[回到本分类](#应用)
+
+<a name="app-com.coolapk.desktop"></a>
+### 酷安跨平台版
+
+`com.coolapk.desktop` · [coolapk-desktop/coolapk-desktop](https://github.com/coolapk-desktop/coolapk-desktop)
+
+- 默认 `1.53.0`（构建 `153.0.3`） · iOS 14.0+ · 预发布 · [发行记录](https://github.com/coolapk-desktop/coolapk-desktop/releases/tag/v1.53.0-beta.3)
+- 最近匹配的预发布资产标签 `v1.53.0-beta.3`
 
 [回到本分类](#应用)

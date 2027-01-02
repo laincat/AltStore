@@ -3,9 +3,145 @@
   "identifier": "com.acgtoolbox.source.music",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "音乐",
-  "description": "收录 10 款 iOS 应用，涵盖音乐播放器、客户端与曲库工具。",
+  "description": "收录 12 款 iOS 应用，涵盖音乐播放器、客户端与曲库工具。",
   "tintColor": "#7C5CFF",
   "apps": [
+    {
+      "name": "Beans Music",
+      "bundleIdentifier": "com.beans.app",
+      "developerName": "XIaodou0416",
+      "subtitle": "第三方音乐播放器",
+      "localizedDescription": "iOS 液态玻璃风格第三方音乐播放器。\n\n上游项目：https://github.com/XIaodou0416/Beans-Music\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/XIaodou0416.png?size=460",
+      "tintColor": "#32D2CD",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.6.6",
+              "date": "2026-09-06",
+              "publishedAt": "2026-09-06T12:41:32Z",
+              "releasePublishedAt": "2026-09-06T12:41:32Z",
+              "prerelease": false,
+              "buildVersion": "1",
+              "buildNumber": "1",
+              "localizedDescription": "本次更新：\n\n- 增加网易云音乐和 QQ 音乐歌单广场搜索功能\n- 优化歌曲封面缓存\n- 优化歌词划动后自动回到当前播放歌词的问题\n- 优化整体流畅性，低系统版本请实测反馈\n- 优化网易云私人漫游；如遇问题可尝试心动模式\n- 简化搜索界面，移除均衡器注释\n- 更换酷狗音乐歌单广场接口\n- 修复 QQ 音乐本身有会员但无法播放的问题\n- 修复 iOS 26 以下系统无法返回的问题",
+              "downloadURL": "https://github.com/XIaodou0416/Beans-Music/releases/download/v1.6.6/Beans-unsigned.ipa",
+              "size": 8761833,
+              "minOSVersion": "15.0",
+              "releaseTag": "v1.6.6",
+              "source": "https://github.com/XIaodou0416/Beans-Music/releases/tag/v1.6.6",
+              "assetUploadedAt": "2026-09-06T12:41:29Z",
+              "assetID": "547180168",
+              "assetDigest": "sha256:8b8dda2a2c1fd337f14cc5b73e35cd130b8168be4e2523559d96de09456bb10c"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.6.6",
+          "date": "2026-09-06",
+          "publishedAt": "2026-09-06T12:41:32Z",
+          "releasePublishedAt": "2026-09-06T12:41:32Z",
+          "prerelease": false,
+          "buildVersion": "1",
+          "buildNumber": "1",
+          "localizedDescription": "本次更新：\n\n- 增加网易云音乐和 QQ 音乐歌单广场搜索功能\n- 优化歌曲封面缓存\n- 优化歌词划动后自动回到当前播放歌词的问题\n- 优化整体流畅性，低系统版本请实测反馈\n- 优化网易云私人漫游；如遇问题可尝试心动模式\n- 简化搜索界面，移除均衡器注释\n- 更换酷狗音乐歌单广场接口\n- 修复 QQ 音乐本身有会员但无法播放的问题\n- 修复 iOS 26 以下系统无法返回的问题",
+          "downloadURL": "https://github.com/XIaodou0416/Beans-Music/releases/download/v1.6.6/Beans-unsigned.ipa",
+          "size": 8761833,
+          "minOSVersion": "15.0",
+          "releaseTag": "v1.6.6",
+          "source": "https://github.com/XIaodou0416/Beans-Music/releases/tag/v1.6.6",
+          "assetUploadedAt": "2026-09-06T12:41:29Z",
+          "assetID": "547180168",
+          "assetDigest": "sha256:8b8dda2a2c1fd337f14cc5b73e35cd130b8168be4e2523559d96de09456bb10c"
+        }
+      ],
+      "version": "1.6.6",
+      "versionDate": "2026-09-06",
+      "versionDescription": "本次更新：\n\n- 增加网易云音乐和 QQ 音乐歌单广场搜索功能\n- 优化歌曲封面缓存\n- 优化歌词划动后自动回到当前播放歌词的问题\n- 优化整体流畅性，低系统版本请实测反馈\n- 优化网易云私人漫游；如遇问题可尝试心动模式\n- 简化搜索界面，移除均衡器注释\n- 更换酷狗音乐歌单广场接口\n- 修复 QQ 音乐本身有会员但无法播放的问题\n- 修复 iOS 26 以下系统无法返回的问题",
+      "downloadURL": "https://github.com/XIaodou0416/Beans-Music/releases/download/v1.6.6/Beans-unsigned.ipa",
+      "size": 8761833,
+      "minOSVersion": "15.0",
+      "sourceGroup": "music",
+      "installNotes": "上游仅供学习；请使用有权访问的音乐资源。",
+      "installNotesSource": "https://github.com/XIaodou0416/Beans-Music/releases/tag/v1.6.6"
+    },
+    {
+      "name": "BitChord",
+      "bundleIdentifier": "com.music.bitchord",
+      "developerName": "maanya145",
+      "subtitle": "YouTube Music 客户端",
+      "localizedDescription": "BitChord 的 iOS 移植，支持本地音乐文件及网络共享曲库。\n\n上游项目：https://github.com/maanya145/BitChord-iOS\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/maanya145.png?size=460",
+      "tintColor": "#42D142",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.3.1",
+              "date": "2026-12-29",
+              "publishedAt": "2026-12-29T08:38:25Z",
+              "releasePublishedAt": "2026-12-29T08:38:25Z",
+              "prerelease": false,
+              "buildVersion": "11",
+              "buildNumber": "11",
+              "localizedDescription": "Fixed\n- Songs that wouldn't load, with BitChord skipping from one to the next. YouTube had started refusing the ways 1.3 asks for songs. This version adds one that works and repairs another.\n\nNothing else has changed since 1.3.\n\nInstall over the previous app. Downloads, Library & Settings are kept.\n\nInstall from the sideload source https://bitchord.zolsia.com/source.json. The attached IPA is build 11, the same file as on the source. SHA-256: 3a786631ed4c031dcada2b8d197c530374529f80566d8a9f5fff14cc16b76f94.",
+              "downloadURL": "https://github.com/maanya145/BitChord-iOS/releases/download/v1.3.1/BitChord-1.3.1-11.ipa",
+              "size": 58272974,
+              "minOSVersion": "17.0",
+              "releaseTag": "v1.3.1",
+              "source": "https://github.com/maanya145/BitChord-iOS/releases/tag/v1.3.1",
+              "assetUploadedAt": "2026-12-29T08:37:40Z",
+              "assetID": "963875358",
+              "assetDigest": "sha256:3a786631ed4c031dcada2b8d197c530374529f80566d8a9f5fff14cc16b76f94"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.3.1",
+          "date": "2026-12-29",
+          "publishedAt": "2026-12-29T08:38:25Z",
+          "releasePublishedAt": "2026-12-29T08:38:25Z",
+          "prerelease": false,
+          "buildVersion": "11",
+          "buildNumber": "11",
+          "localizedDescription": "Fixed\n- Songs that wouldn't load, with BitChord skipping from one to the next. YouTube had started refusing the ways 1.3 asks for songs. This version adds one that works and repairs another.\n\nNothing else has changed since 1.3.\n\nInstall over the previous app. Downloads, Library & Settings are kept.\n\nInstall from the sideload source https://bitchord.zolsia.com/source.json. The attached IPA is build 11, the same file as on the source. SHA-256: 3a786631ed4c031dcada2b8d197c530374529f80566d8a9f5fff14cc16b76f94.",
+          "downloadURL": "https://github.com/maanya145/BitChord-iOS/releases/download/v1.3.1/BitChord-1.3.1-11.ipa",
+          "size": 58272974,
+          "minOSVersion": "17.0",
+          "releaseTag": "v1.3.1",
+          "source": "https://github.com/maanya145/BitChord-iOS/releases/tag/v1.3.1",
+          "assetUploadedAt": "2026-12-29T08:37:40Z",
+          "assetID": "963875358",
+          "assetDigest": "sha256:3a786631ed4c031dcada2b8d197c530374529f80566d8a9f5fff14cc16b76f94"
+        }
+      ],
+      "version": "1.3.1",
+      "versionDate": "2026-12-29",
+      "versionDescription": "Fixed\n- Songs that wouldn't load, with BitChord skipping from one to the next. YouTube had started refusing the ways 1.3 asks for songs. This version adds one that works and repairs another.\n\nNothing else has changed since 1.3.\n\nInstall over the previous app. Downloads, Library & Settings are kept.\n\nInstall from the sideload source https://bitchord.zolsia.com/source.json. The attached IPA is build 11, the same file as on the source. SHA-256: 3a786631ed4c031dcada2b8d197c530374529f80566d8a9f5fff14cc16b76f94.",
+      "downloadURL": "https://github.com/maanya145/BitChord-iOS/releases/download/v1.3.1/BitChord-1.3.1-11.ipa",
+      "size": 58272974,
+      "minOSVersion": "17.0",
+      "sourceGroup": "music",
+      "installNotes": "第三方客户端，不含音乐版权授权；请使用合法曲库与服务。",
+      "installNotesSource": "https://github.com/maanya145/BitChord-iOS/releases/tag/v1.3.1"
+    },
     {
       "name": "KMusic",
       "bundleIdentifier": "com.macxk.KMusic",
@@ -689,7 +825,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-music",
-      "caption": "音乐源收录 10 款 iOS 应用。",
+      "caption": "音乐源收录 12 款 iOS 应用。",
       "date": "2027-01-02",
       "tintColor": "#7C5CFF",
       "notify": false

@@ -2,11 +2,11 @@
 
 [应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
 
-动画、漫画、轻小说、插画与电子阅读应用，共 26 项。
+动画、漫画、轻小说、插画与电子阅读应用，共 27 项。
 
 ## 应用
 
-[Aidoku](#app-app.aidoku.aidoku) · [AniBaka](#app-ani.baka) · [AniBee](#app-com.toji.anibee) · [AniCh](#app-app.anich) · [AnimeFlow](#app-com.ligg.animeflow) · [Animeko](#app-org.animeko.animeko) · [Breeze](#app-com.zephyr.breeze) · [EhPanda](#app-app.ehpanda) · [HentaiPark](#app-com.hentaipark.hentaipark) · [JHenTai](#app-top.jtmonster.jhentai) · [Kazumi](#app-com.example.kazumi) · [Kazumi-Swift](#app-com.linkpass.kazumi) · [LightNovelShelf](#app-app.lightnovel.shelf) · [Nekularity](#app-com.laincat.nekularity) · [One](#app-com.ios151.one) · [Paperback](#app-dev.faizandurrani.moe.paperback.app) · [PicaComic](#app-com.github.pacalini.picacomic) · [PicaX](#app-moye.picax) · [PixAP](#app-com.duke486.pixez.ipad) · [Pixiv-SwiftUI](#app-org.eu.eslzzyl.pixiv-swiftui) · [Tsumiru](#app-com.suwayomi.tachidesksorayomi) · [Venera Prime](#app-com.github.wgh136.venera.prime) · [Venera-SSR](#app-com.github.kiastr.venera-ssr) · [VeneraNext](#app-com.github.cyrilpeng.veneranext) · [VeneraX](#app-io.github.kyosee.venera) · [小浣熊阅读](#app-com.epiboly.legado)
+[Aidoku](#app-app.aidoku.aidoku) · [AniBaka](#app-ani.baka) · [AniBee](#app-com.toji.anibee) · [AniCh](#app-app.anich) · [AnimeFlow](#app-com.ligg.animeflow) · [Animeko](#app-org.animeko.animeko) · [Breeze](#app-com.zephyr.breeze) · [Dartotsu](#app-ani.aayush262.dartotsu) · [EhPanda](#app-app.ehpanda) · [HentaiPark](#app-com.hentaipark.hentaipark) · [JHenTai](#app-top.jtmonster.jhentai) · [Kazumi](#app-com.example.kazumi) · [Kazumi-Swift](#app-com.linkpass.kazumi) · [LightNovelShelf](#app-app.lightnovel.shelf) · [Nekularity](#app-com.laincat.nekularity) · [One](#app-com.ios151.one) · [Paperback](#app-dev.faizandurrani.moe.paperback.app) · [PicaComic](#app-com.github.pacalini.picacomic) · [PicaX](#app-moye.picax) · [PixAP](#app-com.duke486.pixez.ipad) · [Pixiv-SwiftUI](#app-org.eu.eslzzyl.pixiv-swiftui) · [Tsumiru](#app-com.suwayomi.tachidesksorayomi) · [Venera Prime](#app-com.github.wgh136.venera.prime) · [Venera-SSR](#app-com.github.kiastr.venera-ssr) · [VeneraNext](#app-com.github.cyrilpeng.veneranext) · [VeneraX](#app-io.github.kyosee.venera) · [小浣熊阅读](#app-com.epiboly.legado)
 
 <a name="app-app.aidoku.aidoku"></a>
 ### Aidoku
@@ -72,6 +72,15 @@
 
 - 默认 `3.1.5`（构建 `2228`） · iOS 15.0+ · [发行记录](https://github.com/breeze-project-org/Breeze/releases/tag/v3.1.5)
 - 兼容 `2.13.2`（构建 `2181`） · iOS 13.0+ · [发行记录](https://github.com/breeze-project-org/Breeze/releases/tag/v2.13.2)
+
+[回到本分类](#应用)
+
+<a name="app-ani.aayush262.dartotsu"></a>
+### Dartotsu
+
+`ani.aayush262.dartotsu` · [aayush2622/Dartotsu](https://github.com/aayush2622/Dartotsu)
+
+- 默认 `1.2.2`（构建 `1.2.2`） · iOS 15.0+ · [发行记录](https://github.com/aayush2622/Dartotsu/releases/tag/v1.2.2)
 
 [回到本分类](#应用)
 

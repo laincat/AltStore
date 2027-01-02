@@ -2,11 +2,11 @@
 
 [应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
 
-电影、剧集、短视频与视频播放器，共 23 项。
+电影、剧集、短视频与视频播放器，共 28 项。
 
 ## 应用
 
-[AerioTV](#app-app.molinete.aerio) · [AvPlay](#app-com.javdb.avplay2) · [CupO-X](#app-com.cupo.x) · [Fladder](#app-nl.jknaapen.fladder) · [HGhubX](#app-com.hghubx.app) · [INSAV](#app-com.ios151.insav) · [i短剧](#app-com.local.stv) · [MarcoMovie](#app-com.pilipala.marcomovie) · [Mirarr](#app-com.example.mirarr) · [MoviePilot](#app-com.moviepilot.app) · [MoviePilotLite](#app-com.altman.moviepilot) · [MyDouyin](#app-dev.margbug.mydouyin.ios) · [Nuvio](#app-com.nuvio.media) · [Opaline](#app-com.verback.ytlite) · [PiliPlus](#app-com.example.piliplus) · [ReelFlow](#app-com.reelflow.app) · [SceneBox](#app-app.scenebox.scenebox) · [TwitchAdBlock](#app-tv.twitch) · [Vesper](#app-app.vesper) · [Yattee](#app-stream.yattee.app) · [YouProEXTRA](#app-com.google.ios.youtube) · [小果影视](#app-com.yingshib.xg) · [果多](#app-me.rrmm.hongguo)
+[AerioTV](#app-app.molinete.aerio) · [AvPlay](#app-com.javdb.avplay2) · [Awe](#app-com.huami.awe) · [BiliFast](#app-com.kaichuan.bilifast) · [cilicili](#app-com.rayc.cilicili) · [CupO-X](#app-com.cupo.x) · [Fladder](#app-nl.jknaapen.fladder) · [HGhubX](#app-com.hghubx.app) · [INSAV](#app-com.ios151.insav) · [i短剧](#app-com.local.stv) · [MarcoMovie](#app-com.pilipala.marcomovie) · [Mirarr](#app-com.example.mirarr) · [MoviePilot](#app-com.moviepilot.app) · [MoviePilotLite](#app-com.altman.moviepilot) · [MyDouyin](#app-dev.margbug.mydouyin.ios) · [Nuvio](#app-com.nuvio.media) · [Opaline](#app-com.verback.ytlite) · [PiliPlus](#app-com.example.piliplus) · [ReelFlow](#app-com.reelflow.app) · [SceneBox](#app-app.scenebox.scenebox) · [TwitchAdBlock](#app-tv.twitch) · [Vesper](#app-app.vesper) · [Yattee](#app-stream.yattee.app) · [YouProEXTRA](#app-com.google.ios.youtube) · [哔帆 BiliSail](#app-dev.bilisail.bilisail) · [小果影视](#app-com.yingshib.xg) · [抖多](#app-me.rrmm.douduo) · [果多](#app-me.rrmm.hongguo)
 
 <a name="app-app.molinete.aerio"></a>
 ### AerioTV
@@ -23,6 +23,33 @@
 `com.javdb.avplay2` · [javrocket.top](https://javrocket.top)
 
 - 默认 `2.3.4`（构建 `2030401`） · iOS 15.3+ · [发行记录](https://javrocket.top)
+
+[回到本分类](#应用)
+
+<a name="app-com.huami.awe"></a>
+### Awe
+
+`com.huami.awe` · [huami1314/Awe](https://github.com/huami1314/Awe)
+
+- 默认 `1.1.2`（构建 `4`） · iOS 26.0+ · [发行记录](https://github.com/huami1314/Awe/releases/tag/v1.1.2)
+
+[回到本分类](#应用)
+
+<a name="app-com.kaichuan.bilifast"></a>
+### BiliFast
+
+`com.kaichuan.bilifast` · [KaiC5504/BiliFast](https://github.com/KaiC5504/BiliFast)
+
+- 默认 `1.7.0`（构建 `1`） · iOS 26.0+ · [发行记录](https://github.com/KaiC5504/BiliFast/releases/tag/v1.7.0-1)
+
+[回到本分类](#应用)
+
+<a name="app-com.rayc.cilicili"></a>
+### cilicili
+
+`com.rayc.cilicili` · [Rone89/cilicili](https://github.com/Rone89/cilicili)
+
+- 默认 `2.3.2`（构建 `1358`） · iOS 26.1+ · [发行记录](https://github.com/Rone89/cilicili/releases/tag/v2.3.2)
 
 [回到本分类](#应用)
 
@@ -208,6 +235,15 @@
 
 [回到本分类](#应用)
 
+<a name="app-dev.bilisail.bilisail"></a>
+### 哔帆 BiliSail
+
+`dev.bilisail.bilisail` · [CKopoer/BiliSail](https://github.com/CKopoer/BiliSail)
+
+- 默认 `1.3.5`（构建 `4`） · iOS 15.0+ · [发行记录](https://github.com/CKopoer/BiliSail/releases/tag/v1.3.5+4)
+
+[回到本分类](#应用)
+
 <a name="app-com.yingshib.xg"></a>
 ### 小果影视
 
@@ -216,6 +252,15 @@
 - 默认 `2.0.7`（构建 `119002`） · iOS 15.5+ · 预发布 · [发行记录](https://github.com/Xanerix/guoapp/releases/tag/app-pre-release)
 - 兼容 `2.0.5`（构建 `117`） · iOS 15.1+ · [发行记录](https://github.com/Xanerix/guoapp/releases/tag/app-v2.0.5-117)
 - 最近匹配的预发布资产标签 `app-pre-release`
+
+[回到本分类](#应用)
+
+<a name="app-me.rrmm.douduo"></a>
+### 抖多
+
+`me.rrmm.douduo` · [81199000/DouDuo](https://github.com/81199000/DouDuo)
+
+- 默认 `3.4.0`（构建 `164`） · iOS 26.0+ · [发行记录](https://github.com/81199000/DouDuo/releases/tag/v3.4.0)
 
 [回到本分类](#应用)
 

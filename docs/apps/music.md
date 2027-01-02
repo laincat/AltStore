@@ -2,11 +2,29 @@
 
 [应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
 
-音乐播放器、客户端与曲库工具，共 10 项。
+音乐播放器、客户端与曲库工具，共 12 项。
 
 ## 应用
 
-[KMusic](#app-com.macxk.kmusic) · [Kumone](#app-sb.moe.kumone-ios) · [Luma Music](#app-com.kyumin.music.luma) · [MD3Music](#app-com.md3music.md3music) · [MeloX](#app-moye.melox) · [Mornye](#app-com.zarz.mornye) · [MusicDL](#app-com.guohuiyuan.musicdl) · [Musly](#app-com.dddevid.musly) · [Spotube 5 (Legacy)](#app-oss.krtirtho.spotube.stable) · [Spotube 6](#app-org.spotube.spotube.spotube)
+[Beans Music](#app-com.beans.app) · [BitChord](#app-com.music.bitchord) · [KMusic](#app-com.macxk.kmusic) · [Kumone](#app-sb.moe.kumone-ios) · [Luma Music](#app-com.kyumin.music.luma) · [MD3Music](#app-com.md3music.md3music) · [MeloX](#app-moye.melox) · [Mornye](#app-com.zarz.mornye) · [MusicDL](#app-com.guohuiyuan.musicdl) · [Musly](#app-com.dddevid.musly) · [Spotube 5 (Legacy)](#app-oss.krtirtho.spotube.stable) · [Spotube 6](#app-org.spotube.spotube.spotube)
+
+<a name="app-com.beans.app"></a>
+### Beans Music
+
+`com.beans.app` · [XIaodou0416/Beans-Music](https://github.com/XIaodou0416/Beans-Music)
+
+- 默认 `1.6.6`（构建 `1`） · iOS 15.0+ · [发行记录](https://github.com/XIaodou0416/Beans-Music/releases/tag/v1.6.6)
+
+[回到本分类](#应用)
+
+<a name="app-com.music.bitchord"></a>
+### BitChord
+
+`com.music.bitchord` · [maanya145/BitChord-iOS](https://github.com/maanya145/BitChord-iOS)
+
+- 默认 `1.3.1`（构建 `11`） · iOS 17.0+ · [发行记录](https://github.com/maanya145/BitChord-iOS/releases/tag/v1.3.1)
+
+[回到本分类](#应用)
 
 <a name="app-com.macxk.kmusic"></a>
 ### KMusic

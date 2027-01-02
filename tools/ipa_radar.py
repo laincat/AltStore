@@ -340,6 +340,8 @@ def discover(limit, previous, *, api=b.gh_json, read_feed=feed_json):
             row["status"]="bundle_conflict"; row["reason"]="multiple candidate repositories"
     return {"schema":1,"checkedAt":datetime.now(timezone.utc).isoformat(),"sources":source_stats,"searchErrors":errors,
             "candidateRepos":len(ordered),"reviewedRepos":min(limit,len(ordered)),"results":rows,
+            "candidateQueue":[{"repo":k,"evidence":sorted(leads[k]),"lastReviewed":checked.get(k)}
+                              for k in ordered],
             "history":history,"reviewed":{k:v for k,v in checked.items() if isinstance(v,str) and v>=cutoff}}
 
 

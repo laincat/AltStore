@@ -2,11 +2,21 @@
 
 [应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
 
-游戏、游戏机模拟器与游戏启动器，共 24 项。
+游戏、游戏机模拟器与游戏启动器，共 26 项。
 
 ## 应用
 
-[ARMSX1](#app-com.armsx.armsx1) · [ARMSX2 Nightly](#app-com.armsx2.ios.nightly) · [ARMSX3](#app-com.armsx3.armsx3) · [BCD](#app-com.thebcd69.bcd) · [Delta](#app-com.rileytestut.delta) · [DolphiniOS](#app-me.oatmealdome.dolphinios-njb-patreon-beta) · [DukeX](#app-com.mafty.dukex) · [Fathom](#app-app.fathom.emulator) · [Helix](#app-com.e5n97.helix) · [iDeck](#app-com.kuschqin.madeira.steamui) · [Iridium](#app-software.iridium) · [Madeira](#app-com.willfaust.madeora) · [ManicEMU](#app-com.aoshuang.manicemu) · [Playport](#app-dev.playport.app) · [Pocket8](#app-com.jevon.pocket8) · [PojavLauncher](#app-net.kdt.pojavlauncher) · [PPSSPP](#app-org.ppsspp.ppsspp) · [Provenance](#app-org.provenance-emu.provenance) · [Provenance Alpha](#app-org.provenance-emu.provenance.alpha) · [PSX3IOS](#app-com.miguel.psx3ios) · [RewindBox](#app-com.neogamelab.neostation) · [Rush Hours](#app-com.rushhours.app) · [S2Arm](#app-io.s2arm.games) · [大富翁4重制版](#app-pro.areu.rich4)
+[Applesauce](#app-io.github.johnny901901901.applesauce) · [ARMSX1](#app-com.armsx.armsx1) · [ARMSX2 Nightly](#app-com.armsx2.ios.nightly) · [ARMSX3](#app-com.armsx3.armsx3) · [BCD](#app-com.thebcd69.bcd) · [Delta](#app-com.rileytestut.delta) · [DolphiniOS](#app-me.oatmealdome.dolphinios-njb-patreon-beta) · [DukeX](#app-com.mafty.dukex) · [Dusklight](#app-dev.twilitrealm.dusk) · [Fathom](#app-app.fathom.emulator) · [Helix](#app-com.e5n97.helix) · [iDeck](#app-com.kuschqin.madeira.steamui) · [Iridium](#app-software.iridium) · [Madeira](#app-com.willfaust.madeora) · [ManicEMU](#app-com.aoshuang.manicemu) · [Playport](#app-dev.playport.app) · [Pocket8](#app-com.jevon.pocket8) · [PojavLauncher](#app-net.kdt.pojavlauncher) · [PPSSPP](#app-org.ppsspp.ppsspp) · [Provenance](#app-org.provenance-emu.provenance) · [Provenance Alpha](#app-org.provenance-emu.provenance.alpha) · [PSX3IOS](#app-com.miguel.psx3ios) · [RewindBox](#app-com.neogamelab.neostation) · [Rush Hours](#app-com.rushhours.app) · [S2Arm](#app-io.s2arm.games) · [大富翁4重制版](#app-pro.areu.rich4)
+
+<a name="app-io.github.johnny901901901.applesauce"></a>
+### Applesauce
+
+`io.github.johnny901901901.applesauce` · [0xjohnnydev/Applesauce](https://github.com/0xjohnnydev/Applesauce)
+
+- 默认 `0.4.2`（构建 `1`） · iOS 15.0+ · 预发布 · [发行记录](https://github.com/0xjohnnydev/Applesauce/releases/tag/ios-v0.4.2-touch-fix)
+- 最近匹配的预发布资产标签 `ios-v0.4.2-touch-fix`
+
+[回到本分类](#应用)
 
 <a name="app-com.armsx.armsx1"></a>
 ### ARMSX1
@@ -75,6 +85,15 @@
 `com.mafty.dukex` · [MaftyManicEMU/DukeX](https://github.com/MaftyManicEMU/DukeX)
 
 - 默认 `1.0.2`（构建 `102`） · iOS 16.0+ · [发行记录](https://github.com/MaftyManicEMU/DukeX/releases/tag/v1.0.2)
+
+[回到本分类](#应用)
+
+<a name="app-dev.twilitrealm.dusk"></a>
+### Dusklight
+
+`dev.twilitrealm.dusk` · [TwilitRealm/dusklight](https://github.com/TwilitRealm/dusklight)
+
+- 默认 `2.0.4`（构建 `2.0.4.0`） · iOS 14.0+ · [发行记录](https://github.com/TwilitRealm/dusklight/releases/tag/v2.0.4)
 
 [回到本分类](#应用)
 

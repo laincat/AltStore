@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source.acg",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "ACG 与阅读",
-  "description": "收录 26 款 iOS 应用，涵盖动画、漫画、轻小说、插画与电子阅读应用。",
+  "description": "收录 27 款 iOS 应用，涵盖动画、漫画、轻小说、插画与电子阅读应用。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -569,6 +569,74 @@
       "downloadURL": "https://github.com/breeze-project-org/Breeze/releases/download/v3.1.5/Breeze-iOS-v3.1.5.ipa",
       "size": 29619872,
       "minOSVersion": "15.0"
+    },
+    {
+      "name": "Dartotsu",
+      "bundleIdentifier": "ani.aayush262.dartotsu",
+      "developerName": "aayush2622",
+      "subtitle": "动漫与漫画追踪",
+      "localizedDescription": "基于 Dantotsu 的多平台追踪和浏览客户端。\n\n上游项目：https://github.com/aayush2622/Dartotsu\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/aayush2622.png?size=460",
+      "tintColor": "#4E8DF5",
+      "category": "books",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.2.2",
+              "date": "2026-11-24",
+              "publishedAt": "2026-11-24T19:23:49Z",
+              "releasePublishedAt": "2026-11-24T18:50:07Z",
+              "prerelease": false,
+              "buildVersion": "1.2.2",
+              "buildNumber": "1.2.2",
+              "localizedDescription": "🎉 New Features\n* 7a7659c7: feat: custom download amount and bulk select in the episode and chapter list\n* a06bdbd4: feat: animated SVGs play in a web view layer so SMIL, CSS animations and external images work\n* f6933146: feat(mangabaka): add recommended section to home layout (#193)\n* 9e8a9275: feat: Simkl home rows split into anime and movies & series, restore the Trakt strings lost in the merge\n* 905b8b93: feat: own sign-in channel replaces flutter_web_auth_2 (Android Custom Tab with a callback activity, ASWebAuthenticationSession on iOS and macOS, sturdier desktop loopback)\n* 89c93af7: feat: Simkl list shows anime, shows and movies with type chips\n* 65f9cc89: feat: custom Trakt client ID…",
+              "downloadURL": "https://github.com/aayush2622/Dartotsu/releases/download/v1.2.2/Dartotsu-iOS-v1.2.2.ipa",
+              "size": 88947089,
+              "minOSVersion": "15.0",
+              "releaseTag": "v1.2.2",
+              "source": "https://github.com/aayush2622/Dartotsu/releases/tag/v1.2.2",
+              "assetUploadedAt": "2026-11-24T19:23:49Z",
+              "assetID": "788531111",
+              "assetDigest": "sha256:2d6f059a15048b97ea51157aa42c970f799a56bb9e51596230de108a8c0280b8"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.2.2",
+          "date": "2026-11-24",
+          "publishedAt": "2026-11-24T19:23:49Z",
+          "releasePublishedAt": "2026-11-24T18:50:07Z",
+          "prerelease": false,
+          "buildVersion": "1.2.2",
+          "buildNumber": "1.2.2",
+          "localizedDescription": "🎉 New Features\n* 7a7659c7: feat: custom download amount and bulk select in the episode and chapter list\n* a06bdbd4: feat: animated SVGs play in a web view layer so SMIL, CSS animations and external images work\n* f6933146: feat(mangabaka): add recommended section to home layout (#193)\n* 9e8a9275: feat: Simkl home rows split into anime and movies & series, restore the Trakt strings lost in the merge\n* 905b8b93: feat: own sign-in channel replaces flutter_web_auth_2 (Android Custom Tab with a callback activity, ASWebAuthenticationSession on iOS and macOS, sturdier desktop loopback)\n* 89c93af7: feat: Simkl list shows anime, shows and movies with type chips\n* 65f9cc89: feat: custom Trakt client ID…",
+          "downloadURL": "https://github.com/aayush2622/Dartotsu/releases/download/v1.2.2/Dartotsu-iOS-v1.2.2.ipa",
+          "size": 88947089,
+          "minOSVersion": "15.0",
+          "releaseTag": "v1.2.2",
+          "source": "https://github.com/aayush2622/Dartotsu/releases/tag/v1.2.2",
+          "assetUploadedAt": "2026-11-24T19:23:49Z",
+          "assetID": "788531111",
+          "assetDigest": "sha256:2d6f059a15048b97ea51157aa42c970f799a56bb9e51596230de108a8c0280b8"
+        }
+      ],
+      "version": "1.2.2",
+      "versionDate": "2026-11-24",
+      "versionDescription": "🎉 New Features\n* 7a7659c7: feat: custom download amount and bulk select in the episode and chapter list\n* a06bdbd4: feat: animated SVGs play in a web view layer so SMIL, CSS animations and external images work\n* f6933146: feat(mangabaka): add recommended section to home layout (#193)\n* 9e8a9275: feat: Simkl home rows split into anime and movies & series, restore the Trakt strings lost in the merge\n* 905b8b93: feat: own sign-in channel replaces flutter_web_auth_2 (Android Custom Tab with a callback activity, ASWebAuthenticationSession on iOS and macOS, sturdier desktop loopback)\n* 89c93af7: feat: Simkl list shows anime, shows and movies with type chips\n* 65f9cc89: feat: custom Trakt client ID…",
+      "downloadURL": "https://github.com/aayush2622/Dartotsu/releases/download/v1.2.2/Dartotsu-iOS-v1.2.2.ipa",
+      "size": 88947089,
+      "minOSVersion": "15.0",
+      "sourceGroup": "acg",
+      "installNotes": "第三方扩展和媒体来源需用户自行审核并合法使用。",
+      "installNotesSource": "https://github.com/aayush2622/Dartotsu/releases/tag/v1.2.2"
     },
     {
       "name": "EhPanda",
@@ -2429,7 +2497,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-acg",
-      "caption": "ACG 与阅读源收录 26 款 iOS 应用。",
+      "caption": "ACG 与阅读源收录 27 款 iOS 应用。",
       "date": "2027-01-02",
       "tintColor": "#7C5CFF",
       "notify": false

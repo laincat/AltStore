@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "多类 iOS 自签应用源",
-  "description": "收录 141 款 iOS 应用。IPA 来自各项目发布地址，按条目标明版本与最低系统。",
+  "description": "收录 155 款 iOS 应用。IPA 来自各项目发布地址，按条目标明版本与最低系统。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -906,6 +906,75 @@
       "sourceGroup": "other"
     },
     {
+      "name": "Applesauce",
+      "bundleIdentifier": "io.github.johnny901901901.applesauce",
+      "developerName": "0xjohnnydev",
+      "subtitle": "32 位 iPhone 游戏模拟器",
+      "localizedDescription": "touchHLE/HyperHLE 的独立 iOS 移植，运行支持的旧款 32 位 iPhone 游戏。\n\n上游项目：https://github.com/0xjohnnydev/Applesauce\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/0xjohnnydev.png?size=460",
+      "tintColor": "#B655CE",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.4.2",
+              "date": "2026-08-17",
+              "publishedAt": "2026-08-17T15:53:48Z",
+              "releasePublishedAt": "2026-08-17T15:53:48Z",
+              "prerelease": true,
+              "buildVersion": "1",
+              "buildNumber": "1",
+              "localizedDescription": "🧪 预发布 ios-v0.4.2-touch-fix（2026-08-17）\n\nFollow-up to the landscape-orientation fix (ios-v0.4.2-orientation-fix): that build fixed which direction a landscape-only game launches in, but touch could still land in the wrong place, since the host was still telling SDL/UIKit that either landscape direction was fine even for a game that only supports one. That leaves the OS free to auto-rotate the actual presented surface to whichever way the phone is physically held; the picture still looks right (touchHLE rotates the framebuffer itself), but the OS then delivers raw touch coordinates in that other orientation, so taps land in the wrong spot with nothing unusual in the log.\n\nThe host now locks the SDL orientation hint to the exact sing…",
+              "downloadURL": "https://github.com/0xjohnnydev/Applesauce/releases/download/ios-v0.4.2-touch-fix/Applesauce-iOS-0.4.2-touch-fix-unsigned.ipa",
+              "size": 41668603,
+              "minOSVersion": "15.0",
+              "releaseTag": "ios-v0.4.2-touch-fix",
+              "source": "https://github.com/0xjohnnydev/Applesauce/releases/tag/ios-v0.4.2-touch-fix",
+              "assetUploadedAt": "2026-08-17T15:53:46Z",
+              "assetID": "518232966",
+              "assetDigest": "sha256:ad7f7595b3e5e81ec5a28e4f977e6d535e6c9a0eb14f59b9449952625b275e22"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.4.2",
+          "date": "2026-08-17",
+          "publishedAt": "2026-08-17T15:53:48Z",
+          "releasePublishedAt": "2026-08-17T15:53:48Z",
+          "prerelease": true,
+          "buildVersion": "1",
+          "buildNumber": "1",
+          "localizedDescription": "🧪 预发布 ios-v0.4.2-touch-fix（2026-08-17）\n\nFollow-up to the landscape-orientation fix (ios-v0.4.2-orientation-fix): that build fixed which direction a landscape-only game launches in, but touch could still land in the wrong place, since the host was still telling SDL/UIKit that either landscape direction was fine even for a game that only supports one. That leaves the OS free to auto-rotate the actual presented surface to whichever way the phone is physically held; the picture still looks right (touchHLE rotates the framebuffer itself), but the OS then delivers raw touch coordinates in that other orientation, so taps land in the wrong spot with nothing unusual in the log.\n\nThe host now locks the SDL orientation hint to the exact sing…",
+          "downloadURL": "https://github.com/0xjohnnydev/Applesauce/releases/download/ios-v0.4.2-touch-fix/Applesauce-iOS-0.4.2-touch-fix-unsigned.ipa",
+          "size": 41668603,
+          "minOSVersion": "15.0",
+          "releaseTag": "ios-v0.4.2-touch-fix",
+          "source": "https://github.com/0xjohnnydev/Applesauce/releases/tag/ios-v0.4.2-touch-fix",
+          "assetUploadedAt": "2026-08-17T15:53:46Z",
+          "assetID": "518232966",
+          "assetDigest": "sha256:ad7f7595b3e5e81ec5a28e4f977e6d535e6c9a0eb14f59b9449952625b275e22"
+        }
+      ],
+      "version": "0.4.2",
+      "versionDate": "2026-08-17",
+      "versionDescription": "🧪 预发布 ios-v0.4.2-touch-fix（2026-08-17）\n\nFollow-up to the landscape-orientation fix (ios-v0.4.2-orientation-fix): that build fixed which direction a landscape-only game launches in, but touch could still land in the wrong place, since the host was still telling SDL/UIKit that either landscape direction was fine even for a game that only supports one. That leaves the OS free to auto-rotate the actual presented surface to whichever way the phone is physically held; the picture still looks right (touchHLE rotates the framebuffer itself), but the OS then delivers raw touch coordinates in that other orientation, so taps land in the wrong spot with nothing unusual in the log.\n\nThe host now locks the SDL orientation hint to the exact sing…",
+      "downloadURL": "https://github.com/0xjohnnydev/Applesauce/releases/download/ios-v0.4.2-touch-fix/Applesauce-iOS-0.4.2-touch-fix-unsigned.ipa",
+      "size": 41668603,
+      "minOSVersion": "15.0",
+      "sourceGroup": "games",
+      "beta": true,
+      "installNotes": "收录普通未签名版，不包含 TrollStore 或永久 JIT 版。包内最低 iOS 15，正常运行需 JIT，iOS 17.4+ 可用上游文档中的侧载路线；较老系统限制见上游。游戏需自备有权使用的副本。",
+      "installNotesSource": "https://github.com/0xjohnnydev/Applesauce/releases/tag/ios-v0.4.2-touch-fix"
+    },
+    {
       "name": "ARMSX1",
       "bundleIdentifier": "com.armsx.armsx1",
       "developerName": "ARMSX2",
@@ -1272,6 +1341,74 @@
       "minOSVersion": "15.3"
     },
     {
+      "name": "Awe",
+      "bundleIdentifier": "com.huami.awe",
+      "developerName": "huami1314",
+      "subtitle": "第三方抖音客户端",
+      "localizedDescription": "原生 iOS 抖音视频浏览及互动客户端。\n\n上游项目：https://github.com/huami1314/Awe\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/huami1314.png?size=460",
+      "tintColor": "#B655CE",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.1.2",
+              "date": "2026-12-28",
+              "publishedAt": "2026-12-28T13:51:04Z",
+              "releasePublishedAt": "2026-12-28T13:51:04Z",
+              "prerelease": false,
+              "buildVersion": "4",
+              "buildNumber": "4",
+              "localizedDescription": "- 修复：iPhone Duo 横过来布局错乱、被锁在竖屏\n- 修复：iPad 离开视频页会被转回竖屏\n- 修复：横屏全屏时点画面不能暂停和继续，长按倍速、上下滑切换也没反应\n- 优化：横屏时进度条在暂停和倍速时才出来，继续播放就渐隐，不再突然闪一下\n- 优化：转屏时画面跟着一起放大，不再跳一下",
+              "downloadURL": "https://github.com/huami1314/Awe/releases/download/v1.1.2/Awe.ipa",
+              "size": 8297361,
+              "minOSVersion": "26.0",
+              "releaseTag": "v1.1.2",
+              "source": "https://github.com/huami1314/Awe/releases/tag/v1.1.2",
+              "assetUploadedAt": "2026-12-28T13:51:02Z",
+              "assetID": "958764469",
+              "assetDigest": "sha256:69ae864a6e9595e2747b6a77ae70911cb90bab0b0a5c64865dcb3d4f445394e8"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.1.2",
+          "date": "2026-12-28",
+          "publishedAt": "2026-12-28T13:51:04Z",
+          "releasePublishedAt": "2026-12-28T13:51:04Z",
+          "prerelease": false,
+          "buildVersion": "4",
+          "buildNumber": "4",
+          "localizedDescription": "- 修复：iPhone Duo 横过来布局错乱、被锁在竖屏\n- 修复：iPad 离开视频页会被转回竖屏\n- 修复：横屏全屏时点画面不能暂停和继续，长按倍速、上下滑切换也没反应\n- 优化：横屏时进度条在暂停和倍速时才出来，继续播放就渐隐，不再突然闪一下\n- 优化：转屏时画面跟着一起放大，不再跳一下",
+          "downloadURL": "https://github.com/huami1314/Awe/releases/download/v1.1.2/Awe.ipa",
+          "size": 8297361,
+          "minOSVersion": "26.0",
+          "releaseTag": "v1.1.2",
+          "source": "https://github.com/huami1314/Awe/releases/tag/v1.1.2",
+          "assetUploadedAt": "2026-12-28T13:51:02Z",
+          "assetID": "958764469",
+          "assetDigest": "sha256:69ae864a6e9595e2747b6a77ae70911cb90bab0b0a5c64865dcb3d4f445394e8"
+        }
+      ],
+      "version": "1.1.2",
+      "versionDate": "2026-12-28",
+      "versionDescription": "- 修复：iPhone Duo 横过来布局错乱、被锁在竖屏\n- 修复：iPad 离开视频页会被转回竖屏\n- 修复：横屏全屏时点画面不能暂停和继续，长按倍速、上下滑切换也没反应\n- 优化：横屏时进度条在暂停和倍速时才出来，继续播放就渐隐，不再突然闪一下\n- 优化：转屏时画面跟着一起放大，不再跳一下",
+      "downloadURL": "https://github.com/huami1314/Awe/releases/download/v1.1.2/Awe.ipa",
+      "size": 8297361,
+      "minOSVersion": "26.0",
+      "sourceGroup": "video",
+      "installNotes": "上游标明 iOS 26+；非抖音官方客户端，互动需账号登录。",
+      "installNotesSource": "https://github.com/huami1314/Awe/releases/tag/v1.1.2"
+    },
+    {
       "name": "Azula",
       "bundleIdentifier": "Lilliana.AzulaApp",
       "developerName": "Paisseon",
@@ -1408,6 +1545,74 @@
       "installNotesSource": "https://github.com/thebcd69/bcd-games"
     },
     {
+      "name": "Beans Music",
+      "bundleIdentifier": "com.beans.app",
+      "developerName": "XIaodou0416",
+      "subtitle": "第三方音乐播放器",
+      "localizedDescription": "iOS 液态玻璃风格第三方音乐播放器。\n\n上游项目：https://github.com/XIaodou0416/Beans-Music\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/XIaodou0416.png?size=460",
+      "tintColor": "#32D2CD",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.6.6",
+              "date": "2026-09-06",
+              "publishedAt": "2026-09-06T12:41:32Z",
+              "releasePublishedAt": "2026-09-06T12:41:32Z",
+              "prerelease": false,
+              "buildVersion": "1",
+              "buildNumber": "1",
+              "localizedDescription": "本次更新：\n\n- 增加网易云音乐和 QQ 音乐歌单广场搜索功能\n- 优化歌曲封面缓存\n- 优化歌词划动后自动回到当前播放歌词的问题\n- 优化整体流畅性，低系统版本请实测反馈\n- 优化网易云私人漫游；如遇问题可尝试心动模式\n- 简化搜索界面，移除均衡器注释\n- 更换酷狗音乐歌单广场接口\n- 修复 QQ 音乐本身有会员但无法播放的问题\n- 修复 iOS 26 以下系统无法返回的问题",
+              "downloadURL": "https://github.com/XIaodou0416/Beans-Music/releases/download/v1.6.6/Beans-unsigned.ipa",
+              "size": 8761833,
+              "minOSVersion": "15.0",
+              "releaseTag": "v1.6.6",
+              "source": "https://github.com/XIaodou0416/Beans-Music/releases/tag/v1.6.6",
+              "assetUploadedAt": "2026-09-06T12:41:29Z",
+              "assetID": "547180168",
+              "assetDigest": "sha256:8b8dda2a2c1fd337f14cc5b73e35cd130b8168be4e2523559d96de09456bb10c"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.6.6",
+          "date": "2026-09-06",
+          "publishedAt": "2026-09-06T12:41:32Z",
+          "releasePublishedAt": "2026-09-06T12:41:32Z",
+          "prerelease": false,
+          "buildVersion": "1",
+          "buildNumber": "1",
+          "localizedDescription": "本次更新：\n\n- 增加网易云音乐和 QQ 音乐歌单广场搜索功能\n- 优化歌曲封面缓存\n- 优化歌词划动后自动回到当前播放歌词的问题\n- 优化整体流畅性，低系统版本请实测反馈\n- 优化网易云私人漫游；如遇问题可尝试心动模式\n- 简化搜索界面，移除均衡器注释\n- 更换酷狗音乐歌单广场接口\n- 修复 QQ 音乐本身有会员但无法播放的问题\n- 修复 iOS 26 以下系统无法返回的问题",
+          "downloadURL": "https://github.com/XIaodou0416/Beans-Music/releases/download/v1.6.6/Beans-unsigned.ipa",
+          "size": 8761833,
+          "minOSVersion": "15.0",
+          "releaseTag": "v1.6.6",
+          "source": "https://github.com/XIaodou0416/Beans-Music/releases/tag/v1.6.6",
+          "assetUploadedAt": "2026-09-06T12:41:29Z",
+          "assetID": "547180168",
+          "assetDigest": "sha256:8b8dda2a2c1fd337f14cc5b73e35cd130b8168be4e2523559d96de09456bb10c"
+        }
+      ],
+      "version": "1.6.6",
+      "versionDate": "2026-09-06",
+      "versionDescription": "本次更新：\n\n- 增加网易云音乐和 QQ 音乐歌单广场搜索功能\n- 优化歌曲封面缓存\n- 优化歌词划动后自动回到当前播放歌词的问题\n- 优化整体流畅性，低系统版本请实测反馈\n- 优化网易云私人漫游；如遇问题可尝试心动模式\n- 简化搜索界面，移除均衡器注释\n- 更换酷狗音乐歌单广场接口\n- 修复 QQ 音乐本身有会员但无法播放的问题\n- 修复 iOS 26 以下系统无法返回的问题",
+      "downloadURL": "https://github.com/XIaodou0416/Beans-Music/releases/download/v1.6.6/Beans-unsigned.ipa",
+      "size": 8761833,
+      "minOSVersion": "15.0",
+      "sourceGroup": "music",
+      "installNotes": "上游仅供学习；请使用有权访问的音乐资源。",
+      "installNotesSource": "https://github.com/XIaodou0416/Beans-Music/releases/tag/v1.6.6"
+    },
+    {
       "name": "BHInstagram",
       "bundleIdentifier": "com.burbn.instagram",
       "developerName": "BandarHL",
@@ -1470,6 +1675,142 @@
       "size": 228416558,
       "minOSVersion": "15.1",
       "sourceGroup": "social"
+    },
+    {
+      "name": "BiliFast",
+      "bundleIdentifier": "com.kaichuan.bilifast",
+      "developerName": "KaiC5504",
+      "subtitle": "原生 B 站客户端",
+      "localizedDescription": "第三方 Bilibili iOS/iPadOS 视频浏览客户端。\n\n上游项目：https://github.com/KaiC5504/BiliFast\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/KaiC5504.png?size=460",
+      "tintColor": "#4E8DF5",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.7.0",
+              "date": "2026-12-31",
+              "publishedAt": "2026-12-31T04:44:46Z",
+              "releasePublishedAt": "2026-12-31T04:44:46Z",
+              "prerelease": false,
+              "buildVersion": "1",
+              "buildNumber": "1",
+              "localizedDescription": "更新内容\n\n- iPad 全新布局，双指开合即可进出全屏\n- iPad 新增直播、热门和消息\n- 离线缓存支持排序，收藏夹可单独关闭自动缓存\n- 非全屏也能查看视频章节\n- 关闭竖屏模式后，竖屏视频全屏不再变横屏\n- 修复底栏图标变糊、全屏手势失灵、iPad 评论图片显示不全等问题\n\n感谢 @checkpoint1112 的反馈（#24）和 @zzzazaki 的反馈（#35）\n\n安装方法见 README",
+              "downloadURL": "https://github.com/KaiC5504/BiliFast/releases/download/v1.7.0-1/BiliFast-1.7.0.ipa",
+              "size": 19801356,
+              "minOSVersion": "26.0",
+              "releaseTag": "v1.7.0-1",
+              "source": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.7.0-1",
+              "assetUploadedAt": "2026-12-31T04:44:43Z",
+              "assetID": "975990797",
+              "assetDigest": "sha256:620eeafc5372775328ca8742bf20af76e58d170f916ffdc827c38db886e92703"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.7.0",
+          "date": "2026-12-31",
+          "publishedAt": "2026-12-31T04:44:46Z",
+          "releasePublishedAt": "2026-12-31T04:44:46Z",
+          "prerelease": false,
+          "buildVersion": "1",
+          "buildNumber": "1",
+          "localizedDescription": "更新内容\n\n- iPad 全新布局，双指开合即可进出全屏\n- iPad 新增直播、热门和消息\n- 离线缓存支持排序，收藏夹可单独关闭自动缓存\n- 非全屏也能查看视频章节\n- 关闭竖屏模式后，竖屏视频全屏不再变横屏\n- 修复底栏图标变糊、全屏手势失灵、iPad 评论图片显示不全等问题\n\n感谢 @checkpoint1112 的反馈（#24）和 @zzzazaki 的反馈（#35）\n\n安装方法见 README",
+          "downloadURL": "https://github.com/KaiC5504/BiliFast/releases/download/v1.7.0-1/BiliFast-1.7.0.ipa",
+          "size": 19801356,
+          "minOSVersion": "26.0",
+          "releaseTag": "v1.7.0-1",
+          "source": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.7.0-1",
+          "assetUploadedAt": "2026-12-31T04:44:43Z",
+          "assetID": "975990797",
+          "assetDigest": "sha256:620eeafc5372775328ca8742bf20af76e58d170f916ffdc827c38db886e92703"
+        }
+      ],
+      "version": "1.7.0",
+      "versionDate": "2026-12-31",
+      "versionDescription": "更新内容\n\n- iPad 全新布局，双指开合即可进出全屏\n- iPad 新增直播、热门和消息\n- 离线缓存支持排序，收藏夹可单独关闭自动缓存\n- 非全屏也能查看视频章节\n- 关闭竖屏模式后，竖屏视频全屏不再变横屏\n- 修复底栏图标变糊、全屏手势失灵、iPad 评论图片显示不全等问题\n\n感谢 @checkpoint1112 的反馈（#24）和 @zzzazaki 的反馈（#35）\n\n安装方法见 README",
+      "downloadURL": "https://github.com/KaiC5504/BiliFast/releases/download/v1.7.0-1/BiliFast-1.7.0.ipa",
+      "size": 19801356,
+      "minOSVersion": "26.0",
+      "sourceGroup": "video",
+      "installNotes": "iOS/iPadOS 26+；需自行签名，登录为可选第三方服务操作。",
+      "installNotesSource": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.7.0-1"
+    },
+    {
+      "name": "BitChord",
+      "bundleIdentifier": "com.music.bitchord",
+      "developerName": "maanya145",
+      "subtitle": "YouTube Music 客户端",
+      "localizedDescription": "BitChord 的 iOS 移植，支持本地音乐文件及网络共享曲库。\n\n上游项目：https://github.com/maanya145/BitChord-iOS\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/maanya145.png?size=460",
+      "tintColor": "#42D142",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.3.1",
+              "date": "2026-12-29",
+              "publishedAt": "2026-12-29T08:38:25Z",
+              "releasePublishedAt": "2026-12-29T08:38:25Z",
+              "prerelease": false,
+              "buildVersion": "11",
+              "buildNumber": "11",
+              "localizedDescription": "Fixed\n- Songs that wouldn't load, with BitChord skipping from one to the next. YouTube had started refusing the ways 1.3 asks for songs. This version adds one that works and repairs another.\n\nNothing else has changed since 1.3.\n\nInstall over the previous app. Downloads, Library & Settings are kept.\n\nInstall from the sideload source https://bitchord.zolsia.com/source.json. The attached IPA is build 11, the same file as on the source. SHA-256: 3a786631ed4c031dcada2b8d197c530374529f80566d8a9f5fff14cc16b76f94.",
+              "downloadURL": "https://github.com/maanya145/BitChord-iOS/releases/download/v1.3.1/BitChord-1.3.1-11.ipa",
+              "size": 58272974,
+              "minOSVersion": "17.0",
+              "releaseTag": "v1.3.1",
+              "source": "https://github.com/maanya145/BitChord-iOS/releases/tag/v1.3.1",
+              "assetUploadedAt": "2026-12-29T08:37:40Z",
+              "assetID": "963875358",
+              "assetDigest": "sha256:3a786631ed4c031dcada2b8d197c530374529f80566d8a9f5fff14cc16b76f94"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.3.1",
+          "date": "2026-12-29",
+          "publishedAt": "2026-12-29T08:38:25Z",
+          "releasePublishedAt": "2026-12-29T08:38:25Z",
+          "prerelease": false,
+          "buildVersion": "11",
+          "buildNumber": "11",
+          "localizedDescription": "Fixed\n- Songs that wouldn't load, with BitChord skipping from one to the next. YouTube had started refusing the ways 1.3 asks for songs. This version adds one that works and repairs another.\n\nNothing else has changed since 1.3.\n\nInstall over the previous app. Downloads, Library & Settings are kept.\n\nInstall from the sideload source https://bitchord.zolsia.com/source.json. The attached IPA is build 11, the same file as on the source. SHA-256: 3a786631ed4c031dcada2b8d197c530374529f80566d8a9f5fff14cc16b76f94.",
+          "downloadURL": "https://github.com/maanya145/BitChord-iOS/releases/download/v1.3.1/BitChord-1.3.1-11.ipa",
+          "size": 58272974,
+          "minOSVersion": "17.0",
+          "releaseTag": "v1.3.1",
+          "source": "https://github.com/maanya145/BitChord-iOS/releases/tag/v1.3.1",
+          "assetUploadedAt": "2026-12-29T08:37:40Z",
+          "assetID": "963875358",
+          "assetDigest": "sha256:3a786631ed4c031dcada2b8d197c530374529f80566d8a9f5fff14cc16b76f94"
+        }
+      ],
+      "version": "1.3.1",
+      "versionDate": "2026-12-29",
+      "versionDescription": "Fixed\n- Songs that wouldn't load, with BitChord skipping from one to the next. YouTube had started refusing the ways 1.3 asks for songs. This version adds one that works and repairs another.\n\nNothing else has changed since 1.3.\n\nInstall over the previous app. Downloads, Library & Settings are kept.\n\nInstall from the sideload source https://bitchord.zolsia.com/source.json. The attached IPA is build 11, the same file as on the source. SHA-256: 3a786631ed4c031dcada2b8d197c530374529f80566d8a9f5fff14cc16b76f94.",
+      "downloadURL": "https://github.com/maanya145/BitChord-iOS/releases/download/v1.3.1/BitChord-1.3.1-11.ipa",
+      "size": 58272974,
+      "minOSVersion": "17.0",
+      "sourceGroup": "music",
+      "installNotes": "第三方客户端，不含音乐版权授权；请使用合法曲库与服务。",
+      "installNotesSource": "https://github.com/maanya145/BitChord-iOS/releases/tag/v1.3.1"
     },
     {
       "name": "Breeze",
@@ -1742,6 +2083,74 @@
       "installNotesSource": "https://github.com/moffatman/chan/releases/tag/v1.2.9%2B126-forked-engine"
     },
     {
+      "name": "cilicili",
+      "bundleIdentifier": "com.rayc.cilicili",
+      "developerName": "Rone89",
+      "subtitle": "SwiftUI B 站客户端",
+      "localizedDescription": "原生 SwiftUI 的第三方 Bilibili 浏览、动态、视频与弹幕客户端。\n\n上游项目：https://github.com/Rone89/cilicili\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/Rone89.png?size=460",
+      "tintColor": "#36D9AD",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2.3.2",
+              "date": "2026-12-30",
+              "publishedAt": "2026-12-30T11:53:42Z",
+              "releasePublishedAt": "2026-12-30T11:53:42Z",
+              "prerelease": false,
+              "buildVersion": "1358",
+              "buildNumber": "1358",
+              "localizedDescription": "v2.3.2 更新说明（Build 1358）\n\n本版本在 v2.3.1（Build 1324）基础上累计合入 Build 1325–1358（共 81 次提交），带来 全链路 P0/P1/P2 深度性能与起播加速重构、免登录 1080P 开关、闪退与内存水位诊断（支持一键复制与导出 .txt）、视频播放页 Apple HIG 纯白底体系与 App Store 同款操作按钮精修、原生 Liquid Glass 返回历史菜单全面修复（含设置页三级及以上页面）、动态页蜂窝 UP 列表与自动加载、评论自动展开折叠与无限加载修复，以及 PR #109 可选首页底栏 与 PR #110 分层水平边距重构。\n\n---\n一、播放起播加速、免登录 1080P 与实验转正（Build 1342–1344, 1348, 1352, 1355）\n- 三轮全链路性能优化（P0 / P1 / P2，Build 1339, 1342–1344）：\n  - 缓存 I/O、评论 gRPC 与消息解码全面移出主线程；VideoRangeCache 实现异步读盘、3 MiB/1 MiB 背压与原子零拷贝接管；收紧富文本/表情/评论缓存并消除图片双写，显著降低峰值内存占用。\n  - 解锁静态弹幕 120Hz、优化直播弹幕突发表演与 LiveHLSLocalPrefetchProxy 内存泄漏及连接复用；竖屏折叠改由 UIKit 驱动、二级滚动几何量化、消除 Zoomy CPU 离屏绘制。\n- 高码率起播 P90 长尾专项优化（Build 1348）：大首片优先走并行分块传输、起播慢速 CDN 主动切源、优化 Sta…",
+              "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.3.2/bili-release-unsigned.ipa",
+              "size": 27950890,
+              "minOSVersion": "26.1",
+              "releaseTag": "v2.3.2",
+              "source": "https://github.com/Rone89/cilicili/releases/tag/v2.3.2",
+              "assetUploadedAt": "2026-12-30T11:53:27Z",
+              "assetID": "971394524",
+              "assetDigest": "sha256:dbaebf9ecd7db78060bcd5dcc4bd4cc1be04b1dfb58bd91df0e8ac812346d6c3"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "2.3.2",
+          "date": "2026-12-30",
+          "publishedAt": "2026-12-30T11:53:42Z",
+          "releasePublishedAt": "2026-12-30T11:53:42Z",
+          "prerelease": false,
+          "buildVersion": "1358",
+          "buildNumber": "1358",
+          "localizedDescription": "v2.3.2 更新说明（Build 1358）\n\n本版本在 v2.3.1（Build 1324）基础上累计合入 Build 1325–1358（共 81 次提交），带来 全链路 P0/P1/P2 深度性能与起播加速重构、免登录 1080P 开关、闪退与内存水位诊断（支持一键复制与导出 .txt）、视频播放页 Apple HIG 纯白底体系与 App Store 同款操作按钮精修、原生 Liquid Glass 返回历史菜单全面修复（含设置页三级及以上页面）、动态页蜂窝 UP 列表与自动加载、评论自动展开折叠与无限加载修复，以及 PR #109 可选首页底栏 与 PR #110 分层水平边距重构。\n\n---\n一、播放起播加速、免登录 1080P 与实验转正（Build 1342–1344, 1348, 1352, 1355）\n- 三轮全链路性能优化（P0 / P1 / P2，Build 1339, 1342–1344）：\n  - 缓存 I/O、评论 gRPC 与消息解码全面移出主线程；VideoRangeCache 实现异步读盘、3 MiB/1 MiB 背压与原子零拷贝接管；收紧富文本/表情/评论缓存并消除图片双写，显著降低峰值内存占用。\n  - 解锁静态弹幕 120Hz、优化直播弹幕突发表演与 LiveHLSLocalPrefetchProxy 内存泄漏及连接复用；竖屏折叠改由 UIKit 驱动、二级滚动几何量化、消除 Zoomy CPU 离屏绘制。\n- 高码率起播 P90 长尾专项优化（Build 1348）：大首片优先走并行分块传输、起播慢速 CDN 主动切源、优化 Sta…",
+          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.3.2/bili-release-unsigned.ipa",
+          "size": 27950890,
+          "minOSVersion": "26.1",
+          "releaseTag": "v2.3.2",
+          "source": "https://github.com/Rone89/cilicili/releases/tag/v2.3.2",
+          "assetUploadedAt": "2026-12-30T11:53:27Z",
+          "assetID": "971394524",
+          "assetDigest": "sha256:dbaebf9ecd7db78060bcd5dcc4bd4cc1be04b1dfb58bd91df0e8ac812346d6c3"
+        }
+      ],
+      "version": "2.3.2",
+      "versionDate": "2026-12-30",
+      "versionDescription": "v2.3.2 更新说明（Build 1358）\n\n本版本在 v2.3.1（Build 1324）基础上累计合入 Build 1325–1358（共 81 次提交），带来 全链路 P0/P1/P2 深度性能与起播加速重构、免登录 1080P 开关、闪退与内存水位诊断（支持一键复制与导出 .txt）、视频播放页 Apple HIG 纯白底体系与 App Store 同款操作按钮精修、原生 Liquid Glass 返回历史菜单全面修复（含设置页三级及以上页面）、动态页蜂窝 UP 列表与自动加载、评论自动展开折叠与无限加载修复，以及 PR #109 可选首页底栏 与 PR #110 分层水平边距重构。\n\n---\n一、播放起播加速、免登录 1080P 与实验转正（Build 1342–1344, 1348, 1352, 1355）\n- 三轮全链路性能优化（P0 / P1 / P2，Build 1339, 1342–1344）：\n  - 缓存 I/O、评论 gRPC 与消息解码全面移出主线程；VideoRangeCache 实现异步读盘、3 MiB/1 MiB 背压与原子零拷贝接管；收紧富文本/表情/评论缓存并消除图片双写，显著降低峰值内存占用。\n  - 解锁静态弹幕 120Hz、优化直播弹幕突发表演与 LiveHLSLocalPrefetchProxy 内存泄漏及连接复用；竖屏折叠改由 UIKit 驱动、二级滚动几何量化、消除 Zoomy CPU 离屏绘制。\n- 高码率起播 P90 长尾专项优化（Build 1348）：大首片优先走并行分块传输、起播慢速 CDN 主动切源、优化 Sta…",
+      "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.3.2/bili-release-unsigned.ipa",
+      "size": 27950890,
+      "minOSVersion": "26.1",
+      "sourceGroup": "video",
+      "installNotes": "需自行签名；遵守平台服务条款，登录未做真机验证。",
+      "installNotesSource": "https://github.com/Rone89/cilicili/releases/tag/v2.3.2"
+    },
+    {
       "name": "Code App",
       "bundleIdentifier": "thebaselab.VS-Code",
       "developerName": "thebaselab",
@@ -1941,6 +2350,74 @@
       "minOSVersion": "15.0",
       "installNotes": "由收录请求 #18 自动添加。Bundle ID com.cupo.x 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS 15.0，源里的真实值以 IPA 内 Info.plist 为准。",
       "installNotesSource": "https://github.com/kbykb/CupO-X"
+    },
+    {
+      "name": "Dartotsu",
+      "bundleIdentifier": "ani.aayush262.dartotsu",
+      "developerName": "aayush2622",
+      "subtitle": "动漫与漫画追踪",
+      "localizedDescription": "基于 Dantotsu 的多平台追踪和浏览客户端。\n\n上游项目：https://github.com/aayush2622/Dartotsu\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/aayush2622.png?size=460",
+      "tintColor": "#4E8DF5",
+      "category": "books",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.2.2",
+              "date": "2026-11-24",
+              "publishedAt": "2026-11-24T19:23:49Z",
+              "releasePublishedAt": "2026-11-24T18:50:07Z",
+              "prerelease": false,
+              "buildVersion": "1.2.2",
+              "buildNumber": "1.2.2",
+              "localizedDescription": "🎉 New Features\n* 7a7659c7: feat: custom download amount and bulk select in the episode and chapter list\n* a06bdbd4: feat: animated SVGs play in a web view layer so SMIL, CSS animations and external images work\n* f6933146: feat(mangabaka): add recommended section to home layout (#193)\n* 9e8a9275: feat: Simkl home rows split into anime and movies & series, restore the Trakt strings lost in the merge\n* 905b8b93: feat: own sign-in channel replaces flutter_web_auth_2 (Android Custom Tab with a callback activity, ASWebAuthenticationSession on iOS and macOS, sturdier desktop loopback)\n* 89c93af7: feat: Simkl list shows anime, shows and movies with type chips\n* 65f9cc89: feat: custom Trakt client ID…",
+              "downloadURL": "https://github.com/aayush2622/Dartotsu/releases/download/v1.2.2/Dartotsu-iOS-v1.2.2.ipa",
+              "size": 88947089,
+              "minOSVersion": "15.0",
+              "releaseTag": "v1.2.2",
+              "source": "https://github.com/aayush2622/Dartotsu/releases/tag/v1.2.2",
+              "assetUploadedAt": "2026-11-24T19:23:49Z",
+              "assetID": "788531111",
+              "assetDigest": "sha256:2d6f059a15048b97ea51157aa42c970f799a56bb9e51596230de108a8c0280b8"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.2.2",
+          "date": "2026-11-24",
+          "publishedAt": "2026-11-24T19:23:49Z",
+          "releasePublishedAt": "2026-11-24T18:50:07Z",
+          "prerelease": false,
+          "buildVersion": "1.2.2",
+          "buildNumber": "1.2.2",
+          "localizedDescription": "🎉 New Features\n* 7a7659c7: feat: custom download amount and bulk select in the episode and chapter list\n* a06bdbd4: feat: animated SVGs play in a web view layer so SMIL, CSS animations and external images work\n* f6933146: feat(mangabaka): add recommended section to home layout (#193)\n* 9e8a9275: feat: Simkl home rows split into anime and movies & series, restore the Trakt strings lost in the merge\n* 905b8b93: feat: own sign-in channel replaces flutter_web_auth_2 (Android Custom Tab with a callback activity, ASWebAuthenticationSession on iOS and macOS, sturdier desktop loopback)\n* 89c93af7: feat: Simkl list shows anime, shows and movies with type chips\n* 65f9cc89: feat: custom Trakt client ID…",
+          "downloadURL": "https://github.com/aayush2622/Dartotsu/releases/download/v1.2.2/Dartotsu-iOS-v1.2.2.ipa",
+          "size": 88947089,
+          "minOSVersion": "15.0",
+          "releaseTag": "v1.2.2",
+          "source": "https://github.com/aayush2622/Dartotsu/releases/tag/v1.2.2",
+          "assetUploadedAt": "2026-11-24T19:23:49Z",
+          "assetID": "788531111",
+          "assetDigest": "sha256:2d6f059a15048b97ea51157aa42c970f799a56bb9e51596230de108a8c0280b8"
+        }
+      ],
+      "version": "1.2.2",
+      "versionDate": "2026-11-24",
+      "versionDescription": "🎉 New Features\n* 7a7659c7: feat: custom download amount and bulk select in the episode and chapter list\n* a06bdbd4: feat: animated SVGs play in a web view layer so SMIL, CSS animations and external images work\n* f6933146: feat(mangabaka): add recommended section to home layout (#193)\n* 9e8a9275: feat: Simkl home rows split into anime and movies & series, restore the Trakt strings lost in the merge\n* 905b8b93: feat: own sign-in channel replaces flutter_web_auth_2 (Android Custom Tab with a callback activity, ASWebAuthenticationSession on iOS and macOS, sturdier desktop loopback)\n* 89c93af7: feat: Simkl list shows anime, shows and movies with type chips\n* 65f9cc89: feat: custom Trakt client ID…",
+      "downloadURL": "https://github.com/aayush2622/Dartotsu/releases/download/v1.2.2/Dartotsu-iOS-v1.2.2.ipa",
+      "size": 88947089,
+      "minOSVersion": "15.0",
+      "sourceGroup": "acg",
+      "installNotes": "第三方扩展和媒体来源需用户自行审核并合法使用。",
+      "installNotesSource": "https://github.com/aayush2622/Dartotsu/releases/tag/v1.2.2"
     },
     {
       "name": "DebToIPA",
@@ -2369,6 +2846,74 @@
       "installNotesSource": "https://github.com/MaftyManicEMU/DukeX"
     },
     {
+      "name": "Dusklight",
+      "bundleIdentifier": "dev.twilitrealm.dusk",
+      "developerName": "TwilitRealm",
+      "subtitle": "经典冒险游戏移植",
+      "localizedDescription": "跨平台经典冒险游戏引擎移植。\n\n上游项目：https://github.com/TwilitRealm/dusklight\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/TwilitRealm.png?size=460",
+      "tintColor": "#CFA94A",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2.0.4",
+              "date": "2026-12-18",
+              "publishedAt": "2026-12-18T00:11:13Z",
+              "releasePublishedAt": "2026-12-18T00:11:13Z",
+              "prerelease": false,
+              "buildVersion": "2.0.4.0",
+              "buildNumber": "2.0.4.0",
+              "localizedDescription": "Player-facing:\r\n\r\n* Added: Infinite Epona stamina cheat. (PR)\r\n* Added: Setting to disable hit stun freeze frames (PR)\r\n* Added: Setting to disable culling objects by distance (Commit)\r\n* Fixed: Crash when entering Malo Mart after completing the side-quest (PR)\r\n* Fixed: Crash for people in certain time zones. (PR, Aurora PR)\r\n\r\nDevelopers/mod API:\r\n\r\n* Fixed: audio_res music sample wave replacements not working. (PR)\r\n* Changed: We now compile against C++23. (PR)\r\n* Fixed: Compile warning from lacking delete overload for placement new (PR)\r\n* Fixed: Random spelling fix (PR)\r\n* Fixed: Fix Apple builds due to SDK version issues (PR)\r\n* Fixed: Skip LOAD_COPYDATE as it produced a warning on som…",
+              "downloadURL": "https://github.com/TwilitRealm/dusklight/releases/download/v2.0.4/Dusklight-v2.0.4-ios-arm64.ipa",
+              "size": 37094188,
+              "minOSVersion": "14.0",
+              "releaseTag": "v2.0.4",
+              "source": "https://github.com/TwilitRealm/dusklight/releases/tag/v2.0.4",
+              "assetUploadedAt": "2026-12-18T00:08:13Z",
+              "assetID": "898494585",
+              "assetDigest": "sha256:35a44ef8011d514febb2ffac661971458e736c9dea70d6277c6378a999288cc9"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "2.0.4",
+          "date": "2026-12-18",
+          "publishedAt": "2026-12-18T00:11:13Z",
+          "releasePublishedAt": "2026-12-18T00:11:13Z",
+          "prerelease": false,
+          "buildVersion": "2.0.4.0",
+          "buildNumber": "2.0.4.0",
+          "localizedDescription": "Player-facing:\r\n\r\n* Added: Infinite Epona stamina cheat. (PR)\r\n* Added: Setting to disable hit stun freeze frames (PR)\r\n* Added: Setting to disable culling objects by distance (Commit)\r\n* Fixed: Crash when entering Malo Mart after completing the side-quest (PR)\r\n* Fixed: Crash for people in certain time zones. (PR, Aurora PR)\r\n\r\nDevelopers/mod API:\r\n\r\n* Fixed: audio_res music sample wave replacements not working. (PR)\r\n* Changed: We now compile against C++23. (PR)\r\n* Fixed: Compile warning from lacking delete overload for placement new (PR)\r\n* Fixed: Random spelling fix (PR)\r\n* Fixed: Fix Apple builds due to SDK version issues (PR)\r\n* Fixed: Skip LOAD_COPYDATE as it produced a warning on som…",
+          "downloadURL": "https://github.com/TwilitRealm/dusklight/releases/download/v2.0.4/Dusklight-v2.0.4-ios-arm64.ipa",
+          "size": 37094188,
+          "minOSVersion": "14.0",
+          "releaseTag": "v2.0.4",
+          "source": "https://github.com/TwilitRealm/dusklight/releases/tag/v2.0.4",
+          "assetUploadedAt": "2026-12-18T00:08:13Z",
+          "assetID": "898494585",
+          "assetDigest": "sha256:35a44ef8011d514febb2ffac661971458e736c9dea70d6277c6378a999288cc9"
+        }
+      ],
+      "version": "2.0.4",
+      "versionDate": "2026-12-18",
+      "versionDescription": "Player-facing:\r\n\r\n* Added: Infinite Epona stamina cheat. (PR)\r\n* Added: Setting to disable hit stun freeze frames (PR)\r\n* Added: Setting to disable culling objects by distance (Commit)\r\n* Fixed: Crash when entering Malo Mart after completing the side-quest (PR)\r\n* Fixed: Crash for people in certain time zones. (PR, Aurora PR)\r\n\r\nDevelopers/mod API:\r\n\r\n* Fixed: audio_res music sample wave replacements not working. (PR)\r\n* Changed: We now compile against C++23. (PR)\r\n* Fixed: Compile warning from lacking delete overload for placement new (PR)\r\n* Fixed: Random spelling fix (PR)\r\n* Fixed: Fix Apple builds due to SDK version issues (PR)\r\n* Fixed: Skip LOAD_COPYDATE as it produced a warning on som…",
+      "downloadURL": "https://github.com/TwilitRealm/dusklight/releases/download/v2.0.4/Dusklight-v2.0.4-ios-arm64.ipa",
+      "size": 37094188,
+      "minOSVersion": "14.0",
+      "sourceGroup": "games",
+      "installNotes": "仅收录官方 iOS ARM64 发行；游戏资源须自行准备有权使用的副本。",
+      "installNotesSource": "https://github.com/TwilitRealm/dusklight/releases/tag/v2.0.4"
+    },
+    {
       "name": "EhPanda",
       "bundleIdentifier": "app.ehpanda",
       "developerName": "EhPanda Team",
@@ -2570,6 +3115,74 @@
       "downloadURL": "https://github.com/EhPanda-Team/EhPanda/releases/download/3.1.0/EhPanda-AltStore.ipa",
       "size": 21045449,
       "minOSVersion": "27.0"
+    },
+    {
+      "name": "ePhone",
+      "bundleIdentifier": "com.ephone.app",
+      "developerName": "ePhone-ios",
+      "subtitle": "手机系统模拟器",
+      "localizedDescription": "在 iPhone/iPad 上运行虚拟手机与移动操作系统。\n\n上游项目：https://github.com/ePhone-ios/ePhone\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/ePhone-ios.png?size=460",
+      "tintColor": "#42D142",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2.2.18",
+              "date": "2027-01-02",
+              "publishedAt": "2027-01-02T01:01:26Z",
+              "releasePublishedAt": "2027-01-02T01:01:26Z",
+              "prerelease": false,
+              "buildVersion": "85",
+              "buildNumber": "85",
+              "localizedDescription": "Ad-hoc signed IPA for iPhone and iPad. ePhone 2.2.18, build 85.\n\n- File: ePhone-2.2.18-adhoc.ipa (92,584,632 bytes)\n- SHA-256: 591611a03494061f4ba34d9a42c2b3a2ab30852d2cc3704e4953998bfdf8731e\n- Needs: iOS 15.0 or later\n\nThis file does not install by itself. Sign it with your own certificate (AltStore, SideStore, Sideloadly, Feather or Xcode) or install it with TrollStore on a supported iOS version. Steps: https://ephone-ios.github.io/ePhone/installation/\nWhat is new in 2.2.18\n\nePhone 2.2.18 brings Discord Rich Presence. You can show your virtual phone on your Discord profile, with the system you are running and how long it has been on.\n\n- Show your phone on Discord. Go to Settings → Discord…",
+              "downloadURL": "https://github.com/ePhone-ios/ePhone/releases/download/v2.2.18-build.85/ePhone-2.2.18-adhoc.ipa",
+              "size": 92584632,
+              "minOSVersion": "15.0",
+              "releaseTag": "v2.2.18-build.85",
+              "source": "https://github.com/ePhone-ios/ePhone/releases/tag/v2.2.18-build.85",
+              "assetUploadedAt": "2027-01-02T01:01:21Z",
+              "assetID": "986835793",
+              "assetDigest": "sha256:591611a03494061f4ba34d9a42c2b3a2ab30852d2cc3704e4953998bfdf8731e"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "2.2.18",
+          "date": "2027-01-02",
+          "publishedAt": "2027-01-02T01:01:26Z",
+          "releasePublishedAt": "2027-01-02T01:01:26Z",
+          "prerelease": false,
+          "buildVersion": "85",
+          "buildNumber": "85",
+          "localizedDescription": "Ad-hoc signed IPA for iPhone and iPad. ePhone 2.2.18, build 85.\n\n- File: ePhone-2.2.18-adhoc.ipa (92,584,632 bytes)\n- SHA-256: 591611a03494061f4ba34d9a42c2b3a2ab30852d2cc3704e4953998bfdf8731e\n- Needs: iOS 15.0 or later\n\nThis file does not install by itself. Sign it with your own certificate (AltStore, SideStore, Sideloadly, Feather or Xcode) or install it with TrollStore on a supported iOS version. Steps: https://ephone-ios.github.io/ePhone/installation/\nWhat is new in 2.2.18\n\nePhone 2.2.18 brings Discord Rich Presence. You can show your virtual phone on your Discord profile, with the system you are running and how long it has been on.\n\n- Show your phone on Discord. Go to Settings → Discord…",
+          "downloadURL": "https://github.com/ePhone-ios/ePhone/releases/download/v2.2.18-build.85/ePhone-2.2.18-adhoc.ipa",
+          "size": 92584632,
+          "minOSVersion": "15.0",
+          "releaseTag": "v2.2.18-build.85",
+          "source": "https://github.com/ePhone-ios/ePhone/releases/tag/v2.2.18-build.85",
+          "assetUploadedAt": "2027-01-02T01:01:21Z",
+          "assetID": "986835793",
+          "assetDigest": "sha256:591611a03494061f4ba34d9a42c2b3a2ab30852d2cc3704e4953998bfdf8731e"
+        }
+      ],
+      "version": "2.2.18",
+      "versionDate": "2027-01-02",
+      "versionDescription": "Ad-hoc signed IPA for iPhone and iPad. ePhone 2.2.18, build 85.\n\n- File: ePhone-2.2.18-adhoc.ipa (92,584,632 bytes)\n- SHA-256: 591611a03494061f4ba34d9a42c2b3a2ab30852d2cc3704e4953998bfdf8731e\n- Needs: iOS 15.0 or later\n\nThis file does not install by itself. Sign it with your own certificate (AltStore, SideStore, Sideloadly, Feather or Xcode) or install it with TrollStore on a supported iOS version. Steps: https://ephone-ios.github.io/ePhone/installation/\nWhat is new in 2.2.18\n\nePhone 2.2.18 brings Discord Rich Presence. You can show your virtual phone on your Discord profile, with the system you are running and how long it has been on.\n\n- Show your phone on Discord. Go to Settings → Discord…",
+      "downloadURL": "https://github.com/ePhone-ios/ePhone/releases/download/v2.2.18-build.85/ePhone-2.2.18-adhoc.ipa",
+      "size": 92584632,
+      "minOSVersion": "15.0",
+      "sourceGroup": "other",
+      "installNotes": "官方 ad-hoc IPA 仍需自行签名；系统镜像需另行准备并遵守其授权，JIT 为可选加速，实际性能与储存需求因系统而异。",
+      "installNotesSource": "https://github.com/ePhone-ios/ePhone/releases/tag/v2.2.18-build.85"
     },
     {
       "name": "Erosion-CN",
@@ -9106,6 +9719,74 @@
       "installNotesSource": "https://github.com/StikDebug/StikDebug"
     },
     {
+      "name": "Swift C001APK",
+      "bundleIdentifier": "app.asxw.s001.ios",
+      "developerName": "AsrielXuwu",
+      "subtitle": "原生酷安客户端",
+      "localizedDescription": "SwiftUI 原生第三方酷安客户端。\n\n上游项目：https://github.com/AsrielXuwu/swift-c001apk\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/AsrielXuwu.png?size=460",
+      "tintColor": "#36D9AD",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "3.0.0",
+              "date": "2026-12-22",
+              "publishedAt": "2026-12-22T02:08:57Z",
+              "releasePublishedAt": "2026-12-22T02:08:57Z",
+              "prerelease": false,
+              "buildVersion": "1",
+              "buildNumber": "1",
+              "localizedDescription": "Swift C001APK（S001）v3.0.0\n\n> iOS 端最好的酷安第三方客户端，没有之一\n🏷️ 版本与提交信息\n- Tag 版本：v3.0.0\n- Commit：821b06f — v3.0.0 - 现已可发布几乎所有类型的动态 - 话题/数码设备/应用/看看号等详情页可直接发布动态 - 调整分类滚轮/提示线的触控范围，增加分类滚轮/提示线默认收起不自动展开的选项，可调节提示线上下高度 - 优化发布动态按钮，新增收起/展开键盘按钮 - 优化动态中可跳转内容触发范围 - 修复应用详情页评论不加载的问题 - 优化发动态/评论/转发等弹窗中按钮的强调色\n📦 安装包下载与加速镜像\n- 直接下载（指定版本）：Swift-C001APK-v3.0.0-unsigned.ipa\n- 直接下载（固定文件名）：Swift-C001APK-unsigned.ipa\n- 🚀 GitHub 代理加速下载（ghproxy）：Swift-C001APK-unsigned.ipa\n🔧 安装方式\n- AltStore / SideStore / Sideloadly / 轻松签（ESign）：导入 .ipa 并使用个人 Apple ID 或企业证书签名安装。\n- 导入自定义源\n\nFull Changelog: https://github.com/AsrielXuwu/swift-c001apk/compare/v2.5.2...v3.0.0",
+              "downloadURL": "https://github.com/AsrielXuwu/swift-c001apk/releases/download/v3.0.0/Swift-C001APK-v3.0.0-unsigned.ipa",
+              "size": 11329022,
+              "minOSVersion": "26.1",
+              "releaseTag": "v3.0.0",
+              "source": "https://github.com/AsrielXuwu/swift-c001apk/releases/tag/v3.0.0",
+              "assetUploadedAt": "2026-12-22T02:08:56Z",
+              "assetID": "919020550",
+              "assetDigest": "sha256:981885ae2415a81db58b46e4a6e13fd2b90b766bd594c56c50d5c62eb1ce29a7"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "3.0.0",
+          "date": "2026-12-22",
+          "publishedAt": "2026-12-22T02:08:57Z",
+          "releasePublishedAt": "2026-12-22T02:08:57Z",
+          "prerelease": false,
+          "buildVersion": "1",
+          "buildNumber": "1",
+          "localizedDescription": "Swift C001APK（S001）v3.0.0\n\n> iOS 端最好的酷安第三方客户端，没有之一\n🏷️ 版本与提交信息\n- Tag 版本：v3.0.0\n- Commit：821b06f — v3.0.0 - 现已可发布几乎所有类型的动态 - 话题/数码设备/应用/看看号等详情页可直接发布动态 - 调整分类滚轮/提示线的触控范围，增加分类滚轮/提示线默认收起不自动展开的选项，可调节提示线上下高度 - 优化发布动态按钮，新增收起/展开键盘按钮 - 优化动态中可跳转内容触发范围 - 修复应用详情页评论不加载的问题 - 优化发动态/评论/转发等弹窗中按钮的强调色\n📦 安装包下载与加速镜像\n- 直接下载（指定版本）：Swift-C001APK-v3.0.0-unsigned.ipa\n- 直接下载（固定文件名）：Swift-C001APK-unsigned.ipa\n- 🚀 GitHub 代理加速下载（ghproxy）：Swift-C001APK-unsigned.ipa\n🔧 安装方式\n- AltStore / SideStore / Sideloadly / 轻松签（ESign）：导入 .ipa 并使用个人 Apple ID 或企业证书签名安装。\n- 导入自定义源\n\nFull Changelog: https://github.com/AsrielXuwu/swift-c001apk/compare/v2.5.2...v3.0.0",
+          "downloadURL": "https://github.com/AsrielXuwu/swift-c001apk/releases/download/v3.0.0/Swift-C001APK-v3.0.0-unsigned.ipa",
+          "size": 11329022,
+          "minOSVersion": "26.1",
+          "releaseTag": "v3.0.0",
+          "source": "https://github.com/AsrielXuwu/swift-c001apk/releases/tag/v3.0.0",
+          "assetUploadedAt": "2026-12-22T02:08:56Z",
+          "assetID": "919020550",
+          "assetDigest": "sha256:981885ae2415a81db58b46e4a6e13fd2b90b766bd594c56c50d5c62eb1ce29a7"
+        }
+      ],
+      "version": "3.0.0",
+      "versionDate": "2026-12-22",
+      "versionDescription": "Swift C001APK（S001）v3.0.0\n\n> iOS 端最好的酷安第三方客户端，没有之一\n🏷️ 版本与提交信息\n- Tag 版本：v3.0.0\n- Commit：821b06f — v3.0.0 - 现已可发布几乎所有类型的动态 - 话题/数码设备/应用/看看号等详情页可直接发布动态 - 调整分类滚轮/提示线的触控范围，增加分类滚轮/提示线默认收起不自动展开的选项，可调节提示线上下高度 - 优化发布动态按钮，新增收起/展开键盘按钮 - 优化动态中可跳转内容触发范围 - 修复应用详情页评论不加载的问题 - 优化发动态/评论/转发等弹窗中按钮的强调色\n📦 安装包下载与加速镜像\n- 直接下载（指定版本）：Swift-C001APK-v3.0.0-unsigned.ipa\n- 直接下载（固定文件名）：Swift-C001APK-unsigned.ipa\n- 🚀 GitHub 代理加速下载（ghproxy）：Swift-C001APK-unsigned.ipa\n🔧 安装方式\n- AltStore / SideStore / Sideloadly / 轻松签（ESign）：导入 .ipa 并使用个人 Apple ID 或企业证书签名安装。\n- 导入自定义源\n\nFull Changelog: https://github.com/AsrielXuwu/swift-c001apk/compare/v2.5.2...v3.0.0",
+      "downloadURL": "https://github.com/AsrielXuwu/swift-c001apk/releases/download/v3.0.0/Swift-C001APK-v3.0.0-unsigned.ipa",
+      "size": 11329022,
+      "minOSVersion": "26.1",
+      "sourceGroup": "social",
+      "installNotes": "仅跟踪带版本号的官方未签名资产，不重收同 SHA 的固定别名；不与其他酷安客户端混用账户凭据。",
+      "installNotesSource": "https://github.com/AsrielXuwu/swift-c001apk/releases/tag/v3.0.0"
+    },
+    {
       "name": "Swipt",
       "bundleIdentifier": "io.nekohasekai.swipt",
       "developerName": "nekohasekai",
@@ -10501,6 +11182,74 @@
       "sourceGroup": "video"
     },
     {
+      "name": "VRCM",
+      "bundleIdentifier": "io.github.vrcmteam.vrcm",
+      "developerName": "vrcm-team",
+      "subtitle": "VRChat 社交伴侣",
+      "localizedDescription": "跨平台 VRChat 好友与社区信息管理客户端。\n\n上游项目：https://github.com/vrcm-team/VRCM\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/vrcm-team.png?size=460",
+      "tintColor": "#D043B2",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.1.7",
+              "date": "2026-12-22",
+              "publishedAt": "2026-12-22T22:26:39Z",
+              "releasePublishedAt": "2026-12-22T22:26:39Z",
+              "prerelease": false,
+              "buildVersion": "12",
+              "buildNumber": "12",
+              "localizedDescription": "新增\n\n- 支持通过 Steam、Meta、Google、Apple 或 Discord 登录，也可以在另一台已登录的设备上扫码确认。\n- 首页新增群组房间标签，好友动态可以同时筛选多种活动。\n- 支持展示和编辑 VRChat 勋章，发送或回复戳一戳时可选择库存表情和自定义表情。\n- 可检查并选择领取商店免费道具和 VRC+ 礼包。\n优化\n\n- 大屏搜索支持并排查看结果和详情，剪贴板可以识别分享文案中的 VRChat 链接和内容 ID。\n- 世界标签按类别编辑，世界详情显示 AI 使用声明。收藏分组支持横向切换和长按管理。\n- Windows 启动更快，macOS 使用原生窗口控件。Android 选图支持系统照片选择器。\n- Android 和 iOS 新增用户体验改进计划。使用统计可在“隐私与数据”中关闭，崩溃和错误报告仍会发送。\n修复\n\n- 修复取消添加账号时退出当前会话，以及部分模型切换记录缺失的问题。\n- 修复 VRC+ 额外世界收藏夹未显示，以及收藏列表与编辑结果不同步的问题。\n- 修复桌面端首页滚动回跳和 macOS 窗口最小化后 Dock 缩略图缺失的问题。\n\nNew Features\n\n- Sign in with Steam, Meta, Google, Apple, or Discord, or scan a QR code with a device where you’re already signed in.\n- Find group instances in a dedicated Home tab and combine multiple fil…",
+              "downloadURL": "https://github.com/vrcm-team/VRCM/releases/download/1.1.7/VRCM-v1.1.7.ipa",
+              "size": 27135355,
+              "minOSVersion": "15.3",
+              "releaseTag": "1.1.7",
+              "source": "https://github.com/vrcm-team/VRCM/releases/tag/1.1.7",
+              "assetUploadedAt": "2026-12-22T22:26:36Z",
+              "assetID": "924279063",
+              "assetDigest": "sha256:ee0e5f472a285f28ae10487c4468586f3d16180e75d714c8cc486a3a89ae41e5"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.1.7",
+          "date": "2026-12-22",
+          "publishedAt": "2026-12-22T22:26:39Z",
+          "releasePublishedAt": "2026-12-22T22:26:39Z",
+          "prerelease": false,
+          "buildVersion": "12",
+          "buildNumber": "12",
+          "localizedDescription": "新增\n\n- 支持通过 Steam、Meta、Google、Apple 或 Discord 登录，也可以在另一台已登录的设备上扫码确认。\n- 首页新增群组房间标签，好友动态可以同时筛选多种活动。\n- 支持展示和编辑 VRChat 勋章，发送或回复戳一戳时可选择库存表情和自定义表情。\n- 可检查并选择领取商店免费道具和 VRC+ 礼包。\n优化\n\n- 大屏搜索支持并排查看结果和详情，剪贴板可以识别分享文案中的 VRChat 链接和内容 ID。\n- 世界标签按类别编辑，世界详情显示 AI 使用声明。收藏分组支持横向切换和长按管理。\n- Windows 启动更快，macOS 使用原生窗口控件。Android 选图支持系统照片选择器。\n- Android 和 iOS 新增用户体验改进计划。使用统计可在“隐私与数据”中关闭，崩溃和错误报告仍会发送。\n修复\n\n- 修复取消添加账号时退出当前会话，以及部分模型切换记录缺失的问题。\n- 修复 VRC+ 额外世界收藏夹未显示，以及收藏列表与编辑结果不同步的问题。\n- 修复桌面端首页滚动回跳和 macOS 窗口最小化后 Dock 缩略图缺失的问题。\n\nNew Features\n\n- Sign in with Steam, Meta, Google, Apple, or Discord, or scan a QR code with a device where you’re already signed in.\n- Find group instances in a dedicated Home tab and combine multiple fil…",
+          "downloadURL": "https://github.com/vrcm-team/VRCM/releases/download/1.1.7/VRCM-v1.1.7.ipa",
+          "size": 27135355,
+          "minOSVersion": "15.3",
+          "releaseTag": "1.1.7",
+          "source": "https://github.com/vrcm-team/VRCM/releases/tag/1.1.7",
+          "assetUploadedAt": "2026-12-22T22:26:36Z",
+          "assetID": "924279063",
+          "assetDigest": "sha256:ee0e5f472a285f28ae10487c4468586f3d16180e75d714c8cc486a3a89ae41e5"
+        }
+      ],
+      "version": "1.1.7",
+      "versionDate": "2026-12-22",
+      "versionDescription": "新增\n\n- 支持通过 Steam、Meta、Google、Apple 或 Discord 登录，也可以在另一台已登录的设备上扫码确认。\n- 首页新增群组房间标签，好友动态可以同时筛选多种活动。\n- 支持展示和编辑 VRChat 勋章，发送或回复戳一戳时可选择库存表情和自定义表情。\n- 可检查并选择领取商店免费道具和 VRC+ 礼包。\n优化\n\n- 大屏搜索支持并排查看结果和详情，剪贴板可以识别分享文案中的 VRChat 链接和内容 ID。\n- 世界标签按类别编辑，世界详情显示 AI 使用声明。收藏分组支持横向切换和长按管理。\n- Windows 启动更快，macOS 使用原生窗口控件。Android 选图支持系统照片选择器。\n- Android 和 iOS 新增用户体验改进计划。使用统计可在“隐私与数据”中关闭，崩溃和错误报告仍会发送。\n修复\n\n- 修复取消添加账号时退出当前会话，以及部分模型切换记录缺失的问题。\n- 修复 VRC+ 额外世界收藏夹未显示，以及收藏列表与编辑结果不同步的问题。\n- 修复桌面端首页滚动回跳和 macOS 窗口最小化后 Dock 缩略图缺失的问题。\n\nNew Features\n\n- Sign in with Steam, Meta, Google, Apple, or Discord, or scan a QR code with a device where you’re already signed in.\n- Find group instances in a dedicated Home tab and combine multiple fil…",
+      "downloadURL": "https://github.com/vrcm-team/VRCM/releases/download/1.1.7/VRCM-v1.1.7.ipa",
+      "size": 27135355,
+      "minOSVersion": "15.3",
+      "sourceGroup": "social",
+      "installNotes": "需自行登录 VRChat；上游新增使用统计，可在隐私与数据中关闭。",
+      "installNotesSource": "https://github.com/vrcm-team/VRCM/releases/tag/1.1.7"
+    },
+    {
       "name": "Yattee",
       "bundleIdentifier": "stream.yattee.app",
       "developerName": "Yattee contributors",
@@ -10775,6 +11524,74 @@
         "https://raw.githubusercontent.com/huamurui/zhihu-minus-minus/main/docs/screenshot/v0.0.2/photo_11_2026-03-09_01-45-47.jpg",
         "https://raw.githubusercontent.com/huamurui/zhihu-minus-minus/main/docs/screenshot/v0.0.2/photo_12_2026-03-09_01-45-47.jpg"
       ]
+    },
+    {
+      "name": "哔帆 BiliSail",
+      "bundleIdentifier": "dev.bilisail.bilisail",
+      "developerName": "CKopoer",
+      "subtitle": "跨平台 B 站客户端",
+      "localizedDescription": "支持多标签、弹幕、播放、下载及投屏的开源第三方客户端。\n\n上游项目：https://github.com/CKopoer/BiliSail\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/CKopoer.png?size=460",
+      "tintColor": "#F26D9C",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.3.5",
+              "date": "2027-01-01",
+              "publishedAt": "2027-01-01T17:20:16Z",
+              "releasePublishedAt": "2027-01-01T17:20:16Z",
+              "prerelease": false,
+              "buildVersion": "4",
+              "buildNumber": "4",
+              "localizedDescription": "> ⚠️ 重要提醒\n>\n> 重要版本更新！！！各平台支持原生分层输出，高清晰度、HDR、杜比视界性能大幅优化，设置 → 画质与声音 → 视频输出开启，同时加入插帧、超分辨率，建议更新\n\nBiliSail 1.3.5+4 · 剪贴板播放链接、字幕偏好与播放页布局 ⛵\n\n本次汇总自 1.3.5+2 以来的更新。复制哔哩哔哩链接后，切回哔帆即可确认打开。你可以选择何时自动显示 AI 字幕，在快速设置里预览不同宽度的播放页，也可以让精选视频的标题和互动按钮随播放控件一起隐藏。\n\n🔗 剪贴板与快速设置\n\n- 识别播放链接 启动或切回应用时，哔帆会在本地识别剪贴板中的视频、直播、影视和课程链接，也支持 BV 号、AV 号和分享文案中的 b23.tv 短链。确认后才联网解析或打开，并保留链接中有效的分 P 和播放时间。\n- 剪贴板访问 这项功能默认开启，手机系统可能提示剪贴板访问。可在「设置 → 导航与布局 → 工作区」关闭「自动识别剪贴板播放链接」。电视设备和电视模式下不会自动读取。\n- 播放页布局预览 在「快速设置 → 播放页布局」中拖动「示例页宽」，可对比上下布局和左右分栏的效果。视频、番剧、课程和直播可分别设置标题与简介的位置，也可统一调整分栏起始宽度、右侧栏宽度和是否自动收起。确认后才保存。\n\n🎬 字幕与播放界面\n\n- 自动开启字幕 在「设置 → 弹幕与字幕」、播放器设置或快速设置中，可选「默认不显示字幕」「优先选择非 AI 字幕」「跳过 AI 字幕」或「静音下允许 AI 字幕」。升级前已开启自动字幕的用户会默认选择「优先选择非 AI 字幕」，只有 AI 字幕时仍会显示。原来关闭的…",
+              "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.5%2B4/BiliSail-1.3.5%2B4-ios-arm64-unsigned.ipa",
+              "size": 32853733,
+              "minOSVersion": "15.0",
+              "releaseTag": "v1.3.5+4",
+              "source": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.5+4",
+              "assetUploadedAt": "2027-01-01T17:10:05Z",
+              "assetID": "984882744",
+              "assetDigest": "sha256:d92c63aa2cffc6ee18160de8a3a61149ba9ef7fc0b17d514bcb54caf8385440f"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.3.5",
+          "date": "2027-01-01",
+          "publishedAt": "2027-01-01T17:20:16Z",
+          "releasePublishedAt": "2027-01-01T17:20:16Z",
+          "prerelease": false,
+          "buildVersion": "4",
+          "buildNumber": "4",
+          "localizedDescription": "> ⚠️ 重要提醒\n>\n> 重要版本更新！！！各平台支持原生分层输出，高清晰度、HDR、杜比视界性能大幅优化，设置 → 画质与声音 → 视频输出开启，同时加入插帧、超分辨率，建议更新\n\nBiliSail 1.3.5+4 · 剪贴板播放链接、字幕偏好与播放页布局 ⛵\n\n本次汇总自 1.3.5+2 以来的更新。复制哔哩哔哩链接后，切回哔帆即可确认打开。你可以选择何时自动显示 AI 字幕，在快速设置里预览不同宽度的播放页，也可以让精选视频的标题和互动按钮随播放控件一起隐藏。\n\n🔗 剪贴板与快速设置\n\n- 识别播放链接 启动或切回应用时，哔帆会在本地识别剪贴板中的视频、直播、影视和课程链接，也支持 BV 号、AV 号和分享文案中的 b23.tv 短链。确认后才联网解析或打开，并保留链接中有效的分 P 和播放时间。\n- 剪贴板访问 这项功能默认开启，手机系统可能提示剪贴板访问。可在「设置 → 导航与布局 → 工作区」关闭「自动识别剪贴板播放链接」。电视设备和电视模式下不会自动读取。\n- 播放页布局预览 在「快速设置 → 播放页布局」中拖动「示例页宽」，可对比上下布局和左右分栏的效果。视频、番剧、课程和直播可分别设置标题与简介的位置，也可统一调整分栏起始宽度、右侧栏宽度和是否自动收起。确认后才保存。\n\n🎬 字幕与播放界面\n\n- 自动开启字幕 在「设置 → 弹幕与字幕」、播放器设置或快速设置中，可选「默认不显示字幕」「优先选择非 AI 字幕」「跳过 AI 字幕」或「静音下允许 AI 字幕」。升级前已开启自动字幕的用户会默认选择「优先选择非 AI 字幕」，只有 AI 字幕时仍会显示。原来关闭的…",
+          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.5%2B4/BiliSail-1.3.5%2B4-ios-arm64-unsigned.ipa",
+          "size": 32853733,
+          "minOSVersion": "15.0",
+          "releaseTag": "v1.3.5+4",
+          "source": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.5+4",
+          "assetUploadedAt": "2027-01-01T17:10:05Z",
+          "assetID": "984882744",
+          "assetDigest": "sha256:d92c63aa2cffc6ee18160de8a3a61149ba9ef7fc0b17d514bcb54caf8385440f"
+        }
+      ],
+      "version": "1.3.5",
+      "versionDate": "2027-01-01",
+      "versionDescription": "> ⚠️ 重要提醒\n>\n> 重要版本更新！！！各平台支持原生分层输出，高清晰度、HDR、杜比视界性能大幅优化，设置 → 画质与声音 → 视频输出开启，同时加入插帧、超分辨率，建议更新\n\nBiliSail 1.3.5+4 · 剪贴板播放链接、字幕偏好与播放页布局 ⛵\n\n本次汇总自 1.3.5+2 以来的更新。复制哔哩哔哩链接后，切回哔帆即可确认打开。你可以选择何时自动显示 AI 字幕，在快速设置里预览不同宽度的播放页，也可以让精选视频的标题和互动按钮随播放控件一起隐藏。\n\n🔗 剪贴板与快速设置\n\n- 识别播放链接 启动或切回应用时，哔帆会在本地识别剪贴板中的视频、直播、影视和课程链接，也支持 BV 号、AV 号和分享文案中的 b23.tv 短链。确认后才联网解析或打开，并保留链接中有效的分 P 和播放时间。\n- 剪贴板访问 这项功能默认开启，手机系统可能提示剪贴板访问。可在「设置 → 导航与布局 → 工作区」关闭「自动识别剪贴板播放链接」。电视设备和电视模式下不会自动读取。\n- 播放页布局预览 在「快速设置 → 播放页布局」中拖动「示例页宽」，可对比上下布局和左右分栏的效果。视频、番剧、课程和直播可分别设置标题与简介的位置，也可统一调整分栏起始宽度、右侧栏宽度和是否自动收起。确认后才保存。\n\n🎬 字幕与播放界面\n\n- 自动开启字幕 在「设置 → 弹幕与字幕」、播放器设置或快速设置中，可选「默认不显示字幕」「优先选择非 AI 字幕」「跳过 AI 字幕」或「静音下允许 AI 字幕」。升级前已开启自动字幕的用户会默认选择「优先选择非 AI 字幕」，只有 AI 字幕时仍会显示。原来关闭的…",
+      "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.5%2B4/BiliSail-1.3.5%2B4-ios-arm64-unsigned.ipa",
+      "size": 32853733,
+      "minOSVersion": "15.0",
+      "sourceGroup": "video",
+      "installNotes": "仅 iOS ARM64 未签名包；默认读取剪贴板识别播放链接，可在设置关闭。",
+      "installNotesSource": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.5%2B4"
     },
     {
       "name": "大富翁4重制版",
@@ -11081,6 +11898,74 @@
       "installNotesSource": "https://github.com/huami1314/WCLab#兼容性"
     },
     {
+      "name": "抖多",
+      "bundleIdentifier": "me.rrmm.douduo",
+      "developerName": "81199000",
+      "subtitle": "第三方抖音客户端",
+      "localizedDescription": "原生 SwiftUI 的短视频、评论、直播及私信客户端。\n\n上游项目：https://github.com/81199000/DouDuo\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/81199000.png?size=460",
+      "tintColor": "#CFA94A",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "3.4.0",
+              "date": "2026-12-31",
+              "publishedAt": "2026-12-31T16:13:32Z",
+              "releasePublishedAt": "2026-12-31T16:13:28Z",
+              "prerelease": false,
+              "buildVersion": "164",
+              "buildNumber": "164",
+              "localizedDescription": "DouDuo 3.4.0\n\n包为未签名 IPA，需要自行签名安装。\n新增功能\n- 「更多」菜单加了画中画开关，打开后退出 App 会自动进小窗；菜单里显示哪些按钮和设置可以自己选\n- 评论和简介里的 @用户 可以点进主页\n- 私信能显示和播放语音消息\n- 手机号登录可以填国家/地区区号\n优化\n- 转发给朋友改回在网页朋友列表里亲手点发送，减少部分账号转发后掉登录的情况\n- 当前视频下载过慢时，自动换连接接着下\n- 「展开」加大，展开回复整行都能点，不容易误触暂停\n修复\n- 播放途中画面卡住、声音还在走时，会自动恢复\n- 系统锁定竖屏时不再被转成横屏\n- 搜索时切后台或熄屏，回来不再跳回推荐\n- 评论面板跟随当前视频更新；折叠屏展开时，从消息打开评论不再误弹底部面板\n- 弹幕偶尔整批消失\n- 看大图时双指滑动不再影响后面的首页\n- 私信转屏后输入栏位置不对\n- iPhone Duo 外屏直播间顶部按钮不再被摄像头挡住\n- 自动续火花：发送后如果登录失效，会自动关闭，不再反复重发\n关注不走失\n项目在 GitHub 81199000/DouDuo，点个 Star、关注 @81199000，避免走失。官网 oneduo.app 是长期固定入口。",
+              "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v3.4.0/DouDuo-3.4.0-unsigned.ipa",
+              "size": 25406829,
+              "minOSVersion": "26.0",
+              "releaseTag": "v3.4.0",
+              "source": "https://github.com/81199000/DouDuo/releases/tag/v3.4.0",
+              "assetUploadedAt": "2026-12-31T16:13:32Z",
+              "assetID": "978983166",
+              "assetDigest": "sha256:22cdf92e43ef2f8166af0cfc532c468c39ded3a1b4ef4843a654f5b221f11d55"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "3.4.0",
+          "date": "2026-12-31",
+          "publishedAt": "2026-12-31T16:13:32Z",
+          "releasePublishedAt": "2026-12-31T16:13:28Z",
+          "prerelease": false,
+          "buildVersion": "164",
+          "buildNumber": "164",
+          "localizedDescription": "DouDuo 3.4.0\n\n包为未签名 IPA，需要自行签名安装。\n新增功能\n- 「更多」菜单加了画中画开关，打开后退出 App 会自动进小窗；菜单里显示哪些按钮和设置可以自己选\n- 评论和简介里的 @用户 可以点进主页\n- 私信能显示和播放语音消息\n- 手机号登录可以填国家/地区区号\n优化\n- 转发给朋友改回在网页朋友列表里亲手点发送，减少部分账号转发后掉登录的情况\n- 当前视频下载过慢时，自动换连接接着下\n- 「展开」加大，展开回复整行都能点，不容易误触暂停\n修复\n- 播放途中画面卡住、声音还在走时，会自动恢复\n- 系统锁定竖屏时不再被转成横屏\n- 搜索时切后台或熄屏，回来不再跳回推荐\n- 评论面板跟随当前视频更新；折叠屏展开时，从消息打开评论不再误弹底部面板\n- 弹幕偶尔整批消失\n- 看大图时双指滑动不再影响后面的首页\n- 私信转屏后输入栏位置不对\n- iPhone Duo 外屏直播间顶部按钮不再被摄像头挡住\n- 自动续火花：发送后如果登录失效，会自动关闭，不再反复重发\n关注不走失\n项目在 GitHub 81199000/DouDuo，点个 Star、关注 @81199000，避免走失。官网 oneduo.app 是长期固定入口。",
+          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v3.4.0/DouDuo-3.4.0-unsigned.ipa",
+          "size": 25406829,
+          "minOSVersion": "26.0",
+          "releaseTag": "v3.4.0",
+          "source": "https://github.com/81199000/DouDuo/releases/tag/v3.4.0",
+          "assetUploadedAt": "2026-12-31T16:13:32Z",
+          "assetID": "978983166",
+          "assetDigest": "sha256:22cdf92e43ef2f8166af0cfc532c468c39ded3a1b4ef4843a654f5b221f11d55"
+        }
+      ],
+      "version": "3.4.0",
+      "versionDate": "2026-12-31",
+      "versionDescription": "DouDuo 3.4.0\n\n包为未签名 IPA，需要自行签名安装。\n新增功能\n- 「更多」菜单加了画中画开关，打开后退出 App 会自动进小窗；菜单里显示哪些按钮和设置可以自己选\n- 评论和简介里的 @用户 可以点进主页\n- 私信能显示和播放语音消息\n- 手机号登录可以填国家/地区区号\n优化\n- 转发给朋友改回在网页朋友列表里亲手点发送，减少部分账号转发后掉登录的情况\n- 当前视频下载过慢时，自动换连接接着下\n- 「展开」加大，展开回复整行都能点，不容易误触暂停\n修复\n- 播放途中画面卡住、声音还在走时，会自动恢复\n- 系统锁定竖屏时不再被转成横屏\n- 搜索时切后台或熄屏，回来不再跳回推荐\n- 评论面板跟随当前视频更新；折叠屏展开时，从消息打开评论不再误弹底部面板\n- 弹幕偶尔整批消失\n- 看大图时双指滑动不再影响后面的首页\n- 私信转屏后输入栏位置不对\n- iPhone Duo 外屏直播间顶部按钮不再被摄像头挡住\n- 自动续火花：发送后如果登录失效，会自动关闭，不再反复重发\n关注不走失\n项目在 GitHub 81199000/DouDuo，点个 Star、关注 @81199000，避免走失。官网 oneduo.app 是长期固定入口。",
+      "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v3.4.0/DouDuo-3.4.0-unsigned.ipa",
+      "size": 25406829,
+      "minOSVersion": "26.0",
+      "sourceGroup": "video",
+      "installNotes": "仅上游未签名 IPA，非官方客户端；按需使用自己有权访问的内容与账号。",
+      "installNotesSource": "https://github.com/81199000/DouDuo/releases/tag/v3.4.0"
+    },
+    {
       "name": "果多",
       "bundleIdentifier": "me.rrmm.hongguo",
       "developerName": "81199000",
@@ -11148,6 +12033,75 @@
       "size": 17924762,
       "minOSVersion": "18.4",
       "sourceGroup": "video"
+    },
+    {
+      "name": "酷安跨平台版",
+      "bundleIdentifier": "com.coolapk.desktop",
+      "developerName": "coolapk-desktop",
+      "subtitle": "第三方酷安客户端",
+      "localizedDescription": "跨平台非官方酷安社区客户端。\n\n上游项目：https://github.com/coolapk-desktop/coolapk-desktop\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/coolapk-desktop.png?size=460",
+      "tintColor": "#F26D9C",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.53.0",
+              "date": "2027-01-02",
+              "publishedAt": "2027-01-02T03:52:07Z",
+              "releasePublishedAt": "2027-01-02T03:52:07Z",
+              "prerelease": true,
+              "buildVersion": "153.0.3",
+              "buildNumber": "153.0.3",
+              "localizedDescription": "🧪 预发布 1.53.0-beta.3（2027-01-02）\n\nv1.53.0 测试版更新日志（beta.1 ~ beta.3）\r\n新增功能\r\n- 桌面端图片 CDN 备用节点与接管统计（#113、#115）：桌面端公开配图等待响应过久时支持自动切换备用节点，并在网络代理设置页实时展示备用节点请求次数与实际接管统计。\r\n- 全站统一顶部渐进半透明模糊：首页、数码、发现、话题、搜索、通知、我的及各类详情与列表页统一采用动态详情同款顶部渐进边缘模糊与沉浸式阅读滚动折叠，深浅色主题均适配。\r\n- Agent Bridge 排行榜查询能力（#111）：新增只读 coolapk_rank MCP 工具与 GET /v1/rank 接口。\r\n性能优化（全平台 & 移动端）\r\n- 全平台原生图片二进制直出协议：在 Windows / macOS / Linux / iOS / Android 原生端统一启用 coolapk-image 二进制协议与内存 LRU 缓存，消除大量图片 Base64 编解码与 IPC 序列化开销；支持缩略图 404 自动回退，在配置自定义缓存目录或备用节点 IP 时自动保持兼容。\r\n- 移动端滚动与手势流畅度优化：优化 Android/iOS 列表滚动、侧滑返回、下拉刷新、首页与发现分页跟手度；新增分层性能样式（全平台 / 触摸移动端 / Android WebView），路由切换期间自动暂停非必要毛玻璃重绘。\r\n- 图片显存与预加载优化：全平台列表小图标（话题 / 看看号 / 数码 Logo）改用匹配尺寸缩略图，移动端多图与实况静态封面改用等比 .s.jpg 降低显存压力；支持触摸端 KeepAlive 30 秒延迟释放图片…",
+              "downloadURL": "https://github.com/coolapk-desktop/coolapk-desktop/releases/download/v1.53.0-beta.3/coolapk-v1.53.0-beta.3-ios-arm64-unsigned.ipa",
+              "size": 9471132,
+              "minOSVersion": "14.0",
+              "releaseTag": "v1.53.0-beta.3",
+              "source": "https://github.com/coolapk-desktop/coolapk-desktop/releases/tag/v1.53.0-beta.3",
+              "assetUploadedAt": "2027-01-02T03:51:50Z",
+              "assetID": "987483952",
+              "assetDigest": "sha256:fa4708f73c4b5c4c2a7030a59c61984be44d4cd26e62114b23f060543354524a"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.53.0",
+          "date": "2027-01-02",
+          "publishedAt": "2027-01-02T03:52:07Z",
+          "releasePublishedAt": "2027-01-02T03:52:07Z",
+          "prerelease": true,
+          "buildVersion": "153.0.3",
+          "buildNumber": "153.0.3",
+          "localizedDescription": "🧪 预发布 1.53.0-beta.3（2027-01-02）\n\nv1.53.0 测试版更新日志（beta.1 ~ beta.3）\r\n新增功能\r\n- 桌面端图片 CDN 备用节点与接管统计（#113、#115）：桌面端公开配图等待响应过久时支持自动切换备用节点，并在网络代理设置页实时展示备用节点请求次数与实际接管统计。\r\n- 全站统一顶部渐进半透明模糊：首页、数码、发现、话题、搜索、通知、我的及各类详情与列表页统一采用动态详情同款顶部渐进边缘模糊与沉浸式阅读滚动折叠，深浅色主题均适配。\r\n- Agent Bridge 排行榜查询能力（#111）：新增只读 coolapk_rank MCP 工具与 GET /v1/rank 接口。\r\n性能优化（全平台 & 移动端）\r\n- 全平台原生图片二进制直出协议：在 Windows / macOS / Linux / iOS / Android 原生端统一启用 coolapk-image 二进制协议与内存 LRU 缓存，消除大量图片 Base64 编解码与 IPC 序列化开销；支持缩略图 404 自动回退，在配置自定义缓存目录或备用节点 IP 时自动保持兼容。\r\n- 移动端滚动与手势流畅度优化：优化 Android/iOS 列表滚动、侧滑返回、下拉刷新、首页与发现分页跟手度；新增分层性能样式（全平台 / 触摸移动端 / Android WebView），路由切换期间自动暂停非必要毛玻璃重绘。\r\n- 图片显存与预加载优化：全平台列表小图标（话题 / 看看号 / 数码 Logo）改用匹配尺寸缩略图，移动端多图与实况静态封面改用等比 .s.jpg 降低显存压力；支持触摸端 KeepAlive 30 秒延迟释放图片…",
+          "downloadURL": "https://github.com/coolapk-desktop/coolapk-desktop/releases/download/v1.53.0-beta.3/coolapk-v1.53.0-beta.3-ios-arm64-unsigned.ipa",
+          "size": 9471132,
+          "minOSVersion": "14.0",
+          "releaseTag": "v1.53.0-beta.3",
+          "source": "https://github.com/coolapk-desktop/coolapk-desktop/releases/tag/v1.53.0-beta.3",
+          "assetUploadedAt": "2027-01-02T03:51:50Z",
+          "assetID": "987483952",
+          "assetDigest": "sha256:fa4708f73c4b5c4c2a7030a59c61984be44d4cd26e62114b23f060543354524a"
+        }
+      ],
+      "version": "1.53.0",
+      "versionDate": "2027-01-02",
+      "versionDescription": "🧪 预发布 1.53.0-beta.3（2027-01-02）\n\nv1.53.0 测试版更新日志（beta.1 ~ beta.3）\r\n新增功能\r\n- 桌面端图片 CDN 备用节点与接管统计（#113、#115）：桌面端公开配图等待响应过久时支持自动切换备用节点，并在网络代理设置页实时展示备用节点请求次数与实际接管统计。\r\n- 全站统一顶部渐进半透明模糊：首页、数码、发现、话题、搜索、通知、我的及各类详情与列表页统一采用动态详情同款顶部渐进边缘模糊与沉浸式阅读滚动折叠，深浅色主题均适配。\r\n- Agent Bridge 排行榜查询能力（#111）：新增只读 coolapk_rank MCP 工具与 GET /v1/rank 接口。\r\n性能优化（全平台 & 移动端）\r\n- 全平台原生图片二进制直出协议：在 Windows / macOS / Linux / iOS / Android 原生端统一启用 coolapk-image 二进制协议与内存 LRU 缓存，消除大量图片 Base64 编解码与 IPC 序列化开销；支持缩略图 404 自动回退，在配置自定义缓存目录或备用节点 IP 时自动保持兼容。\r\n- 移动端滚动与手势流畅度优化：优化 Android/iOS 列表滚动、侧滑返回、下拉刷新、首页与发现分页跟手度；新增分层性能样式（全平台 / 触摸移动端 / Android WebView），路由切换期间自动暂停非必要毛玻璃重绘。\r\n- 图片显存与预加载优化：全平台列表小图标（话题 / 看看号 / 数码 Logo）改用匹配尺寸缩略图，移动端多图与实况静态封面改用等比 .s.jpg 降低显存压力；支持触摸端 KeepAlive 30 秒延迟释放图片…",
+      "downloadURL": "https://github.com/coolapk-desktop/coolapk-desktop/releases/download/v1.53.0-beta.3/coolapk-v1.53.0-beta.3-ios-arm64-unsigned.ipa",
+      "size": 9471132,
+      "minOSVersion": "14.0",
+      "sourceGroup": "social",
+      "beta": true,
+      "installNotes": "本源仅 iPhone/iPad ARM64 未签名 IPA；当前为预发布，账号凭据由用户自行管理。",
+      "installNotesSource": "https://github.com/coolapk-desktop/coolapk-desktop/releases/tag/v1.53.0-beta.3"
     }
   ],
   "featuredApps": [
@@ -11158,7 +12112,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created",
-      "caption": "收录 141 款应用，IPA 直连各项目发布地址。",
+      "caption": "收录 155 款应用，IPA 直连各项目发布地址。",
       "date": "2027-01-02",
       "tintColor": "#7C5CFF",
       "notify": false

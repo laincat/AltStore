@@ -88,6 +88,9 @@ class RadarTests(unittest.TestCase):
         def reviewed(row,budget,bundles):return dict(row,status='metadata_verified',bundleIdentifier='radar.fixture',version='1',buildVersion='1')
         with patch.object(r,'review',side_effect=reviewed):out=r.discover(1,{},api=api,read_feed=feed)
         self.assertEqual(out['sources']['lemonx']['status'],'pending');self.assertEqual(out['reviewedRepos'],1)
+        self.assertEqual(out['candidateRepos'],len(out['candidateQueue']))
+        self.assertEqual(out['candidateQueue'][0]['repo'],'radar-fixture/reader')
+        self.assertEqual(out['candidateQueue'][0]['evidence'],['github-search'])
         self.assertEqual(out['results'][0]['status'],'metadata_verified');self.assertEqual((r.ROOT/'apps.json').read_bytes(),original)
         self.assertIn('仅候选',r.summary(out))
 

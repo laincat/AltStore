@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source.other",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "工具与其他",
-  "description": "收录 49 款 iOS 应用，涵盖实用工具、开发、虚拟机、远程桌面与其他应用。",
+  "description": "收录 50 款 iOS 应用，涵盖实用工具、开发、虚拟机、远程桌面与其他应用。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -869,6 +869,74 @@
       "downloadURL": "https://github.com/moliango/doer/releases/download/v1.8.8.1/doer-unsigned.ipa",
       "size": 28504713,
       "minOSVersion": "15.0"
+    },
+    {
+      "name": "ePhone",
+      "bundleIdentifier": "com.ephone.app",
+      "developerName": "ePhone-ios",
+      "subtitle": "手机系统模拟器",
+      "localizedDescription": "在 iPhone/iPad 上运行虚拟手机与移动操作系统。\n\n上游项目：https://github.com/ePhone-ios/ePhone\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/ePhone-ios.png?size=460",
+      "tintColor": "#42D142",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2.2.18",
+              "date": "2027-01-02",
+              "publishedAt": "2027-01-02T01:01:26Z",
+              "releasePublishedAt": "2027-01-02T01:01:26Z",
+              "prerelease": false,
+              "buildVersion": "85",
+              "buildNumber": "85",
+              "localizedDescription": "Ad-hoc signed IPA for iPhone and iPad. ePhone 2.2.18, build 85.\n\n- File: ePhone-2.2.18-adhoc.ipa (92,584,632 bytes)\n- SHA-256: 591611a03494061f4ba34d9a42c2b3a2ab30852d2cc3704e4953998bfdf8731e\n- Needs: iOS 15.0 or later\n\nThis file does not install by itself. Sign it with your own certificate (AltStore, SideStore, Sideloadly, Feather or Xcode) or install it with TrollStore on a supported iOS version. Steps: https://ephone-ios.github.io/ePhone/installation/\nWhat is new in 2.2.18\n\nePhone 2.2.18 brings Discord Rich Presence. You can show your virtual phone on your Discord profile, with the system you are running and how long it has been on.\n\n- Show your phone on Discord. Go to Settings → Discord…",
+              "downloadURL": "https://github.com/ePhone-ios/ePhone/releases/download/v2.2.18-build.85/ePhone-2.2.18-adhoc.ipa",
+              "size": 92584632,
+              "minOSVersion": "15.0",
+              "releaseTag": "v2.2.18-build.85",
+              "source": "https://github.com/ePhone-ios/ePhone/releases/tag/v2.2.18-build.85",
+              "assetUploadedAt": "2027-01-02T01:01:21Z",
+              "assetID": "986835793",
+              "assetDigest": "sha256:591611a03494061f4ba34d9a42c2b3a2ab30852d2cc3704e4953998bfdf8731e"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "2.2.18",
+          "date": "2027-01-02",
+          "publishedAt": "2027-01-02T01:01:26Z",
+          "releasePublishedAt": "2027-01-02T01:01:26Z",
+          "prerelease": false,
+          "buildVersion": "85",
+          "buildNumber": "85",
+          "localizedDescription": "Ad-hoc signed IPA for iPhone and iPad. ePhone 2.2.18, build 85.\n\n- File: ePhone-2.2.18-adhoc.ipa (92,584,632 bytes)\n- SHA-256: 591611a03494061f4ba34d9a42c2b3a2ab30852d2cc3704e4953998bfdf8731e\n- Needs: iOS 15.0 or later\n\nThis file does not install by itself. Sign it with your own certificate (AltStore, SideStore, Sideloadly, Feather or Xcode) or install it with TrollStore on a supported iOS version. Steps: https://ephone-ios.github.io/ePhone/installation/\nWhat is new in 2.2.18\n\nePhone 2.2.18 brings Discord Rich Presence. You can show your virtual phone on your Discord profile, with the system you are running and how long it has been on.\n\n- Show your phone on Discord. Go to Settings → Discord…",
+          "downloadURL": "https://github.com/ePhone-ios/ePhone/releases/download/v2.2.18-build.85/ePhone-2.2.18-adhoc.ipa",
+          "size": 92584632,
+          "minOSVersion": "15.0",
+          "releaseTag": "v2.2.18-build.85",
+          "source": "https://github.com/ePhone-ios/ePhone/releases/tag/v2.2.18-build.85",
+          "assetUploadedAt": "2027-01-02T01:01:21Z",
+          "assetID": "986835793",
+          "assetDigest": "sha256:591611a03494061f4ba34d9a42c2b3a2ab30852d2cc3704e4953998bfdf8731e"
+        }
+      ],
+      "version": "2.2.18",
+      "versionDate": "2027-01-02",
+      "versionDescription": "Ad-hoc signed IPA for iPhone and iPad. ePhone 2.2.18, build 85.\n\n- File: ePhone-2.2.18-adhoc.ipa (92,584,632 bytes)\n- SHA-256: 591611a03494061f4ba34d9a42c2b3a2ab30852d2cc3704e4953998bfdf8731e\n- Needs: iOS 15.0 or later\n\nThis file does not install by itself. Sign it with your own certificate (AltStore, SideStore, Sideloadly, Feather or Xcode) or install it with TrollStore on a supported iOS version. Steps: https://ephone-ios.github.io/ePhone/installation/\nWhat is new in 2.2.18\n\nePhone 2.2.18 brings Discord Rich Presence. You can show your virtual phone on your Discord profile, with the system you are running and how long it has been on.\n\n- Show your phone on Discord. Go to Settings → Discord…",
+      "downloadURL": "https://github.com/ePhone-ios/ePhone/releases/download/v2.2.18-build.85/ePhone-2.2.18-adhoc.ipa",
+      "size": 92584632,
+      "minOSVersion": "15.0",
+      "sourceGroup": "other",
+      "installNotes": "官方 ad-hoc IPA 仍需自行签名；系统镜像需另行准备并遵守其授权，JIT 为可选加速，实际性能与储存需求因系统而异。",
+      "installNotesSource": "https://github.com/ePhone-ios/ePhone/releases/tag/v2.2.18-build.85"
     },
     {
       "name": "Erosion-CN",
@@ -3658,7 +3726,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-other",
-      "caption": "工具与其他源收录 49 款 iOS 应用。",
+      "caption": "工具与其他源收录 50 款 iOS 应用。",
       "date": "2027-01-02",
       "tintColor": "#7C5CFF",
       "notify": false
