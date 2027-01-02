@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "多类 iOS 自签应用源",
-  "description": "收录 126 款 iOS 应用。IPA 来自各项目发布地址，按条目标明版本与最低系统。",
+  "description": "收录 127 款 iOS 应用。IPA 来自各项目发布地址，按条目标明版本与最低系统。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -904,6 +904,74 @@
       "size": 23229778,
       "minOSVersion": "12.0",
       "sourceGroup": "other"
+    },
+    {
+      "name": "ARMSX1",
+      "bundleIdentifier": "com.armsx.armsx1",
+      "developerName": "ARMSX2",
+      "subtitle": "PlayStation 模拟器",
+      "localizedDescription": "ARMSX2 团队开发的 PlayStation 模拟器，支持 iPhone/iPad、手柄、大屏界面、即时存档与多种游戏镜像格式。只跟踪 Apple iOS 发行标签中的 iPhone/iPad 官方安装包。\n\n上游项目：https://github.com/ARMSX2/ARMSX1\nIPA 直连官方 GitHub Release，需自行签名安装。",
+      "iconURL": "https://raw.githubusercontent.com/ARMSX2/ARMSX1/ios-0.4.0/icons/AppIconLarge.png",
+      "tintColor": "#4877CD",
+      "category": "games",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.4.0",
+              "date": "2026-12-29",
+              "publishedAt": "2026-12-29T14:59:53Z",
+              "releasePublishedAt": "2026-12-29T14:59:53Z",
+              "prerelease": false,
+              "buildVersion": "10",
+              "buildNumber": "10",
+              "localizedDescription": "The first release of ARMSX1 for iPhone, iPad and Apple TV, with the new Big Picture mode.\nDownload\n- iPhone and iPad (iOS / iPadOS 16 or later): ArmSX1-unsigned.ipa\n- Apple TV (tvOS 17 or later): ArmSX1-tvOS-unsigned.ipa\n\nBoth files are unsigned, so they have to be signed before they install. On iPhone and iPad, use Sideloadly (Windows or Mac), AltStore or TrollStore. On Apple TV, use Sideloadly.\n\nYou need your own PlayStation BIOS and games. On iPhone and iPad, import them from the ☰ menu. On Apple TV, choose Add Files from a Computer and upload them from a browser on the same network.\nBig Picture\nThe full-screen controller library from the Android version. Open it from the ☰ menu.\n- Four v…",
+              "downloadURL": "https://github.com/ARMSX2/ARMSX1/releases/download/ios-0.4.0/ArmSX1-unsigned.ipa",
+              "size": 2987959,
+              "minOSVersion": "16.0",
+              "releaseTag": "ios-0.4.0",
+              "source": "https://github.com/ARMSX2/ARMSX1/releases/tag/ios-0.4.0",
+              "assetUploadedAt": "2026-12-29T14:59:46Z",
+              "assetID": "965721607",
+              "assetDigest": "sha256:7cdacdd95451d667bf2731998fc1afbc78f65bbc5c2ac6ef6ba483dda7d36a88"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.4.0",
+          "date": "2026-12-29",
+          "publishedAt": "2026-12-29T14:59:53Z",
+          "releasePublishedAt": "2026-12-29T14:59:53Z",
+          "prerelease": false,
+          "buildVersion": "10",
+          "buildNumber": "10",
+          "localizedDescription": "The first release of ARMSX1 for iPhone, iPad and Apple TV, with the new Big Picture mode.\nDownload\n- iPhone and iPad (iOS / iPadOS 16 or later): ArmSX1-unsigned.ipa\n- Apple TV (tvOS 17 or later): ArmSX1-tvOS-unsigned.ipa\n\nBoth files are unsigned, so they have to be signed before they install. On iPhone and iPad, use Sideloadly (Windows or Mac), AltStore or TrollStore. On Apple TV, use Sideloadly.\n\nYou need your own PlayStation BIOS and games. On iPhone and iPad, import them from the ☰ menu. On Apple TV, choose Add Files from a Computer and upload them from a browser on the same network.\nBig Picture\nThe full-screen controller library from the Android version. Open it from the ☰ menu.\n- Four v…",
+          "downloadURL": "https://github.com/ARMSX2/ARMSX1/releases/download/ios-0.4.0/ArmSX1-unsigned.ipa",
+          "size": 2987959,
+          "minOSVersion": "16.0",
+          "releaseTag": "ios-0.4.0",
+          "source": "https://github.com/ARMSX2/ARMSX1/releases/tag/ios-0.4.0",
+          "assetUploadedAt": "2026-12-29T14:59:46Z",
+          "assetID": "965721607",
+          "assetDigest": "sha256:7cdacdd95451d667bf2731998fc1afbc78f65bbc5c2ac6ef6ba483dda7d36a88"
+        }
+      ],
+      "version": "0.4.0",
+      "versionDate": "2026-12-29",
+      "versionDescription": "The first release of ARMSX1 for iPhone, iPad and Apple TV, with the new Big Picture mode.\nDownload\n- iPhone and iPad (iOS / iPadOS 16 or later): ArmSX1-unsigned.ipa\n- Apple TV (tvOS 17 or later): ArmSX1-tvOS-unsigned.ipa\n\nBoth files are unsigned, so they have to be signed before they install. On iPhone and iPad, use Sideloadly (Windows or Mac), AltStore or TrollStore. On Apple TV, use Sideloadly.\n\nYou need your own PlayStation BIOS and games. On iPhone and iPad, import them from the ☰ menu. On Apple TV, choose Add Files from a Computer and upload them from a browser on the same network.\nBig Picture\nThe full-screen controller library from the Android version. Open it from the ☰ menu.\n- Four v…",
+      "downloadURL": "https://github.com/ARMSX2/ARMSX1/releases/download/ios-0.4.0/ArmSX1-unsigned.ipa",
+      "size": 2987959,
+      "minOSVersion": "16.0",
+      "sourceGroup": "games",
+      "installNotes": "仅收录 iPhone/iPad 官方未签名 IPA，需自行签名；Apple TV 版独立发布，不在本源中。需自行准备有权使用的 PlayStation BIOS 和游戏。iOS 不支持 Android 版使用的更快 CPU 重编译器，性能因设备及游戏而异。",
+      "installNotesSource": "https://github.com/ARMSX2/ARMSX1/releases/tag/ios-0.4.0"
     },
     {
       "name": "ARMSX2 Nightly",
@@ -9992,7 +10060,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created",
-      "caption": "收录 126 款应用，IPA 直连各项目发布地址。",
+      "caption": "收录 127 款应用，IPA 直连各项目发布地址。",
       "date": "2027-01-02",
       "tintColor": "#7C5CFF",
       "notify": false

@@ -60,6 +60,29 @@ class UpstreamAppsTests(unittest.TestCase):
             self.assertEqual([r["prerelease"] for r, _ in picks], [True, False])
             self.assertFalse(release["prerelease"])
 
+    def test_armsx1_selects_only_official_iphone_ipad_asset_and_apple_tags(self):
+        cfg = next(c for c in builder.UPSTREAM_APPS if c["repo"] == "ARMSX2/ARMSX1")
+        phone = {"name": "ArmSX1-unsigned.ipa", "browser_download_url": "https://example.com/phone.ipa"}
+        tv = {"name": "ArmSX1-tvOS-unsigned.ipa", "browser_download_url": "https://example.com/tv.ipa"}
+        release = {"tag_name": "ios-0.4.0", "prerelease": False, "draft": False,
+                   "published_at": "2026-12-29T14:59:53Z", "assets": [phone, tv]}
+        future = dict(release, tag_name="ios-0.5.0-beta.1", prerelease=True)
+        other = dict(release, tag_name="0.7.2")
+        picks = builder.collect([release, future, other], cfg)
+        self.assertEqual(picks, [(release, phone), (future, phone)])
+        self.assertTrue(cfg["strictAssetSelection"])
+        self.assertEqual(cfg["bundleIdentifier"], "com.armsx.armsx1")
+        all_apps = json.loads((ROOT / "apps.json").read_text(encoding="utf-8"))["apps"]
+        app, = [a for a in all_apps if a["bundleIdentifier"] == cfg["bundleIdentifier"]]
+        self.assertEqual(app["sourceGroup"], "games")
+        for version in app["versions"]:
+            self.assertTrue(builder.release_tag_matches(cfg, version["releaseTag"]))
+            self.assertTrue(cfg["asset"](version["downloadURL"].rsplit("/", 1)[-1]))
+        for group in ("acg", "games", "music", "social", "video", "other"):
+            rows = json.loads((ROOT / f"apps-{group}.json").read_text(encoding="utf-8"))["apps"]
+            self.assertEqual([a for a in rows if a["bundleIdentifier"] == cfg["bundleIdentifier"]],
+                             [app] if group == "games" else [])
+
     def test_provenance_supports_both_official_filenames(self):
         cfg = next(c for c in builder.APPS if c["name"] == "Provenance")
         self.assertTrue(cfg["asset"]("Provenance.ipa"))

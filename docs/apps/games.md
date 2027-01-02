@@ -2,11 +2,20 @@
 
 [应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
 
-游戏、游戏机模拟器与游戏启动器，共 23 项。
+游戏、游戏机模拟器与游戏启动器，共 24 项。
 
 ## 应用
 
-[ARMSX2 Nightly](#app-com.armsx2.ios.nightly) · [ARMSX3](#app-com.armsx3.armsx3) · [BCD](#app-com.thebcd69.bcd) · [Delta](#app-com.rileytestut.delta) · [DolphiniOS](#app-me.oatmealdome.dolphinios-njb-patreon-beta) · [DukeX](#app-com.mafty.dukex) · [Fathom](#app-app.fathom.emulator) · [Helix](#app-com.e5n97.helix) · [iDeck](#app-com.kuschqin.madeira.steamui) · [Iridium](#app-software.iridium) · [Madeira](#app-com.willfaust.madeora) · [ManicEMU](#app-com.aoshuang.manicemu) · [Playport](#app-dev.playport.app) · [Pocket8](#app-com.jevon.pocket8) · [PojavLauncher](#app-net.kdt.pojavlauncher) · [PPSSPP](#app-org.ppsspp.ppsspp) · [Provenance](#app-org.provenance-emu.provenance) · [Provenance Alpha](#app-org.provenance-emu.provenance.alpha) · [PSX3IOS](#app-com.miguel.psx3ios) · [RewindBox](#app-com.neogamelab.neostation) · [Rush Hours](#app-com.rushhours.app) · [S2Arm](#app-io.s2arm.games) · [大富翁4重制版](#app-pro.areu.rich4)
+[ARMSX1](#app-com.armsx.armsx1) · [ARMSX2 Nightly](#app-com.armsx2.ios.nightly) · [ARMSX3](#app-com.armsx3.armsx3) · [BCD](#app-com.thebcd69.bcd) · [Delta](#app-com.rileytestut.delta) · [DolphiniOS](#app-me.oatmealdome.dolphinios-njb-patreon-beta) · [DukeX](#app-com.mafty.dukex) · [Fathom](#app-app.fathom.emulator) · [Helix](#app-com.e5n97.helix) · [iDeck](#app-com.kuschqin.madeira.steamui) · [Iridium](#app-software.iridium) · [Madeira](#app-com.willfaust.madeora) · [ManicEMU](#app-com.aoshuang.manicemu) · [Playport](#app-dev.playport.app) · [Pocket8](#app-com.jevon.pocket8) · [PojavLauncher](#app-net.kdt.pojavlauncher) · [PPSSPP](#app-org.ppsspp.ppsspp) · [Provenance](#app-org.provenance-emu.provenance) · [Provenance Alpha](#app-org.provenance-emu.provenance.alpha) · [PSX3IOS](#app-com.miguel.psx3ios) · [RewindBox](#app-com.neogamelab.neostation) · [Rush Hours](#app-com.rushhours.app) · [S2Arm](#app-io.s2arm.games) · [大富翁4重制版](#app-pro.areu.rich4)
+
+<a name="app-com.armsx.armsx1"></a>
+### ARMSX1
+
+`com.armsx.armsx1` · [ARMSX2/ARMSX1](https://github.com/ARMSX2/ARMSX1)
+
+- 默认 `0.4.0`（构建 `10`） · iOS 16.0+ · [发行记录](https://github.com/ARMSX2/ARMSX1/releases/tag/ios-0.4.0)
+
+[回到本分类](#应用)
 
 <a name="app-com.armsx2.ios.nightly"></a>
 ### ARMSX2 Nightly

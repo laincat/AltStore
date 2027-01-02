@@ -1673,4 +1673,25 @@ UPSTREAM_APPS = [
             "\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。"
         ),
     },
+    {
+        "bundleIdentifier": 'com.armsx.armsx1',
+        "repo": 'ARMSX2/ARMSX1',
+        "releaseTagPattern": r'ios-\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?',
+        "asset": lambda name: name == 'ArmSX1-unsigned.ipa',
+        "strictAssetSelection": True,
+        "name": 'ARMSX1',
+        "developerName": 'ARMSX2',
+        "subtitle": 'PlayStation 模拟器',
+        "category": 'games',
+        "sourceGroup": 'games',
+        "tintColor": '#4877CD',
+        "icon": 'icons/AppIconLarge.png',
+        "installNotes": '仅收录 iPhone/iPad 官方未签名 IPA，需自行签名；Apple TV 版独立发布，不在本源中。需自行准备有权使用的 PlayStation BIOS 和游戏。iOS 不支持 Android 版使用的更快 CPU 重编译器，性能因设备及游戏而异。',
+        "installNotesSource": 'https://github.com/ARMSX2/ARMSX1/releases/tag/ios-0.4.0',
+        "description": (
+            'ARMSX2 团队开发的 PlayStation 模拟器，支持 iPhone/iPad、手柄、大屏界面、即时存档与多种游戏镜像格式。'
+            '只跟踪 Apple iOS 发行标签中的 iPhone/iPad 官方安装包。\n\n'
+            '上游项目：https://github.com/ARMSX2/ARMSX1\nIPA 直连官方 GitHub Release，需自行签名安装。'
+        ),
+    },
 ]
