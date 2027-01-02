@@ -261,6 +261,7 @@
 `me.rrmm.douduo` · [81199000/DouDuo](https://github.com/81199000/DouDuo)
 
 - 默认 `3.4.0`（构建 `164`） · iOS 26.0+ · [发行记录](https://github.com/81199000/DouDuo/releases/tag/v3.4.0)
+- 兼容 `1.3.14`（构建 `92`） · iOS 17.0+ · [发行记录](https://github.com/81199000/DouDuo/releases/tag/v1.3.14)
 
 [回到本分类](#应用)
 

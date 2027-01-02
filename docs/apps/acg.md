@@ -81,6 +81,10 @@
 `ani.aayush262.dartotsu` · [aayush2622/Dartotsu](https://github.com/aayush2622/Dartotsu)
 
 - 默认 `1.2.2`（构建 `1.2.2`） · iOS 15.0+ · [发行记录](https://github.com/aayush2622/Dartotsu/releases/tag/v1.2.2)
+- 兼容 `1.0.0`（构建 `1.0.0`） · iOS 14.0+ · [发行记录](https://github.com/aayush2622/Dartotsu/releases/tag/v1.0.0)
+- 兼容 `0.0.4`（构建 `1`） · iOS 13.0+ · 预发布 · [发行记录](https://github.com/aayush2622/Dartotsu/releases/tag/v0.0.4)
+- 兼容 `0.0.3`（构建 `1`） · iOS 12.0+ · 预发布 · [发行记录](https://github.com/aayush2622/Dartotsu/releases/tag/v0.0.3)
+- 最近匹配的预发布资产标签 `v0.0.4`
 
 [回到本分类](#应用)
 

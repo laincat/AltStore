@@ -71,6 +71,7 @@
 `app.asxw.s001.ios` · [AsrielXuwu/swift-c001apk](https://github.com/AsrielXuwu/swift-c001apk)
 
 - 默认 `3.0.0`（构建 `1`） · iOS 26.1+ · [发行记录](https://github.com/AsrielXuwu/swift-c001apk/releases/tag/v3.0.0)
+- 兼容 `2.1.10`（构建 `1`） · iOS 26.0+ · [发行记录](https://github.com/AsrielXuwu/swift-c001apk/releases/tag/v2.1.10)
 
 [回到本分类](#应用)
 
@@ -99,6 +100,7 @@
 `io.github.vrcmteam.vrcm` · [vrcm-team/VRCM](https://github.com/vrcm-team/VRCM)
 
 - 默认 `1.1.7`（构建 `12`） · iOS 15.3+ · [发行记录](https://github.com/vrcm-team/VRCM/releases/tag/1.1.7)
+- 兼容 `1.0.1`（构建 `1`） · iOS 15.0+ · [发行记录](https://github.com/vrcm-team/VRCM/releases/tag/1.0.1)
 
 [回到本分类](#应用)
 
