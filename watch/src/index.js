@@ -122,6 +122,18 @@ function publishedVersions(app) {
 // Keep requests batched for Workers' free-tier subrequest budget. Look up the
 // rolling tags directly as they can outlive the recent-release window.
 const BATCH = 12;
+// Reserve the measured worst-case GeoIP/Rules, freshness-fallback and redirect
+// costs. A larger catalog is split into balanced, deterministic 5-minute shards;
+// the normal full-catalog Actions updater is still independent of this watcher.
+const MAX_CATALOG_BATCHES = 10;
+export function catalogShard(repos, now = Date.now()) {
+  const ordered = [...repos].sort((a, b) => a.localeCompare(b, "en"));
+  const count = Math.max(1, Math.ceil(ordered.length / (BATCH * MAX_CATALOG_BATCHES)));
+  const index = Math.floor(now / 300000) % count;
+  const start = Math.floor(index * ordered.length / count);
+  const end = Math.floor((index + 1) * ordered.length / count);
+  return ordered.slice(start, end);
+}
 const GRAPHQL = "https://api.github.com/graphql";
 const RELEASE_FIELDS = `tagName isDraft publishedAt releaseAssets(first: 50) {
   nodes { id name size digest createdAt downloadUrl }
@@ -288,7 +300,7 @@ async function catalogSignature(target, env, previous) {
       known.get(origin).push(version);
     }
   }
-  const repos = [...known.keys()].filter(key => !key.startsWith("https://"));
+  const repos = catalogShard([...known.keys()].filter(key => !key.startsWith("https://")));
   const upstream = await externalCandidates(known, env);
   let freshness = null;
   for (let index = 0; index < repos.length; index += BATCH) {

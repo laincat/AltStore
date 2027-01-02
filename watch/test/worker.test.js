@@ -7,7 +7,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-import { check, checkTarget, runState } from "../src/index.js";
+import { catalogShard, check, checkTarget, runState } from "../src/index.js";
 
 const ALTSTORE_FEED_CDN = "https://cdn.altstore.io/file/altstore/apps.json";
 const CATALOG = {
@@ -558,7 +558,9 @@ for (const [geoIPCount, fallback] of staleCases) test(
   assert.equal(result.total, calls.length);
   assert.ok(result.total <= 50, `${result.total} HTTP requests exceed the free-tier limit`);
   assert.equal(calls.filter(({ href }) => href === ALTSTORE_FEED_CDN).length, 1);
-  assert.equal(result.total, 35 + geoIPCount + (fallback ? 2 : 0));
+  const batchCount = calls.filter(({ href }) => href === "https://api.github.com/graphql").length;
+  assert.ok(batchCount <= 10);
+  assert.equal(result.total, 25 + batchCount + geoIPCount + (fallback ? 2 : 0));
   assert.equal(result.results[0].stale, fallback ? 300 : 149);
   assert.equal(calls.filter(({ href }) => href === target.catalog).length, 1);
   assert.equal(calls.filter(({ href }) => href.includes("/releases/tags/latest")).length, fallback ? 1 : 0);
@@ -566,6 +568,21 @@ for (const [geoIPCount, fallback] of staleCases) test(
   const actual = result.total + 1;
   assert.ok(actual <= 50);
   t.diagnostic(`${actual}/50 including the measured redirect with ${geoIPCount} + 12 probes`);
+});
+
+test("catalog shard rotation covers large catalogs within a fixed 10-batch budget", () => {
+  for (const size of [1, 120, 121, 134, 240, 241, 500, 1000]) {
+    const repos = Array.from({ length: size }, (_, i) => "owner/repo-" + i);
+    const count = Math.ceil(size / 120);
+    const seen = new Set();
+    for (let i = 0; i < count; i++) {
+      const shard = catalogShard(repos, i * 300000);
+      assert.ok(shard.length <= 120);
+      assert.deepEqual(shard, catalogShard([...repos].reverse(), i * 300000));
+      for (const repo of shard) { assert.ok(!seen.has(repo)); seen.add(repo); }
+    }
+    assert.equal(seen.size, size);
+  }
 });
 
 test("overlapping Worker invocations count only their own requests", async () => {
