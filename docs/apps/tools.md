@@ -41,6 +41,7 @@
 `com.lollipopkit.toolbox` · [lollipopkit/ServerBox](https://github.com/lollipopkit/ServerBox)
 
 - 默认 `1.0.2304`（构建 `2304`） · iOS 15.0+ · [发行记录](https://github.com/lollipopkit/ServerBox/releases/tag/v1.0.2304)
+- 最近匹配的预发布资产标签 `v1.0.2205`
 
 [回到本分类](#应用)
 
@@ -50,6 +51,7 @@
 `com.ishtiaqsyed.StatsForIOS` · [ishtiaq156/stats](https://github.com/ishtiaq156/stats)
 
 - 默认 `0.3.18`（构建 `21`） · iOS 17.0+ · [发行记录](https://github.com/ishtiaq156/stats/releases/tag/v0.3.27)
+- 最近匹配的预发布资产标签 `v0.3.18`
 
 [回到本分类](#应用)
 

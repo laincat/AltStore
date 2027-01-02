@@ -61,6 +61,7 @@
 `com.jerkgram.ios` · [jerkgram/Jerkgram-iOS](https://github.com/jerkgram/Jerkgram-iOS)
 
 - 默认 `13.5`（构建 `248`） · iOS 15.0+ · [发行记录](https://github.com/jerkgram/Jerkgram-iOS/releases/tag/v2.0.1)
+- 兼容 `12.9.2`（构建 `138`） · iOS 13.0+ · [发行记录](https://github.com/jerkgram/Jerkgram-iOS/releases/tag/v1.0.2)
 
 [回到本分类](#应用)
 
