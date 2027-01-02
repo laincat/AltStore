@@ -2,11 +2,11 @@
 
 [应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
 
-游戏、游戏机模拟器与游戏启动器，共 26 项。
+游戏、游戏机模拟器与游戏启动器，共 27 项。
 
 ## 应用
 
-[Applesauce](#app-io.github.johnny901901901.applesauce) · [ARMSX1](#app-com.armsx.armsx1) · [ARMSX2 Nightly](#app-com.armsx2.ios.nightly) · [ARMSX3](#app-com.armsx3.armsx3) · [BCD](#app-com.thebcd69.bcd) · [Delta](#app-com.rileytestut.delta) · [DolphiniOS](#app-me.oatmealdome.dolphinios-njb-patreon-beta) · [DukeX](#app-com.mafty.dukex) · [Dusklight](#app-dev.twilitrealm.dusk) · [Fathom](#app-app.fathom.emulator) · [Helix](#app-com.e5n97.helix) · [iDeck](#app-com.kuschqin.madeira.steamui) · [Iridium](#app-software.iridium) · [Madeira](#app-com.willfaust.madeora) · [ManicEMU](#app-com.aoshuang.manicemu) · [Playport](#app-dev.playport.app) · [Pocket8](#app-com.jevon.pocket8) · [PojavLauncher](#app-net.kdt.pojavlauncher) · [PPSSPP](#app-org.ppsspp.ppsspp) · [Provenance](#app-org.provenance-emu.provenance) · [Provenance Alpha](#app-org.provenance-emu.provenance.alpha) · [PSX3IOS](#app-com.miguel.psx3ios) · [RewindBox](#app-com.neogamelab.neostation) · [Rush Hours](#app-com.rushhours.app) · [S2Arm](#app-io.s2arm.games) · [大富翁4重制版](#app-pro.areu.rich4)
+[Applesauce](#app-io.github.johnny901901901.applesauce) · [ARMSX1](#app-com.armsx.armsx1) · [ARMSX2 Nightly](#app-com.armsx2.ios.nightly) · [ARMSX3](#app-com.armsx3.armsx3) · [BCD](#app-com.thebcd69.bcd) · [Delta](#app-com.rileytestut.delta) · [DolphiniOS](#app-me.oatmealdome.dolphinios-njb-patreon-beta) · [DukeX](#app-com.mafty.dukex) · [Dusklight](#app-dev.twilitrealm.dusk) · [Fathom](#app-app.fathom.emulator) · [Helix](#app-com.e5n97.helix) · [iDeck](#app-com.kuschqin.madeira.steamui) · [Iridium](#app-software.iridium) · [LemoNX](#app-com.ltchipotle.lemonx) · [Madeira](#app-com.willfaust.madeora) · [ManicEMU](#app-com.aoshuang.manicemu) · [Playport](#app-dev.playport.app) · [Pocket8](#app-com.jevon.pocket8) · [PojavLauncher](#app-net.kdt.pojavlauncher) · [PPSSPP](#app-org.ppsspp.ppsspp) · [Provenance](#app-org.provenance-emu.provenance) · [Provenance Alpha](#app-org.provenance-emu.provenance.alpha) · [PSX3IOS](#app-com.miguel.psx3ios) · [RewindBox](#app-com.neogamelab.neostation) · [Rush Hours](#app-com.rushhours.app) · [S2Arm](#app-io.s2arm.games) · [大富翁4重制版](#app-pro.areu.rich4)
 
 <a name="app-io.github.johnny901901901.applesauce"></a>
 ### Applesauce
@@ -131,6 +131,15 @@
 `software.iridium` · [intraducine/iridium](https://github.com/intraducine/iridium)
 
 - 默认 `0.2.0`（构建 `115.1`） · iOS 18.0+ · [发行记录](https://github.com/intraducine/iridium/releases/tag/v0.2.0)
+
+[回到本分类](#应用)
+
+<a name="app-com.ltchipotle.lemonx"></a>
+### LemoNX
+
+`com.ltchipotle.LemoNX` · [LemoNX 官方源](https://ltchipotle.codeberg.page/LemoNX.Binaries/source.json)
+
+- 默认 `2026.12.30`（构建 `465`） · iOS 17.0+ · [发行记录](https://ltchipotle.codeberg.page/LemoNX.Binaries/source.json)
 
 [回到本分类](#应用)
 

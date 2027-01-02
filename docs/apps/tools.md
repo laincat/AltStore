@@ -2,11 +2,20 @@
 
 [应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
 
-新增实用工具、服务器管理、远程访问及其他工具；原工具源保持原条目，共 6 项。
+新增实用工具、服务器管理、远程访问及其他工具；原工具源保持原条目，共 7 项。
 
 ## 应用
 
-[DSMgr](#app-com.iky.dsmgr) · [Getipa](#app-com.sngx.getipa) · [Open Screen Sharing](#app-io.nekohasekai.screensharing) · [ServerBox](#app-com.lollipopkit.toolbox) · [Stats](#app-com.ishtiaqsyed.statsforios) · [知新 ZFeed](#app-com.mcxen.zfeed)
+[BuildBox](#app-com.mikevillarroel.buildbox) · [DSMgr](#app-com.iky.dsmgr) · [Getipa](#app-com.sngx.getipa) · [Open Screen Sharing](#app-io.nekohasekai.screensharing) · [ServerBox](#app-com.lollipopkit.toolbox) · [Stats](#app-com.ishtiaqsyed.statsforios) · [知新 ZFeed](#app-com.mcxen.zfeed)
+
+<a name="app-com.mikevillarroel.buildbox"></a>
+### BuildBox
+
+`com.mikevillarroel.buildbox` · [MikeBuilds 官方源](https://mikevillarroel.github.io/mikebuilds-source/source.json)
+
+- 默认 `2.3.0`（构建 `487`） · iOS 18.0+ · [发行记录](https://mikevillarroel.github.io/mikebuilds-source/source.json)
+
+[回到本分类](#应用)
 
 <a name="app-com.iky.dsmgr"></a>
 ### DSMgr

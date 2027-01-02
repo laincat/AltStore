@@ -30,7 +30,7 @@ class UpstreamAppsTests(unittest.TestCase):
                 if cfg.get("previousRepo"):
                     repos.append(cfg["previousRepo"])
                 prefixes = tuple(f'https://github.com/{repo}/releases/' for repo in repos)
-                self.assertTrue(all(v["source"].startswith(prefixes) or v["source"] == cfg.get("altSourceURL")
+                self.assertTrue(all(v["source"].startswith(prefixes) or v["source"] in (cfg.get("altSourceURL"), cfg.get("authorFeed"))
                                     for v in app["versions"]))
                 self.assertEqual(app.get("installNotes"), cfg.get("installNotes"))
 

@@ -1315,6 +1315,162 @@ def altstore_releases(cfg, per_app, reprobe, failures=None, *, feed=None):
                                      "verifiedMetadata": info}]})
     return releases
 
+# The user-selected first-party sources below have deliberately separate trust
+# rules. A general feed URL must never be allowed to introduce arbitrary IPAs.
+LEMONX_FEED = "https://ltchipotle.codeberg.page/LemoNX.Binaries/source.json"
+MIKEBUILDS_FEED = "https://mikevillarroel.github.io/mikebuilds-source/source.json"
+AUTHOR_FEED_IDENTITIES = {
+    (LEMONX_FEED, "com.ltchipotle.LemoNX"): "ltchipotle/LemoNX.Binaries",
+    (MIKEBUILDS_FEED, "com.mikevillarroel.buildbox"): "mikevillarroel/mikebuilds-source",
+}
+AUTHOR_MAX_IPA = 160 * 1024 * 1024
+
+
+def verified_author_payload(url, size, *, digest=None, blob=None, reprobe=False):
+    """Hash and parse the same archive. Cache raw Git blobs by immutable identity;
+    revalidate mutable Codeberg releases using a strong ETag when available.
+    """
+    if (type(size) is not int or not 0 < size <= AUTHOR_MAX_IPA
+            or not (digest or blob)
+            or (digest is not None and not re.fullmatch(r"[a-f0-9]{64}", digest))
+            or (blob is not None and not re.fullmatch(r"[a-f0-9]{40}", blob))):
+        raise InvalidIPA("Invalid author asset size or content identity")
+    identity = {"size": size, "digest": digest, "blob": blob}
+    cache = _load("probes.json", {})
+    previous = cache.get(url, {})
+    reusable = not reprobe and previous.get("authorIdentity") == identity and previous.get("authorSHA256")
+    def result(record):
+        return ({k: v for k, v in record.items() if k not in ("authorIdentity", "authorSHA256", "etag")},
+                record["authorSHA256"])
+    if reusable and blob:
+        return result(previous)
+    headers = dict(UA, **{"Accept-Encoding": "identity"})
+    validator = previous.get("etag")
+    if reusable and strong_etag(validator):
+        headers["If-None-Match"] = validator
+    try:
+        response = open_url(urllib.request.Request(url, headers=headers), timeout=40)
+    except urllib.error.HTTPError as exc:
+        if exc.code != 304 or not reusable or "If-None-Match" not in headers:
+            raise
+        with exc:
+            if exc.headers.get("ETag") == validator:
+                return result(previous)
+        headers.pop("If-None-Match")
+        response = open_url(urllib.request.Request(url, headers=headers), timeout=40)
+    with tempfile.TemporaryFile() as archive, response as response:
+        if response.status != 200 or response.headers.get("Content-Encoding", "identity").lower() != "identity":
+            raise InvalidIPA("Unexpected author asset response")
+        sha = hashlib.sha256()
+        git = hashlib.sha1(f"blob {size}\0".encode(), usedforsecurity=False) if blob else None
+        observed = 0
+        while block := response.read(1024 * 1024):
+            observed += len(block)
+            if observed > size:
+                raise InvalidIPA("Author asset exceeds declared size")
+            archive.write(block)
+            sha.update(block)
+            if git is not None:
+                git.update(block)
+        actual = sha.hexdigest()
+        if observed != size or (digest and actual != digest) or (git is not None and git.hexdigest() != blob):
+            raise InvalidIPA("Author asset content/size mismatch")
+        def read_range(start, end):
+            archive.seek(start)
+            return archive.read(end - start + 1)
+        metadata = probe_ipa_metadata(observed, read_range, require_ios_platform=True)
+        validator = response.headers.get("ETag")
+    cache[url] = dict(metadata, authorIdentity=identity, authorSHA256=actual,
+                      **({"etag": validator} if strong_etag(validator) else {}))
+    _save("probes.json", cache)
+    return metadata, actual
+
+
+def pin_buildbox_release(name, size):
+    repo = "mikevillarroel/mikebuilds-source"
+    branch = gh_json(f"https://api.github.com/repos/{repo}/branches/main")["commit"]
+    commit, tree = branch["sha"], branch["commit"]["tree"]["sha"]
+    if not all(isinstance(v, str) and re.fullmatch(r"[a-f0-9]{40}", v) for v in (commit, tree)):
+        raise InvalidIPA("Invalid BuildBox Git object identity")
+    files = gh_json(f"https://api.github.com/repos/{repo}/git/trees/{tree}?recursive=1")
+    if files.get("truncated"):
+        raise ValueError("Incomplete BuildBox Git tree")
+    path = "releases/" + name
+    matches = [x for x in files["tree"] if x.get("path") == path and x.get("type") == "blob" and x.get("mode") == "100644"]
+    if (len(matches) != 1 or matches[0].get("size") != size
+            or not re.fullmatch(r"[a-f0-9]{40}", matches[0].get("sha", ""))):
+        raise InvalidIPA("BuildBox Git blob identity/size mismatch")
+    return f"https://raw.githubusercontent.com/{repo}/{commit}/{path}", commit, matches[0]["sha"]
+
+
+def author_releases(cfg, failures, *, reprobe=False):
+    source = cfg["authorFeed"]
+    if AUTHOR_FEED_IDENTITIES.get((source, cfg["bundleIdentifier"])) != cfg["repo"]:
+        raise ValueError("Unsupported author source identity")
+    feed = json.loads(fetch(source)[0])
+    app, = (x for x in feed["apps"] if x.get("bundleIdentifier") == cfg["bundleIdentifier"])
+    version = app["versions"][0]
+    label = version["version"]
+    minimum = version["minOSVersion"]
+    size = version["size"]
+    url = version["downloadURL"]
+    date = datetime.datetime.fromisoformat(version["date"].replace("Z", "+00:00")).date().isoformat()
+    try:
+        if (not isinstance(label, str) or not re.fullmatch(r"\d+(?:\.\d+)+", label)
+                or not isinstance(minimum, str) or not re.fullmatch(r"\d+(?:\.\d+){0,2}", minimum)
+                or type(size) is not int or not 0 < size <= AUTHOR_MAX_IPA):
+            raise InvalidIPA("Invalid author feed metadata")
+        build = version.get("buildVersion") or version.get("buildNumber")
+        digest = version.get("sha256") or version.get("assetDigest")
+        if digest is not None:
+            digest = digest.removeprefix("sha256:") if isinstance(digest, str) else ""
+            if not re.fullmatch(r"[a-f0-9]{64}", digest):
+                raise InvalidIPA("Invalid author SHA-256")
+        blob = None
+        if source == LEMONX_FEED:
+            if not isinstance(build, str) or not re.fullmatch(r"\d+", build) or not digest:
+                raise InvalidIPA("LemoNX requires declared build and SHA-256")
+            tag = f"{label}-{build}"
+            name = f"LemoNX-{tag}.ipa"
+            if url != f"https://codeberg.org/ltchipotle/LemoNX.Binaries/releases/download/{tag}/{name}":
+                raise InvalidIPA("Unexpected LemoNX download path")
+        else:
+            name = f"BuildBox-{label}.ipa"
+            raw_url = f"https://raw.githubusercontent.com/mikevillarroel/mikebuilds-source/main/releases/{name}"
+            tag = "v" + label
+            direct = f"https://github.com/mikevillarroel/buildbox-ios/releases/download/{tag}/{name}"
+            if url == raw_url:
+                url, commit, blob = pin_buildbox_release(name, size)
+                tag = "git-" + commit
+            elif url == direct:
+                release = gh_json(f"https://api.github.com/repos/mikevillarroel/buildbox-ios/releases/tags/{tag}")
+                candidates = [a for a in release["assets"] if a.get("name") == name and
+                              a.get("browser_download_url") == url and a.get("state") == "uploaded"]
+                if release.get("draft") or release.get("tag_name") != tag or len(candidates) != 1:
+                    raise InvalidIPA("Unverified BuildBox release")
+                asset, = candidates
+                sha = asset.get("digest", "")
+                if (asset.get("size") != size or not isinstance(sha, str) or
+                        not re.fullmatch(r"sha256:[a-f0-9]{64}", sha) or (digest and digest != sha[7:])):
+                    raise InvalidIPA("BuildBox release digest/size mismatch")
+                digest = sha[7:]
+            else:
+                raise InvalidIPA("Unexpected BuildBox download path")
+        info, actual = verified_author_payload(url, size, digest=digest, blob=blob, reprobe=reprobe)
+        if ((info["bundleIdentifier"], info["version"], info["minOSVersion"], info["size"]) !=
+                (cfg["bundleIdentifier"], label, minimum, size)
+                or (build is not None and info["buildVersion"] != str(build))):
+            raise InvalidIPA("Author feed differs from actual IPA")
+        return [{"tag_name": tag, "published_at": date + "T00:00:00Z",
+                 "body": version.get("localizedDescription"), "source": source,
+                 "assets": [{"name": name, "browser_download_url": url, "size": size,
+                             "digest": "sha256:" + actual, "verifiedMetadata": info}]}]
+    except Exception as exc:  # noqa: BLE001
+        if isinstance(url, str):
+            failures[url] = exc
+        raise
+
+
 def get_releases(repo, refresh=False):
     cache = _load("releases.json", {})
     updates = RELEASE_UPDATES.get()
@@ -1390,6 +1546,8 @@ def repo_of(app):
     for v in (app.get("versions") or []) + \
              [r for c in (app.get("releaseChannels") or []) for r in c.get("releases", [])]:
         src = v.get("source") or ""
+        if repo := AUTHOR_FEED_IDENTITIES.get((src, app.get("bundleIdentifier"))):
+            return repo
         if src == 'https://javrocket.top':
             return 'anonymousjav/AvPlayRelease'
         if src == "https://apps.altstore.io/":
@@ -1842,7 +2000,9 @@ def restore_previous(previous, current, failed, bundle_id, cfg=None):
             try:
                 delta_official = url.startswith(DELTA_CDN)
                 digest = prior.get("assetDigest", "")
-                if delta_official and re.fullmatch(r"sha256:[a-f0-9]{64}", digest):
+                if cfg and cfg.get("authorFeed") and re.fullmatch(r"sha256:[a-f0-9]{64}", digest):
+                    info, _ = verified_author_payload(url, prior["size"], digest=digest[7:])
+                elif delta_official and re.fullmatch(r"sha256:[a-f0-9]{64}", digest):
                     info = verify_catalog_ipa(url, prior["size"], digest[7:], False, max_size=DELTA_MAX_IPA)
                 else:
                     info = probe_cached(url)
@@ -1920,6 +2080,8 @@ def build_catalog(per_app, refresh, reprobe, prev_path):
                     rels = []
                 if not rels:
                     rels = discover(repo)
+            elif cfg.get("authorFeed"):
+                rels = author_releases(cfg, official_failures, reprobe=reprobe)
             elif cfg.get('altSourceURL'):
                 rels = one_releases(cfg, official_failures, reprobe=reprobe)
             elif cfg.get('homepage'):

@@ -3,9 +3,73 @@
   "identifier": "com.acgtoolbox.source.tools",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "工具与其他 · 扩展",
-  "description": "收录 6 款 iOS 应用，涵盖新增实用工具、服务器管理、远程访问及其他工具；原工具源保持原条目。",
+  "description": "收录 7 款 iOS 应用，涵盖新增实用工具、服务器管理、远程访问及其他工具；原工具源保持原条目。",
   "tintColor": "#7C5CFF",
   "apps": [
+    {
+      "name": "BuildBox",
+      "bundleIdentifier": "com.mikevillarroel.buildbox",
+      "developerName": "MikeBuilds",
+      "subtitle": "本机 IPA 构建及签名工具",
+      "localizedDescription": "作者提供的编译、签名、管理 IPA 工具。安装包固定到经核验的上游 Git 提交，不使用 mutable main 下载直链。",
+      "iconURL": "https://mikevillarroel.github.io/mikebuilds-source/icons/buildbox.png",
+      "tintColor": "#2F7CF6",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2.3.0",
+              "date": "2026-12-26",
+              "publishedAt": "2026-12-26T00:00:00Z",
+              "releasePublishedAt": "2026-12-26T00:00:00Z",
+              "prerelease": false,
+              "buildVersion": "487",
+              "buildNumber": "487",
+              "localizedDescription": "BuildBox 2.3.0 — new notifications bell (announcements, app updates, certificate & profile expiry warnings), grouped glass panels in Catalog, Signed and Sign, category chips inside the app margins, a description under every setting, Featured carousel centering + Compact auto-scroll fixes, and hare/tortoise/snail speed icons. Requires iOS 18+.",
+              "downloadURL": "https://raw.githubusercontent.com/mikevillarroel/mikebuilds-source/73b40c53ac4405ccf2cf235952de5e2c63bd41b8/releases/BuildBox-2.3.0.ipa",
+              "size": 29946650,
+              "minOSVersion": "18.0",
+              "releaseTag": "git-73b40c53ac4405ccf2cf235952de5e2c63bd41b8",
+              "source": "https://mikevillarroel.github.io/mikebuilds-source/source.json",
+              "assetDigest": "sha256:1c13bbfc8499c5d9dedbd793aef24a0c28676e5fd3de5932748884cb6cc5aa6d"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "2.3.0",
+          "date": "2026-12-26",
+          "publishedAt": "2026-12-26T00:00:00Z",
+          "releasePublishedAt": "2026-12-26T00:00:00Z",
+          "prerelease": false,
+          "buildVersion": "487",
+          "buildNumber": "487",
+          "localizedDescription": "BuildBox 2.3.0 — new notifications bell (announcements, app updates, certificate & profile expiry warnings), grouped glass panels in Catalog, Signed and Sign, category chips inside the app margins, a description under every setting, Featured carousel centering + Compact auto-scroll fixes, and hare/tortoise/snail speed icons. Requires iOS 18+.",
+          "downloadURL": "https://raw.githubusercontent.com/mikevillarroel/mikebuilds-source/73b40c53ac4405ccf2cf235952de5e2c63bd41b8/releases/BuildBox-2.3.0.ipa",
+          "size": 29946650,
+          "minOSVersion": "18.0",
+          "releaseTag": "git-73b40c53ac4405ccf2cf235952de5e2c63bd41b8",
+          "source": "https://mikevillarroel.github.io/mikebuilds-source/source.json",
+          "assetDigest": "sha256:1c13bbfc8499c5d9dedbd793aef24a0c28676e5fd3de5932748884cb6cc5aa6d"
+        }
+      ],
+      "version": "2.3.0",
+      "versionDate": "2026-12-26",
+      "versionDescription": "BuildBox 2.3.0 — new notifications bell (announcements, app updates, certificate & profile expiry warnings), grouped glass panels in Catalog, Signed and Sign, category chips inside the app margins, a description under every setting, Featured carousel centering + Compact auto-scroll fixes, and hare/tortoise/snail speed icons. Requires iOS 18+.",
+      "downloadURL": "https://raw.githubusercontent.com/mikevillarroel/mikebuilds-source/73b40c53ac4405ccf2cf235952de5e2c63bd41b8/releases/BuildBox-2.3.0.ipa",
+      "size": 29946650,
+      "minOSVersion": "18.0",
+      "sourceGroup": "tools",
+      "installNotes": "签名工具涉及开发者证书、描述文件、Apple ID 和配对数据；仅使用自己有权管理的账号及文件，不向不可信服务交付凭据。本源未验证实际登录、签名或安装功能。",
+      "installNotesSource": "https://mikevillarroel.github.io/mikebuilds-source/source.json"
+    },
     {
       "name": "DSMgr",
       "bundleIdentifier": "com.iky.dsmgr",
@@ -420,7 +484,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-tools",
-      "caption": "工具与其他 · 扩展源收录 6 款 iOS 应用。",
+      "caption": "工具与其他 · 扩展源收录 7 款 iOS 应用。",
       "date": "2027-01-02",
       "tintColor": "#7C5CFF",
       "notify": false

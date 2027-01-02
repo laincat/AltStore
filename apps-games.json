@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source.games",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "游戏与模拟器",
-  "description": "收录 26 款 iOS 应用，涵盖游戏、游戏机模拟器与游戏启动器。",
+  "description": "收录 27 款 iOS 应用，涵盖游戏、游戏机模拟器与游戏启动器。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -957,6 +957,70 @@
       "minOSVersion": "18.0",
       "installNotes": "Windows/主机游戏运行前端，部分游戏需按上游文档配置 JIT（仓库内有 builtin-stikjit 文档）。",
       "installNotesSource": "https://github.com/intraducine/iridium"
+    },
+    {
+      "name": "LemoNX",
+      "bundleIdentifier": "com.ltchipotle.LemoNX",
+      "developerName": "ltchipotle",
+      "subtitle": "Nintendo Switch 模拟器",
+      "localizedDescription": "面向 iPhone / iPad 的 Switch 模拟器。IPA 直连作者 Codeberg 版本化发行，需使用有权使用的游戏及固件。\n\n上游：https://codeberg.org/ltchipotle/LemoNX.Binaries",
+      "iconURL": "https://github.com/laincat.png?size=512",
+      "tintColor": "#D8C24C",
+      "category": "games",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2026.12.30",
+              "date": "2026-12-30",
+              "publishedAt": "2026-12-30T00:00:00Z",
+              "releasePublishedAt": "2026-12-30T00:00:00Z",
+              "prerelease": false,
+              "buildVersion": "465",
+              "buildNumber": "465",
+              "localizedDescription": "作者 Codeberg 发行标签 2026.12.30-465；详见官方发行与订阅说明。",
+              "downloadURL": "https://codeberg.org/ltchipotle/LemoNX.Binaries/releases/download/2026.12.30-465/LemoNX-2026.12.30-465.ipa",
+              "size": 139978228,
+              "minOSVersion": "17.0",
+              "releaseTag": "2026.12.30-465",
+              "source": "https://ltchipotle.codeberg.page/LemoNX.Binaries/source.json",
+              "assetDigest": "sha256:c32c4bfd43c92c9d45a0f4626a0dc4a38f8bf8088b86eb5b45e556a4bc023028"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "2026.12.30",
+          "date": "2026-12-30",
+          "publishedAt": "2026-12-30T00:00:00Z",
+          "releasePublishedAt": "2026-12-30T00:00:00Z",
+          "prerelease": false,
+          "buildVersion": "465",
+          "buildNumber": "465",
+          "localizedDescription": "作者 Codeberg 发行标签 2026.12.30-465；详见官方发行与订阅说明。",
+          "downloadURL": "https://codeberg.org/ltchipotle/LemoNX.Binaries/releases/download/2026.12.30-465/LemoNX-2026.12.30-465.ipa",
+          "size": 139978228,
+          "minOSVersion": "17.0",
+          "releaseTag": "2026.12.30-465",
+          "source": "https://ltchipotle.codeberg.page/LemoNX.Binaries/source.json",
+          "assetDigest": "sha256:c32c4bfd43c92c9d45a0f4626a0dc4a38f8bf8088b86eb5b45e556a4bc023028"
+        }
+      ],
+      "version": "2026.12.30",
+      "versionDate": "2026-12-30",
+      "versionDescription": "作者 Codeberg 发行标签 2026.12.30-465；详见官方发行与订阅说明。",
+      "downloadURL": "https://codeberg.org/ltchipotle/LemoNX.Binaries/releases/download/2026.12.30-465/LemoNX-2026.12.30-465.ipa",
+      "size": 139978228,
+      "minOSVersion": "17.0",
+      "sourceGroup": "games",
+      "installNotes": "作者发布的 IPA 需自行签名；JIT、游戏数据与固件要求参见作者说明。仅核验实际设备包和 SHA-256，不代表真机兼容或游戏可运行。",
+      "installNotesSource": "https://ltchipotle.codeberg.page/LemoNX.Binaries/source.json"
     },
     {
       "name": "Madeira",
@@ -2023,7 +2087,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-games",
-      "caption": "游戏与模拟器源收录 26 款 iOS 应用。",
+      "caption": "游戏与模拟器源收录 27 款 iOS 应用。",
       "date": "2027-01-02",
       "tintColor": "#7C5CFF",
       "notify": false

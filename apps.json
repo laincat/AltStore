@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "多类 iOS 自签应用源",
-  "description": "收录 166 款 iOS 应用。IPA 来自各项目发布地址，按条目标明版本与最低系统。",
+  "description": "收录 168 款 iOS 应用。IPA 来自各项目发布地址，按条目标明版本与最低系统。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -1980,6 +1980,70 @@
       "downloadURL": "https://github.com/breeze-project-org/Breeze/releases/download/v3.1.5/Breeze-iOS-v3.1.5.ipa",
       "size": 29619872,
       "minOSVersion": "15.0"
+    },
+    {
+      "name": "BuildBox",
+      "bundleIdentifier": "com.mikevillarroel.buildbox",
+      "developerName": "MikeBuilds",
+      "subtitle": "本机 IPA 构建及签名工具",
+      "localizedDescription": "作者提供的编译、签名、管理 IPA 工具。安装包固定到经核验的上游 Git 提交，不使用 mutable main 下载直链。",
+      "iconURL": "https://mikevillarroel.github.io/mikebuilds-source/icons/buildbox.png",
+      "tintColor": "#2F7CF6",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2.3.0",
+              "date": "2026-12-26",
+              "publishedAt": "2026-12-26T00:00:00Z",
+              "releasePublishedAt": "2026-12-26T00:00:00Z",
+              "prerelease": false,
+              "buildVersion": "487",
+              "buildNumber": "487",
+              "localizedDescription": "BuildBox 2.3.0 — new notifications bell (announcements, app updates, certificate & profile expiry warnings), grouped glass panels in Catalog, Signed and Sign, category chips inside the app margins, a description under every setting, Featured carousel centering + Compact auto-scroll fixes, and hare/tortoise/snail speed icons. Requires iOS 18+.",
+              "downloadURL": "https://raw.githubusercontent.com/mikevillarroel/mikebuilds-source/73b40c53ac4405ccf2cf235952de5e2c63bd41b8/releases/BuildBox-2.3.0.ipa",
+              "size": 29946650,
+              "minOSVersion": "18.0",
+              "releaseTag": "git-73b40c53ac4405ccf2cf235952de5e2c63bd41b8",
+              "source": "https://mikevillarroel.github.io/mikebuilds-source/source.json",
+              "assetDigest": "sha256:1c13bbfc8499c5d9dedbd793aef24a0c28676e5fd3de5932748884cb6cc5aa6d"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "2.3.0",
+          "date": "2026-12-26",
+          "publishedAt": "2026-12-26T00:00:00Z",
+          "releasePublishedAt": "2026-12-26T00:00:00Z",
+          "prerelease": false,
+          "buildVersion": "487",
+          "buildNumber": "487",
+          "localizedDescription": "BuildBox 2.3.0 — new notifications bell (announcements, app updates, certificate & profile expiry warnings), grouped glass panels in Catalog, Signed and Sign, category chips inside the app margins, a description under every setting, Featured carousel centering + Compact auto-scroll fixes, and hare/tortoise/snail speed icons. Requires iOS 18+.",
+          "downloadURL": "https://raw.githubusercontent.com/mikevillarroel/mikebuilds-source/73b40c53ac4405ccf2cf235952de5e2c63bd41b8/releases/BuildBox-2.3.0.ipa",
+          "size": 29946650,
+          "minOSVersion": "18.0",
+          "releaseTag": "git-73b40c53ac4405ccf2cf235952de5e2c63bd41b8",
+          "source": "https://mikevillarroel.github.io/mikebuilds-source/source.json",
+          "assetDigest": "sha256:1c13bbfc8499c5d9dedbd793aef24a0c28676e5fd3de5932748884cb6cc5aa6d"
+        }
+      ],
+      "version": "2.3.0",
+      "versionDate": "2026-12-26",
+      "versionDescription": "BuildBox 2.3.0 — new notifications bell (announcements, app updates, certificate & profile expiry warnings), grouped glass panels in Catalog, Signed and Sign, category chips inside the app margins, a description under every setting, Featured carousel centering + Compact auto-scroll fixes, and hare/tortoise/snail speed icons. Requires iOS 18+.",
+      "downloadURL": "https://raw.githubusercontent.com/mikevillarroel/mikebuilds-source/73b40c53ac4405ccf2cf235952de5e2c63bd41b8/releases/BuildBox-2.3.0.ipa",
+      "size": 29946650,
+      "minOSVersion": "18.0",
+      "sourceGroup": "tools",
+      "installNotes": "签名工具涉及开发者证书、描述文件、Apple ID 和配对数据；仅使用自己有权管理的账号及文件，不向不可信服务交付凭据。本源未验证实际登录、签名或安装功能。",
+      "installNotesSource": "https://mikevillarroel.github.io/mikebuilds-source/source.json"
     },
     {
       "name": "Camlo",
@@ -5960,6 +6024,70 @@
       "size": 614768,
       "minOSVersion": "17.6",
       "sourceGroup": "other"
+    },
+    {
+      "name": "LemoNX",
+      "bundleIdentifier": "com.ltchipotle.LemoNX",
+      "developerName": "ltchipotle",
+      "subtitle": "Nintendo Switch 模拟器",
+      "localizedDescription": "面向 iPhone / iPad 的 Switch 模拟器。IPA 直连作者 Codeberg 版本化发行，需使用有权使用的游戏及固件。\n\n上游：https://codeberg.org/ltchipotle/LemoNX.Binaries",
+      "iconURL": "https://github.com/laincat.png?size=512",
+      "tintColor": "#D8C24C",
+      "category": "games",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2026.12.30",
+              "date": "2026-12-30",
+              "publishedAt": "2026-12-30T00:00:00Z",
+              "releasePublishedAt": "2026-12-30T00:00:00Z",
+              "prerelease": false,
+              "buildVersion": "465",
+              "buildNumber": "465",
+              "localizedDescription": "作者 Codeberg 发行标签 2026.12.30-465；详见官方发行与订阅说明。",
+              "downloadURL": "https://codeberg.org/ltchipotle/LemoNX.Binaries/releases/download/2026.12.30-465/LemoNX-2026.12.30-465.ipa",
+              "size": 139978228,
+              "minOSVersion": "17.0",
+              "releaseTag": "2026.12.30-465",
+              "source": "https://ltchipotle.codeberg.page/LemoNX.Binaries/source.json",
+              "assetDigest": "sha256:c32c4bfd43c92c9d45a0f4626a0dc4a38f8bf8088b86eb5b45e556a4bc023028"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "2026.12.30",
+          "date": "2026-12-30",
+          "publishedAt": "2026-12-30T00:00:00Z",
+          "releasePublishedAt": "2026-12-30T00:00:00Z",
+          "prerelease": false,
+          "buildVersion": "465",
+          "buildNumber": "465",
+          "localizedDescription": "作者 Codeberg 发行标签 2026.12.30-465；详见官方发行与订阅说明。",
+          "downloadURL": "https://codeberg.org/ltchipotle/LemoNX.Binaries/releases/download/2026.12.30-465/LemoNX-2026.12.30-465.ipa",
+          "size": 139978228,
+          "minOSVersion": "17.0",
+          "releaseTag": "2026.12.30-465",
+          "source": "https://ltchipotle.codeberg.page/LemoNX.Binaries/source.json",
+          "assetDigest": "sha256:c32c4bfd43c92c9d45a0f4626a0dc4a38f8bf8088b86eb5b45e556a4bc023028"
+        }
+      ],
+      "version": "2026.12.30",
+      "versionDate": "2026-12-30",
+      "versionDescription": "作者 Codeberg 发行标签 2026.12.30-465；详见官方发行与订阅说明。",
+      "downloadURL": "https://codeberg.org/ltchipotle/LemoNX.Binaries/releases/download/2026.12.30-465/LemoNX-2026.12.30-465.ipa",
+      "size": 139978228,
+      "minOSVersion": "17.0",
+      "sourceGroup": "games",
+      "installNotes": "作者发布的 IPA 需自行签名；JIT、游戏数据与固件要求参见作者说明。仅核验实际设备包和 SHA-256，不代表真机兼容或游戏可运行。",
+      "installNotesSource": "https://ltchipotle.codeberg.page/LemoNX.Binaries/source.json"
     },
     {
       "name": "LightNovelShelf",
@@ -13110,7 +13238,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created",
-      "caption": "收录 166 款应用，IPA 直连各项目发布地址。",
+      "caption": "收录 168 款应用，IPA 直连各项目发布地址。",
       "date": "2027-01-02",
       "tintColor": "#7C5CFF",
       "notify": false

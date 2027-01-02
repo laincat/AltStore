@@ -66,6 +66,10 @@ def upstream(app: dict) -> str:
         return '[AltStore 官方源](https://apps.altstore.io/)'
     if source == 'https://javrocket.top':
         return '[javrocket.top](https://javrocket.top)'
+    if source == 'https://ltchipotle.codeberg.page/LemoNX.Binaries/source.json':
+        return '[LemoNX 官方源](https://ltchipotle.codeberg.page/LemoNX.Binaries/source.json)'
+    if source == 'https://mikevillarroel.github.io/mikebuilds-source/source.json':
+        return '[MikeBuilds 官方源](https://mikevillarroel.github.io/mikebuilds-source/source.json)'
     if source == 'https://yu9191.pages.dev/altsource.json':
         return '[One](https://yu9191.pages.dev/)'
     match = REPO_RE.match(source or "") or REPO_RE.match((stable(app) or {}).get("downloadURL") or "")
