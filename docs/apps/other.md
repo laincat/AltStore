@@ -2,11 +2,11 @@
 
 [应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
 
-实用工具、开发、虚拟机、远程桌面与其他应用，共 42 项。
+实用工具、开发、虚拟机、远程桌面与其他应用，共 49 项。
 
 ## 应用
 
-[3uFPSync-iOS](#app-com.sociart.fpsync) · [AirCard](#app-com.mak5er.aircard) · [AltStore](#app-com.rileytestut.altstore) · [AppDB](#app-it.ned.appdb-ios) · [Asspp](#app-wiki.qaq.asspp) · [Azula](#app-lilliana.azulaapp) · [Camlo](#app-com.kianuni.camlo) · [Code App](#app-thebaselab.vs-code) · [DebToIPA](#app-net.sourceloc.debtoipa) · [DLiPA](#app-com.ahmedbafkir.dlipa) · [Doer](#app-com.naine.doer) · [Erosion-CN](#app-com.jbdotparty.erosion) · [Feather](#app-thewonderofyou.feather) · [Flectar Mail](#app-com.flectar.mail) · [GestaltEdit](#app-me.ssus.gestaltedit) · [GestaltX](#app-com.huami.gestultx) · [Henge](#app-com.henge.app) · [HermesEnabler](#app-com.example.hermesenabler) · [Husk](#app-com.husk.app) · [IPA Watch](#app-org.ipawatch.app) · [iPadn](#app-app.local.ipadn) · [iSH](#app-app.ish.ish) · [iTorrent](#app-com.xitrix.itorrent2) · [LBox](#app-lolendor.lbox) · [LinuxRunner](#app-dev.linuxrunner.app) · [LiveContainer+SideStore](#app-com.kdt.livecontainer) · [MiniWatts](#app-org.zhaohe.miniwatts) · [ModMyIPA](#app-com.powen.modmyipa) · [OpenParsec](#app-com.aigch.openparsec) · [Orchard](#app-com.makr.orchard) · [Placard](#app-me.ssus.placard) · [Recon Bolt Revived](#app-com.dtl21.recon-bolt) · [Reynard Browser](#app-com.minh-ton.reynard) · [Roam Control](#app-com.roamcontrol) · [SideStore](#app-com.sidestore.sidestore) · [Silverphase](#app-com.silverphase.editor) · [StikDebug](#app-com.stik.stikdebug) · [Swipt](#app-io.nekohasekai.swipt) · [TwinDesk](#app-com.twindesk.ios) · [UTM](#app-com.utmapp.utm) · [UTM SE](#app-com.utmapp.utm-se) · [微信实验室](#app-com.huami.wclab)
+[3uFPSync-iOS](#app-com.sociart.fpsync) · [AirCard](#app-com.mak5er.aircard) · [AltStore](#app-com.rileytestut.altstore) · [AppDB](#app-it.ned.appdb-ios) · [Asspp](#app-wiki.qaq.asspp) · [Azula](#app-lilliana.azulaapp) · [Camlo](#app-com.kianuni.camlo) · [Code App](#app-thebaselab.vs-code) · [DebToIPA](#app-net.sourceloc.debtoipa) · [DLiPA](#app-com.ahmedbafkir.dlipa) · [Doer](#app-com.naine.doer) · [Erosion-CN](#app-com.jbdotparty.erosion) · [Feather](#app-thewonderofyou.feather) · [Flectar Mail](#app-com.flectar.mail) · [GestaltEdit](#app-me.ssus.gestaltedit) · [GestaltX](#app-com.huami.gestultx) · [Henge](#app-com.henge.app) · [HermesEnabler](#app-com.example.hermesenabler) · [Husk](#app-com.husk.app) · [IPA Watch](#app-org.ipawatch.app) · [iPadn](#app-app.local.ipadn) · [iSH](#app-app.ish.ish) · [iTorrent](#app-com.xitrix.itorrent2) · [Layers](#app-com.mikevillarroel.layers) · [LBox](#app-lolendor.lbox) · [LinuxRunner](#app-dev.linuxrunner.app) · [LiveContainer+SideStore](#app-com.kdt.livecontainer) · [MicDrop](#app-com.maskarauder.micdrop) · [MiniWatts](#app-org.zhaohe.miniwatts) · [ModMyIPA](#app-com.powen.modmyipa) · [OpenParsec](#app-com.aigch.openparsec) · [Orchard](#app-com.makr.orchard) · [Placard](#app-me.ssus.placard) · [Polaris](#app-app.polaris.ios) · [qBitControl](#app-mikemichael225.qbitcontrol) · [Recon Bolt Revived](#app-com.dtl21.recon-bolt) · [Reynard Browser](#app-com.minh-ton.reynard) · [Roam Control](#app-com.roamcontrol) · [SideStore](#app-com.sidestore.sidestore) · [Silverphase](#app-com.silverphase.editor) · [StikDebug](#app-com.stik.stikdebug) · [Swipt](#app-io.nekohasekai.swipt) · [TendieMaker](#app-com.tendiemaker.app) · [Tether](#app-com.vsvirskyi.phoneshare) · [TunnelBox](#app-com.mikevillarroel.tunnelspike) · [TwinDesk](#app-com.twindesk.ios) · [UTM](#app-com.utmapp.utm) · [UTM SE](#app-com.utmapp.utm-se) · [微信实验室](#app-com.huami.wclab)
 
 <a name="app-com.sociart.fpsync"></a>
 ### 3uFPSync-iOS
@@ -224,6 +224,15 @@
 
 [回到本分类](#应用)
 
+<a name="app-com.mikevillarroel.layers"></a>
+### Layers
+
+`com.mikevillarroel.layers` · [mikevillarroel/layers](https://github.com/mikevillarroel/layers)
+
+- 默认 `1.0.7`（构建 `6`） · iOS 17.0+ · [发行记录](https://github.com/mikevillarroel/layers/releases/tag/v1.0.7)
+
+[回到本分类](#应用)
+
 <a name="app-lolendor.lbox"></a>
 ### LBox
 
@@ -249,6 +258,15 @@
 
 - 默认 `3.8.19`（构建 `3.8.19`） · iOS 15.0+ · 预发布 · [发行记录](https://github.com/LiveContainer/LiveContainer/releases/tag/nightly)
 - 最近匹配的预发布资产标签 `nightly`
+
+[回到本分类](#应用)
+
+<a name="app-com.maskarauder.micdrop"></a>
+### MicDrop
+
+`com.maskarauder.micdrop` · [maskarauder/MicDrop](https://github.com/maskarauder/MicDrop)
+
+- 默认 `0.1.10`（构建 `18`） · iOS 17.0+ · [发行记录](https://github.com/maskarauder/MicDrop/releases/tag/v0.1.10)
 
 [回到本分类](#应用)
 
@@ -296,6 +314,25 @@
 `me.ssus.placard` · [frs0n/placard](https://github.com/frs0n/placard)
 
 - 默认 `2.0.3`（构建 `1`） · iOS 26.0+ · [发行记录](https://github.com/frs0n/placard/releases/tag/v2.0.3)
+
+[回到本分类](#应用)
+
+<a name="app-app.polaris.ios"></a>
+### Polaris
+
+`app.polaris.ios` · [capbeard/polaris](https://github.com/capbeard/polaris)
+
+- 默认 `0.8.1`（构建 `35`） · iOS 16.0+ · [发行记录](https://github.com/capbeard/polaris/releases/tag/ipa-v0.8.1)
+
+[回到本分类](#应用)
+
+<a name="app-mikemichael225.qbitcontrol"></a>
+### qBitControl
+
+`MikeMichael225.qBitControl` · [Michael-128/qBitControl](https://github.com/Michael-128/qBitControl)
+
+- 默认 `1.4.2`（构建 `22`） · iOS 16.0+ · 预发布 · [发行记录](https://github.com/Michael-128/qBitControl/releases/tag/build-ci-1.4.2-22)
+- 最近匹配的预发布资产标签 `build-ci-1.4.2-22`
 
 [回到本分类](#应用)
 
@@ -363,6 +400,33 @@
 
 - 默认 `0.1.0`（构建 `121`） · iOS 16.4+ · 预发布 · [发行记录](https://github.com/swipt-automation/swipt/releases/tag/nightly)
 - 最近匹配的预发布资产标签 `nightly`
+
+[回到本分类](#应用)
+
+<a name="app-com.tendiemaker.app"></a>
+### TendieMaker
+
+`com.tendiemaker.app` · [mikevillarroel/tendiemaker](https://github.com/mikevillarroel/tendiemaker)
+
+- 默认 `1.1.2`（构建 `60`） · iOS 17.0+ · [发行记录](https://github.com/mikevillarroel/tendiemaker/releases/tag/v1.1.2)
+
+[回到本分类](#应用)
+
+<a name="app-com.vsvirskyi.phoneshare"></a>
+### Tether
+
+`com.vsvirskyi.phoneshare` · [viktor-svirsky/tether](https://github.com/viktor-svirsky/tether)
+
+- 默认 `1.19.0`（构建 `878`） · iOS 26.0+ · [发行记录](https://github.com/viktor-svirsky/tether/releases/tag/v1.19.0)
+
+[回到本分类](#应用)
+
+<a name="app-com.mikevillarroel.tunnelspike"></a>
+### TunnelBox
+
+`com.mikevillarroel.tunnelspike` · [mikevillarroel/tunnelbox](https://github.com/mikevillarroel/tunnelbox)
+
+- 默认 `1.0.8`（构建 `11`） · iOS 17.0+ · [发行记录](https://github.com/mikevillarroel/tunnelbox/releases/tag/v1.0.8)
 
 [回到本分类](#应用)
 

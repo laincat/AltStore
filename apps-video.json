@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source.video",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "影视与视频",
-  "description": "收录 21 款 iOS 应用，涵盖电影、剧集、短视频与视频播放器。",
+  "description": "收录 23 款 iOS 应用，涵盖电影、剧集、短视频与视频播放器。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -197,6 +197,74 @@
       "minOSVersion": "15.0",
       "installNotes": "由收录请求 #18 自动添加。Bundle ID com.cupo.x 与上游一致，设备上已装同 ID 应用会互相覆盖。上游标注最低系统 iOS 15.0，源里的真实值以 IPA 内 Info.plist 为准。",
       "installNotesSource": "https://github.com/kbykb/CupO-X"
+    },
+    {
+      "name": "Fladder",
+      "bundleIdentifier": "nl.jknaapen.fladder",
+      "developerName": "DonutWare",
+      "subtitle": "Jellyfin 客户端",
+      "localizedDescription": "跨平台 Jellyfin 媒体客户端。\n\n上游项目：https://github.com/DonutWare/Fladder\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/DonutWare.png?size=460",
+      "tintColor": "#42D142",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.12.1",
+              "date": "2026-11-20",
+              "publishedAt": "2026-11-20T18:51:46Z",
+              "releasePublishedAt": "2026-11-20T18:51:46Z",
+              "prerelease": false,
+              "buildVersion": "884",
+              "buildNumber": "884",
+              "localizedDescription": "📋 What's Changed\r\n\r\n>INFO\r\n0.12.1 is a hot-fix for Linux users, specifically those using Nvidia gpus. Flutter contained a bug causing the screen to render at 1/4 of the actual window size. Other platforms remain the same as 0.12.0\r\n\r\nThis was supposed to be a small release that improves performance for low-end devices I swear.\r\nPerformance Improvements\r\nFladder now checks the device available RAM and adjusts accordingly disabling things that might overfill the memory, all of this can be tweaked later on by the user in Settings -> Fladder.\r\nThere where also a lot of small performance improvements throughout the app no matter the device or settings.\r\n<img width=\"1017\" height=\"78\" alt=\"image\" s…",
+              "downloadURL": "https://github.com/DonutWare/Fladder/releases/download/v0.12.1/Fladder-iOS-0.12.1.ipa",
+              "size": 36768050,
+              "minOSVersion": "15.0",
+              "releaseTag": "v0.12.1",
+              "source": "https://github.com/DonutWare/Fladder/releases/tag/v0.12.1",
+              "assetUploadedAt": "2026-11-20T17:37:44Z",
+              "assetID": "772730058",
+              "assetDigest": "sha256:16b138f43fd0b690c58e5a855d3e07027975e9e8b8ba50f9632cced99faa8ffa"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.12.1",
+          "date": "2026-11-20",
+          "publishedAt": "2026-11-20T18:51:46Z",
+          "releasePublishedAt": "2026-11-20T18:51:46Z",
+          "prerelease": false,
+          "buildVersion": "884",
+          "buildNumber": "884",
+          "localizedDescription": "📋 What's Changed\r\n\r\n>INFO\r\n0.12.1 is a hot-fix for Linux users, specifically those using Nvidia gpus. Flutter contained a bug causing the screen to render at 1/4 of the actual window size. Other platforms remain the same as 0.12.0\r\n\r\nThis was supposed to be a small release that improves performance for low-end devices I swear.\r\nPerformance Improvements\r\nFladder now checks the device available RAM and adjusts accordingly disabling things that might overfill the memory, all of this can be tweaked later on by the user in Settings -> Fladder.\r\nThere where also a lot of small performance improvements throughout the app no matter the device or settings.\r\n<img width=\"1017\" height=\"78\" alt=\"image\" s…",
+          "downloadURL": "https://github.com/DonutWare/Fladder/releases/download/v0.12.1/Fladder-iOS-0.12.1.ipa",
+          "size": 36768050,
+          "minOSVersion": "15.0",
+          "releaseTag": "v0.12.1",
+          "source": "https://github.com/DonutWare/Fladder/releases/tag/v0.12.1",
+          "assetUploadedAt": "2026-11-20T17:37:44Z",
+          "assetID": "772730058",
+          "assetDigest": "sha256:16b138f43fd0b690c58e5a855d3e07027975e9e8b8ba50f9632cced99faa8ffa"
+        }
+      ],
+      "version": "0.12.1",
+      "versionDate": "2026-11-20",
+      "versionDescription": "📋 What's Changed\r\n\r\n>INFO\r\n0.12.1 is a hot-fix for Linux users, specifically those using Nvidia gpus. Flutter contained a bug causing the screen to render at 1/4 of the actual window size. Other platforms remain the same as 0.12.0\r\n\r\nThis was supposed to be a small release that improves performance for low-end devices I swear.\r\nPerformance Improvements\r\nFladder now checks the device available RAM and adjusts accordingly disabling things that might overfill the memory, all of this can be tweaked later on by the user in Settings -> Fladder.\r\nThere where also a lot of small performance improvements throughout the app no matter the device or settings.\r\n<img width=\"1017\" height=\"78\" alt=\"image\" s…",
+      "downloadURL": "https://github.com/DonutWare/Fladder/releases/download/v0.12.1/Fladder-iOS-0.12.1.ipa",
+      "size": 36768050,
+      "minOSVersion": "15.0",
+      "sourceGroup": "video",
+      "installNotes": "需要自己的 Jellyfin 服务；此处仅跟踪编号正式发行，不混入 nightly 构建。",
+      "installNotesSource": "https://github.com/DonutWare/Fladder/releases/tag/v0.12.1"
     },
     {
       "name": "HGhubX",
@@ -752,6 +820,74 @@
       "size": 23588938,
       "minOSVersion": "15.0",
       "sourceGroup": "video"
+    },
+    {
+      "name": "Nuvio",
+      "bundleIdentifier": "com.nuvio.media",
+      "developerName": "NuvioMedia",
+      "subtitle": "媒体库播放器",
+      "localizedDescription": "跨平台媒体播放器，整理用户自己的媒体来源、字幕及进度。\n\n上游项目：https://github.com/NuvioMedia/NuvioMobile\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/NuvioMedia.png?size=460",
+      "tintColor": "#32D2CD",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.1.0",
+              "date": "2026-12-31",
+              "publishedAt": "2026-12-31T11:31:20Z",
+              "releasePublishedAt": "2026-12-31T11:31:20Z",
+              "prerelease": false,
+              "buildVersion": "172",
+              "buildNumber": "172",
+              "localizedDescription": "Nuvio 1.1.0\n\nThank you to everyone who has contributed to the project, tested the betas, and supported us along the way.\n\n> [!NOTE]\n> On Android, choose Stable in Settings → About → Update channel for fewer updates and a more stable build. Choose Beta for frequent updates, with possible breaking changes. If you were already on a beta build, you stay on Beta until you switch.\n>\n> On iOS, choose the stable or beta source in AltStore or SideStore.\nWhat's new\nEpisode calendar\n- See when new episodes air for shows you watch or have in your library. Switch between Agenda and Month views, with layouts for tablets and phones in landscape (@tapframe)\n- Calendar marks season premieres and hides shows…",
+              "downloadURL": "https://github.com/NuvioMedia/NuvioMobile/releases/download/1.1.0/nuvio-1.1.0-full-release.ipa",
+              "size": 93876117,
+              "minOSVersion": "16.1",
+              "releaseTag": "1.1.0",
+              "source": "https://github.com/NuvioMedia/NuvioMobile/releases/tag/1.1.0",
+              "assetUploadedAt": "2026-12-31T10:31:48Z",
+              "assetID": "977417099",
+              "assetDigest": "sha256:b35154a1a771198f44cd2078173dabfb9595f086626e07dc25ea738958344e5f"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-31",
+          "publishedAt": "2026-12-31T11:31:20Z",
+          "releasePublishedAt": "2026-12-31T11:31:20Z",
+          "prerelease": false,
+          "buildVersion": "172",
+          "buildNumber": "172",
+          "localizedDescription": "Nuvio 1.1.0\n\nThank you to everyone who has contributed to the project, tested the betas, and supported us along the way.\n\n> [!NOTE]\n> On Android, choose Stable in Settings → About → Update channel for fewer updates and a more stable build. Choose Beta for frequent updates, with possible breaking changes. If you were already on a beta build, you stay on Beta until you switch.\n>\n> On iOS, choose the stable or beta source in AltStore or SideStore.\nWhat's new\nEpisode calendar\n- See when new episodes air for shows you watch or have in your library. Switch between Agenda and Month views, with layouts for tablets and phones in landscape (@tapframe)\n- Calendar marks season premieres and hides shows…",
+          "downloadURL": "https://github.com/NuvioMedia/NuvioMobile/releases/download/1.1.0/nuvio-1.1.0-full-release.ipa",
+          "size": 93876117,
+          "minOSVersion": "16.1",
+          "releaseTag": "1.1.0",
+          "source": "https://github.com/NuvioMedia/NuvioMobile/releases/tag/1.1.0",
+          "assetUploadedAt": "2026-12-31T10:31:48Z",
+          "assetID": "977417099",
+          "assetDigest": "sha256:b35154a1a771198f44cd2078173dabfb9595f086626e07dc25ea738958344e5f"
+        }
+      ],
+      "version": "1.1.0",
+      "versionDate": "2026-12-31",
+      "versionDescription": "Nuvio 1.1.0\n\nThank you to everyone who has contributed to the project, tested the betas, and supported us along the way.\n\n> [!NOTE]\n> On Android, choose Stable in Settings → About → Update channel for fewer updates and a more stable build. Choose Beta for frequent updates, with possible breaking changes. If you were already on a beta build, you stay on Beta until you switch.\n>\n> On iOS, choose the stable or beta source in AltStore or SideStore.\nWhat's new\nEpisode calendar\n- See when new episodes air for shows you watch or have in your library. Switch between Agenda and Month views, with layouts for tablets and phones in landscape (@tapframe)\n- Calendar marks season premieres and hides shows…",
+      "downloadURL": "https://github.com/NuvioMedia/NuvioMobile/releases/download/1.1.0/nuvio-1.1.0-full-release.ipa",
+      "size": 93876117,
+      "minOSVersion": "16.1",
+      "sourceGroup": "video",
+      "installNotes": "仅提供官方 iOS full 发行包；需要用户自己的合法媒体来源。",
+      "installNotesSource": "https://github.com/NuvioMedia/NuvioMobile/releases/tag/1.1.0"
     },
     {
       "name": "Opaline",
@@ -1618,7 +1754,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-video",
-      "caption": "影视与视频源收录 21 款 iOS 应用。",
+      "caption": "影视与视频源收录 23 款 iOS 应用。",
       "date": "2027-01-02",
       "tintColor": "#7C5CFF",
       "notify": false

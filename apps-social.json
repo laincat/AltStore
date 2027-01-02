@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source.social",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "社交与通讯",
-  "description": "收录 7 款 iOS 应用，涵盖社交平台、论坛与即时通讯客户端。",
+  "description": "收录 9 款 iOS 应用，涵盖社交平台、论坛与即时通讯客户端。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -143,6 +143,74 @@
       "sourceGroup": "social"
     },
     {
+      "name": "Chance",
+      "bundleIdentifier": "com.moffatman.chan",
+      "developerName": "moffatman",
+      "subtitle": "图片论坛客户端",
+      "localizedDescription": "Flutter 图片论坛浏览器，支持多栏、媒体浏览与收藏。\n\n上游项目：https://github.com/moffatman/chan\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/moffatman.png?size=460",
+      "tintColor": "#CFA94A",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.2.9",
+              "date": "2026-11-22",
+              "publishedAt": "2026-11-22T21:26:03Z",
+              "releasePublishedAt": "2026-11-22T21:26:03Z",
+              "prerelease": false,
+              "buildVersion": "126",
+              "buildNumber": "126",
+              "localizedDescription": "You will not be able to downgrade from this version due to changes in the saved database format. Please backup before upgrading if you want to be able to downgrade\r\n\r\n---\r\nNew Features\r\n\r\n- iPhone Duo interface\r\n  - Sidebar aligned with iOS standard\r\n  - Status bar handling\r\n  - New compact sidebar layout for different functions\r\n  - Swipe left/right at bottom of screen to switch tabs even with sidebar layout\r\n- AyaseQuart archive support\r\n- Rewrite of tree comment tracking\r\n  - For \"new posts inserted at bottom\" mode (default)\r\n  - Goal is that posts are never inserted into existing/scrolled-past trees\r\n  - Add the parent as a dimmed context in the inserted subtrees\r\n- Customizable filter h…",
+              "downloadURL": "https://github.com/moffatman/chan/releases/download/v1.2.9%2B126-forked-engine/Chance.ipa",
+              "size": 32818095,
+              "minOSVersion": "15.0",
+              "releaseTag": "v1.2.9+126-forked-engine",
+              "source": "https://github.com/moffatman/chan/releases/tag/v1.2.9+126-forked-engine",
+              "assetUploadedAt": "2026-11-22T20:57:26Z",
+              "assetID": "780439496",
+              "assetDigest": "sha256:0bc662b72035334f3b27786fb53a0c332652c8254ecfbd5c555b34fcc113e875"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.2.9",
+          "date": "2026-11-22",
+          "publishedAt": "2026-11-22T21:26:03Z",
+          "releasePublishedAt": "2026-11-22T21:26:03Z",
+          "prerelease": false,
+          "buildVersion": "126",
+          "buildNumber": "126",
+          "localizedDescription": "You will not be able to downgrade from this version due to changes in the saved database format. Please backup before upgrading if you want to be able to downgrade\r\n\r\n---\r\nNew Features\r\n\r\n- iPhone Duo interface\r\n  - Sidebar aligned with iOS standard\r\n  - Status bar handling\r\n  - New compact sidebar layout for different functions\r\n  - Swipe left/right at bottom of screen to switch tabs even with sidebar layout\r\n- AyaseQuart archive support\r\n- Rewrite of tree comment tracking\r\n  - For \"new posts inserted at bottom\" mode (default)\r\n  - Goal is that posts are never inserted into existing/scrolled-past trees\r\n  - Add the parent as a dimmed context in the inserted subtrees\r\n- Customizable filter h…",
+          "downloadURL": "https://github.com/moffatman/chan/releases/download/v1.2.9%2B126-forked-engine/Chance.ipa",
+          "size": 32818095,
+          "minOSVersion": "15.0",
+          "releaseTag": "v1.2.9+126-forked-engine",
+          "source": "https://github.com/moffatman/chan/releases/tag/v1.2.9+126-forked-engine",
+          "assetUploadedAt": "2026-11-22T20:57:26Z",
+          "assetID": "780439496",
+          "assetDigest": "sha256:0bc662b72035334f3b27786fb53a0c332652c8254ecfbd5c555b34fcc113e875"
+        }
+      ],
+      "version": "1.2.9",
+      "versionDate": "2026-11-22",
+      "versionDescription": "You will not be able to downgrade from this version due to changes in the saved database format. Please backup before upgrading if you want to be able to downgrade\r\n\r\n---\r\nNew Features\r\n\r\n- iPhone Duo interface\r\n  - Sidebar aligned with iOS standard\r\n  - Status bar handling\r\n  - New compact sidebar layout for different functions\r\n  - Swipe left/right at bottom of screen to switch tabs even with sidebar layout\r\n- AyaseQuart archive support\r\n- Rewrite of tree comment tracking\r\n  - For \"new posts inserted at bottom\" mode (default)\r\n  - Goal is that posts are never inserted into existing/scrolled-past trees\r\n  - Add the parent as a dimmed context in the inserted subtrees\r\n- Customizable filter h…",
+      "downloadURL": "https://github.com/moffatman/chan/releases/download/v1.2.9%2B126-forked-engine/Chance.ipa",
+      "size": 32818095,
+      "minOSVersion": "15.0",
+      "sourceGroup": "social",
+      "installNotes": "上游 v1.2.9+126 变更数据库格式，降级前需事先备份；使用第三方论坛须注意内容与隐私。",
+      "installNotesSource": "https://github.com/moffatman/chan/releases/tag/v1.2.9%2B126-forked-engine"
+    },
+    {
       "name": "FullGram",
       "bundleIdentifier": "com.shermanko.FullGram",
       "developerName": "shermanko / FullGram",
@@ -207,6 +275,74 @@
       "size": 83210313,
       "minOSVersion": "15.0",
       "sourceGroup": "social"
+    },
+    {
+      "name": "Hackers",
+      "bundleIdentifier": "com.weiranzhang.Hackers",
+      "developerName": "weiran",
+      "subtitle": "Hacker News 客户端",
+      "localizedDescription": "原生 Swift Hacker News 阅读和讨论客户端。\n\n上游项目：https://github.com/weiran/Hackers\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/weiran.png?size=460",
+      "tintColor": "#F26D9C",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "5.7.0",
+              "date": "2026-12-28",
+              "publishedAt": "2026-12-28T11:33:24Z",
+              "releasePublishedAt": "2026-12-28T11:33:24Z",
+              "prerelease": false,
+              "buildVersion": "183",
+              "buildNumber": "183",
+              "localizedDescription": "- Public profiles: tap a name in a discussion or choose View Profile on a story to see posts and comments.\n- Replies: sign in and open My Profile to read replies. A badge shows how many you haven’t read.\n- Home Screen widgets: add Stories for your favourite feed or Bookmarks for stories you’ve saved.\n- Pool and author search: choose Pool in the feed menu, or filter search results by username.\n- Tap to Open: choose Article in Settings to open stories directly. Tap the count for comments.\n- Browser gestures: in Embedded Browser, swipe from the left edge to go back or the right to go forward.\n- Reading discussions: threads stay collapsed when you return. See story ages and follow links in text…",
+              "downloadURL": "https://github.com/weiran/Hackers/releases/download/v5.7.0%2B183/Hackers.ipa",
+              "size": 12372784,
+              "minOSVersion": "26.0",
+              "releaseTag": "v5.7.0+183",
+              "source": "https://github.com/weiran/Hackers/releases/tag/v5.7.0+183",
+              "assetUploadedAt": "2026-12-27T12:28:52Z",
+              "assetID": "952138748",
+              "assetDigest": "sha256:dc2c35f80b45fd801286d1191d8a3ba303a6c9284ae2503b77de5aabecc74735"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "5.7.0",
+          "date": "2026-12-28",
+          "publishedAt": "2026-12-28T11:33:24Z",
+          "releasePublishedAt": "2026-12-28T11:33:24Z",
+          "prerelease": false,
+          "buildVersion": "183",
+          "buildNumber": "183",
+          "localizedDescription": "- Public profiles: tap a name in a discussion or choose View Profile on a story to see posts and comments.\n- Replies: sign in and open My Profile to read replies. A badge shows how many you haven’t read.\n- Home Screen widgets: add Stories for your favourite feed or Bookmarks for stories you’ve saved.\n- Pool and author search: choose Pool in the feed menu, or filter search results by username.\n- Tap to Open: choose Article in Settings to open stories directly. Tap the count for comments.\n- Browser gestures: in Embedded Browser, swipe from the left edge to go back or the right to go forward.\n- Reading discussions: threads stay collapsed when you return. See story ages and follow links in text…",
+          "downloadURL": "https://github.com/weiran/Hackers/releases/download/v5.7.0%2B183/Hackers.ipa",
+          "size": 12372784,
+          "minOSVersion": "26.0",
+          "releaseTag": "v5.7.0+183",
+          "source": "https://github.com/weiran/Hackers/releases/tag/v5.7.0+183",
+          "assetUploadedAt": "2026-12-27T12:28:52Z",
+          "assetID": "952138748",
+          "assetDigest": "sha256:dc2c35f80b45fd801286d1191d8a3ba303a6c9284ae2503b77de5aabecc74735"
+        }
+      ],
+      "version": "5.7.0",
+      "versionDate": "2026-12-28",
+      "versionDescription": "- Public profiles: tap a name in a discussion or choose View Profile on a story to see posts and comments.\n- Replies: sign in and open My Profile to read replies. A badge shows how many you haven’t read.\n- Home Screen widgets: add Stories for your favourite feed or Bookmarks for stories you’ve saved.\n- Pool and author search: choose Pool in the feed menu, or filter search results by username.\n- Tap to Open: choose Article in Settings to open stories directly. Tap the count for comments.\n- Browser gestures: in Embedded Browser, swipe from the left edge to go back or the right to go forward.\n- Reading discussions: threads stay collapsed when you return. See story ages and follow links in text…",
+      "downloadURL": "https://github.com/weiran/Hackers/releases/download/v5.7.0%2B183/Hackers.ipa",
+      "size": 12372784,
+      "minOSVersion": "26.0",
+      "sourceGroup": "social",
+      "installNotes": "上游 IPA 需自行签名；登录及小组件功能未做真机验证。",
+      "installNotesSource": "https://github.com/weiran/Hackers/releases/tag/v5.7.0%2B183"
     },
     {
       "name": "NeoFreeBird",
@@ -558,7 +694,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-social",
-      "caption": "社交与通讯源收录 7 款 iOS 应用。",
+      "caption": "社交与通讯源收录 9 款 iOS 应用。",
       "date": "2027-01-02",
       "tintColor": "#7C5CFF",
       "notify": false

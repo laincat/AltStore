@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source.other",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "工具与其他",
-  "description": "收录 42 款 iOS 应用，涵盖实用工具、开发、虚拟机、远程桌面与其他应用。",
+  "description": "收录 49 款 iOS 应用，涵盖实用工具、开发、虚拟机、远程桌面与其他应用。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -1672,6 +1672,74 @@
       "minOSVersion": "16.0"
     },
     {
+      "name": "Layers",
+      "bundleIdentifier": "com.mikevillarroel.layers",
+      "developerName": "mikevillarroel",
+      "subtitle": "主屏幕壁纸编辑",
+      "localizedDescription": "将图标边框、阴影及 Dock 色调等效果合成到壁纸。\n\n上游项目：https://github.com/mikevillarroel/layers\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/mikevillarroel.png?size=460",
+      "tintColor": "#4E8DF5",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.0.7",
+              "date": "2026-11-28",
+              "publishedAt": "2026-11-28T15:34:07Z",
+              "releasePublishedAt": "2026-11-28T15:34:07Z",
+              "prerelease": false,
+              "buildVersion": "6",
+              "buildNumber": "6",
+              "localizedDescription": "Maintenance update.",
+              "downloadURL": "https://github.com/mikevillarroel/layers/releases/download/v1.0.7/Layers-1.0.7.ipa",
+              "size": 4141702,
+              "minOSVersion": "17.0",
+              "releaseTag": "v1.0.7",
+              "source": "https://github.com/mikevillarroel/layers/releases/tag/v1.0.7",
+              "assetUploadedAt": "2026-11-28T15:34:03Z",
+              "assetID": "805049236",
+              "assetDigest": "sha256:7af95573a1c187e164d2983b7c54cf4bf1b25e2b865795e662c08c1d91613342"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0.7",
+          "date": "2026-11-28",
+          "publishedAt": "2026-11-28T15:34:07Z",
+          "releasePublishedAt": "2026-11-28T15:34:07Z",
+          "prerelease": false,
+          "buildVersion": "6",
+          "buildNumber": "6",
+          "localizedDescription": "Maintenance update.",
+          "downloadURL": "https://github.com/mikevillarroel/layers/releases/download/v1.0.7/Layers-1.0.7.ipa",
+          "size": 4141702,
+          "minOSVersion": "17.0",
+          "releaseTag": "v1.0.7",
+          "source": "https://github.com/mikevillarroel/layers/releases/tag/v1.0.7",
+          "assetUploadedAt": "2026-11-28T15:34:03Z",
+          "assetID": "805049236",
+          "assetDigest": "sha256:7af95573a1c187e164d2983b7c54cf4bf1b25e2b865795e662c08c1d91613342"
+        }
+      ],
+      "version": "1.0.7",
+      "versionDate": "2026-11-28",
+      "versionDescription": "Maintenance update.",
+      "downloadURL": "https://github.com/mikevillarroel/layers/releases/download/v1.0.7/Layers-1.0.7.ipa",
+      "size": 4141702,
+      "minOSVersion": "17.0",
+      "sourceGroup": "other",
+      "installNotes": "上游提供未签名包；处理的是导出的壁纸图片，并不直接覆盖主屏幕。",
+      "installNotesSource": "https://github.com/mikevillarroel/layers/releases/tag/v1.0.7"
+    },
+    {
       "name": "LBox",
       "bundleIdentifier": "Lolendor.LBox",
       "developerName": "Lolendor",
@@ -1880,6 +1948,74 @@
       ],
       "installNotes": "App 容器和启动器。上游提供不同的设备兼容与签名要求，请以项目说明为准。",
       "installNotesSource": "https://github.com/LiveContainer/LiveContainer#important-notice-regarding-third-party-builds-of-livecontainer"
+    },
+    {
+      "name": "MicDrop",
+      "bundleIdentifier": "com.maskarauder.micdrop",
+      "developerName": "maskarauder",
+      "subtitle": "无线音频桥接",
+      "localizedDescription": "通过 Wi-Fi 和 WebRTC 在手机与桌面电脑之间桥接扬声器与麦克风音频。\n\n上游项目：https://github.com/maskarauder/MicDrop\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/maskarauder.png?size=460",
+      "tintColor": "#B655CE",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.1.10",
+              "date": "2026-12-31",
+              "publishedAt": "2026-12-31T22:45:50Z",
+              "releasePublishedAt": "2026-12-31T22:45:50Z",
+              "prerelease": false,
+              "buildVersion": "18",
+              "buildNumber": "18",
+              "localizedDescription": "MicDrop 0.1.10 — Flat Windows labels, 39-language offline guides, desktop Get phone app & status polish, mobile audio/accessibility fixes, security hardening & ASan CI\n\nThis release updates the shared MicDrop identity to 0.1.10 (build / Android\nversion code 18) across Windows, macOS, Linux, Android, and iPhone. It\nsupersedes the unpublished 0.1.9 draft, fixes Windows Win32 disabled-label\ntext embossing so desktop labels stay crisp and flat while the host is running,\nexpands the built-in offline setup guides to 39 languages across both mobile\napps, adds the Get phone app tab and clearer microphone/default-output\nstatus across all three desktop apps, fixes pairing, headset-pause,\naccessibility…",
+              "downloadURL": "https://github.com/maskarauder/MicDrop/releases/download/v0.1.10/MicDrop-0.1.10-ios-arm64-unsigned.ipa",
+              "size": 13942050,
+              "minOSVersion": "17.0",
+              "releaseTag": "v0.1.10",
+              "source": "https://github.com/maskarauder/MicDrop/releases/tag/v0.1.10",
+              "assetUploadedAt": "2026-12-31T21:48:29Z",
+              "assetID": "980384793",
+              "assetDigest": "sha256:8a86bf0c901edcc16d0a157aac5316085f5ae77642e7042992a1ae1c6083f18a"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.1.10",
+          "date": "2026-12-31",
+          "publishedAt": "2026-12-31T22:45:50Z",
+          "releasePublishedAt": "2026-12-31T22:45:50Z",
+          "prerelease": false,
+          "buildVersion": "18",
+          "buildNumber": "18",
+          "localizedDescription": "MicDrop 0.1.10 — Flat Windows labels, 39-language offline guides, desktop Get phone app & status polish, mobile audio/accessibility fixes, security hardening & ASan CI\n\nThis release updates the shared MicDrop identity to 0.1.10 (build / Android\nversion code 18) across Windows, macOS, Linux, Android, and iPhone. It\nsupersedes the unpublished 0.1.9 draft, fixes Windows Win32 disabled-label\ntext embossing so desktop labels stay crisp and flat while the host is running,\nexpands the built-in offline setup guides to 39 languages across both mobile\napps, adds the Get phone app tab and clearer microphone/default-output\nstatus across all three desktop apps, fixes pairing, headset-pause,\naccessibility…",
+          "downloadURL": "https://github.com/maskarauder/MicDrop/releases/download/v0.1.10/MicDrop-0.1.10-ios-arm64-unsigned.ipa",
+          "size": 13942050,
+          "minOSVersion": "17.0",
+          "releaseTag": "v0.1.10",
+          "source": "https://github.com/maskarauder/MicDrop/releases/tag/v0.1.10",
+          "assetUploadedAt": "2026-12-31T21:48:29Z",
+          "assetID": "980384793",
+          "assetDigest": "sha256:8a86bf0c901edcc16d0a157aac5316085f5ae77642e7042992a1ae1c6083f18a"
+        }
+      ],
+      "version": "0.1.10",
+      "versionDate": "2026-12-31",
+      "versionDescription": "MicDrop 0.1.10 — Flat Windows labels, 39-language offline guides, desktop Get phone app & status polish, mobile audio/accessibility fixes, security hardening & ASan CI\n\nThis release updates the shared MicDrop identity to 0.1.10 (build / Android\nversion code 18) across Windows, macOS, Linux, Android, and iPhone. It\nsupersedes the unpublished 0.1.9 draft, fixes Windows Win32 disabled-label\ntext embossing so desktop labels stay crisp and flat while the host is running,\nexpands the built-in offline setup guides to 39 languages across both mobile\napps, adds the Get phone app tab and clearer microphone/default-output\nstatus across all three desktop apps, fixes pairing, headset-pause,\naccessibility…",
+      "downloadURL": "https://github.com/maskarauder/MicDrop/releases/download/v0.1.10/MicDrop-0.1.10-ios-arm64-unsigned.ipa",
+      "size": 13942050,
+      "minOSVersion": "17.0",
+      "sourceGroup": "other",
+      "installNotes": "需桌面端配合，并按实际用途授予麦克风及本地网络权限。",
+      "installNotesSource": "https://github.com/maskarauder/MicDrop/releases/tag/v0.1.10"
     },
     {
       "name": "MiniWatts",
@@ -2250,6 +2386,143 @@
       "downloadURL": "https://github.com/frs0n/placard/releases/download/v2.0.3/placard-v2.0.3-unsigned.ipa",
       "size": 6699817,
       "minOSVersion": "26.0"
+    },
+    {
+      "name": "Polaris",
+      "bundleIdentifier": "app.polaris.ios",
+      "developerName": "capbeard",
+      "subtitle": "侧载应用发现雷达",
+      "localizedDescription": "浏览开源 iOS 应用、搜索 IPA 发行、跟踪收藏及更新。\n\n上游项目：https://github.com/capbeard/polaris\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/capbeard.png?size=460",
+      "tintColor": "#CFA94A",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.8.1",
+              "date": "2027-01-02",
+              "publishedAt": "2027-01-02T03:10:51Z",
+              "releasePublishedAt": "2027-01-02T03:10:51Z",
+              "prerelease": false,
+              "buildVersion": "35",
+              "buildNumber": "35",
+              "localizedDescription": "本次变更（Polaris v0.8.1）\n中文\n- 原生 IPA 下载与进度展示：iOS 应用内支持原地下载 .ipa 安装包并实时显示进度，下载完成后自动拉起系统分享面板，并同步更新收藏页的已下载版本记录。\n- 更新行体验与签名器离线预检：收藏页待更新列表同步接入原生下载；在启动或离线状态下预检本机签名器可用性，减少无效跳转。\n- 设置页新增「分享 Polaris」入口：支持一键分享官网与开源仓库地址，并精简为紧凑单行入口，与同组列表高度保持一致。\n- 微交互与触觉反馈打磨：复制直链后原地显示「已复制」状态反馈；点击当前底栏标签在已滚动时轻触觉平滑回顶并触发刷新；全局搜索切换范围时补充轻触觉反馈。\n- 图标兜底、搜索与更新说明修复：补齐外部软件源空白图标占位兜底；去除全局搜索空状态重复提示；修复双语复合标题更新说明的端侧翻译识别，按当前界面语言截取正文。\n- 外部源日期与卡片细节修正：外部软件源卡片不再误报停更警告，AltStore 格式源改为选取最新发布日期；同步精修卡片底栏与首页定位文案。\nEnglish\n- Native IPA downloads with in-place progress: Download .ipa packages directly inside the iOS app with live progress, open the system share sheet upon completion, and record the downloaded version in Favorites only after completion.\n- Up…",
+              "downloadURL": "https://github.com/capbeard/polaris/releases/download/ipa-v0.8.1/polaris-v0.8.1-unsigned.ipa",
+              "size": 2113996,
+              "minOSVersion": "16.0",
+              "releaseTag": "ipa-v0.8.1",
+              "source": "https://github.com/capbeard/polaris/releases/tag/ipa-v0.8.1",
+              "assetUploadedAt": "2027-01-02T03:10:49Z",
+              "assetID": "987331346",
+              "assetDigest": "sha256:a56a4af2ac27318c0a88792d1e64c9bad5f42a48ccb2e656ddab28d5cecd3236"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.8.1",
+          "date": "2027-01-02",
+          "publishedAt": "2027-01-02T03:10:51Z",
+          "releasePublishedAt": "2027-01-02T03:10:51Z",
+          "prerelease": false,
+          "buildVersion": "35",
+          "buildNumber": "35",
+          "localizedDescription": "本次变更（Polaris v0.8.1）\n中文\n- 原生 IPA 下载与进度展示：iOS 应用内支持原地下载 .ipa 安装包并实时显示进度，下载完成后自动拉起系统分享面板，并同步更新收藏页的已下载版本记录。\n- 更新行体验与签名器离线预检：收藏页待更新列表同步接入原生下载；在启动或离线状态下预检本机签名器可用性，减少无效跳转。\n- 设置页新增「分享 Polaris」入口：支持一键分享官网与开源仓库地址，并精简为紧凑单行入口，与同组列表高度保持一致。\n- 微交互与触觉反馈打磨：复制直链后原地显示「已复制」状态反馈；点击当前底栏标签在已滚动时轻触觉平滑回顶并触发刷新；全局搜索切换范围时补充轻触觉反馈。\n- 图标兜底、搜索与更新说明修复：补齐外部软件源空白图标占位兜底；去除全局搜索空状态重复提示；修复双语复合标题更新说明的端侧翻译识别，按当前界面语言截取正文。\n- 外部源日期与卡片细节修正：外部软件源卡片不再误报停更警告，AltStore 格式源改为选取最新发布日期；同步精修卡片底栏与首页定位文案。\nEnglish\n- Native IPA downloads with in-place progress: Download .ipa packages directly inside the iOS app with live progress, open the system share sheet upon completion, and record the downloaded version in Favorites only after completion.\n- Up…",
+          "downloadURL": "https://github.com/capbeard/polaris/releases/download/ipa-v0.8.1/polaris-v0.8.1-unsigned.ipa",
+          "size": 2113996,
+          "minOSVersion": "16.0",
+          "releaseTag": "ipa-v0.8.1",
+          "source": "https://github.com/capbeard/polaris/releases/tag/ipa-v0.8.1",
+          "assetUploadedAt": "2027-01-02T03:10:49Z",
+          "assetID": "987331346",
+          "assetDigest": "sha256:a56a4af2ac27318c0a88792d1e64c9bad5f42a48ccb2e656ddab28d5cecd3236"
+        }
+      ],
+      "version": "0.8.1",
+      "versionDate": "2027-01-02",
+      "versionDescription": "本次变更（Polaris v0.8.1）\n中文\n- 原生 IPA 下载与进度展示：iOS 应用内支持原地下载 .ipa 安装包并实时显示进度，下载完成后自动拉起系统分享面板，并同步更新收藏页的已下载版本记录。\n- 更新行体验与签名器离线预检：收藏页待更新列表同步接入原生下载；在启动或离线状态下预检本机签名器可用性，减少无效跳转。\n- 设置页新增「分享 Polaris」入口：支持一键分享官网与开源仓库地址，并精简为紧凑单行入口，与同组列表高度保持一致。\n- 微交互与触觉反馈打磨：复制直链后原地显示「已复制」状态反馈；点击当前底栏标签在已滚动时轻触觉平滑回顶并触发刷新；全局搜索切换范围时补充轻触觉反馈。\n- 图标兜底、搜索与更新说明修复：补齐外部软件源空白图标占位兜底；去除全局搜索空状态重复提示；修复双语复合标题更新说明的端侧翻译识别，按当前界面语言截取正文。\n- 外部源日期与卡片细节修正：外部软件源卡片不再误报停更警告，AltStore 格式源改为选取最新发布日期；同步精修卡片底栏与首页定位文案。\nEnglish\n- Native IPA downloads with in-place progress: Download .ipa packages directly inside the iOS app with live progress, open the system share sheet upon completion, and record the downloaded version in Favorites only after completion.\n- Up…",
+      "downloadURL": "https://github.com/capbeard/polaris/releases/download/ipa-v0.8.1/polaris-v0.8.1-unsigned.ipa",
+      "size": 2113996,
+      "minOSVersion": "16.0",
+      "sourceGroup": "other",
+      "installNotes": "仅收录上游 iOS 未签名包；第三方发现结果仍需自行判断来源。",
+      "installNotesSource": "https://github.com/capbeard/polaris/releases/tag/ipa-v0.8.1"
+    },
+    {
+      "name": "qBitControl",
+      "bundleIdentifier": "MikeMichael225.qBitControl",
+      "developerName": "Michael-128",
+      "subtitle": "qBittorrent 远程管理",
+      "localizedDescription": "从 iOS 管理用户自己的 qBittorrent 服务。\n\n上游项目：https://github.com/Michael-128/qBitControl\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/Michael-128.png?size=460",
+      "tintColor": "#42D142",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.4.2",
+              "date": "2026-08-11",
+              "publishedAt": "2026-08-11T15:37:51Z",
+              "releasePublishedAt": "2026-08-11T15:37:49Z",
+              "prerelease": true,
+              "buildVersion": "22",
+              "buildNumber": "22",
+              "localizedDescription": "🧪 预发布 build-ci-1.4.2-22（2026-08-11）\n\nThis pre-release aims to fix major performance bugs for users with large torrent libraries.\r\n\r\nFull Changelog: https://github.com/Michael-128/qBitControl/compare/build-ci-1.4.1-21...build-ci-1.4.2-22",
+              "downloadURL": "https://github.com/Michael-128/qBitControl/releases/download/build-ci-1.4.2-22/qBitControl.ipa",
+              "size": 4792089,
+              "minOSVersion": "16.0",
+              "releaseTag": "build-ci-1.4.2-22",
+              "source": "https://github.com/Michael-128/qBitControl/releases/tag/build-ci-1.4.2-22",
+              "assetUploadedAt": "2026-08-11T15:37:51Z",
+              "assetID": "510309362",
+              "assetDigest": "sha256:de90db923d813bb07aab6391616ca551d93bdddd61dc5e85643dfa769c0b45bc"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.4.2",
+          "date": "2026-08-11",
+          "publishedAt": "2026-08-11T15:37:51Z",
+          "releasePublishedAt": "2026-08-11T15:37:49Z",
+          "prerelease": true,
+          "buildVersion": "22",
+          "buildNumber": "22",
+          "localizedDescription": "🧪 预发布 build-ci-1.4.2-22（2026-08-11）\n\nThis pre-release aims to fix major performance bugs for users with large torrent libraries.\r\n\r\nFull Changelog: https://github.com/Michael-128/qBitControl/compare/build-ci-1.4.1-21...build-ci-1.4.2-22",
+          "downloadURL": "https://github.com/Michael-128/qBitControl/releases/download/build-ci-1.4.2-22/qBitControl.ipa",
+          "size": 4792089,
+          "minOSVersion": "16.0",
+          "releaseTag": "build-ci-1.4.2-22",
+          "source": "https://github.com/Michael-128/qBitControl/releases/tag/build-ci-1.4.2-22",
+          "assetUploadedAt": "2026-08-11T15:37:51Z",
+          "assetID": "510309362",
+          "assetDigest": "sha256:de90db923d813bb07aab6391616ca551d93bdddd61dc5e85643dfa769c0b45bc"
+        }
+      ],
+      "version": "1.4.2",
+      "versionDate": "2026-08-11",
+      "versionDescription": "🧪 预发布 build-ci-1.4.2-22（2026-08-11）\n\nThis pre-release aims to fix major performance bugs for users with large torrent libraries.\r\n\r\nFull Changelog: https://github.com/Michael-128/qBitControl/compare/build-ci-1.4.1-21...build-ci-1.4.2-22",
+      "downloadURL": "https://github.com/Michael-128/qBitControl/releases/download/build-ci-1.4.2-22/qBitControl.ipa",
+      "size": 4792089,
+      "minOSVersion": "16.0",
+      "sourceGroup": "other",
+      "beta": true,
+      "installNotes": "需自行配置有权管理的 qBittorrent Web UI；当前最新 IPA 为预发布构建。",
+      "installNotesSource": "https://github.com/Michael-128/qBitControl/releases/tag/build-ci-1.4.2-22"
     },
     {
       "name": "Recon Bolt Revived",
@@ -2763,6 +3036,210 @@
       "beta": true
     },
     {
+      "name": "TendieMaker",
+      "bundleIdentifier": "com.tendiemaker.app",
+      "developerName": "mikevillarroel",
+      "subtitle": "动态锁屏壁纸制作",
+      "localizedDescription": "将用户提供的视频制作为动态锁屏壁纸包。\n\n上游项目：https://github.com/mikevillarroel/tendiemaker\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/mikevillarroel.png?size=460",
+      "tintColor": "#F26D9C",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.1.2",
+              "date": "2026-12-22",
+              "publishedAt": "2026-12-22T17:15:41Z",
+              "releasePublishedAt": "2026-12-22T17:15:41Z",
+              "prerelease": false,
+              "buildVersion": "60",
+              "buildNumber": "60",
+              "localizedDescription": "TendieMaker 1.1.2\r\n\r\nAnimated lock-screen wallpapers (tendies), created and flashed right from your iPhone.\r\nWhat's new\r\n\r\n- Pack 4 — 10 new tendies (Banana, Cyberpunk, Fogata, I_C_U, Internals, Kal-El, Matrix, Ronin, Spiderman, eyecu), now in their own pack in the Online Gallery, full quality.\r\n- Gallery + Online Gallery — your library and the premade packs in one place, with search and pack tabs.\r\n- Passcode Keys designer — photo per key, saved themes, export/import .passthm files.\r\n- Themes, Accent & Glass — recolor the whole app, glass appearance, bottom-bar styles with auto-hide.\r\n- Video picker — choose from Photos or Files.\r\n- App icons — 6 icons to pick from in Settings.\r\n- Tunnel wo…",
+              "downloadURL": "https://github.com/mikevillarroel/tendiemaker/releases/download/v1.1.2/TendieMaker-1.1.2.ipa",
+              "size": 108613970,
+              "minOSVersion": "17.0",
+              "releaseTag": "v1.1.2",
+              "source": "https://github.com/mikevillarroel/tendiemaker/releases/tag/v1.1.2",
+              "assetUploadedAt": "2026-12-22T17:14:20Z",
+              "assetID": "922879208",
+              "assetDigest": "sha256:74bf173f7676e9706fb1c54e7e18c6400a7f9bcfb43d25e70b160c893daae9c7"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.1.2",
+          "date": "2026-12-22",
+          "publishedAt": "2026-12-22T17:15:41Z",
+          "releasePublishedAt": "2026-12-22T17:15:41Z",
+          "prerelease": false,
+          "buildVersion": "60",
+          "buildNumber": "60",
+          "localizedDescription": "TendieMaker 1.1.2\r\n\r\nAnimated lock-screen wallpapers (tendies), created and flashed right from your iPhone.\r\nWhat's new\r\n\r\n- Pack 4 — 10 new tendies (Banana, Cyberpunk, Fogata, I_C_U, Internals, Kal-El, Matrix, Ronin, Spiderman, eyecu), now in their own pack in the Online Gallery, full quality.\r\n- Gallery + Online Gallery — your library and the premade packs in one place, with search and pack tabs.\r\n- Passcode Keys designer — photo per key, saved themes, export/import .passthm files.\r\n- Themes, Accent & Glass — recolor the whole app, glass appearance, bottom-bar styles with auto-hide.\r\n- Video picker — choose from Photos or Files.\r\n- App icons — 6 icons to pick from in Settings.\r\n- Tunnel wo…",
+          "downloadURL": "https://github.com/mikevillarroel/tendiemaker/releases/download/v1.1.2/TendieMaker-1.1.2.ipa",
+          "size": 108613970,
+          "minOSVersion": "17.0",
+          "releaseTag": "v1.1.2",
+          "source": "https://github.com/mikevillarroel/tendiemaker/releases/tag/v1.1.2",
+          "assetUploadedAt": "2026-12-22T17:14:20Z",
+          "assetID": "922879208",
+          "assetDigest": "sha256:74bf173f7676e9706fb1c54e7e18c6400a7f9bcfb43d25e70b160c893daae9c7"
+        }
+      ],
+      "version": "1.1.2",
+      "versionDate": "2026-12-22",
+      "versionDescription": "TendieMaker 1.1.2\r\n\r\nAnimated lock-screen wallpapers (tendies), created and flashed right from your iPhone.\r\nWhat's new\r\n\r\n- Pack 4 — 10 new tendies (Banana, Cyberpunk, Fogata, I_C_U, Internals, Kal-El, Matrix, Ronin, Spiderman, eyecu), now in their own pack in the Online Gallery, full quality.\r\n- Gallery + Online Gallery — your library and the premade packs in one place, with search and pack tabs.\r\n- Passcode Keys designer — photo per key, saved themes, export/import .passthm files.\r\n- Themes, Accent & Glass — recolor the whole app, glass appearance, bottom-bar styles with auto-hide.\r\n- Video picker — choose from Photos or Files.\r\n- App icons — 6 icons to pick from in Settings.\r\n- Tunnel wo…",
+      "downloadURL": "https://github.com/mikevillarroel/tendiemaker/releases/download/v1.1.2/TendieMaker-1.1.2.ipa",
+      "size": 108613970,
+      "minOSVersion": "17.0",
+      "sourceGroup": "other",
+      "installNotes": "上游提供未签名包；壁纸导入与应用效果受系统版本及设备限制。",
+      "installNotesSource": "https://github.com/mikevillarroel/tendiemaker/releases/tag/v1.1.2"
+    },
+    {
+      "name": "Tether",
+      "bundleIdentifier": "com.vsvirskyi.phoneshare",
+      "developerName": "viktor-svirsky",
+      "subtitle": "网络共享工具",
+      "localizedDescription": "通过 WireGuard 或代理为其他设备提供网络共享。\n\n上游项目：https://github.com/viktor-svirsky/tether\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/viktor-svirsky.png?size=460",
+      "tintColor": "#B655CE",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.19.0",
+              "date": "2027-01-01",
+              "publishedAt": "2027-01-01T01:45:46Z",
+              "releasePublishedAt": "2027-01-01T01:45:46Z",
+              "prerelease": false,
+              "buildVersion": "878",
+              "buildNumber": "878",
+              "localizedDescription": "Not signed with any identity. Sign it with SideStore, AltStore, Feather or your own certificate, see the install guide.\n\nUsing SideStore or AltStore? Add the source in one tap and get every update there.\n\n- Send traffic over cellular while sharing on Wi-Fi (#507)\n- One data limit for all devices together (#512)\n- Tether doesn't run full screen on the iPhone Duo (#513)\n- Fixed: Tether freezes in the background when the audio output goes away (#522)\n\nSHA-256 of Tether.ipa: 930ff6a9cdc2d2fdc85dcc4a97f61e309a705fc6cebcdc35d642d8152c786308\n\nCheck it was built here, from this release's commit: gh attestation verify Tether.ipa -R viktor-svirsky/tether --signer-workflow viktor-svirsky/tether/.github…",
+              "downloadURL": "https://github.com/viktor-svirsky/tether/releases/download/v1.19.0/Tether.ipa",
+              "size": 7313453,
+              "minOSVersion": "26.0",
+              "releaseTag": "v1.19.0",
+              "source": "https://github.com/viktor-svirsky/tether/releases/tag/v1.19.0",
+              "assetUploadedAt": "2027-01-01T00:57:12Z",
+              "assetID": "981061427",
+              "assetDigest": "sha256:930ff6a9cdc2d2fdc85dcc4a97f61e309a705fc6cebcdc35d642d8152c786308"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.19.0",
+          "date": "2027-01-01",
+          "publishedAt": "2027-01-01T01:45:46Z",
+          "releasePublishedAt": "2027-01-01T01:45:46Z",
+          "prerelease": false,
+          "buildVersion": "878",
+          "buildNumber": "878",
+          "localizedDescription": "Not signed with any identity. Sign it with SideStore, AltStore, Feather or your own certificate, see the install guide.\n\nUsing SideStore or AltStore? Add the source in one tap and get every update there.\n\n- Send traffic over cellular while sharing on Wi-Fi (#507)\n- One data limit for all devices together (#512)\n- Tether doesn't run full screen on the iPhone Duo (#513)\n- Fixed: Tether freezes in the background when the audio output goes away (#522)\n\nSHA-256 of Tether.ipa: 930ff6a9cdc2d2fdc85dcc4a97f61e309a705fc6cebcdc35d642d8152c786308\n\nCheck it was built here, from this release's commit: gh attestation verify Tether.ipa -R viktor-svirsky/tether --signer-workflow viktor-svirsky/tether/.github…",
+          "downloadURL": "https://github.com/viktor-svirsky/tether/releases/download/v1.19.0/Tether.ipa",
+          "size": 7313453,
+          "minOSVersion": "26.0",
+          "releaseTag": "v1.19.0",
+          "source": "https://github.com/viktor-svirsky/tether/releases/tag/v1.19.0",
+          "assetUploadedAt": "2027-01-01T00:57:12Z",
+          "assetID": "981061427",
+          "assetDigest": "sha256:930ff6a9cdc2d2fdc85dcc4a97f61e309a705fc6cebcdc35d642d8152c786308"
+        }
+      ],
+      "version": "1.19.0",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Not signed with any identity. Sign it with SideStore, AltStore, Feather or your own certificate, see the install guide.\n\nUsing SideStore or AltStore? Add the source in one tap and get every update there.\n\n- Send traffic over cellular while sharing on Wi-Fi (#507)\n- One data limit for all devices together (#512)\n- Tether doesn't run full screen on the iPhone Duo (#513)\n- Fixed: Tether freezes in the background when the audio output goes away (#522)\n\nSHA-256 of Tether.ipa: 930ff6a9cdc2d2fdc85dcc4a97f61e309a705fc6cebcdc35d642d8152c786308\n\nCheck it was built here, from this release's commit: gh attestation verify Tether.ipa -R viktor-svirsky/tether --signer-workflow viktor-svirsky/tether/.github…",
+      "downloadURL": "https://github.com/viktor-svirsky/tether/releases/download/v1.19.0/Tether.ipa",
+      "size": 7313453,
+      "minOSVersion": "26.0",
+      "sourceGroup": "other",
+      "installNotes": "iOS 26+；上游支持 SideStore/AltStore 自签。更新前退出 Tether；请遵守运营商套餐及网络使用规则。",
+      "installNotesSource": "https://github.com/viktor-svirsky/tether/releases/tag/v1.19.0"
+    },
+    {
+      "name": "TunnelBox",
+      "bundleIdentifier": "com.mikevillarroel.tunnelspike",
+      "developerName": "mikevillarroel",
+      "subtitle": "本机回环隧道",
+      "localizedDescription": "在 iPhone 上创建本机回环隧道，查看连接状态及日志。\n\n上游项目：https://github.com/mikevillarroel/tunnelbox\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/mikevillarroel.png?size=460",
+      "tintColor": "#36D9AD",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.0.8",
+              "date": "2026-12-22",
+              "publishedAt": "2026-12-22T17:45:14Z",
+              "releasePublishedAt": "2026-12-21T16:57:27Z",
+              "prerelease": false,
+              "buildVersion": "11",
+              "buildNumber": "11",
+              "localizedDescription": "Your own loopback tunnel — your iPhone, talking to itself. No third-party VPN app needed.\r\nWhat's new in 1.0.8\r\n\r\n- Private Server — share files between your iPhone and your Mac on the same Wi-Fi, through the TunnelBox Files folder. Your files, your network, no cloud in the middle.\r\n- Private DNS — install an AdGuard DNS profile directly from TunnelBox, then tap Verify Protection to confirm it's working.\r\nAlready in TunnelBox\r\n\r\n- One-tap tunnel — start and stop in a single tap\r\n- Live probe — REACHABLE status in real time, with your peer endpoint front and center\r\n- Clean log — copy the full log with one tap\r\n- Pairs with TendieMaker & Decryptonite — they use TunnelBox when it's up\r\n- Free…",
+              "downloadURL": "https://github.com/mikevillarroel/tunnelbox/releases/download/v1.0.8/TunnelBox-1.0.8.ipa",
+              "size": 3369190,
+              "minOSVersion": "17.0",
+              "releaseTag": "v1.0.8",
+              "source": "https://github.com/mikevillarroel/tunnelbox/releases/tag/v1.0.8",
+              "assetUploadedAt": "2026-12-22T17:45:14Z",
+              "assetID": "923031537",
+              "assetDigest": "sha256:414dd99230b20a2bf4b52f6400d40fe2a33754339458beaecc484552649df624"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0.8",
+          "date": "2026-12-22",
+          "publishedAt": "2026-12-22T17:45:14Z",
+          "releasePublishedAt": "2026-12-21T16:57:27Z",
+          "prerelease": false,
+          "buildVersion": "11",
+          "buildNumber": "11",
+          "localizedDescription": "Your own loopback tunnel — your iPhone, talking to itself. No third-party VPN app needed.\r\nWhat's new in 1.0.8\r\n\r\n- Private Server — share files between your iPhone and your Mac on the same Wi-Fi, through the TunnelBox Files folder. Your files, your network, no cloud in the middle.\r\n- Private DNS — install an AdGuard DNS profile directly from TunnelBox, then tap Verify Protection to confirm it's working.\r\nAlready in TunnelBox\r\n\r\n- One-tap tunnel — start and stop in a single tap\r\n- Live probe — REACHABLE status in real time, with your peer endpoint front and center\r\n- Clean log — copy the full log with one tap\r\n- Pairs with TendieMaker & Decryptonite — they use TunnelBox when it's up\r\n- Free…",
+          "downloadURL": "https://github.com/mikevillarroel/tunnelbox/releases/download/v1.0.8/TunnelBox-1.0.8.ipa",
+          "size": 3369190,
+          "minOSVersion": "17.0",
+          "releaseTag": "v1.0.8",
+          "source": "https://github.com/mikevillarroel/tunnelbox/releases/tag/v1.0.8",
+          "assetUploadedAt": "2026-12-22T17:45:14Z",
+          "assetID": "923031537",
+          "assetDigest": "sha256:414dd99230b20a2bf4b52f6400d40fe2a33754339458beaecc484552649df624"
+        }
+      ],
+      "version": "1.0.8",
+      "versionDate": "2026-12-22",
+      "versionDescription": "Your own loopback tunnel — your iPhone, talking to itself. No third-party VPN app needed.\r\nWhat's new in 1.0.8\r\n\r\n- Private Server — share files between your iPhone and your Mac on the same Wi-Fi, through the TunnelBox Files folder. Your files, your network, no cloud in the middle.\r\n- Private DNS — install an AdGuard DNS profile directly from TunnelBox, then tap Verify Protection to confirm it's working.\r\nAlready in TunnelBox\r\n\r\n- One-tap tunnel — start and stop in a single tap\r\n- Live probe — REACHABLE status in real time, with your peer endpoint front and center\r\n- Clean log — copy the full log with one tap\r\n- Pairs with TendieMaker & Decryptonite — they use TunnelBox when it's up\r\n- Free…",
+      "downloadURL": "https://github.com/mikevillarroel/tunnelbox/releases/download/v1.0.8/TunnelBox-1.0.8.ipa",
+      "size": 3369190,
+      "minOSVersion": "17.0",
+      "sourceGroup": "other",
+      "installNotes": "上游明确要求开发者证书签名才能运行隧道，安装不代表隧道功能可用。",
+      "installNotesSource": "https://github.com/mikevillarroel/tunnelbox/releases/tag/v1.0.8"
+    },
+    {
       "name": "TwinDesk",
       "bundleIdentifier": "com.twindesk.ios",
       "developerName": "InukaAsith",
@@ -3145,7 +3622,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-other",
-      "caption": "工具与其他源收录 42 款 iOS 应用。",
+      "caption": "工具与其他源收录 49 款 iOS 应用。",
       "date": "2027-01-02",
       "tintColor": "#7C5CFF",
       "notify": false

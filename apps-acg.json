@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source.acg",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "ACG 与阅读",
-  "description": "收录 25 款 iOS 应用，涵盖动画、漫画、轻小说、插画与电子阅读应用。",
+  "description": "收录 26 款 iOS 应用，涵盖动画、漫画、轻小说、插画与电子阅读应用。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -2351,6 +2351,74 @@
       "downloadURL": "https://github.com/Kyosee/VeneraX/releases/download/v3.0.8/VeneraX-ios-3.0.8%2B275.ipa",
       "size": 41659033,
       "minOSVersion": "15.1"
+    },
+    {
+      "name": "小浣熊阅读",
+      "bundleIdentifier": "com.epiboly.legado",
+      "developerName": "Aminark",
+      "subtitle": "小说与电子书阅读器",
+      "localizedDescription": "支持阅读书源、本地 TXT/EPUB、离线阅读与 WebDAV 同步。\n\n上游项目：https://github.com/Aminark/legado-ios\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/Aminark.png?size=460",
+      "tintColor": "#36D9AD",
+      "category": "books",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.1.30",
+              "date": "2026-12-28",
+              "publishedAt": "2026-12-28T02:06:07Z",
+              "releasePublishedAt": "2026-12-28T02:06:07Z",
+              "prerelease": false,
+              "buildVersion": "45",
+              "buildNumber": "45",
+              "localizedDescription": "小浣熊阅读 0.1.30（构建 45），支持 iOS 和 iPadOS 15.0 及以上。\n\n- 修复部分书源在搜索时触发的闪退。书源较多时限制并发，降低内存占用。（#58）\n- 修复部分文件提供器中无法选择 .legadobackup 备份的问题。选中后先校验并显示预览，确认后再合并书库。（#59）\n- 测试书源时可以离开页面，重启后可继续未完成的任务。支持按结果分组，同章比对可标记疑似错章、缺节和重复内容。\n- 「文件管理」支持将本地书或已缓存的网络书导出为 TXT 或 EPUB。可选择章节，导出前可预览缺章、缺图和疑似推广段落。\n- 长按书架上的网络文字书可打开离线副本。可在「其他设置」中开启追更后自动缓存新章，默认仅在 Wi-Fi 下下载。\n- 多人朗读会结合对白前后的动作判断说话者。离线朗读新增多种可选语音包。切换 EPUB 原排版和文字朗读时，结合上下文定位阅读进度。\n\n请下载未签名 IPA，使用自己的签名工具签名后安装。可用同页的 SHA256SUMS 校验文件。本版尚未验证真机安装。\n\n应用不提供书源或在线书库，在线阅读和收听有声书请自行导入相应书源。",
+              "downloadURL": "https://github.com/Aminark/legado-ios/releases/download/v0.1.30/legado-ios-v0.1.30-build45-unsigned.ipa",
+              "size": 33691930,
+              "minOSVersion": "15.0",
+              "releaseTag": "v0.1.30",
+              "source": "https://github.com/Aminark/legado-ios/releases/tag/v0.1.30",
+              "assetUploadedAt": "2026-12-28T02:04:07Z",
+              "assetID": "955623924",
+              "assetDigest": "sha256:d2bd381a7824fd3fcbf8a2276906c5a5f0da2ab989d4f46d18a89a1fbbfce7d1"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.1.30",
+          "date": "2026-12-28",
+          "publishedAt": "2026-12-28T02:06:07Z",
+          "releasePublishedAt": "2026-12-28T02:06:07Z",
+          "prerelease": false,
+          "buildVersion": "45",
+          "buildNumber": "45",
+          "localizedDescription": "小浣熊阅读 0.1.30（构建 45），支持 iOS 和 iPadOS 15.0 及以上。\n\n- 修复部分书源在搜索时触发的闪退。书源较多时限制并发，降低内存占用。（#58）\n- 修复部分文件提供器中无法选择 .legadobackup 备份的问题。选中后先校验并显示预览，确认后再合并书库。（#59）\n- 测试书源时可以离开页面，重启后可继续未完成的任务。支持按结果分组，同章比对可标记疑似错章、缺节和重复内容。\n- 「文件管理」支持将本地书或已缓存的网络书导出为 TXT 或 EPUB。可选择章节，导出前可预览缺章、缺图和疑似推广段落。\n- 长按书架上的网络文字书可打开离线副本。可在「其他设置」中开启追更后自动缓存新章，默认仅在 Wi-Fi 下下载。\n- 多人朗读会结合对白前后的动作判断说话者。离线朗读新增多种可选语音包。切换 EPUB 原排版和文字朗读时，结合上下文定位阅读进度。\n\n请下载未签名 IPA，使用自己的签名工具签名后安装。可用同页的 SHA256SUMS 校验文件。本版尚未验证真机安装。\n\n应用不提供书源或在线书库，在线阅读和收听有声书请自行导入相应书源。",
+          "downloadURL": "https://github.com/Aminark/legado-ios/releases/download/v0.1.30/legado-ios-v0.1.30-build45-unsigned.ipa",
+          "size": 33691930,
+          "minOSVersion": "15.0",
+          "releaseTag": "v0.1.30",
+          "source": "https://github.com/Aminark/legado-ios/releases/tag/v0.1.30",
+          "assetUploadedAt": "2026-12-28T02:04:07Z",
+          "assetID": "955623924",
+          "assetDigest": "sha256:d2bd381a7824fd3fcbf8a2276906c5a5f0da2ab989d4f46d18a89a1fbbfce7d1"
+        }
+      ],
+      "version": "0.1.30",
+      "versionDate": "2026-12-28",
+      "versionDescription": "小浣熊阅读 0.1.30（构建 45），支持 iOS 和 iPadOS 15.0 及以上。\n\n- 修复部分书源在搜索时触发的闪退。书源较多时限制并发，降低内存占用。（#58）\n- 修复部分文件提供器中无法选择 .legadobackup 备份的问题。选中后先校验并显示预览，确认后再合并书库。（#59）\n- 测试书源时可以离开页面，重启后可继续未完成的任务。支持按结果分组，同章比对可标记疑似错章、缺节和重复内容。\n- 「文件管理」支持将本地书或已缓存的网络书导出为 TXT 或 EPUB。可选择章节，导出前可预览缺章、缺图和疑似推广段落。\n- 长按书架上的网络文字书可打开离线副本。可在「其他设置」中开启追更后自动缓存新章，默认仅在 Wi-Fi 下下载。\n- 多人朗读会结合对白前后的动作判断说话者。离线朗读新增多种可选语音包。切换 EPUB 原排版和文字朗读时，结合上下文定位阅读进度。\n\n请下载未签名 IPA，使用自己的签名工具签名后安装。可用同页的 SHA256SUMS 校验文件。本版尚未验证真机安装。\n\n应用不提供书源或在线书库，在线阅读和收听有声书请自行导入相应书源。",
+      "downloadURL": "https://github.com/Aminark/legado-ios/releases/download/v0.1.30/legado-ios-v0.1.30-build45-unsigned.ipa",
+      "size": 33691930,
+      "minOSVersion": "15.0",
+      "sourceGroup": "acg",
+      "installNotes": "使用自己有权访问的书源；官方提供 iOS/iPadOS 未签名 IPA。",
+      "installNotesSource": "https://github.com/Aminark/legado-ios/releases/tag/v0.1.30"
     }
   ],
   "featuredApps": [
@@ -2361,7 +2429,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-acg",
-      "caption": "ACG 与阅读源收录 25 款 iOS 应用。",
+      "caption": "ACG 与阅读源收录 26 款 iOS 应用。",
       "date": "2027-01-02",
       "tintColor": "#7C5CFF",
       "notify": false

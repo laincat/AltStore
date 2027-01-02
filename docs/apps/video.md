@@ -2,11 +2,11 @@
 
 [应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
 
-电影、剧集、短视频与视频播放器，共 21 项。
+电影、剧集、短视频与视频播放器，共 23 项。
 
 ## 应用
 
-[AerioTV](#app-app.molinete.aerio) · [AvPlay](#app-com.javdb.avplay2) · [CupO-X](#app-com.cupo.x) · [HGhubX](#app-com.hghubx.app) · [INSAV](#app-com.ios151.insav) · [i短剧](#app-com.local.stv) · [MarcoMovie](#app-com.pilipala.marcomovie) · [Mirarr](#app-com.example.mirarr) · [MoviePilot](#app-com.moviepilot.app) · [MoviePilotLite](#app-com.altman.moviepilot) · [MyDouyin](#app-dev.margbug.mydouyin.ios) · [Opaline](#app-com.verback.ytlite) · [PiliPlus](#app-com.example.piliplus) · [ReelFlow](#app-com.reelflow.app) · [SceneBox](#app-app.scenebox.scenebox) · [TwitchAdBlock](#app-tv.twitch) · [Vesper](#app-app.vesper) · [Yattee](#app-stream.yattee.app) · [YouProEXTRA](#app-com.google.ios.youtube) · [小果影视](#app-com.yingshib.xg) · [果多](#app-me.rrmm.hongguo)
+[AerioTV](#app-app.molinete.aerio) · [AvPlay](#app-com.javdb.avplay2) · [CupO-X](#app-com.cupo.x) · [Fladder](#app-nl.jknaapen.fladder) · [HGhubX](#app-com.hghubx.app) · [INSAV](#app-com.ios151.insav) · [i短剧](#app-com.local.stv) · [MarcoMovie](#app-com.pilipala.marcomovie) · [Mirarr](#app-com.example.mirarr) · [MoviePilot](#app-com.moviepilot.app) · [MoviePilotLite](#app-com.altman.moviepilot) · [MyDouyin](#app-dev.margbug.mydouyin.ios) · [Nuvio](#app-com.nuvio.media) · [Opaline](#app-com.verback.ytlite) · [PiliPlus](#app-com.example.piliplus) · [ReelFlow](#app-com.reelflow.app) · [SceneBox](#app-app.scenebox.scenebox) · [TwitchAdBlock](#app-tv.twitch) · [Vesper](#app-app.vesper) · [Yattee](#app-stream.yattee.app) · [YouProEXTRA](#app-com.google.ios.youtube) · [小果影视](#app-com.yingshib.xg) · [果多](#app-me.rrmm.hongguo)
 
 <a name="app-app.molinete.aerio"></a>
 ### AerioTV
@@ -32,6 +32,15 @@
 `com.cupo.x` · [kbykb/CupO-X](https://github.com/kbykb/CupO-X)
 
 - 默认 `1.0.42`（构建 `43`） · iOS 15.0+ · [发行记录](https://github.com/kbykb/CupO-X/releases/tag/v1.0.42)
+
+[回到本分类](#应用)
+
+<a name="app-nl.jknaapen.fladder"></a>
+### Fladder
+
+`nl.jknaapen.fladder` · [DonutWare/Fladder](https://github.com/DonutWare/Fladder)
+
+- 默认 `0.12.1`（构建 `884`） · iOS 15.0+ · [发行记录](https://github.com/DonutWare/Fladder/releases/tag/v0.12.1)
 
 [回到本分类](#应用)
 
@@ -107,6 +116,15 @@
 `dev.margbug.mydouyin.ios` · [margbug01/MyDouyin](https://github.com/margbug01/MyDouyin)
 
 - 默认 `0.4.28`（构建 `1`） · iOS 15.0+ · [发行记录](https://github.com/margbug01/MyDouyin/releases/tag/mobile-v0.4.28)
+
+[回到本分类](#应用)
+
+<a name="app-com.nuvio.media"></a>
+### Nuvio
+
+`com.nuvio.media` · [NuvioMedia/NuvioMobile](https://github.com/NuvioMedia/NuvioMobile)
+
+- 默认 `1.1.0`（构建 `172`） · iOS 16.1+ · [发行记录](https://github.com/NuvioMedia/NuvioMobile/releases/tag/1.1.0)
 
 [回到本分类](#应用)
 

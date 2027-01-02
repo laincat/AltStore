@@ -2,11 +2,11 @@
 
 [应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
 
-社交平台、论坛与即时通讯客户端，共 7 项。
+社交平台、论坛与即时通讯客户端，共 9 项。
 
 ## 应用
 
-[Apollo Reborn](#app-com.christianselig.apollo) · [BHInstagram](#app-com.burbn.instagram) · [FullGram](#app-com.shermanko.fullgram) · [NeoFreeBird](#app-com.atebits.tweetie2) · [TiebaPure](#app-dev.infinityf4p.tiebapure) · [Unbound](#app-com.hammerandchisel.discord) · [ZhihuMinusMinus](#app-com.huamurui.zhihuminusminus)
+[Apollo Reborn](#app-com.christianselig.apollo) · [BHInstagram](#app-com.burbn.instagram) · [Chance](#app-com.moffatman.chan) · [FullGram](#app-com.shermanko.fullgram) · [Hackers](#app-com.weiranzhang.hackers) · [NeoFreeBird](#app-com.atebits.tweetie2) · [TiebaPure](#app-dev.infinityf4p.tiebapure) · [Unbound](#app-com.hammerandchisel.discord) · [ZhihuMinusMinus](#app-com.huamurui.zhihuminusminus)
 
 <a name="app-com.christianselig.apollo"></a>
 ### Apollo Reborn
@@ -26,6 +26,15 @@
 
 [回到本分类](#应用)
 
+<a name="app-com.moffatman.chan"></a>
+### Chance
+
+`com.moffatman.chan` · [moffatman/chan](https://github.com/moffatman/chan)
+
+- 默认 `1.2.9`（构建 `126`） · iOS 15.0+ · [发行记录](https://github.com/moffatman/chan/releases/tag/v1.2.9+126-forked-engine)
+
+[回到本分类](#应用)
+
 <a name="app-com.shermanko.fullgram"></a>
 ### FullGram
 
@@ -33,6 +42,15 @@
 
 - 默认 `13.3`（构建 `3861`） · iOS 15.0+ · [发行记录](https://github.com/shermanko/FullGram/releases/tag/build-3861)
 - 最近匹配的预发布资产标签 `build-3858`
+
+[回到本分类](#应用)
+
+<a name="app-com.weiranzhang.hackers"></a>
+### Hackers
+
+`com.weiranzhang.Hackers` · [weiran/Hackers](https://github.com/weiran/Hackers)
+
+- 默认 `5.7.0`（构建 `183`） · iOS 26.0+ · [发行记录](https://github.com/weiran/Hackers/releases/tag/v5.7.0+183)
 
 [回到本分类](#应用)
 

@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source.music",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "音乐",
-  "description": "收录 8 款 iOS 应用，涵盖音乐播放器、客户端与曲库工具。",
+  "description": "收录 10 款 iOS 应用，涵盖音乐播放器、客户端与曲库工具。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -142,6 +142,143 @@
       ],
       "installNotes": "CarPlay 为可选功能，需 Apple 特批的 CarPlay audio entitlement，绝大多数账号拿不到；默认构建里该功能是关闭的。",
       "installNotesSource": "https://github.com/missuo/kumone"
+    },
+    {
+      "name": "Luma Music",
+      "bundleIdentifier": "com.kyumin.Music.Luma",
+      "developerName": "GimGyumin",
+      "subtitle": "自托管音乐播放器",
+      "localizedDescription": "用于 Navidrome、OpenSubsonic 与 Jellyfin 自托管音乐库的原生 iOS 播放器。\n\n上游项目：https://github.com/GimGyumin/Luma-Music\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/GimGyumin.png?size=460",
+      "tintColor": "#D043B2",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.0",
+              "date": "2026-12-18",
+              "publishedAt": "2026-12-18T17:32:21Z",
+              "releasePublishedAt": "2026-12-18T09:41:51Z",
+              "prerelease": true,
+              "buildVersion": "261227",
+              "buildNumber": "261227",
+              "localizedDescription": "🧪 预发布 1.0.0-rc4（2026-12-18）\n\nLuma Music 1.0 RC4 — Preview\n\nFourth release candidate · iPhone and iPad IPA preview\n\n*Your music. The experience it deserves.*\n\nRC4 brings album covers to the lock screen sooner, adds an Apple Watch companion app to the source, replaces the last AGPL-licensed lyric code with new code written from scratch, and keeps request URLs out of the public log. It also collects the player, Replay, widget, sharing and reliability work done since the RC4 source snapshot that is on main.\n\n> Release status: Public pre-release, published December 18, 2026. RC4 is the current public release candidate (build 261227, as listed in the distribution source) and the one we intend to be the last before 1.0.\nDownlo…",
+              "downloadURL": "https://github.com/GimGyumin/Luma-Music/releases/download/v1.0.0-rc4/Luma-1.0-RC4.ipa",
+              "size": 16043440,
+              "minOSVersion": "18.6",
+              "releaseTag": "v1.0.0-rc4",
+              "source": "https://github.com/GimGyumin/Luma-Music/releases/tag/v1.0.0-rc4",
+              "assetUploadedAt": "2026-12-18T17:32:21Z",
+              "assetID": "902226968",
+              "assetDigest": "sha256:5db4fdea5ac57235be6a04f875249893f82f0b276ac2c6919ae99da5c07d7349"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0",
+          "date": "2026-12-18",
+          "publishedAt": "2026-12-18T17:32:21Z",
+          "releasePublishedAt": "2026-12-18T09:41:51Z",
+          "prerelease": true,
+          "buildVersion": "261227",
+          "buildNumber": "261227",
+          "localizedDescription": "🧪 预发布 1.0.0-rc4（2026-12-18）\n\nLuma Music 1.0 RC4 — Preview\n\nFourth release candidate · iPhone and iPad IPA preview\n\n*Your music. The experience it deserves.*\n\nRC4 brings album covers to the lock screen sooner, adds an Apple Watch companion app to the source, replaces the last AGPL-licensed lyric code with new code written from scratch, and keeps request URLs out of the public log. It also collects the player, Replay, widget, sharing and reliability work done since the RC4 source snapshot that is on main.\n\n> Release status: Public pre-release, published December 18, 2026. RC4 is the current public release candidate (build 261227, as listed in the distribution source) and the one we intend to be the last before 1.0.\nDownlo…",
+          "downloadURL": "https://github.com/GimGyumin/Luma-Music/releases/download/v1.0.0-rc4/Luma-1.0-RC4.ipa",
+          "size": 16043440,
+          "minOSVersion": "18.6",
+          "releaseTag": "v1.0.0-rc4",
+          "source": "https://github.com/GimGyumin/Luma-Music/releases/tag/v1.0.0-rc4",
+          "assetUploadedAt": "2026-12-18T17:32:21Z",
+          "assetID": "902226968",
+          "assetDigest": "sha256:5db4fdea5ac57235be6a04f875249893f82f0b276ac2c6919ae99da5c07d7349"
+        }
+      ],
+      "version": "1.0",
+      "versionDate": "2026-12-18",
+      "versionDescription": "🧪 预发布 1.0.0-rc4（2026-12-18）\n\nLuma Music 1.0 RC4 — Preview\n\nFourth release candidate · iPhone and iPad IPA preview\n\n*Your music. The experience it deserves.*\n\nRC4 brings album covers to the lock screen sooner, adds an Apple Watch companion app to the source, replaces the last AGPL-licensed lyric code with new code written from scratch, and keeps request URLs out of the public log. It also collects the player, Replay, widget, sharing and reliability work done since the RC4 source snapshot that is on main.\n\n> Release status: Public pre-release, published December 18, 2026. RC4 is the current public release candidate (build 261227, as listed in the distribution source) and the one we intend to be the last before 1.0.\nDownlo…",
+      "downloadURL": "https://github.com/GimGyumin/Luma-Music/releases/download/v1.0.0-rc4/Luma-1.0-RC4.ipa",
+      "size": 16043440,
+      "minOSVersion": "18.6",
+      "sourceGroup": "music",
+      "beta": true,
+      "installNotes": "需要用户自己的音乐服务器。当前为 RC 预览，iOS/iPadOS 18.6+；IPA 不包含 Apple Watch 客户端。",
+      "installNotesSource": "https://github.com/GimGyumin/Luma-Music/releases/tag/v1.0.0-rc4"
+    },
+    {
+      "name": "MD3Music",
+      "bundleIdentifier": "com.md3music.md3music",
+      "developerName": "EPXiaohua",
+      "subtitle": "Material Design 音乐播放器",
+      "localizedDescription": "MD3Music 的 iOS 移植，支持本地曲库与播放管理。\n\n上游项目：https://github.com/EPXiaohua/MD3Music-iOS\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/EPXiaohua.png?size=460",
+      "tintColor": "#4E8DF5",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "6.4.1",
+              "date": "2026-12-25",
+              "publishedAt": "2026-12-25T08:27:27Z",
+              "releasePublishedAt": "2026-12-25T08:27:27Z",
+              "prerelease": false,
+              "buildVersion": "56",
+              "buildNumber": "56",
+              "localizedDescription": "升级注意\n\n- iOS 桌面小组件需要重新添加：本版重做了小组件命令处理（见下），更新安装后请把桌面上的小组件删除并重新添加一次，否则可能停留在旧状态\n上游 6.4.1 同步\n\n- 版本号与上游对齐（6.4.1+56），全量同步上游 md3Music 6.2.0 → 6.4.1 三个版本：路由过渡与壁纸感知背景重构、封面翻转/背景渲染优化、发现页刷歌信息补全与收藏专辑修复、间奏点自定义参数、播放与输出面板（投屏/系统输出/音量/音质统一入口）、歌词渲染全面优化（CPU/内存/位图开销、柔边抗锯齿与模糊渐变、错峰/预启动/级联/间奏动画重构）、居中与对唱模式半行显示修复、KRC 续行逐字歌词补全、本地音乐扫描跨来源去重等\n- iOS fork 补丁（音频焦点中断转发、均衡器挂载、辅助播放器、本地扫描书签授权、音乐震动、更新检测、3D 封面、QuickActions 等）全部保留并适配新接口\niOS 新能力\n\n- MV 画中画（全新）：MV 支持系统级画中画浮窗——右上角按钮手动进入，或开启「自动画中画」后播放中按 Home 自动进入；浮窗内支持播放/暂停与快进快退，进度与主界面实时同步。采用自研 sample-buffer 帧泵方案，系统不再干预播放生命周期\n- 备用应用图标：跟随上游默认新图标，设置中可切换回旧版音符图标；iOS 26 下走 Liquid Glass 玻璃栈渲染，深色/透明/染色变体齐全\niOS 修复\n\n- MV 播放页交互重做：点击视频任意位置即切换控件显隐（暂停状态下点击也不会误恢复播放）；播放/暂停回归视频正中央圆形按钮；静音移到左上角圆形按钮；修复本版早…",
+              "downloadURL": "https://github.com/EPXiaohua/MD3Music-iOS/releases/download/v6.4.1%2B56/MD3Music-unsigned.ipa",
+              "size": 23420626,
+              "minOSVersion": "15.0",
+              "releaseTag": "v6.4.1+56",
+              "source": "https://github.com/EPXiaohua/MD3Music-iOS/releases/tag/v6.4.1+56",
+              "assetUploadedAt": "2026-12-25T08:27:11Z",
+              "assetID": "939475416",
+              "assetDigest": "sha256:9eb49c42ff83888afd988b8dcd72c28b528666b565a26e31857a7044e3353448"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "6.4.1",
+          "date": "2026-12-25",
+          "publishedAt": "2026-12-25T08:27:27Z",
+          "releasePublishedAt": "2026-12-25T08:27:27Z",
+          "prerelease": false,
+          "buildVersion": "56",
+          "buildNumber": "56",
+          "localizedDescription": "升级注意\n\n- iOS 桌面小组件需要重新添加：本版重做了小组件命令处理（见下），更新安装后请把桌面上的小组件删除并重新添加一次，否则可能停留在旧状态\n上游 6.4.1 同步\n\n- 版本号与上游对齐（6.4.1+56），全量同步上游 md3Music 6.2.0 → 6.4.1 三个版本：路由过渡与壁纸感知背景重构、封面翻转/背景渲染优化、发现页刷歌信息补全与收藏专辑修复、间奏点自定义参数、播放与输出面板（投屏/系统输出/音量/音质统一入口）、歌词渲染全面优化（CPU/内存/位图开销、柔边抗锯齿与模糊渐变、错峰/预启动/级联/间奏动画重构）、居中与对唱模式半行显示修复、KRC 续行逐字歌词补全、本地音乐扫描跨来源去重等\n- iOS fork 补丁（音频焦点中断转发、均衡器挂载、辅助播放器、本地扫描书签授权、音乐震动、更新检测、3D 封面、QuickActions 等）全部保留并适配新接口\niOS 新能力\n\n- MV 画中画（全新）：MV 支持系统级画中画浮窗——右上角按钮手动进入，或开启「自动画中画」后播放中按 Home 自动进入；浮窗内支持播放/暂停与快进快退，进度与主界面实时同步。采用自研 sample-buffer 帧泵方案，系统不再干预播放生命周期\n- 备用应用图标：跟随上游默认新图标，设置中可切换回旧版音符图标；iOS 26 下走 Liquid Glass 玻璃栈渲染，深色/透明/染色变体齐全\niOS 修复\n\n- MV 播放页交互重做：点击视频任意位置即切换控件显隐（暂停状态下点击也不会误恢复播放）；播放/暂停回归视频正中央圆形按钮；静音移到左上角圆形按钮；修复本版早…",
+          "downloadURL": "https://github.com/EPXiaohua/MD3Music-iOS/releases/download/v6.4.1%2B56/MD3Music-unsigned.ipa",
+          "size": 23420626,
+          "minOSVersion": "15.0",
+          "releaseTag": "v6.4.1+56",
+          "source": "https://github.com/EPXiaohua/MD3Music-iOS/releases/tag/v6.4.1+56",
+          "assetUploadedAt": "2026-12-25T08:27:11Z",
+          "assetID": "939475416",
+          "assetDigest": "sha256:9eb49c42ff83888afd988b8dcd72c28b528666b565a26e31857a7044e3353448"
+        }
+      ],
+      "version": "6.4.1",
+      "versionDate": "2026-12-25",
+      "versionDescription": "升级注意\n\n- iOS 桌面小组件需要重新添加：本版重做了小组件命令处理（见下），更新安装后请把桌面上的小组件删除并重新添加一次，否则可能停留在旧状态\n上游 6.4.1 同步\n\n- 版本号与上游对齐（6.4.1+56），全量同步上游 md3Music 6.2.0 → 6.4.1 三个版本：路由过渡与壁纸感知背景重构、封面翻转/背景渲染优化、发现页刷歌信息补全与收藏专辑修复、间奏点自定义参数、播放与输出面板（投屏/系统输出/音量/音质统一入口）、歌词渲染全面优化（CPU/内存/位图开销、柔边抗锯齿与模糊渐变、错峰/预启动/级联/间奏动画重构）、居中与对唱模式半行显示修复、KRC 续行逐字歌词补全、本地音乐扫描跨来源去重等\n- iOS fork 补丁（音频焦点中断转发、均衡器挂载、辅助播放器、本地扫描书签授权、音乐震动、更新检测、3D 封面、QuickActions 等）全部保留并适配新接口\niOS 新能力\n\n- MV 画中画（全新）：MV 支持系统级画中画浮窗——右上角按钮手动进入，或开启「自动画中画」后播放中按 Home 自动进入；浮窗内支持播放/暂停与快进快退，进度与主界面实时同步。采用自研 sample-buffer 帧泵方案，系统不再干预播放生命周期\n- 备用应用图标：跟随上游默认新图标，设置中可切换回旧版音符图标；iOS 26 下走 Liquid Glass 玻璃栈渲染，深色/透明/染色变体齐全\niOS 修复\n\n- MV 播放页交互重做：点击视频任意位置即切换控件显隐（暂停状态下点击也不会误恢复播放）；播放/暂停回归视频正中央圆形按钮；静音移到左上角圆形按钮；修复本版早…",
+      "downloadURL": "https://github.com/EPXiaohua/MD3Music-iOS/releases/download/v6.4.1%2B56/MD3Music-unsigned.ipa",
+      "size": 23420626,
+      "minOSVersion": "15.0",
+      "sourceGroup": "music",
+      "installNotes": "收录标准版，不与 3D 封面版混用；上游说明 AltStore 等签名工具主应用可用但小组件可能不刷新，升级后需重新添加小组件。",
+      "installNotesSource": "https://github.com/EPXiaohua/MD3Music-iOS/releases/tag/v6.4.1%2B56"
     },
     {
       "name": "MeloX",
@@ -552,7 +689,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created-music",
-      "caption": "音乐源收录 8 款 iOS 应用。",
+      "caption": "音乐源收录 10 款 iOS 应用。",
       "date": "2027-01-02",
       "tintColor": "#7C5CFF",
       "notify": false

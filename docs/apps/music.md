@@ -2,11 +2,11 @@
 
 [应用索引](README.md) · [订阅入口](../../README.md#添加订阅)
 
-音乐播放器、客户端与曲库工具，共 8 项。
+音乐播放器、客户端与曲库工具，共 10 项。
 
 ## 应用
 
-[KMusic](#app-com.macxk.kmusic) · [Kumone](#app-sb.moe.kumone-ios) · [MeloX](#app-moye.melox) · [Mornye](#app-com.zarz.mornye) · [MusicDL](#app-com.guohuiyuan.musicdl) · [Musly](#app-com.dddevid.musly) · [Spotube 5 (Legacy)](#app-oss.krtirtho.spotube.stable) · [Spotube 6](#app-org.spotube.spotube.spotube)
+[KMusic](#app-com.macxk.kmusic) · [Kumone](#app-sb.moe.kumone-ios) · [Luma Music](#app-com.kyumin.music.luma) · [MD3Music](#app-com.md3music.md3music) · [MeloX](#app-moye.melox) · [Mornye](#app-com.zarz.mornye) · [MusicDL](#app-com.guohuiyuan.musicdl) · [Musly](#app-com.dddevid.musly) · [Spotube 5 (Legacy)](#app-oss.krtirtho.spotube.stable) · [Spotube 6](#app-org.spotube.spotube.spotube)
 
 <a name="app-com.macxk.kmusic"></a>
 ### KMusic
@@ -23,6 +23,25 @@
 `sb.moe.kumone-ios` · [missuo/kumone](https://github.com/missuo/kumone)
 
 - 默认 `0.4.2`（构建 `501`） · iOS 16.0+ · [发行记录](https://github.com/missuo/kumone/releases/tag/v0.4.2)
+
+[回到本分类](#应用)
+
+<a name="app-com.kyumin.music.luma"></a>
+### Luma Music
+
+`com.kyumin.Music.Luma` · [GimGyumin/Luma-Music](https://github.com/GimGyumin/Luma-Music)
+
+- 默认 `1.0`（构建 `261227`） · iOS 18.6+ · 预发布 · [发行记录](https://github.com/GimGyumin/Luma-Music/releases/tag/v1.0.0-rc4)
+- 最近匹配的预发布资产标签 `v1.0.0-rc4`
+
+[回到本分类](#应用)
+
+<a name="app-com.md3music.md3music"></a>
+### MD3Music
+
+`com.md3music.md3music` · [EPXiaohua/MD3Music-iOS](https://github.com/EPXiaohua/MD3Music-iOS)
+
+- 默认 `6.4.1`（构建 `56`） · iOS 15.0+ · [发行记录](https://github.com/EPXiaohua/MD3Music-iOS/releases/tag/v6.4.1+56)
 
 [回到本分类](#应用)
 

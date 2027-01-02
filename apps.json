@@ -3,7 +3,7 @@
   "identifier": "com.acgtoolbox.source",
   "iconURL": "https://github.com/laincat.png?size=512",
   "subtitle": "多类 iOS 自签应用源",
-  "description": "收录 127 款 iOS 应用。IPA 来自各项目发布地址，按条目标明版本与最低系统。",
+  "description": "收录 141 款 iOS 应用。IPA 来自各项目发布地址，按条目标明版本与最低系统。",
   "tintColor": "#7C5CFF",
   "apps": [
     {
@@ -1638,6 +1638,74 @@
       "minOSVersion": "26.0"
     },
     {
+      "name": "Chance",
+      "bundleIdentifier": "com.moffatman.chan",
+      "developerName": "moffatman",
+      "subtitle": "图片论坛客户端",
+      "localizedDescription": "Flutter 图片论坛浏览器，支持多栏、媒体浏览与收藏。\n\n上游项目：https://github.com/moffatman/chan\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/moffatman.png?size=460",
+      "tintColor": "#CFA94A",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.2.9",
+              "date": "2026-11-22",
+              "publishedAt": "2026-11-22T21:26:03Z",
+              "releasePublishedAt": "2026-11-22T21:26:03Z",
+              "prerelease": false,
+              "buildVersion": "126",
+              "buildNumber": "126",
+              "localizedDescription": "You will not be able to downgrade from this version due to changes in the saved database format. Please backup before upgrading if you want to be able to downgrade\r\n\r\n---\r\nNew Features\r\n\r\n- iPhone Duo interface\r\n  - Sidebar aligned with iOS standard\r\n  - Status bar handling\r\n  - New compact sidebar layout for different functions\r\n  - Swipe left/right at bottom of screen to switch tabs even with sidebar layout\r\n- AyaseQuart archive support\r\n- Rewrite of tree comment tracking\r\n  - For \"new posts inserted at bottom\" mode (default)\r\n  - Goal is that posts are never inserted into existing/scrolled-past trees\r\n  - Add the parent as a dimmed context in the inserted subtrees\r\n- Customizable filter h…",
+              "downloadURL": "https://github.com/moffatman/chan/releases/download/v1.2.9%2B126-forked-engine/Chance.ipa",
+              "size": 32818095,
+              "minOSVersion": "15.0",
+              "releaseTag": "v1.2.9+126-forked-engine",
+              "source": "https://github.com/moffatman/chan/releases/tag/v1.2.9+126-forked-engine",
+              "assetUploadedAt": "2026-11-22T20:57:26Z",
+              "assetID": "780439496",
+              "assetDigest": "sha256:0bc662b72035334f3b27786fb53a0c332652c8254ecfbd5c555b34fcc113e875"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.2.9",
+          "date": "2026-11-22",
+          "publishedAt": "2026-11-22T21:26:03Z",
+          "releasePublishedAt": "2026-11-22T21:26:03Z",
+          "prerelease": false,
+          "buildVersion": "126",
+          "buildNumber": "126",
+          "localizedDescription": "You will not be able to downgrade from this version due to changes in the saved database format. Please backup before upgrading if you want to be able to downgrade\r\n\r\n---\r\nNew Features\r\n\r\n- iPhone Duo interface\r\n  - Sidebar aligned with iOS standard\r\n  - Status bar handling\r\n  - New compact sidebar layout for different functions\r\n  - Swipe left/right at bottom of screen to switch tabs even with sidebar layout\r\n- AyaseQuart archive support\r\n- Rewrite of tree comment tracking\r\n  - For \"new posts inserted at bottom\" mode (default)\r\n  - Goal is that posts are never inserted into existing/scrolled-past trees\r\n  - Add the parent as a dimmed context in the inserted subtrees\r\n- Customizable filter h…",
+          "downloadURL": "https://github.com/moffatman/chan/releases/download/v1.2.9%2B126-forked-engine/Chance.ipa",
+          "size": 32818095,
+          "minOSVersion": "15.0",
+          "releaseTag": "v1.2.9+126-forked-engine",
+          "source": "https://github.com/moffatman/chan/releases/tag/v1.2.9+126-forked-engine",
+          "assetUploadedAt": "2026-11-22T20:57:26Z",
+          "assetID": "780439496",
+          "assetDigest": "sha256:0bc662b72035334f3b27786fb53a0c332652c8254ecfbd5c555b34fcc113e875"
+        }
+      ],
+      "version": "1.2.9",
+      "versionDate": "2026-11-22",
+      "versionDescription": "You will not be able to downgrade from this version due to changes in the saved database format. Please backup before upgrading if you want to be able to downgrade\r\n\r\n---\r\nNew Features\r\n\r\n- iPhone Duo interface\r\n  - Sidebar aligned with iOS standard\r\n  - Status bar handling\r\n  - New compact sidebar layout for different functions\r\n  - Swipe left/right at bottom of screen to switch tabs even with sidebar layout\r\n- AyaseQuart archive support\r\n- Rewrite of tree comment tracking\r\n  - For \"new posts inserted at bottom\" mode (default)\r\n  - Goal is that posts are never inserted into existing/scrolled-past trees\r\n  - Add the parent as a dimmed context in the inserted subtrees\r\n- Customizable filter h…",
+      "downloadURL": "https://github.com/moffatman/chan/releases/download/v1.2.9%2B126-forked-engine/Chance.ipa",
+      "size": 32818095,
+      "minOSVersion": "15.0",
+      "sourceGroup": "social",
+      "installNotes": "上游 v1.2.9+126 变更数据库格式，降级前需事先备份；使用第三方论坛须注意内容与隐私。",
+      "installNotesSource": "https://github.com/moffatman/chan/releases/tag/v1.2.9%2B126-forked-engine"
+    },
+    {
       "name": "Code App",
       "bundleIdentifier": "thebaselab.VS-Code",
       "developerName": "thebaselab",
@@ -2669,6 +2737,74 @@
       "minOSVersion": "16.0"
     },
     {
+      "name": "Fladder",
+      "bundleIdentifier": "nl.jknaapen.fladder",
+      "developerName": "DonutWare",
+      "subtitle": "Jellyfin 客户端",
+      "localizedDescription": "跨平台 Jellyfin 媒体客户端。\n\n上游项目：https://github.com/DonutWare/Fladder\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/DonutWare.png?size=460",
+      "tintColor": "#42D142",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.12.1",
+              "date": "2026-11-20",
+              "publishedAt": "2026-11-20T18:51:46Z",
+              "releasePublishedAt": "2026-11-20T18:51:46Z",
+              "prerelease": false,
+              "buildVersion": "884",
+              "buildNumber": "884",
+              "localizedDescription": "📋 What's Changed\r\n\r\n>INFO\r\n0.12.1 is a hot-fix for Linux users, specifically those using Nvidia gpus. Flutter contained a bug causing the screen to render at 1/4 of the actual window size. Other platforms remain the same as 0.12.0\r\n\r\nThis was supposed to be a small release that improves performance for low-end devices I swear.\r\nPerformance Improvements\r\nFladder now checks the device available RAM and adjusts accordingly disabling things that might overfill the memory, all of this can be tweaked later on by the user in Settings -> Fladder.\r\nThere where also a lot of small performance improvements throughout the app no matter the device or settings.\r\n<img width=\"1017\" height=\"78\" alt=\"image\" s…",
+              "downloadURL": "https://github.com/DonutWare/Fladder/releases/download/v0.12.1/Fladder-iOS-0.12.1.ipa",
+              "size": 36768050,
+              "minOSVersion": "15.0",
+              "releaseTag": "v0.12.1",
+              "source": "https://github.com/DonutWare/Fladder/releases/tag/v0.12.1",
+              "assetUploadedAt": "2026-11-20T17:37:44Z",
+              "assetID": "772730058",
+              "assetDigest": "sha256:16b138f43fd0b690c58e5a855d3e07027975e9e8b8ba50f9632cced99faa8ffa"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.12.1",
+          "date": "2026-11-20",
+          "publishedAt": "2026-11-20T18:51:46Z",
+          "releasePublishedAt": "2026-11-20T18:51:46Z",
+          "prerelease": false,
+          "buildVersion": "884",
+          "buildNumber": "884",
+          "localizedDescription": "📋 What's Changed\r\n\r\n>INFO\r\n0.12.1 is a hot-fix for Linux users, specifically those using Nvidia gpus. Flutter contained a bug causing the screen to render at 1/4 of the actual window size. Other platforms remain the same as 0.12.0\r\n\r\nThis was supposed to be a small release that improves performance for low-end devices I swear.\r\nPerformance Improvements\r\nFladder now checks the device available RAM and adjusts accordingly disabling things that might overfill the memory, all of this can be tweaked later on by the user in Settings -> Fladder.\r\nThere where also a lot of small performance improvements throughout the app no matter the device or settings.\r\n<img width=\"1017\" height=\"78\" alt=\"image\" s…",
+          "downloadURL": "https://github.com/DonutWare/Fladder/releases/download/v0.12.1/Fladder-iOS-0.12.1.ipa",
+          "size": 36768050,
+          "minOSVersion": "15.0",
+          "releaseTag": "v0.12.1",
+          "source": "https://github.com/DonutWare/Fladder/releases/tag/v0.12.1",
+          "assetUploadedAt": "2026-11-20T17:37:44Z",
+          "assetID": "772730058",
+          "assetDigest": "sha256:16b138f43fd0b690c58e5a855d3e07027975e9e8b8ba50f9632cced99faa8ffa"
+        }
+      ],
+      "version": "0.12.1",
+      "versionDate": "2026-11-20",
+      "versionDescription": "📋 What's Changed\r\n\r\n>INFO\r\n0.12.1 is a hot-fix for Linux users, specifically those using Nvidia gpus. Flutter contained a bug causing the screen to render at 1/4 of the actual window size. Other platforms remain the same as 0.12.0\r\n\r\nThis was supposed to be a small release that improves performance for low-end devices I swear.\r\nPerformance Improvements\r\nFladder now checks the device available RAM and adjusts accordingly disabling things that might overfill the memory, all of this can be tweaked later on by the user in Settings -> Fladder.\r\nThere where also a lot of small performance improvements throughout the app no matter the device or settings.\r\n<img width=\"1017\" height=\"78\" alt=\"image\" s…",
+      "downloadURL": "https://github.com/DonutWare/Fladder/releases/download/v0.12.1/Fladder-iOS-0.12.1.ipa",
+      "size": 36768050,
+      "minOSVersion": "15.0",
+      "sourceGroup": "video",
+      "installNotes": "需要自己的 Jellyfin 服务；此处仅跟踪编号正式发行，不混入 nightly 构建。",
+      "installNotesSource": "https://github.com/DonutWare/Fladder/releases/tag/v0.12.1"
+    },
+    {
       "name": "Flectar Mail",
       "bundleIdentifier": "com.flectar.mail",
       "developerName": "Flectar",
@@ -2930,6 +3066,74 @@
       "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.2.0/GestaltX_1.2.4.ipa",
       "size": 7142403,
       "minOSVersion": "26.0"
+    },
+    {
+      "name": "Hackers",
+      "bundleIdentifier": "com.weiranzhang.Hackers",
+      "developerName": "weiran",
+      "subtitle": "Hacker News 客户端",
+      "localizedDescription": "原生 Swift Hacker News 阅读和讨论客户端。\n\n上游项目：https://github.com/weiran/Hackers\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/weiran.png?size=460",
+      "tintColor": "#F26D9C",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "5.7.0",
+              "date": "2026-12-28",
+              "publishedAt": "2026-12-28T11:33:24Z",
+              "releasePublishedAt": "2026-12-28T11:33:24Z",
+              "prerelease": false,
+              "buildVersion": "183",
+              "buildNumber": "183",
+              "localizedDescription": "- Public profiles: tap a name in a discussion or choose View Profile on a story to see posts and comments.\n- Replies: sign in and open My Profile to read replies. A badge shows how many you haven’t read.\n- Home Screen widgets: add Stories for your favourite feed or Bookmarks for stories you’ve saved.\n- Pool and author search: choose Pool in the feed menu, or filter search results by username.\n- Tap to Open: choose Article in Settings to open stories directly. Tap the count for comments.\n- Browser gestures: in Embedded Browser, swipe from the left edge to go back or the right to go forward.\n- Reading discussions: threads stay collapsed when you return. See story ages and follow links in text…",
+              "downloadURL": "https://github.com/weiran/Hackers/releases/download/v5.7.0%2B183/Hackers.ipa",
+              "size": 12372784,
+              "minOSVersion": "26.0",
+              "releaseTag": "v5.7.0+183",
+              "source": "https://github.com/weiran/Hackers/releases/tag/v5.7.0+183",
+              "assetUploadedAt": "2026-12-27T12:28:52Z",
+              "assetID": "952138748",
+              "assetDigest": "sha256:dc2c35f80b45fd801286d1191d8a3ba303a6c9284ae2503b77de5aabecc74735"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "5.7.0",
+          "date": "2026-12-28",
+          "publishedAt": "2026-12-28T11:33:24Z",
+          "releasePublishedAt": "2026-12-28T11:33:24Z",
+          "prerelease": false,
+          "buildVersion": "183",
+          "buildNumber": "183",
+          "localizedDescription": "- Public profiles: tap a name in a discussion or choose View Profile on a story to see posts and comments.\n- Replies: sign in and open My Profile to read replies. A badge shows how many you haven’t read.\n- Home Screen widgets: add Stories for your favourite feed or Bookmarks for stories you’ve saved.\n- Pool and author search: choose Pool in the feed menu, or filter search results by username.\n- Tap to Open: choose Article in Settings to open stories directly. Tap the count for comments.\n- Browser gestures: in Embedded Browser, swipe from the left edge to go back or the right to go forward.\n- Reading discussions: threads stay collapsed when you return. See story ages and follow links in text…",
+          "downloadURL": "https://github.com/weiran/Hackers/releases/download/v5.7.0%2B183/Hackers.ipa",
+          "size": 12372784,
+          "minOSVersion": "26.0",
+          "releaseTag": "v5.7.0+183",
+          "source": "https://github.com/weiran/Hackers/releases/tag/v5.7.0+183",
+          "assetUploadedAt": "2026-12-27T12:28:52Z",
+          "assetID": "952138748",
+          "assetDigest": "sha256:dc2c35f80b45fd801286d1191d8a3ba303a6c9284ae2503b77de5aabecc74735"
+        }
+      ],
+      "version": "5.7.0",
+      "versionDate": "2026-12-28",
+      "versionDescription": "- Public profiles: tap a name in a discussion or choose View Profile on a story to see posts and comments.\n- Replies: sign in and open My Profile to read replies. A badge shows how many you haven’t read.\n- Home Screen widgets: add Stories for your favourite feed or Bookmarks for stories you’ve saved.\n- Pool and author search: choose Pool in the feed menu, or filter search results by username.\n- Tap to Open: choose Article in Settings to open stories directly. Tap the count for comments.\n- Browser gestures: in Embedded Browser, swipe from the left edge to go back or the right to go forward.\n- Reading discussions: threads stay collapsed when you return. See story ages and follow links in text…",
+      "downloadURL": "https://github.com/weiran/Hackers/releases/download/v5.7.0%2B183/Hackers.ipa",
+      "size": 12372784,
+      "minOSVersion": "26.0",
+      "sourceGroup": "social",
+      "installNotes": "上游 IPA 需自行签名；登录及小组件功能未做真机验证。",
+      "installNotesSource": "https://github.com/weiran/Hackers/releases/tag/v5.7.0%2B183"
     },
     {
       "name": "Helix",
@@ -4419,6 +4623,74 @@
       "installNotesSource": "https://github.com/missuo/kumone"
     },
     {
+      "name": "Layers",
+      "bundleIdentifier": "com.mikevillarroel.layers",
+      "developerName": "mikevillarroel",
+      "subtitle": "主屏幕壁纸编辑",
+      "localizedDescription": "将图标边框、阴影及 Dock 色调等效果合成到壁纸。\n\n上游项目：https://github.com/mikevillarroel/layers\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/mikevillarroel.png?size=460",
+      "tintColor": "#4E8DF5",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.0.7",
+              "date": "2026-11-28",
+              "publishedAt": "2026-11-28T15:34:07Z",
+              "releasePublishedAt": "2026-11-28T15:34:07Z",
+              "prerelease": false,
+              "buildVersion": "6",
+              "buildNumber": "6",
+              "localizedDescription": "Maintenance update.",
+              "downloadURL": "https://github.com/mikevillarroel/layers/releases/download/v1.0.7/Layers-1.0.7.ipa",
+              "size": 4141702,
+              "minOSVersion": "17.0",
+              "releaseTag": "v1.0.7",
+              "source": "https://github.com/mikevillarroel/layers/releases/tag/v1.0.7",
+              "assetUploadedAt": "2026-11-28T15:34:03Z",
+              "assetID": "805049236",
+              "assetDigest": "sha256:7af95573a1c187e164d2983b7c54cf4bf1b25e2b865795e662c08c1d91613342"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0.7",
+          "date": "2026-11-28",
+          "publishedAt": "2026-11-28T15:34:07Z",
+          "releasePublishedAt": "2026-11-28T15:34:07Z",
+          "prerelease": false,
+          "buildVersion": "6",
+          "buildNumber": "6",
+          "localizedDescription": "Maintenance update.",
+          "downloadURL": "https://github.com/mikevillarroel/layers/releases/download/v1.0.7/Layers-1.0.7.ipa",
+          "size": 4141702,
+          "minOSVersion": "17.0",
+          "releaseTag": "v1.0.7",
+          "source": "https://github.com/mikevillarroel/layers/releases/tag/v1.0.7",
+          "assetUploadedAt": "2026-11-28T15:34:03Z",
+          "assetID": "805049236",
+          "assetDigest": "sha256:7af95573a1c187e164d2983b7c54cf4bf1b25e2b865795e662c08c1d91613342"
+        }
+      ],
+      "version": "1.0.7",
+      "versionDate": "2026-11-28",
+      "versionDescription": "Maintenance update.",
+      "downloadURL": "https://github.com/mikevillarroel/layers/releases/download/v1.0.7/Layers-1.0.7.ipa",
+      "size": 4141702,
+      "minOSVersion": "17.0",
+      "sourceGroup": "other",
+      "installNotes": "上游提供未签名包；处理的是导出的壁纸图片，并不直接覆盖主屏幕。",
+      "installNotesSource": "https://github.com/mikevillarroel/layers/releases/tag/v1.0.7"
+    },
+    {
       "name": "LBox",
       "bundleIdentifier": "Lolendor.LBox",
       "developerName": "Lolendor",
@@ -4694,6 +4966,75 @@
       "installNotesSource": "https://github.com/LiveContainer/LiveContainer#important-notice-regarding-third-party-builds-of-livecontainer"
     },
     {
+      "name": "Luma Music",
+      "bundleIdentifier": "com.kyumin.Music.Luma",
+      "developerName": "GimGyumin",
+      "subtitle": "自托管音乐播放器",
+      "localizedDescription": "用于 Navidrome、OpenSubsonic 与 Jellyfin 自托管音乐库的原生 iOS 播放器。\n\n上游项目：https://github.com/GimGyumin/Luma-Music\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/GimGyumin.png?size=460",
+      "tintColor": "#D043B2",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.0",
+              "date": "2026-12-18",
+              "publishedAt": "2026-12-18T17:32:21Z",
+              "releasePublishedAt": "2026-12-18T09:41:51Z",
+              "prerelease": true,
+              "buildVersion": "261227",
+              "buildNumber": "261227",
+              "localizedDescription": "🧪 预发布 1.0.0-rc4（2026-12-18）\n\nLuma Music 1.0 RC4 — Preview\n\nFourth release candidate · iPhone and iPad IPA preview\n\n*Your music. The experience it deserves.*\n\nRC4 brings album covers to the lock screen sooner, adds an Apple Watch companion app to the source, replaces the last AGPL-licensed lyric code with new code written from scratch, and keeps request URLs out of the public log. It also collects the player, Replay, widget, sharing and reliability work done since the RC4 source snapshot that is on main.\n\n> Release status: Public pre-release, published December 18, 2026. RC4 is the current public release candidate (build 261227, as listed in the distribution source) and the one we intend to be the last before 1.0.\nDownlo…",
+              "downloadURL": "https://github.com/GimGyumin/Luma-Music/releases/download/v1.0.0-rc4/Luma-1.0-RC4.ipa",
+              "size": 16043440,
+              "minOSVersion": "18.6",
+              "releaseTag": "v1.0.0-rc4",
+              "source": "https://github.com/GimGyumin/Luma-Music/releases/tag/v1.0.0-rc4",
+              "assetUploadedAt": "2026-12-18T17:32:21Z",
+              "assetID": "902226968",
+              "assetDigest": "sha256:5db4fdea5ac57235be6a04f875249893f82f0b276ac2c6919ae99da5c07d7349"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0",
+          "date": "2026-12-18",
+          "publishedAt": "2026-12-18T17:32:21Z",
+          "releasePublishedAt": "2026-12-18T09:41:51Z",
+          "prerelease": true,
+          "buildVersion": "261227",
+          "buildNumber": "261227",
+          "localizedDescription": "🧪 预发布 1.0.0-rc4（2026-12-18）\n\nLuma Music 1.0 RC4 — Preview\n\nFourth release candidate · iPhone and iPad IPA preview\n\n*Your music. The experience it deserves.*\n\nRC4 brings album covers to the lock screen sooner, adds an Apple Watch companion app to the source, replaces the last AGPL-licensed lyric code with new code written from scratch, and keeps request URLs out of the public log. It also collects the player, Replay, widget, sharing and reliability work done since the RC4 source snapshot that is on main.\n\n> Release status: Public pre-release, published December 18, 2026. RC4 is the current public release candidate (build 261227, as listed in the distribution source) and the one we intend to be the last before 1.0.\nDownlo…",
+          "downloadURL": "https://github.com/GimGyumin/Luma-Music/releases/download/v1.0.0-rc4/Luma-1.0-RC4.ipa",
+          "size": 16043440,
+          "minOSVersion": "18.6",
+          "releaseTag": "v1.0.0-rc4",
+          "source": "https://github.com/GimGyumin/Luma-Music/releases/tag/v1.0.0-rc4",
+          "assetUploadedAt": "2026-12-18T17:32:21Z",
+          "assetID": "902226968",
+          "assetDigest": "sha256:5db4fdea5ac57235be6a04f875249893f82f0b276ac2c6919ae99da5c07d7349"
+        }
+      ],
+      "version": "1.0",
+      "versionDate": "2026-12-18",
+      "versionDescription": "🧪 预发布 1.0.0-rc4（2026-12-18）\n\nLuma Music 1.0 RC4 — Preview\n\nFourth release candidate · iPhone and iPad IPA preview\n\n*Your music. The experience it deserves.*\n\nRC4 brings album covers to the lock screen sooner, adds an Apple Watch companion app to the source, replaces the last AGPL-licensed lyric code with new code written from scratch, and keeps request URLs out of the public log. It also collects the player, Replay, widget, sharing and reliability work done since the RC4 source snapshot that is on main.\n\n> Release status: Public pre-release, published December 18, 2026. RC4 is the current public release candidate (build 261227, as listed in the distribution source) and the one we intend to be the last before 1.0.\nDownlo…",
+      "downloadURL": "https://github.com/GimGyumin/Luma-Music/releases/download/v1.0.0-rc4/Luma-1.0-RC4.ipa",
+      "size": 16043440,
+      "minOSVersion": "18.6",
+      "sourceGroup": "music",
+      "beta": true,
+      "installNotes": "需要用户自己的音乐服务器。当前为 RC 预览，iOS/iPadOS 18.6+；IPA 不包含 Apple Watch 客户端。",
+      "installNotesSource": "https://github.com/GimGyumin/Luma-Music/releases/tag/v1.0.0-rc4"
+    },
+    {
       "name": "Madeira",
       "bundleIdentifier": "com.willfaust.madeora",
       "developerName": "willfaust",
@@ -4936,6 +5277,74 @@
       "installNotesSource": "https://github.com/Pilipala9919/MarcoMovie"
     },
     {
+      "name": "MD3Music",
+      "bundleIdentifier": "com.md3music.md3music",
+      "developerName": "EPXiaohua",
+      "subtitle": "Material Design 音乐播放器",
+      "localizedDescription": "MD3Music 的 iOS 移植，支持本地曲库与播放管理。\n\n上游项目：https://github.com/EPXiaohua/MD3Music-iOS\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/EPXiaohua.png?size=460",
+      "tintColor": "#4E8DF5",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "6.4.1",
+              "date": "2026-12-25",
+              "publishedAt": "2026-12-25T08:27:27Z",
+              "releasePublishedAt": "2026-12-25T08:27:27Z",
+              "prerelease": false,
+              "buildVersion": "56",
+              "buildNumber": "56",
+              "localizedDescription": "升级注意\n\n- iOS 桌面小组件需要重新添加：本版重做了小组件命令处理（见下），更新安装后请把桌面上的小组件删除并重新添加一次，否则可能停留在旧状态\n上游 6.4.1 同步\n\n- 版本号与上游对齐（6.4.1+56），全量同步上游 md3Music 6.2.0 → 6.4.1 三个版本：路由过渡与壁纸感知背景重构、封面翻转/背景渲染优化、发现页刷歌信息补全与收藏专辑修复、间奏点自定义参数、播放与输出面板（投屏/系统输出/音量/音质统一入口）、歌词渲染全面优化（CPU/内存/位图开销、柔边抗锯齿与模糊渐变、错峰/预启动/级联/间奏动画重构）、居中与对唱模式半行显示修复、KRC 续行逐字歌词补全、本地音乐扫描跨来源去重等\n- iOS fork 补丁（音频焦点中断转发、均衡器挂载、辅助播放器、本地扫描书签授权、音乐震动、更新检测、3D 封面、QuickActions 等）全部保留并适配新接口\niOS 新能力\n\n- MV 画中画（全新）：MV 支持系统级画中画浮窗——右上角按钮手动进入，或开启「自动画中画」后播放中按 Home 自动进入；浮窗内支持播放/暂停与快进快退，进度与主界面实时同步。采用自研 sample-buffer 帧泵方案，系统不再干预播放生命周期\n- 备用应用图标：跟随上游默认新图标，设置中可切换回旧版音符图标；iOS 26 下走 Liquid Glass 玻璃栈渲染，深色/透明/染色变体齐全\niOS 修复\n\n- MV 播放页交互重做：点击视频任意位置即切换控件显隐（暂停状态下点击也不会误恢复播放）；播放/暂停回归视频正中央圆形按钮；静音移到左上角圆形按钮；修复本版早…",
+              "downloadURL": "https://github.com/EPXiaohua/MD3Music-iOS/releases/download/v6.4.1%2B56/MD3Music-unsigned.ipa",
+              "size": 23420626,
+              "minOSVersion": "15.0",
+              "releaseTag": "v6.4.1+56",
+              "source": "https://github.com/EPXiaohua/MD3Music-iOS/releases/tag/v6.4.1+56",
+              "assetUploadedAt": "2026-12-25T08:27:11Z",
+              "assetID": "939475416",
+              "assetDigest": "sha256:9eb49c42ff83888afd988b8dcd72c28b528666b565a26e31857a7044e3353448"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "6.4.1",
+          "date": "2026-12-25",
+          "publishedAt": "2026-12-25T08:27:27Z",
+          "releasePublishedAt": "2026-12-25T08:27:27Z",
+          "prerelease": false,
+          "buildVersion": "56",
+          "buildNumber": "56",
+          "localizedDescription": "升级注意\n\n- iOS 桌面小组件需要重新添加：本版重做了小组件命令处理（见下），更新安装后请把桌面上的小组件删除并重新添加一次，否则可能停留在旧状态\n上游 6.4.1 同步\n\n- 版本号与上游对齐（6.4.1+56），全量同步上游 md3Music 6.2.0 → 6.4.1 三个版本：路由过渡与壁纸感知背景重构、封面翻转/背景渲染优化、发现页刷歌信息补全与收藏专辑修复、间奏点自定义参数、播放与输出面板（投屏/系统输出/音量/音质统一入口）、歌词渲染全面优化（CPU/内存/位图开销、柔边抗锯齿与模糊渐变、错峰/预启动/级联/间奏动画重构）、居中与对唱模式半行显示修复、KRC 续行逐字歌词补全、本地音乐扫描跨来源去重等\n- iOS fork 补丁（音频焦点中断转发、均衡器挂载、辅助播放器、本地扫描书签授权、音乐震动、更新检测、3D 封面、QuickActions 等）全部保留并适配新接口\niOS 新能力\n\n- MV 画中画（全新）：MV 支持系统级画中画浮窗——右上角按钮手动进入，或开启「自动画中画」后播放中按 Home 自动进入；浮窗内支持播放/暂停与快进快退，进度与主界面实时同步。采用自研 sample-buffer 帧泵方案，系统不再干预播放生命周期\n- 备用应用图标：跟随上游默认新图标，设置中可切换回旧版音符图标；iOS 26 下走 Liquid Glass 玻璃栈渲染，深色/透明/染色变体齐全\niOS 修复\n\n- MV 播放页交互重做：点击视频任意位置即切换控件显隐（暂停状态下点击也不会误恢复播放）；播放/暂停回归视频正中央圆形按钮；静音移到左上角圆形按钮；修复本版早…",
+          "downloadURL": "https://github.com/EPXiaohua/MD3Music-iOS/releases/download/v6.4.1%2B56/MD3Music-unsigned.ipa",
+          "size": 23420626,
+          "minOSVersion": "15.0",
+          "releaseTag": "v6.4.1+56",
+          "source": "https://github.com/EPXiaohua/MD3Music-iOS/releases/tag/v6.4.1+56",
+          "assetUploadedAt": "2026-12-25T08:27:11Z",
+          "assetID": "939475416",
+          "assetDigest": "sha256:9eb49c42ff83888afd988b8dcd72c28b528666b565a26e31857a7044e3353448"
+        }
+      ],
+      "version": "6.4.1",
+      "versionDate": "2026-12-25",
+      "versionDescription": "升级注意\n\n- iOS 桌面小组件需要重新添加：本版重做了小组件命令处理（见下），更新安装后请把桌面上的小组件删除并重新添加一次，否则可能停留在旧状态\n上游 6.4.1 同步\n\n- 版本号与上游对齐（6.4.1+56），全量同步上游 md3Music 6.2.0 → 6.4.1 三个版本：路由过渡与壁纸感知背景重构、封面翻转/背景渲染优化、发现页刷歌信息补全与收藏专辑修复、间奏点自定义参数、播放与输出面板（投屏/系统输出/音量/音质统一入口）、歌词渲染全面优化（CPU/内存/位图开销、柔边抗锯齿与模糊渐变、错峰/预启动/级联/间奏动画重构）、居中与对唱模式半行显示修复、KRC 续行逐字歌词补全、本地音乐扫描跨来源去重等\n- iOS fork 补丁（音频焦点中断转发、均衡器挂载、辅助播放器、本地扫描书签授权、音乐震动、更新检测、3D 封面、QuickActions 等）全部保留并适配新接口\niOS 新能力\n\n- MV 画中画（全新）：MV 支持系统级画中画浮窗——右上角按钮手动进入，或开启「自动画中画」后播放中按 Home 自动进入；浮窗内支持播放/暂停与快进快退，进度与主界面实时同步。采用自研 sample-buffer 帧泵方案，系统不再干预播放生命周期\n- 备用应用图标：跟随上游默认新图标，设置中可切换回旧版音符图标；iOS 26 下走 Liquid Glass 玻璃栈渲染，深色/透明/染色变体齐全\niOS 修复\n\n- MV 播放页交互重做：点击视频任意位置即切换控件显隐（暂停状态下点击也不会误恢复播放）；播放/暂停回归视频正中央圆形按钮；静音移到左上角圆形按钮；修复本版早…",
+      "downloadURL": "https://github.com/EPXiaohua/MD3Music-iOS/releases/download/v6.4.1%2B56/MD3Music-unsigned.ipa",
+      "size": 23420626,
+      "minOSVersion": "15.0",
+      "sourceGroup": "music",
+      "installNotes": "收录标准版，不与 3D 封面版混用；上游说明 AltStore 等签名工具主应用可用但小组件可能不刷新，升级后需重新添加小组件。",
+      "installNotesSource": "https://github.com/EPXiaohua/MD3Music-iOS/releases/tag/v6.4.1%2B56"
+    },
+    {
       "name": "MeloX",
       "bundleIdentifier": "moye.MeloX",
       "developerName": "youshen2",
@@ -5004,6 +5413,74 @@
         "https://raw.githubusercontent.com/youshen2/MeloX/main/docs/screenshots/1.png",
         "https://raw.githubusercontent.com/youshen2/MeloX/main/docs/screenshots/10.png"
       ]
+    },
+    {
+      "name": "MicDrop",
+      "bundleIdentifier": "com.maskarauder.micdrop",
+      "developerName": "maskarauder",
+      "subtitle": "无线音频桥接",
+      "localizedDescription": "通过 Wi-Fi 和 WebRTC 在手机与桌面电脑之间桥接扬声器与麦克风音频。\n\n上游项目：https://github.com/maskarauder/MicDrop\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/maskarauder.png?size=460",
+      "tintColor": "#B655CE",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.1.10",
+              "date": "2026-12-31",
+              "publishedAt": "2026-12-31T22:45:50Z",
+              "releasePublishedAt": "2026-12-31T22:45:50Z",
+              "prerelease": false,
+              "buildVersion": "18",
+              "buildNumber": "18",
+              "localizedDescription": "MicDrop 0.1.10 — Flat Windows labels, 39-language offline guides, desktop Get phone app & status polish, mobile audio/accessibility fixes, security hardening & ASan CI\n\nThis release updates the shared MicDrop identity to 0.1.10 (build / Android\nversion code 18) across Windows, macOS, Linux, Android, and iPhone. It\nsupersedes the unpublished 0.1.9 draft, fixes Windows Win32 disabled-label\ntext embossing so desktop labels stay crisp and flat while the host is running,\nexpands the built-in offline setup guides to 39 languages across both mobile\napps, adds the Get phone app tab and clearer microphone/default-output\nstatus across all three desktop apps, fixes pairing, headset-pause,\naccessibility…",
+              "downloadURL": "https://github.com/maskarauder/MicDrop/releases/download/v0.1.10/MicDrop-0.1.10-ios-arm64-unsigned.ipa",
+              "size": 13942050,
+              "minOSVersion": "17.0",
+              "releaseTag": "v0.1.10",
+              "source": "https://github.com/maskarauder/MicDrop/releases/tag/v0.1.10",
+              "assetUploadedAt": "2026-12-31T21:48:29Z",
+              "assetID": "980384793",
+              "assetDigest": "sha256:8a86bf0c901edcc16d0a157aac5316085f5ae77642e7042992a1ae1c6083f18a"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.1.10",
+          "date": "2026-12-31",
+          "publishedAt": "2026-12-31T22:45:50Z",
+          "releasePublishedAt": "2026-12-31T22:45:50Z",
+          "prerelease": false,
+          "buildVersion": "18",
+          "buildNumber": "18",
+          "localizedDescription": "MicDrop 0.1.10 — Flat Windows labels, 39-language offline guides, desktop Get phone app & status polish, mobile audio/accessibility fixes, security hardening & ASan CI\n\nThis release updates the shared MicDrop identity to 0.1.10 (build / Android\nversion code 18) across Windows, macOS, Linux, Android, and iPhone. It\nsupersedes the unpublished 0.1.9 draft, fixes Windows Win32 disabled-label\ntext embossing so desktop labels stay crisp and flat while the host is running,\nexpands the built-in offline setup guides to 39 languages across both mobile\napps, adds the Get phone app tab and clearer microphone/default-output\nstatus across all three desktop apps, fixes pairing, headset-pause,\naccessibility…",
+          "downloadURL": "https://github.com/maskarauder/MicDrop/releases/download/v0.1.10/MicDrop-0.1.10-ios-arm64-unsigned.ipa",
+          "size": 13942050,
+          "minOSVersion": "17.0",
+          "releaseTag": "v0.1.10",
+          "source": "https://github.com/maskarauder/MicDrop/releases/tag/v0.1.10",
+          "assetUploadedAt": "2026-12-31T21:48:29Z",
+          "assetID": "980384793",
+          "assetDigest": "sha256:8a86bf0c901edcc16d0a157aac5316085f5ae77642e7042992a1ae1c6083f18a"
+        }
+      ],
+      "version": "0.1.10",
+      "versionDate": "2026-12-31",
+      "versionDescription": "MicDrop 0.1.10 — Flat Windows labels, 39-language offline guides, desktop Get phone app & status polish, mobile audio/accessibility fixes, security hardening & ASan CI\n\nThis release updates the shared MicDrop identity to 0.1.10 (build / Android\nversion code 18) across Windows, macOS, Linux, Android, and iPhone. It\nsupersedes the unpublished 0.1.9 draft, fixes Windows Win32 disabled-label\ntext embossing so desktop labels stay crisp and flat while the host is running,\nexpands the built-in offline setup guides to 39 languages across both mobile\napps, adds the Get phone app tab and clearer microphone/default-output\nstatus across all three desktop apps, fixes pairing, headset-pause,\naccessibility…",
+      "downloadURL": "https://github.com/maskarauder/MicDrop/releases/download/v0.1.10/MicDrop-0.1.10-ios-arm64-unsigned.ipa",
+      "size": 13942050,
+      "minOSVersion": "17.0",
+      "sourceGroup": "other",
+      "installNotes": "需桌面端配合，并按实际用途授予麦克风及本地网络权限。",
+      "installNotesSource": "https://github.com/maskarauder/MicDrop/releases/tag/v0.1.10"
     },
     {
       "name": "MiniWatts",
@@ -5808,6 +6285,74 @@
       "size": 280271774,
       "minOSVersion": "15.4",
       "sourceGroup": "social"
+    },
+    {
+      "name": "Nuvio",
+      "bundleIdentifier": "com.nuvio.media",
+      "developerName": "NuvioMedia",
+      "subtitle": "媒体库播放器",
+      "localizedDescription": "跨平台媒体播放器，整理用户自己的媒体来源、字幕及进度。\n\n上游项目：https://github.com/NuvioMedia/NuvioMobile\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/NuvioMedia.png?size=460",
+      "tintColor": "#32D2CD",
+      "category": "entertainment",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.1.0",
+              "date": "2026-12-31",
+              "publishedAt": "2026-12-31T11:31:20Z",
+              "releasePublishedAt": "2026-12-31T11:31:20Z",
+              "prerelease": false,
+              "buildVersion": "172",
+              "buildNumber": "172",
+              "localizedDescription": "Nuvio 1.1.0\n\nThank you to everyone who has contributed to the project, tested the betas, and supported us along the way.\n\n> [!NOTE]\n> On Android, choose Stable in Settings → About → Update channel for fewer updates and a more stable build. Choose Beta for frequent updates, with possible breaking changes. If you were already on a beta build, you stay on Beta until you switch.\n>\n> On iOS, choose the stable or beta source in AltStore or SideStore.\nWhat's new\nEpisode calendar\n- See when new episodes air for shows you watch or have in your library. Switch between Agenda and Month views, with layouts for tablets and phones in landscape (@tapframe)\n- Calendar marks season premieres and hides shows…",
+              "downloadURL": "https://github.com/NuvioMedia/NuvioMobile/releases/download/1.1.0/nuvio-1.1.0-full-release.ipa",
+              "size": 93876117,
+              "minOSVersion": "16.1",
+              "releaseTag": "1.1.0",
+              "source": "https://github.com/NuvioMedia/NuvioMobile/releases/tag/1.1.0",
+              "assetUploadedAt": "2026-12-31T10:31:48Z",
+              "assetID": "977417099",
+              "assetDigest": "sha256:b35154a1a771198f44cd2078173dabfb9595f086626e07dc25ea738958344e5f"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-31",
+          "publishedAt": "2026-12-31T11:31:20Z",
+          "releasePublishedAt": "2026-12-31T11:31:20Z",
+          "prerelease": false,
+          "buildVersion": "172",
+          "buildNumber": "172",
+          "localizedDescription": "Nuvio 1.1.0\n\nThank you to everyone who has contributed to the project, tested the betas, and supported us along the way.\n\n> [!NOTE]\n> On Android, choose Stable in Settings → About → Update channel for fewer updates and a more stable build. Choose Beta for frequent updates, with possible breaking changes. If you were already on a beta build, you stay on Beta until you switch.\n>\n> On iOS, choose the stable or beta source in AltStore or SideStore.\nWhat's new\nEpisode calendar\n- See when new episodes air for shows you watch or have in your library. Switch between Agenda and Month views, with layouts for tablets and phones in landscape (@tapframe)\n- Calendar marks season premieres and hides shows…",
+          "downloadURL": "https://github.com/NuvioMedia/NuvioMobile/releases/download/1.1.0/nuvio-1.1.0-full-release.ipa",
+          "size": 93876117,
+          "minOSVersion": "16.1",
+          "releaseTag": "1.1.0",
+          "source": "https://github.com/NuvioMedia/NuvioMobile/releases/tag/1.1.0",
+          "assetUploadedAt": "2026-12-31T10:31:48Z",
+          "assetID": "977417099",
+          "assetDigest": "sha256:b35154a1a771198f44cd2078173dabfb9595f086626e07dc25ea738958344e5f"
+        }
+      ],
+      "version": "1.1.0",
+      "versionDate": "2026-12-31",
+      "versionDescription": "Nuvio 1.1.0\n\nThank you to everyone who has contributed to the project, tested the betas, and supported us along the way.\n\n> [!NOTE]\n> On Android, choose Stable in Settings → About → Update channel for fewer updates and a more stable build. Choose Beta for frequent updates, with possible breaking changes. If you were already on a beta build, you stay on Beta until you switch.\n>\n> On iOS, choose the stable or beta source in AltStore or SideStore.\nWhat's new\nEpisode calendar\n- See when new episodes air for shows you watch or have in your library. Switch between Agenda and Month views, with layouts for tablets and phones in landscape (@tapframe)\n- Calendar marks season premieres and hides shows…",
+      "downloadURL": "https://github.com/NuvioMedia/NuvioMobile/releases/download/1.1.0/nuvio-1.1.0-full-release.ipa",
+      "size": 93876117,
+      "minOSVersion": "16.1",
+      "sourceGroup": "video",
+      "installNotes": "仅提供官方 iOS full 发行包；需要用户自己的合法媒体来源。",
+      "installNotesSource": "https://github.com/NuvioMedia/NuvioMobile/releases/tag/1.1.0"
     },
     {
       "name": "One",
@@ -6989,6 +7534,74 @@
       "sourceGroup": "games"
     },
     {
+      "name": "Polaris",
+      "bundleIdentifier": "app.polaris.ios",
+      "developerName": "capbeard",
+      "subtitle": "侧载应用发现雷达",
+      "localizedDescription": "浏览开源 iOS 应用、搜索 IPA 发行、跟踪收藏及更新。\n\n上游项目：https://github.com/capbeard/polaris\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/capbeard.png?size=460",
+      "tintColor": "#CFA94A",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.8.1",
+              "date": "2027-01-02",
+              "publishedAt": "2027-01-02T03:10:51Z",
+              "releasePublishedAt": "2027-01-02T03:10:51Z",
+              "prerelease": false,
+              "buildVersion": "35",
+              "buildNumber": "35",
+              "localizedDescription": "本次变更（Polaris v0.8.1）\n中文\n- 原生 IPA 下载与进度展示：iOS 应用内支持原地下载 .ipa 安装包并实时显示进度，下载完成后自动拉起系统分享面板，并同步更新收藏页的已下载版本记录。\n- 更新行体验与签名器离线预检：收藏页待更新列表同步接入原生下载；在启动或离线状态下预检本机签名器可用性，减少无效跳转。\n- 设置页新增「分享 Polaris」入口：支持一键分享官网与开源仓库地址，并精简为紧凑单行入口，与同组列表高度保持一致。\n- 微交互与触觉反馈打磨：复制直链后原地显示「已复制」状态反馈；点击当前底栏标签在已滚动时轻触觉平滑回顶并触发刷新；全局搜索切换范围时补充轻触觉反馈。\n- 图标兜底、搜索与更新说明修复：补齐外部软件源空白图标占位兜底；去除全局搜索空状态重复提示；修复双语复合标题更新说明的端侧翻译识别，按当前界面语言截取正文。\n- 外部源日期与卡片细节修正：外部软件源卡片不再误报停更警告，AltStore 格式源改为选取最新发布日期；同步精修卡片底栏与首页定位文案。\nEnglish\n- Native IPA downloads with in-place progress: Download .ipa packages directly inside the iOS app with live progress, open the system share sheet upon completion, and record the downloaded version in Favorites only after completion.\n- Up…",
+              "downloadURL": "https://github.com/capbeard/polaris/releases/download/ipa-v0.8.1/polaris-v0.8.1-unsigned.ipa",
+              "size": 2113996,
+              "minOSVersion": "16.0",
+              "releaseTag": "ipa-v0.8.1",
+              "source": "https://github.com/capbeard/polaris/releases/tag/ipa-v0.8.1",
+              "assetUploadedAt": "2027-01-02T03:10:49Z",
+              "assetID": "987331346",
+              "assetDigest": "sha256:a56a4af2ac27318c0a88792d1e64c9bad5f42a48ccb2e656ddab28d5cecd3236"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.8.1",
+          "date": "2027-01-02",
+          "publishedAt": "2027-01-02T03:10:51Z",
+          "releasePublishedAt": "2027-01-02T03:10:51Z",
+          "prerelease": false,
+          "buildVersion": "35",
+          "buildNumber": "35",
+          "localizedDescription": "本次变更（Polaris v0.8.1）\n中文\n- 原生 IPA 下载与进度展示：iOS 应用内支持原地下载 .ipa 安装包并实时显示进度，下载完成后自动拉起系统分享面板，并同步更新收藏页的已下载版本记录。\n- 更新行体验与签名器离线预检：收藏页待更新列表同步接入原生下载；在启动或离线状态下预检本机签名器可用性，减少无效跳转。\n- 设置页新增「分享 Polaris」入口：支持一键分享官网与开源仓库地址，并精简为紧凑单行入口，与同组列表高度保持一致。\n- 微交互与触觉反馈打磨：复制直链后原地显示「已复制」状态反馈；点击当前底栏标签在已滚动时轻触觉平滑回顶并触发刷新；全局搜索切换范围时补充轻触觉反馈。\n- 图标兜底、搜索与更新说明修复：补齐外部软件源空白图标占位兜底；去除全局搜索空状态重复提示；修复双语复合标题更新说明的端侧翻译识别，按当前界面语言截取正文。\n- 外部源日期与卡片细节修正：外部软件源卡片不再误报停更警告，AltStore 格式源改为选取最新发布日期；同步精修卡片底栏与首页定位文案。\nEnglish\n- Native IPA downloads with in-place progress: Download .ipa packages directly inside the iOS app with live progress, open the system share sheet upon completion, and record the downloaded version in Favorites only after completion.\n- Up…",
+          "downloadURL": "https://github.com/capbeard/polaris/releases/download/ipa-v0.8.1/polaris-v0.8.1-unsigned.ipa",
+          "size": 2113996,
+          "minOSVersion": "16.0",
+          "releaseTag": "ipa-v0.8.1",
+          "source": "https://github.com/capbeard/polaris/releases/tag/ipa-v0.8.1",
+          "assetUploadedAt": "2027-01-02T03:10:49Z",
+          "assetID": "987331346",
+          "assetDigest": "sha256:a56a4af2ac27318c0a88792d1e64c9bad5f42a48ccb2e656ddab28d5cecd3236"
+        }
+      ],
+      "version": "0.8.1",
+      "versionDate": "2027-01-02",
+      "versionDescription": "本次变更（Polaris v0.8.1）\n中文\n- 原生 IPA 下载与进度展示：iOS 应用内支持原地下载 .ipa 安装包并实时显示进度，下载完成后自动拉起系统分享面板，并同步更新收藏页的已下载版本记录。\n- 更新行体验与签名器离线预检：收藏页待更新列表同步接入原生下载；在启动或离线状态下预检本机签名器可用性，减少无效跳转。\n- 设置页新增「分享 Polaris」入口：支持一键分享官网与开源仓库地址，并精简为紧凑单行入口，与同组列表高度保持一致。\n- 微交互与触觉反馈打磨：复制直链后原地显示「已复制」状态反馈；点击当前底栏标签在已滚动时轻触觉平滑回顶并触发刷新；全局搜索切换范围时补充轻触觉反馈。\n- 图标兜底、搜索与更新说明修复：补齐外部软件源空白图标占位兜底；去除全局搜索空状态重复提示；修复双语复合标题更新说明的端侧翻译识别，按当前界面语言截取正文。\n- 外部源日期与卡片细节修正：外部软件源卡片不再误报停更警告，AltStore 格式源改为选取最新发布日期；同步精修卡片底栏与首页定位文案。\nEnglish\n- Native IPA downloads with in-place progress: Download .ipa packages directly inside the iOS app with live progress, open the system share sheet upon completion, and record the downloaded version in Favorites only after completion.\n- Up…",
+      "downloadURL": "https://github.com/capbeard/polaris/releases/download/ipa-v0.8.1/polaris-v0.8.1-unsigned.ipa",
+      "size": 2113996,
+      "minOSVersion": "16.0",
+      "sourceGroup": "other",
+      "installNotes": "仅收录上游 iOS 未签名包；第三方发现结果仍需自行判断来源。",
+      "installNotesSource": "https://github.com/capbeard/polaris/releases/tag/ipa-v0.8.1"
+    },
+    {
       "name": "PPSSPP",
       "bundleIdentifier": "org.ppsspp.ppsspp",
       "developerName": "Henrik Rydgård",
@@ -7396,6 +8009,75 @@
       "beta": true,
       "installNotes": "PS3 模拟器，有/无 JIT 都能跑，但上游推荐开 JIT 以获得可用性能。侧载版需 StikDebug + LocalDevVPN 启用 JIT；另有 TrollStore .tipa 变体（iOS 15–17.0）。",
       "installNotesSource": "https://github.com/xmiguel911x/PSX3IOS"
+    },
+    {
+      "name": "qBitControl",
+      "bundleIdentifier": "MikeMichael225.qBitControl",
+      "developerName": "Michael-128",
+      "subtitle": "qBittorrent 远程管理",
+      "localizedDescription": "从 iOS 管理用户自己的 qBittorrent 服务。\n\n上游项目：https://github.com/Michael-128/qBitControl\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/Michael-128.png?size=460",
+      "tintColor": "#42D142",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.4.2",
+              "date": "2026-08-11",
+              "publishedAt": "2026-08-11T15:37:51Z",
+              "releasePublishedAt": "2026-08-11T15:37:49Z",
+              "prerelease": true,
+              "buildVersion": "22",
+              "buildNumber": "22",
+              "localizedDescription": "🧪 预发布 build-ci-1.4.2-22（2026-08-11）\n\nThis pre-release aims to fix major performance bugs for users with large torrent libraries.\r\n\r\nFull Changelog: https://github.com/Michael-128/qBitControl/compare/build-ci-1.4.1-21...build-ci-1.4.2-22",
+              "downloadURL": "https://github.com/Michael-128/qBitControl/releases/download/build-ci-1.4.2-22/qBitControl.ipa",
+              "size": 4792089,
+              "minOSVersion": "16.0",
+              "releaseTag": "build-ci-1.4.2-22",
+              "source": "https://github.com/Michael-128/qBitControl/releases/tag/build-ci-1.4.2-22",
+              "assetUploadedAt": "2026-08-11T15:37:51Z",
+              "assetID": "510309362",
+              "assetDigest": "sha256:de90db923d813bb07aab6391616ca551d93bdddd61dc5e85643dfa769c0b45bc"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.4.2",
+          "date": "2026-08-11",
+          "publishedAt": "2026-08-11T15:37:51Z",
+          "releasePublishedAt": "2026-08-11T15:37:49Z",
+          "prerelease": true,
+          "buildVersion": "22",
+          "buildNumber": "22",
+          "localizedDescription": "🧪 预发布 build-ci-1.4.2-22（2026-08-11）\n\nThis pre-release aims to fix major performance bugs for users with large torrent libraries.\r\n\r\nFull Changelog: https://github.com/Michael-128/qBitControl/compare/build-ci-1.4.1-21...build-ci-1.4.2-22",
+          "downloadURL": "https://github.com/Michael-128/qBitControl/releases/download/build-ci-1.4.2-22/qBitControl.ipa",
+          "size": 4792089,
+          "minOSVersion": "16.0",
+          "releaseTag": "build-ci-1.4.2-22",
+          "source": "https://github.com/Michael-128/qBitControl/releases/tag/build-ci-1.4.2-22",
+          "assetUploadedAt": "2026-08-11T15:37:51Z",
+          "assetID": "510309362",
+          "assetDigest": "sha256:de90db923d813bb07aab6391616ca551d93bdddd61dc5e85643dfa769c0b45bc"
+        }
+      ],
+      "version": "1.4.2",
+      "versionDate": "2026-08-11",
+      "versionDescription": "🧪 预发布 build-ci-1.4.2-22（2026-08-11）\n\nThis pre-release aims to fix major performance bugs for users with large torrent libraries.\r\n\r\nFull Changelog: https://github.com/Michael-128/qBitControl/compare/build-ci-1.4.1-21...build-ci-1.4.2-22",
+      "downloadURL": "https://github.com/Michael-128/qBitControl/releases/download/build-ci-1.4.2-22/qBitControl.ipa",
+      "size": 4792089,
+      "minOSVersion": "16.0",
+      "sourceGroup": "other",
+      "beta": true,
+      "installNotes": "需自行配置有权管理的 qBittorrent Web UI；当前最新 IPA 为预发布构建。",
+      "installNotesSource": "https://github.com/Michael-128/qBitControl/releases/tag/build-ci-1.4.2-22"
     },
     {
       "name": "Recon Bolt Revived",
@@ -8382,6 +9064,142 @@
       "beta": true
     },
     {
+      "name": "TendieMaker",
+      "bundleIdentifier": "com.tendiemaker.app",
+      "developerName": "mikevillarroel",
+      "subtitle": "动态锁屏壁纸制作",
+      "localizedDescription": "将用户提供的视频制作为动态锁屏壁纸包。\n\n上游项目：https://github.com/mikevillarroel/tendiemaker\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/mikevillarroel.png?size=460",
+      "tintColor": "#F26D9C",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.1.2",
+              "date": "2026-12-22",
+              "publishedAt": "2026-12-22T17:15:41Z",
+              "releasePublishedAt": "2026-12-22T17:15:41Z",
+              "prerelease": false,
+              "buildVersion": "60",
+              "buildNumber": "60",
+              "localizedDescription": "TendieMaker 1.1.2\r\n\r\nAnimated lock-screen wallpapers (tendies), created and flashed right from your iPhone.\r\nWhat's new\r\n\r\n- Pack 4 — 10 new tendies (Banana, Cyberpunk, Fogata, I_C_U, Internals, Kal-El, Matrix, Ronin, Spiderman, eyecu), now in their own pack in the Online Gallery, full quality.\r\n- Gallery + Online Gallery — your library and the premade packs in one place, with search and pack tabs.\r\n- Passcode Keys designer — photo per key, saved themes, export/import .passthm files.\r\n- Themes, Accent & Glass — recolor the whole app, glass appearance, bottom-bar styles with auto-hide.\r\n- Video picker — choose from Photos or Files.\r\n- App icons — 6 icons to pick from in Settings.\r\n- Tunnel wo…",
+              "downloadURL": "https://github.com/mikevillarroel/tendiemaker/releases/download/v1.1.2/TendieMaker-1.1.2.ipa",
+              "size": 108613970,
+              "minOSVersion": "17.0",
+              "releaseTag": "v1.1.2",
+              "source": "https://github.com/mikevillarroel/tendiemaker/releases/tag/v1.1.2",
+              "assetUploadedAt": "2026-12-22T17:14:20Z",
+              "assetID": "922879208",
+              "assetDigest": "sha256:74bf173f7676e9706fb1c54e7e18c6400a7f9bcfb43d25e70b160c893daae9c7"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.1.2",
+          "date": "2026-12-22",
+          "publishedAt": "2026-12-22T17:15:41Z",
+          "releasePublishedAt": "2026-12-22T17:15:41Z",
+          "prerelease": false,
+          "buildVersion": "60",
+          "buildNumber": "60",
+          "localizedDescription": "TendieMaker 1.1.2\r\n\r\nAnimated lock-screen wallpapers (tendies), created and flashed right from your iPhone.\r\nWhat's new\r\n\r\n- Pack 4 — 10 new tendies (Banana, Cyberpunk, Fogata, I_C_U, Internals, Kal-El, Matrix, Ronin, Spiderman, eyecu), now in their own pack in the Online Gallery, full quality.\r\n- Gallery + Online Gallery — your library and the premade packs in one place, with search and pack tabs.\r\n- Passcode Keys designer — photo per key, saved themes, export/import .passthm files.\r\n- Themes, Accent & Glass — recolor the whole app, glass appearance, bottom-bar styles with auto-hide.\r\n- Video picker — choose from Photos or Files.\r\n- App icons — 6 icons to pick from in Settings.\r\n- Tunnel wo…",
+          "downloadURL": "https://github.com/mikevillarroel/tendiemaker/releases/download/v1.1.2/TendieMaker-1.1.2.ipa",
+          "size": 108613970,
+          "minOSVersion": "17.0",
+          "releaseTag": "v1.1.2",
+          "source": "https://github.com/mikevillarroel/tendiemaker/releases/tag/v1.1.2",
+          "assetUploadedAt": "2026-12-22T17:14:20Z",
+          "assetID": "922879208",
+          "assetDigest": "sha256:74bf173f7676e9706fb1c54e7e18c6400a7f9bcfb43d25e70b160c893daae9c7"
+        }
+      ],
+      "version": "1.1.2",
+      "versionDate": "2026-12-22",
+      "versionDescription": "TendieMaker 1.1.2\r\n\r\nAnimated lock-screen wallpapers (tendies), created and flashed right from your iPhone.\r\nWhat's new\r\n\r\n- Pack 4 — 10 new tendies (Banana, Cyberpunk, Fogata, I_C_U, Internals, Kal-El, Matrix, Ronin, Spiderman, eyecu), now in their own pack in the Online Gallery, full quality.\r\n- Gallery + Online Gallery — your library and the premade packs in one place, with search and pack tabs.\r\n- Passcode Keys designer — photo per key, saved themes, export/import .passthm files.\r\n- Themes, Accent & Glass — recolor the whole app, glass appearance, bottom-bar styles with auto-hide.\r\n- Video picker — choose from Photos or Files.\r\n- App icons — 6 icons to pick from in Settings.\r\n- Tunnel wo…",
+      "downloadURL": "https://github.com/mikevillarroel/tendiemaker/releases/download/v1.1.2/TendieMaker-1.1.2.ipa",
+      "size": 108613970,
+      "minOSVersion": "17.0",
+      "sourceGroup": "other",
+      "installNotes": "上游提供未签名包；壁纸导入与应用效果受系统版本及设备限制。",
+      "installNotesSource": "https://github.com/mikevillarroel/tendiemaker/releases/tag/v1.1.2"
+    },
+    {
+      "name": "Tether",
+      "bundleIdentifier": "com.vsvirskyi.phoneshare",
+      "developerName": "viktor-svirsky",
+      "subtitle": "网络共享工具",
+      "localizedDescription": "通过 WireGuard 或代理为其他设备提供网络共享。\n\n上游项目：https://github.com/viktor-svirsky/tether\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/viktor-svirsky.png?size=460",
+      "tintColor": "#B655CE",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.19.0",
+              "date": "2027-01-01",
+              "publishedAt": "2027-01-01T01:45:46Z",
+              "releasePublishedAt": "2027-01-01T01:45:46Z",
+              "prerelease": false,
+              "buildVersion": "878",
+              "buildNumber": "878",
+              "localizedDescription": "Not signed with any identity. Sign it with SideStore, AltStore, Feather or your own certificate, see the install guide.\n\nUsing SideStore or AltStore? Add the source in one tap and get every update there.\n\n- Send traffic over cellular while sharing on Wi-Fi (#507)\n- One data limit for all devices together (#512)\n- Tether doesn't run full screen on the iPhone Duo (#513)\n- Fixed: Tether freezes in the background when the audio output goes away (#522)\n\nSHA-256 of Tether.ipa: 930ff6a9cdc2d2fdc85dcc4a97f61e309a705fc6cebcdc35d642d8152c786308\n\nCheck it was built here, from this release's commit: gh attestation verify Tether.ipa -R viktor-svirsky/tether --signer-workflow viktor-svirsky/tether/.github…",
+              "downloadURL": "https://github.com/viktor-svirsky/tether/releases/download/v1.19.0/Tether.ipa",
+              "size": 7313453,
+              "minOSVersion": "26.0",
+              "releaseTag": "v1.19.0",
+              "source": "https://github.com/viktor-svirsky/tether/releases/tag/v1.19.0",
+              "assetUploadedAt": "2027-01-01T00:57:12Z",
+              "assetID": "981061427",
+              "assetDigest": "sha256:930ff6a9cdc2d2fdc85dcc4a97f61e309a705fc6cebcdc35d642d8152c786308"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.19.0",
+          "date": "2027-01-01",
+          "publishedAt": "2027-01-01T01:45:46Z",
+          "releasePublishedAt": "2027-01-01T01:45:46Z",
+          "prerelease": false,
+          "buildVersion": "878",
+          "buildNumber": "878",
+          "localizedDescription": "Not signed with any identity. Sign it with SideStore, AltStore, Feather or your own certificate, see the install guide.\n\nUsing SideStore or AltStore? Add the source in one tap and get every update there.\n\n- Send traffic over cellular while sharing on Wi-Fi (#507)\n- One data limit for all devices together (#512)\n- Tether doesn't run full screen on the iPhone Duo (#513)\n- Fixed: Tether freezes in the background when the audio output goes away (#522)\n\nSHA-256 of Tether.ipa: 930ff6a9cdc2d2fdc85dcc4a97f61e309a705fc6cebcdc35d642d8152c786308\n\nCheck it was built here, from this release's commit: gh attestation verify Tether.ipa -R viktor-svirsky/tether --signer-workflow viktor-svirsky/tether/.github…",
+          "downloadURL": "https://github.com/viktor-svirsky/tether/releases/download/v1.19.0/Tether.ipa",
+          "size": 7313453,
+          "minOSVersion": "26.0",
+          "releaseTag": "v1.19.0",
+          "source": "https://github.com/viktor-svirsky/tether/releases/tag/v1.19.0",
+          "assetUploadedAt": "2027-01-01T00:57:12Z",
+          "assetID": "981061427",
+          "assetDigest": "sha256:930ff6a9cdc2d2fdc85dcc4a97f61e309a705fc6cebcdc35d642d8152c786308"
+        }
+      ],
+      "version": "1.19.0",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Not signed with any identity. Sign it with SideStore, AltStore, Feather or your own certificate, see the install guide.\n\nUsing SideStore or AltStore? Add the source in one tap and get every update there.\n\n- Send traffic over cellular while sharing on Wi-Fi (#507)\n- One data limit for all devices together (#512)\n- Tether doesn't run full screen on the iPhone Duo (#513)\n- Fixed: Tether freezes in the background when the audio output goes away (#522)\n\nSHA-256 of Tether.ipa: 930ff6a9cdc2d2fdc85dcc4a97f61e309a705fc6cebcdc35d642d8152c786308\n\nCheck it was built here, from this release's commit: gh attestation verify Tether.ipa -R viktor-svirsky/tether --signer-workflow viktor-svirsky/tether/.github…",
+      "downloadURL": "https://github.com/viktor-svirsky/tether/releases/download/v1.19.0/Tether.ipa",
+      "size": 7313453,
+      "minOSVersion": "26.0",
+      "sourceGroup": "other",
+      "installNotes": "iOS 26+；上游支持 SideStore/AltStore 自签。更新前退出 Tether；请遵守运营商套餐及网络使用规则。",
+      "installNotesSource": "https://github.com/viktor-svirsky/tether/releases/tag/v1.19.0"
+    },
+    {
       "name": "TiebaPure",
       "bundleIdentifier": "dev.infinityf4p.tiebapure",
       "developerName": "infinityf4p",
@@ -8625,6 +9443,74 @@
       "minOSVersion": "15.0",
       "installNotes": "构建未签名，必须侧载；上游 README 里也给出了自己的 AltStore 源地址。",
       "installNotesSource": "https://github.com/Suwayomi/Suwayomi-Tsumiru"
+    },
+    {
+      "name": "TunnelBox",
+      "bundleIdentifier": "com.mikevillarroel.tunnelspike",
+      "developerName": "mikevillarroel",
+      "subtitle": "本机回环隧道",
+      "localizedDescription": "在 iPhone 上创建本机回环隧道，查看连接状态及日志。\n\n上游项目：https://github.com/mikevillarroel/tunnelbox\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/mikevillarroel.png?size=460",
+      "tintColor": "#36D9AD",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.0.8",
+              "date": "2026-12-22",
+              "publishedAt": "2026-12-22T17:45:14Z",
+              "releasePublishedAt": "2026-12-21T16:57:27Z",
+              "prerelease": false,
+              "buildVersion": "11",
+              "buildNumber": "11",
+              "localizedDescription": "Your own loopback tunnel — your iPhone, talking to itself. No third-party VPN app needed.\r\nWhat's new in 1.0.8\r\n\r\n- Private Server — share files between your iPhone and your Mac on the same Wi-Fi, through the TunnelBox Files folder. Your files, your network, no cloud in the middle.\r\n- Private DNS — install an AdGuard DNS profile directly from TunnelBox, then tap Verify Protection to confirm it's working.\r\nAlready in TunnelBox\r\n\r\n- One-tap tunnel — start and stop in a single tap\r\n- Live probe — REACHABLE status in real time, with your peer endpoint front and center\r\n- Clean log — copy the full log with one tap\r\n- Pairs with TendieMaker & Decryptonite — they use TunnelBox when it's up\r\n- Free…",
+              "downloadURL": "https://github.com/mikevillarroel/tunnelbox/releases/download/v1.0.8/TunnelBox-1.0.8.ipa",
+              "size": 3369190,
+              "minOSVersion": "17.0",
+              "releaseTag": "v1.0.8",
+              "source": "https://github.com/mikevillarroel/tunnelbox/releases/tag/v1.0.8",
+              "assetUploadedAt": "2026-12-22T17:45:14Z",
+              "assetID": "923031537",
+              "assetDigest": "sha256:414dd99230b20a2bf4b52f6400d40fe2a33754339458beaecc484552649df624"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "1.0.8",
+          "date": "2026-12-22",
+          "publishedAt": "2026-12-22T17:45:14Z",
+          "releasePublishedAt": "2026-12-21T16:57:27Z",
+          "prerelease": false,
+          "buildVersion": "11",
+          "buildNumber": "11",
+          "localizedDescription": "Your own loopback tunnel — your iPhone, talking to itself. No third-party VPN app needed.\r\nWhat's new in 1.0.8\r\n\r\n- Private Server — share files between your iPhone and your Mac on the same Wi-Fi, through the TunnelBox Files folder. Your files, your network, no cloud in the middle.\r\n- Private DNS — install an AdGuard DNS profile directly from TunnelBox, then tap Verify Protection to confirm it's working.\r\nAlready in TunnelBox\r\n\r\n- One-tap tunnel — start and stop in a single tap\r\n- Live probe — REACHABLE status in real time, with your peer endpoint front and center\r\n- Clean log — copy the full log with one tap\r\n- Pairs with TendieMaker & Decryptonite — they use TunnelBox when it's up\r\n- Free…",
+          "downloadURL": "https://github.com/mikevillarroel/tunnelbox/releases/download/v1.0.8/TunnelBox-1.0.8.ipa",
+          "size": 3369190,
+          "minOSVersion": "17.0",
+          "releaseTag": "v1.0.8",
+          "source": "https://github.com/mikevillarroel/tunnelbox/releases/tag/v1.0.8",
+          "assetUploadedAt": "2026-12-22T17:45:14Z",
+          "assetID": "923031537",
+          "assetDigest": "sha256:414dd99230b20a2bf4b52f6400d40fe2a33754339458beaecc484552649df624"
+        }
+      ],
+      "version": "1.0.8",
+      "versionDate": "2026-12-22",
+      "versionDescription": "Your own loopback tunnel — your iPhone, talking to itself. No third-party VPN app needed.\r\nWhat's new in 1.0.8\r\n\r\n- Private Server — share files between your iPhone and your Mac on the same Wi-Fi, through the TunnelBox Files folder. Your files, your network, no cloud in the middle.\r\n- Private DNS — install an AdGuard DNS profile directly from TunnelBox, then tap Verify Protection to confirm it's working.\r\nAlready in TunnelBox\r\n\r\n- One-tap tunnel — start and stop in a single tap\r\n- Live probe — REACHABLE status in real time, with your peer endpoint front and center\r\n- Clean log — copy the full log with one tap\r\n- Pairs with TendieMaker & Decryptonite — they use TunnelBox when it's up\r\n- Free…",
+      "downloadURL": "https://github.com/mikevillarroel/tunnelbox/releases/download/v1.0.8/TunnelBox-1.0.8.ipa",
+      "size": 3369190,
+      "minOSVersion": "17.0",
+      "sourceGroup": "other",
+      "installNotes": "上游明确要求开发者证书签名才能运行隧道，安装不代表隧道功能可用。",
+      "installNotesSource": "https://github.com/mikevillarroel/tunnelbox/releases/tag/v1.0.8"
     },
     {
       "name": "TwinDesk",
@@ -9916,6 +10802,74 @@
       "beta": true
     },
     {
+      "name": "小浣熊阅读",
+      "bundleIdentifier": "com.epiboly.legado",
+      "developerName": "Aminark",
+      "subtitle": "小说与电子书阅读器",
+      "localizedDescription": "支持阅读书源、本地 TXT/EPUB、离线阅读与 WebDAV 同步。\n\n上游项目：https://github.com/Aminark/legado-ios\nIPA 直连该项目 GitHub Release 官方资产，需自行签名安装。",
+      "iconURL": "https://github.com/Aminark.png?size=460",
+      "tintColor": "#36D9AD",
+      "category": "books",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.1.30",
+              "date": "2026-12-28",
+              "publishedAt": "2026-12-28T02:06:07Z",
+              "releasePublishedAt": "2026-12-28T02:06:07Z",
+              "prerelease": false,
+              "buildVersion": "45",
+              "buildNumber": "45",
+              "localizedDescription": "小浣熊阅读 0.1.30（构建 45），支持 iOS 和 iPadOS 15.0 及以上。\n\n- 修复部分书源在搜索时触发的闪退。书源较多时限制并发，降低内存占用。（#58）\n- 修复部分文件提供器中无法选择 .legadobackup 备份的问题。选中后先校验并显示预览，确认后再合并书库。（#59）\n- 测试书源时可以离开页面，重启后可继续未完成的任务。支持按结果分组，同章比对可标记疑似错章、缺节和重复内容。\n- 「文件管理」支持将本地书或已缓存的网络书导出为 TXT 或 EPUB。可选择章节，导出前可预览缺章、缺图和疑似推广段落。\n- 长按书架上的网络文字书可打开离线副本。可在「其他设置」中开启追更后自动缓存新章，默认仅在 Wi-Fi 下下载。\n- 多人朗读会结合对白前后的动作判断说话者。离线朗读新增多种可选语音包。切换 EPUB 原排版和文字朗读时，结合上下文定位阅读进度。\n\n请下载未签名 IPA，使用自己的签名工具签名后安装。可用同页的 SHA256SUMS 校验文件。本版尚未验证真机安装。\n\n应用不提供书源或在线书库，在线阅读和收听有声书请自行导入相应书源。",
+              "downloadURL": "https://github.com/Aminark/legado-ios/releases/download/v0.1.30/legado-ios-v0.1.30-build45-unsigned.ipa",
+              "size": 33691930,
+              "minOSVersion": "15.0",
+              "releaseTag": "v0.1.30",
+              "source": "https://github.com/Aminark/legado-ios/releases/tag/v0.1.30",
+              "assetUploadedAt": "2026-12-28T02:04:07Z",
+              "assetID": "955623924",
+              "assetDigest": "sha256:d2bd381a7824fd3fcbf8a2276906c5a5f0da2ab989d4f46d18a89a1fbbfce7d1"
+            }
+          ]
+        }
+      ],
+      "versions": [
+        {
+          "version": "0.1.30",
+          "date": "2026-12-28",
+          "publishedAt": "2026-12-28T02:06:07Z",
+          "releasePublishedAt": "2026-12-28T02:06:07Z",
+          "prerelease": false,
+          "buildVersion": "45",
+          "buildNumber": "45",
+          "localizedDescription": "小浣熊阅读 0.1.30（构建 45），支持 iOS 和 iPadOS 15.0 及以上。\n\n- 修复部分书源在搜索时触发的闪退。书源较多时限制并发，降低内存占用。（#58）\n- 修复部分文件提供器中无法选择 .legadobackup 备份的问题。选中后先校验并显示预览，确认后再合并书库。（#59）\n- 测试书源时可以离开页面，重启后可继续未完成的任务。支持按结果分组，同章比对可标记疑似错章、缺节和重复内容。\n- 「文件管理」支持将本地书或已缓存的网络书导出为 TXT 或 EPUB。可选择章节，导出前可预览缺章、缺图和疑似推广段落。\n- 长按书架上的网络文字书可打开离线副本。可在「其他设置」中开启追更后自动缓存新章，默认仅在 Wi-Fi 下下载。\n- 多人朗读会结合对白前后的动作判断说话者。离线朗读新增多种可选语音包。切换 EPUB 原排版和文字朗读时，结合上下文定位阅读进度。\n\n请下载未签名 IPA，使用自己的签名工具签名后安装。可用同页的 SHA256SUMS 校验文件。本版尚未验证真机安装。\n\n应用不提供书源或在线书库，在线阅读和收听有声书请自行导入相应书源。",
+          "downloadURL": "https://github.com/Aminark/legado-ios/releases/download/v0.1.30/legado-ios-v0.1.30-build45-unsigned.ipa",
+          "size": 33691930,
+          "minOSVersion": "15.0",
+          "releaseTag": "v0.1.30",
+          "source": "https://github.com/Aminark/legado-ios/releases/tag/v0.1.30",
+          "assetUploadedAt": "2026-12-28T02:04:07Z",
+          "assetID": "955623924",
+          "assetDigest": "sha256:d2bd381a7824fd3fcbf8a2276906c5a5f0da2ab989d4f46d18a89a1fbbfce7d1"
+        }
+      ],
+      "version": "0.1.30",
+      "versionDate": "2026-12-28",
+      "versionDescription": "小浣熊阅读 0.1.30（构建 45），支持 iOS 和 iPadOS 15.0 及以上。\n\n- 修复部分书源在搜索时触发的闪退。书源较多时限制并发，降低内存占用。（#58）\n- 修复部分文件提供器中无法选择 .legadobackup 备份的问题。选中后先校验并显示预览，确认后再合并书库。（#59）\n- 测试书源时可以离开页面，重启后可继续未完成的任务。支持按结果分组，同章比对可标记疑似错章、缺节和重复内容。\n- 「文件管理」支持将本地书或已缓存的网络书导出为 TXT 或 EPUB。可选择章节，导出前可预览缺章、缺图和疑似推广段落。\n- 长按书架上的网络文字书可打开离线副本。可在「其他设置」中开启追更后自动缓存新章，默认仅在 Wi-Fi 下下载。\n- 多人朗读会结合对白前后的动作判断说话者。离线朗读新增多种可选语音包。切换 EPUB 原排版和文字朗读时，结合上下文定位阅读进度。\n\n请下载未签名 IPA，使用自己的签名工具签名后安装。可用同页的 SHA256SUMS 校验文件。本版尚未验证真机安装。\n\n应用不提供书源或在线书库，在线阅读和收听有声书请自行导入相应书源。",
+      "downloadURL": "https://github.com/Aminark/legado-ios/releases/download/v0.1.30/legado-ios-v0.1.30-build45-unsigned.ipa",
+      "size": 33691930,
+      "minOSVersion": "15.0",
+      "sourceGroup": "acg",
+      "installNotes": "使用自己有权访问的书源；官方提供 iOS/iPadOS 未签名 IPA。",
+      "installNotesSource": "https://github.com/Aminark/legado-ios/releases/tag/v0.1.30"
+    },
+    {
       "name": "微信实验室",
       "bundleIdentifier": "com.huami.wclab",
       "developerName": "huami",
@@ -10060,7 +11014,7 @@
     {
       "title": "源已建立",
       "identifier": "source-created",
-      "caption": "收录 127 款应用，IPA 直连各项目发布地址。",
+      "caption": "收录 141 款应用，IPA 直连各项目发布地址。",
       "date": "2027-01-02",
       "tintColor": "#7C5CFF",
       "notify": false
