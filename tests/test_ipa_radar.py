@@ -61,6 +61,19 @@ class RadarTests(unittest.TestCase):
         def fail(*a):raise b.InvalidIPA('hash mismatch')
         self.assertEqual(r.review(row,[100],set(),full=fail,metadata=range_)['status'],'rejected')
 
+    def test_raw_author_asset_is_pinned_and_verified_by_blob(self):
+        row={'source':'mikebuilds','host':'raw.githubusercontent.com','repo':'mikevillarroel/mikebuilds-source',
+             'name':'BuildBox-2.3.0.ipa','url':'https://raw.githubusercontent.com/mikevillarroel/mikebuilds-source/main/releases/BuildBox-2.3.0.ipa','declaredSize':100}
+        def api(url,timeout=18):
+            if '/branches/' in url:return {'commit':{'sha':'a'*40,'commit':{'tree':{'sha':'b'*40}}}}
+            return {'tree':[{'path':'releases/BuildBox-2.3.0.ipa','type':'blob','mode':'100644','sha':'c'*40,'size':100}]}
+        pinned=r.pin_author_raw(row,api)
+        self.assertIn('/'+'a'*40+'/',pinned['url']);self.assertEqual(pinned['gitBlob'],'c'*40)
+        meta={'bundleIdentifier':'test.app','version':'1.0','buildVersion':'1','minOSVersion':'16.0','size':100}
+        reviewed=r.review(pinned,[100],set(),full_blob=lambda *a:(meta,'d'*64))
+        self.assertEqual(reviewed['status'],'blob_verified');self.assertTrue(reviewed['gitBlobChecked']);self.assertFalse(reviewed['digestChecked']);self.assertEqual(reviewed['sha256'],'d'*64)
+        with self.assertRaises(ValueError):r.pin_author_raw(dict(row,url='https://raw.githubusercontent.com/other/repo/main/releases/BuildBox-2.3.0.ipa'),api)
+
     def test_discovery_never_mutates_official_catalog_and_surfaces_source_error(self):
         original=(r.ROOT/'apps.json').read_bytes()
         phone=asset('App.ipa',repo='radar-fixture/reader')

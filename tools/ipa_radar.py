@@ -135,28 +135,60 @@ def read_metadata(url, size):
     return b.probe_ipa_metadata(total, lambda start, end: b.fetch(url, start, end, timeout=15)[0], require_ios_platform=True)
 
 
-def full_metadata(url, size, digest):
-    """Hash the exact downloaded bytes, then parse the same archive; does not execute or retain the IPA."""
-    if not (type(size) is int and 0 < size <= MAX_FULL and digest):
+def full_archive(url, size, digest=None, blob=None):
+    """Hash and parse the same downloaded bytes; never execute or retain the IPA."""
+    if not (type(size) is int and 0 < size <= MAX_FULL and (digest or blob)):
         raise ValueError("full check budget")
     with tempfile.TemporaryFile() as f:
         with b.open_url(urllib.request.Request(url, headers={**b.UA, "Accept-Encoding": "identity"}), timeout=25) as r:
             if r.status != 200 or r.headers.get("Content-Encoding", "identity").lower() != "identity":
                 raise ValueError("unexpected asset response")
             sha = hashlib.sha256(); n = 0
+            git_sha = hashlib.sha1(f"blob {size}\0".encode(), usedforsecurity=False) if blob else None
             while block := r.read(1024 * 1024):
                 n += len(block)
                 if n > size:
                     raise b.InvalidIPA("asset size mismatch")
                 sha.update(block); f.write(block)
-        if n != size or sha.hexdigest() != digest:
-            raise b.InvalidIPA("asset size or SHA-256 mismatch")
+                if git_sha is not None: git_sha.update(block)
+        if n != size or (digest and sha.hexdigest() != digest) or (git_sha is not None and git_sha.hexdigest() != blob):
+            raise b.InvalidIPA("asset size or content hash mismatch")
         def ranged(start, end):
             f.seek(start); return f.read(end-start+1)
-        return b.probe_ipa_metadata(n, ranged, require_ios_platform=True)
+        return b.probe_ipa_metadata(n, ranged, require_ios_platform=True), sha.hexdigest()
 
 
-def review(row, budget, existing_bundles, *, metadata=read_metadata, full=full_metadata):
+def full_metadata(url, size, digest):
+    return full_archive(url, size, digest=digest)[0]
+
+
+def full_git_blob(url, size, blob):
+    return full_archive(url, size, blob=blob)
+
+
+def pin_author_raw(row, api=b.gh_json):
+    """Bind an explicitly allowed raw file to an immutable Git commit and blob identity."""
+    if row.get("source") != "mikebuilds" or safe_source_asset("mikebuilds", row.get("url")) != (
+            "raw.githubusercontent.com", "mikevillarroel/mikebuilds-source", "main", row.get("name")):
+        raise ValueError("raw source outside allowlist")
+    path = "releases/" + row["name"]
+    branch = api("https://api.github.com/repos/mikevillarroel/mikebuilds-source/branches/main", timeout=18)["commit"]
+    commit, tree = branch["sha"], branch["commit"]["tree"]["sha"]
+    if not all(re.fullmatch(r"[a-f0-9]{40}", x) for x in (commit, tree)):
+        raise ValueError("invalid Git object identity")
+    files = api(f"https://api.github.com/repos/mikevillarroel/mikebuilds-source/git/trees/{tree}?recursive=1", timeout=18)
+    if files.get("truncated"): raise ValueError("incomplete upstream tree")
+    matches = [f for f in files["tree"] if f.get("path") == path and f.get("type") == "blob" and f.get("mode") == "100644"]
+    if len(matches)!=1 or not re.fullmatch(r"[a-f0-9]{40}", matches[0].get("sha", "")):
+        raise ValueError("upstream raw file not found")
+    f=matches[0]
+    if type(f.get("size")) is not int or not 0 < f["size"] <= MAX_ASSET:
+        raise ValueError("invalid upstream blob size")
+    return dict(row, declaredURL=row["url"], url=f"https://raw.githubusercontent.com/mikevillarroel/mikebuilds-source/{commit}/{path}",
+                size=f["size"], gitCommit=commit, gitBlob=f["sha"], provenance="author_git_blob")
+
+
+def review(row, budget, existing_bundles, *, metadata=read_metadata, full=full_metadata, full_blob=full_git_blob):
     """Status only, not a safety attestation or approval for installation."""
     data = dict(row)
     size = row.get("size"); digest = normalize_digest(row.get("digest"))
@@ -171,10 +203,16 @@ def review(row, budget, existing_bundles, *, metadata=read_metadata, full=full_m
     if row.get("declaredSize") is not None and size is not None and row["declaredSize"] != size:
         return dict(data, status="rejected", reason="source and asset sizes differ")
     try:
+        blob = row.get("gitBlob")
         use_full = bool(digest and type(size) is int and 0 < size <= MAX_FULL and size <= budget[0])
+        use_blob = bool(not use_full and isinstance(blob,str) and re.fullmatch(r"[a-f0-9]{40}",blob)
+                        and type(size) is int and 0 < size <= MAX_FULL and size <= budget[0])
         if use_full:
             budget[0] -= size
             meta = full(row["url"], size, digest)
+        elif use_blob:
+            budget[0] -= size
+            meta, digest = full_blob(row["url"], size, blob)
         else:
             meta = metadata(row["url"], size)
         if not re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,2}", meta["minOSVersion"]):
@@ -183,10 +221,10 @@ def review(row, budget, existing_bundles, *, metadata=read_metadata, full=full_m
                          ("declaredBuild", "buildVersion"), ("declaredMinOS", "minOSVersion")):
             if row.get(k) is not None and str(row[k]) != str(meta[field]):
                 raise b.InvalidIPA(f"{k} differs from Info.plist")
-        status = "digest_verified" if use_full else "metadata_verified"
+        status = "digest_verified" if use_full else "blob_verified" if use_blob else "metadata_verified"
         if meta["bundleIdentifier"].casefold() in existing_bundles:
             status = "bundle_conflict"
-        return dict(data, **meta, status=status, sha256=digest, digestChecked=use_full,
+        return dict(data, **meta, status=status, sha256=digest, digestChecked=use_full, gitBlobChecked=use_blob,
                     reason="existing bundle" if status == "bundle_conflict" else "owner review still required")
     except b.InvalidIPA as exc:
         return dict(data, status="rejected", reason=str(exc)[:180])
@@ -264,6 +302,8 @@ def discover(limit, previous, *, api=b.gh_json, read_feed=feed_json):
                 if not asset:
                     rows.append(dict(row, status="pending", reason="declared asset not in recent official releases")); continue
                 row.update(size=asset["size"], digest=asset.get("digest"), assetID=asset.get("id"))
+            elif row["host"] == "raw.githubusercontent.com":
+                row = pin_author_raw(row, api)
             else:
                 # Explicit author-hosted source. Keep separately from GitHub release-proven candidates.
                 row.update(size=row.get("declaredSize"), digest=row.get("declaredDigest"), provenance="author_feed_only")
@@ -296,7 +336,7 @@ def discover(limit, previous, *, api=b.gh_json, read_feed=feed_json):
     for row in rows:
         if row.get("bundleIdentifier"): by_bundle[row["bundleIdentifier"].casefold()].add(row.get("repo"))
     for row in rows:
-        if row.get("bundleIdentifier") and len(by_bundle[row["bundleIdentifier"].casefold()])>1 and row["status"] in {"metadata_verified","digest_verified"}:
+        if row.get("bundleIdentifier") and len(by_bundle[row["bundleIdentifier"].casefold()])>1 and row["status"] in {"metadata_verified","digest_verified","blob_verified"}:
             row["status"]="bundle_conflict"; row["reason"]="multiple candidate repositories"
     return {"schema":1,"checkedAt":datetime.now(timezone.utc).isoformat(),"sources":source_stats,"searchErrors":errors,
             "candidateRepos":len(ordered),"reviewedRepos":min(limit,len(ordered)),"results":rows,
